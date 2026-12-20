@@ -1107,18 +1107,22 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.XCLA:
                 {
                     if (lastParsed.ShortCircuit((int)CellLightLayer_FieldIndex.Number, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Number");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Number = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CellLightLayer_FieldIndex.Number;
                 }
                 case RecordTypeInts.XCLD:
                 {
                     if (lastParsed.ShortCircuit((int)CellLightLayer_FieldIndex.Name, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CellLightLayer_FieldIndex.Name;
                 }
                 default:

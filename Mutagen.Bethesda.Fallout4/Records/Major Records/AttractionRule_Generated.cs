@@ -110,6 +110,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -124,6 +126,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -842,15 +846,17 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        Radius = 7,
-        MinDelay = 8,
-        MaxDelay = 9,
-        RequiresLineOfSight = 10,
-        IsCombatTarget = 11,
-        Unused = 12,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        Radius = 9,
+        MinDelay = 10,
+        MaxDelay = 11,
+        RequiresLineOfSight = 12,
+        IsCombatTarget = 13,
+        Unused = 14,
     }
     #endregion
 
@@ -863,7 +869,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 13;
+        public const ushort FieldCount = 15;
 
         public static readonly Type MaskType = typeof(AttractionRule.Mask<>);
 
@@ -1124,6 +1130,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (AttractionRule_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (AttractionRule_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (AttractionRule_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AttractionRule_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (AttractionRule_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1146,6 +1156,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (AttractionRule_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (AttractionRule_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (AttractionRule_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AttractionRule_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1644,17 +1658,29 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Radius");
                     item.Radius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MinDelay");
                     item.MinDelay = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxDelay");
                     item.MaxDelay = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RequiresLineOfSight");
                     item.RequiresLineOfSight = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "IsCombatTarget");
                     item.IsCombatTarget = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
                     item.Unused = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)AttractionRule_FieldIndex.Unused;
                 }
                 default:
@@ -1718,32 +1744,32 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _AOR2Location;
         #region Radius
         private int _RadiusLocation => _AOR2Location!.Value.Min;
-        private bool _Radius_IsSet => _AOR2Location.HasValue;
+        private bool _Radius_IsSet => _AOR2Location.HasValue && _AOR2Location!.Value.Max - _RadiusLocation + 1 >= 4;
         public Single Radius => _Radius_IsSet ? _recordData.Slice(_RadiusLocation, 4).Float() : default(Single);
         #endregion
         #region MinDelay
         private int _MinDelayLocation => _AOR2Location!.Value.Min + 0x4;
-        private bool _MinDelay_IsSet => _AOR2Location.HasValue;
+        private bool _MinDelay_IsSet => _AOR2Location.HasValue && _AOR2Location!.Value.Max - _MinDelayLocation + 1 >= 4;
         public Single MinDelay => _MinDelay_IsSet ? _recordData.Slice(_MinDelayLocation, 4).Float() : default(Single);
         #endregion
         #region MaxDelay
         private int _MaxDelayLocation => _AOR2Location!.Value.Min + 0x8;
-        private bool _MaxDelay_IsSet => _AOR2Location.HasValue;
+        private bool _MaxDelay_IsSet => _AOR2Location.HasValue && _AOR2Location!.Value.Max - _MaxDelayLocation + 1 >= 4;
         public Single MaxDelay => _MaxDelay_IsSet ? _recordData.Slice(_MaxDelayLocation, 4).Float() : default(Single);
         #endregion
         #region RequiresLineOfSight
         private int _RequiresLineOfSightLocation => _AOR2Location!.Value.Min + 0xC;
-        private bool _RequiresLineOfSight_IsSet => _AOR2Location.HasValue;
+        private bool _RequiresLineOfSight_IsSet => _AOR2Location.HasValue && _AOR2Location!.Value.Max - _RequiresLineOfSightLocation + 1 >= 1;
         public Boolean RequiresLineOfSight => _RequiresLineOfSight_IsSet ? _recordData.Slice(_RequiresLineOfSightLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region IsCombatTarget
         private int _IsCombatTargetLocation => _AOR2Location!.Value.Min + 0xD;
-        private bool _IsCombatTarget_IsSet => _AOR2Location.HasValue;
+        private bool _IsCombatTarget_IsSet => _AOR2Location.HasValue && _AOR2Location!.Value.Max - _IsCombatTargetLocation + 1 >= 1;
         public Boolean IsCombatTarget => _IsCombatTarget_IsSet ? _recordData.Slice(_IsCombatTargetLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region Unused
         private int _UnusedLocation => _AOR2Location!.Value.Min + 0xE;
-        private bool _Unused_IsSet => _AOR2Location.HasValue;
+        private bool _Unused_IsSet => _AOR2Location.HasValue && _AOR2Location!.Value.Max - _UnusedLocation + 1 >= 2;
         public UInt16 Unused => _Unused_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_UnusedLocation, 2)) : default(UInt16);
         #endregion
         partial void CustomFactoryEnd(

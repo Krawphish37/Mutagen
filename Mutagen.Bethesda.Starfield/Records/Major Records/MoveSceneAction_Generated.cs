@@ -1510,48 +1510,64 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DNAM");
                     item.DNAM = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MoveSceneAction_FieldIndex.DNAM;
                 }
                 case RecordTypeInts.NVCI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NVCI");
                     item.NVCI = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MoveSceneAction_FieldIndex.NVCI;
                 }
                 case RecordTypeInts.ALLA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ALLA");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ALLA = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MoveSceneAction_FieldIndex.ALLA;
                 }
                 case RecordTypeInts.REPL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "REPL");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.REPL.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MoveSceneAction_FieldIndex.REPL;
                 }
                 case RecordTypeInts.HNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HNAM = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MoveSceneAction_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.VCLR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VCLR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VCLR = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MoveSceneAction_FieldIndex.VCLR;
                 }
                 case RecordTypeInts.VNML:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNML");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VNML = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MoveSceneAction_FieldIndex.VNML;
                 }
                 case RecordTypeInts.FLMV:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLMV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FLMV = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MoveSceneAction_FieldIndex.FLMV;
                 }
                 default:

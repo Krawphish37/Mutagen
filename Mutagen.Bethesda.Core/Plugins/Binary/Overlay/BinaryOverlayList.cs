@@ -5,6 +5,7 @@ using System.Collections;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Internals;
+using Mutagen.Bethesda.Plugins.Records.Mapping;
 
 namespace Mutagen.Bethesda.Plugins.Binary.Overlay;
 
@@ -22,7 +23,27 @@ internal abstract class BinaryOverlayList
             getter,
             locs);
     }
-    
+
+    /// <summary>
+    /// Creates a list of items that can be of several types. <br/>
+    /// typeGetter must return the runtime type that getter would construct for the same span,
+    /// so that a typed enumeration can skip the other items without constructing them.
+    /// </summary>
+    public static IReadOnlyList<T> FactoryByArray<T>(
+        ReadOnlyMemorySlice<byte> mem,
+        BinaryOverlayFactoryPackage package,
+        PluginBinaryOverlay.SpanFactory<T> getter,
+        PluginBinaryOverlay.SpanFactory<Type> typeGetter,
+        IReadOnlyList<int> locs)
+    {
+        return new BinaryOverlayListByTypedLocationArray<T>(
+            mem,
+            package,
+            getter,
+            typeGetter,
+            locs);
+    }
+
     public static IReadOnlyList<T> FactoryBySubrecordArray<T>(
         ReadOnlyMemorySlice<byte> mem,
         BinaryOverlayFactoryPackage package,
@@ -233,6 +254,11 @@ internal abstract class BinaryOverlayList
                 _ => throw new NotImplementedException(),
             };
             stream.Position += initialHeader.TotalLength;
+            if (endMarker == null
+                && TryParseEntriesInPlace(stream, package, count, trigger, translationParams, getter) is { } entries)
+            {
+                return entries;
+            }
             return FactoryByArray(
                 mem: stream.RemainingMemory,
                 package: package,
@@ -248,6 +274,12 @@ internal abstract class BinaryOverlayList
         }
         else
         {
+            if (endMarker == null
+                && !skipHeader
+                && TryParseEntriesInPlace(stream, package, null, trigger, translationParams, getter) is { } entries)
+            {
+                return entries;
+            }
             return FactoryByArray(
                 mem: stream.RemainingMemory,
                 package: package,
@@ -261,6 +293,58 @@ internal abstract class BinaryOverlayList
                     translationParams: translationParams.RecordTypeConverter,
                     endMarker: endMarker));
         }
+    }
+
+    /// <summary>
+    /// Reads typeless entries (objects of several subrecords with no header of their own) one after another, each
+    /// reading as far as its own fields go, like the full import's ListBinaryTranslation.ParsePerItem does.
+    /// Finding the entries by subrecord type order alone (ParseRecordLocationsByCount) splits an entry that holds a
+    /// repeated subrecord, or a list's items after its counter (CITC then CTDA, CTDA ...), into several entries.
+    /// Returns null, leaving the stream where it was, when an entry's reader doesn't report how far it read.
+    /// </summary>
+    private static IReadOnlyList<T>? TryParseEntriesInPlace<T>(
+        OverlayStream stream,
+        BinaryOverlayFactoryPackage package,
+        uint? count,
+        RecordTriggerSpecs trigger,
+        TypedParseParams translationParams,
+        PluginBinaryOverlay.SpanRecordFactory<T> getter)
+    {
+        var start = stream.Position;
+        var ret = new List<T>();
+        // The same parameters the lazily read entries got
+        TypedParseParams entryParams = translationParams.RecordTypeConverter;
+        // Like the full import: plugins can count fewer entries than follow, and a list whose entries open with one
+        // subrecord type reads on past the count
+        var readPastCount = trigger.TriggeringRecordTypes.Count == 1;
+        while ((count == null || ret.Count < count || readPastCount) && !stream.Complete)
+        {
+            var header = stream.GetSubrecordHeader();
+            if (!trigger.TriggeringRecordTypes.Contains(translationParams.ConvertToStandard(header.RecordType))) break;
+            var mem = stream.RemainingMemory;
+            PluginBinaryOverlay.LastTypelessEnd = null;
+            T entry;
+            try
+            {
+                entry = getter(mem, package, entryParams);
+            }
+            catch (Exception)
+            {
+                // Leave it to the lazy reader, which fails only when that entry is read, as before
+                stream.Position = start;
+                return null;
+            }
+            var used = PluginBinaryOverlay.LastTypelessEnd;
+            PluginBinaryOverlay.LastTypelessEnd = null;
+            if (used is not { } length || length <= 0 || length > mem.Length)
+            {
+                stream.Position = start;
+                return null;
+            }
+            ret.Add(entry);
+            stream.Position += length;
+        }
+        return ret;
     }
 
     public static IReadOnlyList<T> FactoryByCountPerItem<T>(
@@ -655,10 +739,10 @@ internal abstract class BinaryOverlayList
 
     private class BinaryOverlayListByLocationArray<T> : IReadOnlyList<T>
     {
-        private IReadOnlyList<int> _locations;
-        BinaryOverlayFactoryPackage _package;
-        private ReadOnlyMemorySlice<byte> _mem;
-        private PluginBinaryOverlay.SpanFactory<T> _getter;
+        protected IReadOnlyList<int> _locations;
+        protected BinaryOverlayFactoryPackage _package;
+        protected ReadOnlyMemorySlice<byte> _mem;
+        protected PluginBinaryOverlay.SpanFactory<T> _getter;
 
         public BinaryOverlayListByLocationArray(
             ReadOnlyMemorySlice<byte> mem,
@@ -685,6 +769,40 @@ internal abstract class BinaryOverlayList
         }
 
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+    }
+
+    private sealed class BinaryOverlayListByTypedLocationArray<T> : BinaryOverlayListByLocationArray<T>, IAssignableTypeEnumerable<T>
+    {
+        private readonly PluginBinaryOverlay.SpanFactory<Type> _typeGetter;
+
+        public BinaryOverlayListByTypedLocationArray(
+            ReadOnlyMemorySlice<byte> mem,
+            BinaryOverlayFactoryPackage package,
+            PluginBinaryOverlay.SpanFactory<T> getter,
+            PluginBinaryOverlay.SpanFactory<Type> typeGetter,
+            IReadOnlyList<int> locs)
+            : base(mem, package, getter, locs)
+        {
+            _typeGetter = typeGetter;
+        }
+
+        public IEnumerable<T> WhereAssignableTo(Type type)
+        {
+            Type? lastItemType = null;
+            bool lastAssignable = false;
+            for (int i = 0; i < _locations.Count; i++)
+            {
+                var span = _mem.Slice(_locations[i]);
+                var itemType = _typeGetter(span, _package);
+                if (!ReferenceEquals(itemType, lastItemType))
+                {
+                    lastItemType = itemType;
+                    lastAssignable = type.IsAssignableFrom(itemType);
+                }
+                if (!lastAssignable) continue;
+                yield return _getter(span, _package);
+            }
+        }
     }
 
     private class BinaryOverlayListBySubrecordLocationArray<T> : IReadOnlyList<T>

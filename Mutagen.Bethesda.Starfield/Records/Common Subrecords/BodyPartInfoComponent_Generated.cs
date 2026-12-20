@@ -814,7 +814,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             if (item.GNAM is {} GNAMItem)
             {
-                hash.Add(GNAMItem);
+                hash.AddBytes(GNAMItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1076,8 +1076,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.GNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)BodyPartInfoComponent_FieldIndex.GNAM;
                 }
                 default:

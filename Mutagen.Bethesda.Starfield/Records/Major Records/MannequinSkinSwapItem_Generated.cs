@@ -877,7 +877,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             if (item.MSSI is {} MSSIItem)
             {
-                hash.Add(MSSIItem);
+                hash.AddBytes(MSSIItem);
             }
             hash.Add(item.MaterialSwap);
             return hash.ToHashCode();
@@ -1107,15 +1107,19 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MSSI:
                 {
                     if (lastParsed.ShortCircuit((int)MannequinSkinSwapItem_FieldIndex.MSSI, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MSSI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MSSI = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MannequinSkinSwapItem_FieldIndex.MSSI;
                 }
                 case RecordTypeInts.MSSA:
                 {
                     if (lastParsed.ShortCircuit((int)MannequinSkinSwapItem_FieldIndex.MaterialSwap, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaterialSwap");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MaterialSwap.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MannequinSkinSwapItem_FieldIndex.MaterialSwap;
                 }
                 default:

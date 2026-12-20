@@ -152,6 +152,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -169,6 +171,8 @@ namespace Mutagen.Bethesda.Skyrim
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1121,18 +1125,20 @@ namespace Mutagen.Bethesda.Skyrim
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        SkyrimMajorRecordFlags = 6,
-        Conditions = 7,
-        Filename = 8,
-        AnimationEvent = 9,
-        RelatedIdles = 10,
-        LoopingSecondsMin = 11,
-        LoopingSecondsMax = 12,
-        Flags = 13,
-        AnimationGroupSection = 14,
-        ReplayDelay = 15,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        SkyrimMajorRecordFlags = 8,
+        Conditions = 9,
+        Filename = 10,
+        AnimationEvent = 11,
+        RelatedIdles = 12,
+        LoopingSecondsMin = 13,
+        LoopingSecondsMax = 14,
+        Flags = 15,
+        AnimationGroupSection = 16,
+        ReplayDelay = 17,
     }
     #endregion
 
@@ -1145,7 +1151,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 9;
 
-        public const ushort FieldCount = 16;
+        public const ushort FieldCount = 18;
 
         public static readonly Type MaskType = typeof(IdleAnimation.Mask<>);
 
@@ -1281,7 +1287,7 @@ namespace Mutagen.Bethesda.Skyrim
             base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.Filename?.Relink(mapping);
+                obj.Filename = obj.Filename?.RelinkToNew(mapping);
             }
         }
         
@@ -1486,6 +1492,10 @@ namespace Mutagen.Bethesda.Skyrim
                     return (IdleAnimation_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.EditorID:
                     return (IdleAnimation_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (IdleAnimation_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (IdleAnimation_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (IdleAnimation_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1508,6 +1518,10 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.VersionControl:
                     return (IdleAnimation_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (IdleAnimation_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (IdleAnimation_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (IdleAnimation_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1586,7 +1600,10 @@ namespace Mutagen.Bethesda.Skyrim
         public virtual int GetHashCode(IIdleAnimationGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Conditions);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
             if (item.Filename is {} Filenameitem)
             {
                 hash.Add(Filenameitem);
@@ -1595,7 +1612,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(AnimationEventitem);
             }
-            hash.Add(item.RelatedIdles);
+            foreach (var subItem in item.RelatedIdles)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.LoopingSecondsMin);
             hash.Add(item.LoopingSecondsMax);
             hash.Add(item.Flags);
@@ -2119,36 +2139,44 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Condition_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)IdleAnimation_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Filename");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Filename = AssetLinkBinaryTranslation.Instance.Parse<SkyrimBehaviorAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)IdleAnimation_FieldIndex.Filename;
                 }
                 case RecordTypeInts.ENAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AnimationEvent");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AnimationEvent = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)IdleAnimation_FieldIndex.AnimationEvent;
                 }
                 case RecordTypeInts.ANAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RelatedIdles");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RelatedIdles.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IIdleRelationGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)IdleAnimation_FieldIndex.RelatedIdles;
                 }
                 case RecordTypeInts.DATA:
@@ -2156,17 +2184,27 @@ namespace Mutagen.Bethesda.Skyrim
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LoopingSecondsMin");
                     item.LoopingSecondsMin = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LoopingSecondsMax");
                     item.LoopingSecondsMax = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<IdleAnimation.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AnimationGroupSection");
                     item.AnimationGroupSection = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ReplayDelay");
                     item.ReplayDelay = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)IdleAnimation_FieldIndex.ReplayDelay;
                 }
                 default:
@@ -2242,27 +2280,27 @@ namespace Mutagen.Bethesda.Skyrim
         private RangeInt32? _DATALocation;
         #region LoopingSecondsMin
         private int _LoopingSecondsMinLocation => _DATALocation!.Value.Min;
-        private bool _LoopingSecondsMin_IsSet => _DATALocation.HasValue;
+        private bool _LoopingSecondsMin_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _LoopingSecondsMinLocation + 1 >= 1;
         public Byte LoopingSecondsMin => _LoopingSecondsMin_IsSet ? _recordData.Span[_LoopingSecondsMinLocation] : default(Byte);
         #endregion
         #region LoopingSecondsMax
         private int _LoopingSecondsMaxLocation => _DATALocation!.Value.Min + 0x1;
-        private bool _LoopingSecondsMax_IsSet => _DATALocation.HasValue;
+        private bool _LoopingSecondsMax_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _LoopingSecondsMaxLocation + 1 >= 1;
         public Byte LoopingSecondsMax => _LoopingSecondsMax_IsSet ? _recordData.Span[_LoopingSecondsMaxLocation] : default(Byte);
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x2;
-        private bool _Flags_IsSet => _DATALocation.HasValue;
+        private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 1;
         public IdleAnimation.Flag Flags => _Flags_IsSet ? (IdleAnimation.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(IdleAnimation.Flag);
         #endregion
         #region AnimationGroupSection
         private int _AnimationGroupSectionLocation => _DATALocation!.Value.Min + 0x3;
-        private bool _AnimationGroupSection_IsSet => _DATALocation.HasValue;
+        private bool _AnimationGroupSection_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AnimationGroupSectionLocation + 1 >= 1;
         public Byte AnimationGroupSection => _AnimationGroupSection_IsSet ? _recordData.Span[_AnimationGroupSectionLocation] : default(Byte);
         #endregion
         #region ReplayDelay
         private int _ReplayDelayLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _ReplayDelay_IsSet => _DATALocation.HasValue;
+        private bool _ReplayDelay_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ReplayDelayLocation + 1 >= 2;
         public UInt16 ReplayDelay => _ReplayDelay_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_ReplayDelayLocation, 2)) : default(UInt16);
         #endregion
         partial void CustomFactoryEnd(

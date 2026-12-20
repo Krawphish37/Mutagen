@@ -1264,7 +1264,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Flagsitem);
             }
-            hash.Add(item.Conditions);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
             if (item.Note is {} Noteitem)
             {
                 hash.Add(Noteitem);
@@ -1277,7 +1280,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Entryitem);
             }
-            hash.Add(item.StageCompleteDatas);
+            foreach (var subItem in item.StageCompleteDatas)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1593,10 +1599,12 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.QSDT:
                 {
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Flags, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<QuestLogEntry.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestLogEntry_FieldIndex.Flags;
                 }
                 case RecordTypeInts.CTDA:
@@ -1605,23 +1613,27 @@ namespace Mutagen.Bethesda.Starfield
                         || lastParsed.ParsedIndex.Value <= (int)QuestLogEntry_FieldIndex.Flags)
                     {
                         if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Conditions, translationParams)) return ParseResult.Stop;
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                         item.Conditions.SetTo(
                             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                                 reader: frame,
                                 triggeringRecord: Condition_Registration.TriggerSpecs,
                                 translationParams: translationParams,
                                 transl: Condition.TryCreateFromBinary));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)QuestLogEntry_FieldIndex.Conditions, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)QuestLogEntry_FieldIndex.Entry)
                     {
                         if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.StageCompleteDatas, translationParams)) return ParseResult.Stop;
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "StageCompleteDatas");
                         item.StageCompleteDatas.SetTo(
                             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<QuestStageCompleteData>.Instance.Parse(
                                 reader: frame,
                                 triggeringRecord: QuestStageCompleteData_Registration.TriggerSpecs,
                                 translationParams: translationParams,
                                 transl: QuestStageCompleteData.TryCreateFromBinary));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)QuestLogEntry_FieldIndex.StageCompleteDatas, nextRecordType);
                     }
                     else
@@ -1630,21 +1642,25 @@ namespace Mutagen.Bethesda.Starfield
                         {
                             case 0:
                                 if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Conditions, translationParams)) return ParseResult.Stop;
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                                 item.Conditions.SetTo(
                                     Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                                         reader: frame,
                                         triggeringRecord: Condition_Registration.TriggerSpecs,
                                         translationParams: translationParams,
                                         transl: Condition.TryCreateFromBinary));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)QuestLogEntry_FieldIndex.Conditions, nextRecordType);
                             case 1:
                                 if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.StageCompleteDatas, translationParams)) return ParseResult.Stop;
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "StageCompleteDatas");
                                 item.StageCompleteDatas.SetTo(
                                     Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<QuestStageCompleteData>.Instance.Parse(
                                         reader: frame,
                                         triggeringRecord: QuestStageCompleteData_Registration.TriggerSpecs,
                                         translationParams: translationParams,
                                         transl: QuestStageCompleteData.TryCreateFromBinary));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)QuestLogEntry_FieldIndex.StageCompleteDatas, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -1654,26 +1670,31 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.NAM2:
                 {
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Note, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Note");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Note = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestLogEntry_FieldIndex.Note;
                 }
                 case RecordTypeInts.SCFC:
                 {
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.ScriptFlagComment, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScriptFlagComment");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ScriptFlagComment = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestLogEntry_FieldIndex.ScriptFlagComment;
                 }
                 case RecordTypeInts.CNAM:
                 {
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Entry, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Entry");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Entry = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -1681,6 +1702,7 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.DL,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestLogEntry_FieldIndex.Entry;
                 }
                 case RecordTypeInts.QSRD:
@@ -1690,12 +1712,14 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.QRRD:
                 {
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.StageCompleteDatas, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "StageCompleteDatas");
                     item.StageCompleteDatas.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<QuestStageCompleteData>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: QuestStageCompleteData_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: QuestStageCompleteData.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestLogEntry_FieldIndex.StageCompleteDatas;
                 }
                 default:

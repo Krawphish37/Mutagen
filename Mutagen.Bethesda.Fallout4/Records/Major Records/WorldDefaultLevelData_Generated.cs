@@ -913,7 +913,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.NorthwestCellSize);
             if (item.Data is {} DataItem)
             {
-                hash.Add(DataItem);
+                hash.AddBytes(DataItem);
             }
             return hash.ToHashCode();
         }
@@ -1155,15 +1155,21 @@ namespace Mutagen.Bethesda.Fallout4
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         var dataFrame = frame.SpawnWithLength(contentLength);
                         if (dataFrame.Remaining < 2) return null;
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NorthwestCellCoords");
                         item.NorthwestCellCoords = P2UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                         if (dataFrame.Remaining < 2) return null;
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NorthwestCellSize");
                         item.NorthwestCellSize = P2UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                         return new ParseResult((int)WorldDefaultLevelData_FieldIndex.NorthwestCellSize, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)WorldDefaultLevelData_FieldIndex.NorthwestCellSize)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.Data = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)WorldDefaultLevelData_FieldIndex.Data, nextRecordType);
                     }
                     else
@@ -1175,13 +1181,19 @@ namespace Mutagen.Bethesda.Fallout4
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 var dataFrame = frame.SpawnWithLength(contentLength);
                                 if (dataFrame.Remaining < 2) return null;
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NorthwestCellCoords");
                                 item.NorthwestCellCoords = P2UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                                 if (dataFrame.Remaining < 2) return null;
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NorthwestCellSize");
                                 item.NorthwestCellSize = P2UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                                 return new ParseResult((int)WorldDefaultLevelData_FieldIndex.NorthwestCellSize, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.Data = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)WorldDefaultLevelData_FieldIndex.Data, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -1264,12 +1276,12 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _WLEVLocation;
         #region NorthwestCellCoords
         private int _NorthwestCellCoordsLocation => _WLEVLocation!.Value.Min;
-        private bool _NorthwestCellCoords_IsSet => _WLEVLocation.HasValue;
+        private bool _NorthwestCellCoords_IsSet => _WLEVLocation.HasValue && _WLEVLocation!.Value.Max - _NorthwestCellCoordsLocation + 1 >= 2;
         public P2UInt8 NorthwestCellCoords => _NorthwestCellCoords_IsSet ? P2UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_NorthwestCellCoordsLocation, 2)) : default(P2UInt8);
         #endregion
         #region NorthwestCellSize
         private int _NorthwestCellSizeLocation => _WLEVLocation!.Value.Min + 0x2;
-        private bool _NorthwestCellSize_IsSet => _WLEVLocation.HasValue;
+        private bool _NorthwestCellSize_IsSet => _WLEVLocation.HasValue && _WLEVLocation!.Value.Max - _NorthwestCellSizeLocation + 1 >= 2;
         public P2UInt8 NorthwestCellSize => _NorthwestCellSize_IsSet ? P2UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_NorthwestCellSizeLocation, 2)) : default(P2UInt8);
         #endregion
         #region Data

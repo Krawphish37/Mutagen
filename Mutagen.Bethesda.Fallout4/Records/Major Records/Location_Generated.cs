@@ -451,6 +451,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -484,6 +486,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2932,34 +2936,36 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        PersistentActorReferencesAdded = 7,
-        PersistentActorReferencesStatic = 8,
-        PersistentActorReferencesRemoved = 9,
-        UniqueActorReferencesAdded = 10,
-        UniqueActorReferencesStatic = 11,
-        UniqueActorReferencesRemoved = 12,
-        LocationRefTypeReferencesAdded = 13,
-        LocationRefTypeReferencesStatic = 14,
-        LocationRefTypeReferencesRemoved = 15,
-        WorldspaceCellsAdded = 16,
-        WorldspaceCellsStatic = 17,
-        WorldspaceCellsRemoved = 18,
-        InitiallyDisabledReferencesAdded = 19,
-        InitiallyDisabledReferencesStatic = 20,
-        EnableParentReferencesAdded = 21,
-        EnableParentReferencesStatic = 22,
-        Name = 23,
-        Keywords = 24,
-        ParentLocation = 25,
-        Music = 26,
-        UnreportedCrimeFaction = 27,
-        WorldLocationMarkerRef = 28,
-        WorldLocationRadius = 29,
-        ActorFadeMult = 30,
-        Color = 31,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        PersistentActorReferencesAdded = 9,
+        PersistentActorReferencesStatic = 10,
+        PersistentActorReferencesRemoved = 11,
+        UniqueActorReferencesAdded = 12,
+        UniqueActorReferencesStatic = 13,
+        UniqueActorReferencesRemoved = 14,
+        LocationRefTypeReferencesAdded = 15,
+        LocationRefTypeReferencesStatic = 16,
+        LocationRefTypeReferencesRemoved = 17,
+        WorldspaceCellsAdded = 18,
+        WorldspaceCellsStatic = 19,
+        WorldspaceCellsRemoved = 20,
+        InitiallyDisabledReferencesAdded = 21,
+        InitiallyDisabledReferencesStatic = 22,
+        EnableParentReferencesAdded = 23,
+        EnableParentReferencesStatic = 24,
+        Name = 25,
+        Keywords = 26,
+        ParentLocation = 27,
+        Music = 28,
+        UnreportedCrimeFaction = 29,
+        WorldLocationMarkerRef = 30,
+        WorldLocationRadius = 31,
+        ActorFadeMult = 32,
+        Color = 33,
     }
     #endregion
 
@@ -2972,7 +2978,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 25;
 
-        public const ushort FieldCount = 32;
+        public const ushort FieldCount = 34;
 
         public static readonly Type MaskType = typeof(Location.Mask<>);
 
@@ -3634,6 +3640,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Location_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (Location_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Location_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Location_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Location_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -3656,6 +3666,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Location_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Location_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Location_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Location_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -3798,27 +3812,120 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(ILocationGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.PersistentActorReferencesAdded);
-            hash.Add(item.PersistentActorReferencesStatic);
-            hash.Add(item.PersistentActorReferencesRemoved);
-            hash.Add(item.UniqueActorReferencesAdded);
-            hash.Add(item.UniqueActorReferencesStatic);
-            hash.Add(item.UniqueActorReferencesRemoved);
-            hash.Add(item.LocationRefTypeReferencesAdded);
-            hash.Add(item.LocationRefTypeReferencesStatic);
-            hash.Add(item.LocationRefTypeReferencesRemoved);
-            hash.Add(item.WorldspaceCellsAdded);
-            hash.Add(item.WorldspaceCellsStatic);
-            hash.Add(item.WorldspaceCellsRemoved);
-            hash.Add(item.InitiallyDisabledReferencesAdded);
-            hash.Add(item.InitiallyDisabledReferencesStatic);
-            hash.Add(item.EnableParentReferencesAdded);
-            hash.Add(item.EnableParentReferencesStatic);
+            if (item.PersistentActorReferencesAdded is {} PersistentActorReferencesAddeditem)
+            {
+                foreach (var subItem in PersistentActorReferencesAddeditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.PersistentActorReferencesStatic is {} PersistentActorReferencesStaticitem)
+            {
+                foreach (var subItem in PersistentActorReferencesStaticitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.PersistentActorReferencesRemoved is {} PersistentActorReferencesRemoveditem)
+            {
+                foreach (var subItem in PersistentActorReferencesRemoveditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.UniqueActorReferencesAdded is {} UniqueActorReferencesAddeditem)
+            {
+                foreach (var subItem in UniqueActorReferencesAddeditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.UniqueActorReferencesStatic is {} UniqueActorReferencesStaticitem)
+            {
+                foreach (var subItem in UniqueActorReferencesStaticitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.UniqueActorReferencesRemoved is {} UniqueActorReferencesRemoveditem)
+            {
+                foreach (var subItem in UniqueActorReferencesRemoveditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.LocationRefTypeReferencesAdded is {} LocationRefTypeReferencesAddeditem)
+            {
+                foreach (var subItem in LocationRefTypeReferencesAddeditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.LocationRefTypeReferencesStatic is {} LocationRefTypeReferencesStaticitem)
+            {
+                foreach (var subItem in LocationRefTypeReferencesStaticitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.LocationRefTypeReferencesRemoved is {} LocationRefTypeReferencesRemoveditem)
+            {
+                foreach (var subItem in LocationRefTypeReferencesRemoveditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            foreach (var subItem in item.WorldspaceCellsAdded)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.WorldspaceCellsStatic)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.WorldspaceCellsRemoved)
+            {
+                hash.Add(subItem);
+            }
+            if (item.InitiallyDisabledReferencesAdded is {} InitiallyDisabledReferencesAddeditem)
+            {
+                foreach (var subItem in InitiallyDisabledReferencesAddeditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.InitiallyDisabledReferencesStatic is {} InitiallyDisabledReferencesStaticitem)
+            {
+                foreach (var subItem in InitiallyDisabledReferencesStaticitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.EnableParentReferencesAdded is {} EnableParentReferencesAddeditem)
+            {
+                foreach (var subItem in EnableParentReferencesAddeditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.EnableParentReferencesStatic is {} EnableParentReferencesStaticitem)
+            {
+                foreach (var subItem in EnableParentReferencesStaticitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
             }
-            hash.Add(item.Keywords);
+            if (item.Keywords is {} Keywordsitem)
+            {
+                foreach (var subItem in Keywordsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.ParentLocation);
             hash.Add(item.Music);
             hash.Add(item.UnreportedCrimeFaction);
@@ -3833,7 +3940,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if (item.Color is {} Coloritem)
             {
-                hash.Add(Coloritem);
+                hash.Add(Coloritem.ToArgb());
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -5102,96 +5209,115 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.ACPR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PersistentActorReferencesAdded");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.PersistentActorReferencesAdded = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PersistentActorReference>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: PersistentActorReference.TryCreateFromBinary)
                         .CastExtendedList<PersistentActorReference>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.PersistentActorReferencesAdded;
                 }
                 case RecordTypeInts.LCPR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PersistentActorReferencesStatic");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.PersistentActorReferencesStatic = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PersistentActorReference>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: PersistentActorReference.TryCreateFromBinary)
                         .CastExtendedList<PersistentActorReference>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.PersistentActorReferencesStatic;
                 }
                 case RecordTypeInts.RCPR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PersistentActorReferencesRemoved");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.PersistentActorReferencesRemoved = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPlacedSimpleGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IPlacedSimpleGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.PersistentActorReferencesRemoved;
                 }
                 case RecordTypeInts.ACUN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "UniqueActorReferencesAdded");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.UniqueActorReferencesAdded = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UniqueActorReference>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: UniqueActorReference.TryCreateFromBinary)
                         .CastExtendedList<UniqueActorReference>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.UniqueActorReferencesAdded;
                 }
                 case RecordTypeInts.LCUN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "UniqueActorReferencesStatic");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.UniqueActorReferencesStatic = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UniqueActorReference>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: UniqueActorReference.TryCreateFromBinary)
                         .CastExtendedList<UniqueActorReference>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.UniqueActorReferencesStatic;
                 }
                 case RecordTypeInts.RCUN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "UniqueActorReferencesRemoved");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.UniqueActorReferencesRemoved = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INpcGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<INpcGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.UniqueActorReferencesRemoved;
                 }
                 case RecordTypeInts.ACSR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LocationRefTypeReferencesAdded");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LocationRefTypeReferencesAdded = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LocationRefTypeReference>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: LocationRefTypeReference.TryCreateFromBinary)
                         .CastExtendedList<LocationRefTypeReference>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.LocationRefTypeReferencesAdded;
                 }
                 case RecordTypeInts.LCSR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LocationRefTypeReferencesStatic");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LocationRefTypeReferencesStatic = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LocationRefTypeReference>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: LocationRefTypeReference.TryCreateFromBinary)
                         .CastExtendedList<LocationRefTypeReference>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.LocationRefTypeReferencesStatic;
                 }
                 case RecordTypeInts.RCSR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LocationRefTypeReferencesRemoved");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LocationRefTypeReferencesRemoved = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPlacedSimpleGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IPlacedSimpleGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.LocationRefTypeReferencesRemoved;
                 }
                 case RecordTypeInts.ACEC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "WorldspaceCellsAdded");
                     item.WorldspaceCellsAdded.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LocationCoordinate>.Instance.Parse(
                             reader: frame,
@@ -5199,10 +5325,12 @@ namespace Mutagen.Bethesda.Fallout4
                             skipHeader: true,
                             translationParams: translationParams,
                             transl: LocationCoordinate.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.WorldspaceCellsAdded;
                 }
                 case RecordTypeInts.LCEC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "WorldspaceCellsStatic");
                     item.WorldspaceCellsStatic.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LocationCoordinate>.Instance.Parse(
                             reader: frame,
@@ -5210,10 +5338,12 @@ namespace Mutagen.Bethesda.Fallout4
                             skipHeader: true,
                             translationParams: translationParams,
                             transl: LocationCoordinate.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.WorldspaceCellsStatic;
                 }
                 case RecordTypeInts.RCEC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "WorldspaceCellsRemoved");
                     item.WorldspaceCellsRemoved.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LocationCoordinate>.Instance.Parse(
                             reader: frame,
@@ -5221,50 +5351,60 @@ namespace Mutagen.Bethesda.Fallout4
                             skipHeader: true,
                             translationParams: translationParams,
                             transl: LocationCoordinate.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.WorldspaceCellsRemoved;
                 }
                 case RecordTypeInts.ACID:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "InitiallyDisabledReferencesAdded");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.InitiallyDisabledReferencesAdded = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPlacedGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IPlacedGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.InitiallyDisabledReferencesAdded;
                 }
                 case RecordTypeInts.LCID:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "InitiallyDisabledReferencesStatic");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.InitiallyDisabledReferencesStatic = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPlacedGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IPlacedGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.InitiallyDisabledReferencesStatic;
                 }
                 case RecordTypeInts.ACEP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "EnableParentReferencesAdded");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EnableParentReferencesAdded = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<EnableParentReference>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: EnableParentReference.TryCreateFromBinary)
                         .CastExtendedList<EnableParentReference>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.EnableParentReferencesAdded;
                 }
                 case RecordTypeInts.LCEP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "EnableParentReferencesStatic");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EnableParentReferencesStatic = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<EnableParentReference>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: EnableParentReference.TryCreateFromBinary)
                         .CastExtendedList<EnableParentReference>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.EnableParentReferencesStatic;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -5272,11 +5412,13 @@ namespace Mutagen.Bethesda.Fallout4
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.Name;
                 }
                 case RecordTypeInts.KSIZ:
                 case RecordTypeInts.KWDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Keywords");
                     item.Keywords = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame,
@@ -5285,48 +5427,63 @@ namespace Mutagen.Bethesda.Fallout4
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.KWDA),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.Keywords;
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParentLocation");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ParentLocation.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.ParentLocation;
                 }
                 case RecordTypeInts.NAM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Music");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Music.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.Music;
                 }
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnreportedCrimeFaction");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.UnreportedCrimeFaction.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.UnreportedCrimeFaction;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WorldLocationMarkerRef");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WorldLocationMarkerRef.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.WorldLocationMarkerRef;
                 }
                 case RecordTypeInts.RNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WorldLocationRadius");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WorldLocationRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.WorldLocationRadius;
                 }
                 case RecordTypeInts.ANAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActorFadeMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ActorFadeMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.ActorFadeMult;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Color");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Color = frame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.Color;
                 }
                 case RecordTypeInts.XXXX:

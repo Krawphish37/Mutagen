@@ -1334,6 +1334,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         subItem.Remove(keys, type, throwIfUnknown: false);
                     }
+                    obj.SubBlocks.RemoveWhere(i => i.Cells.Count == 0);
                     break;
                 case "IKeywordLinkedReference":
                 case "IKeywordLinkedReferenceGetter":
@@ -1400,6 +1401,10 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                     break;
                 default:
+                    if (InterfaceEnumerationHelper.TryRemoveInterfaceRecordsFor(GameCategory.Skyrim, obj, keys, type))
+                    {
+                        break;
+                    }
                     if (throwIfUnknown)
                     {
                         throw new ArgumentException($"Unknown major record type: {type}");
@@ -1594,7 +1599,10 @@ namespace Mutagen.Bethesda.Skyrim
             hash.Add(item.GroupType);
             hash.Add(item.LastModified);
             hash.Add(item.Unknown);
-            hash.Add(item.SubBlocks);
+            foreach (var subItem in item.SubBlocks)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1680,6 +1688,14 @@ namespace Mutagen.Bethesda.Skyrim
                 case "IAPlacedTrapGetter":
                 case "IAPlacedTrap":
                 case "IAPlacedTrapInternal":
+                case "PlacedArrow":
+                case "PlacedBeam":
+                case "PlacedFlame":
+                case "PlacedCone":
+                case "PlacedBarrier":
+                case "PlacedTrap":
+                case "PlacedHazard":
+                case "PlacedMissile":
                     foreach (var subItem in obj.SubBlocks)
                     {
                         foreach (var item in subItem.EnumerateMajorRecords(type, throwIfUnknown: false))

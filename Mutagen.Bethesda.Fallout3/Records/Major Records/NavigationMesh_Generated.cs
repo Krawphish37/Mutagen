@@ -192,6 +192,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -208,6 +210,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1331,17 +1335,19 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        Version = 7,
-        Data = 8,
-        Vertices = 9,
-        Triangles = 10,
-        CoverTriangles = 11,
-        DoorLinks = 12,
-        NavmeshGrid = 13,
-        EdgeLinks = 14,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        Version = 9,
+        Data = 10,
+        Vertices = 11,
+        Triangles = 12,
+        CoverTriangles = 13,
+        DoorLinks = 14,
+        NavmeshGrid = 15,
+        EdgeLinks = 16,
     }
     #endregion
 
@@ -1354,7 +1360,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 17;
 
         public static readonly Type MaskType = typeof(NavigationMesh.Mask<>);
 
@@ -1718,6 +1724,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (NavigationMesh_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (NavigationMesh_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (NavigationMesh_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (NavigationMesh_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (NavigationMesh_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1740,6 +1750,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (NavigationMesh_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (NavigationMesh_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (NavigationMesh_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (NavigationMesh_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1830,15 +1844,45 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 hash.Add(Dataitem);
             }
-            hash.Add(item.Vertices);
-            hash.Add(item.Triangles);
-            hash.Add(item.CoverTriangles);
-            hash.Add(item.DoorLinks);
+            if (item.Vertices is {} Verticesitem)
+            {
+                foreach (var subItem in Verticesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Triangles is {} Trianglesitem)
+            {
+                foreach (var subItem in Trianglesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.CoverTriangles is {} CoverTrianglesitem)
+            {
+                foreach (var subItem in CoverTrianglesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.DoorLinks is {} DoorLinksitem)
+            {
+                foreach (var subItem in DoorLinksitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.NavmeshGrid is {} NavmeshGriditem)
             {
                 hash.Add(NavmeshGriditem);
             }
-            hash.Add(item.EdgeLinks);
+            if (item.EdgeLinks is {} EdgeLinksitem)
+            {
+                foreach (var subItem in EdgeLinksitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -2512,68 +2556,84 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.NVER:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Version");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Version = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMesh_FieldIndex.Version;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
                     item.Data = Mutagen.Bethesda.Fallout3.NavigationMeshData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMesh_FieldIndex.Data;
                 }
                 case RecordTypeInts.NVVX:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Vertices");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Vertices = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<P3Float>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         .CastExtendedList<P3Float>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMesh_FieldIndex.Vertices;
                 }
                 case RecordTypeInts.NVTR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Triangles");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Triangles = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<NavmeshTriangle>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: NavmeshTriangle.TryCreateFromBinary)
                         .CastExtendedList<NavmeshTriangle>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMesh_FieldIndex.Triangles;
                 }
                 case RecordTypeInts.NVCA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "CoverTriangles");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CoverTriangles = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UInt16>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         .CastExtendedList<UInt16>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMesh_FieldIndex.CoverTriangles;
                 }
                 case RecordTypeInts.NVDP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DoorLinks");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DoorLinks = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<NavmeshDoorLink>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: NavmeshDoorLink.TryCreateFromBinary)
                         .CastExtendedList<NavmeshDoorLink>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMesh_FieldIndex.DoorLinks;
                 }
                 case RecordTypeInts.NVGD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NavmeshGrid");
                     item.NavmeshGrid = Mutagen.Bethesda.Fallout3.NavmeshGrid.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMesh_FieldIndex.NavmeshGrid;
                 }
                 case RecordTypeInts.NVEX:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "EdgeLinks");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EdgeLinks = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<NavmeshEdgeLink>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: NavmeshEdgeLink.TryCreateFromBinary)
                         .CastExtendedList<NavmeshEdgeLink>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMesh_FieldIndex.EdgeLinks;
                 }
                 default:

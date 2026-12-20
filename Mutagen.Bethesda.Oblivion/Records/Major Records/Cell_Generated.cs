@@ -319,6 +319,8 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem OblivionMajorRecordFlags,
                 TItem Name,
                 TItem Flags,
@@ -348,6 +350,8 @@ namespace Mutagen.Bethesda.Oblivion
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Name = Name;
@@ -2136,30 +2140,32 @@ namespace Mutagen.Bethesda.Oblivion
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        OblivionMajorRecordFlags = 4,
-        Name = 5,
-        Flags = 6,
-        Grid = 7,
-        Lighting = 8,
-        Regions = 9,
-        MusicType = 10,
-        WaterHeight = 11,
-        Climate = 12,
-        Water = 13,
-        Owner = 14,
-        FactionRank = 15,
-        GlobalVariable = 16,
-        XTLI = 17,
-        XLRL = 18,
-        PathGrid = 19,
-        Landscape = 20,
-        Timestamp = 21,
-        PersistentTimestamp = 22,
-        Persistent = 23,
-        TemporaryTimestamp = 24,
-        Temporary = 25,
-        VisibleWhenDistantTimestamp = 26,
-        VisibleWhenDistant = 27,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        OblivionMajorRecordFlags = 6,
+        Name = 7,
+        Flags = 8,
+        Grid = 9,
+        Lighting = 10,
+        Regions = 11,
+        MusicType = 12,
+        WaterHeight = 13,
+        Climate = 14,
+        Water = 15,
+        Owner = 16,
+        FactionRank = 17,
+        GlobalVariable = 18,
+        XTLI = 19,
+        XLRL = 20,
+        PathGrid = 21,
+        Landscape = 22,
+        Timestamp = 23,
+        PersistentTimestamp = 24,
+        Persistent = 25,
+        TemporaryTimestamp = 26,
+        Temporary = 27,
+        VisibleWhenDistantTimestamp = 28,
+        VisibleWhenDistant = 29,
     }
     #endregion
 
@@ -2172,7 +2178,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 23;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 30;
 
         public static readonly Type MaskType = typeof(Cell.Mask<>);
 
@@ -2405,6 +2411,16 @@ namespace Mutagen.Bethesda.Oblivion
                     obj.Persistent.RemoveWhere(i => keys.Contains(i.FormKey));
                     obj.Temporary.RemoveWhere(i => keys.Contains(i.FormKey));
                     obj.VisibleWhenDistant.RemoveWhere(i => keys.Contains(i.FormKey));
+                    {
+                        if (obj.Landscape is {} Landscapeitem)
+                        {
+                            Landscapeitem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(Landscapeitem.FormKey))
+                            {
+                                obj.Landscape = null;
+                            }
+                        }
+                    }
                     break;
                 case "Landscape":
                 case "ILandscapeGetter":
@@ -2413,7 +2429,11 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         if (obj.Landscape is {} Landscapeitem)
                         {
-                            Landscapeitem.Remove(keys, type, throwIfUnknown);
+                            Landscapeitem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(Landscapeitem.FormKey))
+                            {
+                                obj.Landscape = null;
+                            }
                         }
                     }
                     obj.Persistent.RemoveWhere(i => keys.Contains(i.FormKey));
@@ -2427,7 +2447,11 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         if (obj.PathGrid is {} PathGriditem)
                         {
-                            PathGriditem.Remove(keys, type, throwIfUnknown);
+                            PathGriditem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(PathGriditem.FormKey))
+                            {
+                                obj.PathGrid = null;
+                            }
                         }
                     }
                     break;
@@ -2456,6 +2480,10 @@ namespace Mutagen.Bethesda.Oblivion
                     obj.VisibleWhenDistant.RemoveWhere(i => keys.Contains(i.FormKey));
                     break;
                 default:
+                    if (InterfaceEnumerationHelper.TryRemoveInterfaceRecordsFor(GameCategory.Oblivion, obj, keys, type))
+                    {
+                        break;
+                    }
                     if (throwIfUnknown)
                     {
                         throw new ArgumentException($"Unknown major record type: {type}");
@@ -2527,9 +2555,11 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams,
                 fillStructs: CellBinaryCreateTranslation.FillBinaryStructs,
                 fillTyped: CellBinaryCreateTranslation.FillBinaryRecordTypes);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "CustomBinaryEnd");
             CellBinaryCreateTranslation.CustomBinaryEndImportPublic(
                 frame: frame,
                 obj: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         
         public override void CopyInFromBinary(
@@ -2835,6 +2865,10 @@ namespace Mutagen.Bethesda.Oblivion
                     return (Cell_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.EditorID:
                     return (Cell_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Cell_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Cell_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (Cell_FieldIndex)((int)index);
                 default:
@@ -2853,6 +2887,10 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Cell_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Cell_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Cell_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Cell_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -3015,7 +3053,13 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 hash.Add(Lightingitem);
             }
-            hash.Add(item.Regions);
+            if (item.Regions is {} Regionsitem)
+            {
+                foreach (var subItem in Regionsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.MusicType is {} MusicTypeitem)
             {
                 hash.Add(MusicTypeitem);
@@ -3034,11 +3078,11 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.GlobalVariable);
             if (item.XTLI is {} XTLIItem)
             {
-                hash.Add(XTLIItem);
+                hash.AddBytes(XTLIItem);
             }
             if (item.XLRL is {} XLRLItem)
             {
-                hash.Add(XLRLItem);
+                hash.AddBytes(XLRLItem);
             }
             if (item.PathGrid is {} PathGriditem)
             {
@@ -3050,11 +3094,20 @@ namespace Mutagen.Bethesda.Oblivion
             }
             hash.Add(item.Timestamp);
             hash.Add(item.PersistentTimestamp);
-            hash.Add(item.Persistent);
+            foreach (var subItem in item.Persistent)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.TemporaryTimestamp);
-            hash.Add(item.Temporary);
+            foreach (var subItem in item.Temporary)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.VisibleWhenDistantTimestamp);
-            hash.Add(item.VisibleWhenDistant);
+            foreach (var subItem in item.VisibleWhenDistant)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -3239,26 +3292,17 @@ namespace Mutagen.Bethesda.Oblivion
                     yield break;
                 case "IPlacedGetter":
                 case "IPlaced":
-                    foreach (var subItem in obj.Persistent)
+                    foreach (var subItem in obj.Persistent.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
-                    foreach (var subItem in obj.Temporary)
+                    foreach (var subItem in obj.Temporary.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
-                    foreach (var subItem in obj.VisibleWhenDistant)
+                    foreach (var subItem in obj.VisibleWhenDistant.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
                     yield break;
                 case "Landscape":
@@ -3275,26 +3319,17 @@ namespace Mutagen.Bethesda.Oblivion
                             }
                         }
                     }
-                    foreach (var subItem in obj.Persistent)
+                    foreach (var subItem in obj.Persistent.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
-                    foreach (var subItem in obj.Temporary)
+                    foreach (var subItem in obj.Temporary.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
-                    foreach (var subItem in obj.VisibleWhenDistant)
+                    foreach (var subItem in obj.VisibleWhenDistant.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
                     yield break;
                 case "PathGrid":
@@ -3316,78 +3351,51 @@ namespace Mutagen.Bethesda.Oblivion
                 case "IPlacedCreatureGetter":
                 case "IPlacedCreature":
                 case "IPlacedCreatureInternal":
-                    foreach (var subItem in obj.Persistent)
+                    foreach (var subItem in obj.Persistent.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
-                    foreach (var subItem in obj.Temporary)
+                    foreach (var subItem in obj.Temporary.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
-                    foreach (var subItem in obj.VisibleWhenDistant)
+                    foreach (var subItem in obj.VisibleWhenDistant.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
                     yield break;
                 case "PlacedNpc":
                 case "IPlacedNpcGetter":
                 case "IPlacedNpc":
                 case "IPlacedNpcInternal":
-                    foreach (var subItem in obj.Persistent)
+                    foreach (var subItem in obj.Persistent.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
-                    foreach (var subItem in obj.Temporary)
+                    foreach (var subItem in obj.Temporary.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
-                    foreach (var subItem in obj.VisibleWhenDistant)
+                    foreach (var subItem in obj.VisibleWhenDistant.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
                     yield break;
                 case "PlacedObject":
                 case "IPlacedObjectGetter":
                 case "IPlacedObject":
                 case "IPlacedObjectInternal":
-                    foreach (var subItem in obj.Persistent)
+                    foreach (var subItem in obj.Persistent.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
-                    foreach (var subItem in obj.Temporary)
+                    foreach (var subItem in obj.Temporary.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
-                    foreach (var subItem in obj.VisibleWhenDistant)
+                    foreach (var subItem in obj.VisibleWhenDistant.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return subItem;
-                        }
+                        yield return subItem;
                     }
                     yield break;
                 default:
@@ -3589,80 +3597,71 @@ namespace Mutagen.Bethesda.Oblivion
                     yield break;
                 case "IPlacedGetter":
                 case "IPlaced":
-                    foreach (var subItem in obj.Persistent)
+                    foreach (var subItem in obj.Persistent.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.Persistent.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.Persistent.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                return dup;
+                            });
                     }
-                    foreach (var subItem in obj.Temporary)
+                    foreach (var subItem in obj.Temporary.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.Temporary.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.Temporary.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                return dup;
+                            });
                     }
-                    foreach (var subItem in obj.VisibleWhenDistant)
+                    foreach (var subItem in obj.VisibleWhenDistant.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.VisibleWhenDistant.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.VisibleWhenDistant.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
+                                return dup;
+                            });
                     }
                     yield break;
                 case "Landscape":
@@ -3693,80 +3692,71 @@ namespace Mutagen.Bethesda.Oblivion
                                 });
                         }
                     }
-                    foreach (var subItem in obj.Persistent)
+                    foreach (var subItem in obj.Persistent.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.Persistent.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.Persistent.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                return dup;
+                            });
                     }
-                    foreach (var subItem in obj.Temporary)
+                    foreach (var subItem in obj.Temporary.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.Temporary.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.Temporary.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                return dup;
+                            });
                     }
-                    foreach (var subItem in obj.VisibleWhenDistant)
+                    foreach (var subItem in obj.VisibleWhenDistant.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.VisibleWhenDistant.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.VisibleWhenDistant.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
+                                return dup;
+                            });
                     }
                     yield break;
                 case "PathGrid":
@@ -3802,240 +3792,213 @@ namespace Mutagen.Bethesda.Oblivion
                 case "IPlacedCreatureGetter":
                 case "IPlacedCreature":
                 case "IPlacedCreatureInternal":
-                    foreach (var subItem in obj.Persistent)
+                    foreach (var subItem in obj.Persistent.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.Persistent.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.Persistent.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                return dup;
+                            });
                     }
-                    foreach (var subItem in obj.Temporary)
+                    foreach (var subItem in obj.Temporary.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.Temporary.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.Temporary.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                return dup;
+                            });
                     }
-                    foreach (var subItem in obj.VisibleWhenDistant)
+                    foreach (var subItem in obj.VisibleWhenDistant.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.VisibleWhenDistant.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.VisibleWhenDistant.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
+                                return dup;
+                            });
                     }
                     yield break;
                 case "PlacedNpc":
                 case "IPlacedNpcGetter":
                 case "IPlacedNpc":
                 case "IPlacedNpcInternal":
-                    foreach (var subItem in obj.Persistent)
+                    foreach (var subItem in obj.Persistent.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.Persistent.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.Persistent.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                return dup;
+                            });
                     }
-                    foreach (var subItem in obj.Temporary)
+                    foreach (var subItem in obj.Temporary.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.Temporary.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.Temporary.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                return dup;
+                            });
                     }
-                    foreach (var subItem in obj.VisibleWhenDistant)
+                    foreach (var subItem in obj.VisibleWhenDistant.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.VisibleWhenDistant.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.VisibleWhenDistant.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
+                                return dup;
+                            });
                     }
                     yield break;
                 case "PlacedObject":
                 case "IPlacedObjectGetter":
                 case "IPlacedObject":
                 case "IPlacedObjectInternal":
-                    foreach (var subItem in obj.Persistent)
+                    foreach (var subItem in obj.Persistent.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.Persistent.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.Persistent.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                return dup;
+                            });
                     }
-                    foreach (var subItem in obj.Temporary)
+                    foreach (var subItem in obj.Temporary.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.Temporary.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.Temporary.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                return dup;
+                            });
                     }
-                    foreach (var subItem in obj.VisibleWhenDistant)
+                    foreach (var subItem in obj.VisibleWhenDistant.WhereAssignableTo(type))
                     {
-                        if (type.IsAssignableFrom(subItem.GetType()))
-                        {
-                            yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
-                                modKey: modKey,
-                                record: subItem,
-                                parent: curContext,
-                                getOrAddAsOverride: (m, r) =>
-                                {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
-                                    var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
-                                    if (ret != null) return ret;
-                                    ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
-                                    parent.VisibleWhenDistant.Add(ret);
-                                    return ret;
-                                },
-                                duplicateInto: (m, r, e, f) =>
-                                {
-                                    var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
-                                    return dup;
-                                });
-                        }
+                        yield return new ModContext<IOblivionMod, IOblivionModGetter, IPlaced, IPlacedGetter>(
+                            modKey: modKey,
+                            record: subItem,
+                            parent: curContext,
+                            getOrAddAsOverride: (m, r) =>
+                            {
+                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
+                                if (ret != null) return ret;
+                                ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
+                                parent.VisibleWhenDistant.Add(ret);
+                                return ret;
+                            },
+                            duplicateInto: (m, r, e, f) =>
+                            {
+                                var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
+                                return dup;
+                            });
                     }
                     yield break;
                 default:
@@ -4098,13 +4061,23 @@ namespace Mutagen.Bethesda.Oblivion
         }
         
         #region Duplicate
+        private static readonly Cell.TranslationMask DuplicateMask = new(defaultOn: true)
+        {
+            PathGrid = false,
+            Landscape = false,
+            Persistent = false,
+            Temporary = false,
+            VisibleWhenDistant = false,
+        };
+        private static readonly TranslationCrystal DuplicateCrystal = DuplicateMask.GetCrystal();
+        
         public Cell Duplicate(
             ICellGetter item,
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
             var newRec = new Cell(formKey, default(OblivionRelease));
-            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask);
+            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask ?? DuplicateCrystal);
             return newRec;
         }
         
@@ -4799,96 +4772,124 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.Name;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<Cell.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.Flags;
                 }
                 case RecordTypeInts.XCLC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Grid");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Grid = P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.Grid;
                 }
                 case RecordTypeInts.XCLL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Lighting");
                     item.Lighting = Mutagen.Bethesda.Oblivion.CellLighting.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.Lighting;
                 }
                 case RecordTypeInts.XCLR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Regions");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Regions = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IRegionGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IRegionGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.Regions;
                 }
                 case RecordTypeInts.XCMT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MusicType");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MusicType = EnumBinaryTranslation<MusicType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.MusicType;
                 }
                 case RecordTypeInts.XCLW:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WaterHeight");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WaterHeight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.WaterHeight;
                 }
                 case RecordTypeInts.XCCM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Climate");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Climate.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.Climate;
                 }
                 case RecordTypeInts.XCWT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Water");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Water.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.Water;
                 }
                 case RecordTypeInts.XOWN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Owner");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Owner.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.Owner;
                 }
                 case RecordTypeInts.XRNK:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FactionRank");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FactionRank = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.FactionRank;
                 }
                 case RecordTypeInts.XGLB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GlobalVariable");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.GlobalVariable.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.GlobalVariable;
                 }
                 case RecordTypeInts.XTLI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XTLI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XTLI = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.XTLI;
                 }
                 case RecordTypeInts.XLRL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XLRL");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XLRL = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.XLRL;
                 }
                 case RecordTypeInts.XXXX:

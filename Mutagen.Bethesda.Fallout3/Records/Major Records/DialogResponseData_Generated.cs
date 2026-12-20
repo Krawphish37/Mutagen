@@ -1218,10 +1218,10 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.EmotionValue);
             hash.Add(item.Unused1);
             hash.Add(item.ResponseNumber);
-            hash.Add(item.Unused2);
+            hash.AddBytes(item.Unused2);
             hash.Add(item.ResponseSound);
             hash.Add(item.UseEmotionAnimation);
-            hash.Add(item.Unused3);
+            hash.AddBytes(item.Unused3);
             return hash.ToHashCode();
         }
         
@@ -1480,26 +1480,42 @@ namespace Mutagen.Bethesda.Fallout3
             IDialogResponseData item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EmotionType");
             item.EmotionType = EnumBinaryTranslation<DialogResponses.EmotionType, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EmotionValue");
             item.EmotionValue = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused1");
             item.Unused1 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ResponseNumber");
             item.ResponseNumber = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused2");
             item.Unused2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= DialogResponseData.VersioningBreaks.Break0 | DialogResponseData.VersioningBreaks.Break1;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ResponseSound");
             item.ResponseSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= DialogResponseData.VersioningBreaks.Break1;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UseEmotionAnimation");
             item.UseEmotionAnimation = frame.ReadBoolean();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused3");
             item.Unused3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1574,7 +1590,7 @@ namespace Mutagen.Bethesda.Fallout3
         public ReadOnlyMemorySlice<Byte> Unused2 => _structData.Span.Slice(0xD, 0x3).ToArray();
         public IFormLinkGetter<ISoundGetter> ResponseSound => _structData.Length <= 0x10 ? FormLink<ISoundGetter>.Null : FormLinkBinaryTranslation.Instance.OverlayFactory<ISoundGetter>(_package, _structData.Span.Slice(0x10, 0x4));
         public Boolean UseEmotionAnimation => _structData.Length <= 0x14 ? default(Boolean) : _structData.Slice(0x14, 0x1)[0] >= 1;
-        public ReadOnlyMemorySlice<Byte> Unused3 => _structData.Span.Length <= 0x15 ? UtilityTranslation.Zeros.Slice(3) : _structData.Span.Slice(0x15, 0x3).ToArray();
+        public ReadOnlyMemorySlice<Byte> Unused3 => _structData.Span.Length <= 0x15 ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x15, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

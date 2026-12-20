@@ -1617,11 +1617,11 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.Stats);
             if (item.TypeOffsets is {} TypeOffsetsItem)
             {
-                hash.Add(TypeOffsetsItem);
+                hash.AddBytes(TypeOffsetsItem);
             }
             if (item.Deleted is {} DeletedItem)
             {
-                hash.Add(DeletedItem);
+                hash.AddBytes(DeletedItem);
             }
             if (item.Author is {} Authoritem)
             {
@@ -1631,12 +1631,21 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 hash.Add(Descriptionitem);
             }
-            hash.Add(item.MasterReferences);
+            foreach (var subItem in item.MasterReferences)
+            {
+                hash.Add(subItem);
+            }
             if (item.Screenshot is {} ScreenshotItem)
             {
-                hash.Add(ScreenshotItem);
+                hash.AddBytes(ScreenshotItem);
             }
-            hash.Add(item.OverriddenForms);
+            if (item.OverriddenForms is {} OverriddenFormsitem)
+            {
+                foreach (var subItem in OverriddenFormsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             return hash.ToHashCode();
         }
         
@@ -2047,13 +2056,23 @@ namespace Mutagen.Bethesda.Fallout3
             IFallout3ModHeader item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
             item.Flags = EnumBinaryTranslation<Fallout3ModHeader.HeaderFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FormID");
             item.FormID = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Version");
             item.Version = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FormVersion");
             item.FormVersion = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Version2");
             item.Version2 = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
         public static ParseResult FillBinaryRecordTypes(
@@ -2070,61 +2089,77 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.HEDR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Stats");
                     item.Stats = Mutagen.Bethesda.Fallout3.ModStats.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Fallout3ModHeader_FieldIndex.Stats;
                 }
                 case RecordTypeInts.OFST:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TypeOffsets");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TypeOffsets = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Fallout3ModHeader_FieldIndex.TypeOffsets;
                 }
                 case RecordTypeInts.DELE:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Deleted");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Deleted = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Fallout3ModHeader_FieldIndex.Deleted;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Author");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Author = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Fallout3ModHeader_FieldIndex.Author;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Description");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Description = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Fallout3ModHeader_FieldIndex.Description;
                 }
                 case RecordTypeInts.MAST:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "MasterReferences");
                     Fallout3ModHeaderBinaryCreateTranslation.FillBinaryMasterReferencesCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Fallout3ModHeader_FieldIndex.MasterReferences;
                 }
                 case RecordTypeInts.SCRN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Screenshot");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Screenshot = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Fallout3ModHeader_FieldIndex.Screenshot;
                 }
                 case RecordTypeInts.ONAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "OverriddenForms");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.OverriddenForms = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IFallout3MajorRecordGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IFallout3MajorRecordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Fallout3ModHeader_FieldIndex.OverriddenForms;
                 }
                 case RecordTypeInts.XXXX:

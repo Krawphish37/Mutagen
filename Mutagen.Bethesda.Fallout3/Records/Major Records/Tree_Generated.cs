@@ -223,6 +223,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -246,6 +248,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1379,24 +1383,26 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        ObjectBounds = 7,
-        Model = 8,
-        Icons = 9,
-        Destructible = 10,
-        SpeedTreeSeeds = 11,
-        LeafCurvature = 12,
-        MinimumLeafAngle = 13,
-        MaximumLeafAngle = 14,
-        BranchDimmingValue = 15,
-        LeafDimmingValue = 16,
-        ShadowRadius = 17,
-        RockSpeed = 18,
-        RustleSpeed = 19,
-        Width = 20,
-        Height = 21,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        ObjectBounds = 9,
+        Model = 10,
+        Icons = 11,
+        Destructible = 12,
+        SpeedTreeSeeds = 13,
+        LeafCurvature = 14,
+        MinimumLeafAngle = 15,
+        MaximumLeafAngle = 16,
+        BranchDimmingValue = 17,
+        LeafDimmingValue = 18,
+        ShadowRadius = 19,
+        RockSpeed = 20,
+        RustleSpeed = 21,
+        Width = 22,
+        Height = 23,
     }
     #endregion
 
@@ -1409,7 +1415,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 15;
 
-        public const ushort FieldCount = 22;
+        public const ushort FieldCount = 24;
 
         public static readonly Type MaskType = typeof(Tree.Mask<>);
 
@@ -1791,6 +1797,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Tree_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (Tree_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Tree_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Tree_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Tree_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1813,6 +1823,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Tree_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Tree_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Tree_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Tree_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1944,7 +1958,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 hash.Add(Destructibleitem);
             }
-            hash.Add(item.SpeedTreeSeeds);
+            foreach (var subItem in item.SpeedTreeSeeds)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.LeafCurvature);
             hash.Add(item.MinimumLeafAngle);
             hash.Add(item.MaximumLeafAngle);
@@ -2594,7 +2611,9 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Fallout3.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Tree_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.MODL:
@@ -2603,36 +2622,44 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.MODS:
                 case RecordTypeInts.MODD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                     item.Model = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Tree_FieldIndex.Model;
                 }
                 case RecordTypeInts.ICON:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Icons");
                     item.Icons = Mutagen.Bethesda.Fallout3.Icons.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Tree_FieldIndex.Icons;
                 }
                 case RecordTypeInts.DEST:
                 case RecordTypeInts.DSTD:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "Destructible");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         item.Destructible = Mutagen.Bethesda.Fallout3.Destructible.CreateFromBinary(
                             frame: frame,
                             translationParams: translationParams.DoNotShortCircuit());
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Tree_FieldIndex.Destructible;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SpeedTreeSeeds");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SpeedTreeSeeds.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UInt32>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Tree_FieldIndex.SpeedTreeSeeds;
                 }
                 case RecordTypeInts.CNAM:
@@ -2640,21 +2667,37 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeafCurvature");
                     item.LeafCurvature = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MinimumLeafAngle");
                     item.MinimumLeafAngle = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaximumLeafAngle");
                     item.MaximumLeafAngle = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BranchDimmingValue");
                     item.BranchDimmingValue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeafDimmingValue");
                     item.LeafDimmingValue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ShadowRadius");
                     item.ShadowRadius = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RockSpeed");
                     item.RockSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RustleSpeed");
                     item.RustleSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Tree_FieldIndex.RustleSpeed;
                 }
                 case RecordTypeInts.BNAM:
@@ -2662,9 +2705,13 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Width");
                     item.Width = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Height");
                     item.Height = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Tree_FieldIndex.Height;
                 }
                 default:
@@ -2740,53 +2787,53 @@ namespace Mutagen.Bethesda.Fallout3
         private RangeInt32? _CNAMLocation;
         #region LeafCurvature
         private int _LeafCurvatureLocation => _CNAMLocation!.Value.Min;
-        private bool _LeafCurvature_IsSet => _CNAMLocation.HasValue;
+        private bool _LeafCurvature_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _LeafCurvatureLocation + 1 >= 4;
         public Single LeafCurvature => _LeafCurvature_IsSet ? _recordData.Slice(_LeafCurvatureLocation, 4).Float() : default(Single);
         #endregion
         #region MinimumLeafAngle
         private int _MinimumLeafAngleLocation => _CNAMLocation!.Value.Min + 0x4;
-        private bool _MinimumLeafAngle_IsSet => _CNAMLocation.HasValue;
+        private bool _MinimumLeafAngle_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _MinimumLeafAngleLocation + 1 >= 4;
         public Single MinimumLeafAngle => _MinimumLeafAngle_IsSet ? _recordData.Slice(_MinimumLeafAngleLocation, 4).Float() : default(Single);
         #endregion
         #region MaximumLeafAngle
         private int _MaximumLeafAngleLocation => _CNAMLocation!.Value.Min + 0x8;
-        private bool _MaximumLeafAngle_IsSet => _CNAMLocation.HasValue;
+        private bool _MaximumLeafAngle_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _MaximumLeafAngleLocation + 1 >= 4;
         public Single MaximumLeafAngle => _MaximumLeafAngle_IsSet ? _recordData.Slice(_MaximumLeafAngleLocation, 4).Float() : default(Single);
         #endregion
         #region BranchDimmingValue
         private int _BranchDimmingValueLocation => _CNAMLocation!.Value.Min + 0xC;
-        private bool _BranchDimmingValue_IsSet => _CNAMLocation.HasValue;
+        private bool _BranchDimmingValue_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _BranchDimmingValueLocation + 1 >= 4;
         public Single BranchDimmingValue => _BranchDimmingValue_IsSet ? _recordData.Slice(_BranchDimmingValueLocation, 4).Float() : default(Single);
         #endregion
         #region LeafDimmingValue
         private int _LeafDimmingValueLocation => _CNAMLocation!.Value.Min + 0x10;
-        private bool _LeafDimmingValue_IsSet => _CNAMLocation.HasValue;
+        private bool _LeafDimmingValue_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _LeafDimmingValueLocation + 1 >= 4;
         public Single LeafDimmingValue => _LeafDimmingValue_IsSet ? _recordData.Slice(_LeafDimmingValueLocation, 4).Float() : default(Single);
         #endregion
         #region ShadowRadius
         private int _ShadowRadiusLocation => _CNAMLocation!.Value.Min + 0x14;
-        private bool _ShadowRadius_IsSet => _CNAMLocation.HasValue;
+        private bool _ShadowRadius_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _ShadowRadiusLocation + 1 >= 4;
         public Int32 ShadowRadius => _ShadowRadius_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_ShadowRadiusLocation, 4)) : default(Int32);
         #endregion
         #region RockSpeed
         private int _RockSpeedLocation => _CNAMLocation!.Value.Min + 0x18;
-        private bool _RockSpeed_IsSet => _CNAMLocation.HasValue;
+        private bool _RockSpeed_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _RockSpeedLocation + 1 >= 4;
         public Single RockSpeed => _RockSpeed_IsSet ? _recordData.Slice(_RockSpeedLocation, 4).Float() : default(Single);
         #endregion
         #region RustleSpeed
         private int _RustleSpeedLocation => _CNAMLocation!.Value.Min + 0x1C;
-        private bool _RustleSpeed_IsSet => _CNAMLocation.HasValue;
+        private bool _RustleSpeed_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _RustleSpeedLocation + 1 >= 4;
         public Single RustleSpeed => _RustleSpeed_IsSet ? _recordData.Slice(_RustleSpeedLocation, 4).Float() : default(Single);
         #endregion
         private RangeInt32? _BNAMLocation;
         #region Width
         private int _WidthLocation => _BNAMLocation!.Value.Min;
-        private bool _Width_IsSet => _BNAMLocation.HasValue;
+        private bool _Width_IsSet => _BNAMLocation.HasValue && _BNAMLocation!.Value.Max - _WidthLocation + 1 >= 4;
         public Single Width => _Width_IsSet ? _recordData.Slice(_WidthLocation, 4).Float() : default(Single);
         #endregion
         #region Height
         private int _HeightLocation => _BNAMLocation!.Value.Min + 0x4;
-        private bool _Height_IsSet => _BNAMLocation.HasValue;
+        private bool _Height_IsSet => _BNAMLocation.HasValue && _BNAMLocation!.Value.Max - _HeightLocation + 1 >= 4;
         public Single Height => _Height_IsSet ? _recordData.Slice(_HeightLocation, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(

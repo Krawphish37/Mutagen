@@ -239,6 +239,8 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem OblivionMajorRecordFlags,
                 TItem Name,
                 TItem Parent,
@@ -260,6 +262,8 @@ namespace Mutagen.Bethesda.Oblivion
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Name = Name;
@@ -1605,22 +1609,24 @@ namespace Mutagen.Bethesda.Oblivion
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        OblivionMajorRecordFlags = 4,
-        Name = 5,
-        Parent = 6,
-        Climate = 7,
-        Water = 8,
-        Icon = 9,
-        MapData = 10,
-        Flags = 11,
-        ObjectBoundsMin = 12,
-        ObjectBoundsMax = 13,
-        Music = 14,
-        OffsetData = 15,
-        Road = 16,
-        TopCell = 17,
-        SubCellsTimestamp = 18,
-        SubCells = 19,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        OblivionMajorRecordFlags = 6,
+        Name = 7,
+        Parent = 8,
+        Climate = 9,
+        Water = 10,
+        Icon = 11,
+        MapData = 12,
+        Flags = 13,
+        ObjectBoundsMin = 14,
+        ObjectBoundsMax = 15,
+        Music = 16,
+        OffsetData = 17,
+        Road = 18,
+        TopCell = 19,
+        SubCellsTimestamp = 20,
+        SubCells = 21,
     }
     #endregion
 
@@ -1633,7 +1639,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 15;
 
-        public const ushort FieldCount = 20;
+        public const ushort FieldCount = 22;
 
         public static readonly Type MaskType = typeof(Worldspace.Mask<>);
 
@@ -1867,7 +1873,11 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(TopCellitem.FormKey))
+                            {
+                                obj.TopCell = null;
+                            }
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -1881,13 +1891,23 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         subItem.Remove(keys, type, throwIfUnknown: false);
                     }
+                    {
+                        if (obj.TopCell is {} TopCellitem)
+                        {
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(TopCellitem.FormKey))
+                            {
+                                obj.TopCell = null;
+                            }
+                        }
+                    }
                     break;
                 case "IPlaced":
                 case "IPlacedGetter":
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -1902,7 +1922,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         if (obj.TopCell is {} LandscapeTopCellitem)
                         {
-                            LandscapeTopCellitem.Remove(keys, type, throwIfUnknown);
+                            LandscapeTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -1917,7 +1937,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         if (obj.TopCell is {} PathGridTopCellitem)
                         {
-                            PathGridTopCellitem.Remove(keys, type, throwIfUnknown);
+                            PathGridTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -1932,7 +1952,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         if (obj.TopCell is {} PlacedCreatureTopCellitem)
                         {
-                            PlacedCreatureTopCellitem.Remove(keys, type, throwIfUnknown);
+                            PlacedCreatureTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -1947,7 +1967,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         if (obj.TopCell is {} PlacedNpcTopCellitem)
                         {
-                            PlacedNpcTopCellitem.Remove(keys, type, throwIfUnknown);
+                            PlacedNpcTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -1962,7 +1982,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         if (obj.TopCell is {} PlacedObjectTopCellitem)
                         {
-                            PlacedObjectTopCellitem.Remove(keys, type, throwIfUnknown);
+                            PlacedObjectTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -1977,7 +1997,11 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         if (obj.Road is {} Roaditem)
                         {
-                            Roaditem.Remove(keys, type, throwIfUnknown);
+                            Roaditem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(Roaditem.FormKey))
+                            {
+                                obj.Road = null;
+                            }
                         }
                     }
                     break;
@@ -1990,6 +2014,10 @@ namespace Mutagen.Bethesda.Oblivion
                     }
                     break;
                 default:
+                    if (InterfaceEnumerationHelper.TryRemoveInterfaceRecordsFor(GameCategory.Oblivion, obj, keys, type))
+                    {
+                        break;
+                    }
                     if (throwIfUnknown)
                     {
                         throw new ArgumentException($"Unknown major record type: {type}");
@@ -2049,9 +2077,11 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams,
                 fillStructs: WorldspaceBinaryCreateTranslation.FillBinaryStructs,
                 fillTyped: WorldspaceBinaryCreateTranslation.FillBinaryRecordTypes);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "CustomBinaryEnd");
             WorldspaceBinaryCreateTranslation.CustomBinaryEndImportPublic(
                 frame: frame,
                 obj: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         
         public override void CopyInFromBinary(
@@ -2276,6 +2306,10 @@ namespace Mutagen.Bethesda.Oblivion
                     return (Worldspace_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.EditorID:
                     return (Worldspace_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Worldspace_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Worldspace_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (Worldspace_FieldIndex)((int)index);
                 default:
@@ -2294,6 +2328,10 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Worldspace_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Worldspace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Worldspace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Worldspace_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2441,7 +2479,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if (item.OffsetData is {} OffsetDataItem)
             {
-                hash.Add(OffsetDataItem);
+                hash.AddBytes(OffsetDataItem);
             }
             if (item.Road is {} Roaditem)
             {
@@ -2452,7 +2490,10 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(TopCellitem);
             }
             hash.Add(item.SubCellsTimestamp);
-            hash.Add(item.SubCells);
+            foreach (var subItem in item.SubCells)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -3297,13 +3338,21 @@ namespace Mutagen.Bethesda.Oblivion
         }
         
         #region Duplicate
+        private static readonly Worldspace.TranslationMask DuplicateMask = new(defaultOn: true)
+        {
+            Road = false,
+            TopCell = false,
+            SubCells = false,
+        };
+        private static readonly TranslationCrystal DuplicateCrystal = DuplicateMask.GetCrystal();
+        
         public Worldspace Duplicate(
             IWorldspaceGetter item,
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
             var newRec = new Worldspace(formKey, default(OblivionRelease));
-            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask);
+            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask ?? DuplicateCrystal);
             return newRec;
         }
         
@@ -3885,77 +3934,99 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Name;
                 }
                 case RecordTypeInts.WNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Parent");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Parent.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Parent;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Climate");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Climate.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Climate;
                 }
                 case RecordTypeInts.NAM2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Water");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Water.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Water;
                 }
                 case RecordTypeInts.ICON:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Icon");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Icon = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Icon;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MapData");
                     item.MapData = Mutagen.Bethesda.Oblivion.MapData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.MapData;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<Worldspace.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Flags;
                 }
                 case RecordTypeInts.NAM0:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBoundsMin");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ObjectBoundsMin = P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.ObjectBoundsMin;
                 }
                 case RecordTypeInts.NAM9:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBoundsMax");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ObjectBoundsMax = P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.ObjectBoundsMax;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Music");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Music = EnumBinaryTranslation<MusicType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Music;
                 }
                 case RecordTypeInts.OFST:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OffsetData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.OffsetData = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.OffsetData;
                 }
                 case RecordTypeInts.XXXX:

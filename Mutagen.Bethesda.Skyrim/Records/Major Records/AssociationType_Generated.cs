@@ -102,6 +102,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -113,6 +115,8 @@ namespace Mutagen.Bethesda.Skyrim
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -412,8 +416,8 @@ namespace Mutagen.Bethesda.Skyrim
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((ParentTitle != null || DefaultOn, null));
-                ret.Add((Title != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystal(ParentTitle, DefaultOn));
+                ret.Add(GenderedItem.GetCrystal(Title, DefaultOn));
                 ret.Add((IsFamily, null));
             }
 
@@ -757,12 +761,14 @@ namespace Mutagen.Bethesda.Skyrim
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        SkyrimMajorRecordFlags = 6,
-        ParentTitle = 7,
-        Title = 8,
-        IsFamily = 9,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        SkyrimMajorRecordFlags = 8,
+        ParentTitle = 9,
+        Title = 10,
+        IsFamily = 11,
     }
     #endregion
 
@@ -775,7 +781,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 10;
+        public const ushort FieldCount = 12;
 
         public static readonly Type MaskType = typeof(AssociationType.Mask<>);
 
@@ -1033,6 +1039,10 @@ namespace Mutagen.Bethesda.Skyrim
                     return (AssociationType_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.EditorID:
                     return (AssociationType_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (AssociationType_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AssociationType_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (AssociationType_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1055,6 +1065,10 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.VersionControl:
                     return (AssociationType_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (AssociationType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (AssociationType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AssociationType_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1246,25 +1260,41 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if (rhs.ParentTitle is not {} rhsParentTitleitem)
+            if ((copyMask?.GetShouldTranslate((int)AssociationType_FieldIndex.ParentTitle) ?? true))
             {
-                item.ParentTitle = null;
+                var ParentTitleCrystal = copyMask?.GetSubCrystal((int)AssociationType_FieldIndex.ParentTitle);
+                if (rhs.ParentTitle is not {} rhsParentTitleitem)
+                {
+                    item.ParentTitle = null;
+                }
+                else
+                {
+                    item.ParentTitle = new GenderedItem<String?>(
+                        male: (ParentTitleCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsParentTitleitem.Male
+                            : item.ParentTitle?.Male,
+                        female: (ParentTitleCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsParentTitleitem.Female
+                            : item.ParentTitle?.Female);
+                }
             }
-            else
+            if ((copyMask?.GetShouldTranslate((int)AssociationType_FieldIndex.Title) ?? true))
             {
-                item.ParentTitle = new GenderedItem<String?>(
-                    male: rhsParentTitleitem.Male,
-                    female: rhsParentTitleitem.Female);
-            }
-            if (rhs.Title is not {} rhsTitleitem)
-            {
-                item.Title = null;
-            }
-            else
-            {
-                item.Title = new GenderedItem<String?>(
-                    male: rhsTitleitem.Male,
-                    female: rhsTitleitem.Female);
+                var TitleCrystal = copyMask?.GetSubCrystal((int)AssociationType_FieldIndex.Title);
+                if (rhs.Title is not {} rhsTitleitem)
+                {
+                    item.Title = null;
+                }
+                else
+                {
+                    item.Title = new GenderedItem<String?>(
+                        male: (TitleCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsTitleitem.Male
+                            : item.Title?.Male,
+                        female: (TitleCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsTitleitem.Female
+                            : item.Title?.Female);
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)AssociationType_FieldIndex.IsFamily) ?? true))
             {
@@ -1547,6 +1577,7 @@ namespace Mutagen.Bethesda.Skyrim
                 case RecordTypeInts.MPRT:
                 case RecordTypeInts.FPRT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParentTitle");
                     item.ParentTitle = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<String>(
                         frame: frame,
                         maleMarker: RecordTypes.MPRT,
@@ -1554,11 +1585,13 @@ namespace Mutagen.Bethesda.Skyrim
                         transl: StringBinaryTranslation.Instance.Parse,
                         skipMarker: false,
                         existing: item.ParentTitle);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AssociationType_FieldIndex.ParentTitle;
                 }
                 case RecordTypeInts.MCHT:
                 case RecordTypeInts.FCHT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Title");
                     item.Title = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<String>(
                         frame: frame,
                         maleMarker: RecordTypes.MCHT,
@@ -1566,14 +1599,17 @@ namespace Mutagen.Bethesda.Skyrim
                         transl: StringBinaryTranslation.Instance.Parse,
                         skipMarker: false,
                         existing: item.Title);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AssociationType_FieldIndex.Title;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsFamily");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.IsFamily = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         byteLength: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AssociationType_FieldIndex.IsFamily;
                 }
                 default:

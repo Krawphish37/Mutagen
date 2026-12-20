@@ -1505,7 +1505,10 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.AIDT);
             hash.Add(item.MPCD);
             hash.Add(item.VNAM);
-            hash.Add(item.Conditions);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1847,79 +1850,105 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.CNAM:
                 {
                     if (lastParsed.ShortCircuit((int)CameraSceneShot_FieldIndex.CameraShot, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CameraShot");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CameraShot.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.CameraShot;
                 }
                 case RecordTypeInts.ALLA:
                 {
                     if (lastParsed.ShortCircuit((int)CameraSceneShot_FieldIndex.ALLA, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ALLA");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ALLA = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.ALLA;
                 }
                 case RecordTypeInts.REPL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "REPL");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.REPL.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.REPL;
                 }
                 case RecordTypeInts.HNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HNAM = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.VCLR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VCLR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VCLR = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.VCLR;
                 }
                 case RecordTypeInts.LVCR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LVCR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LVCR = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.LVCR;
                 }
                 case RecordTypeInts.BTXT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BTXT");
                     item.BTXT = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.BTXT;
                 }
                 case RecordTypeInts.ATXT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ATXT");
                     item.ATXT = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.ATXT;
                 }
                 case RecordTypeInts.VTXT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VTXT");
                     item.VTXT = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.VTXT;
                 }
                 case RecordTypeInts.AIDT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AIDT");
                     item.AIDT = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.AIDT;
                 }
                 case RecordTypeInts.MPCD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MPCD");
                     item.MPCD = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.MPCD;
                 }
                 case RecordTypeInts.VNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNAM");
                     item.VNAM = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.VNAM;
                 }
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Condition_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.XNAM: // End Marker

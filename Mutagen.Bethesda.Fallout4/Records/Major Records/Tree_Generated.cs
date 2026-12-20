@@ -271,6 +271,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -298,6 +300,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1507,28 +1511,30 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        ObjectBounds = 8,
-        Model = 9,
-        Ingredient = 10,
-        HarvestSound = 11,
-        Production = 12,
-        Name = 13,
-        TrunkFlexibility = 14,
-        BranchFlexibility = 15,
-        TrunkAmplitude = 16,
-        FrontAmplitude = 17,
-        BackAmplitude = 18,
-        SideAmplitude = 19,
-        FrontFrequency = 20,
-        BackFrequency = 21,
-        SideFrequency = 22,
-        LeafFlexibility = 23,
-        LeafAmplitude = 24,
-        LeafFrequency = 25,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        ObjectBounds = 10,
+        Model = 11,
+        Ingredient = 12,
+        HarvestSound = 13,
+        Production = 14,
+        Name = 15,
+        TrunkFlexibility = 16,
+        BranchFlexibility = 17,
+        TrunkAmplitude = 18,
+        FrontAmplitude = 19,
+        BackAmplitude = 20,
+        SideAmplitude = 21,
+        FrontFrequency = 22,
+        BackFrequency = 23,
+        SideFrequency = 24,
+        LeafFlexibility = 25,
+        LeafAmplitude = 26,
+        LeafFrequency = 27,
     }
     #endregion
 
@@ -1541,7 +1547,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 19;
 
-        public const ushort FieldCount = 26;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(Tree.Mask<>);
 
@@ -1937,6 +1943,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Tree_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (Tree_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Tree_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Tree_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Tree_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1959,6 +1969,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Tree_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Tree_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Tree_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Tree_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2785,14 +2799,18 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Fallout4.VirtualMachineAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Tree_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Fallout4.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Tree_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.MODL:
@@ -2800,30 +2818,39 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.MODT:
                 case RecordTypeInts.MODS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                     item.Model = Mutagen.Bethesda.Fallout4.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Tree_FieldIndex.Model;
                 }
                 case RecordTypeInts.PFIG:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Ingredient");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Ingredient.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Tree_FieldIndex.Ingredient;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HarvestSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HarvestSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Tree_FieldIndex.HarvestSound;
                 }
                 case RecordTypeInts.PFPC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Production");
                     item.Production = Mutagen.Bethesda.Fallout4.SeasonalIngredientProduction.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Tree_FieldIndex.Production;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -2831,6 +2858,7 @@ namespace Mutagen.Bethesda.Fallout4
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Tree_FieldIndex.Name;
                 }
                 case RecordTypeInts.CNAM:
@@ -2838,29 +2866,53 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TrunkFlexibility");
                     item.TrunkFlexibility = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BranchFlexibility");
                     item.BranchFlexibility = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TrunkAmplitude");
                     item.TrunkAmplitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FrontAmplitude");
                     item.FrontAmplitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackAmplitude");
                     item.BackAmplitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SideAmplitude");
                     item.SideAmplitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FrontFrequency");
                     item.FrontFrequency = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackFrequency");
                     item.BackFrequency = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SideFrequency");
                     item.SideFrequency = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeafFlexibility");
                     item.LeafFlexibility = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeafAmplitude");
                     item.LeafAmplitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeafFrequency");
                     item.LeafFrequency = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Tree_FieldIndex.LeafFrequency;
                 }
                 case RecordTypeInts.XXXX:
@@ -2968,62 +3020,62 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _CNAMLocation;
         #region TrunkFlexibility
         private int _TrunkFlexibilityLocation => _CNAMLocation!.Value.Min;
-        private bool _TrunkFlexibility_IsSet => _CNAMLocation.HasValue;
+        private bool _TrunkFlexibility_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _TrunkFlexibilityLocation + 1 >= 4;
         public Single TrunkFlexibility => _TrunkFlexibility_IsSet ? _recordData.Slice(_TrunkFlexibilityLocation, 4).Float() : default(Single);
         #endregion
         #region BranchFlexibility
         private int _BranchFlexibilityLocation => _CNAMLocation!.Value.Min + 0x4;
-        private bool _BranchFlexibility_IsSet => _CNAMLocation.HasValue;
+        private bool _BranchFlexibility_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _BranchFlexibilityLocation + 1 >= 4;
         public Single BranchFlexibility => _BranchFlexibility_IsSet ? _recordData.Slice(_BranchFlexibilityLocation, 4).Float() : default(Single);
         #endregion
         #region TrunkAmplitude
         private int _TrunkAmplitudeLocation => _CNAMLocation!.Value.Min + 0x8;
-        private bool _TrunkAmplitude_IsSet => _CNAMLocation.HasValue;
+        private bool _TrunkAmplitude_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _TrunkAmplitudeLocation + 1 >= 4;
         public Single TrunkAmplitude => _TrunkAmplitude_IsSet ? _recordData.Slice(_TrunkAmplitudeLocation, 4).Float() : default(Single);
         #endregion
         #region FrontAmplitude
         private int _FrontAmplitudeLocation => _CNAMLocation!.Value.Min + 0xC;
-        private bool _FrontAmplitude_IsSet => _CNAMLocation.HasValue;
+        private bool _FrontAmplitude_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _FrontAmplitudeLocation + 1 >= 4;
         public Single FrontAmplitude => _FrontAmplitude_IsSet ? _recordData.Slice(_FrontAmplitudeLocation, 4).Float() : default(Single);
         #endregion
         #region BackAmplitude
         private int _BackAmplitudeLocation => _CNAMLocation!.Value.Min + 0x10;
-        private bool _BackAmplitude_IsSet => _CNAMLocation.HasValue;
+        private bool _BackAmplitude_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _BackAmplitudeLocation + 1 >= 4;
         public Single BackAmplitude => _BackAmplitude_IsSet ? _recordData.Slice(_BackAmplitudeLocation, 4).Float() : default(Single);
         #endregion
         #region SideAmplitude
         private int _SideAmplitudeLocation => _CNAMLocation!.Value.Min + 0x14;
-        private bool _SideAmplitude_IsSet => _CNAMLocation.HasValue;
+        private bool _SideAmplitude_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _SideAmplitudeLocation + 1 >= 4;
         public Single SideAmplitude => _SideAmplitude_IsSet ? _recordData.Slice(_SideAmplitudeLocation, 4).Float() : default(Single);
         #endregion
         #region FrontFrequency
         private int _FrontFrequencyLocation => _CNAMLocation!.Value.Min + 0x18;
-        private bool _FrontFrequency_IsSet => _CNAMLocation.HasValue;
+        private bool _FrontFrequency_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _FrontFrequencyLocation + 1 >= 4;
         public Single FrontFrequency => _FrontFrequency_IsSet ? _recordData.Slice(_FrontFrequencyLocation, 4).Float() : default(Single);
         #endregion
         #region BackFrequency
         private int _BackFrequencyLocation => _CNAMLocation!.Value.Min + 0x1C;
-        private bool _BackFrequency_IsSet => _CNAMLocation.HasValue;
+        private bool _BackFrequency_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _BackFrequencyLocation + 1 >= 4;
         public Single BackFrequency => _BackFrequency_IsSet ? _recordData.Slice(_BackFrequencyLocation, 4).Float() : default(Single);
         #endregion
         #region SideFrequency
         private int _SideFrequencyLocation => _CNAMLocation!.Value.Min + 0x20;
-        private bool _SideFrequency_IsSet => _CNAMLocation.HasValue;
+        private bool _SideFrequency_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _SideFrequencyLocation + 1 >= 4;
         public Single SideFrequency => _SideFrequency_IsSet ? _recordData.Slice(_SideFrequencyLocation, 4).Float() : default(Single);
         #endregion
         #region LeafFlexibility
         private int _LeafFlexibilityLocation => _CNAMLocation!.Value.Min + 0x24;
-        private bool _LeafFlexibility_IsSet => _CNAMLocation.HasValue;
+        private bool _LeafFlexibility_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _LeafFlexibilityLocation + 1 >= 4;
         public Single LeafFlexibility => _LeafFlexibility_IsSet ? _recordData.Slice(_LeafFlexibilityLocation, 4).Float() : default(Single);
         #endregion
         #region LeafAmplitude
         private int _LeafAmplitudeLocation => _CNAMLocation!.Value.Min + 0x28;
-        private bool _LeafAmplitude_IsSet => _CNAMLocation.HasValue;
+        private bool _LeafAmplitude_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _LeafAmplitudeLocation + 1 >= 4;
         public Single LeafAmplitude => _LeafAmplitude_IsSet ? _recordData.Slice(_LeafAmplitudeLocation, 4).Float() : default(Single);
         #endregion
         #region LeafFrequency
         private int _LeafFrequencyLocation => _CNAMLocation!.Value.Min + 0x2C;
-        private bool _LeafFrequency_IsSet => _CNAMLocation.HasValue;
+        private bool _LeafFrequency_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _LeafFrequencyLocation + 1 >= 4;
         public Single LeafFrequency => _LeafFrequency_IsSet ? _recordData.Slice(_LeafFrequencyLocation, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(

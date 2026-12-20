@@ -883,6 +883,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -982,6 +984,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -4469,8 +4473,8 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Keywords, null));
                 ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
                 ret.Add((AttachParentSlots, null));
-                ret.Add((Height != null || DefaultOn, null));
-                ret.Add((DefaultWeight != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystal(Height, DefaultOn));
+                ret.Add(GenderedItem.GetCrystalMask(DefaultWeight, DefaultOn, m => m.OnOverall));
                 ret.Add((Flags, null));
                 ret.Add((AccelerationRate, null));
                 ret.Add((DecelerationRate, null));
@@ -4508,18 +4512,18 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((ExplodableSubsegmentExplosion, null));
                 ret.Add((OrientationLimitsPitch, null));
                 ret.Add((OrientationLimitsRoll, null));
-                ret.Add((SkeletalModel != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystalMask(SkeletalModel, DefaultOn, m => m.OnOverall));
                 ret.Add((MovementTypeNames, null));
-                ret.Add((Voices != null || DefaultOn, null));
-                ret.Add((DefaultHairColors != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystal(Voices, DefaultOn));
+                ret.Add(GenderedItem.GetCrystal(DefaultHairColors, DefaultOn));
                 ret.Add((NumberOfTintsInList, null));
                 ret.Add((FacegenMainClamp, null));
                 ret.Add((FacegenFaceClamp, null));
                 ret.Add((AttackRace, null));
                 ret.Add((Attacks == null ? DefaultOn : !Attacks.GetCrystal().CopyNothing, Attacks?.GetCrystal()));
-                ret.Add((BodyData != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystalMask(BodyData, DefaultOn, m => m.OnOverall));
                 ret.Add((BodyPartData, null));
-                ret.Add((BehaviorGraph != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystalMask(BehaviorGraph, DefaultOn, m => m.OnOverall));
                 ret.Add((ImpactMaterialType, null));
                 ret.Add((ImpactDataSet, null));
                 ret.Add((DispemberBloodArt, null));
@@ -4537,7 +4541,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((BaseMovementDefaultSwim, null));
                 ret.Add((BaseMovementDefaultFly, null));
                 ret.Add((BaseMovementDefaultSneak, null));
-                ret.Add((HeadData != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystalMask(HeadData, DefaultOn, m => m.OnOverall));
                 ret.Add((MorphRace, null));
                 ret.Add((ArmorRace, null));
                 ret.Add((SubgraphTemplateRace, null));
@@ -4550,7 +4554,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((HairColorLookupTexture, null));
                 ret.Add((HairColorExtendedLookupTexture, null));
                 ret.Add((DialogueQuest, null));
-                ret.Add((BoneData != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystal(BoneData, DefaultOn));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -5115,100 +5119,102 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        AnimationSound = 7,
-        Name = 8,
-        Description = 9,
-        ActorEffect = 10,
-        Skin = 11,
-        BipedBodyTemplate = 12,
-        Keywords = 13,
-        Properties = 14,
-        AttachParentSlots = 15,
-        Height = 16,
-        DefaultWeight = 17,
-        Flags = 18,
-        AccelerationRate = 19,
-        DecelerationRate = 20,
-        Size = 21,
-        Unknown = 22,
-        InjuredHealthPercent = 23,
-        ShieldBipedObject = 24,
-        BeardBipedObject = 25,
-        BodyBipedObject = 26,
-        AimAngleTolerance = 27,
-        FlightRadius = 28,
-        AngularAccelerationRate = 29,
-        AngularTolerance = 30,
-        Unknown2 = 31,
-        PipboyBipedObject = 32,
-        XPValue = 33,
-        SeverableDebrisScale = 34,
-        SeverableDebrisCount = 35,
-        SeverableDecalCount = 36,
-        ExplodableDebrisScale = 37,
-        ExplodableDebrisCount = 38,
-        ExplodableDecalCount = 39,
-        SeverableExplosion = 40,
-        SeverableDebris = 41,
-        SeverableImpactDataSet = 42,
-        ExplodableExplosion = 43,
-        ExplodableDebris = 44,
-        ExplodableImpactDataSet = 45,
-        OnCrippleDebrisScale = 46,
-        OnCrippleDebrisCount = 47,
-        OnCrippleDecalCount = 48,
-        OnCrippleExplosion = 49,
-        OnCrippleDebris = 50,
-        OnCrippleImpactDataSet = 51,
-        ExplodableSubsegmentExplosion = 52,
-        OrientationLimitsPitch = 53,
-        OrientationLimitsRoll = 54,
-        SkeletalModel = 55,
-        MovementTypeNames = 56,
-        Voices = 57,
-        DefaultHairColors = 58,
-        NumberOfTintsInList = 59,
-        FacegenMainClamp = 60,
-        FacegenFaceClamp = 61,
-        AttackRace = 62,
-        Attacks = 63,
-        BodyData = 64,
-        BodyPartData = 65,
-        BehaviorGraph = 66,
-        ImpactMaterialType = 67,
-        ImpactDataSet = 68,
-        DispemberBloodArt = 69,
-        MeatCapTextureSet = 70,
-        CollarTextureSet = 71,
-        SoundOpenCorpse = 72,
-        SoundCloseCorpse = 73,
-        BipedObjects = 74,
-        MovementDataOverrides = 75,
-        EquipmentFlags = 76,
-        EquipmentSlots = 77,
-        UnarmedWeapon = 78,
-        FaceFxPhonemes = 79,
-        BaseMovementDefault = 80,
-        BaseMovementDefaultSwim = 81,
-        BaseMovementDefaultFly = 82,
-        BaseMovementDefaultSneak = 83,
-        HeadData = 84,
-        MorphRace = 85,
-        ArmorRace = 86,
-        SubgraphTemplateRace = 87,
-        SubgraphAdditiveRace = 88,
-        Subgraphs = 89,
-        IdleChatterTimeMin = 90,
-        IdleChatterTimeMax = 91,
-        MorphValues = 92,
-        MorphValuesLastIndex = 93,
-        HairColorLookupTexture = 94,
-        HairColorExtendedLookupTexture = 95,
-        DialogueQuest = 96,
-        BoneData = 97,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        AnimationSound = 9,
+        Name = 10,
+        Description = 11,
+        ActorEffect = 12,
+        Skin = 13,
+        BipedBodyTemplate = 14,
+        Keywords = 15,
+        Properties = 16,
+        AttachParentSlots = 17,
+        Height = 18,
+        DefaultWeight = 19,
+        Flags = 20,
+        AccelerationRate = 21,
+        DecelerationRate = 22,
+        Size = 23,
+        Unknown = 24,
+        InjuredHealthPercent = 25,
+        ShieldBipedObject = 26,
+        BeardBipedObject = 27,
+        BodyBipedObject = 28,
+        AimAngleTolerance = 29,
+        FlightRadius = 30,
+        AngularAccelerationRate = 31,
+        AngularTolerance = 32,
+        Unknown2 = 33,
+        PipboyBipedObject = 34,
+        XPValue = 35,
+        SeverableDebrisScale = 36,
+        SeverableDebrisCount = 37,
+        SeverableDecalCount = 38,
+        ExplodableDebrisScale = 39,
+        ExplodableDebrisCount = 40,
+        ExplodableDecalCount = 41,
+        SeverableExplosion = 42,
+        SeverableDebris = 43,
+        SeverableImpactDataSet = 44,
+        ExplodableExplosion = 45,
+        ExplodableDebris = 46,
+        ExplodableImpactDataSet = 47,
+        OnCrippleDebrisScale = 48,
+        OnCrippleDebrisCount = 49,
+        OnCrippleDecalCount = 50,
+        OnCrippleExplosion = 51,
+        OnCrippleDebris = 52,
+        OnCrippleImpactDataSet = 53,
+        ExplodableSubsegmentExplosion = 54,
+        OrientationLimitsPitch = 55,
+        OrientationLimitsRoll = 56,
+        SkeletalModel = 57,
+        MovementTypeNames = 58,
+        Voices = 59,
+        DefaultHairColors = 60,
+        NumberOfTintsInList = 61,
+        FacegenMainClamp = 62,
+        FacegenFaceClamp = 63,
+        AttackRace = 64,
+        Attacks = 65,
+        BodyData = 66,
+        BodyPartData = 67,
+        BehaviorGraph = 68,
+        ImpactMaterialType = 69,
+        ImpactDataSet = 70,
+        DispemberBloodArt = 71,
+        MeatCapTextureSet = 72,
+        CollarTextureSet = 73,
+        SoundOpenCorpse = 74,
+        SoundCloseCorpse = 75,
+        BipedObjects = 76,
+        MovementDataOverrides = 77,
+        EquipmentFlags = 78,
+        EquipmentSlots = 79,
+        UnarmedWeapon = 80,
+        FaceFxPhonemes = 81,
+        BaseMovementDefault = 82,
+        BaseMovementDefaultSwim = 83,
+        BaseMovementDefaultFly = 84,
+        BaseMovementDefaultSneak = 85,
+        HeadData = 86,
+        MorphRace = 87,
+        ArmorRace = 88,
+        SubgraphTemplateRace = 89,
+        SubgraphAdditiveRace = 90,
+        Subgraphs = 91,
+        IdleChatterTimeMin = 92,
+        IdleChatterTimeMax = 93,
+        MorphValues = 94,
+        MorphValuesLastIndex = 95,
+        HairColorLookupTexture = 96,
+        HairColorExtendedLookupTexture = 97,
+        DialogueQuest = 98,
+        BoneData = 99,
     }
     #endregion
 
@@ -5221,7 +5227,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 91;
 
-        public const ushort FieldCount = 98;
+        public const ushort FieldCount = 100;
 
         public static readonly Type MaskType = typeof(Race.Mask<>);
 
@@ -5611,8 +5617,8 @@ namespace Mutagen.Bethesda.Fallout4
             obj.Subgraphs.ForEach(x => x.RemapAssetLinks(mapping, queryCategories, linkCache));
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.HairColorLookupTexture?.Relink(mapping);
-                obj.HairColorExtendedLookupTexture?.Relink(mapping);
+                obj.HairColorLookupTexture = obj.HairColorLookupTexture?.RelinkToNew(mapping);
+                obj.HairColorExtendedLookupTexture = obj.HairColorExtendedLookupTexture?.RelinkToNew(mapping);
             }
         }
         
@@ -6395,6 +6401,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Race_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (Race_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Race_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Race_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Race_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -6417,6 +6427,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Race_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Race_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Race_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Race_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -6705,7 +6719,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BipedObjects) ?? true))
             {
-                if (!lhs.BipedObjects.SequenceEqualNullable(rhs.BipedObjects)) return false;
+                if (!lhs.BipedObjects.DictEqualsNullable(rhs.BipedObjects)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MovementDataOverrides) ?? true))
             {
@@ -6837,22 +6851,46 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(Nameitem);
             }
             hash.Add(item.Description);
-            hash.Add(item.ActorEffect);
+            if (item.ActorEffect is {} ActorEffectitem)
+            {
+                foreach (var subItem in ActorEffectitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.Skin);
             if (item.BipedBodyTemplate is {} BipedBodyTemplateitem)
             {
                 hash.Add(BipedBodyTemplateitem);
             }
-            hash.Add(item.Keywords);
-            hash.Add(item.Properties);
-            hash.Add(item.AttachParentSlots);
+            if (item.Keywords is {} Keywordsitem)
+            {
+                foreach (var subItem in Keywordsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Properties is {} Propertiesitem)
+            {
+                foreach (var subItem in Propertiesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.AttachParentSlots is {} AttachParentSlotsitem)
+            {
+                foreach (var subItem in AttachParentSlotsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(HashCode.Combine(item.Height.Male, item.Height.Female));
             hash.Add(HashCode.Combine(item.DefaultWeight.Male, item.DefaultWeight.Female));
             hash.Add(item.Flags);
             hash.Add(item.AccelerationRate);
             hash.Add(item.DecelerationRate);
             hash.Add(item.Size);
-            hash.Add(item.Unknown);
+            hash.AddBytes(item.Unknown);
             hash.Add(item.InjuredHealthPercent);
             hash.Add(item.ShieldBipedObject);
             hash.Add(item.BeardBipedObject);
@@ -6861,7 +6899,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.FlightRadius);
             hash.Add(item.AngularAccelerationRate);
             hash.Add(item.AngularTolerance);
-            hash.Add(item.Unknown2);
+            hash.AddBytes(item.Unknown2);
             hash.Add(item.PipboyBipedObject);
             hash.Add(item.XPValue);
             hash.Add(item.SeverableDebrisScale);
@@ -6889,7 +6927,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 hash.Add(HashCode.Combine(SkeletalModelitem.Male, SkeletalModelitem.Female));
             }
-            hash.Add(item.MovementTypeNames);
+            foreach (var subItem in item.MovementTypeNames)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(HashCode.Combine(item.Voices.Male, item.Voices.Female));
             if (item.DefaultHairColors is {} DefaultHairColorsitem)
             {
@@ -6902,7 +6943,10 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.FacegenMainClamp);
             hash.Add(item.FacegenFaceClamp);
             hash.Add(item.AttackRace);
-            hash.Add(item.Attacks);
+            foreach (var subItem in item.Attacks)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(HashCode.Combine(item.BodyData.Male, item.BodyData.Female));
             hash.Add(item.BodyPartData);
             hash.Add(HashCode.Combine(item.BehaviorGraph.Male, item.BehaviorGraph.Female));
@@ -6913,13 +6957,27 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.CollarTextureSet);
             hash.Add(item.SoundOpenCorpse);
             hash.Add(item.SoundCloseCorpse);
-            hash.Add(item.BipedObjects);
-            hash.Add(item.MovementDataOverrides);
+            if (item.BipedObjects is {} BipedObjectsitem)
+            {
+                var BipedObjectsHash = 0;
+                foreach (var subItem in BipedObjectsitem)
+                {
+                    BipedObjectsHash += HashCode.Combine(subItem.Key, subItem.Value);
+                }
+                hash.Add(BipedObjectsHash);
+            }
+            foreach (var subItem in item.MovementDataOverrides)
+            {
+                hash.Add(subItem);
+            }
             if (item.EquipmentFlags is {} EquipmentFlagsitem)
             {
                 hash.Add(EquipmentFlagsitem);
             }
-            hash.Add(item.EquipmentSlots);
+            foreach (var subItem in item.EquipmentSlots)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.UnarmedWeapon);
             hash.Add(item.FaceFxPhonemes);
             hash.Add(item.BaseMovementDefault);
@@ -6934,7 +6992,10 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.ArmorRace);
             hash.Add(item.SubgraphTemplateRace);
             hash.Add(item.SubgraphAdditiveRace);
-            hash.Add(item.Subgraphs);
+            foreach (var subItem in item.Subgraphs)
+            {
+                hash.Add(subItem);
+            }
             if (item.IdleChatterTimeMin is {} IdleChatterTimeMinitem)
             {
                 hash.Add(IdleChatterTimeMinitem);
@@ -6943,7 +7004,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 hash.Add(IdleChatterTimeMaxitem);
             }
-            hash.Add(item.MorphValues);
+            foreach (var subItem in item.MorphValues)
+            {
+                hash.Add(subItem);
+            }
             if (item.MorphValuesLastIndex is {} MorphValuesLastIndexitem)
             {
                 hash.Add(MorphValuesLastIndexitem);
@@ -7459,16 +7523,32 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            item.Height = new GenderedItem<Single>(
-                male: rhs.Height.Male,
-                female: rhs.Height.Female);
-            item.DefaultWeight = new GenderedItem<RaceWeight>(
-                male: rhs.DefaultWeight.Male.DeepCopy(
-                    errorMask: errorMask,
-                    default(TranslationCrystal)),
-                female: rhs.DefaultWeight.Female.DeepCopy(
-                    errorMask: errorMask,
-                    default(TranslationCrystal)));
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Height) ?? true))
+            {
+                var HeightCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.Height);
+                item.Height = new GenderedItem<Single>(
+                    male: (HeightCrystal?.GetShouldTranslate(0) ?? true)
+                        ? rhs.Height.Male
+                        : item.Height.Male,
+                    female: (HeightCrystal?.GetShouldTranslate(1) ?? true)
+                        ? rhs.Height.Female
+                        : item.Height.Female);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultWeight) ?? true))
+            {
+                var DefaultWeightCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.DefaultWeight);
+                item.DefaultWeight = new GenderedItem<RaceWeight>(
+                    male: (DefaultWeightCrystal?.GetShouldTranslate(0) ?? true)
+                        ? rhs.DefaultWeight.Male.DeepCopy(
+                            errorMask: errorMask,
+                            DefaultWeightCrystal?.GetSubCrystal(0))
+                        : item.DefaultWeight.Male,
+                    female: (DefaultWeightCrystal?.GetShouldTranslate(1) ?? true)
+                        ? rhs.DefaultWeight.Female.DeepCopy(
+                            errorMask: errorMask,
+                            DefaultWeightCrystal?.GetSubCrystal(1))
+                        : item.DefaultWeight.Female);
+            }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
@@ -7617,19 +7697,27 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.OrientationLimitsRoll = rhs.OrientationLimitsRoll;
             }
-            if (rhs.SkeletalModel is not {} rhsSkeletalModelitem)
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.SkeletalModel) ?? true))
             {
-                item.SkeletalModel = null;
-            }
-            else
-            {
-                item.SkeletalModel = new GenderedItem<SimpleModel?>(
-                    male: rhsSkeletalModelitem.Male?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsSkeletalModelitem.Female?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
+                var SkeletalModelCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.SkeletalModel);
+                if (rhs.SkeletalModel is not {} rhsSkeletalModelitem)
+                {
+                    item.SkeletalModel = null;
+                }
+                else
+                {
+                    item.SkeletalModel = new GenderedItem<SimpleModel?>(
+                        male: (SkeletalModelCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsSkeletalModelitem.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                SkeletalModelCrystal?.GetSubCrystal(0))
+                            : item.SkeletalModel?.Male,
+                        female: (SkeletalModelCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsSkeletalModelitem.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                SkeletalModelCrystal?.GetSubCrystal(1))
+                            : item.SkeletalModel?.Female);
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.MovementTypeNames) ?? true))
             {
@@ -7648,18 +7736,34 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            item.Voices = new GenderedItem<IFormLinkGetter<IVoiceTypeGetter>>(
-                male: new FormLink<IVoiceTypeGetter>(rhs.Voices.Male.FormKey),
-                female: new FormLink<IVoiceTypeGetter>(rhs.Voices.Female.FormKey));
-            if (rhs.DefaultHairColors is not {} rhsDefaultHairColorsitem)
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Voices) ?? true))
             {
-                item.DefaultHairColors = null;
+                var VoicesCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.Voices);
+                item.Voices = new GenderedItem<IFormLinkGetter<IVoiceTypeGetter>>(
+                    male: (VoicesCrystal?.GetShouldTranslate(0) ?? true)
+                        ? new FormLink<IVoiceTypeGetter>(rhs.Voices.Male.FormKey)
+                        : item.Voices.Male,
+                    female: (VoicesCrystal?.GetShouldTranslate(1) ?? true)
+                        ? new FormLink<IVoiceTypeGetter>(rhs.Voices.Female.FormKey)
+                        : item.Voices.Female);
             }
-            else
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHairColors) ?? true))
             {
-                item.DefaultHairColors = new GenderedItem<IFormLinkGetter<IColorRecordGetter>>(
-                    male: new FormLink<IColorRecordGetter>(rhsDefaultHairColorsitem.Male.FormKey),
-                    female: new FormLink<IColorRecordGetter>(rhsDefaultHairColorsitem.Female.FormKey));
+                var DefaultHairColorsCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHairColors);
+                if (rhs.DefaultHairColors is not {} rhsDefaultHairColorsitem)
+                {
+                    item.DefaultHairColors = null;
+                }
+                else
+                {
+                    item.DefaultHairColors = new GenderedItem<IFormLinkGetter<IColorRecordGetter>>(
+                        male: (DefaultHairColorsCrystal?.GetShouldTranslate(0) ?? true)
+                            ? new FormLink<IColorRecordGetter>(rhsDefaultHairColorsitem.Male.FormKey)
+                            : (item.DefaultHairColors?.Male ?? FormLink<IColorRecordGetter>.Null),
+                        female: (DefaultHairColorsCrystal?.GetShouldTranslate(1) ?? true)
+                            ? new FormLink<IColorRecordGetter>(rhsDefaultHairColorsitem.Female.FormKey)
+                            : (item.DefaultHairColors?.Female ?? FormLink<IColorRecordGetter>.Null));
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.NumberOfTintsInList) ?? true))
             {
@@ -7701,24 +7805,40 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            item.BodyData = new GenderedItem<BodyData?>(
-                male: rhs.BodyData.Male?.DeepCopy(
-                    errorMask: errorMask,
-                    default(TranslationCrystal)),
-                female: rhs.BodyData.Female?.DeepCopy(
-                    errorMask: errorMask,
-                    default(TranslationCrystal)));
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BodyData) ?? true))
+            {
+                var BodyDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.BodyData);
+                item.BodyData = new GenderedItem<BodyData?>(
+                    male: (BodyDataCrystal?.GetShouldTranslate(0) ?? true)
+                        ? rhs.BodyData.Male?.DeepCopy(
+                            errorMask: errorMask,
+                            BodyDataCrystal?.GetSubCrystal(0))
+                        : item.BodyData.Male,
+                    female: (BodyDataCrystal?.GetShouldTranslate(1) ?? true)
+                        ? rhs.BodyData.Female?.DeepCopy(
+                            errorMask: errorMask,
+                            BodyDataCrystal?.GetSubCrystal(1))
+                        : item.BodyData.Female);
+            }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BodyPartData) ?? true))
             {
                 item.BodyPartData.SetTo(rhs.BodyPartData.FormKeyNullable);
             }
-            item.BehaviorGraph = new GenderedItem<Model?>(
-                male: rhs.BehaviorGraph.Male?.DeepCopy(
-                    errorMask: errorMask,
-                    default(TranslationCrystal)),
-                female: rhs.BehaviorGraph.Female?.DeepCopy(
-                    errorMask: errorMask,
-                    default(TranslationCrystal)));
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BehaviorGraph) ?? true))
+            {
+                var BehaviorGraphCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.BehaviorGraph);
+                item.BehaviorGraph = new GenderedItem<Model?>(
+                    male: (BehaviorGraphCrystal?.GetShouldTranslate(0) ?? true)
+                        ? rhs.BehaviorGraph.Male?.DeepCopy(
+                            errorMask: errorMask,
+                            BehaviorGraphCrystal?.GetSubCrystal(0))
+                        : item.BehaviorGraph.Male,
+                    female: (BehaviorGraphCrystal?.GetShouldTranslate(1) ?? true)
+                        ? rhs.BehaviorGraph.Female?.DeepCopy(
+                            errorMask: errorMask,
+                            BehaviorGraphCrystal?.GetSubCrystal(1))
+                        : item.BehaviorGraph.Female);
+            }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.ImpactMaterialType) ?? true))
             {
                 item.ImpactMaterialType.SetTo(rhs.ImpactMaterialType.FormKeyNullable);
@@ -7853,19 +7973,27 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.BaseMovementDefaultSneak.SetTo(rhs.BaseMovementDefaultSneak.FormKeyNullable);
             }
-            if (rhs.HeadData is not {} rhsHeadDataitem)
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.HeadData) ?? true))
             {
-                item.HeadData = null;
-            }
-            else
-            {
-                item.HeadData = new GenderedItem<HeadData?>(
-                    male: rhsHeadDataitem.Male?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsHeadDataitem.Female?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
+                var HeadDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.HeadData);
+                if (rhs.HeadData is not {} rhsHeadDataitem)
+                {
+                    item.HeadData = null;
+                }
+                else
+                {
+                    item.HeadData = new GenderedItem<HeadData?>(
+                        male: (HeadDataCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsHeadDataitem.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                HeadDataCrystal?.GetSubCrystal(0))
+                            : item.HeadData?.Male,
+                        female: (HeadDataCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsHeadDataitem.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                HeadDataCrystal?.GetSubCrystal(1))
+                            : item.HeadData?.Female);
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.MorphRace) ?? true))
             {
@@ -7949,9 +8077,17 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.DialogueQuest.SetTo(rhs.DialogueQuest.FormKeyNullable);
             }
-            item.BoneData = new GenderedItem<ExtendedList<Bone>?>(
-                male: rhs.BoneData.Male?.Select(x => x.DeepCopy()).ToExtendedList<Bone>(),
-                female: rhs.BoneData.Female?.Select(x => x.DeepCopy()).ToExtendedList<Bone>());
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BoneData) ?? true))
+            {
+                var BoneDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.BoneData);
+                item.BoneData = new GenderedItem<ExtendedList<Bone>?>(
+                    male: (BoneDataCrystal?.GetShouldTranslate(0) ?? true)
+                        ? rhs.BoneData.Male?.Select(x => x.DeepCopy()).ToExtendedList<Bone>()
+                        : item.BoneData.Male,
+                    female: (BoneDataCrystal?.GetShouldTranslate(1) ?? true)
+                        ? rhs.BoneData.Female?.Select(x => x.DeepCopy()).ToExtendedList<Bone>()
+                        : item.BoneData.Female);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,
@@ -8822,9 +8958,11 @@ namespace Mutagen.Bethesda.Fallout4
             Fallout4MajorRecordBinaryCreateTranslation.FillBinaryStructs(
                 item: item,
                 frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ExtraNAM2");
             RaceBinaryCreateTranslation.FillBinaryExtraNAM2Custom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
         public static ParseResult FillBinaryRecordTypes(
@@ -8841,12 +8979,15 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.STCP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AnimationSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AnimationSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.AnimationSound;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -8854,10 +8995,12 @@ namespace Mutagen.Bethesda.Fallout4
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Name;
                 }
                 case RecordTypeInts.DESC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Description");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Description = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -8865,11 +9008,13 @@ namespace Mutagen.Bethesda.Fallout4
                         source: StringsSource.DL,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Description;
                 }
                 case RecordTypeInts.SPLO:
                 case RecordTypeInts.SPCT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ActorEffect");
                     item.ActorEffect = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISpellRecordGetter>>.Instance.ParsePerItem(
                             reader: frame,
@@ -8878,22 +9023,28 @@ namespace Mutagen.Bethesda.Fallout4
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.SPLO),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<ISpellRecordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.ActorEffect;
                 }
                 case RecordTypeInts.WNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Skin");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Skin.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Skin;
                 }
                 case RecordTypeInts.BOD2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BipedBodyTemplate");
                     item.BipedBodyTemplate = Mutagen.Bethesda.Fallout4.BipedBodyTemplate.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.BipedBodyTemplate;
                 }
                 case RecordTypeInts.KSIZ:
                 case RecordTypeInts.KWDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Keywords");
                     item.Keywords = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame,
@@ -8902,26 +9053,31 @@ namespace Mutagen.Bethesda.Fallout4
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.KWDA),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Keywords;
                 }
                 case RecordTypeInts.PRPS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Properties");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Properties = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectProperty>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: ObjectProperty.TryCreateFromBinary)
                         .CastExtendedList<ObjectProperty>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Properties;
                 }
                 case RecordTypeInts.APPR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachParentSlots");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AttachParentSlots = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.AttachParentSlots;
                 }
                 case RecordTypeInts.DATA:
@@ -8929,138 +9085,219 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 8) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Height");
                     item.Height = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<Single>(
                         frame: frame,
                         transl: FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 24) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 109)) ValuePositionRecorder.Field(dataFrame, "DefaultWeight");
                     if (frame.MetaData.FormVersion!.Value >= 109)
                     {
                         item.DefaultWeight = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<RaceWeight>(
                             frame: frame,
                             transl: RaceWeight.TryCreateFromBinary);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 109)) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Flags");
                     RaceBinaryCreateTranslation.FillBinaryFlagsCustom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AccelerationRate");
                     item.AccelerationRate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DecelerationRate");
                     item.DecelerationRate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Size");
                     item.Size = EnumBinaryTranslation<Size, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(8));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InjuredHealthPercent");
                     item.InjuredHealthPercent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ShieldBipedObject");
                     item.ShieldBipedObject = EnumBinaryTranslation<BipedObject, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 124)) ValuePositionRecorder.Field(dataFrame, "BeardBipedObject");
                     if (frame.MetaData.FormVersion!.Value >= 124)
                     {
                         item.BeardBipedObject = EnumBinaryTranslation<BipedObject, MutagenFrame, MutagenWriter>.Instance.Parse(
                             reader: dataFrame,
                             length: 4);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 124)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BodyBipedObject");
                     item.BodyBipedObject = EnumBinaryTranslation<BipedObject, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AimAngleTolerance");
                     item.AimAngleTolerance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlightRadius");
                     item.FlightRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AngularAccelerationRate");
                     item.AngularAccelerationRate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AngularTolerance");
                     item.AngularTolerance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Flags2");
                     RaceBinaryCreateTranslation.FillBinaryFlags2Custom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
                     item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(36));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PipboyBipedObject");
                     item.PipboyBipedObject = EnumBinaryTranslation<BipedObject, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "XPValue");
                     item.XPValue = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SeverableDebrisScale");
                     item.SeverableDebrisScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SeverableDebrisCount");
                     item.SeverableDebrisCount = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SeverableDecalCount");
                     item.SeverableDecalCount = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ExplodableDebrisScale");
                     item.ExplodableDebrisScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ExplodableDebrisCount");
                     item.ExplodableDebrisCount = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ExplodableDecalCount");
                     item.ExplodableDecalCount = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SeverableExplosion");
                     item.SeverableExplosion.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SeverableDebris");
                     item.SeverableDebris.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SeverableImpactDataSet");
                     item.SeverableImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ExplodableExplosion");
                     item.ExplodableExplosion.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ExplodableDebris");
                     item.ExplodableDebris.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ExplodableImpactDataSet");
                     item.ExplodableImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.Field(dataFrame, "OnCrippleDebrisScale");
                     if (frame.MetaData.FormVersion!.Value >= 96)
                     {
                         item.OnCrippleDebrisScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.Field(dataFrame, "OnCrippleDebrisCount");
                     if (frame.MetaData.FormVersion!.Value >= 96)
                     {
                         item.OnCrippleDebrisCount = dataFrame.ReadUInt8();
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.Field(dataFrame, "OnCrippleDecalCount");
                     if (frame.MetaData.FormVersion!.Value >= 96)
                     {
                         item.OnCrippleDecalCount = dataFrame.ReadUInt8();
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.Field(dataFrame, "OnCrippleExplosion");
                     if (frame.MetaData.FormVersion!.Value >= 96)
                     {
                         item.OnCrippleExplosion.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.Field(dataFrame, "OnCrippleDebris");
                     if (frame.MetaData.FormVersion!.Value >= 96)
                     {
                         item.OnCrippleDebris.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.Field(dataFrame, "OnCrippleImpactDataSet");
                     if (frame.MetaData.FormVersion!.Value >= 96)
                     {
                         item.OnCrippleImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 118)) ValuePositionRecorder.Field(dataFrame, "ExplodableSubsegmentExplosion");
                     if (frame.MetaData.FormVersion!.Value >= 118)
                     {
                         item.ExplodableSubsegmentExplosion.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 118)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 98)) ValuePositionRecorder.Field(dataFrame, "OrientationLimitsPitch");
                     if (frame.MetaData.FormVersion!.Value >= 98)
                     {
                         item.OrientationLimitsPitch = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 98)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 98)) ValuePositionRecorder.Field(dataFrame, "OrientationLimitsRoll");
                     if (frame.MetaData.FormVersion!.Value >= 98)
                     {
                         item.OrientationLimitsRoll = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 98)) ValuePositionRecorder.End(dataFrame);
                     return (int)Race_FieldIndex.OrientationLimitsRoll;
                 }
                 case RecordTypeInts.MNAM:
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SkeletalModel");
                     item.SkeletalModel = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<SimpleModel>(
                         frame: frame,
                         maleMarker: RecordTypes.MNAM,
@@ -9068,10 +9305,12 @@ namespace Mutagen.Bethesda.Fallout4
                         translationParams: Race_Registration.SkeletalModelConverter,
                         transl: SimpleModel.TryCreateFromBinary,
                         existing: item.SkeletalModel);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.SkeletalModel;
                 }
                 case RecordTypeInts.MTNM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MovementTypeNames");
                     item.MovementTypeNames.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<String>.Instance.Parse(
                             reader: frame,
@@ -9084,46 +9323,59 @@ namespace Mutagen.Bethesda.Fallout4
                                     parseWhole: true,
                                     binaryType: StringBinaryType.Plain);
                             }));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.MovementTypeNames;
                 }
                 case RecordTypeInts.VTCK:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Voices");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Voices = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<IFormLinkGetter<IVoiceTypeGetter>>(
                         frame: frame,
                         transl: FormLinkBinaryTranslation.Instance.Parse);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Voices;
                 }
                 case RecordTypeInts.HCLF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DefaultHairColors");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DefaultHairColors = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<IFormLinkGetter<IColorRecordGetter>>(
                         frame: frame,
                         transl: FormLinkBinaryTranslation.Instance.Parse);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.DefaultHairColors;
                 }
                 case RecordTypeInts.TINL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NumberOfTintsInList");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.NumberOfTintsInList = frame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.NumberOfTintsInList;
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FacegenMainClamp");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FacegenMainClamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.FacegenMainClamp;
                 }
                 case RecordTypeInts.UNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FacegenFaceClamp");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FacegenFaceClamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.FacegenFaceClamp;
                 }
                 case RecordTypeInts.ATKR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AttackRace");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AttackRace.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.AttackRace;
                 }
                 case RecordTypeInts.ATKD:
@@ -9132,16 +9384,19 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.ATKS:
                 case RecordTypeInts.ATKT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Attacks");
                     item.Attacks.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Attack>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Attack_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Attack.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Attacks;
                 }
                 case RecordTypeInts.NAM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BodyData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength; // Skip marker
                     item.BodyData = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<BodyData>(
                         frame: frame,
@@ -9149,16 +9404,20 @@ namespace Mutagen.Bethesda.Fallout4
                         femaleMarker: RecordTypes.FNAM,
                         transl: BodyData.TryCreateFromBinary,
                         existing: item.BodyData);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.BodyData;
                 }
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BodyPartData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BodyPartData.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.BodyPartData;
                 }
                 case RecordTypeInts.NAM3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BehaviorGraph");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength; // Skip marker
                     item.BehaviorGraph = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<Model>(
                         frame: frame,
@@ -9166,134 +9425,172 @@ namespace Mutagen.Bethesda.Fallout4
                         femaleMarker: RecordTypes.FNAM,
                         transl: Model.TryCreateFromBinary,
                         existing: item.BehaviorGraph);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.BehaviorGraph;
                 }
                 case RecordTypeInts.NAM4:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImpactMaterialType");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ImpactMaterialType.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.ImpactMaterialType;
                 }
                 case RecordTypeInts.NAM5:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImpactDataSet");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.ImpactDataSet;
                 }
                 case RecordTypeInts.NAM7:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DispemberBloodArt");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DispemberBloodArt.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.DispemberBloodArt;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MeatCapTextureSet");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MeatCapTextureSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.MeatCapTextureSet;
                 }
                 case RecordTypeInts.NAM2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CollarTextureSet");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CollarTextureSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.CollarTextureSet;
                 }
                 case RecordTypeInts.ONAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundOpenCorpse");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SoundOpenCorpse.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.SoundOpenCorpse;
                 }
                 case RecordTypeInts.LNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundCloseCorpse");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SoundCloseCorpse.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.SoundCloseCorpse;
                 }
                 case RecordTypeInts.NAME:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "BipedObjects");
                     RaceBinaryCreateTranslation.FillBinaryBipedObjectsCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.BipedObjects;
                 }
                 case RecordTypeInts.MTYP:
                 case RecordTypeInts.SPED:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MovementDataOverrides");
                     item.MovementDataOverrides.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<MovementDataOverride>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: MovementDataOverride_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: MovementDataOverride.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.MovementDataOverrides;
                 }
                 case RecordTypeInts.VNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EquipmentFlags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EquipmentFlags = EnumBinaryTranslation<EquipTypeFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.EquipmentFlags;
                 }
                 case RecordTypeInts.QNAM:
                 case RecordTypeInts.ZNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "EquipmentSlots");
                     item.EquipmentSlots.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<EquipmentSlot>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: EquipmentSlot_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: EquipmentSlot.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.EquipmentSlots;
                 }
                 case RecordTypeInts.UNWP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnarmedWeapon");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.UnarmedWeapon.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.UnarmedWeapon;
                 }
                 case RecordTypeInts.PHTN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "FaceFxPhonemesListingParsing");
                     return RaceBinaryCreateTranslation.FillBinaryFaceFxPhonemesListingParsingCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.PHWT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "FaceFxPhonemesRawParsing");
                     return RaceBinaryCreateTranslation.FillBinaryFaceFxPhonemesRawParsingCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.WKMV:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BaseMovementDefault");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BaseMovementDefault.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.BaseMovementDefault;
                 }
                 case RecordTypeInts.SWMV:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BaseMovementDefaultSwim");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BaseMovementDefaultSwim.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.BaseMovementDefaultSwim;
                 }
                 case RecordTypeInts.FLMV:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BaseMovementDefaultFly");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BaseMovementDefaultFly.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.BaseMovementDefaultFly;
                 }
                 case RecordTypeInts.SNMV:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BaseMovementDefaultSneak");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BaseMovementDefaultSneak.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.BaseMovementDefaultSneak;
                 }
                 case RecordTypeInts.NAM0:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HeadData");
                     item.HeadData = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseMarkerAheadOfItem<HeadData>(
                         frame: frame,
                         maleMarker: RecordTypes.MNAM,
@@ -9302,30 +9599,39 @@ namespace Mutagen.Bethesda.Fallout4
                         femaleRecordConverter: Race_Registration.HeadDataFemaleConverter,
                         transl: HeadData.TryCreateFromBinary,
                         existing: item.HeadData);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.HeadData;
                 }
                 case RecordTypeInts.NAM8:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MorphRace");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MorphRace.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.MorphRace;
                 }
                 case RecordTypeInts.RNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ArmorRace");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ArmorRace.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.ArmorRace;
                 }
                 case RecordTypeInts.SRAC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SubgraphTemplateRace");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SubgraphTemplateRace.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.SubgraphTemplateRace;
                 }
                 case RecordTypeInts.SADD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SubgraphAdditiveRace");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SubgraphAdditiveRace.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.SubgraphAdditiveRace;
                 }
                 case RecordTypeInts.SGNM:
@@ -9334,66 +9640,84 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.SAPT:
                 case RecordTypeInts.SRAF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Subgraphs");
                     item.Subgraphs.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Subgraph>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Subgraph_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Subgraph.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Subgraphs;
                 }
                 case RecordTypeInts.PTOP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IdleChatterTimeMin");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.IdleChatterTimeMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.IdleChatterTimeMin;
                 }
                 case RecordTypeInts.NTOP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IdleChatterTimeMax");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.IdleChatterTimeMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.IdleChatterTimeMax;
                 }
                 case RecordTypeInts.MSID:
                 case RecordTypeInts.MSM0:
                 case RecordTypeInts.MSM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "MorphValues");
                     RaceBinaryCreateTranslation.FillBinaryMorphValuesCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.MorphValues;
                 }
                 case RecordTypeInts.MLSI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MorphValuesLastIndex");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MorphValuesLastIndex = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.MorphValuesLastIndex;
                 }
                 case RecordTypeInts.HNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HairColorLookupTexture");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HairColorLookupTexture = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.HairColorLookupTexture;
                 }
                 case RecordTypeInts.HLTX:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HairColorExtendedLookupTexture");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HairColorExtendedLookupTexture = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.HairColorExtendedLookupTexture;
                 }
                 case RecordTypeInts.QSTI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DialogueQuest");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DialogueQuest.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.DialogueQuest;
                 }
                 case RecordTypeInts.BSMP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "BoneDataParse");
                     return RaceBinaryCreateTranslation.FillBinaryBoneDataParseCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 default:
                     return Fallout4MajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -9530,7 +9854,7 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _DATALocation;
         #region Height
         private int _HeightLocation => _DATALocation!.Value.Min;
-        private bool _Height_IsSet => _DATALocation.HasValue;
+        private bool _Height_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _HeightLocation + 1 >= 8;
         public IGenderedItemGetter<Single> Height
         {
             get
@@ -9545,7 +9869,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region DefaultWeight
         private int _DefaultWeightLocation => _DATALocation!.Value.Min + 0x8;
-        private bool _DefaultWeight_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 109;
+        private bool _DefaultWeight_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 109 && _DATALocation!.Value.Max - _DefaultWeightLocation + 1 >= 24;
         public IGenderedItemGetter<IRaceWeightGetter> DefaultWeight
         {
             get
@@ -9566,63 +9890,63 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region AccelerationRate
         private int _AccelerationRateLocation => _DATALocation!.Value.Min + DefaultWeightVersioningOffset + 0x24;
-        private bool _AccelerationRate_IsSet => _DATALocation.HasValue;
+        private bool _AccelerationRate_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AccelerationRateLocation + 1 >= 4;
         public Single AccelerationRate => _AccelerationRate_IsSet ? _recordData.Slice(_AccelerationRateLocation, 4).Float() : default(Single);
         #endregion
         #region DecelerationRate
         private int _DecelerationRateLocation => _DATALocation!.Value.Min + DefaultWeightVersioningOffset + 0x28;
-        private bool _DecelerationRate_IsSet => _DATALocation.HasValue;
+        private bool _DecelerationRate_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DecelerationRateLocation + 1 >= 4;
         public Single DecelerationRate => _DecelerationRate_IsSet ? _recordData.Slice(_DecelerationRateLocation, 4).Float() : default(Single);
         #endregion
         #region Size
         private int _SizeLocation => _DATALocation!.Value.Min + DefaultWeightVersioningOffset + 0x2C;
-        private bool _Size_IsSet => _DATALocation.HasValue;
+        private bool _Size_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SizeLocation + 1 >= 4;
         public Size Size => _Size_IsSet ? (Size)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SizeLocation, 0x4)) : default(Size);
         #endregion
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min + DefaultWeightVersioningOffset + 0x30;
         private bool _Unknown_IsSet => _DATALocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 8).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 8).ToArray() : UtilityTranslation.Zeros.Slice(0, 8);
         #endregion
         #region InjuredHealthPercent
         private int _InjuredHealthPercentLocation => _DATALocation!.Value.Min + DefaultWeightVersioningOffset + 0x38;
-        private bool _InjuredHealthPercent_IsSet => _DATALocation.HasValue;
+        private bool _InjuredHealthPercent_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _InjuredHealthPercentLocation + 1 >= 4;
         public Single InjuredHealthPercent => _InjuredHealthPercent_IsSet ? _recordData.Slice(_InjuredHealthPercentLocation, 4).Float() : default(Single);
         #endregion
         #region ShieldBipedObject
         private int _ShieldBipedObjectLocation => _DATALocation!.Value.Min + DefaultWeightVersioningOffset + 0x3C;
-        private bool _ShieldBipedObject_IsSet => _DATALocation.HasValue;
+        private bool _ShieldBipedObject_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ShieldBipedObjectLocation + 1 >= 4;
         public BipedObject ShieldBipedObject => _ShieldBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_ShieldBipedObjectLocation, 0x4)) : Race.ShieldBipedObjectDefault;
         #endregion
         #region BeardBipedObject
         private int _BeardBipedObjectLocation => _DATALocation!.Value.Min + DefaultWeightVersioningOffset + 0x40;
-        private bool _BeardBipedObject_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 124;
+        private bool _BeardBipedObject_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 124 && _DATALocation!.Value.Max - _BeardBipedObjectLocation + 1 >= 4;
         public BipedObject BeardBipedObject => _BeardBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_BeardBipedObjectLocation, 0x4)) : Race.BeardBipedObjectDefault;
         int BeardBipedObjectVersioningOffset => DefaultWeightVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 124 ? -4 : 0);
         #endregion
         #region BodyBipedObject
         private int _BodyBipedObjectLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x44;
-        private bool _BodyBipedObject_IsSet => _DATALocation.HasValue;
+        private bool _BodyBipedObject_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _BodyBipedObjectLocation + 1 >= 4;
         public BipedObject BodyBipedObject => _BodyBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_BodyBipedObjectLocation, 0x4)) : Race.BodyBipedObjectDefault;
         #endregion
         #region AimAngleTolerance
         private int _AimAngleToleranceLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x48;
-        private bool _AimAngleTolerance_IsSet => _DATALocation.HasValue;
+        private bool _AimAngleTolerance_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AimAngleToleranceLocation + 1 >= 4;
         public Single AimAngleTolerance => _AimAngleTolerance_IsSet ? _recordData.Slice(_AimAngleToleranceLocation, 4).Float() : default(Single);
         #endregion
         #region FlightRadius
         private int _FlightRadiusLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x4C;
-        private bool _FlightRadius_IsSet => _DATALocation.HasValue;
+        private bool _FlightRadius_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlightRadiusLocation + 1 >= 4;
         public Single FlightRadius => _FlightRadius_IsSet ? _recordData.Slice(_FlightRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region AngularAccelerationRate
         private int _AngularAccelerationRateLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x50;
-        private bool _AngularAccelerationRate_IsSet => _DATALocation.HasValue;
+        private bool _AngularAccelerationRate_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AngularAccelerationRateLocation + 1 >= 4;
         public Single AngularAccelerationRate => _AngularAccelerationRate_IsSet ? _recordData.Slice(_AngularAccelerationRateLocation, 4).Float() : default(Single);
         #endregion
         #region AngularTolerance
         private int _AngularToleranceLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x54;
-        private bool _AngularTolerance_IsSet => _DATALocation.HasValue;
+        private bool _AngularTolerance_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AngularToleranceLocation + 1 >= 4;
         public Single AngularTolerance => _AngularTolerance_IsSet ? _recordData.Slice(_AngularToleranceLocation, 4).Float() : default(Single);
         #endregion
         #region Flags2
@@ -9635,129 +9959,129 @@ namespace Mutagen.Bethesda.Fallout4
         #region Unknown2
         private int _Unknown2Location => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x5C;
         private bool _Unknown2_IsSet => _DATALocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unknown2 => _Unknown2_IsSet ? _recordData.Span.Slice(_Unknown2Location, 36).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> Unknown2 => _Unknown2_IsSet ? _recordData.Span.Slice(_Unknown2Location, 36).ToArray() : new byte[36];
         #endregion
         #region PipboyBipedObject
         private int _PipboyBipedObjectLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x80;
-        private bool _PipboyBipedObject_IsSet => _DATALocation.HasValue;
+        private bool _PipboyBipedObject_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _PipboyBipedObjectLocation + 1 >= 4;
         public BipedObject PipboyBipedObject => _PipboyBipedObject_IsSet ? (BipedObject)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_PipboyBipedObjectLocation, 0x4)) : Race.PipboyBipedObjectDefault;
         #endregion
         #region XPValue
         private int _XPValueLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x84;
-        private bool _XPValue_IsSet => _DATALocation.HasValue;
+        private bool _XPValue_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _XPValueLocation + 1 >= 2;
         public Int16 XPValue => _XPValue_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_XPValueLocation, 2)) : default(Int16);
         #endregion
         #region SeverableDebrisScale
         private int _SeverableDebrisScaleLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x86;
-        private bool _SeverableDebrisScale_IsSet => _DATALocation.HasValue;
+        private bool _SeverableDebrisScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SeverableDebrisScaleLocation + 1 >= 4;
         public Single SeverableDebrisScale => _SeverableDebrisScale_IsSet ? _recordData.Slice(_SeverableDebrisScaleLocation, 4).Float() : default(Single);
         #endregion
         #region SeverableDebrisCount
         private int _SeverableDebrisCountLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x8A;
-        private bool _SeverableDebrisCount_IsSet => _DATALocation.HasValue;
+        private bool _SeverableDebrisCount_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SeverableDebrisCountLocation + 1 >= 1;
         public Byte SeverableDebrisCount => _SeverableDebrisCount_IsSet ? _recordData.Span[_SeverableDebrisCountLocation] : default(Byte);
         #endregion
         #region SeverableDecalCount
         private int _SeverableDecalCountLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x8B;
-        private bool _SeverableDecalCount_IsSet => _DATALocation.HasValue;
+        private bool _SeverableDecalCount_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SeverableDecalCountLocation + 1 >= 1;
         public Byte SeverableDecalCount => _SeverableDecalCount_IsSet ? _recordData.Span[_SeverableDecalCountLocation] : default(Byte);
         #endregion
         #region ExplodableDebrisScale
         private int _ExplodableDebrisScaleLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x8C;
-        private bool _ExplodableDebrisScale_IsSet => _DATALocation.HasValue;
+        private bool _ExplodableDebrisScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ExplodableDebrisScaleLocation + 1 >= 4;
         public Single ExplodableDebrisScale => _ExplodableDebrisScale_IsSet ? _recordData.Slice(_ExplodableDebrisScaleLocation, 4).Float() : default(Single);
         #endregion
         #region ExplodableDebrisCount
         private int _ExplodableDebrisCountLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x90;
-        private bool _ExplodableDebrisCount_IsSet => _DATALocation.HasValue;
+        private bool _ExplodableDebrisCount_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ExplodableDebrisCountLocation + 1 >= 1;
         public Byte ExplodableDebrisCount => _ExplodableDebrisCount_IsSet ? _recordData.Span[_ExplodableDebrisCountLocation] : default(Byte);
         #endregion
         #region ExplodableDecalCount
         private int _ExplodableDecalCountLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x91;
-        private bool _ExplodableDecalCount_IsSet => _DATALocation.HasValue;
+        private bool _ExplodableDecalCount_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ExplodableDecalCountLocation + 1 >= 1;
         public Byte ExplodableDecalCount => _ExplodableDecalCount_IsSet ? _recordData.Span[_ExplodableDecalCountLocation] : default(Byte);
         #endregion
         #region SeverableExplosion
         private int _SeverableExplosionLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x92;
-        private bool _SeverableExplosion_IsSet => _DATALocation.HasValue;
+        private bool _SeverableExplosion_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SeverableExplosionLocation + 1 >= 4;
         public IFormLinkGetter<IExplosionGetter> SeverableExplosion => _SeverableExplosion_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IExplosionGetter>(_package, _recordData.Span.Slice(_SeverableExplosionLocation, 0x4), isSet: _SeverableExplosion_IsSet) : FormLink<IExplosionGetter>.Null;
         #endregion
         #region SeverableDebris
         private int _SeverableDebrisLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x96;
-        private bool _SeverableDebris_IsSet => _DATALocation.HasValue;
+        private bool _SeverableDebris_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SeverableDebrisLocation + 1 >= 4;
         public IFormLinkGetter<IDebrisGetter> SeverableDebris => _SeverableDebris_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IDebrisGetter>(_package, _recordData.Span.Slice(_SeverableDebrisLocation, 0x4), isSet: _SeverableDebris_IsSet) : FormLink<IDebrisGetter>.Null;
         #endregion
         #region SeverableImpactDataSet
         private int _SeverableImpactDataSetLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x9A;
-        private bool _SeverableImpactDataSet_IsSet => _DATALocation.HasValue;
+        private bool _SeverableImpactDataSet_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SeverableImpactDataSetLocation + 1 >= 4;
         public IFormLinkGetter<IImpactDataSetGetter> SeverableImpactDataSet => _SeverableImpactDataSet_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImpactDataSetGetter>(_package, _recordData.Span.Slice(_SeverableImpactDataSetLocation, 0x4), isSet: _SeverableImpactDataSet_IsSet) : FormLink<IImpactDataSetGetter>.Null;
         #endregion
         #region ExplodableExplosion
         private int _ExplodableExplosionLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x9E;
-        private bool _ExplodableExplosion_IsSet => _DATALocation.HasValue;
+        private bool _ExplodableExplosion_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ExplodableExplosionLocation + 1 >= 4;
         public IFormLinkGetter<IExplosionGetter> ExplodableExplosion => _ExplodableExplosion_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IExplosionGetter>(_package, _recordData.Span.Slice(_ExplodableExplosionLocation, 0x4), isSet: _ExplodableExplosion_IsSet) : FormLink<IExplosionGetter>.Null;
         #endregion
         #region ExplodableDebris
         private int _ExplodableDebrisLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0xA2;
-        private bool _ExplodableDebris_IsSet => _DATALocation.HasValue;
+        private bool _ExplodableDebris_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ExplodableDebrisLocation + 1 >= 4;
         public IFormLinkGetter<IDebrisGetter> ExplodableDebris => _ExplodableDebris_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IDebrisGetter>(_package, _recordData.Span.Slice(_ExplodableDebrisLocation, 0x4), isSet: _ExplodableDebris_IsSet) : FormLink<IDebrisGetter>.Null;
         #endregion
         #region ExplodableImpactDataSet
         private int _ExplodableImpactDataSetLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0xA6;
-        private bool _ExplodableImpactDataSet_IsSet => _DATALocation.HasValue;
+        private bool _ExplodableImpactDataSet_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ExplodableImpactDataSetLocation + 1 >= 4;
         public IFormLinkGetter<IImpactDataSetGetter> ExplodableImpactDataSet => _ExplodableImpactDataSet_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImpactDataSetGetter>(_package, _recordData.Span.Slice(_ExplodableImpactDataSetLocation, 0x4), isSet: _ExplodableImpactDataSet_IsSet) : FormLink<IImpactDataSetGetter>.Null;
         #endregion
         #region OnCrippleDebrisScale
         private int _OnCrippleDebrisScaleLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0xAA;
-        private bool _OnCrippleDebrisScale_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 96;
+        private bool _OnCrippleDebrisScale_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 96 && _DATALocation!.Value.Max - _OnCrippleDebrisScaleLocation + 1 >= 4;
         public Single OnCrippleDebrisScale => _OnCrippleDebrisScale_IsSet ? _recordData.Slice(_OnCrippleDebrisScaleLocation, 4).Float() : default(Single);
         int OnCrippleDebrisScaleVersioningOffset => BeardBipedObjectVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 96 ? -4 : 0);
         #endregion
         #region OnCrippleDebrisCount
         private int _OnCrippleDebrisCountLocation => _DATALocation!.Value.Min + OnCrippleDebrisScaleVersioningOffset + 0xAE;
-        private bool _OnCrippleDebrisCount_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 96;
+        private bool _OnCrippleDebrisCount_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 96 && _DATALocation!.Value.Max - _OnCrippleDebrisCountLocation + 1 >= 1;
         public Byte OnCrippleDebrisCount => _OnCrippleDebrisCount_IsSet ? _recordData.Span[_OnCrippleDebrisCountLocation] : default(Byte);
         int OnCrippleDebrisCountVersioningOffset => OnCrippleDebrisScaleVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 96 ? -1 : 0);
         #endregion
         #region OnCrippleDecalCount
         private int _OnCrippleDecalCountLocation => _DATALocation!.Value.Min + OnCrippleDebrisCountVersioningOffset + 0xAF;
-        private bool _OnCrippleDecalCount_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 96;
+        private bool _OnCrippleDecalCount_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 96 && _DATALocation!.Value.Max - _OnCrippleDecalCountLocation + 1 >= 1;
         public Byte OnCrippleDecalCount => _OnCrippleDecalCount_IsSet ? _recordData.Span[_OnCrippleDecalCountLocation] : default(Byte);
         int OnCrippleDecalCountVersioningOffset => OnCrippleDebrisCountVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 96 ? -1 : 0);
         #endregion
         #region OnCrippleExplosion
         private int _OnCrippleExplosionLocation => _DATALocation!.Value.Min + OnCrippleDecalCountVersioningOffset + 0xB0;
-        private bool _OnCrippleExplosion_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 96;
+        private bool _OnCrippleExplosion_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 96 && _DATALocation!.Value.Max - _OnCrippleExplosionLocation + 1 >= 4;
         public IFormLinkGetter<IExplosionGetter> OnCrippleExplosion => _OnCrippleExplosion_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IExplosionGetter>(_package, _recordData.Span.Slice(_OnCrippleExplosionLocation, 0x4), isSet: _OnCrippleExplosion_IsSet) : FormLink<IExplosionGetter>.Null;
         int OnCrippleExplosionVersioningOffset => OnCrippleDecalCountVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 96 ? -4 : 0);
         #endregion
         #region OnCrippleDebris
         private int _OnCrippleDebrisLocation => _DATALocation!.Value.Min + OnCrippleExplosionVersioningOffset + 0xB4;
-        private bool _OnCrippleDebris_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 96;
+        private bool _OnCrippleDebris_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 96 && _DATALocation!.Value.Max - _OnCrippleDebrisLocation + 1 >= 4;
         public IFormLinkGetter<IDebrisGetter> OnCrippleDebris => _OnCrippleDebris_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IDebrisGetter>(_package, _recordData.Span.Slice(_OnCrippleDebrisLocation, 0x4), isSet: _OnCrippleDebris_IsSet) : FormLink<IDebrisGetter>.Null;
         int OnCrippleDebrisVersioningOffset => OnCrippleExplosionVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 96 ? -4 : 0);
         #endregion
         #region OnCrippleImpactDataSet
         private int _OnCrippleImpactDataSetLocation => _DATALocation!.Value.Min + OnCrippleDebrisVersioningOffset + 0xB8;
-        private bool _OnCrippleImpactDataSet_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 96;
+        private bool _OnCrippleImpactDataSet_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 96 && _DATALocation!.Value.Max - _OnCrippleImpactDataSetLocation + 1 >= 4;
         public IFormLinkGetter<IImpactDataSetGetter> OnCrippleImpactDataSet => _OnCrippleImpactDataSet_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImpactDataSetGetter>(_package, _recordData.Span.Slice(_OnCrippleImpactDataSetLocation, 0x4), isSet: _OnCrippleImpactDataSet_IsSet) : FormLink<IImpactDataSetGetter>.Null;
         int OnCrippleImpactDataSetVersioningOffset => OnCrippleDebrisVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 96 ? -4 : 0);
         #endregion
         #region ExplodableSubsegmentExplosion
         private int _ExplodableSubsegmentExplosionLocation => _DATALocation!.Value.Min + OnCrippleImpactDataSetVersioningOffset + 0xBC;
-        private bool _ExplodableSubsegmentExplosion_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 118;
+        private bool _ExplodableSubsegmentExplosion_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 118 && _DATALocation!.Value.Max - _ExplodableSubsegmentExplosionLocation + 1 >= 4;
         public IFormLinkGetter<IExplosionGetter> ExplodableSubsegmentExplosion => _ExplodableSubsegmentExplosion_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IExplosionGetter>(_package, _recordData.Span.Slice(_ExplodableSubsegmentExplosionLocation, 0x4), isSet: _ExplodableSubsegmentExplosion_IsSet) : FormLink<IExplosionGetter>.Null;
         int ExplodableSubsegmentExplosionVersioningOffset => OnCrippleImpactDataSetVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 118 ? -4 : 0);
         #endregion
         #region OrientationLimitsPitch
         private int _OrientationLimitsPitchLocation => _DATALocation!.Value.Min + ExplodableSubsegmentExplosionVersioningOffset + 0xC0;
-        private bool _OrientationLimitsPitch_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 98;
+        private bool _OrientationLimitsPitch_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 98 && _DATALocation!.Value.Max - _OrientationLimitsPitchLocation + 1 >= 4;
         public Single OrientationLimitsPitch => _OrientationLimitsPitch_IsSet ? _recordData.Slice(_OrientationLimitsPitchLocation, 4).Float() : default(Single);
         int OrientationLimitsPitchVersioningOffset => ExplodableSubsegmentExplosionVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 98 ? -4 : 0);
         #endregion
         #region OrientationLimitsRoll
         private int _OrientationLimitsRollLocation => _DATALocation!.Value.Min + OrientationLimitsPitchVersioningOffset + 0xC4;
-        private bool _OrientationLimitsRoll_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 98;
+        private bool _OrientationLimitsRoll_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 98 && _DATALocation!.Value.Max - _OrientationLimitsRollLocation + 1 >= 4;
         public Single OrientationLimitsRoll => _OrientationLimitsRoll_IsSet ? _recordData.Slice(_OrientationLimitsRollLocation, 4).Float() : default(Single);
         int OrientationLimitsRollVersioningOffset => OrientationLimitsPitchVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 98 ? -4 : 0);
         #endregion

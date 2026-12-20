@@ -597,6 +597,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -716,6 +718,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -4636,120 +4640,122 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        OffensiveMult = 7,
-        DefensiveMult = 8,
-        GroupOffensiveMult = 9,
-        EquipmentScoreMultMelee = 10,
-        EquipmentScoreMultMagic = 11,
-        EquipmentScoreMultRanged = 12,
-        EquipmentScoreMultShout = 13,
-        EquipmentScoreMultUnarmed = 14,
-        EquipmentScoreMultStaff = 15,
-        AvoidThreatChance = 16,
-        DodgeThreadChance = 17,
-        EvadeThreatChance = 18,
-        HealAllyDistance = 19,
-        JumpCostMult = 20,
-        TauntDelayMult = 21,
-        MeleeAttackStaggeredMult = 22,
-        MeleePowerAttackStaggeredMult = 23,
-        MeleePowerAttackBlockingMult = 24,
-        MeleeBashMult = 25,
-        MeleeBashRecoilMult = 26,
-        MeleeBashAttackMult = 27,
-        MeleeBashPowerAttackMult = 28,
-        MeleeSpecialAttackMult = 29,
-        MeleeBlockWhenStaggeredMult = 30,
-        MeleeAttackWhenStaggeredMult = 31,
-        RangedAccuracyMult = 32,
-        RangedThrowMult = 33,
-        RangedGrenadeAdvancedThrowingMult = 34,
-        RangedGrenadeFlashTargetMult = 35,
-        RangedGrenadeThrowAtGroupMult = 36,
-        RangedGrenadeCloseRangeAttackChanceMult = 37,
-        CloseRangeDuelingCircleMult = 38,
-        CloseRangeDuelingFallbackMult = 39,
-        CloseRangeFlankDistance = 40,
-        CloseRangeFlankingStalkTime = 41,
-        CloseRangeChargeDistance = 42,
-        CloseRangeChargingThrowProbability = 43,
-        CloseRangeChargingSprintFastProbability = 44,
-        CloseRangeChargingSideswipeProbability = 45,
-        CloseRangeChargingDisengageProbability = 46,
-        CloseRangeChargingThrowMaxTargets = 47,
-        CloseRangeFlankingVariance = 48,
-        CloseRangeRetreatChance = 49,
-        CloseRangeRetreatDistanceMult = 50,
-        LongRangeStrafeMult = 51,
-        LongRangeAdjustRangeMult = 52,
-        LongRangeCrouchMult = 53,
-        LongRangeWaitMult = 54,
-        LongRangeRangeMult = 55,
-        LongRangeProvideSuppressiveFireMult = 56,
-        LongRangeRetreatChance = 57,
-        LongRangeRetreatHideTimeMult = 58,
-        LongRangeRetreatDistanceMult = 59,
-        CoverSearchDistanceMult = 60,
-        CoverSearchSuppressionSensitivity = 61,
-        FlightHoverChance = 62,
-        FlightDiveBombChance = 63,
-        FlightGroundAttackChance = 64,
-        FlightHoverTime = 65,
-        FlightGroundAttackTime = 66,
-        FlightPerchAttackChance = 67,
-        FlightPerchAttackTime = 68,
-        FlightFlyingAttackChance = 69,
-        TunnelCostMult = 70,
-        TunnelChance = 71,
-        TunnelMaxDistance = 72,
-        TunnelSpeedMult = 73,
-        TunnelMinTime = 74,
-        TunnelMaxTime = 75,
-        TunnelMaximumTime = 76,
-        TunnelCooldown = 77,
-        SpaceGeneralPilotSkill = 78,
-        SpaceGeneralAccuracy = 79,
-        SpaceGeneralTargetShield = 80,
-        SpaceGeneralAdjustment = 81,
-        SpaceGeneralEngageManeuverChanceDirectAttack = 82,
-        SpaceGeneralEngageManeuverChancePass = 83,
-        SpaceGeneralEngageManeuverChanceLeadTurn = 84,
-        SpaceGeneralEngageManeuverChanceSlideTurn = 85,
-        SpaceGeneralEngageManeuverChanceBarrelRoll = 86,
-        SpaceGeneralEvadeManeuverChanceBreak = 87,
-        SpaceGeneralEvadeManeuverChanceScissors = 88,
-        SpaceGeneralEvadeManeuverChanceCut = 89,
-        SpaceGeneralEvadeManeuverChanceBoost = 90,
-        SpaceGeneralAcquireManeuverChanceSliceback = 91,
-        SpaceGeneralAcquireManeuverChanceStrafeTurn = 92,
-        SpaceGeneralAcquireManeuverChanceAcquire = 93,
-        SpaceGeneralAcquireManeuverChanceTurn = 94,
-        SpaceGeneralDisengageManeuverChance = 95,
-        SpaceGeneralMissileSeekingStrength = 96,
-        SpaceGeneralMinTimeBetweenBoosts = 97,
-        SpaceGeneralCombatStrafing = 98,
-        SpaceGeneralRollsDuringBoost = 99,
-        UnknownCSSG = 100,
-        SpaceGeneralPowerWeighting = 101,
-        SpaceManeuverTypesMaxTime = 102,
-        SpaceManeuverTypesReentryDelays = 103,
-        SpaceRepairDamageThreshold = 104,
-        SpaceRepairFarawayDistance = 105,
-        SpaceRepairPowerToUse = 106,
-        SpaceRepairInClosePowerWeightingTables = 107,
-        SpaceRepairFarawayPowerWeightingTables = 108,
-        SpaceApproachingMinDistance = 109,
-        SpaceApproachingWeighting = 110,
-        SpaceDetectionRating1 = 111,
-        SpaceDetectionRating2 = 112,
-        SpaceDetectionRating3 = 113,
-        Flags = 114,
-        FNAM = 115,
-        TemplateDefaultCombatStyle = 116,
-        Templates = 117,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        OffensiveMult = 9,
+        DefensiveMult = 10,
+        GroupOffensiveMult = 11,
+        EquipmentScoreMultMelee = 12,
+        EquipmentScoreMultMagic = 13,
+        EquipmentScoreMultRanged = 14,
+        EquipmentScoreMultShout = 15,
+        EquipmentScoreMultUnarmed = 16,
+        EquipmentScoreMultStaff = 17,
+        AvoidThreatChance = 18,
+        DodgeThreadChance = 19,
+        EvadeThreatChance = 20,
+        HealAllyDistance = 21,
+        JumpCostMult = 22,
+        TauntDelayMult = 23,
+        MeleeAttackStaggeredMult = 24,
+        MeleePowerAttackStaggeredMult = 25,
+        MeleePowerAttackBlockingMult = 26,
+        MeleeBashMult = 27,
+        MeleeBashRecoilMult = 28,
+        MeleeBashAttackMult = 29,
+        MeleeBashPowerAttackMult = 30,
+        MeleeSpecialAttackMult = 31,
+        MeleeBlockWhenStaggeredMult = 32,
+        MeleeAttackWhenStaggeredMult = 33,
+        RangedAccuracyMult = 34,
+        RangedThrowMult = 35,
+        RangedGrenadeAdvancedThrowingMult = 36,
+        RangedGrenadeFlashTargetMult = 37,
+        RangedGrenadeThrowAtGroupMult = 38,
+        RangedGrenadeCloseRangeAttackChanceMult = 39,
+        CloseRangeDuelingCircleMult = 40,
+        CloseRangeDuelingFallbackMult = 41,
+        CloseRangeFlankDistance = 42,
+        CloseRangeFlankingStalkTime = 43,
+        CloseRangeChargeDistance = 44,
+        CloseRangeChargingThrowProbability = 45,
+        CloseRangeChargingSprintFastProbability = 46,
+        CloseRangeChargingSideswipeProbability = 47,
+        CloseRangeChargingDisengageProbability = 48,
+        CloseRangeChargingThrowMaxTargets = 49,
+        CloseRangeFlankingVariance = 50,
+        CloseRangeRetreatChance = 51,
+        CloseRangeRetreatDistanceMult = 52,
+        LongRangeStrafeMult = 53,
+        LongRangeAdjustRangeMult = 54,
+        LongRangeCrouchMult = 55,
+        LongRangeWaitMult = 56,
+        LongRangeRangeMult = 57,
+        LongRangeProvideSuppressiveFireMult = 58,
+        LongRangeRetreatChance = 59,
+        LongRangeRetreatHideTimeMult = 60,
+        LongRangeRetreatDistanceMult = 61,
+        CoverSearchDistanceMult = 62,
+        CoverSearchSuppressionSensitivity = 63,
+        FlightHoverChance = 64,
+        FlightDiveBombChance = 65,
+        FlightGroundAttackChance = 66,
+        FlightHoverTime = 67,
+        FlightGroundAttackTime = 68,
+        FlightPerchAttackChance = 69,
+        FlightPerchAttackTime = 70,
+        FlightFlyingAttackChance = 71,
+        TunnelCostMult = 72,
+        TunnelChance = 73,
+        TunnelMaxDistance = 74,
+        TunnelSpeedMult = 75,
+        TunnelMinTime = 76,
+        TunnelMaxTime = 77,
+        TunnelMaximumTime = 78,
+        TunnelCooldown = 79,
+        SpaceGeneralPilotSkill = 80,
+        SpaceGeneralAccuracy = 81,
+        SpaceGeneralTargetShield = 82,
+        SpaceGeneralAdjustment = 83,
+        SpaceGeneralEngageManeuverChanceDirectAttack = 84,
+        SpaceGeneralEngageManeuverChancePass = 85,
+        SpaceGeneralEngageManeuverChanceLeadTurn = 86,
+        SpaceGeneralEngageManeuverChanceSlideTurn = 87,
+        SpaceGeneralEngageManeuverChanceBarrelRoll = 88,
+        SpaceGeneralEvadeManeuverChanceBreak = 89,
+        SpaceGeneralEvadeManeuverChanceScissors = 90,
+        SpaceGeneralEvadeManeuverChanceCut = 91,
+        SpaceGeneralEvadeManeuverChanceBoost = 92,
+        SpaceGeneralAcquireManeuverChanceSliceback = 93,
+        SpaceGeneralAcquireManeuverChanceStrafeTurn = 94,
+        SpaceGeneralAcquireManeuverChanceAcquire = 95,
+        SpaceGeneralAcquireManeuverChanceTurn = 96,
+        SpaceGeneralDisengageManeuverChance = 97,
+        SpaceGeneralMissileSeekingStrength = 98,
+        SpaceGeneralMinTimeBetweenBoosts = 99,
+        SpaceGeneralCombatStrafing = 100,
+        SpaceGeneralRollsDuringBoost = 101,
+        UnknownCSSG = 102,
+        SpaceGeneralPowerWeighting = 103,
+        SpaceManeuverTypesMaxTime = 104,
+        SpaceManeuverTypesReentryDelays = 105,
+        SpaceRepairDamageThreshold = 106,
+        SpaceRepairFarawayDistance = 107,
+        SpaceRepairPowerToUse = 108,
+        SpaceRepairInClosePowerWeightingTables = 109,
+        SpaceRepairFarawayPowerWeightingTables = 110,
+        SpaceApproachingMinDistance = 111,
+        SpaceApproachingWeighting = 112,
+        SpaceDetectionRating1 = 113,
+        SpaceDetectionRating2 = 114,
+        SpaceDetectionRating3 = 115,
+        Flags = 116,
+        FNAM = 117,
+        TemplateDefaultCombatStyle = 118,
+        Templates = 119,
     }
     #endregion
 
@@ -4762,7 +4768,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 111;
 
-        public const ushort FieldCount = 118;
+        public const ushort FieldCount = 120;
 
         public static readonly Type MaskType = typeof(CombatStyle.Mask<>);
 
@@ -5678,6 +5684,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (CombatStyle_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (CombatStyle_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (CombatStyle_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (CombatStyle_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (CombatStyle_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -5700,6 +5710,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (CombatStyle_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (CombatStyle_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (CombatStyle_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (CombatStyle_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -6327,7 +6341,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (item.FNAM is {} FNAMItem)
             {
-                hash.Add(FNAMItem);
+                hash.AddBytes(FNAMItem);
             }
             hash.Add(item.TemplateDefaultCombatStyle);
             if (item.Templates is {} Templatesitem)
@@ -7762,47 +7776,77 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OffensiveMult", true);
                     item.OffensiveMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DefensiveMult", true);
                     item.DefensiveMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "GroupOffensiveMult", true);
                     item.GroupOffensiveMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EquipmentScoreMultMelee");
                     item.EquipmentScoreMultMelee = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EquipmentScoreMultMagic");
                     item.EquipmentScoreMultMagic = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EquipmentScoreMultRanged");
                     item.EquipmentScoreMultRanged = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EquipmentScoreMultShout");
                     item.EquipmentScoreMultShout = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EquipmentScoreMultUnarmed");
                     item.EquipmentScoreMultUnarmed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EquipmentScoreMultStaff");
                     item.EquipmentScoreMultStaff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AvoidThreatChance", true);
                     item.AvoidThreatChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DodgeThreadChance", true);
                     item.DodgeThreadChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EvadeThreatChance", true);
                     item.EvadeThreatChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HealAllyDistance");
                     item.HealAllyDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "JumpCostMult");
                     item.JumpCostMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TauntDelayMult");
                     item.TauntDelayMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.TauntDelayMult;
                 }
                 case RecordTypeInts.CSME:
@@ -7810,25 +7854,45 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleeAttackStaggeredMult");
                     item.MeleeAttackStaggeredMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleePowerAttackStaggeredMult");
                     item.MeleePowerAttackStaggeredMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleePowerAttackBlockingMult");
                     item.MeleePowerAttackBlockingMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleeBashMult");
                     item.MeleeBashMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleeBashRecoilMult");
                     item.MeleeBashRecoilMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleeBashAttackMult");
                     item.MeleeBashAttackMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleeBashPowerAttackMult");
                     item.MeleeBashPowerAttackMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleeSpecialAttackMult");
                     item.MeleeSpecialAttackMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleeBlockWhenStaggeredMult");
                     item.MeleeBlockWhenStaggeredMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleeAttackWhenStaggeredMult");
                     item.MeleeAttackWhenStaggeredMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.MeleeAttackWhenStaggeredMult;
                 }
                 case RecordTypeInts.CSRA:
@@ -7836,29 +7900,41 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RangedAccuracyMult", true);
                     item.RangedAccuracyMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RangedThrowMult", true);
                     item.RangedThrowMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RangedGrenadeAdvancedThrowingMult", true);
                     item.RangedGrenadeAdvancedThrowingMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RangedGrenadeFlashTargetMult", true);
                     item.RangedGrenadeFlashTargetMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RangedGrenadeThrowAtGroupMult", true);
                     item.RangedGrenadeThrowAtGroupMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RangedGrenadeCloseRangeAttackChanceMult", true);
                     item.RangedGrenadeCloseRangeAttackChanceMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.RangedGrenadeCloseRangeAttackChanceMult;
                 }
                 case RecordTypeInts.CSCR:
@@ -7866,55 +7942,81 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeDuelingCircleMult", true);
                     item.CloseRangeDuelingCircleMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeDuelingFallbackMult", true);
                     item.CloseRangeDuelingFallbackMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeFlankDistance", true);
                     item.CloseRangeFlankDistance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeFlankingStalkTime", true);
                     item.CloseRangeFlankingStalkTime = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeChargeDistance", true);
                     item.CloseRangeChargeDistance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeChargingThrowProbability", true);
                     item.CloseRangeChargingThrowProbability = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeChargingSprintFastProbability", true);
                     item.CloseRangeChargingSprintFastProbability = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeChargingSideswipeProbability", true);
                     item.CloseRangeChargingSideswipeProbability = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeChargingDisengageProbability", true);
                     item.CloseRangeChargingDisengageProbability = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeChargingThrowMaxTargets");
                     item.CloseRangeChargingThrowMaxTargets = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeFlankingVariance", true);
                     item.CloseRangeFlankingVariance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeRetreatChance", true);
                     item.CloseRangeRetreatChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloseRangeRetreatDistanceMult", true);
                     item.CloseRangeRetreatDistanceMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.CloseRangeRetreatDistanceMult;
                 }
                 case RecordTypeInts.CSLR:
@@ -7922,41 +8024,59 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LongRangeStrafeMult", true);
                     item.LongRangeStrafeMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LongRangeAdjustRangeMult", true);
                     item.LongRangeAdjustRangeMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LongRangeCrouchMult", true);
                     item.LongRangeCrouchMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LongRangeWaitMult", true);
                     item.LongRangeWaitMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LongRangeRangeMult", true);
                     item.LongRangeRangeMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LongRangeProvideSuppressiveFireMult", true);
                     item.LongRangeProvideSuppressiveFireMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LongRangeRetreatChance", true);
                     item.LongRangeRetreatChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LongRangeRetreatHideTimeMult", true);
                     item.LongRangeRetreatHideTimeMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LongRangeRetreatDistanceMult", true);
                     item.LongRangeRetreatDistanceMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.LongRangeRetreatDistanceMult;
                 }
                 case RecordTypeInts.CSCV:
@@ -7964,13 +8084,17 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CoverSearchDistanceMult", true);
                     item.CoverSearchDistanceMult = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CoverSearchSuppressionSensitivity", true);
                     item.CoverSearchSuppressionSensitivity = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.CoverSearchSuppressionSensitivity;
                 }
                 case RecordTypeInts.CSFL:
@@ -7978,37 +8102,53 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlightHoverChance", true);
                     item.FlightHoverChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlightDiveBombChance", true);
                     item.FlightDiveBombChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlightGroundAttackChance", true);
                     item.FlightGroundAttackChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlightHoverTime", true);
                     item.FlightHoverTime = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlightGroundAttackTime", true);
                     item.FlightGroundAttackTime = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlightPerchAttackChance", true);
                     item.FlightPerchAttackChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlightPerchAttackTime", true);
                     item.FlightPerchAttackTime = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlightFlyingAttackChance", true);
                     item.FlightFlyingAttackChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.FlightFlyingAttackChance;
                 }
                 case RecordTypeInts.CSTN:
@@ -8016,23 +8156,39 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TunnelCostMult");
                     item.TunnelCostMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TunnelChance", true);
                     item.TunnelChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TunnelMaxDistance");
                     item.TunnelMaxDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TunnelSpeedMult");
                     item.TunnelSpeedMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TunnelMinTime");
                     item.TunnelMinTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TunnelMaxTime");
                     item.TunnelMaxTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TunnelMaximumTime");
                     item.TunnelMaximumTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TunnelCooldown");
                     item.TunnelCooldown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.TunnelCooldown;
                 }
                 case RecordTypeInts.CSSG:
@@ -8040,87 +8196,135 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralPilotSkill", true);
                     item.SpaceGeneralPilotSkill = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralAccuracy", true);
                     item.SpaceGeneralAccuracy = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralTargetShield", true);
                     item.SpaceGeneralTargetShield = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralAdjustment");
                     item.SpaceGeneralAdjustment = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralEngageManeuverChanceDirectAttack", true);
                     item.SpaceGeneralEngageManeuverChanceDirectAttack = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralEngageManeuverChancePass", true);
                     item.SpaceGeneralEngageManeuverChancePass = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralEngageManeuverChanceLeadTurn", true);
                     item.SpaceGeneralEngageManeuverChanceLeadTurn = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralEngageManeuverChanceSlideTurn", true);
                     item.SpaceGeneralEngageManeuverChanceSlideTurn = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralEngageManeuverChanceBarrelRoll", true);
                     item.SpaceGeneralEngageManeuverChanceBarrelRoll = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralEvadeManeuverChanceBreak", true);
                     item.SpaceGeneralEvadeManeuverChanceBreak = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralEvadeManeuverChanceScissors", true);
                     item.SpaceGeneralEvadeManeuverChanceScissors = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralEvadeManeuverChanceCut", true);
                     item.SpaceGeneralEvadeManeuverChanceCut = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralEvadeManeuverChanceBoost", true);
                     item.SpaceGeneralEvadeManeuverChanceBoost = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralAcquireManeuverChanceSliceback", true);
                     item.SpaceGeneralAcquireManeuverChanceSliceback = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralAcquireManeuverChanceStrafeTurn", true);
                     item.SpaceGeneralAcquireManeuverChanceStrafeTurn = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralAcquireManeuverChanceAcquire", true);
                     item.SpaceGeneralAcquireManeuverChanceAcquire = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralAcquireManeuverChanceTurn", true);
                     item.SpaceGeneralAcquireManeuverChanceTurn = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralDisengageManeuverChance", true);
                     item.SpaceGeneralDisengageManeuverChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralMissileSeekingStrength");
                     item.SpaceGeneralMissileSeekingStrength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralMinTimeBetweenBoosts");
                     item.SpaceGeneralMinTimeBetweenBoosts = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralCombatStrafing");
                     item.SpaceGeneralCombatStrafing = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralRollsDuringBoost");
                     item.SpaceGeneralRollsDuringBoost = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownCSSG");
                     item.UnknownCSSG = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralPowerWeighting");
                     item.SpaceGeneralPowerWeighting = Mutagen.Bethesda.Starfield.CombatStylePowerWeighting.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.SpaceGeneralPowerWeighting;
                 }
                 case RecordTypeInts.CSSM:
@@ -8128,9 +8332,13 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceManeuverTypesMaxTime");
                     item.SpaceManeuverTypesMaxTime = Mutagen.Bethesda.Starfield.CombatStyleManeuverTiming.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceManeuverTypesReentryDelays");
                     item.SpaceManeuverTypesReentryDelays = Mutagen.Bethesda.Starfield.CombatStyleManeuverTiming.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.SpaceManeuverTypesReentryDelays;
                 }
                 case RecordTypeInts.CSSR:
@@ -8138,21 +8346,31 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceRepairDamageThreshold", true);
                     item.SpaceRepairDamageThreshold = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceRepairFarawayDistance", true);
                     item.SpaceRepairFarawayDistance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceRepairPowerToUse", true);
                     item.SpaceRepairPowerToUse = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceRepairInClosePowerWeightingTables");
                     item.SpaceRepairInClosePowerWeightingTables = Mutagen.Bethesda.Starfield.CombatStylePowerWeighting.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceRepairFarawayPowerWeightingTables");
                     item.SpaceRepairFarawayPowerWeightingTables = Mutagen.Bethesda.Starfield.CombatStylePowerWeighting.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.SpaceRepairFarawayPowerWeightingTables;
                 }
                 case RecordTypeInts.CSSA:
@@ -8160,11 +8378,15 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceApproachingMinDistance", true);
                     item.SpaceApproachingMinDistance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceApproachingWeighting");
                     item.SpaceApproachingWeighting = Mutagen.Bethesda.Starfield.CombatStylePowerWeighting.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.SpaceApproachingWeighting;
                 }
                 case RecordTypeInts.CSSD:
@@ -8172,36 +8394,50 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceDetectionRating1");
                     item.SpaceDetectionRating1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceDetectionRating2");
                     item.SpaceDetectionRating2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceDetectionRating3");
                     item.SpaceDetectionRating3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CombatStyle_FieldIndex.SpaceDetectionRating3;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<CombatStyle.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CombatStyle_FieldIndex.Flags;
                 }
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CombatStyle_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TemplateDefaultCombatStyle");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TemplateDefaultCombatStyle.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CombatStyle_FieldIndex.TemplateDefaultCombatStyle;
                 }
                 case RecordTypeInts.UNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Templates");
                     item.Templates = Mutagen.Bethesda.Starfield.CombatStyleTemplates.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CombatStyle_FieldIndex.Templates;
                 }
                 default:
@@ -8267,555 +8503,555 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _CSGDLocation;
         #region OffensiveMult
         private int _OffensiveMultLocation => _CSGDLocation!.Value.Min;
-        private bool _OffensiveMult_IsSet => _CSGDLocation.HasValue;
+        private bool _OffensiveMult_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _OffensiveMultLocation + 1 >= 4;
         public Percent OffensiveMult => _OffensiveMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_OffensiveMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region DefensiveMult
         private int _DefensiveMultLocation => _CSGDLocation!.Value.Min + 0x4;
-        private bool _DefensiveMult_IsSet => _CSGDLocation.HasValue;
+        private bool _DefensiveMult_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _DefensiveMultLocation + 1 >= 4;
         public Percent DefensiveMult => _DefensiveMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_DefensiveMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region GroupOffensiveMult
         private int _GroupOffensiveMultLocation => _CSGDLocation!.Value.Min + 0x8;
-        private bool _GroupOffensiveMult_IsSet => _CSGDLocation.HasValue;
+        private bool _GroupOffensiveMult_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _GroupOffensiveMultLocation + 1 >= 4;
         public Percent GroupOffensiveMult => _GroupOffensiveMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_GroupOffensiveMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region EquipmentScoreMultMelee
         private int _EquipmentScoreMultMeleeLocation => _CSGDLocation!.Value.Min + 0xC;
-        private bool _EquipmentScoreMultMelee_IsSet => _CSGDLocation.HasValue;
+        private bool _EquipmentScoreMultMelee_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EquipmentScoreMultMeleeLocation + 1 >= 4;
         public Single EquipmentScoreMultMelee => _EquipmentScoreMultMelee_IsSet ? _recordData.Slice(_EquipmentScoreMultMeleeLocation, 4).Float() : default(Single);
         #endregion
         #region EquipmentScoreMultMagic
         private int _EquipmentScoreMultMagicLocation => _CSGDLocation!.Value.Min + 0x10;
-        private bool _EquipmentScoreMultMagic_IsSet => _CSGDLocation.HasValue;
+        private bool _EquipmentScoreMultMagic_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EquipmentScoreMultMagicLocation + 1 >= 4;
         public Single EquipmentScoreMultMagic => _EquipmentScoreMultMagic_IsSet ? _recordData.Slice(_EquipmentScoreMultMagicLocation, 4).Float() : default(Single);
         #endregion
         #region EquipmentScoreMultRanged
         private int _EquipmentScoreMultRangedLocation => _CSGDLocation!.Value.Min + 0x14;
-        private bool _EquipmentScoreMultRanged_IsSet => _CSGDLocation.HasValue;
+        private bool _EquipmentScoreMultRanged_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EquipmentScoreMultRangedLocation + 1 >= 4;
         public Single EquipmentScoreMultRanged => _EquipmentScoreMultRanged_IsSet ? _recordData.Slice(_EquipmentScoreMultRangedLocation, 4).Float() : default(Single);
         #endregion
         #region EquipmentScoreMultShout
         private int _EquipmentScoreMultShoutLocation => _CSGDLocation!.Value.Min + 0x18;
-        private bool _EquipmentScoreMultShout_IsSet => _CSGDLocation.HasValue;
+        private bool _EquipmentScoreMultShout_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EquipmentScoreMultShoutLocation + 1 >= 4;
         public Single EquipmentScoreMultShout => _EquipmentScoreMultShout_IsSet ? _recordData.Slice(_EquipmentScoreMultShoutLocation, 4).Float() : default(Single);
         #endregion
         #region EquipmentScoreMultUnarmed
         private int _EquipmentScoreMultUnarmedLocation => _CSGDLocation!.Value.Min + 0x1C;
-        private bool _EquipmentScoreMultUnarmed_IsSet => _CSGDLocation.HasValue;
+        private bool _EquipmentScoreMultUnarmed_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EquipmentScoreMultUnarmedLocation + 1 >= 4;
         public Single EquipmentScoreMultUnarmed => _EquipmentScoreMultUnarmed_IsSet ? _recordData.Slice(_EquipmentScoreMultUnarmedLocation, 4).Float() : default(Single);
         #endregion
         #region EquipmentScoreMultStaff
         private int _EquipmentScoreMultStaffLocation => _CSGDLocation!.Value.Min + 0x20;
-        private bool _EquipmentScoreMultStaff_IsSet => _CSGDLocation.HasValue;
+        private bool _EquipmentScoreMultStaff_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EquipmentScoreMultStaffLocation + 1 >= 4;
         public Single EquipmentScoreMultStaff => _EquipmentScoreMultStaff_IsSet ? _recordData.Slice(_EquipmentScoreMultStaffLocation, 4).Float() : default(Single);
         #endregion
         #region AvoidThreatChance
         private int _AvoidThreatChanceLocation => _CSGDLocation!.Value.Min + 0x24;
-        private bool _AvoidThreatChance_IsSet => _CSGDLocation.HasValue;
+        private bool _AvoidThreatChance_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _AvoidThreatChanceLocation + 1 >= 4;
         public Percent AvoidThreatChance => _AvoidThreatChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_AvoidThreatChanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region DodgeThreadChance
         private int _DodgeThreadChanceLocation => _CSGDLocation!.Value.Min + 0x28;
-        private bool _DodgeThreadChance_IsSet => _CSGDLocation.HasValue;
+        private bool _DodgeThreadChance_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _DodgeThreadChanceLocation + 1 >= 4;
         public Percent DodgeThreadChance => _DodgeThreadChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_DodgeThreadChanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region EvadeThreatChance
         private int _EvadeThreatChanceLocation => _CSGDLocation!.Value.Min + 0x2C;
-        private bool _EvadeThreatChance_IsSet => _CSGDLocation.HasValue;
+        private bool _EvadeThreatChance_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EvadeThreatChanceLocation + 1 >= 4;
         public Percent EvadeThreatChance => _EvadeThreatChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_EvadeThreatChanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region HealAllyDistance
         private int _HealAllyDistanceLocation => _CSGDLocation!.Value.Min + 0x30;
-        private bool _HealAllyDistance_IsSet => _CSGDLocation.HasValue;
+        private bool _HealAllyDistance_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _HealAllyDistanceLocation + 1 >= 4;
         public Single HealAllyDistance => _HealAllyDistance_IsSet ? _recordData.Slice(_HealAllyDistanceLocation, 4).Float() : default(Single);
         #endregion
         #region JumpCostMult
         private int _JumpCostMultLocation => _CSGDLocation!.Value.Min + 0x34;
-        private bool _JumpCostMult_IsSet => _CSGDLocation.HasValue;
+        private bool _JumpCostMult_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _JumpCostMultLocation + 1 >= 4;
         public Single JumpCostMult => _JumpCostMult_IsSet ? _recordData.Slice(_JumpCostMultLocation, 4).Float() : default(Single);
         #endregion
         #region TauntDelayMult
         private int _TauntDelayMultLocation => _CSGDLocation!.Value.Min + 0x38;
-        private bool _TauntDelayMult_IsSet => _CSGDLocation.HasValue;
+        private bool _TauntDelayMult_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _TauntDelayMultLocation + 1 >= 4;
         public Single TauntDelayMult => _TauntDelayMult_IsSet ? _recordData.Slice(_TauntDelayMultLocation, 4).Float() : default(Single);
         #endregion
         private RangeInt32? _CSMELocation;
         #region MeleeAttackStaggeredMult
         private int _MeleeAttackStaggeredMultLocation => _CSMELocation!.Value.Min;
-        private bool _MeleeAttackStaggeredMult_IsSet => _CSMELocation.HasValue;
+        private bool _MeleeAttackStaggeredMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeAttackStaggeredMultLocation + 1 >= 4;
         public Single MeleeAttackStaggeredMult => _MeleeAttackStaggeredMult_IsSet ? _recordData.Slice(_MeleeAttackStaggeredMultLocation, 4).Float() : default(Single);
         #endregion
         #region MeleePowerAttackStaggeredMult
         private int _MeleePowerAttackStaggeredMultLocation => _CSMELocation!.Value.Min + 0x4;
-        private bool _MeleePowerAttackStaggeredMult_IsSet => _CSMELocation.HasValue;
+        private bool _MeleePowerAttackStaggeredMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleePowerAttackStaggeredMultLocation + 1 >= 4;
         public Single MeleePowerAttackStaggeredMult => _MeleePowerAttackStaggeredMult_IsSet ? _recordData.Slice(_MeleePowerAttackStaggeredMultLocation, 4).Float() : default(Single);
         #endregion
         #region MeleePowerAttackBlockingMult
         private int _MeleePowerAttackBlockingMultLocation => _CSMELocation!.Value.Min + 0x8;
-        private bool _MeleePowerAttackBlockingMult_IsSet => _CSMELocation.HasValue;
+        private bool _MeleePowerAttackBlockingMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleePowerAttackBlockingMultLocation + 1 >= 4;
         public Single MeleePowerAttackBlockingMult => _MeleePowerAttackBlockingMult_IsSet ? _recordData.Slice(_MeleePowerAttackBlockingMultLocation, 4).Float() : default(Single);
         #endregion
         #region MeleeBashMult
         private int _MeleeBashMultLocation => _CSMELocation!.Value.Min + 0xC;
-        private bool _MeleeBashMult_IsSet => _CSMELocation.HasValue;
+        private bool _MeleeBashMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeBashMultLocation + 1 >= 4;
         public Single MeleeBashMult => _MeleeBashMult_IsSet ? _recordData.Slice(_MeleeBashMultLocation, 4).Float() : default(Single);
         #endregion
         #region MeleeBashRecoilMult
         private int _MeleeBashRecoilMultLocation => _CSMELocation!.Value.Min + 0x10;
-        private bool _MeleeBashRecoilMult_IsSet => _CSMELocation.HasValue;
+        private bool _MeleeBashRecoilMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeBashRecoilMultLocation + 1 >= 4;
         public Single MeleeBashRecoilMult => _MeleeBashRecoilMult_IsSet ? _recordData.Slice(_MeleeBashRecoilMultLocation, 4).Float() : default(Single);
         #endregion
         #region MeleeBashAttackMult
         private int _MeleeBashAttackMultLocation => _CSMELocation!.Value.Min + 0x14;
-        private bool _MeleeBashAttackMult_IsSet => _CSMELocation.HasValue;
+        private bool _MeleeBashAttackMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeBashAttackMultLocation + 1 >= 4;
         public Single MeleeBashAttackMult => _MeleeBashAttackMult_IsSet ? _recordData.Slice(_MeleeBashAttackMultLocation, 4).Float() : default(Single);
         #endregion
         #region MeleeBashPowerAttackMult
         private int _MeleeBashPowerAttackMultLocation => _CSMELocation!.Value.Min + 0x18;
-        private bool _MeleeBashPowerAttackMult_IsSet => _CSMELocation.HasValue;
+        private bool _MeleeBashPowerAttackMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeBashPowerAttackMultLocation + 1 >= 4;
         public Single MeleeBashPowerAttackMult => _MeleeBashPowerAttackMult_IsSet ? _recordData.Slice(_MeleeBashPowerAttackMultLocation, 4).Float() : default(Single);
         #endregion
         #region MeleeSpecialAttackMult
         private int _MeleeSpecialAttackMultLocation => _CSMELocation!.Value.Min + 0x1C;
-        private bool _MeleeSpecialAttackMult_IsSet => _CSMELocation.HasValue;
+        private bool _MeleeSpecialAttackMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeSpecialAttackMultLocation + 1 >= 4;
         public Single MeleeSpecialAttackMult => _MeleeSpecialAttackMult_IsSet ? _recordData.Slice(_MeleeSpecialAttackMultLocation, 4).Float() : default(Single);
         #endregion
         #region MeleeBlockWhenStaggeredMult
         private int _MeleeBlockWhenStaggeredMultLocation => _CSMELocation!.Value.Min + 0x20;
-        private bool _MeleeBlockWhenStaggeredMult_IsSet => _CSMELocation.HasValue;
+        private bool _MeleeBlockWhenStaggeredMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeBlockWhenStaggeredMultLocation + 1 >= 4;
         public Single MeleeBlockWhenStaggeredMult => _MeleeBlockWhenStaggeredMult_IsSet ? _recordData.Slice(_MeleeBlockWhenStaggeredMultLocation, 4).Float() : default(Single);
         #endregion
         #region MeleeAttackWhenStaggeredMult
         private int _MeleeAttackWhenStaggeredMultLocation => _CSMELocation!.Value.Min + 0x24;
-        private bool _MeleeAttackWhenStaggeredMult_IsSet => _CSMELocation.HasValue;
+        private bool _MeleeAttackWhenStaggeredMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeAttackWhenStaggeredMultLocation + 1 >= 4;
         public Single MeleeAttackWhenStaggeredMult => _MeleeAttackWhenStaggeredMult_IsSet ? _recordData.Slice(_MeleeAttackWhenStaggeredMultLocation, 4).Float() : default(Single);
         #endregion
         private RangeInt32? _CSRALocation;
         #region RangedAccuracyMult
         private int _RangedAccuracyMultLocation => _CSRALocation!.Value.Min;
-        private bool _RangedAccuracyMult_IsSet => _CSRALocation.HasValue;
+        private bool _RangedAccuracyMult_IsSet => _CSRALocation.HasValue && _CSRALocation!.Value.Max - _RangedAccuracyMultLocation + 1 >= 4;
         public Percent RangedAccuracyMult => _RangedAccuracyMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_RangedAccuracyMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region RangedThrowMult
         private int _RangedThrowMultLocation => _CSRALocation!.Value.Min + 0x4;
-        private bool _RangedThrowMult_IsSet => _CSRALocation.HasValue;
+        private bool _RangedThrowMult_IsSet => _CSRALocation.HasValue && _CSRALocation!.Value.Max - _RangedThrowMultLocation + 1 >= 4;
         public Percent RangedThrowMult => _RangedThrowMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_RangedThrowMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region RangedGrenadeAdvancedThrowingMult
         private int _RangedGrenadeAdvancedThrowingMultLocation => _CSRALocation!.Value.Min + 0x8;
-        private bool _RangedGrenadeAdvancedThrowingMult_IsSet => _CSRALocation.HasValue;
+        private bool _RangedGrenadeAdvancedThrowingMult_IsSet => _CSRALocation.HasValue && _CSRALocation!.Value.Max - _RangedGrenadeAdvancedThrowingMultLocation + 1 >= 4;
         public Percent RangedGrenadeAdvancedThrowingMult => _RangedGrenadeAdvancedThrowingMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_RangedGrenadeAdvancedThrowingMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region RangedGrenadeFlashTargetMult
         private int _RangedGrenadeFlashTargetMultLocation => _CSRALocation!.Value.Min + 0xC;
-        private bool _RangedGrenadeFlashTargetMult_IsSet => _CSRALocation.HasValue;
+        private bool _RangedGrenadeFlashTargetMult_IsSet => _CSRALocation.HasValue && _CSRALocation!.Value.Max - _RangedGrenadeFlashTargetMultLocation + 1 >= 4;
         public Percent RangedGrenadeFlashTargetMult => _RangedGrenadeFlashTargetMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_RangedGrenadeFlashTargetMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region RangedGrenadeThrowAtGroupMult
         private int _RangedGrenadeThrowAtGroupMultLocation => _CSRALocation!.Value.Min + 0x10;
-        private bool _RangedGrenadeThrowAtGroupMult_IsSet => _CSRALocation.HasValue;
+        private bool _RangedGrenadeThrowAtGroupMult_IsSet => _CSRALocation.HasValue && _CSRALocation!.Value.Max - _RangedGrenadeThrowAtGroupMultLocation + 1 >= 4;
         public Percent RangedGrenadeThrowAtGroupMult => _RangedGrenadeThrowAtGroupMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_RangedGrenadeThrowAtGroupMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region RangedGrenadeCloseRangeAttackChanceMult
         private int _RangedGrenadeCloseRangeAttackChanceMultLocation => _CSRALocation!.Value.Min + 0x14;
-        private bool _RangedGrenadeCloseRangeAttackChanceMult_IsSet => _CSRALocation.HasValue;
+        private bool _RangedGrenadeCloseRangeAttackChanceMult_IsSet => _CSRALocation.HasValue && _CSRALocation!.Value.Max - _RangedGrenadeCloseRangeAttackChanceMultLocation + 1 >= 4;
         public Percent RangedGrenadeCloseRangeAttackChanceMult => _RangedGrenadeCloseRangeAttackChanceMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_RangedGrenadeCloseRangeAttackChanceMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         private RangeInt32? _CSCRLocation;
         #region CloseRangeDuelingCircleMult
         private int _CloseRangeDuelingCircleMultLocation => _CSCRLocation!.Value.Min;
-        private bool _CloseRangeDuelingCircleMult_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeDuelingCircleMult_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeDuelingCircleMultLocation + 1 >= 4;
         public Percent CloseRangeDuelingCircleMult => _CloseRangeDuelingCircleMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CloseRangeDuelingCircleMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region CloseRangeDuelingFallbackMult
         private int _CloseRangeDuelingFallbackMultLocation => _CSCRLocation!.Value.Min + 0x4;
-        private bool _CloseRangeDuelingFallbackMult_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeDuelingFallbackMult_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeDuelingFallbackMultLocation + 1 >= 4;
         public Percent CloseRangeDuelingFallbackMult => _CloseRangeDuelingFallbackMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CloseRangeDuelingFallbackMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region CloseRangeFlankDistance
         private int _CloseRangeFlankDistanceLocation => _CSCRLocation!.Value.Min + 0x8;
-        private bool _CloseRangeFlankDistance_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeFlankDistance_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeFlankDistanceLocation + 1 >= 4;
         public Percent CloseRangeFlankDistance => _CloseRangeFlankDistance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CloseRangeFlankDistanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region CloseRangeFlankingStalkTime
         private int _CloseRangeFlankingStalkTimeLocation => _CSCRLocation!.Value.Min + 0xC;
-        private bool _CloseRangeFlankingStalkTime_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeFlankingStalkTime_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeFlankingStalkTimeLocation + 1 >= 4;
         public Percent CloseRangeFlankingStalkTime => _CloseRangeFlankingStalkTime_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CloseRangeFlankingStalkTimeLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region CloseRangeChargeDistance
         private int _CloseRangeChargeDistanceLocation => _CSCRLocation!.Value.Min + 0x10;
-        private bool _CloseRangeChargeDistance_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeChargeDistance_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeChargeDistanceLocation + 1 >= 4;
         public Percent CloseRangeChargeDistance => _CloseRangeChargeDistance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CloseRangeChargeDistanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region CloseRangeChargingThrowProbability
         private int _CloseRangeChargingThrowProbabilityLocation => _CSCRLocation!.Value.Min + 0x14;
-        private bool _CloseRangeChargingThrowProbability_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeChargingThrowProbability_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeChargingThrowProbabilityLocation + 1 >= 4;
         public Percent CloseRangeChargingThrowProbability => _CloseRangeChargingThrowProbability_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CloseRangeChargingThrowProbabilityLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region CloseRangeChargingSprintFastProbability
         private int _CloseRangeChargingSprintFastProbabilityLocation => _CSCRLocation!.Value.Min + 0x18;
-        private bool _CloseRangeChargingSprintFastProbability_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeChargingSprintFastProbability_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeChargingSprintFastProbabilityLocation + 1 >= 4;
         public Percent CloseRangeChargingSprintFastProbability => _CloseRangeChargingSprintFastProbability_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CloseRangeChargingSprintFastProbabilityLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region CloseRangeChargingSideswipeProbability
         private int _CloseRangeChargingSideswipeProbabilityLocation => _CSCRLocation!.Value.Min + 0x1C;
-        private bool _CloseRangeChargingSideswipeProbability_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeChargingSideswipeProbability_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeChargingSideswipeProbabilityLocation + 1 >= 4;
         public Percent CloseRangeChargingSideswipeProbability => _CloseRangeChargingSideswipeProbability_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CloseRangeChargingSideswipeProbabilityLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region CloseRangeChargingDisengageProbability
         private int _CloseRangeChargingDisengageProbabilityLocation => _CSCRLocation!.Value.Min + 0x20;
-        private bool _CloseRangeChargingDisengageProbability_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeChargingDisengageProbability_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeChargingDisengageProbabilityLocation + 1 >= 4;
         public Percent CloseRangeChargingDisengageProbability => _CloseRangeChargingDisengageProbability_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CloseRangeChargingDisengageProbabilityLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region CloseRangeChargingThrowMaxTargets
         private int _CloseRangeChargingThrowMaxTargetsLocation => _CSCRLocation!.Value.Min + 0x24;
-        private bool _CloseRangeChargingThrowMaxTargets_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeChargingThrowMaxTargets_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeChargingThrowMaxTargetsLocation + 1 >= 4;
         public UInt32 CloseRangeChargingThrowMaxTargets => _CloseRangeChargingThrowMaxTargets_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_CloseRangeChargingThrowMaxTargetsLocation, 4)) : default(UInt32);
         #endregion
         #region CloseRangeFlankingVariance
         private int _CloseRangeFlankingVarianceLocation => _CSCRLocation!.Value.Min + 0x28;
-        private bool _CloseRangeFlankingVariance_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeFlankingVariance_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeFlankingVarianceLocation + 1 >= 4;
         public Percent CloseRangeFlankingVariance => _CloseRangeFlankingVariance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CloseRangeFlankingVarianceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region CloseRangeRetreatChance
         private int _CloseRangeRetreatChanceLocation => _CSCRLocation!.Value.Min + 0x2C;
-        private bool _CloseRangeRetreatChance_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeRetreatChance_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeRetreatChanceLocation + 1 >= 4;
         public Percent CloseRangeRetreatChance => _CloseRangeRetreatChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CloseRangeRetreatChanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region CloseRangeRetreatDistanceMult
         private int _CloseRangeRetreatDistanceMultLocation => _CSCRLocation!.Value.Min + 0x30;
-        private bool _CloseRangeRetreatDistanceMult_IsSet => _CSCRLocation.HasValue;
+        private bool _CloseRangeRetreatDistanceMult_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeRetreatDistanceMultLocation + 1 >= 4;
         public Percent CloseRangeRetreatDistanceMult => _CloseRangeRetreatDistanceMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CloseRangeRetreatDistanceMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         private RangeInt32? _CSLRLocation;
         #region LongRangeStrafeMult
         private int _LongRangeStrafeMultLocation => _CSLRLocation!.Value.Min;
-        private bool _LongRangeStrafeMult_IsSet => _CSLRLocation.HasValue;
+        private bool _LongRangeStrafeMult_IsSet => _CSLRLocation.HasValue && _CSLRLocation!.Value.Max - _LongRangeStrafeMultLocation + 1 >= 4;
         public Percent LongRangeStrafeMult => _LongRangeStrafeMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_LongRangeStrafeMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region LongRangeAdjustRangeMult
         private int _LongRangeAdjustRangeMultLocation => _CSLRLocation!.Value.Min + 0x4;
-        private bool _LongRangeAdjustRangeMult_IsSet => _CSLRLocation.HasValue;
+        private bool _LongRangeAdjustRangeMult_IsSet => _CSLRLocation.HasValue && _CSLRLocation!.Value.Max - _LongRangeAdjustRangeMultLocation + 1 >= 4;
         public Percent LongRangeAdjustRangeMult => _LongRangeAdjustRangeMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_LongRangeAdjustRangeMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region LongRangeCrouchMult
         private int _LongRangeCrouchMultLocation => _CSLRLocation!.Value.Min + 0x8;
-        private bool _LongRangeCrouchMult_IsSet => _CSLRLocation.HasValue;
+        private bool _LongRangeCrouchMult_IsSet => _CSLRLocation.HasValue && _CSLRLocation!.Value.Max - _LongRangeCrouchMultLocation + 1 >= 4;
         public Percent LongRangeCrouchMult => _LongRangeCrouchMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_LongRangeCrouchMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region LongRangeWaitMult
         private int _LongRangeWaitMultLocation => _CSLRLocation!.Value.Min + 0xC;
-        private bool _LongRangeWaitMult_IsSet => _CSLRLocation.HasValue;
+        private bool _LongRangeWaitMult_IsSet => _CSLRLocation.HasValue && _CSLRLocation!.Value.Max - _LongRangeWaitMultLocation + 1 >= 4;
         public Percent LongRangeWaitMult => _LongRangeWaitMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_LongRangeWaitMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region LongRangeRangeMult
         private int _LongRangeRangeMultLocation => _CSLRLocation!.Value.Min + 0x10;
-        private bool _LongRangeRangeMult_IsSet => _CSLRLocation.HasValue;
+        private bool _LongRangeRangeMult_IsSet => _CSLRLocation.HasValue && _CSLRLocation!.Value.Max - _LongRangeRangeMultLocation + 1 >= 4;
         public Percent LongRangeRangeMult => _LongRangeRangeMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_LongRangeRangeMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region LongRangeProvideSuppressiveFireMult
         private int _LongRangeProvideSuppressiveFireMultLocation => _CSLRLocation!.Value.Min + 0x14;
-        private bool _LongRangeProvideSuppressiveFireMult_IsSet => _CSLRLocation.HasValue;
+        private bool _LongRangeProvideSuppressiveFireMult_IsSet => _CSLRLocation.HasValue && _CSLRLocation!.Value.Max - _LongRangeProvideSuppressiveFireMultLocation + 1 >= 4;
         public Percent LongRangeProvideSuppressiveFireMult => _LongRangeProvideSuppressiveFireMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_LongRangeProvideSuppressiveFireMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region LongRangeRetreatChance
         private int _LongRangeRetreatChanceLocation => _CSLRLocation!.Value.Min + 0x18;
-        private bool _LongRangeRetreatChance_IsSet => _CSLRLocation.HasValue;
+        private bool _LongRangeRetreatChance_IsSet => _CSLRLocation.HasValue && _CSLRLocation!.Value.Max - _LongRangeRetreatChanceLocation + 1 >= 4;
         public Percent LongRangeRetreatChance => _LongRangeRetreatChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_LongRangeRetreatChanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region LongRangeRetreatHideTimeMult
         private int _LongRangeRetreatHideTimeMultLocation => _CSLRLocation!.Value.Min + 0x1C;
-        private bool _LongRangeRetreatHideTimeMult_IsSet => _CSLRLocation.HasValue;
+        private bool _LongRangeRetreatHideTimeMult_IsSet => _CSLRLocation.HasValue && _CSLRLocation!.Value.Max - _LongRangeRetreatHideTimeMultLocation + 1 >= 4;
         public Percent LongRangeRetreatHideTimeMult => _LongRangeRetreatHideTimeMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_LongRangeRetreatHideTimeMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region LongRangeRetreatDistanceMult
         private int _LongRangeRetreatDistanceMultLocation => _CSLRLocation!.Value.Min + 0x20;
-        private bool _LongRangeRetreatDistanceMult_IsSet => _CSLRLocation.HasValue;
+        private bool _LongRangeRetreatDistanceMult_IsSet => _CSLRLocation.HasValue && _CSLRLocation!.Value.Max - _LongRangeRetreatDistanceMultLocation + 1 >= 4;
         public Percent LongRangeRetreatDistanceMult => _LongRangeRetreatDistanceMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_LongRangeRetreatDistanceMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         private RangeInt32? _CSCVLocation;
         #region CoverSearchDistanceMult
         private int _CoverSearchDistanceMultLocation => _CSCVLocation!.Value.Min;
-        private bool _CoverSearchDistanceMult_IsSet => _CSCVLocation.HasValue;
+        private bool _CoverSearchDistanceMult_IsSet => _CSCVLocation.HasValue && _CSCVLocation!.Value.Max - _CoverSearchDistanceMultLocation + 1 >= 4;
         public Percent CoverSearchDistanceMult => _CoverSearchDistanceMult_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CoverSearchDistanceMultLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region CoverSearchSuppressionSensitivity
         private int _CoverSearchSuppressionSensitivityLocation => _CSCVLocation!.Value.Min + 0x4;
-        private bool _CoverSearchSuppressionSensitivity_IsSet => _CSCVLocation.HasValue;
+        private bool _CoverSearchSuppressionSensitivity_IsSet => _CSCVLocation.HasValue && _CSCVLocation!.Value.Max - _CoverSearchSuppressionSensitivityLocation + 1 >= 4;
         public Percent CoverSearchSuppressionSensitivity => _CoverSearchSuppressionSensitivity_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_CoverSearchSuppressionSensitivityLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         private RangeInt32? _CSFLLocation;
         #region FlightHoverChance
         private int _FlightHoverChanceLocation => _CSFLLocation!.Value.Min;
-        private bool _FlightHoverChance_IsSet => _CSFLLocation.HasValue;
+        private bool _FlightHoverChance_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _FlightHoverChanceLocation + 1 >= 4;
         public Percent FlightHoverChance => _FlightHoverChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_FlightHoverChanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region FlightDiveBombChance
         private int _FlightDiveBombChanceLocation => _CSFLLocation!.Value.Min + 0x4;
-        private bool _FlightDiveBombChance_IsSet => _CSFLLocation.HasValue;
+        private bool _FlightDiveBombChance_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _FlightDiveBombChanceLocation + 1 >= 4;
         public Percent FlightDiveBombChance => _FlightDiveBombChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_FlightDiveBombChanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region FlightGroundAttackChance
         private int _FlightGroundAttackChanceLocation => _CSFLLocation!.Value.Min + 0x8;
-        private bool _FlightGroundAttackChance_IsSet => _CSFLLocation.HasValue;
+        private bool _FlightGroundAttackChance_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _FlightGroundAttackChanceLocation + 1 >= 4;
         public Percent FlightGroundAttackChance => _FlightGroundAttackChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_FlightGroundAttackChanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region FlightHoverTime
         private int _FlightHoverTimeLocation => _CSFLLocation!.Value.Min + 0xC;
-        private bool _FlightHoverTime_IsSet => _CSFLLocation.HasValue;
+        private bool _FlightHoverTime_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _FlightHoverTimeLocation + 1 >= 4;
         public Percent FlightHoverTime => _FlightHoverTime_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_FlightHoverTimeLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region FlightGroundAttackTime
         private int _FlightGroundAttackTimeLocation => _CSFLLocation!.Value.Min + 0x10;
-        private bool _FlightGroundAttackTime_IsSet => _CSFLLocation.HasValue;
+        private bool _FlightGroundAttackTime_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _FlightGroundAttackTimeLocation + 1 >= 4;
         public Percent FlightGroundAttackTime => _FlightGroundAttackTime_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_FlightGroundAttackTimeLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region FlightPerchAttackChance
         private int _FlightPerchAttackChanceLocation => _CSFLLocation!.Value.Min + 0x14;
-        private bool _FlightPerchAttackChance_IsSet => _CSFLLocation.HasValue;
+        private bool _FlightPerchAttackChance_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _FlightPerchAttackChanceLocation + 1 >= 4;
         public Percent FlightPerchAttackChance => _FlightPerchAttackChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_FlightPerchAttackChanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region FlightPerchAttackTime
         private int _FlightPerchAttackTimeLocation => _CSFLLocation!.Value.Min + 0x18;
-        private bool _FlightPerchAttackTime_IsSet => _CSFLLocation.HasValue;
+        private bool _FlightPerchAttackTime_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _FlightPerchAttackTimeLocation + 1 >= 4;
         public Percent FlightPerchAttackTime => _FlightPerchAttackTime_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_FlightPerchAttackTimeLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region FlightFlyingAttackChance
         private int _FlightFlyingAttackChanceLocation => _CSFLLocation!.Value.Min + 0x1C;
-        private bool _FlightFlyingAttackChance_IsSet => _CSFLLocation.HasValue;
+        private bool _FlightFlyingAttackChance_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _FlightFlyingAttackChanceLocation + 1 >= 4;
         public Percent FlightFlyingAttackChance => _FlightFlyingAttackChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_FlightFlyingAttackChanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         private RangeInt32? _CSTNLocation;
         #region TunnelCostMult
         private int _TunnelCostMultLocation => _CSTNLocation!.Value.Min;
-        private bool _TunnelCostMult_IsSet => _CSTNLocation.HasValue;
+        private bool _TunnelCostMult_IsSet => _CSTNLocation.HasValue && _CSTNLocation!.Value.Max - _TunnelCostMultLocation + 1 >= 4;
         public Single TunnelCostMult => _TunnelCostMult_IsSet ? _recordData.Slice(_TunnelCostMultLocation, 4).Float() : default(Single);
         #endregion
         #region TunnelChance
         private int _TunnelChanceLocation => _CSTNLocation!.Value.Min + 0x4;
-        private bool _TunnelChance_IsSet => _CSTNLocation.HasValue;
+        private bool _TunnelChance_IsSet => _CSTNLocation.HasValue && _CSTNLocation!.Value.Max - _TunnelChanceLocation + 1 >= 4;
         public Percent TunnelChance => _TunnelChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_TunnelChanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region TunnelMaxDistance
         private int _TunnelMaxDistanceLocation => _CSTNLocation!.Value.Min + 0x8;
-        private bool _TunnelMaxDistance_IsSet => _CSTNLocation.HasValue;
+        private bool _TunnelMaxDistance_IsSet => _CSTNLocation.HasValue && _CSTNLocation!.Value.Max - _TunnelMaxDistanceLocation + 1 >= 4;
         public Single TunnelMaxDistance => _TunnelMaxDistance_IsSet ? _recordData.Slice(_TunnelMaxDistanceLocation, 4).Float() : default(Single);
         #endregion
         #region TunnelSpeedMult
         private int _TunnelSpeedMultLocation => _CSTNLocation!.Value.Min + 0xC;
-        private bool _TunnelSpeedMult_IsSet => _CSTNLocation.HasValue;
+        private bool _TunnelSpeedMult_IsSet => _CSTNLocation.HasValue && _CSTNLocation!.Value.Max - _TunnelSpeedMultLocation + 1 >= 4;
         public Single TunnelSpeedMult => _TunnelSpeedMult_IsSet ? _recordData.Slice(_TunnelSpeedMultLocation, 4).Float() : default(Single);
         #endregion
         #region TunnelMinTime
         private int _TunnelMinTimeLocation => _CSTNLocation!.Value.Min + 0x10;
-        private bool _TunnelMinTime_IsSet => _CSTNLocation.HasValue;
+        private bool _TunnelMinTime_IsSet => _CSTNLocation.HasValue && _CSTNLocation!.Value.Max - _TunnelMinTimeLocation + 1 >= 4;
         public Single TunnelMinTime => _TunnelMinTime_IsSet ? _recordData.Slice(_TunnelMinTimeLocation, 4).Float() : default(Single);
         #endregion
         #region TunnelMaxTime
         private int _TunnelMaxTimeLocation => _CSTNLocation!.Value.Min + 0x14;
-        private bool _TunnelMaxTime_IsSet => _CSTNLocation.HasValue;
+        private bool _TunnelMaxTime_IsSet => _CSTNLocation.HasValue && _CSTNLocation!.Value.Max - _TunnelMaxTimeLocation + 1 >= 4;
         public Single TunnelMaxTime => _TunnelMaxTime_IsSet ? _recordData.Slice(_TunnelMaxTimeLocation, 4).Float() : default(Single);
         #endregion
         #region TunnelMaximumTime
         private int _TunnelMaximumTimeLocation => _CSTNLocation!.Value.Min + 0x18;
-        private bool _TunnelMaximumTime_IsSet => _CSTNLocation.HasValue;
+        private bool _TunnelMaximumTime_IsSet => _CSTNLocation.HasValue && _CSTNLocation!.Value.Max - _TunnelMaximumTimeLocation + 1 >= 4;
         public Single TunnelMaximumTime => _TunnelMaximumTime_IsSet ? _recordData.Slice(_TunnelMaximumTimeLocation, 4).Float() : default(Single);
         #endregion
         #region TunnelCooldown
         private int _TunnelCooldownLocation => _CSTNLocation!.Value.Min + 0x1C;
-        private bool _TunnelCooldown_IsSet => _CSTNLocation.HasValue;
+        private bool _TunnelCooldown_IsSet => _CSTNLocation.HasValue && _CSTNLocation!.Value.Max - _TunnelCooldownLocation + 1 >= 4;
         public Single TunnelCooldown => _TunnelCooldown_IsSet ? _recordData.Slice(_TunnelCooldownLocation, 4).Float() : default(Single);
         #endregion
         private RangeInt32? _CSSGLocation;
         #region SpaceGeneralPilotSkill
         private int _SpaceGeneralPilotSkillLocation => _CSSGLocation!.Value.Min;
-        private bool _SpaceGeneralPilotSkill_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralPilotSkill_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralPilotSkillLocation + 1 >= 4;
         public Percent SpaceGeneralPilotSkill => _SpaceGeneralPilotSkill_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralPilotSkillLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralAccuracy
         private int _SpaceGeneralAccuracyLocation => _CSSGLocation!.Value.Min + 0x4;
-        private bool _SpaceGeneralAccuracy_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralAccuracy_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralAccuracyLocation + 1 >= 4;
         public Percent SpaceGeneralAccuracy => _SpaceGeneralAccuracy_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralAccuracyLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralTargetShield
         private int _SpaceGeneralTargetShieldLocation => _CSSGLocation!.Value.Min + 0x8;
-        private bool _SpaceGeneralTargetShield_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralTargetShield_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralTargetShieldLocation + 1 >= 4;
         public Percent SpaceGeneralTargetShield => _SpaceGeneralTargetShield_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralTargetShieldLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralAdjustment
         private int _SpaceGeneralAdjustmentLocation => _CSSGLocation!.Value.Min + 0xC;
-        private bool _SpaceGeneralAdjustment_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralAdjustment_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralAdjustmentLocation + 1 >= 4;
         public Single SpaceGeneralAdjustment => _SpaceGeneralAdjustment_IsSet ? _recordData.Slice(_SpaceGeneralAdjustmentLocation, 4).Float() : default(Single);
         #endregion
         #region SpaceGeneralEngageManeuverChanceDirectAttack
         private int _SpaceGeneralEngageManeuverChanceDirectAttackLocation => _CSSGLocation!.Value.Min + 0x10;
-        private bool _SpaceGeneralEngageManeuverChanceDirectAttack_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralEngageManeuverChanceDirectAttack_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralEngageManeuverChanceDirectAttackLocation + 1 >= 4;
         public Percent SpaceGeneralEngageManeuverChanceDirectAttack => _SpaceGeneralEngageManeuverChanceDirectAttack_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralEngageManeuverChanceDirectAttackLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralEngageManeuverChancePass
         private int _SpaceGeneralEngageManeuverChancePassLocation => _CSSGLocation!.Value.Min + 0x14;
-        private bool _SpaceGeneralEngageManeuverChancePass_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralEngageManeuverChancePass_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralEngageManeuverChancePassLocation + 1 >= 4;
         public Percent SpaceGeneralEngageManeuverChancePass => _SpaceGeneralEngageManeuverChancePass_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralEngageManeuverChancePassLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralEngageManeuverChanceLeadTurn
         private int _SpaceGeneralEngageManeuverChanceLeadTurnLocation => _CSSGLocation!.Value.Min + 0x18;
-        private bool _SpaceGeneralEngageManeuverChanceLeadTurn_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralEngageManeuverChanceLeadTurn_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralEngageManeuverChanceLeadTurnLocation + 1 >= 4;
         public Percent SpaceGeneralEngageManeuverChanceLeadTurn => _SpaceGeneralEngageManeuverChanceLeadTurn_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralEngageManeuverChanceLeadTurnLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralEngageManeuverChanceSlideTurn
         private int _SpaceGeneralEngageManeuverChanceSlideTurnLocation => _CSSGLocation!.Value.Min + 0x1C;
-        private bool _SpaceGeneralEngageManeuverChanceSlideTurn_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralEngageManeuverChanceSlideTurn_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralEngageManeuverChanceSlideTurnLocation + 1 >= 4;
         public Percent SpaceGeneralEngageManeuverChanceSlideTurn => _SpaceGeneralEngageManeuverChanceSlideTurn_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralEngageManeuverChanceSlideTurnLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralEngageManeuverChanceBarrelRoll
         private int _SpaceGeneralEngageManeuverChanceBarrelRollLocation => _CSSGLocation!.Value.Min + 0x20;
-        private bool _SpaceGeneralEngageManeuverChanceBarrelRoll_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralEngageManeuverChanceBarrelRoll_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralEngageManeuverChanceBarrelRollLocation + 1 >= 4;
         public Percent SpaceGeneralEngageManeuverChanceBarrelRoll => _SpaceGeneralEngageManeuverChanceBarrelRoll_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralEngageManeuverChanceBarrelRollLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralEvadeManeuverChanceBreak
         private int _SpaceGeneralEvadeManeuverChanceBreakLocation => _CSSGLocation!.Value.Min + 0x24;
-        private bool _SpaceGeneralEvadeManeuverChanceBreak_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralEvadeManeuverChanceBreak_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralEvadeManeuverChanceBreakLocation + 1 >= 4;
         public Percent SpaceGeneralEvadeManeuverChanceBreak => _SpaceGeneralEvadeManeuverChanceBreak_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralEvadeManeuverChanceBreakLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralEvadeManeuverChanceScissors
         private int _SpaceGeneralEvadeManeuverChanceScissorsLocation => _CSSGLocation!.Value.Min + 0x28;
-        private bool _SpaceGeneralEvadeManeuverChanceScissors_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralEvadeManeuverChanceScissors_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralEvadeManeuverChanceScissorsLocation + 1 >= 4;
         public Percent SpaceGeneralEvadeManeuverChanceScissors => _SpaceGeneralEvadeManeuverChanceScissors_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralEvadeManeuverChanceScissorsLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralEvadeManeuverChanceCut
         private int _SpaceGeneralEvadeManeuverChanceCutLocation => _CSSGLocation!.Value.Min + 0x2C;
-        private bool _SpaceGeneralEvadeManeuverChanceCut_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralEvadeManeuverChanceCut_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralEvadeManeuverChanceCutLocation + 1 >= 4;
         public Percent SpaceGeneralEvadeManeuverChanceCut => _SpaceGeneralEvadeManeuverChanceCut_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralEvadeManeuverChanceCutLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralEvadeManeuverChanceBoost
         private int _SpaceGeneralEvadeManeuverChanceBoostLocation => _CSSGLocation!.Value.Min + 0x30;
-        private bool _SpaceGeneralEvadeManeuverChanceBoost_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralEvadeManeuverChanceBoost_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralEvadeManeuverChanceBoostLocation + 1 >= 4;
         public Percent SpaceGeneralEvadeManeuverChanceBoost => _SpaceGeneralEvadeManeuverChanceBoost_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralEvadeManeuverChanceBoostLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralAcquireManeuverChanceSliceback
         private int _SpaceGeneralAcquireManeuverChanceSlicebackLocation => _CSSGLocation!.Value.Min + 0x34;
-        private bool _SpaceGeneralAcquireManeuverChanceSliceback_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralAcquireManeuverChanceSliceback_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralAcquireManeuverChanceSlicebackLocation + 1 >= 4;
         public Percent SpaceGeneralAcquireManeuverChanceSliceback => _SpaceGeneralAcquireManeuverChanceSliceback_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralAcquireManeuverChanceSlicebackLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralAcquireManeuverChanceStrafeTurn
         private int _SpaceGeneralAcquireManeuverChanceStrafeTurnLocation => _CSSGLocation!.Value.Min + 0x38;
-        private bool _SpaceGeneralAcquireManeuverChanceStrafeTurn_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralAcquireManeuverChanceStrafeTurn_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralAcquireManeuverChanceStrafeTurnLocation + 1 >= 4;
         public Percent SpaceGeneralAcquireManeuverChanceStrafeTurn => _SpaceGeneralAcquireManeuverChanceStrafeTurn_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralAcquireManeuverChanceStrafeTurnLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralAcquireManeuverChanceAcquire
         private int _SpaceGeneralAcquireManeuverChanceAcquireLocation => _CSSGLocation!.Value.Min + 0x3C;
-        private bool _SpaceGeneralAcquireManeuverChanceAcquire_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralAcquireManeuverChanceAcquire_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralAcquireManeuverChanceAcquireLocation + 1 >= 4;
         public Percent SpaceGeneralAcquireManeuverChanceAcquire => _SpaceGeneralAcquireManeuverChanceAcquire_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralAcquireManeuverChanceAcquireLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralAcquireManeuverChanceTurn
         private int _SpaceGeneralAcquireManeuverChanceTurnLocation => _CSSGLocation!.Value.Min + 0x40;
-        private bool _SpaceGeneralAcquireManeuverChanceTurn_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralAcquireManeuverChanceTurn_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralAcquireManeuverChanceTurnLocation + 1 >= 4;
         public Percent SpaceGeneralAcquireManeuverChanceTurn => _SpaceGeneralAcquireManeuverChanceTurn_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralAcquireManeuverChanceTurnLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralDisengageManeuverChance
         private int _SpaceGeneralDisengageManeuverChanceLocation => _CSSGLocation!.Value.Min + 0x44;
-        private bool _SpaceGeneralDisengageManeuverChance_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralDisengageManeuverChance_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralDisengageManeuverChanceLocation + 1 >= 4;
         public Percent SpaceGeneralDisengageManeuverChance => _SpaceGeneralDisengageManeuverChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceGeneralDisengageManeuverChanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceGeneralMissileSeekingStrength
         private int _SpaceGeneralMissileSeekingStrengthLocation => _CSSGLocation!.Value.Min + 0x48;
-        private bool _SpaceGeneralMissileSeekingStrength_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralMissileSeekingStrength_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralMissileSeekingStrengthLocation + 1 >= 4;
         public Single SpaceGeneralMissileSeekingStrength => _SpaceGeneralMissileSeekingStrength_IsSet ? _recordData.Slice(_SpaceGeneralMissileSeekingStrengthLocation, 4).Float() : default(Single);
         #endregion
         #region SpaceGeneralMinTimeBetweenBoosts
         private int _SpaceGeneralMinTimeBetweenBoostsLocation => _CSSGLocation!.Value.Min + 0x4C;
-        private bool _SpaceGeneralMinTimeBetweenBoosts_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralMinTimeBetweenBoosts_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralMinTimeBetweenBoostsLocation + 1 >= 4;
         public Single SpaceGeneralMinTimeBetweenBoosts => _SpaceGeneralMinTimeBetweenBoosts_IsSet ? _recordData.Slice(_SpaceGeneralMinTimeBetweenBoostsLocation, 4).Float() : default(Single);
         #endregion
         #region SpaceGeneralCombatStrafing
         private int _SpaceGeneralCombatStrafingLocation => _CSSGLocation!.Value.Min + 0x50;
-        private bool _SpaceGeneralCombatStrafing_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralCombatStrafing_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralCombatStrafingLocation + 1 >= 1;
         public Boolean SpaceGeneralCombatStrafing => _SpaceGeneralCombatStrafing_IsSet ? _recordData.Slice(_SpaceGeneralCombatStrafingLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region SpaceGeneralRollsDuringBoost
         private int _SpaceGeneralRollsDuringBoostLocation => _CSSGLocation!.Value.Min + 0x51;
-        private bool _SpaceGeneralRollsDuringBoost_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralRollsDuringBoost_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralRollsDuringBoostLocation + 1 >= 1;
         public Boolean SpaceGeneralRollsDuringBoost => _SpaceGeneralRollsDuringBoost_IsSet ? _recordData.Slice(_SpaceGeneralRollsDuringBoostLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region UnknownCSSG
         private int _UnknownCSSGLocation => _CSSGLocation!.Value.Min + 0x52;
-        private bool _UnknownCSSG_IsSet => _CSSGLocation.HasValue;
+        private bool _UnknownCSSG_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _UnknownCSSGLocation + 1 >= 2;
         public Int16 UnknownCSSG => _UnknownCSSG_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_UnknownCSSGLocation, 2)) : default(Int16);
         #endregion
         #region SpaceGeneralPowerWeighting
         private int _SpaceGeneralPowerWeightingLocation => _CSSGLocation!.Value.Min + 0x54;
-        private bool _SpaceGeneralPowerWeighting_IsSet => _CSSGLocation.HasValue;
+        private bool _SpaceGeneralPowerWeighting_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralPowerWeightingLocation + 1 >= 1;
         private ICombatStylePowerWeightingGetter? _SpaceGeneralPowerWeighting => _SpaceGeneralPowerWeighting_IsSet ? CombatStylePowerWeightingBinaryOverlay.CombatStylePowerWeightingFactory(_recordData.Slice(_SpaceGeneralPowerWeightingLocation), _package) : default;
         public ICombatStylePowerWeightingGetter SpaceGeneralPowerWeighting => _SpaceGeneralPowerWeighting ?? new CombatStylePowerWeighting();
         #endregion
         private RangeInt32? _CSSMLocation;
         #region SpaceManeuverTypesMaxTime
         private int _SpaceManeuverTypesMaxTimeLocation => _CSSMLocation!.Value.Min;
-        private bool _SpaceManeuverTypesMaxTime_IsSet => _CSSMLocation.HasValue;
+        private bool _SpaceManeuverTypesMaxTime_IsSet => _CSSMLocation.HasValue && _CSSMLocation!.Value.Max - _SpaceManeuverTypesMaxTimeLocation + 1 >= 1;
         private ICombatStyleManeuverTimingGetter? _SpaceManeuverTypesMaxTime => _SpaceManeuverTypesMaxTime_IsSet ? CombatStyleManeuverTimingBinaryOverlay.CombatStyleManeuverTimingFactory(_recordData.Slice(_SpaceManeuverTypesMaxTimeLocation), _package) : default;
         public ICombatStyleManeuverTimingGetter SpaceManeuverTypesMaxTime => _SpaceManeuverTypesMaxTime ?? new CombatStyleManeuverTiming();
         #endregion
         #region SpaceManeuverTypesReentryDelays
         private int _SpaceManeuverTypesReentryDelaysLocation => _CSSMLocation!.Value.Min + 0x20;
-        private bool _SpaceManeuverTypesReentryDelays_IsSet => _CSSMLocation.HasValue;
+        private bool _SpaceManeuverTypesReentryDelays_IsSet => _CSSMLocation.HasValue && _CSSMLocation!.Value.Max - _SpaceManeuverTypesReentryDelaysLocation + 1 >= 1;
         private ICombatStyleManeuverTimingGetter? _SpaceManeuverTypesReentryDelays => _SpaceManeuverTypesReentryDelays_IsSet ? CombatStyleManeuverTimingBinaryOverlay.CombatStyleManeuverTimingFactory(_recordData.Slice(_SpaceManeuverTypesReentryDelaysLocation), _package) : default;
         public ICombatStyleManeuverTimingGetter SpaceManeuverTypesReentryDelays => _SpaceManeuverTypesReentryDelays ?? new CombatStyleManeuverTiming();
         #endregion
         private RangeInt32? _CSSRLocation;
         #region SpaceRepairDamageThreshold
         private int _SpaceRepairDamageThresholdLocation => _CSSRLocation!.Value.Min;
-        private bool _SpaceRepairDamageThreshold_IsSet => _CSSRLocation.HasValue;
+        private bool _SpaceRepairDamageThreshold_IsSet => _CSSRLocation.HasValue && _CSSRLocation!.Value.Max - _SpaceRepairDamageThresholdLocation + 1 >= 4;
         public Percent SpaceRepairDamageThreshold => _SpaceRepairDamageThreshold_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceRepairDamageThresholdLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceRepairFarawayDistance
         private int _SpaceRepairFarawayDistanceLocation => _CSSRLocation!.Value.Min + 0x4;
-        private bool _SpaceRepairFarawayDistance_IsSet => _CSSRLocation.HasValue;
+        private bool _SpaceRepairFarawayDistance_IsSet => _CSSRLocation.HasValue && _CSSRLocation!.Value.Max - _SpaceRepairFarawayDistanceLocation + 1 >= 4;
         public Percent SpaceRepairFarawayDistance => _SpaceRepairFarawayDistance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceRepairFarawayDistanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceRepairPowerToUse
         private int _SpaceRepairPowerToUseLocation => _CSSRLocation!.Value.Min + 0x8;
-        private bool _SpaceRepairPowerToUse_IsSet => _CSSRLocation.HasValue;
+        private bool _SpaceRepairPowerToUse_IsSet => _CSSRLocation.HasValue && _CSSRLocation!.Value.Max - _SpaceRepairPowerToUseLocation + 1 >= 4;
         public Percent SpaceRepairPowerToUse => _SpaceRepairPowerToUse_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceRepairPowerToUseLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceRepairInClosePowerWeightingTables
         private int _SpaceRepairInClosePowerWeightingTablesLocation => _CSSRLocation!.Value.Min + 0xC;
-        private bool _SpaceRepairInClosePowerWeightingTables_IsSet => _CSSRLocation.HasValue;
+        private bool _SpaceRepairInClosePowerWeightingTables_IsSet => _CSSRLocation.HasValue && _CSSRLocation!.Value.Max - _SpaceRepairInClosePowerWeightingTablesLocation + 1 >= 1;
         private ICombatStylePowerWeightingGetter? _SpaceRepairInClosePowerWeightingTables => _SpaceRepairInClosePowerWeightingTables_IsSet ? CombatStylePowerWeightingBinaryOverlay.CombatStylePowerWeightingFactory(_recordData.Slice(_SpaceRepairInClosePowerWeightingTablesLocation), _package) : default;
         public ICombatStylePowerWeightingGetter SpaceRepairInClosePowerWeightingTables => _SpaceRepairInClosePowerWeightingTables ?? new CombatStylePowerWeighting();
         #endregion
         #region SpaceRepairFarawayPowerWeightingTables
         private int _SpaceRepairFarawayPowerWeightingTablesLocation => _CSSRLocation!.Value.Min + 0x30;
-        private bool _SpaceRepairFarawayPowerWeightingTables_IsSet => _CSSRLocation.HasValue;
+        private bool _SpaceRepairFarawayPowerWeightingTables_IsSet => _CSSRLocation.HasValue && _CSSRLocation!.Value.Max - _SpaceRepairFarawayPowerWeightingTablesLocation + 1 >= 1;
         private ICombatStylePowerWeightingGetter? _SpaceRepairFarawayPowerWeightingTables => _SpaceRepairFarawayPowerWeightingTables_IsSet ? CombatStylePowerWeightingBinaryOverlay.CombatStylePowerWeightingFactory(_recordData.Slice(_SpaceRepairFarawayPowerWeightingTablesLocation), _package) : default;
         public ICombatStylePowerWeightingGetter SpaceRepairFarawayPowerWeightingTables => _SpaceRepairFarawayPowerWeightingTables ?? new CombatStylePowerWeighting();
         #endregion
         private RangeInt32? _CSSALocation;
         #region SpaceApproachingMinDistance
         private int _SpaceApproachingMinDistanceLocation => _CSSALocation!.Value.Min;
-        private bool _SpaceApproachingMinDistance_IsSet => _CSSALocation.HasValue;
+        private bool _SpaceApproachingMinDistance_IsSet => _CSSALocation.HasValue && _CSSALocation!.Value.Max - _SpaceApproachingMinDistanceLocation + 1 >= 4;
         public Percent SpaceApproachingMinDistance => _SpaceApproachingMinDistance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SpaceApproachingMinDistanceLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region SpaceApproachingWeighting
         private int _SpaceApproachingWeightingLocation => _CSSALocation!.Value.Min + 0x4;
-        private bool _SpaceApproachingWeighting_IsSet => _CSSALocation.HasValue;
+        private bool _SpaceApproachingWeighting_IsSet => _CSSALocation.HasValue && _CSSALocation!.Value.Max - _SpaceApproachingWeightingLocation + 1 >= 1;
         private ICombatStylePowerWeightingGetter? _SpaceApproachingWeighting => _SpaceApproachingWeighting_IsSet ? CombatStylePowerWeightingBinaryOverlay.CombatStylePowerWeightingFactory(_recordData.Slice(_SpaceApproachingWeightingLocation), _package) : default;
         public ICombatStylePowerWeightingGetter SpaceApproachingWeighting => _SpaceApproachingWeighting ?? new CombatStylePowerWeighting();
         #endregion
         private RangeInt32? _CSSDLocation;
         #region SpaceDetectionRating1
         private int _SpaceDetectionRating1Location => _CSSDLocation!.Value.Min;
-        private bool _SpaceDetectionRating1_IsSet => _CSSDLocation.HasValue;
+        private bool _SpaceDetectionRating1_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SpaceDetectionRating1Location + 1 >= 4;
         public Single SpaceDetectionRating1 => _SpaceDetectionRating1_IsSet ? _recordData.Slice(_SpaceDetectionRating1Location, 4).Float() : default(Single);
         #endregion
         #region SpaceDetectionRating2
         private int _SpaceDetectionRating2Location => _CSSDLocation!.Value.Min + 0x4;
-        private bool _SpaceDetectionRating2_IsSet => _CSSDLocation.HasValue;
+        private bool _SpaceDetectionRating2_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SpaceDetectionRating2Location + 1 >= 4;
         public Single SpaceDetectionRating2 => _SpaceDetectionRating2_IsSet ? _recordData.Slice(_SpaceDetectionRating2Location, 4).Float() : default(Single);
         #endregion
         #region SpaceDetectionRating3
         private int _SpaceDetectionRating3Location => _CSSDLocation!.Value.Min + 0x8;
-        private bool _SpaceDetectionRating3_IsSet => _CSSDLocation.HasValue;
+        private bool _SpaceDetectionRating3_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SpaceDetectionRating3Location + 1 >= 4;
         public Single SpaceDetectionRating3 => _SpaceDetectionRating3_IsSet ? _recordData.Slice(_SpaceDetectionRating3Location, 4).Float() : default(Single);
         #endregion
         #region Flags

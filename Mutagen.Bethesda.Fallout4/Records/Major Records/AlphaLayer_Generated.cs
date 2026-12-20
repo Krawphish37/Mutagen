@@ -829,7 +829,7 @@ namespace Mutagen.Bethesda.Fallout4
             var hash = new HashCode();
             if (item.AlphaLayerData is {} AlphaLayerDataItem)
             {
-                hash.Add(AlphaLayerDataItem);
+                hash.AddBytes(AlphaLayerDataItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1090,8 +1090,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.VTXT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AlphaLayerData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AlphaLayerData = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AlphaLayer_FieldIndex.AlphaLayerData;
                 }
                 default:

@@ -334,6 +334,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -380,6 +382,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -2067,47 +2071,49 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        Name = 7,
-        DecksPercentBeforeShuffle = 8,
-        BlackJackPayoutRatio = 9,
-        SlotReelSymbol1 = 10,
-        SlotReelSymbol2 = 11,
-        SlotReelSymbol3 = 12,
-        SlotReelSymbol4 = 13,
-        SlotReelSymbol5 = 14,
-        SlotReelSymbol6 = 15,
-        SlotReelSymbolW = 16,
-        NumberOfDecks = 17,
-        MaxWinnings = 18,
-        Currency = 19,
-        CasinoWinningsQuest = 20,
-        DealerStayOnSoft17 = 21,
-        ChipModelOneDollar = 22,
-        ChipModelFiveDollar = 23,
-        ChipModelTenDollar = 24,
-        ChipModelTwentyFiveDollar = 25,
-        ChipModelOneHundredDollar = 26,
-        ChipModelFiveHundredDollar = 27,
-        ChipModelRoulette = 28,
-        SlotMachineModel = 29,
-        SlotMachineModel2 = 30,
-        BlackJackTableModel = 31,
-        BlackJackTableModelRelated = 32,
-        RouletteTableModel = 33,
-        SlotReelTextureSymbol1 = 34,
-        SlotReelTextureSymbol2 = 35,
-        SlotReelTextureSymbol3 = 36,
-        SlotReelTextureSymbol4 = 37,
-        SlotReelTextureSymbol5 = 38,
-        SlotReelTextureSymbol6 = 39,
-        SlotReelTextureSymbolW = 40,
-        BlackJackDeckTexture1 = 41,
-        BlackJackDeckTexture2 = 42,
-        BlackJackDeckTexture3 = 43,
-        BlackJackDeckTexture4 = 44,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        Name = 9,
+        DecksPercentBeforeShuffle = 10,
+        BlackJackPayoutRatio = 11,
+        SlotReelSymbol1 = 12,
+        SlotReelSymbol2 = 13,
+        SlotReelSymbol3 = 14,
+        SlotReelSymbol4 = 15,
+        SlotReelSymbol5 = 16,
+        SlotReelSymbol6 = 17,
+        SlotReelSymbolW = 18,
+        NumberOfDecks = 19,
+        MaxWinnings = 20,
+        Currency = 21,
+        CasinoWinningsQuest = 22,
+        DealerStayOnSoft17 = 23,
+        ChipModelOneDollar = 24,
+        ChipModelFiveDollar = 25,
+        ChipModelTenDollar = 26,
+        ChipModelTwentyFiveDollar = 27,
+        ChipModelOneHundredDollar = 28,
+        ChipModelFiveHundredDollar = 29,
+        ChipModelRoulette = 30,
+        SlotMachineModel = 31,
+        SlotMachineModel2 = 32,
+        BlackJackTableModel = 33,
+        BlackJackTableModelRelated = 34,
+        RouletteTableModel = 35,
+        SlotReelTextureSymbol1 = 36,
+        SlotReelTextureSymbol2 = 37,
+        SlotReelTextureSymbol3 = 38,
+        SlotReelTextureSymbol4 = 39,
+        SlotReelTextureSymbol5 = 40,
+        SlotReelTextureSymbol6 = 41,
+        SlotReelTextureSymbolW = 42,
+        BlackJackDeckTexture1 = 43,
+        BlackJackDeckTexture2 = 44,
+        BlackJackDeckTexture3 = 45,
+        BlackJackDeckTexture4 = 46,
     }
     #endregion
 
@@ -2120,7 +2126,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 38;
 
-        public const ushort FieldCount = 45;
+        public const ushort FieldCount = 47;
 
         public static readonly Type MaskType = typeof(Casino.Mask<>);
 
@@ -2607,6 +2613,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Casino_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (Casino_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Casino_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Casino_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Casino_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2629,6 +2639,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Casino_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Casino_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Casino_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Casino_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -3617,6 +3631,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -3624,6 +3639,7 @@ namespace Mutagen.Bethesda.Fallout3
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Casino_FieldIndex.Name;
                 }
                 case RecordTypeInts.DATA:
@@ -3631,35 +3647,63 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DecksPercentBeforeShuffle");
                     item.DecksPercentBeforeShuffle = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BlackJackPayoutRatio");
                     item.BlackJackPayoutRatio = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SlotReelSymbol1");
                     item.SlotReelSymbol1 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SlotReelSymbol2");
                     item.SlotReelSymbol2 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SlotReelSymbol3");
                     item.SlotReelSymbol3 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SlotReelSymbol4");
                     item.SlotReelSymbol4 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SlotReelSymbol5");
                     item.SlotReelSymbol5 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SlotReelSymbol6");
                     item.SlotReelSymbol6 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SlotReelSymbolW");
                     item.SlotReelSymbolW = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NumberOfDecks");
                     item.NumberOfDecks = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxWinnings");
                     item.MaxWinnings = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Currency");
                     item.Currency.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CasinoWinningsQuest");
                     item.CasinoWinningsQuest.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DealerStayOnSoft17");
                     item.DealerStayOnSoft17 = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
                         reader: dataFrame,
                         byteLength: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Casino_FieldIndex.DealerStayOnSoft17;
                 }
                 case RecordTypeInts.MODL:
@@ -3667,74 +3711,90 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.DealerStayOnSoft17)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelOneDollar");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.ChipModelOneDollar = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.ChipModelOneDollar, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.ChipModelOneDollar)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelFiveDollar");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.ChipModelFiveDollar = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.ChipModelFiveDollar, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.ChipModelFiveDollar)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelTenDollar");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.ChipModelTenDollar = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.ChipModelTenDollar, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.ChipModelTenDollar)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelTwentyFiveDollar");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.ChipModelTwentyFiveDollar = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.ChipModelTwentyFiveDollar, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.ChipModelTwentyFiveDollar)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelOneHundredDollar");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.ChipModelOneHundredDollar = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.ChipModelOneHundredDollar, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.ChipModelOneHundredDollar)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelFiveHundredDollar");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.ChipModelFiveHundredDollar = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.ChipModelFiveHundredDollar, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.ChipModelFiveHundredDollar)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelRoulette");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.ChipModelRoulette = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.ChipModelRoulette, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.ChipModelRoulette)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotMachineModel");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SlotMachineModel = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.SlotMachineModel, nextRecordType);
                     }
                     else
@@ -3742,60 +3802,76 @@ namespace Mutagen.Bethesda.Fallout3
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelOneDollar");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.ChipModelOneDollar = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.ChipModelOneDollar, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelFiveDollar");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.ChipModelFiveDollar = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.ChipModelFiveDollar, nextRecordType);
                             case 2:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelTenDollar");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.ChipModelTenDollar = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.ChipModelTenDollar, nextRecordType);
                             case 3:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelTwentyFiveDollar");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.ChipModelTwentyFiveDollar = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.ChipModelTwentyFiveDollar, nextRecordType);
                             case 4:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelOneHundredDollar");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.ChipModelOneHundredDollar = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.ChipModelOneHundredDollar, nextRecordType);
                             case 5:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelFiveHundredDollar");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.ChipModelFiveHundredDollar = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.ChipModelFiveHundredDollar, nextRecordType);
                             case 6:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChipModelRoulette");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.ChipModelRoulette = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.ChipModelRoulette, nextRecordType);
                             case 7:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotMachineModel");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SlotMachineModel = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.SlotMachineModel, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -3804,38 +3880,46 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.MOD2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotMachineModel2");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SlotMachineModel2 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Casino_FieldIndex.SlotMachineModel2;
                 }
                 case RecordTypeInts.MOD3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlackJackTableModel");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BlackJackTableModel = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Casino_FieldIndex.BlackJackTableModel;
                 }
                 case RecordTypeInts.MODT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlackJackTableModelRelated");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BlackJackTableModelRelated = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Casino_FieldIndex.BlackJackTableModelRelated;
                 }
                 case RecordTypeInts.MOD4:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RouletteTableModel");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RouletteTableModel = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Casino_FieldIndex.RouletteTableModel;
                 }
                 case RecordTypeInts.ICON:
@@ -3843,65 +3927,79 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.RouletteTableModel)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbol1");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SlotReelTextureSymbol1 = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbol1, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.SlotReelTextureSymbol1)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbol2");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SlotReelTextureSymbol2 = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbol2, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.SlotReelTextureSymbol2)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbol3");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SlotReelTextureSymbol3 = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbol3, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.SlotReelTextureSymbol3)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbol4");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SlotReelTextureSymbol4 = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbol4, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.SlotReelTextureSymbol4)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbol5");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SlotReelTextureSymbol5 = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbol5, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.SlotReelTextureSymbol5)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbol6");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SlotReelTextureSymbol6 = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbol6, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.SlotReelTextureSymbol6)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbolW");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SlotReelTextureSymbolW = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbolW, nextRecordType);
                     }
                     else
@@ -3909,53 +4007,67 @@ namespace Mutagen.Bethesda.Fallout3
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbol1");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SlotReelTextureSymbol1 = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbol1, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbol2");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SlotReelTextureSymbol2 = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbol2, nextRecordType);
                             case 2:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbol3");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SlotReelTextureSymbol3 = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbol3, nextRecordType);
                             case 3:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbol4");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SlotReelTextureSymbol4 = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbol4, nextRecordType);
                             case 4:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbol5");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SlotReelTextureSymbol5 = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbol5, nextRecordType);
                             case 5:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbol6");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SlotReelTextureSymbol6 = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbol6, nextRecordType);
                             case 6:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlotReelTextureSymbolW");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SlotReelTextureSymbolW = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.SlotReelTextureSymbolW, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -3967,38 +4079,46 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.SlotReelTextureSymbolW)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlackJackDeckTexture1");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.BlackJackDeckTexture1 = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.BlackJackDeckTexture1, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.BlackJackDeckTexture1)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlackJackDeckTexture2");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.BlackJackDeckTexture2 = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.BlackJackDeckTexture2, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.BlackJackDeckTexture2)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlackJackDeckTexture3");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.BlackJackDeckTexture3 = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.BlackJackDeckTexture3, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Casino_FieldIndex.BlackJackDeckTexture3)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlackJackDeckTexture4");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.BlackJackDeckTexture4 = StringBinaryTranslation.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Casino_FieldIndex.BlackJackDeckTexture4, nextRecordType);
                     }
                     else
@@ -4006,32 +4126,40 @@ namespace Mutagen.Bethesda.Fallout3
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlackJackDeckTexture1");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.BlackJackDeckTexture1 = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.BlackJackDeckTexture1, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlackJackDeckTexture2");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.BlackJackDeckTexture2 = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.BlackJackDeckTexture2, nextRecordType);
                             case 2:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlackJackDeckTexture3");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.BlackJackDeckTexture3 = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.BlackJackDeckTexture3, nextRecordType);
                             case 3:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlackJackDeckTexture4");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.BlackJackDeckTexture4 = StringBinaryTranslation.Instance.Parse(
                                     reader: frame.SpawnWithLength(contentLength),
                                     stringBinaryType: StringBinaryType.NullTerminate,
                                     parseWhole: true);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Casino_FieldIndex.BlackJackDeckTexture4, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -4112,72 +4240,72 @@ namespace Mutagen.Bethesda.Fallout3
         private RangeInt32? _DATALocation;
         #region DecksPercentBeforeShuffle
         private int _DecksPercentBeforeShuffleLocation => _DATALocation!.Value.Min;
-        private bool _DecksPercentBeforeShuffle_IsSet => _DATALocation.HasValue;
+        private bool _DecksPercentBeforeShuffle_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DecksPercentBeforeShuffleLocation + 1 >= 4;
         public Single DecksPercentBeforeShuffle => _DecksPercentBeforeShuffle_IsSet ? _recordData.Slice(_DecksPercentBeforeShuffleLocation, 4).Float() : default(Single);
         #endregion
         #region BlackJackPayoutRatio
         private int _BlackJackPayoutRatioLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _BlackJackPayoutRatio_IsSet => _DATALocation.HasValue;
+        private bool _BlackJackPayoutRatio_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _BlackJackPayoutRatioLocation + 1 >= 4;
         public Single BlackJackPayoutRatio => _BlackJackPayoutRatio_IsSet ? _recordData.Slice(_BlackJackPayoutRatioLocation, 4).Float() : default(Single);
         #endregion
         #region SlotReelSymbol1
         private int _SlotReelSymbol1Location => _DATALocation!.Value.Min + 0x8;
-        private bool _SlotReelSymbol1_IsSet => _DATALocation.HasValue;
+        private bool _SlotReelSymbol1_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SlotReelSymbol1Location + 1 >= 4;
         public UInt32 SlotReelSymbol1 => _SlotReelSymbol1_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_SlotReelSymbol1Location, 4)) : default(UInt32);
         #endregion
         #region SlotReelSymbol2
         private int _SlotReelSymbol2Location => _DATALocation!.Value.Min + 0xC;
-        private bool _SlotReelSymbol2_IsSet => _DATALocation.HasValue;
+        private bool _SlotReelSymbol2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SlotReelSymbol2Location + 1 >= 4;
         public UInt32 SlotReelSymbol2 => _SlotReelSymbol2_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_SlotReelSymbol2Location, 4)) : default(UInt32);
         #endregion
         #region SlotReelSymbol3
         private int _SlotReelSymbol3Location => _DATALocation!.Value.Min + 0x10;
-        private bool _SlotReelSymbol3_IsSet => _DATALocation.HasValue;
+        private bool _SlotReelSymbol3_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SlotReelSymbol3Location + 1 >= 4;
         public UInt32 SlotReelSymbol3 => _SlotReelSymbol3_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_SlotReelSymbol3Location, 4)) : default(UInt32);
         #endregion
         #region SlotReelSymbol4
         private int _SlotReelSymbol4Location => _DATALocation!.Value.Min + 0x14;
-        private bool _SlotReelSymbol4_IsSet => _DATALocation.HasValue;
+        private bool _SlotReelSymbol4_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SlotReelSymbol4Location + 1 >= 4;
         public UInt32 SlotReelSymbol4 => _SlotReelSymbol4_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_SlotReelSymbol4Location, 4)) : default(UInt32);
         #endregion
         #region SlotReelSymbol5
         private int _SlotReelSymbol5Location => _DATALocation!.Value.Min + 0x18;
-        private bool _SlotReelSymbol5_IsSet => _DATALocation.HasValue;
+        private bool _SlotReelSymbol5_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SlotReelSymbol5Location + 1 >= 4;
         public UInt32 SlotReelSymbol5 => _SlotReelSymbol5_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_SlotReelSymbol5Location, 4)) : default(UInt32);
         #endregion
         #region SlotReelSymbol6
         private int _SlotReelSymbol6Location => _DATALocation!.Value.Min + 0x1C;
-        private bool _SlotReelSymbol6_IsSet => _DATALocation.HasValue;
+        private bool _SlotReelSymbol6_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SlotReelSymbol6Location + 1 >= 4;
         public UInt32 SlotReelSymbol6 => _SlotReelSymbol6_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_SlotReelSymbol6Location, 4)) : default(UInt32);
         #endregion
         #region SlotReelSymbolW
         private int _SlotReelSymbolWLocation => _DATALocation!.Value.Min + 0x20;
-        private bool _SlotReelSymbolW_IsSet => _DATALocation.HasValue;
+        private bool _SlotReelSymbolW_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SlotReelSymbolWLocation + 1 >= 4;
         public UInt32 SlotReelSymbolW => _SlotReelSymbolW_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_SlotReelSymbolWLocation, 4)) : default(UInt32);
         #endregion
         #region NumberOfDecks
         private int _NumberOfDecksLocation => _DATALocation!.Value.Min + 0x24;
-        private bool _NumberOfDecks_IsSet => _DATALocation.HasValue;
+        private bool _NumberOfDecks_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _NumberOfDecksLocation + 1 >= 4;
         public UInt32 NumberOfDecks => _NumberOfDecks_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_NumberOfDecksLocation, 4)) : default(UInt32);
         #endregion
         #region MaxWinnings
         private int _MaxWinningsLocation => _DATALocation!.Value.Min + 0x28;
-        private bool _MaxWinnings_IsSet => _DATALocation.HasValue;
+        private bool _MaxWinnings_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _MaxWinningsLocation + 1 >= 4;
         public UInt32 MaxWinnings => _MaxWinnings_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_MaxWinningsLocation, 4)) : default(UInt32);
         #endregion
         #region Currency
         private int _CurrencyLocation => _DATALocation!.Value.Min + 0x2C;
-        private bool _Currency_IsSet => _DATALocation.HasValue;
+        private bool _Currency_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CurrencyLocation + 1 >= 4;
         public IFormLinkGetter<ICasinoChipGetter> Currency => _Currency_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ICasinoChipGetter>(_package, _recordData.Span.Slice(_CurrencyLocation, 0x4), isSet: _Currency_IsSet) : FormLink<ICasinoChipGetter>.Null;
         #endregion
         #region CasinoWinningsQuest
         private int _CasinoWinningsQuestLocation => _DATALocation!.Value.Min + 0x30;
-        private bool _CasinoWinningsQuest_IsSet => _DATALocation.HasValue;
+        private bool _CasinoWinningsQuest_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CasinoWinningsQuestLocation + 1 >= 4;
         public IFormLinkGetter<IQuestGetter> CasinoWinningsQuest => _CasinoWinningsQuest_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IQuestGetter>(_package, _recordData.Span.Slice(_CasinoWinningsQuestLocation, 0x4), isSet: _CasinoWinningsQuest_IsSet) : FormLink<IQuestGetter>.Null;
         #endregion
         #region DealerStayOnSoft17
         private int _DealerStayOnSoft17Location => _DATALocation!.Value.Min + 0x34;
-        private bool _DealerStayOnSoft17_IsSet => _DATALocation.HasValue;
+        private bool _DealerStayOnSoft17_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DealerStayOnSoft17Location + 1 >= 4;
         public Boolean DealerStayOnSoft17 => _DealerStayOnSoft17_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_DealerStayOnSoft17Location, 4)) >= 1 : default(Boolean);
         #endregion
         #region ChipModelOneDollar

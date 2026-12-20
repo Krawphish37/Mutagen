@@ -202,6 +202,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -229,6 +231,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1432,28 +1436,30 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        Components = 7,
-        EffectSequence = 8,
-        EdgeEffectFallOff = 9,
-        EdgeEffectColor = 10,
-        EdgeEffectAlphaFadeInTime = 11,
-        EdgeEffectFullAlphaTime = 12,
-        EdgeEffectAlphaFadeOutTime = 13,
-        EdgeEffectPersistentAlphaRatio = 14,
-        EdgeEffectAlphaPulseAmplitude = 15,
-        EdgeEffectAlphaPulseFrequency = 16,
-        EdgeEffectFullAlphaRatio = 17,
-        HolesAlphaTestAnimationStartTime = 18,
-        HolesAlphaTestAnimationStopTime = 19,
-        HolesAlphaTestAnimationStartValue = 20,
-        HolesAlphaTestAnimationStopValue = 21,
-        Sounds = 22,
-        BoneDepth = 23,
-        Flags = 24,
-        Model = 25,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        Components = 9,
+        EffectSequence = 10,
+        EdgeEffectFallOff = 11,
+        EdgeEffectColor = 12,
+        EdgeEffectAlphaFadeInTime = 13,
+        EdgeEffectFullAlphaTime = 14,
+        EdgeEffectAlphaFadeOutTime = 15,
+        EdgeEffectPersistentAlphaRatio = 16,
+        EdgeEffectAlphaPulseAmplitude = 17,
+        EdgeEffectAlphaPulseFrequency = 18,
+        EdgeEffectFullAlphaRatio = 19,
+        HolesAlphaTestAnimationStartTime = 20,
+        HolesAlphaTestAnimationStopTime = 21,
+        HolesAlphaTestAnimationStartValue = 22,
+        HolesAlphaTestAnimationStopValue = 23,
+        Sounds = 24,
+        BoneDepth = 25,
+        Flags = 26,
+        Model = 27,
     }
     #endregion
 
@@ -1466,7 +1472,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 19;
 
-        public const ushort FieldCount = 26;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(EffectShader.Mask<>);
 
@@ -1870,6 +1876,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (EffectShader_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (EffectShader_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (EffectShader_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (EffectShader_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (EffectShader_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1892,6 +1902,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (EffectShader_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (EffectShader_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (EffectShader_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (EffectShader_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2018,10 +2032,13 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IEffectShaderGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.EffectSequence);
             hash.Add(item.EdgeEffectFallOff);
-            hash.Add(item.EdgeEffectColor);
+            hash.Add(item.EdgeEffectColor.ToArgb());
             hash.Add(item.EdgeEffectAlphaFadeInTime);
             hash.Add(item.EdgeEffectFullAlphaTime);
             hash.Add(item.EdgeEffectAlphaFadeOutTime);
@@ -2678,18 +2695,22 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)EffectShader_FieldIndex.Components;
                 }
                 case RecordTypeInts.ENAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EffectSequence");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EffectSequence.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)EffectShader_FieldIndex.EffectSequence;
                 }
                 case RecordTypeInts.DATA:
@@ -2702,43 +2723,75 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EdgeEffectFallOff");
                     item.EdgeEffectFallOff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EdgeEffectColor");
                     item.EdgeEffectColor = dataFrame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EdgeEffectAlphaFadeInTime");
                     item.EdgeEffectAlphaFadeInTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EdgeEffectFullAlphaTime");
                     item.EdgeEffectFullAlphaTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EdgeEffectAlphaFadeOutTime");
                     item.EdgeEffectAlphaFadeOutTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EdgeEffectPersistentAlphaRatio", true);
                     item.EdgeEffectPersistentAlphaRatio = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EdgeEffectAlphaPulseAmplitude");
                     item.EdgeEffectAlphaPulseAmplitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EdgeEffectAlphaPulseFrequency");
                     item.EdgeEffectAlphaPulseFrequency = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EdgeEffectFullAlphaRatio", true);
                     item.EdgeEffectFullAlphaRatio = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HolesAlphaTestAnimationStartTime");
                     item.HolesAlphaTestAnimationStartTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HolesAlphaTestAnimationStopTime");
                     item.HolesAlphaTestAnimationStopTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HolesAlphaTestAnimationStartValue");
                     item.HolesAlphaTestAnimationStartValue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HolesAlphaTestAnimationStopValue");
                     item.HolesAlphaTestAnimationStopValue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Sounds");
                     item.Sounds = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BoneDepth");
                     item.BoneDepth = dataFrame.ReadInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<EffectShader.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)EffectShader_FieldIndex.Flags;
                 }
                 case RecordTypeInts.MODL:
@@ -2749,9 +2802,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MODC:
                 case RecordTypeInts.MODF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                     item.Model = Mutagen.Bethesda.Starfield.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)EffectShader_FieldIndex.Model;
                 }
                 default:
@@ -2822,83 +2877,83 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _DNAMLocation;
         #region EdgeEffectFallOff
         private int _EdgeEffectFallOffLocation => _DNAMLocation!.Value.Min;
-        private bool _EdgeEffectFallOff_IsSet => _DNAMLocation.HasValue;
+        private bool _EdgeEffectFallOff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _EdgeEffectFallOffLocation + 1 >= 4;
         public Single EdgeEffectFallOff => _EdgeEffectFallOff_IsSet ? _recordData.Slice(_EdgeEffectFallOffLocation, 4).Float() : default(Single);
         #endregion
         #region EdgeEffectColor
         private int _EdgeEffectColorLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _EdgeEffectColor_IsSet => _DNAMLocation.HasValue;
+        private bool _EdgeEffectColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _EdgeEffectColorLocation + 1 >= 4;
         public Color EdgeEffectColor => _EdgeEffectColor_IsSet ? _recordData.Slice(_EdgeEffectColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
         #endregion
         #region EdgeEffectAlphaFadeInTime
         private int _EdgeEffectAlphaFadeInTimeLocation => _DNAMLocation!.Value.Min + 0x8;
-        private bool _EdgeEffectAlphaFadeInTime_IsSet => _DNAMLocation.HasValue;
+        private bool _EdgeEffectAlphaFadeInTime_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _EdgeEffectAlphaFadeInTimeLocation + 1 >= 4;
         public Single EdgeEffectAlphaFadeInTime => _EdgeEffectAlphaFadeInTime_IsSet ? _recordData.Slice(_EdgeEffectAlphaFadeInTimeLocation, 4).Float() : default(Single);
         #endregion
         #region EdgeEffectFullAlphaTime
         private int _EdgeEffectFullAlphaTimeLocation => _DNAMLocation!.Value.Min + 0xC;
-        private bool _EdgeEffectFullAlphaTime_IsSet => _DNAMLocation.HasValue;
+        private bool _EdgeEffectFullAlphaTime_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _EdgeEffectFullAlphaTimeLocation + 1 >= 4;
         public Single EdgeEffectFullAlphaTime => _EdgeEffectFullAlphaTime_IsSet ? _recordData.Slice(_EdgeEffectFullAlphaTimeLocation, 4).Float() : default(Single);
         #endregion
         #region EdgeEffectAlphaFadeOutTime
         private int _EdgeEffectAlphaFadeOutTimeLocation => _DNAMLocation!.Value.Min + 0x10;
-        private bool _EdgeEffectAlphaFadeOutTime_IsSet => _DNAMLocation.HasValue;
+        private bool _EdgeEffectAlphaFadeOutTime_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _EdgeEffectAlphaFadeOutTimeLocation + 1 >= 4;
         public Single EdgeEffectAlphaFadeOutTime => _EdgeEffectAlphaFadeOutTime_IsSet ? _recordData.Slice(_EdgeEffectAlphaFadeOutTimeLocation, 4).Float() : default(Single);
         #endregion
         #region EdgeEffectPersistentAlphaRatio
         private int _EdgeEffectPersistentAlphaRatioLocation => _DNAMLocation!.Value.Min + 0x14;
-        private bool _EdgeEffectPersistentAlphaRatio_IsSet => _DNAMLocation.HasValue;
+        private bool _EdgeEffectPersistentAlphaRatio_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _EdgeEffectPersistentAlphaRatioLocation + 1 >= 4;
         public Percent EdgeEffectPersistentAlphaRatio => _EdgeEffectPersistentAlphaRatio_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_EdgeEffectPersistentAlphaRatioLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region EdgeEffectAlphaPulseAmplitude
         private int _EdgeEffectAlphaPulseAmplitudeLocation => _DNAMLocation!.Value.Min + 0x18;
-        private bool _EdgeEffectAlphaPulseAmplitude_IsSet => _DNAMLocation.HasValue;
+        private bool _EdgeEffectAlphaPulseAmplitude_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _EdgeEffectAlphaPulseAmplitudeLocation + 1 >= 4;
         public Single EdgeEffectAlphaPulseAmplitude => _EdgeEffectAlphaPulseAmplitude_IsSet ? _recordData.Slice(_EdgeEffectAlphaPulseAmplitudeLocation, 4).Float() : default(Single);
         #endregion
         #region EdgeEffectAlphaPulseFrequency
         private int _EdgeEffectAlphaPulseFrequencyLocation => _DNAMLocation!.Value.Min + 0x1C;
-        private bool _EdgeEffectAlphaPulseFrequency_IsSet => _DNAMLocation.HasValue;
+        private bool _EdgeEffectAlphaPulseFrequency_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _EdgeEffectAlphaPulseFrequencyLocation + 1 >= 4;
         public Single EdgeEffectAlphaPulseFrequency => _EdgeEffectAlphaPulseFrequency_IsSet ? _recordData.Slice(_EdgeEffectAlphaPulseFrequencyLocation, 4).Float() : default(Single);
         #endregion
         #region EdgeEffectFullAlphaRatio
         private int _EdgeEffectFullAlphaRatioLocation => _DNAMLocation!.Value.Min + 0x20;
-        private bool _EdgeEffectFullAlphaRatio_IsSet => _DNAMLocation.HasValue;
+        private bool _EdgeEffectFullAlphaRatio_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _EdgeEffectFullAlphaRatioLocation + 1 >= 4;
         public Percent EdgeEffectFullAlphaRatio => _EdgeEffectFullAlphaRatio_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_EdgeEffectFullAlphaRatioLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region HolesAlphaTestAnimationStartTime
         private int _HolesAlphaTestAnimationStartTimeLocation => _DNAMLocation!.Value.Min + 0x24;
-        private bool _HolesAlphaTestAnimationStartTime_IsSet => _DNAMLocation.HasValue;
+        private bool _HolesAlphaTestAnimationStartTime_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HolesAlphaTestAnimationStartTimeLocation + 1 >= 4;
         public Single HolesAlphaTestAnimationStartTime => _HolesAlphaTestAnimationStartTime_IsSet ? _recordData.Slice(_HolesAlphaTestAnimationStartTimeLocation, 4).Float() : default(Single);
         #endregion
         #region HolesAlphaTestAnimationStopTime
         private int _HolesAlphaTestAnimationStopTimeLocation => _DNAMLocation!.Value.Min + 0x28;
-        private bool _HolesAlphaTestAnimationStopTime_IsSet => _DNAMLocation.HasValue;
+        private bool _HolesAlphaTestAnimationStopTime_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HolesAlphaTestAnimationStopTimeLocation + 1 >= 4;
         public Single HolesAlphaTestAnimationStopTime => _HolesAlphaTestAnimationStopTime_IsSet ? _recordData.Slice(_HolesAlphaTestAnimationStopTimeLocation, 4).Float() : default(Single);
         #endregion
         #region HolesAlphaTestAnimationStartValue
         private int _HolesAlphaTestAnimationStartValueLocation => _DNAMLocation!.Value.Min + 0x2C;
-        private bool _HolesAlphaTestAnimationStartValue_IsSet => _DNAMLocation.HasValue;
+        private bool _HolesAlphaTestAnimationStartValue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HolesAlphaTestAnimationStartValueLocation + 1 >= 4;
         public Single HolesAlphaTestAnimationStartValue => _HolesAlphaTestAnimationStartValue_IsSet ? _recordData.Slice(_HolesAlphaTestAnimationStartValueLocation, 4).Float() : default(Single);
         #endregion
         #region HolesAlphaTestAnimationStopValue
         private int _HolesAlphaTestAnimationStopValueLocation => _DNAMLocation!.Value.Min + 0x30;
-        private bool _HolesAlphaTestAnimationStopValue_IsSet => _DNAMLocation.HasValue;
+        private bool _HolesAlphaTestAnimationStopValue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HolesAlphaTestAnimationStopValueLocation + 1 >= 4;
         public Single HolesAlphaTestAnimationStopValue => _HolesAlphaTestAnimationStopValue_IsSet ? _recordData.Slice(_HolesAlphaTestAnimationStopValueLocation, 4).Float() : default(Single);
         #endregion
         #region Sounds
         private int _SoundsLocation => _DNAMLocation!.Value.Min + 0x34;
-        private bool _Sounds_IsSet => _DNAMLocation.HasValue;
+        private bool _Sounds_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SoundsLocation + 1 >= 1;
         private ISoundReferenceGetter? _Sounds => _Sounds_IsSet ? SoundReferenceBinaryOverlay.SoundReferenceFactory(_recordData.Slice(_SoundsLocation), _package) : default;
         public ISoundReferenceGetter Sounds => _Sounds ?? new SoundReference();
         #endregion
         #region BoneDepth
         private int _BoneDepthLocation => _DNAMLocation!.Value.Min + 0x5C;
-        private bool _BoneDepth_IsSet => _DNAMLocation.HasValue;
+        private bool _BoneDepth_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _BoneDepthLocation + 1 >= 1;
         public SByte BoneDepth => _BoneDepth_IsSet ? (sbyte)_recordData.Slice(_BoneDepthLocation, 1)[0] : default(SByte);
         #endregion
         #region Flags
         private int _FlagsLocation => _DNAMLocation!.Value.Min + 0x5D;
-        private bool _Flags_IsSet => _DNAMLocation.HasValue;
+        private bool _Flags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FlagsLocation + 1 >= 4;
         public EffectShader.Flag Flags => _Flags_IsSet ? (EffectShader.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(EffectShader.Flag);
         #endregion
         public IModelGetter? Model { get; private set; }

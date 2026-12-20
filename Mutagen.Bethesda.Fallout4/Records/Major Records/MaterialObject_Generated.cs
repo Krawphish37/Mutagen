@@ -193,6 +193,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -212,6 +214,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1178,20 +1182,22 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        Model = 7,
-        DNAMs = 8,
-        FalloffScale = 9,
-        FalloffBias = 10,
-        NoiseUvScale = 11,
-        MaterialUvScale = 12,
-        ProjectionVector = 13,
-        NormalDampener = 14,
-        SinglePassColor = 15,
-        IsSinglePass = 16,
-        DATADataTypeState = 17,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        Model = 9,
+        DNAMs = 10,
+        FalloffScale = 11,
+        FalloffBias = 12,
+        NoiseUvScale = 13,
+        MaterialUvScale = 14,
+        ProjectionVector = 15,
+        NormalDampener = 16,
+        SinglePassColor = 17,
+        IsSinglePass = 18,
+        DATADataTypeState = 19,
     }
     #endregion
 
@@ -1204,7 +1210,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 11;
 
-        public const ushort FieldCount = 18;
+        public const ushort FieldCount = 20;
 
         public static readonly Type MaskType = typeof(MaterialObject.Mask<>);
 
@@ -1545,6 +1551,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (MaterialObject_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (MaterialObject_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (MaterialObject_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MaterialObject_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (MaterialObject_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1567,6 +1577,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (MaterialObject_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (MaterialObject_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (MaterialObject_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MaterialObject_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1661,14 +1675,17 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 hash.Add(Modelitem);
             }
-            hash.Add(item.DNAMs);
+            foreach (var subItem in item.DNAMs)
+            {
+                hash.AddBytes(subItem);
+            }
             hash.Add(item.FalloffScale);
             hash.Add(item.FalloffBias);
             hash.Add(item.NoiseUvScale);
             hash.Add(item.MaterialUvScale);
             hash.Add(item.ProjectionVector);
             hash.Add(item.NormalDampener);
-            hash.Add(item.SinglePassColor);
+            hash.Add(item.SinglePassColor.ToArgb());
             hash.Add(item.IsSinglePass);
             hash.Add(item.DATADataTypeState);
             hash.Add(base.GetHashCode());
@@ -2224,18 +2241,22 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.MODT:
                 case RecordTypeInts.MODS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                     item.Model = Mutagen.Bethesda.Fallout4.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MaterialObject_FieldIndex.Model;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DNAMs");
                     item.DNAMs.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<MemorySlice<Byte>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.DNAM),
                             transl: ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MaterialObject_FieldIndex.DNAMs;
                 }
                 case RecordTypeInts.DATA:
@@ -2243,33 +2264,49 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FalloffScale");
                     item.FalloffScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FalloffBias");
                     item.FalloffBias = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseUvScale");
                     item.NoiseUvScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaterialUvScale");
                     item.MaterialUvScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ProjectionVector");
                     item.ProjectionVector = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= MaterialObject.DATADataType.Break0;
                         return (int)MaterialObject_FieldIndex.ProjectionVector;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NormalDampener");
                     item.NormalDampener = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= MaterialObject.DATADataType.Break1;
                         return (int)MaterialObject_FieldIndex.NormalDampener;
                     }
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SinglePassColor");
                     item.SinglePassColor = dataFrame.ReadColor(ColorBinaryType.NoAlphaFloat);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "IsSinglePass");
                     item.IsSinglePass = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
                         reader: dataFrame,
                         byteLength: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)MaterialObject_FieldIndex.IsSinglePass;
                 }
                 default:
@@ -2338,42 +2375,42 @@ namespace Mutagen.Bethesda.Fallout4
         public MaterialObject.DATADataType DATADataTypeState { get; private set; }
         #region FalloffScale
         private int _FalloffScaleLocation => _DATALocation!.Value.Min;
-        private bool _FalloffScale_IsSet => _DATALocation.HasValue;
+        private bool _FalloffScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FalloffScaleLocation + 1 >= 4;
         public Single FalloffScale => _FalloffScale_IsSet ? _recordData.Slice(_FalloffScaleLocation, 4).Float() : default(Single);
         #endregion
         #region FalloffBias
         private int _FalloffBiasLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _FalloffBias_IsSet => _DATALocation.HasValue;
+        private bool _FalloffBias_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FalloffBiasLocation + 1 >= 4;
         public Single FalloffBias => _FalloffBias_IsSet ? _recordData.Slice(_FalloffBiasLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseUvScale
         private int _NoiseUvScaleLocation => _DATALocation!.Value.Min + 0x8;
-        private bool _NoiseUvScale_IsSet => _DATALocation.HasValue;
+        private bool _NoiseUvScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _NoiseUvScaleLocation + 1 >= 4;
         public Single NoiseUvScale => _NoiseUvScale_IsSet ? _recordData.Slice(_NoiseUvScaleLocation, 4).Float() : default(Single);
         #endregion
         #region MaterialUvScale
         private int _MaterialUvScaleLocation => _DATALocation!.Value.Min + 0xC;
-        private bool _MaterialUvScale_IsSet => _DATALocation.HasValue;
+        private bool _MaterialUvScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _MaterialUvScaleLocation + 1 >= 4;
         public Single MaterialUvScale => _MaterialUvScale_IsSet ? _recordData.Slice(_MaterialUvScaleLocation, 4).Float() : default(Single);
         #endregion
         #region ProjectionVector
         private int _ProjectionVectorLocation => _DATALocation!.Value.Min + 0x10;
-        private bool _ProjectionVector_IsSet => _DATALocation.HasValue;
+        private bool _ProjectionVector_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ProjectionVectorLocation + 1 >= 12;
         public P3Float ProjectionVector => _ProjectionVector_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_ProjectionVectorLocation, 12)) : default(P3Float);
         #endregion
         #region NormalDampener
         private int _NormalDampenerLocation => _DATALocation!.Value.Min + 0x1C;
-        private bool _NormalDampener_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(MaterialObject.DATADataType.Break0);
+        private bool _NormalDampener_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(MaterialObject.DATADataType.Break0) && _DATALocation!.Value.Max - _NormalDampenerLocation + 1 >= 4;
         public Single NormalDampener => _NormalDampener_IsSet ? _recordData.Slice(_NormalDampenerLocation, 4).Float() : default(Single);
         #endregion
         #region SinglePassColor
         private int _SinglePassColorLocation => _DATALocation!.Value.Min + 0x20;
-        private bool _SinglePassColor_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(MaterialObject.DATADataType.Break1);
+        private bool _SinglePassColor_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(MaterialObject.DATADataType.Break1) && _DATALocation!.Value.Max - _SinglePassColorLocation + 1 >= 12;
         public Color SinglePassColor => _SinglePassColor_IsSet ? _recordData.Slice(_SinglePassColorLocation, 12).ReadColor(ColorBinaryType.NoAlphaFloat) : default(Color);
         #endregion
         #region IsSinglePass
         private int _IsSinglePassLocation => _DATALocation!.Value.Min + 0x2C;
-        private bool _IsSinglePass_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(MaterialObject.DATADataType.Break1);
+        private bool _IsSinglePass_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(MaterialObject.DATADataType.Break1) && _DATALocation!.Value.Max - _IsSinglePassLocation + 1 >= 4;
         public Boolean IsSinglePass => _IsSinglePass_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_IsSinglePassLocation, 4)) >= 1 : default(Boolean);
         #endregion
         partial void CustomFactoryEnd(

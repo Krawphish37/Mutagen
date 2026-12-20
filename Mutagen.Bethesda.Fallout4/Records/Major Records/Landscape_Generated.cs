@@ -188,6 +188,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -203,6 +205,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1293,16 +1297,18 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        DATA = 7,
-        VertexNormals = 8,
-        VertexHeightMap = 9,
-        VertexColors = 10,
-        Layers = 11,
-        Textures = 12,
-        MPCDs = 13,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        DATA = 9,
+        VertexNormals = 10,
+        VertexHeightMap = 11,
+        VertexColors = 12,
+        Layers = 13,
+        Textures = 14,
+        MPCDs = 15,
     }
     #endregion
 
@@ -1315,7 +1321,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 7;
 
-        public const ushort FieldCount = 14;
+        public const ushort FieldCount = 16;
 
         public static readonly Type MaskType = typeof(Landscape.Mask<>);
 
@@ -1667,6 +1673,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Landscape_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (Landscape_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Landscape_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Landscape_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Landscape_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1689,6 +1699,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Landscape_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Landscape_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Landscape_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Landscape_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1765,17 +1779,41 @@ namespace Mutagen.Bethesda.Fallout4
             var hash = new HashCode();
             if (item.DATA is {} DATAItem)
             {
-                hash.Add(DATAItem);
+                hash.AddBytes(DATAItem);
             }
-            hash.Add(item.VertexNormals);
+            if (item.VertexNormals is {} VertexNormalsitem)
+            {
+                foreach (var subItem in VertexNormalsitem)
+                {
+                    hash.Add(subItem.Value);
+                }
+            }
             if (item.VertexHeightMap is {} VertexHeightMapitem)
             {
                 hash.Add(VertexHeightMapitem);
             }
-            hash.Add(item.VertexColors);
-            hash.Add(item.Layers);
-            hash.Add(item.Textures);
-            hash.Add(item.MPCDs);
+            if (item.VertexColors is {} VertexColorsitem)
+            {
+                foreach (var subItem in VertexColorsitem)
+                {
+                    hash.Add(subItem.Value);
+                }
+            }
+            foreach (var subItem in item.Layers)
+            {
+                hash.Add(subItem);
+            }
+            if (item.Textures is {} Texturesitem)
+            {
+                foreach (var subItem in Texturesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            foreach (var subItem in item.MPCDs)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -2386,12 +2424,15 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DATA");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DATA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Landscape_FieldIndex.DATA;
                 }
                 case RecordTypeInts.VNML:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "VertexNormals");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VertexNormals = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<P3UInt8>.Instance.Parse(
@@ -2399,15 +2440,19 @@ namespace Mutagen.Bethesda.Fallout4
                             size: Landscape.VertexNormalsFixedSize,
                             transl: P3UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         ;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Landscape_FieldIndex.VertexNormals;
                 }
                 case RecordTypeInts.VHGT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VertexHeightMap");
                     item.VertexHeightMap = Mutagen.Bethesda.Fallout4.LandscapeVertexHeightMap.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Landscape_FieldIndex.VertexHeightMap;
                 }
                 case RecordTypeInts.VCLR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "VertexColors");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VertexColors = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<P3UInt8>.Instance.Parse(
@@ -2415,11 +2460,13 @@ namespace Mutagen.Bethesda.Fallout4
                             size: Landscape.VertexColorsFixedSize,
                             transl: P3UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         ;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Landscape_FieldIndex.VertexColors;
                 }
                 case RecordTypeInts.BTXT:
                 case RecordTypeInts.ATXT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Layers");
                     item.Layers.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<BaseLayer>.Instance.Parse(
                             reader: frame,
@@ -2445,26 +2492,31 @@ namespace Mutagen.Bethesda.Fallout4
                                         throw new NotImplementedException();
                                 }
                             }));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Landscape_FieldIndex.Layers;
                 }
                 case RecordTypeInts.VTEX:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Textures");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Textures = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILandscapeTextureGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<ILandscapeTextureGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Landscape_FieldIndex.Textures;
                 }
                 case RecordTypeInts.MPCD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MPCDs");
                     item.MPCDs.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LandscapeMPCD>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: LandscapeMPCD_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: LandscapeMPCD.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Landscape_FieldIndex.MPCDs;
                 }
                 default:

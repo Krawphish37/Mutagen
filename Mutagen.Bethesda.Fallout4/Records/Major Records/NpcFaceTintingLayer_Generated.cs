@@ -1071,7 +1071,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.DataType);
             hash.Add(item.Index);
             hash.Add(item.Value);
-            hash.Add(item.Color);
+            hash.Add(item.Color.ToArgb());
             hash.Add(item.TemplateColorIndex);
             hash.Add(item.TENDDataTypeState);
             return hash.ToHashCode();
@@ -1342,11 +1342,15 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DataType");
                     item.DataType = EnumBinaryTranslation<NpcFaceTintingLayer.Type, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 2);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Index");
                     item.Index = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)NpcFaceTintingLayer_FieldIndex.Index;
                 }
                 case RecordTypeInts.TEND:
@@ -1354,20 +1358,26 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Value", true);
                     item.Value = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte,
                         multiplier: null,
                         divisor: 100f);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.TENDDataTypeState |= NpcFaceTintingLayer.TENDDataType.Break0;
                         return (int)NpcFaceTintingLayer_FieldIndex.Value;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Color");
                     item.Color = dataFrame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TemplateColorIndex");
                     item.TemplateColorIndex = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)NpcFaceTintingLayer_FieldIndex.TemplateColorIndex;
                 }
                 default:
@@ -1441,29 +1451,29 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _TETILocation;
         #region DataType
         private int _DataTypeLocation => _TETILocation!.Value.Min;
-        private bool _DataType_IsSet => _TETILocation.HasValue;
+        private bool _DataType_IsSet => _TETILocation.HasValue && _TETILocation!.Value.Max - _DataTypeLocation + 1 >= 2;
         public NpcFaceTintingLayer.Type DataType => _DataType_IsSet ? (NpcFaceTintingLayer.Type)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_DataTypeLocation, 0x2)) : default(NpcFaceTintingLayer.Type);
         #endregion
         #region Index
         private int _IndexLocation => _TETILocation!.Value.Min + 0x2;
-        private bool _Index_IsSet => _TETILocation.HasValue;
+        private bool _Index_IsSet => _TETILocation.HasValue && _TETILocation!.Value.Max - _IndexLocation + 1 >= 2;
         public UInt16 Index => _Index_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_IndexLocation, 2)) : default(UInt16);
         #endregion
         private RangeInt32? _TENDLocation;
         public NpcFaceTintingLayer.TENDDataType TENDDataTypeState { get; private set; }
         #region Value
         private int _ValueLocation => _TENDLocation!.Value.Min;
-        private bool _Value_IsSet => _TENDLocation.HasValue;
+        private bool _Value_IsSet => _TENDLocation.HasValue && _TENDLocation!.Value.Max - _ValueLocation + 1 >= 1;
         public Single Value => _Value_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_ValueLocation, 1), FloatIntegerType.Byte, multiplier: null, divisor: 100f) : default(Single);
         #endregion
         #region Color
         private int _ColorLocation => _TENDLocation!.Value.Min + 0x1;
-        private bool _Color_IsSet => _TENDLocation.HasValue && !TENDDataTypeState.HasFlag(NpcFaceTintingLayer.TENDDataType.Break0);
+        private bool _Color_IsSet => _TENDLocation.HasValue && !TENDDataTypeState.HasFlag(NpcFaceTintingLayer.TENDDataType.Break0) && _TENDLocation!.Value.Max - _ColorLocation + 1 >= 4;
         public Color Color => _Color_IsSet ? _recordData.Slice(_ColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
         #endregion
         #region TemplateColorIndex
         private int _TemplateColorIndexLocation => _TENDLocation!.Value.Min + 0x5;
-        private bool _TemplateColorIndex_IsSet => _TENDLocation.HasValue && !TENDDataTypeState.HasFlag(NpcFaceTintingLayer.TENDDataType.Break0);
+        private bool _TemplateColorIndex_IsSet => _TENDLocation.HasValue && !TENDDataTypeState.HasFlag(NpcFaceTintingLayer.TENDDataType.Break0) && _TENDLocation!.Value.Max - _TemplateColorIndexLocation + 1 >= 2;
         public Int16 TemplateColorIndex => _TemplateColorIndex_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_TemplateColorIndexLocation, 2)) : default(Int16);
         #endregion
         partial void CustomFactoryEnd(

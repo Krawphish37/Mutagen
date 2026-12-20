@@ -127,6 +127,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -145,6 +147,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -972,19 +976,21 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        AmbientColor = 7,
-        DirectionalColor = 8,
-        FogColor = 9,
-        FogNear = 10,
-        FogFar = 11,
-        DirectionalRotationXY = 12,
-        DirectionalRotationZ = 13,
-        DirectionalFade = 14,
-        FogClipDistance = 15,
-        FogPower = 16,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        AmbientColor = 9,
+        DirectionalColor = 10,
+        FogColor = 11,
+        FogNear = 12,
+        FogFar = 13,
+        DirectionalRotationXY = 14,
+        DirectionalRotationZ = 15,
+        DirectionalFade = 16,
+        FogClipDistance = 17,
+        FogPower = 18,
     }
     #endregion
 
@@ -997,7 +1003,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 10;
 
-        public const ushort FieldCount = 17;
+        public const ushort FieldCount = 19;
 
         public static readonly Type MaskType = typeof(LightingTemplate.Mask<>);
 
@@ -1282,6 +1288,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (LightingTemplate_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (LightingTemplate_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (LightingTemplate_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (LightingTemplate_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (LightingTemplate_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1304,6 +1314,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (LightingTemplate_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (LightingTemplate_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (LightingTemplate_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (LightingTemplate_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1386,9 +1400,9 @@ namespace Mutagen.Bethesda.Fallout3
         public virtual int GetHashCode(ILightingTemplateGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.AmbientColor);
-            hash.Add(item.DirectionalColor);
-            hash.Add(item.FogColor);
+            hash.Add(item.AmbientColor.ToArgb());
+            hash.Add(item.DirectionalColor.ToArgb());
+            hash.Add(item.FogColor.ToArgb());
             hash.Add(item.FogNear);
             hash.Add(item.FogFar);
             hash.Add(item.DirectionalRotationXY);
@@ -1852,25 +1866,45 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AmbientColor");
                     item.AmbientColor = dataFrame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DirectionalColor");
                     item.DirectionalColor = dataFrame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogColor");
                     item.FogColor = dataFrame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogNear");
                     item.FogNear = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogFar");
                     item.FogFar = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DirectionalRotationXY");
                     item.DirectionalRotationXY = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DirectionalRotationZ");
                     item.DirectionalRotationZ = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DirectionalFade");
                     item.DirectionalFade = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogClipDistance");
                     item.FogClipDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogPower");
                     item.FogPower = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)LightingTemplate_FieldIndex.FogPower;
                 }
                 default:
@@ -1934,52 +1968,52 @@ namespace Mutagen.Bethesda.Fallout3
         private RangeInt32? _DATALocation;
         #region AmbientColor
         private int _AmbientColorLocation => _DATALocation!.Value.Min;
-        private bool _AmbientColor_IsSet => _DATALocation.HasValue;
+        private bool _AmbientColor_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AmbientColorLocation + 1 >= 4;
         public Color AmbientColor => _AmbientColor_IsSet ? _recordData.Slice(_AmbientColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
         #endregion
         #region DirectionalColor
         private int _DirectionalColorLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _DirectionalColor_IsSet => _DATALocation.HasValue;
+        private bool _DirectionalColor_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DirectionalColorLocation + 1 >= 4;
         public Color DirectionalColor => _DirectionalColor_IsSet ? _recordData.Slice(_DirectionalColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
         #endregion
         #region FogColor
         private int _FogColorLocation => _DATALocation!.Value.Min + 0x8;
-        private bool _FogColor_IsSet => _DATALocation.HasValue;
+        private bool _FogColor_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FogColorLocation + 1 >= 4;
         public Color FogColor => _FogColor_IsSet ? _recordData.Slice(_FogColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
         #endregion
         #region FogNear
         private int _FogNearLocation => _DATALocation!.Value.Min + 0xC;
-        private bool _FogNear_IsSet => _DATALocation.HasValue;
+        private bool _FogNear_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FogNearLocation + 1 >= 4;
         public Single FogNear => _FogNear_IsSet ? _recordData.Slice(_FogNearLocation, 4).Float() : default(Single);
         #endregion
         #region FogFar
         private int _FogFarLocation => _DATALocation!.Value.Min + 0x10;
-        private bool _FogFar_IsSet => _DATALocation.HasValue;
+        private bool _FogFar_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FogFarLocation + 1 >= 4;
         public Single FogFar => _FogFar_IsSet ? _recordData.Slice(_FogFarLocation, 4).Float() : default(Single);
         #endregion
         #region DirectionalRotationXY
         private int _DirectionalRotationXYLocation => _DATALocation!.Value.Min + 0x14;
-        private bool _DirectionalRotationXY_IsSet => _DATALocation.HasValue;
+        private bool _DirectionalRotationXY_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DirectionalRotationXYLocation + 1 >= 4;
         public Int32 DirectionalRotationXY => _DirectionalRotationXY_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_DirectionalRotationXYLocation, 4)) : default(Int32);
         #endregion
         #region DirectionalRotationZ
         private int _DirectionalRotationZLocation => _DATALocation!.Value.Min + 0x18;
-        private bool _DirectionalRotationZ_IsSet => _DATALocation.HasValue;
+        private bool _DirectionalRotationZ_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DirectionalRotationZLocation + 1 >= 4;
         public Int32 DirectionalRotationZ => _DirectionalRotationZ_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_DirectionalRotationZLocation, 4)) : default(Int32);
         #endregion
         #region DirectionalFade
         private int _DirectionalFadeLocation => _DATALocation!.Value.Min + 0x1C;
-        private bool _DirectionalFade_IsSet => _DATALocation.HasValue;
+        private bool _DirectionalFade_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DirectionalFadeLocation + 1 >= 4;
         public Single DirectionalFade => _DirectionalFade_IsSet ? _recordData.Slice(_DirectionalFadeLocation, 4).Float() : default(Single);
         #endregion
         #region FogClipDistance
         private int _FogClipDistanceLocation => _DATALocation!.Value.Min + 0x20;
-        private bool _FogClipDistance_IsSet => _DATALocation.HasValue;
+        private bool _FogClipDistance_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FogClipDistanceLocation + 1 >= 4;
         public Single FogClipDistance => _FogClipDistance_IsSet ? _recordData.Slice(_FogClipDistanceLocation, 4).Float() : default(Single);
         #endregion
         #region FogPower
         private int _FogPowerLocation => _DATALocation!.Value.Min + 0x24;
-        private bool _FogPower_IsSet => _DATALocation.HasValue;
+        private bool _FogPower_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FogPowerLocation + 1 >= 4;
         public Single FogPower => _FogPower_IsSet ? _recordData.Slice(_FogPowerLocation, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(

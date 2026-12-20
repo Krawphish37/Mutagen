@@ -214,6 +214,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -235,6 +237,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1193,22 +1197,24 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        Name = 7,
-        Icons = 8,
-        Script = 9,
-        Description = 10,
-        Type = 11,
-        Threshold = 12,
-        Flags = 13,
-        Interval = 14,
-        Value1 = 15,
-        Value2 = 16,
-        Value3 = 17,
-        SNAM = 18,
-        XNAM = 19,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        Name = 9,
+        Icons = 10,
+        Script = 11,
+        Description = 12,
+        Type = 13,
+        Threshold = 14,
+        Flags = 15,
+        Interval = 16,
+        Value1 = 17,
+        Value2 = 18,
+        Value3 = 19,
+        SNAM = 20,
+        XNAM = 21,
     }
     #endregion
 
@@ -1221,7 +1227,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 13;
 
-        public const ushort FieldCount = 20;
+        public const ushort FieldCount = 22;
 
         public static readonly Type MaskType = typeof(Challenge.Mask<>);
 
@@ -1566,6 +1572,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Challenge_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (Challenge_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Challenge_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Challenge_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Challenge_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1588,6 +1598,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Challenge_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Challenge_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Challenge_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Challenge_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2241,6 +2255,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -2248,23 +2263,29 @@ namespace Mutagen.Bethesda.Fallout3
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Challenge_FieldIndex.Name;
                 }
                 case RecordTypeInts.ICON:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Icons");
                     item.Icons = Mutagen.Bethesda.Fallout3.Icons.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Challenge_FieldIndex.Icons;
                 }
                 case RecordTypeInts.SCRI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Script");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Script.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Challenge_FieldIndex.Script;
                 }
                 case RecordTypeInts.DESC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Description");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Description = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -2272,6 +2293,7 @@ namespace Mutagen.Bethesda.Fallout3
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Challenge_FieldIndex.Description;
                 }
                 case RecordTypeInts.DATA:
@@ -2279,35 +2301,53 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
                     item.Type = EnumBinaryTranslation<Challenge.ChallengeType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Threshold");
                     item.Threshold = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Challenge.ChallengeFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Interval");
                     item.Interval = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Value1");
                     item.Value1 = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Value2");
                     item.Value2 = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Value3");
                     item.Value3 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Challenge_FieldIndex.Value3;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SNAM.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Challenge_FieldIndex.SNAM;
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XNAM.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Challenge_FieldIndex.XNAM;
                 }
                 default:
@@ -2394,37 +2434,37 @@ namespace Mutagen.Bethesda.Fallout3
         private RangeInt32? _DATALocation;
         #region Type
         private int _TypeLocation => _DATALocation!.Value.Min;
-        private bool _Type_IsSet => _DATALocation.HasValue;
+        private bool _Type_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TypeLocation + 1 >= 4;
         public Challenge.ChallengeType Type => _Type_IsSet ? (Challenge.ChallengeType)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x4)) : default(Challenge.ChallengeType);
         #endregion
         #region Threshold
         private int _ThresholdLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _Threshold_IsSet => _DATALocation.HasValue;
+        private bool _Threshold_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ThresholdLocation + 1 >= 4;
         public UInt32 Threshold => _Threshold_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_ThresholdLocation, 4)) : default(UInt32);
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x8;
-        private bool _Flags_IsSet => _DATALocation.HasValue;
+        private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 4;
         public Challenge.ChallengeFlag Flags => _Flags_IsSet ? (Challenge.ChallengeFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Challenge.ChallengeFlag);
         #endregion
         #region Interval
         private int _IntervalLocation => _DATALocation!.Value.Min + 0xC;
-        private bool _Interval_IsSet => _DATALocation.HasValue;
+        private bool _Interval_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _IntervalLocation + 1 >= 4;
         public UInt32 Interval => _Interval_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_IntervalLocation, 4)) : default(UInt32);
         #endregion
         #region Value1
         private int _Value1Location => _DATALocation!.Value.Min + 0x10;
-        private bool _Value1_IsSet => _DATALocation.HasValue;
+        private bool _Value1_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Value1Location + 1 >= 2;
         public UInt16 Value1 => _Value1_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_Value1Location, 2)) : default(UInt16);
         #endregion
         #region Value2
         private int _Value2Location => _DATALocation!.Value.Min + 0x12;
-        private bool _Value2_IsSet => _DATALocation.HasValue;
+        private bool _Value2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Value2Location + 1 >= 2;
         public UInt16 Value2 => _Value2_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_Value2Location, 2)) : default(UInt16);
         #endregion
         #region Value3
         private int _Value3Location => _DATALocation!.Value.Min + 0x14;
-        private bool _Value3_IsSet => _DATALocation.HasValue;
+        private bool _Value3_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Value3Location + 1 >= 4;
         public UInt32 Value3 => _Value3_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Value3Location, 4)) : default(UInt32);
         #endregion
         #region SNAM

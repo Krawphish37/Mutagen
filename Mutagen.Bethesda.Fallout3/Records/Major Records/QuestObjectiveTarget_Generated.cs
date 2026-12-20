@@ -1063,8 +1063,11 @@ namespace Mutagen.Bethesda.Fallout3
             var hash = new HashCode();
             hash.Add(item.Target);
             hash.Add(item.CompassMarkerIgnoresLocks);
-            hash.Add(item.Unused);
-            hash.Add(item.Conditions);
+            hash.AddBytes(item.Unused);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1332,20 +1335,28 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Target");
                     item.Target.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CompassMarkerIgnoresLocks");
                     item.CompassMarkerIgnoresLocks = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
                     item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)QuestObjectiveTarget_FieldIndex.Unused;
                 }
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Condition_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestObjectiveTarget_FieldIndex.Conditions;
                 }
                 default:
@@ -1420,18 +1431,18 @@ namespace Mutagen.Bethesda.Fallout3
         private RangeInt32? _QSTALocation;
         #region Target
         private int _TargetLocation => _QSTALocation!.Value.Min;
-        private bool _Target_IsSet => _QSTALocation.HasValue;
+        private bool _Target_IsSet => _QSTALocation.HasValue && _QSTALocation!.Value.Max - _TargetLocation + 1 >= 4;
         public IFormLinkGetter<IPlacedGetter> Target => _Target_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _recordData.Span.Slice(_TargetLocation, 0x4), isSet: _Target_IsSet) : FormLink<IPlacedGetter>.Null;
         #endregion
         #region CompassMarkerIgnoresLocks
         private int _CompassMarkerIgnoresLocksLocation => _QSTALocation!.Value.Min + 0x4;
-        private bool _CompassMarkerIgnoresLocks_IsSet => _QSTALocation.HasValue;
+        private bool _CompassMarkerIgnoresLocks_IsSet => _QSTALocation.HasValue && _QSTALocation!.Value.Max - _CompassMarkerIgnoresLocksLocation + 1 >= 1;
         public Boolean CompassMarkerIgnoresLocks => _CompassMarkerIgnoresLocks_IsSet ? _recordData.Slice(_CompassMarkerIgnoresLocksLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region Unused
         private int _UnusedLocation => _QSTALocation!.Value.Min + 0x5;
         private bool _Unused_IsSet => _QSTALocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unused => _Unused_IsSet ? _recordData.Span.Slice(_UnusedLocation, 3).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> Unused => _Unused_IsSet ? _recordData.Span.Slice(_UnusedLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
         #endregion
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         partial void CustomFactoryEnd(

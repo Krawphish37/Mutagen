@@ -458,32 +458,29 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         object? IConditionParameters.Parameter1
         {
-            get => null;
-            set
-            {
-
-            }
+            get => FirstParameter;
+            set => FirstParameter = value is null or string ? (string?)value : throw new ArgumentException("Parameter1 is a string");
         }
         object? IConditionParametersGetter.Parameter1
         {
-            get => null;
+            get => FirstParameter;
         }
         Type? IConditionParametersGetter.Parameter1Type
         {
-            get => null;
+            get => typeof(string);
         }
         object? IConditionParameters.Parameter2
         {
-            get => FirstParameter;
-            set => FirstParameter = (value is String v ? v : throw new ArgumentException());
+            get => SecondParameter;
+            set => SecondParameter = (value is Int32 v ? v : throw new ArgumentException());
         }
         object? IConditionParametersGetter.Parameter2
         {
-            get => FirstParameter;
+            get => SecondParameter;
         }
         Type? IConditionParametersGetter.Parameter2Type
         {
-            get => typeof(String);
+            get => typeof(Int32);
         }
         #endregion
 
@@ -1256,8 +1253,12 @@ namespace Mutagen.Bethesda.Starfield
             ConditionDataBinaryCreateTranslation.FillBinaryStructs(
                 item: item,
                 frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FirstUnusedIntParameter");
             item.FirstUnusedIntParameter = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SecondParameter");
             item.SecondParameter = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

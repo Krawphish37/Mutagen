@@ -1322,6 +1322,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         subItem.Remove(keys, type, throwIfUnknown: false);
                     }
+                    obj.Items.RemoveWhere(i => i.Items.Count == 0);
                     break;
                 case "IPlaced":
                 case "IPlacedGetter":
@@ -1411,6 +1412,10 @@ namespace Mutagen.Bethesda.Fallout3
                     }
                     break;
                 default:
+                    if (InterfaceEnumerationHelper.TryRemoveInterfaceRecordsFor(GameCategory.Fallout3, obj, keys, type))
+                    {
+                        break;
+                    }
                     if (throwIfUnknown)
                     {
                         throw new ArgumentException($"Unknown major record type: {type}");
@@ -1616,7 +1621,10 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.GroupType);
             hash.Add(item.LastModified);
             hash.Add(item.Unknown);
-            hash.Add(item.Items);
+            foreach (var subItem in item.Items)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         

@@ -143,6 +143,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -156,6 +158,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -969,14 +973,16 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        Conditions = 7,
-        Parent = 8,
-        Previous = 9,
-        Zoom = 10,
-        Shots = 11,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        Conditions = 9,
+        Parent = 10,
+        Previous = 11,
+        Zoom = 12,
+        Shots = 13,
     }
     #endregion
 
@@ -989,7 +995,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 12;
+        public const ushort FieldCount = 14;
 
         public static readonly Type MaskType = typeof(CameraPath.Mask<>);
 
@@ -1277,6 +1283,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (CameraPath_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (CameraPath_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (CameraPath_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (CameraPath_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (CameraPath_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1299,6 +1309,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (CameraPath_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (CameraPath_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (CameraPath_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (CameraPath_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1361,11 +1375,17 @@ namespace Mutagen.Bethesda.Fallout3
         public virtual int GetHashCode(ICameraPathGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Conditions);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.Parent);
             hash.Add(item.Previous);
             hash.Add(item.Zoom);
-            hash.Add(item.Shots);
+            foreach (var subItem in item.Shots)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1850,12 +1870,14 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Condition_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraPath_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.ANAM:
@@ -1863,26 +1885,34 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Parent");
                     item.Parent.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Previous");
                     item.Previous.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CameraPath_FieldIndex.Previous;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Zoom");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Zoom = EnumBinaryTranslation<CameraPath.ZoomType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraPath_FieldIndex.Zoom;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Shots");
                     item.Shots.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ICameraShotGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.SNAM),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraPath_FieldIndex.Shots;
                 }
                 default:
@@ -1948,12 +1978,12 @@ namespace Mutagen.Bethesda.Fallout3
         private RangeInt32? _ANAMLocation;
         #region Parent
         private int _ParentLocation => _ANAMLocation!.Value.Min;
-        private bool _Parent_IsSet => _ANAMLocation.HasValue;
+        private bool _Parent_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ParentLocation + 1 >= 4;
         public IFormLinkGetter<ICameraPathGetter> Parent => _Parent_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ICameraPathGetter>(_package, _recordData.Span.Slice(_ParentLocation, 0x4), isSet: _Parent_IsSet) : FormLink<ICameraPathGetter>.Null;
         #endregion
         #region Previous
         private int _PreviousLocation => _ANAMLocation!.Value.Min + 0x4;
-        private bool _Previous_IsSet => _ANAMLocation.HasValue;
+        private bool _Previous_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _PreviousLocation + 1 >= 4;
         public IFormLinkGetter<ICameraPathGetter> Previous => _Previous_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ICameraPathGetter>(_package, _recordData.Span.Slice(_PreviousLocation, 0x4), isSet: _Previous_IsSet) : FormLink<ICameraPathGetter>.Null;
         #endregion
         #region Zoom

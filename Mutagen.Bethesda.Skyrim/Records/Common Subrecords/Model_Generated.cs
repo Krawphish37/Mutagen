@@ -919,7 +919,13 @@ namespace Mutagen.Bethesda.Skyrim
         public virtual int GetHashCode(IModelGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.AlternateTextures);
+            if (item.AlternateTextures is {} AlternateTexturesitem)
+            {
+                foreach (var subItem in AlternateTexturesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1216,13 +1222,15 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.MODS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AlternateTextures");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AlternateTextures = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AlternateTexture>.Instance.Parse(
-                            amount: checked((int)frame.ReadUInt32()),
+                            amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                             reader: frame,
                             transl: AlternateTexture.TryCreateFromBinary)
                         .CastExtendedList<AlternateTexture>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Model_FieldIndex.AlternateTextures;
                 }
                 default:

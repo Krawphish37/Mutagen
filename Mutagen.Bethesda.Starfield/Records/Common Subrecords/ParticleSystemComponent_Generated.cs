@@ -814,7 +814,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             if (item.Reflection is {} ReflectionItem)
             {
-                hash.Add(ReflectionItem);
+                hash.AddBytes(ReflectionItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1076,8 +1076,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.PTCL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Reflection");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Reflection = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ParticleSystemComponent_FieldIndex.Reflection;
                 }
                 default:

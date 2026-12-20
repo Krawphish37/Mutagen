@@ -1511,14 +1511,17 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Emotion);
             hash.Add(item.WEMFile);
             hash.Add(item.EmotionOut);
-            hash.Add(item.TROTs);
+            foreach (var subItem in item.TROTs)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.ResponseText);
             hash.Add(item.ScriptNotes);
             hash.Add(item.Edits);
             hash.Add(item.AlternateLipText);
             if (item.TextHash is {} TextHashItem)
             {
-                hash.Add(TextHashItem);
+                hash.AddBytes(TextHashItem);
             }
             if (item.Animation is {} Animationitem)
             {
@@ -1967,28 +1970,37 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Emotion", true);
                     item.Emotion.SetTo(
                         FormLinkBinaryTranslation.Instance.Parse(
                             reader: frame,
                             maxIsNone: true));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WEMFile");
                     item.WEMFile = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EmotionOut");
                     item.EmotionOut = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)DialogResponse_FieldIndex.EmotionOut;
                 }
                 case RecordTypeInts.TROT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "TROTs");
                     item.TROTs.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<DialogResponseTROT>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: DialogResponseTROT_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: DialogResponseTROT.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponse_FieldIndex.TROTs;
                 }
                 case RecordTypeInts.NAM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ResponseText");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ResponseText = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -1996,59 +2008,74 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.IL,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponse_FieldIndex.ResponseText;
                 }
                 case RecordTypeInts.NAM2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScriptNotes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ScriptNotes = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponse_FieldIndex.ScriptNotes;
                 }
                 case RecordTypeInts.NAM3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Edits");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Edits = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponse_FieldIndex.Edits;
                 }
                 case RecordTypeInts.NAM4:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AlternateLipText");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AlternateLipText = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponse_FieldIndex.AlternateLipText;
                 }
                 case RecordTypeInts.NAM9:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TextHash");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TextHash = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponse_FieldIndex.TextHash;
                 }
                 case RecordTypeInts.BNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Animation");
                     item.Animation = Mutagen.Bethesda.Starfield.Animation.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponse_FieldIndex.Animation;
                 }
                 case RecordTypeInts.HNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HeadTracking");
                     item.HeadTracking = Mutagen.Bethesda.Starfield.HeadTracking.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponse_FieldIndex.HeadTracking;
                 }
                 case RecordTypeInts.RVSH:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RVSH");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.RVSH = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponse_FieldIndex.RVSH;
                 }
                 default:
@@ -2123,17 +2150,17 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _TRDALocation;
         #region Emotion
         private int _EmotionLocation => _TRDALocation!.Value.Min;
-        private bool _Emotion_IsSet => _TRDALocation.HasValue;
+        private bool _Emotion_IsSet => _TRDALocation.HasValue && _TRDALocation!.Value.Max - _EmotionLocation + 1 >= 4;
         public IFormLinkGetter<IKeywordGetter> Emotion => _Emotion_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _recordData.Span.Slice(_EmotionLocation, 0x4), isSet: _Emotion_IsSet, maxIsNull: true) : FormLink<IKeywordGetter>.Null;
         #endregion
         #region WEMFile
         private int _WEMFileLocation => _TRDALocation!.Value.Min + 0x4;
-        private bool _WEMFile_IsSet => _TRDALocation.HasValue;
+        private bool _WEMFile_IsSet => _TRDALocation.HasValue && _TRDALocation!.Value.Max - _WEMFileLocation + 1 >= 4;
         public UInt32 WEMFile => _WEMFile_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_WEMFileLocation, 4)) : default(UInt32);
         #endregion
         #region EmotionOut
         private int _EmotionOutLocation => _TRDALocation!.Value.Min + 0x8;
-        private bool _EmotionOut_IsSet => _TRDALocation.HasValue;
+        private bool _EmotionOut_IsSet => _TRDALocation.HasValue && _TRDALocation!.Value.Max - _EmotionOutLocation + 1 >= 4;
         public Single EmotionOut => _EmotionOut_IsSet ? _recordData.Slice(_EmotionOutLocation, 4).Float() : default(Single);
         #endregion
         public IReadOnlyList<IDialogResponseTROTGetter> TROTs { get; private set; } = [];

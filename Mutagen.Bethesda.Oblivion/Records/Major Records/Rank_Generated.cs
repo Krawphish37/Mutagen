@@ -418,7 +418,7 @@ namespace Mutagen.Bethesda.Oblivion
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((RankNumber, null));
-                ret.Add((Name != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystal(Name, DefaultOn));
                 ret.Add((Insignia, null));
             }
 
@@ -965,15 +965,23 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.RankNumber = rhs.RankNumber;
             }
-            if (rhs.Name is not {} rhsNameitem)
+            if ((copyMask?.GetShouldTranslate((int)Rank_FieldIndex.Name) ?? true))
             {
-                item.Name = null;
-            }
-            else
-            {
-                item.Name = new GenderedItem<String?>(
-                    male: rhsNameitem.Male,
-                    female: rhsNameitem.Female);
+                var NameCrystal = copyMask?.GetSubCrystal((int)Rank_FieldIndex.Name);
+                if (rhs.Name is not {} rhsNameitem)
+                {
+                    item.Name = null;
+                }
+                else
+                {
+                    item.Name = new GenderedItem<String?>(
+                        male: (NameCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsNameitem.Male
+                            : item.Name?.Male,
+                        female: (NameCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsNameitem.Female
+                            : item.Name?.Female);
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Rank_FieldIndex.Insignia) ?? true))
             {
@@ -1162,14 +1170,17 @@ namespace Mutagen.Bethesda.Oblivion
                 case RecordTypeInts.RNAM:
                 {
                     if (lastParsed.ShortCircuit((int)Rank_FieldIndex.RankNumber, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RankNumber");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RankNumber = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Rank_FieldIndex.RankNumber;
                 }
                 case RecordTypeInts.MNAM:
                 case RecordTypeInts.FNAM:
                 {
                     if (lastParsed.ShortCircuit((int)Rank_FieldIndex.Name, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     item.Name = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<String>(
                         frame: frame,
                         maleMarker: RecordTypes.MNAM,
@@ -1177,16 +1188,19 @@ namespace Mutagen.Bethesda.Oblivion
                         transl: StringBinaryTranslation.Instance.Parse,
                         skipMarker: false,
                         existing: item.Name);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Rank_FieldIndex.Name;
                 }
                 case RecordTypeInts.INAM:
                 {
                     if (lastParsed.ShortCircuit((int)Rank_FieldIndex.Insignia, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Insignia");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Insignia = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Rank_FieldIndex.Insignia;
                 }
                 default:

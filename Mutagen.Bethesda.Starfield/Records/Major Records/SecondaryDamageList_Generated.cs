@@ -102,6 +102,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -111,6 +113,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -748,10 +752,12 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        Damages = 7,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        Damages = 9,
     }
     #endregion
 
@@ -764,7 +770,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 8;
+        public const ushort FieldCount = 10;
 
         public static readonly Type MaskType = typeof(SecondaryDamageList.Mask<>);
 
@@ -1011,6 +1017,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (SecondaryDamageList_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (SecondaryDamageList_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SecondaryDamageList_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (SecondaryDamageList_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (SecondaryDamageList_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1033,6 +1043,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (SecondaryDamageList_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (SecondaryDamageList_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SecondaryDamageList_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (SecondaryDamageList_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1079,7 +1093,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ISecondaryDamageListGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Damages);
+            foreach (var subItem in item.Damages)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1506,6 +1523,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DAMA:
                 case RecordTypeInts.ITMC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Damages");
                     item.Damages.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<SecondaryDamageItem>.Instance.ParsePerItem(
                             reader: frame,
@@ -1514,6 +1532,7 @@ namespace Mutagen.Bethesda.Starfield
                             triggeringRecord: SecondaryDamageItem_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: SecondaryDamageItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SecondaryDamageList_FieldIndex.Damages;
                 }
                 default:

@@ -1042,8 +1042,14 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPreferredPathingGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.NavmeshSets);
-            hash.Add(item.NavmeshTree);
+            foreach (var subItem in item.NavmeshSets)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.NavmeshTree)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1320,16 +1326,20 @@ namespace Mutagen.Bethesda.Starfield
             IPreferredPathing item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "NavmeshSets");
             item.NavmeshSets.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<NavmeshSet>.Instance.Parse(
-                    amount: checked((int)frame.ReadUInt32()),
+                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                     reader: frame,
                     transl: NavmeshSet.TryCreateFromBinary));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "NavmeshTree");
             item.NavmeshTree.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<NavmeshNode>.Instance.Parse(
-                    amount: checked((int)frame.ReadUInt32()),
+                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                     reader: frame,
                     transl: NavmeshNode.TryCreateFromBinary));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

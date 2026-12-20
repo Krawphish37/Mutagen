@@ -879,7 +879,6 @@ namespace Mutagen.Bethesda.Fallout3
                 case "Fallout3MajorRecord":
                 case "IMajorRecordGetter":
                 case "IFallout3MajorRecordGetter":
-                    if (!Fallout3ListGroup_Registration.SetterType.IsAssignableFrom(obj.GetType())) return;
                     this.Remove(obj, keys);
                     break;
                 default:
@@ -1067,7 +1066,10 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.Type);
             hash.Add(item.LastModified);
             hash.Add(item.Unknown);
-            hash.Add(item.Records);
+            foreach (var subItem in item.Records)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         

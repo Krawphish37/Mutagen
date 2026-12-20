@@ -967,7 +967,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IAnimationSceneActionGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Animations);
+            foreach (var subItem in item.Animations)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1251,12 +1254,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.BNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Animations");
                     item.Animations.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Animation>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Animation_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Animation.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AnimationSceneAction_FieldIndex.Animations;
                 }
                 default:

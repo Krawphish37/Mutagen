@@ -904,7 +904,13 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IAttachParentArrayComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Slots);
+            if (item.Slots is {} Slotsitem)
+            {
+                foreach (var subItem in Slotsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1194,12 +1200,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.APPR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Slots");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Slots = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AttachParentArrayComponent_FieldIndex.Slots;
                 }
                 default:

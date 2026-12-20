@@ -881,7 +881,10 @@ namespace Mutagen.Bethesda.Fallout3
         public virtual int GetHashCode(INavmeshGridCellGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Triangles);
+            foreach (var subItem in item.Triangles)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1091,11 +1094,13 @@ namespace Mutagen.Bethesda.Fallout3
             INavmeshGridCell item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Triangles");
             item.Triangles.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UInt16>.Instance.Parse(
-                    amount: frame.ReadUInt16(),
+                    amount: ValuePositionRecorder.Counted(frame, frame.ReadUInt16(), 2),
                     reader: frame,
                     transl: UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

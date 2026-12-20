@@ -913,7 +913,13 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IActivityTrackerComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Activities);
+            if (item.Activities is {} Activitiesitem)
+            {
+                foreach (var subItem in Activitiesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1212,6 +1218,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.ATAN:
                 case RecordTypeInts.ATCP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Activities");
                     item.Activities = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Activity>.Instance.ParsePerItem(
                             reader: frame,
@@ -1221,6 +1228,7 @@ namespace Mutagen.Bethesda.Starfield
                             translationParams: translationParams,
                             transl: Activity.TryCreateFromBinary)
                         .CastExtendedList<Activity>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ActivityTrackerComponent_FieldIndex.Activities;
                 }
                 default:

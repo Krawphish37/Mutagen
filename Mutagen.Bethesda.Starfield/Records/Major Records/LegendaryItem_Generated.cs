@@ -407,6 +407,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -437,6 +439,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2177,31 +2181,33 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        ObjectBounds = 8,
-        DirtinessScale = 9,
-        FLLD = 10,
-        Name = 11,
-        ObjectPaletteDefaults = 12,
-        Transforms = 13,
-        XALG = 14,
-        Components = 15,
-        Model = 16,
-        BaseObjectList = 17,
-        RankTemplate = 18,
-        MNAM = 19,
-        LegendaryMods = 20,
-        LnamEntries = 21,
-        IncludeFilters = 22,
-        ExcludeFilters = 23,
-        FNAM = 24,
-        KNAM = 25,
-        GNAM = 26,
-        HNAM = 27,
-        JNAM = 28,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        ObjectBounds = 10,
+        DirtinessScale = 11,
+        FLLD = 12,
+        Name = 13,
+        ObjectPaletteDefaults = 14,
+        Transforms = 15,
+        XALG = 16,
+        Components = 17,
+        Model = 18,
+        BaseObjectList = 19,
+        RankTemplate = 20,
+        MNAM = 21,
+        LegendaryMods = 22,
+        LnamEntries = 23,
+        IncludeFilters = 24,
+        ExcludeFilters = 25,
+        FNAM = 26,
+        KNAM = 27,
+        GNAM = 28,
+        HNAM = 29,
+        JNAM = 30,
     }
     #endregion
 
@@ -2214,7 +2220,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 22;
 
-        public const ushort FieldCount = 29;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(LegendaryItem.Mask<>);
 
@@ -2777,6 +2783,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (LegendaryItem_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (LegendaryItem_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (LegendaryItem_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (LegendaryItem_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (LegendaryItem_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2799,6 +2809,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (LegendaryItem_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (LegendaryItem_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (LegendaryItem_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (LegendaryItem_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2960,7 +2974,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.DirtinessScale);
             if (item.FLLD is {} FLLDItem)
             {
-                hash.Add(FLLDItem);
+                hash.AddBytes(FLLDItem);
             }
             if (item.Name is {} Nameitem)
             {
@@ -2978,7 +2992,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(XALGitem);
             }
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             if (item.Model is {} Modelitem)
             {
                 hash.Add(Modelitem);
@@ -2986,23 +3003,59 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.BaseObjectList);
             hash.Add(item.RankTemplate);
             hash.Add(item.MNAM);
-            hash.Add(item.LegendaryMods);
-            hash.Add(item.LnamEntries);
-            hash.Add(item.IncludeFilters);
-            hash.Add(item.ExcludeFilters);
+            if (item.LegendaryMods is {} LegendaryModsitem)
+            {
+                foreach (var subItem in LegendaryModsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.LnamEntries is {} LnamEntriesitem)
+            {
+                foreach (var subItem in LnamEntriesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.IncludeFilters is {} IncludeFiltersitem)
+            {
+                foreach (var subItem in IncludeFiltersitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.ExcludeFilters is {} ExcludeFiltersitem)
+            {
+                foreach (var subItem in ExcludeFiltersitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.FNAM is {} FNAMItem)
             {
-                hash.Add(FNAMItem);
+                hash.AddBytes(FNAMItem);
             }
             if (item.KNAM is {} KNAMItem)
             {
-                hash.Add(KNAMItem);
+                hash.AddBytes(KNAMItem);
             }
-            hash.Add(item.GNAM);
-            hash.Add(item.HNAM);
+            if (item.GNAM is {} GNAMitem)
+            {
+                foreach (var subItem in GNAMitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HNAM is {} HNAMitem)
+            {
+                foreach (var subItem in HNAMitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.JNAM is {} JNAMItem)
             {
-                hash.Add(JNAMItem);
+                hash.AddBytes(JNAMItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -4069,22 +4122,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.VirtualMachineAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Starfield.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.ODTY:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirtinessScale", true);
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DirtinessScale = PercentBinaryTranslation.Parse(
                         reader: frame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.DirtinessScale;
                 }
                 case RecordTypeInts.FLLD:
@@ -4092,15 +4151,19 @@ namespace Mutagen.Bethesda.Starfield
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)LegendaryItem_FieldIndex.DirtinessScale)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLLD");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.FLLD = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)LegendaryItem_FieldIndex.FLLD, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)LegendaryItem_FieldIndex.Components)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                         item.Model = Mutagen.Bethesda.Starfield.Model.CreateFromBinary(
                             frame: frame,
                             translationParams: translationParams.DoNotShortCircuit());
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)LegendaryItem_FieldIndex.Model, nextRecordType);
                     }
                     else
@@ -4108,13 +4171,17 @@ namespace Mutagen.Bethesda.Starfield
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLLD");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.FLLD = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)LegendaryItem_FieldIndex.FLLD, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                                 item.Model = Mutagen.Bethesda.Starfield.Model.CreateFromBinary(
                                     frame: frame,
                                     translationParams: translationParams.DoNotShortCircuit());
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)LegendaryItem_FieldIndex.Model, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -4123,6 +4190,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -4130,32 +4198,41 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.Name;
                 }
                 case RecordTypeInts.OPDS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectPaletteDefaults");
                     item.ObjectPaletteDefaults = Mutagen.Bethesda.Starfield.ObjectPaletteDefaults.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.ObjectPaletteDefaults;
                 }
                 case RecordTypeInts.PTT2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Transforms");
                     item.Transforms = Mutagen.Bethesda.Starfield.Transforms.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.Transforms;
                 }
                 case RecordTypeInts.XALG:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XALG = frame.ReadUInt64();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.Components;
                 }
                 case RecordTypeInts.MODL:
@@ -4165,9 +4242,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MODC:
                 case RecordTypeInts.MODF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                     item.Model = Mutagen.Bethesda.Starfield.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.Model;
                 }
                 case RecordTypeInts.DATA:
@@ -4177,96 +4256,120 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ANAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BaseObjectList");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BaseObjectList.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.BaseObjectList;
                 }
                 case RecordTypeInts.ENAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RankTemplate");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RankTemplate.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.RankTemplate;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MNAM.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.MNAM;
                 }
                 case RecordTypeInts.BNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LegendaryMods");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LegendaryMods = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LegendaryMod>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: LegendaryMod.TryCreateFromBinary)
                         .CastExtendedList<LegendaryMod>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.LegendaryMods;
                 }
                 case RecordTypeInts.LNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "LnamEntries");
                     LegendaryItemBinaryCreateTranslation.FillBinaryLnamEntriesCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.LnamEntries;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "IncludeFilters");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.IncludeFilters = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LegendaryFilter>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: LegendaryFilter.TryCreateFromBinary)
                         .CastExtendedList<LegendaryFilter>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.IncludeFilters;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ExcludeFilters");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ExcludeFilters = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LegendaryFilter>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: LegendaryFilter.TryCreateFromBinary)
                         .CastExtendedList<LegendaryFilter>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.ExcludeFilters;
                 }
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.KNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "KNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.KNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.KNAM;
                 }
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "GNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.GNAM = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LegendaryMod>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: LegendaryMod.TryCreateFromBinary)
                         .CastExtendedList<LegendaryMod>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.GNAM;
                 }
                 case RecordTypeInts.HNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HNAM = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LegendaryItemHNAMEntry>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: LegendaryItemHNAMEntry.TryCreateFromBinary)
                         .CastExtendedList<LegendaryItemHNAMEntry>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.JNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.JNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.JNAM;
                 }
                 case RecordTypeInts.XXXX:

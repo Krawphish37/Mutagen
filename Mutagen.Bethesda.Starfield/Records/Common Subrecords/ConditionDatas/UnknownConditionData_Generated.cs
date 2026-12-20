@@ -491,25 +491,25 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         object? IConditionParameters.Parameter1
         {
-            get => Function;
-            set => Function = (value is Condition.Function v ? v : throw new ArgumentException());
-        }
-        object? IConditionParametersGetter.Parameter1
-        {
-            get => Function;
-        }
-        Type? IConditionParametersGetter.Parameter1Type
-        {
-            get => typeof(Condition.Function);
-        }
-        object? IConditionParameters.Parameter2
-        {
             get => ParameterOne;
             set => ParameterOne = (value is Int32 v ? v : throw new ArgumentException());
         }
-        object? IConditionParametersGetter.Parameter2
+        object? IConditionParametersGetter.Parameter1
         {
             get => ParameterOne;
+        }
+        Type? IConditionParametersGetter.Parameter1Type
+        {
+            get => typeof(Int32);
+        }
+        object? IConditionParameters.Parameter2
+        {
+            get => ParameterTwo;
+            set => ParameterTwo = (value is Int32 v ? v : throw new ArgumentException());
+        }
+        object? IConditionParametersGetter.Parameter2
+        {
+            get => ParameterTwo;
         }
         Type? IConditionParametersGetter.Parameter2Type
         {
@@ -1304,8 +1304,12 @@ namespace Mutagen.Bethesda.Starfield
             ConditionDataBinaryCreateTranslation.FillBinaryStructs(
                 item: item,
                 frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParameterOne");
             item.ParameterOne = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParameterTwo");
             item.ParameterTwo = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

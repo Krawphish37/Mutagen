@@ -210,6 +210,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -226,6 +228,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1481,17 +1485,19 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        Components = 7,
-        SurfacePatternStyle = 8,
-        Blocks = 9,
-        MasterBlocks = 10,
-        MasterBlockRotations = 11,
-        OverrideBlocks = 12,
-        OverrideBlockRotations = 13,
-        Worldspaces = 14,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        Components = 9,
+        SurfacePatternStyle = 10,
+        Blocks = 11,
+        MasterBlocks = 12,
+        MasterBlockRotations = 13,
+        OverrideBlocks = 14,
+        OverrideBlockRotations = 15,
+        Worldspaces = 16,
     }
     #endregion
 
@@ -1504,7 +1510,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 17;
 
         public static readonly Type MaskType = typeof(SurfacePattern.Mask<>);
 
@@ -1917,6 +1923,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (SurfacePattern_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (SurfacePattern_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SurfacePattern_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (SurfacePattern_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (SurfacePattern_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1939,6 +1949,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (SurfacePattern_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (SurfacePattern_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SurfacePattern_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (SurfacePattern_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2013,14 +2027,53 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ISurfacePatternGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.SurfacePatternStyle);
-            hash.Add(item.Blocks);
-            hash.Add(item.MasterBlocks);
-            hash.Add(item.MasterBlockRotations);
-            hash.Add(item.OverrideBlocks);
-            hash.Add(item.OverrideBlockRotations);
-            hash.Add(item.Worldspaces);
+            if (item.Blocks is {} Blocksitem)
+            {
+                foreach (var subItem in Blocksitem)
+                {
+                    hash.Add(subItem.Value);
+                }
+            }
+            if (item.MasterBlocks is {} MasterBlocksitem)
+            {
+                foreach (var subItem in MasterBlocksitem)
+                {
+                    hash.Add(subItem.Value);
+                }
+            }
+            if (item.MasterBlockRotations is {} MasterBlockRotationsitem)
+            {
+                foreach (var subItem in MasterBlockRotationsitem)
+                {
+                    hash.Add(subItem.Value);
+                }
+            }
+            if (item.OverrideBlocks is {} OverrideBlocksitem)
+            {
+                foreach (var subItem in OverrideBlocksitem)
+                {
+                    hash.Add(subItem.Value);
+                }
+            }
+            if (item.OverrideBlockRotations is {} OverrideBlockRotationsitem)
+            {
+                foreach (var subItem in OverrideBlockRotationsitem)
+                {
+                    hash.Add(subItem.Value);
+                }
+            }
+            if (item.Worldspaces is {} Worldspacesitem)
+            {
+                foreach (var subItem in Worldspacesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -2698,22 +2751,27 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfacePattern_FieldIndex.Components;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SurfacePatternStyle");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SurfacePatternStyle.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfacePattern_FieldIndex.SurfacePatternStyle;
                 }
                 case RecordTypeInts.BNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Blocks");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Blocks = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<IFormLinkGetter<ISurfaceBlockGetter>>.Instance.Parse(
@@ -2721,10 +2779,12 @@ namespace Mutagen.Bethesda.Starfield
                             size: SurfacePattern.BlocksFixedSize,
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         ;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfacePattern_FieldIndex.Blocks;
                 }
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MasterBlocks");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MasterBlocks = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<IFormLinkGetter<ISurfaceBlockGetter>>.Instance.Parse(
@@ -2732,10 +2792,12 @@ namespace Mutagen.Bethesda.Starfield
                             size: SurfacePattern.MasterBlocksFixedSize,
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         ;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfacePattern_FieldIndex.MasterBlocks;
                 }
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MasterBlockRotations");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MasterBlockRotations = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<SByte>.Instance.Parse(
@@ -2743,10 +2805,12 @@ namespace Mutagen.Bethesda.Starfield
                             size: SurfacePattern.MasterBlockRotationsFixedSize,
                             transl: SByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         ;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfacePattern_FieldIndex.MasterBlockRotations;
                 }
                 case RecordTypeInts.EFRM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "OverrideBlocks");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.OverrideBlocks = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<IFormLinkGetter<ISurfaceBlockGetter>>.Instance.Parse(
@@ -2754,10 +2818,12 @@ namespace Mutagen.Bethesda.Starfield
                             size: SurfacePattern.OverrideBlocksFixedSize,
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         ;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfacePattern_FieldIndex.OverrideBlocks;
                 }
                 case RecordTypeInts.EORI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "OverrideBlockRotations");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.OverrideBlockRotations = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<SByte>.Instance.Parse(
@@ -2765,16 +2831,19 @@ namespace Mutagen.Bethesda.Starfield
                             size: SurfacePattern.OverrideBlockRotationsFixedSize,
                             transl: SByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         ;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfacePattern_FieldIndex.OverrideBlockRotations;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Worldspaces");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Worldspaces = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IWorldspaceGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IWorldspaceGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfacePattern_FieldIndex.Worldspaces;
                 }
                 default:

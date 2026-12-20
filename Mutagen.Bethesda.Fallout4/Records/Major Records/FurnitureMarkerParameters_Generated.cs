@@ -1108,7 +1108,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.RotationZ);
             hash.Add(item.Keyword);
             hash.Add(item.EntryTypes);
-            hash.Add(item.Unknown);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -1348,26 +1348,36 @@ namespace Mutagen.Bethesda.Fallout4
             IFurnitureMarkerParameters item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Offset");
             item.Offset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RotationZ", true);
             item.RotationZ = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 multiplier: 57.295799255371094f,
                 divisor: null);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= FurnitureMarkerParameters.VersioningBreaks.Break0 | FurnitureMarkerParameters.VersioningBreaks.Break1;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Keyword");
             item.Keyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= FurnitureMarkerParameters.VersioningBreaks.Break1;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EntryTypes");
             item.EntryTypes = EnumBinaryTranslation<Furniture.EntryParameterType, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1439,7 +1449,7 @@ namespace Mutagen.Bethesda.Fallout4
         public Single RotationZ => _structData.Slice(0xC, 0x4).Float() * 57.2958f;
         public IFormLinkGetter<IKeywordGetter> Keyword => _structData.Length <= 0x10 ? FormLink<IKeywordGetter>.Null : FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x10, 0x4));
         public Furniture.EntryParameterType EntryTypes => _structData.Span.Length <= 0x14 ? default(Furniture.EntryParameterType) : (Furniture.EntryParameterType)_structData.Span.Slice(0x14, 0x1)[0];
-        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x15 ? UtilityTranslation.Zeros.Slice(3) : _structData.Span.Slice(0x15, 0x3).ToArray();
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x15 ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x15, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

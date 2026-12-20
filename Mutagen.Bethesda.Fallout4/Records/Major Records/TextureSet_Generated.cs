@@ -182,6 +182,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -202,6 +204,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1134,21 +1138,23 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        ObjectBounds = 7,
-        Diffuse = 8,
-        NormalOrGloss = 9,
-        Glow = 10,
-        Height = 11,
-        Environment = 12,
-        Wrinkles = 13,
-        Multilayer = 14,
-        SmoothSpec = 15,
-        Decal = 16,
-        Flags = 17,
-        Material = 18,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        ObjectBounds = 9,
+        Diffuse = 10,
+        NormalOrGloss = 11,
+        Glow = 12,
+        Height = 13,
+        Environment = 14,
+        Wrinkles = 15,
+        Multilayer = 16,
+        SmoothSpec = 17,
+        Decal = 18,
+        Flags = 19,
+        Material = 20,
     }
     #endregion
 
@@ -1161,7 +1167,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 12;
 
-        public const ushort FieldCount = 19;
+        public const ushort FieldCount = 21;
 
         public static readonly Type MaskType = typeof(TextureSet.Mask<>);
 
@@ -1335,15 +1341,15 @@ namespace Mutagen.Bethesda.Fallout4
             base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.Diffuse?.Relink(mapping);
-                obj.NormalOrGloss?.Relink(mapping);
-                obj.Glow?.Relink(mapping);
-                obj.Height?.Relink(mapping);
-                obj.Environment?.Relink(mapping);
-                obj.Wrinkles?.Relink(mapping);
-                obj.Multilayer?.Relink(mapping);
-                obj.SmoothSpec?.Relink(mapping);
-                obj.Material?.Relink(mapping);
+                obj.Diffuse = obj.Diffuse?.RelinkToNew(mapping);
+                obj.NormalOrGloss = obj.NormalOrGloss?.RelinkToNew(mapping);
+                obj.Glow = obj.Glow?.RelinkToNew(mapping);
+                obj.Height = obj.Height?.RelinkToNew(mapping);
+                obj.Environment = obj.Environment?.RelinkToNew(mapping);
+                obj.Wrinkles = obj.Wrinkles?.RelinkToNew(mapping);
+                obj.Multilayer = obj.Multilayer?.RelinkToNew(mapping);
+                obj.SmoothSpec = obj.SmoothSpec?.RelinkToNew(mapping);
+                obj.Material = obj.Material?.RelinkToNew(mapping);
             }
         }
         
@@ -1549,6 +1555,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (TextureSet_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (TextureSet_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (TextureSet_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (TextureSet_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (TextureSet_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1571,6 +1581,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (TextureSet_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (TextureSet_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (TextureSet_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (TextureSet_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2266,74 +2280,98 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Fallout4.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.TX00:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Diffuse");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Diffuse = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.Diffuse;
                 }
                 case RecordTypeInts.TX01:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NormalOrGloss");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.NormalOrGloss = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.NormalOrGloss;
                 }
                 case RecordTypeInts.TX03:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Glow");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Glow = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.Glow;
                 }
                 case RecordTypeInts.TX04:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Height");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Height = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.Height;
                 }
                 case RecordTypeInts.TX05:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Environment");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Environment = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.Environment;
                 }
                 case RecordTypeInts.TX02:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Wrinkles");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Wrinkles = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.Wrinkles;
                 }
                 case RecordTypeInts.TX06:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Multilayer");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Multilayer = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.Multilayer;
                 }
                 case RecordTypeInts.TX07:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SmoothSpec");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SmoothSpec = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.SmoothSpec;
                 }
                 case RecordTypeInts.DODT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Decal");
                     item.Decal = Mutagen.Bethesda.Fallout4.Decal.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.Decal;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<TextureSet.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.Flags;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Material");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Material = AssetLinkBinaryTranslation.Instance.Parse<Fallout4MaterialAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.Material;
                 }
                 default:

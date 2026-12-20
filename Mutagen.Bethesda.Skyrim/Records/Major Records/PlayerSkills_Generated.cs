@@ -1387,11 +1387,11 @@ namespace Mutagen.Bethesda.Skyrim
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if ((equalsMask?.GetShouldTranslate((int)PlayerSkills_FieldIndex.SkillValues) ?? true))
             {
-                if (!lhs.SkillValues.SequenceEqualNullable(rhs.SkillValues)) return false;
+                if (!lhs.SkillValues.DictEqualsNullable(rhs.SkillValues)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlayerSkills_FieldIndex.SkillOffsets) ?? true))
             {
-                if (!lhs.SkillOffsets.SequenceEqualNullable(rhs.SkillOffsets)) return false;
+                if (!lhs.SkillOffsets.DictEqualsNullable(rhs.SkillOffsets)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlayerSkills_FieldIndex.Health) ?? true))
             {
@@ -1427,15 +1427,25 @@ namespace Mutagen.Bethesda.Skyrim
         public virtual int GetHashCode(IPlayerSkillsGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.SkillValues);
-            hash.Add(item.SkillOffsets);
+            var SkillValuesHash = 0;
+            foreach (var subItem in item.SkillValues)
+            {
+                SkillValuesHash += HashCode.Combine(subItem.Key, subItem.Value);
+            }
+            hash.Add(SkillValuesHash);
+            var SkillOffsetsHash = 0;
+            foreach (var subItem in item.SkillOffsets)
+            {
+                SkillOffsetsHash += HashCode.Combine(subItem.Key, subItem.Value);
+            }
+            hash.Add(SkillOffsetsHash);
             hash.Add(item.Health);
             hash.Add(item.Magicka);
             hash.Add(item.Stamina);
             hash.Add(item.Unused);
             hash.Add(item.FarAwayModelDistance);
             hash.Add(item.GearedUpWeapons);
-            hash.Add(item.Unused2);
+            hash.AddBytes(item.Unused2);
             return hash.ToHashCode();
         }
         
@@ -1687,21 +1697,39 @@ namespace Mutagen.Bethesda.Skyrim
             IPlayerSkills item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SkillValues");
             Mutagen.Bethesda.Plugins.Binary.Translations.DictBinaryTranslation<Byte>.Instance.Parse<Skill>(
                 reader: frame,
                 item: item.SkillValues,
                 transl: ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SkillOffsets");
             Mutagen.Bethesda.Plugins.Binary.Translations.DictBinaryTranslation<Byte>.Instance.Parse<Skill>(
                 reader: frame,
                 item: item.SkillOffsets,
                 transl: ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Health");
             item.Health = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Magicka");
             item.Magicka = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Stamina");
             item.Stamina = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
             item.Unused = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FarAwayModelDistance");
             item.FarAwayModelDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GearedUpWeapons");
             item.GearedUpWeapons = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused2");
             item.Unused2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

@@ -26,6 +26,11 @@ internal static class PluginUtilityTranslation
         [MaybeNullWhen(false)] out TItem item,
         TypedParseParams translationParams);
 
+    internal delegate void BinaryMasterFillDelegate<TItem>(
+        MutagenFrame reader,
+        TItem item,
+        TypedParseParams translationParams);
+
     internal delegate bool BinarySubParseRecordDelegate<TItem>(
         MutagenFrame reader,
         RecordType header,
@@ -88,26 +93,70 @@ internal static class PluginUtilityTranslation
         MajorRecordFill<M> fillTyped)
         where M : IMajorRecordGetter
     {
+        // The fields the record's subrecords are read into, for PartialFormMixIn.TryGetPresentFields (C58/W7): the
+        // reader's report of each subrecord, and what every reader notes it fills, hand-written ones included (C75,
+        // through the value-position notes)
+        var present = PresentFields.Begin(record);
+        if (present == null) return MajorRecordParse(record, frame, translationParams, fillStructs, fillTyped, present: null, recording: null);
+        var started = ValuePositionRecorder.Current == null ? ValuePositionRecorder.StartPresence() : null;
+        try
+        {
+            return MajorRecordParse(record, frame, translationParams, fillStructs, fillTyped, present, ValuePositionRecorder.Current);
+        }
+        finally
+        {
+            if (started != null) ValuePositionRecorder.Stop(started);
+        }
+    }
+
+    private static M MajorRecordParse<M>(
+        M record,
+        MutagenFrame frame,
+        TypedParseParams translationParams,
+        RecordStructFill<M> fillStructs,
+        MajorRecordFill<M> fillTyped,
+        List<int>? present,
+        ValuePositionRecorder.Recording? recording)
+        where M : IMajorRecordGetter
+    {
+        var recordingFrom = recording?.Nodes.Count ?? 0;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.RecordStart(record, frame);
         frame.MetaData.FormVersion = (ushort?)frame.Reader.GetMajorRecordHeader().FormVersion;
         frame = frame.SpawnWithFinalPosition(HeaderTranslation.ParseRecord(frame.Reader));
+        var structsMark = ValuePositionRecorder.On ? ValuePositionRecorder.Mark() : 0;
         fillStructs(
             record: record,
             frame: frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.CloseTo(frame, structsMark);
+        if (frame.MetaData.ChildRecordsHeadersOnly)
+        {
+            if (frame.MetaData.HeadersOnlyParentRead)
+            {
+                // MajorRecordReader's ChildRecordRead.Headers (C58/W9): a child is read from its header alone
+                frame.SetToFinalPosition();
+                frame.MetaData.FormVersion = null;
+                return record;
+            }
+            frame.MetaData.HeadersOnlyParentRead = true;
+        }
         try
         {
             MutagenFrame targetFrame = frame;
-            if (record.IsCompressed)
+            if (record.IsCompressed
+                && !(ValuePositionRecorder.On && ValuePositionRecorder.Decompress(record, frame, out targetFrame)))
             {
                 targetFrame = frame.Decompress();
             }
 
             Dictionary<RecordType, int>? recordParseCount = null;
             var lastParsed = new PreviousParse();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.ContentStart(record, targetFrame);
             while (!targetFrame.Complete)
             {
                 var subMeta = targetFrame.GetSubrecordHeader();
                 var finalPos = targetFrame.Position + subMeta.TotalLength;
                 ParseResult parsed;
+                var positionsMark = ValuePositionRecorder.On ? ValuePositionRecorder.Mark() : 0;
                 try
                 {
                     parsed = fillTyped(
@@ -118,6 +167,7 @@ internal static class PluginUtilityTranslation
                         nextRecordType: subMeta.RecordType,
                         contentLength: lastParsed.LengthOverride ?? subMeta.ContentLength,
                         translationParams: translationParams);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.CloseTo(targetFrame, positionsMark);
                 }
                 catch (Exception ex)
                     when (ex is not SubrecordException)
@@ -132,6 +182,7 @@ internal static class PluginUtilityTranslation
                 }
 
                 if (!parsed.KeepParsing) break;
+                if (present != null && parsed.ParsedIndex is { } presentIndex) present.Add(presentIndex);
                 if (parsed.DuplicateParseMarker != null)
                 {
                     if (recordParseCount == null)
@@ -149,6 +200,10 @@ internal static class PluginUtilityTranslation
                 }
 
                 lastParsed = parsed;
+            }
+            if (present != null)
+            {
+                PresentFields.Remember(record, present, recording == null ? [] : ValuePositionRecorder.FieldsNoted(recording, recordingFrom));
             }
 
             frame.SetToFinalPosition();
@@ -181,15 +236,18 @@ internal static class PluginUtilityTranslation
         RecordStructFill<M> fillStructs,
         MajorRecordFill<M> fillTyped)
     {
+        var structsMark = ValuePositionRecorder.On ? ValuePositionRecorder.Mark() : 0;
         fillStructs?.Invoke(
             record: record,
             frame: frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.CloseTo(frame, structsMark);
         Dictionary<RecordType, int>? recordParseCount = null;
         var previousParse = new PreviousParse();
         while (!frame.Complete)
         {
             var subMeta = frame.GetSubrecordHeader();
             var finalPos = frame.Position + subMeta.TotalLength;
+            var positionsMark = ValuePositionRecorder.On ? ValuePositionRecorder.Mark() : 0;
             var parsed = fillTyped(
                 record: record,
                 frame: frame,
@@ -198,6 +256,7 @@ internal static class PluginUtilityTranslation
                 nextRecordType: subMeta.RecordType,
                 contentLength: previousParse.LengthOverride ?? subMeta.ContentLength,
                 translationParams: translationParams);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.CloseTo(frame, positionsMark);
             if (!parsed.KeepParsing) break;
             if (parsed.DuplicateParseMarker != null)
             {
@@ -254,10 +313,14 @@ internal static class PluginUtilityTranslation
         RecordStructFill<M>? fillStructs,
         SubrecordFill<M> fillTyped)
     {
+        var structsMark = ValuePositionRecorder.On ? ValuePositionRecorder.Mark() : 0;
         fillStructs?.Invoke(
             record: record,
             frame: frame);
-        var lastParsed = new PreviousParse();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.CloseTo(frame, structsMark);
+        // A parent that read an overflow (XXXX) hands the real length of our first subrecord over in LengthOverride
+        // (that subrecord's own header says 0). Apply it to the first subrecord only, like the parent's own loop does.
+        var lastParsed = new PreviousParse(parsedIndex: null, lengthOverride: translationParams.LengthOverride);
         Dictionary<RecordType, int>? recordParseCount = null;
 
         // Keep going past the frame, as subrecord frames might not contain followup subrecords
@@ -266,6 +329,7 @@ internal static class PluginUtilityTranslation
         {
             var subMeta = frame.GetSubrecordHeader();
             var finalPos = frame.Position + subMeta.TotalLength;
+            var positionsMark = ValuePositionRecorder.On ? ValuePositionRecorder.Mark() : 0;
             var parsed = fillTyped(
                 record: record,
                 frame: frame,
@@ -274,6 +338,7 @@ internal static class PluginUtilityTranslation
                 nextRecordType: subMeta.RecordType,
                 contentLength: lastParsed.LengthOverride ?? subMeta.ContentLength,
                 translationParams: translationParams);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.CloseTo(frame, positionsMark);
             if (!parsed.KeepParsing)
             {
                 if (lastParsed.LengthOverride.HasValue)
@@ -325,10 +390,11 @@ internal static class PluginUtilityTranslation
             frame: frame);
         while (!frame.Complete)
         {
-            var nextRecordType = HeaderTranslation.GetNextSubrecordType(
-                reader: frame.Reader,
-                contentLength: out var contentLength);
-            var finalPos = frame.Position + contentLength;
+            // Group contents are major records and subgroups, whose lengths are 4 bytes wide
+            var nextHeader = frame.Reader.GetVariableHeader(subRecords: false);
+            var nextRecordType = nextHeader.RecordType;
+            var contentLength = checked((int)nextHeader.ContentLength);
+            var finalPos = frame.Position + nextHeader.TotalLength;
             var parsed = fillTyped(
                 record: record,
                 frame: frame,
@@ -587,14 +653,37 @@ internal static class PluginUtilityTranslation
         RecordType? endMarker = null)
         where TMajor : IMajorRecordGetter
     {
+        // A stand-in for an orphaned child group: only its group is written (by the record's own writer, after this)
+        if (OrphanedSubgroupStandIns.IsStandIn(item)) return;
         try
         {
+            var headerPos = writer.Position;
             using (HeaderExport.Record(
                        writer: writer,
                        record: translationParams.ConvertToCustom(type)))
             {
                 writeEmbedded(item, writer);
-                if (item.IsDeleted) return;
+                // Starfield and Skyrim keep what a deleted record holds. Writing the header only would lose it:
+                // a placed reference's base object, a global's value, a cell's data. (Skyrim's own plugins hold
+                // deleted placed references with their base object: Update.esm, Dawnguard.esm, HearthFires.esm.)
+                if (item.IsDeleted
+                    && writer.MetaData.Constants.Release.ToCategory() is not (GameCategory.Starfield or GameCategory.Skyrim))
+                {
+                    if (item.IsCompressed)
+                    {
+                        // Deleted records are written without content, so there is nothing to compress.
+                        // Leaving the flag on would mark an empty body as compressed, which cannot be read back
+                        ClearCompressedFlag(writer, headerPos, item.MajorRecordFlagsRaw);
+                    }
+                    // The other games write a deleted record without its content, but its EditorID is kept: files hold
+                    // deleted records with one (New Vegas, Walking_Inertia.esm: a deleted SCPT holding only its EDID).
+                    StringBinaryTranslation.Instance.WriteNullable(
+                        writer: writer,
+                        item: item.EditorID,
+                        header: translationParams.ConvertToCustom(RecordTypes.EDID),
+                        binaryType: StringBinaryType.NullTerminate);
+                    return;
+                }
 
                 writer.MetaData.FormVersion = item.FormVersion;
                 using (CompressionExport.Compression(item.IsCompressed, writer, out var writerToUse))
@@ -602,7 +691,7 @@ internal static class PluginUtilityTranslation
                     writeRecordTypes(item, writerToUse, translationParams);
                     if (endMarker != null)
                     {
-                        using (HeaderExport.Subrecord(writer, endMarker.Value)) {}
+                        using (HeaderExport.Subrecord(writerToUse, endMarker.Value)) {}
                     }
                 }
                 writer.MetaData.FormVersion = null;
@@ -613,5 +702,13 @@ internal static class PluginUtilityTranslation
             RecordException.EnrichAndThrow(ex, item);
             throw;
         }
+    }
+
+    private static void ClearCompressedFlag(MutagenWriter writer, long headerPos, int flags)
+    {
+        var endPos = writer.Position;
+        writer.Position = headerPos + writer.MetaData.Constants.MajorConstants.FlagLocationOffset;
+        writer.Write(flags & ~Constants.CompressedFlag);
+        writer.Position = endPos;
     }
 }

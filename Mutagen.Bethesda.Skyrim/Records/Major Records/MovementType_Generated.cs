@@ -176,6 +176,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -198,6 +200,8 @@ namespace Mutagen.Bethesda.Skyrim
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1178,23 +1182,25 @@ namespace Mutagen.Bethesda.Skyrim
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        SkyrimMajorRecordFlags = 6,
-        Name = 7,
-        LeftWalk = 8,
-        LeftRun = 9,
-        RightWalk = 10,
-        RightRun = 11,
-        ForwardWalk = 12,
-        ForwardRun = 13,
-        BackWalk = 14,
-        BackRun = 15,
-        RotateInPlaceWalk = 16,
-        RotateInPlaceRun = 17,
-        RotateWhileMovingRun = 18,
-        AnimationChangeThresholds = 19,
-        SPEDDataTypeState = 20,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        SkyrimMajorRecordFlags = 8,
+        Name = 9,
+        LeftWalk = 10,
+        LeftRun = 11,
+        RightWalk = 12,
+        RightRun = 13,
+        ForwardWalk = 14,
+        ForwardRun = 15,
+        BackWalk = 16,
+        BackRun = 17,
+        RotateInPlaceWalk = 18,
+        RotateInPlaceRun = 19,
+        RotateWhileMovingRun = 20,
+        AnimationChangeThresholds = 21,
+        SPEDDataTypeState = 22,
     }
     #endregion
 
@@ -1207,7 +1213,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 14;
 
-        public const ushort FieldCount = 21;
+        public const ushort FieldCount = 23;
 
         public static readonly Type MaskType = typeof(MovementType.Mask<>);
 
@@ -1524,6 +1530,10 @@ namespace Mutagen.Bethesda.Skyrim
                     return (MovementType_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.EditorID:
                     return (MovementType_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (MovementType_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MovementType_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (MovementType_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1546,6 +1556,10 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.VersionControl:
                     return (MovementType_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (MovementType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (MovementType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MovementType_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2205,11 +2219,13 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MovementType_FieldIndex.Name;
                 }
                 case RecordTypeInts.SPED:
@@ -2217,46 +2233,70 @@ namespace Mutagen.Bethesda.Skyrim
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeftWalk");
                     item.LeftWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeftRun");
                     item.LeftRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RightWalk");
                     item.RightWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RightRun");
                     item.RightRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardWalk");
                     item.ForwardWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardRun");
                     item.ForwardRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackWalk");
                     item.BackWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackRun");
                     item.BackRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RotateInPlaceWalk", true);
                     item.RotateInPlaceWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RotateInPlaceRun", true);
                     item.RotateInPlaceRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.SPEDDataTypeState |= MovementType.SPEDDataType.Break0;
                         return (int)MovementType_FieldIndex.RotateInPlaceRun;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RotateWhileMovingRun", true);
                     item.RotateWhileMovingRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)MovementType_FieldIndex.RotateWhileMovingRun;
                 }
                 case RecordTypeInts.INAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AnimationChangeThresholds");
                     item.AnimationChangeThresholds = Mutagen.Bethesda.Skyrim.AnimationChangeThresholds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MovementType_FieldIndex.AnimationChangeThresholds;
                 }
                 default:
@@ -2329,57 +2369,57 @@ namespace Mutagen.Bethesda.Skyrim
         public MovementType.SPEDDataType SPEDDataTypeState { get; private set; }
         #region LeftWalk
         private int _LeftWalkLocation => _SPEDLocation!.Value.Min;
-        private bool _LeftWalk_IsSet => _SPEDLocation.HasValue;
+        private bool _LeftWalk_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _LeftWalkLocation + 1 >= 4;
         public Single LeftWalk => _LeftWalk_IsSet ? _recordData.Slice(_LeftWalkLocation, 4).Float() : default(Single);
         #endregion
         #region LeftRun
         private int _LeftRunLocation => _SPEDLocation!.Value.Min + 0x4;
-        private bool _LeftRun_IsSet => _SPEDLocation.HasValue;
+        private bool _LeftRun_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _LeftRunLocation + 1 >= 4;
         public Single LeftRun => _LeftRun_IsSet ? _recordData.Slice(_LeftRunLocation, 4).Float() : default(Single);
         #endregion
         #region RightWalk
         private int _RightWalkLocation => _SPEDLocation!.Value.Min + 0x8;
-        private bool _RightWalk_IsSet => _SPEDLocation.HasValue;
+        private bool _RightWalk_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _RightWalkLocation + 1 >= 4;
         public Single RightWalk => _RightWalk_IsSet ? _recordData.Slice(_RightWalkLocation, 4).Float() : default(Single);
         #endregion
         #region RightRun
         private int _RightRunLocation => _SPEDLocation!.Value.Min + 0xC;
-        private bool _RightRun_IsSet => _SPEDLocation.HasValue;
+        private bool _RightRun_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _RightRunLocation + 1 >= 4;
         public Single RightRun => _RightRun_IsSet ? _recordData.Slice(_RightRunLocation, 4).Float() : default(Single);
         #endregion
         #region ForwardWalk
         private int _ForwardWalkLocation => _SPEDLocation!.Value.Min + 0x10;
-        private bool _ForwardWalk_IsSet => _SPEDLocation.HasValue;
+        private bool _ForwardWalk_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _ForwardWalkLocation + 1 >= 4;
         public Single ForwardWalk => _ForwardWalk_IsSet ? _recordData.Slice(_ForwardWalkLocation, 4).Float() : default(Single);
         #endregion
         #region ForwardRun
         private int _ForwardRunLocation => _SPEDLocation!.Value.Min + 0x14;
-        private bool _ForwardRun_IsSet => _SPEDLocation.HasValue;
+        private bool _ForwardRun_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _ForwardRunLocation + 1 >= 4;
         public Single ForwardRun => _ForwardRun_IsSet ? _recordData.Slice(_ForwardRunLocation, 4).Float() : default(Single);
         #endregion
         #region BackWalk
         private int _BackWalkLocation => _SPEDLocation!.Value.Min + 0x18;
-        private bool _BackWalk_IsSet => _SPEDLocation.HasValue;
+        private bool _BackWalk_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _BackWalkLocation + 1 >= 4;
         public Single BackWalk => _BackWalk_IsSet ? _recordData.Slice(_BackWalkLocation, 4).Float() : default(Single);
         #endregion
         #region BackRun
         private int _BackRunLocation => _SPEDLocation!.Value.Min + 0x1C;
-        private bool _BackRun_IsSet => _SPEDLocation.HasValue;
+        private bool _BackRun_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _BackRunLocation + 1 >= 4;
         public Single BackRun => _BackRun_IsSet ? _recordData.Slice(_BackRunLocation, 4).Float() : default(Single);
         #endregion
         #region RotateInPlaceWalk
         private int _RotateInPlaceWalkLocation => _SPEDLocation!.Value.Min + 0x20;
-        private bool _RotateInPlaceWalk_IsSet => _SPEDLocation.HasValue;
+        private bool _RotateInPlaceWalk_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _RotateInPlaceWalkLocation + 1 >= 4;
         public Single RotateInPlaceWalk => _RotateInPlaceWalk_IsSet ? _recordData.Slice(_RotateInPlaceWalkLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region RotateInPlaceRun
         private int _RotateInPlaceRunLocation => _SPEDLocation!.Value.Min + 0x24;
-        private bool _RotateInPlaceRun_IsSet => _SPEDLocation.HasValue;
+        private bool _RotateInPlaceRun_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _RotateInPlaceRunLocation + 1 >= 4;
         public Single RotateInPlaceRun => _RotateInPlaceRun_IsSet ? _recordData.Slice(_RotateInPlaceRunLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region RotateWhileMovingRun
         private int _RotateWhileMovingRunLocation => _SPEDLocation!.Value.Min + 0x28;
-        private bool _RotateWhileMovingRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break0);
+        private bool _RotateWhileMovingRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break0) && _SPEDLocation!.Value.Max - _RotateWhileMovingRunLocation + 1 >= 4;
         public Single RotateWhileMovingRun => _RotateWhileMovingRun_IsSet ? _recordData.Slice(_RotateWhileMovingRunLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region AnimationChangeThresholds

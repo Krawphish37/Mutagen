@@ -849,8 +849,8 @@ namespace Mutagen.Bethesda.Fallout4
         {
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.OriginalMaterial?.Relink(mapping);
-                obj.ReplacementMaterial?.Relink(mapping);
+                obj.OriginalMaterial = obj.OriginalMaterial?.RelinkToNew(mapping);
+                obj.ReplacementMaterial = obj.ReplacementMaterial?.RelinkToNew(mapping);
             }
         }
         
@@ -1267,31 +1267,39 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.BNAM:
                 {
                     if (lastParsed.ShortCircuit((int)MaterialSubstitution_FieldIndex.OriginalMaterial, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OriginalMaterial");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.OriginalMaterial = AssetLinkBinaryTranslation.Instance.Parse<Fallout4MaterialAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MaterialSubstitution_FieldIndex.OriginalMaterial;
                 }
                 case RecordTypeInts.SNAM:
                 {
                     if (lastParsed.ShortCircuit((int)MaterialSubstitution_FieldIndex.ReplacementMaterial, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReplacementMaterial");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ReplacementMaterial = AssetLinkBinaryTranslation.Instance.Parse<Fallout4MaterialAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MaterialSubstitution_FieldIndex.ReplacementMaterial;
                 }
                 case RecordTypeInts.FNAM:
                 {
                     if (lastParsed.ShortCircuit((int)MaterialSubstitution_FieldIndex.ObsoleteTreeFolder, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ObsoleteTreeFolder");
                     MaterialSubstitutionBinaryCreateTranslation.FillBinaryObsoleteTreeFolderCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MaterialSubstitution_FieldIndex.ObsoleteTreeFolder;
                 }
                 case RecordTypeInts.CNAM:
                 {
                     if (lastParsed.ShortCircuit((int)MaterialSubstitution_FieldIndex.ColorRemappingIndex, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ColorRemappingIndex");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ColorRemappingIndex = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MaterialSubstitution_FieldIndex.ColorRemappingIndex;
                 }
                 default:

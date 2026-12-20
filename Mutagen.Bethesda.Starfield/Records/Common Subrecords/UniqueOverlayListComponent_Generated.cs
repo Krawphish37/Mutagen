@@ -902,7 +902,13 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IUniqueOverlayListComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Worldspaces);
+            if (item.Worldspaces is {} Worldspacesitem)
+            {
+                foreach (var subItem in Worldspacesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1200,13 +1206,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Worldspaces");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Worldspaces = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UniqueOverlayListComponentItem>.Instance.Parse(
-                            amount: checked((int)frame.ReadUInt32()),
+                            amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                             reader: frame,
                             transl: UniqueOverlayListComponentItem.TryCreateFromBinary)
                         .CastExtendedList<UniqueOverlayListComponentItem>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)UniqueOverlayListComponent_FieldIndex.Worldspaces;
                 }
                 default:

@@ -454,6 +454,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -495,6 +497,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2047,42 +2051,44 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        Name = 7,
-        LeftStanding = 8,
-        LeftWalk = 9,
-        LeftRun = 10,
-        LeftSprint = 11,
-        RightStanding = 12,
-        RightWalk = 13,
-        RightRun = 14,
-        RightSprint = 15,
-        ForwardStanding = 16,
-        ForwardWalk = 17,
-        ForwardRun = 18,
-        ForwardSprint = 19,
-        BackStanding = 20,
-        BackWalk = 21,
-        BackRun = 22,
-        BackSprint = 23,
-        PitchStanding = 24,
-        PitchWalk = 25,
-        PitchRun = 26,
-        PitchSprint = 27,
-        RollStanding = 28,
-        RollWalk = 29,
-        RollRun = 30,
-        RollSprint = 31,
-        YawStanding = 32,
-        YawWalk = 33,
-        YawRun = 34,
-        YawSprint = 35,
-        AnimationChangeThresholds = 36,
-        FloatHeight = 37,
-        FlightAngleGain = 38,
-        SPEDDataTypeState = 39,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        Name = 9,
+        LeftStanding = 10,
+        LeftWalk = 11,
+        LeftRun = 12,
+        LeftSprint = 13,
+        RightStanding = 14,
+        RightWalk = 15,
+        RightRun = 16,
+        RightSprint = 17,
+        ForwardStanding = 18,
+        ForwardWalk = 19,
+        ForwardRun = 20,
+        ForwardSprint = 21,
+        BackStanding = 22,
+        BackWalk = 23,
+        BackRun = 24,
+        BackSprint = 25,
+        PitchStanding = 26,
+        PitchWalk = 27,
+        PitchRun = 28,
+        PitchSprint = 29,
+        RollStanding = 30,
+        RollWalk = 31,
+        RollRun = 32,
+        RollSprint = 33,
+        YawStanding = 34,
+        YawWalk = 35,
+        YawRun = 36,
+        YawSprint = 37,
+        AnimationChangeThresholds = 38,
+        FloatHeight = 39,
+        FlightAngleGain = 40,
+        SPEDDataTypeState = 41,
     }
     #endregion
 
@@ -2095,7 +2101,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 33;
 
-        public const ushort FieldCount = 40;
+        public const ushort FieldCount = 42;
 
         public static readonly Type MaskType = typeof(MovementType.Mask<>);
 
@@ -2530,6 +2536,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (MovementType_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (MovementType_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (MovementType_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MovementType_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (MovementType_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -2552,6 +2562,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (MovementType_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (MovementType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (MovementType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MovementType_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -3471,11 +3485,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MovementType_FieldIndex.Name;
                 }
                 case RecordTypeInts.SPED:
@@ -3483,129 +3499,191 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeftStanding");
                     item.LeftStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeftWalk");
                     item.LeftWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeftRun");
                     item.LeftRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeftSprint");
                     item.LeftSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RightStanding");
                     item.RightStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RightWalk");
                     item.RightWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RightRun");
                     item.RightRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RightSprint");
                     item.RightSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardStanding");
                     item.ForwardStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardWalk");
                     item.ForwardWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.SPEDDataTypeState |= MovementType.SPEDDataType.Break0;
                         return (int)MovementType_FieldIndex.ForwardWalk;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardRun");
                     item.ForwardRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.SPEDDataTypeState |= MovementType.SPEDDataType.Break1;
                         return (int)MovementType_FieldIndex.ForwardRun;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardSprint");
                     item.ForwardSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackStanding");
                     item.BackStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackWalk");
                     item.BackWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackRun");
                     item.BackRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackSprint");
                     item.BackSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PitchStanding", true);
                     item.PitchStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.SPEDDataTypeState |= MovementType.SPEDDataType.Break2;
                         return (int)MovementType_FieldIndex.PitchStanding;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PitchWalk", true);
                     item.PitchWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PitchRun", true);
                     item.PitchRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PitchSprint", true);
                     item.PitchSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RollStanding", true);
                     item.RollStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RollWalk", true);
                     item.RollWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RollRun", true);
                     item.RollRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RollSprint", true);
                     item.RollSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "YawStanding", true);
                     item.YawStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "YawWalk", true);
                     item.YawWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "YawRun", true);
                     item.YawRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "YawSprint", true);
                     item.YawSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         multiplier: 57.295799255371094f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)MovementType_FieldIndex.YawSprint;
                 }
                 case RecordTypeInts.INAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AnimationChangeThresholds");
                     item.AnimationChangeThresholds = Mutagen.Bethesda.Fallout4.AnimationChangeThresholds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MovementType_FieldIndex.AnimationChangeThresholds;
                 }
                 case RecordTypeInts.JNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FloatHeight");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FloatHeight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MovementType_FieldIndex.FloatHeight;
                 }
                 case RecordTypeInts.LNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FlightAngleGain");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FlightAngleGain = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MovementType_FieldIndex.FlightAngleGain;
                 }
                 default:
@@ -3678,142 +3756,142 @@ namespace Mutagen.Bethesda.Fallout4
         public MovementType.SPEDDataType SPEDDataTypeState { get; private set; }
         #region LeftStanding
         private int _LeftStandingLocation => _SPEDLocation!.Value.Min;
-        private bool _LeftStanding_IsSet => _SPEDLocation.HasValue;
+        private bool _LeftStanding_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _LeftStandingLocation + 1 >= 4;
         public Single LeftStanding => _LeftStanding_IsSet ? _recordData.Slice(_LeftStandingLocation, 4).Float() : default(Single);
         #endregion
         #region LeftWalk
         private int _LeftWalkLocation => _SPEDLocation!.Value.Min + 0x4;
-        private bool _LeftWalk_IsSet => _SPEDLocation.HasValue;
+        private bool _LeftWalk_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _LeftWalkLocation + 1 >= 4;
         public Single LeftWalk => _LeftWalk_IsSet ? _recordData.Slice(_LeftWalkLocation, 4).Float() : default(Single);
         #endregion
         #region LeftRun
         private int _LeftRunLocation => _SPEDLocation!.Value.Min + 0x8;
-        private bool _LeftRun_IsSet => _SPEDLocation.HasValue;
+        private bool _LeftRun_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _LeftRunLocation + 1 >= 4;
         public Single LeftRun => _LeftRun_IsSet ? _recordData.Slice(_LeftRunLocation, 4).Float() : default(Single);
         #endregion
         #region LeftSprint
         private int _LeftSprintLocation => _SPEDLocation!.Value.Min + 0xC;
-        private bool _LeftSprint_IsSet => _SPEDLocation.HasValue;
+        private bool _LeftSprint_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _LeftSprintLocation + 1 >= 4;
         public Single LeftSprint => _LeftSprint_IsSet ? _recordData.Slice(_LeftSprintLocation, 4).Float() : default(Single);
         #endregion
         #region RightStanding
         private int _RightStandingLocation => _SPEDLocation!.Value.Min + 0x10;
-        private bool _RightStanding_IsSet => _SPEDLocation.HasValue;
+        private bool _RightStanding_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _RightStandingLocation + 1 >= 4;
         public Single RightStanding => _RightStanding_IsSet ? _recordData.Slice(_RightStandingLocation, 4).Float() : default(Single);
         #endregion
         #region RightWalk
         private int _RightWalkLocation => _SPEDLocation!.Value.Min + 0x14;
-        private bool _RightWalk_IsSet => _SPEDLocation.HasValue;
+        private bool _RightWalk_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _RightWalkLocation + 1 >= 4;
         public Single RightWalk => _RightWalk_IsSet ? _recordData.Slice(_RightWalkLocation, 4).Float() : default(Single);
         #endregion
         #region RightRun
         private int _RightRunLocation => _SPEDLocation!.Value.Min + 0x18;
-        private bool _RightRun_IsSet => _SPEDLocation.HasValue;
+        private bool _RightRun_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _RightRunLocation + 1 >= 4;
         public Single RightRun => _RightRun_IsSet ? _recordData.Slice(_RightRunLocation, 4).Float() : default(Single);
         #endregion
         #region RightSprint
         private int _RightSprintLocation => _SPEDLocation!.Value.Min + 0x1C;
-        private bool _RightSprint_IsSet => _SPEDLocation.HasValue;
+        private bool _RightSprint_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _RightSprintLocation + 1 >= 4;
         public Single RightSprint => _RightSprint_IsSet ? _recordData.Slice(_RightSprintLocation, 4).Float() : default(Single);
         #endregion
         #region ForwardStanding
         private int _ForwardStandingLocation => _SPEDLocation!.Value.Min + 0x20;
-        private bool _ForwardStanding_IsSet => _SPEDLocation.HasValue;
+        private bool _ForwardStanding_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _ForwardStandingLocation + 1 >= 4;
         public Single ForwardStanding => _ForwardStanding_IsSet ? _recordData.Slice(_ForwardStandingLocation, 4).Float() : default(Single);
         #endregion
         #region ForwardWalk
         private int _ForwardWalkLocation => _SPEDLocation!.Value.Min + 0x24;
-        private bool _ForwardWalk_IsSet => _SPEDLocation.HasValue;
+        private bool _ForwardWalk_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _ForwardWalkLocation + 1 >= 4;
         public Single ForwardWalk => _ForwardWalk_IsSet ? _recordData.Slice(_ForwardWalkLocation, 4).Float() : default(Single);
         #endregion
         #region ForwardRun
         private int _ForwardRunLocation => _SPEDLocation!.Value.Min + 0x28;
-        private bool _ForwardRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break0);
+        private bool _ForwardRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break0) && _SPEDLocation!.Value.Max - _ForwardRunLocation + 1 >= 4;
         public Single ForwardRun => _ForwardRun_IsSet ? _recordData.Slice(_ForwardRunLocation, 4).Float() : default(Single);
         #endregion
         #region ForwardSprint
         private int _ForwardSprintLocation => _SPEDLocation!.Value.Min + 0x2C;
-        private bool _ForwardSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1);
+        private bool _ForwardSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _SPEDLocation!.Value.Max - _ForwardSprintLocation + 1 >= 4;
         public Single ForwardSprint => _ForwardSprint_IsSet ? _recordData.Slice(_ForwardSprintLocation, 4).Float() : default(Single);
         #endregion
         #region BackStanding
         private int _BackStandingLocation => _SPEDLocation!.Value.Min + 0x30;
-        private bool _BackStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1);
+        private bool _BackStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _SPEDLocation!.Value.Max - _BackStandingLocation + 1 >= 4;
         public Single BackStanding => _BackStanding_IsSet ? _recordData.Slice(_BackStandingLocation, 4).Float() : default(Single);
         #endregion
         #region BackWalk
         private int _BackWalkLocation => _SPEDLocation!.Value.Min + 0x34;
-        private bool _BackWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1);
+        private bool _BackWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _SPEDLocation!.Value.Max - _BackWalkLocation + 1 >= 4;
         public Single BackWalk => _BackWalk_IsSet ? _recordData.Slice(_BackWalkLocation, 4).Float() : default(Single);
         #endregion
         #region BackRun
         private int _BackRunLocation => _SPEDLocation!.Value.Min + 0x38;
-        private bool _BackRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1);
+        private bool _BackRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _SPEDLocation!.Value.Max - _BackRunLocation + 1 >= 4;
         public Single BackRun => _BackRun_IsSet ? _recordData.Slice(_BackRunLocation, 4).Float() : default(Single);
         #endregion
         #region BackSprint
         private int _BackSprintLocation => _SPEDLocation!.Value.Min + 0x3C;
-        private bool _BackSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1);
+        private bool _BackSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _SPEDLocation!.Value.Max - _BackSprintLocation + 1 >= 4;
         public Single BackSprint => _BackSprint_IsSet ? _recordData.Slice(_BackSprintLocation, 4).Float() : default(Single);
         #endregion
         #region PitchStanding
         private int _PitchStandingLocation => _SPEDLocation!.Value.Min + 0x40;
-        private bool _PitchStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1);
+        private bool _PitchStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _SPEDLocation!.Value.Max - _PitchStandingLocation + 1 >= 4;
         public Single PitchStanding => _PitchStanding_IsSet ? _recordData.Slice(_PitchStandingLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region PitchWalk
         private int _PitchWalkLocation => _SPEDLocation!.Value.Min + 0x44;
-        private bool _PitchWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2);
+        private bool _PitchWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _PitchWalkLocation + 1 >= 4;
         public Single PitchWalk => _PitchWalk_IsSet ? _recordData.Slice(_PitchWalkLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region PitchRun
         private int _PitchRunLocation => _SPEDLocation!.Value.Min + 0x48;
-        private bool _PitchRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2);
+        private bool _PitchRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _PitchRunLocation + 1 >= 4;
         public Single PitchRun => _PitchRun_IsSet ? _recordData.Slice(_PitchRunLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region PitchSprint
         private int _PitchSprintLocation => _SPEDLocation!.Value.Min + 0x4C;
-        private bool _PitchSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2);
+        private bool _PitchSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _PitchSprintLocation + 1 >= 4;
         public Single PitchSprint => _PitchSprint_IsSet ? _recordData.Slice(_PitchSprintLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region RollStanding
         private int _RollStandingLocation => _SPEDLocation!.Value.Min + 0x50;
-        private bool _RollStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2);
+        private bool _RollStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _RollStandingLocation + 1 >= 4;
         public Single RollStanding => _RollStanding_IsSet ? _recordData.Slice(_RollStandingLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region RollWalk
         private int _RollWalkLocation => _SPEDLocation!.Value.Min + 0x54;
-        private bool _RollWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2);
+        private bool _RollWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _RollWalkLocation + 1 >= 4;
         public Single RollWalk => _RollWalk_IsSet ? _recordData.Slice(_RollWalkLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region RollRun
         private int _RollRunLocation => _SPEDLocation!.Value.Min + 0x58;
-        private bool _RollRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2);
+        private bool _RollRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _RollRunLocation + 1 >= 4;
         public Single RollRun => _RollRun_IsSet ? _recordData.Slice(_RollRunLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region RollSprint
         private int _RollSprintLocation => _SPEDLocation!.Value.Min + 0x5C;
-        private bool _RollSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2);
+        private bool _RollSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _RollSprintLocation + 1 >= 4;
         public Single RollSprint => _RollSprint_IsSet ? _recordData.Slice(_RollSprintLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region YawStanding
         private int _YawStandingLocation => _SPEDLocation!.Value.Min + 0x60;
-        private bool _YawStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2);
+        private bool _YawStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _YawStandingLocation + 1 >= 4;
         public Single YawStanding => _YawStanding_IsSet ? _recordData.Slice(_YawStandingLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region YawWalk
         private int _YawWalkLocation => _SPEDLocation!.Value.Min + 0x64;
-        private bool _YawWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2);
+        private bool _YawWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _YawWalkLocation + 1 >= 4;
         public Single YawWalk => _YawWalk_IsSet ? _recordData.Slice(_YawWalkLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region YawRun
         private int _YawRunLocation => _SPEDLocation!.Value.Min + 0x68;
-        private bool _YawRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2);
+        private bool _YawRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _YawRunLocation + 1 >= 4;
         public Single YawRun => _YawRun_IsSet ? _recordData.Slice(_YawRunLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region YawSprint
         private int _YawSprintLocation => _SPEDLocation!.Value.Min + 0x6C;
-        private bool _YawSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2);
+        private bool _YawSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _YawSprintLocation + 1 >= 4;
         public Single YawSprint => _YawSprint_IsSet ? _recordData.Slice(_YawSprintLocation, 4).Float() * 57.2958f : default(Single);
         #endregion
         #region AnimationChangeThresholds

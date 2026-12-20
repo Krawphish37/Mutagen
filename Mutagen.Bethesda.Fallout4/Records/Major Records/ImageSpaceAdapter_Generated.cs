@@ -997,6 +997,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -1071,6 +1073,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -7299,75 +7303,77 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        Animatable = 7,
-        Duration = 8,
-        RadialBlurUseTarget = 9,
-        RadialBlurCenter = 10,
-        Unknown3 = 11,
-        DepthOfFieldFlags = 12,
-        Unknown = 13,
-        Unknown2 = 14,
-        BlurRadius = 15,
-        DoubleVisionStrength = 16,
-        TintColor = 17,
-        FadeColor = 18,
-        RadialBlurStrength = 19,
-        RadialBlurRampUp = 20,
-        RadialBlurStart = 21,
-        RadialBlurRampDown = 22,
-        RadialBlurDownStart = 23,
-        DepthOfFieldStrength = 24,
-        DepthOfFieldDistance = 25,
-        DepthOfFieldRange = 26,
-        DepthOfFieldVignetteRadius = 27,
-        DepthOfFieldVignetteStrength = 28,
-        MotionBlurStrength = 29,
-        HdrEyeAdaptSpeedMult = 30,
-        HdrEyeAdaptSpeedAdd = 31,
-        HdrBloomBlurRadiusMult = 32,
-        HdrBloomBlurRadiusAdd = 33,
-        HdrBloomThresholdMult = 34,
-        HdrBloomThresholdAdd = 35,
-        HdrBloomScaleMult = 36,
-        HdrBloomScaleAdd = 37,
-        HdrTargetLumMinMult = 38,
-        HdrTargetLumMinAdd = 39,
-        HdrTargetLumMaxMult = 40,
-        HdrTargetLumMaxAdd = 41,
-        HdrSunlightScaleMult = 42,
-        HdrSunlightScaleAdd = 43,
-        HdrSkyScaleMult = 44,
-        HdrSkyScaleAdd = 45,
-        Unknown08 = 46,
-        Unknown48 = 47,
-        Unknown09 = 48,
-        Unknown49 = 49,
-        Unknown0A = 50,
-        Unknown4A = 51,
-        Unknown0B = 52,
-        Unknown4B = 53,
-        Unknown0C = 54,
-        Unknown4C = 55,
-        Unknown0D = 56,
-        Unknown4D = 57,
-        Unknown0E = 58,
-        Unknown4E = 59,
-        Unknown0F = 60,
-        Unknown4F = 61,
-        Unknown10 = 62,
-        Unknown50 = 63,
-        CinematicSaturationMult = 64,
-        CinematicSaturationAdd = 65,
-        CinematicBrightnessMult = 66,
-        CinematicBrightnessAdd = 67,
-        CinematicContrastMult = 68,
-        CinematicContrastAdd = 69,
-        Unknown14 = 70,
-        Unknown54 = 71,
-        DNAMDataTypeState = 72,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        Animatable = 9,
+        Duration = 10,
+        RadialBlurUseTarget = 11,
+        RadialBlurCenter = 12,
+        Unknown3 = 13,
+        DepthOfFieldFlags = 14,
+        Unknown = 15,
+        Unknown2 = 16,
+        BlurRadius = 17,
+        DoubleVisionStrength = 18,
+        TintColor = 19,
+        FadeColor = 20,
+        RadialBlurStrength = 21,
+        RadialBlurRampUp = 22,
+        RadialBlurStart = 23,
+        RadialBlurRampDown = 24,
+        RadialBlurDownStart = 25,
+        DepthOfFieldStrength = 26,
+        DepthOfFieldDistance = 27,
+        DepthOfFieldRange = 28,
+        DepthOfFieldVignetteRadius = 29,
+        DepthOfFieldVignetteStrength = 30,
+        MotionBlurStrength = 31,
+        HdrEyeAdaptSpeedMult = 32,
+        HdrEyeAdaptSpeedAdd = 33,
+        HdrBloomBlurRadiusMult = 34,
+        HdrBloomBlurRadiusAdd = 35,
+        HdrBloomThresholdMult = 36,
+        HdrBloomThresholdAdd = 37,
+        HdrBloomScaleMult = 38,
+        HdrBloomScaleAdd = 39,
+        HdrTargetLumMinMult = 40,
+        HdrTargetLumMinAdd = 41,
+        HdrTargetLumMaxMult = 42,
+        HdrTargetLumMaxAdd = 43,
+        HdrSunlightScaleMult = 44,
+        HdrSunlightScaleAdd = 45,
+        HdrSkyScaleMult = 46,
+        HdrSkyScaleAdd = 47,
+        Unknown08 = 48,
+        Unknown48 = 49,
+        Unknown09 = 50,
+        Unknown49 = 51,
+        Unknown0A = 52,
+        Unknown4A = 53,
+        Unknown0B = 54,
+        Unknown4B = 55,
+        Unknown0C = 56,
+        Unknown4C = 57,
+        Unknown0D = 58,
+        Unknown4D = 59,
+        Unknown0E = 60,
+        Unknown4E = 61,
+        Unknown0F = 62,
+        Unknown4F = 63,
+        Unknown10 = 64,
+        Unknown50 = 65,
+        CinematicSaturationMult = 66,
+        CinematicSaturationAdd = 67,
+        CinematicBrightnessMult = 68,
+        CinematicBrightnessAdd = 69,
+        CinematicContrastMult = 70,
+        CinematicContrastAdd = 71,
+        Unknown14 = 72,
+        Unknown54 = 73,
+        DNAMDataTypeState = 74,
     }
     #endregion
 
@@ -7380,7 +7386,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 66;
 
-        public const ushort FieldCount = 73;
+        public const ushort FieldCount = 75;
 
         public static readonly Type MaskType = typeof(ImageSpaceAdapter.Mask<>);
 
@@ -8856,6 +8862,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (ImageSpaceAdapter_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (ImageSpaceAdapter_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ImageSpaceAdapter_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ImageSpaceAdapter_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (ImageSpaceAdapter_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -8878,6 +8888,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (ImageSpaceAdapter_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (ImageSpaceAdapter_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ImageSpaceAdapter_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ImageSpaceAdapter_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -9192,63 +9206,405 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.DepthOfFieldFlags);
             hash.Add(item.Unknown);
             hash.Add(item.Unknown2);
-            hash.Add(item.BlurRadius);
-            hash.Add(item.DoubleVisionStrength);
-            hash.Add(item.TintColor);
-            hash.Add(item.FadeColor);
-            hash.Add(item.RadialBlurStrength);
-            hash.Add(item.RadialBlurRampUp);
-            hash.Add(item.RadialBlurStart);
-            hash.Add(item.RadialBlurRampDown);
-            hash.Add(item.RadialBlurDownStart);
-            hash.Add(item.DepthOfFieldStrength);
-            hash.Add(item.DepthOfFieldDistance);
-            hash.Add(item.DepthOfFieldRange);
-            hash.Add(item.DepthOfFieldVignetteRadius);
-            hash.Add(item.DepthOfFieldVignetteStrength);
-            hash.Add(item.MotionBlurStrength);
-            hash.Add(item.HdrEyeAdaptSpeedMult);
-            hash.Add(item.HdrEyeAdaptSpeedAdd);
-            hash.Add(item.HdrBloomBlurRadiusMult);
-            hash.Add(item.HdrBloomBlurRadiusAdd);
-            hash.Add(item.HdrBloomThresholdMult);
-            hash.Add(item.HdrBloomThresholdAdd);
-            hash.Add(item.HdrBloomScaleMult);
-            hash.Add(item.HdrBloomScaleAdd);
-            hash.Add(item.HdrTargetLumMinMult);
-            hash.Add(item.HdrTargetLumMinAdd);
-            hash.Add(item.HdrTargetLumMaxMult);
-            hash.Add(item.HdrTargetLumMaxAdd);
-            hash.Add(item.HdrSunlightScaleMult);
-            hash.Add(item.HdrSunlightScaleAdd);
-            hash.Add(item.HdrSkyScaleMult);
-            hash.Add(item.HdrSkyScaleAdd);
-            hash.Add(item.Unknown08);
-            hash.Add(item.Unknown48);
-            hash.Add(item.Unknown09);
-            hash.Add(item.Unknown49);
-            hash.Add(item.Unknown0A);
-            hash.Add(item.Unknown4A);
-            hash.Add(item.Unknown0B);
-            hash.Add(item.Unknown4B);
-            hash.Add(item.Unknown0C);
-            hash.Add(item.Unknown4C);
-            hash.Add(item.Unknown0D);
-            hash.Add(item.Unknown4D);
-            hash.Add(item.Unknown0E);
-            hash.Add(item.Unknown4E);
-            hash.Add(item.Unknown0F);
-            hash.Add(item.Unknown4F);
-            hash.Add(item.Unknown10);
-            hash.Add(item.Unknown50);
-            hash.Add(item.CinematicSaturationMult);
-            hash.Add(item.CinematicSaturationAdd);
-            hash.Add(item.CinematicBrightnessMult);
-            hash.Add(item.CinematicBrightnessAdd);
-            hash.Add(item.CinematicContrastMult);
-            hash.Add(item.CinematicContrastAdd);
-            hash.Add(item.Unknown14);
-            hash.Add(item.Unknown54);
+            if (item.BlurRadius is {} BlurRadiusitem)
+            {
+                foreach (var subItem in BlurRadiusitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.DoubleVisionStrength is {} DoubleVisionStrengthitem)
+            {
+                foreach (var subItem in DoubleVisionStrengthitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.TintColor is {} TintColoritem)
+            {
+                foreach (var subItem in TintColoritem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.FadeColor is {} FadeColoritem)
+            {
+                foreach (var subItem in FadeColoritem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.RadialBlurStrength is {} RadialBlurStrengthitem)
+            {
+                foreach (var subItem in RadialBlurStrengthitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.RadialBlurRampUp is {} RadialBlurRampUpitem)
+            {
+                foreach (var subItem in RadialBlurRampUpitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.RadialBlurStart is {} RadialBlurStartitem)
+            {
+                foreach (var subItem in RadialBlurStartitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.RadialBlurRampDown is {} RadialBlurRampDownitem)
+            {
+                foreach (var subItem in RadialBlurRampDownitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.RadialBlurDownStart is {} RadialBlurDownStartitem)
+            {
+                foreach (var subItem in RadialBlurDownStartitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.DepthOfFieldStrength is {} DepthOfFieldStrengthitem)
+            {
+                foreach (var subItem in DepthOfFieldStrengthitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.DepthOfFieldDistance is {} DepthOfFieldDistanceitem)
+            {
+                foreach (var subItem in DepthOfFieldDistanceitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.DepthOfFieldRange is {} DepthOfFieldRangeitem)
+            {
+                foreach (var subItem in DepthOfFieldRangeitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.DepthOfFieldVignetteRadius is {} DepthOfFieldVignetteRadiusitem)
+            {
+                foreach (var subItem in DepthOfFieldVignetteRadiusitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.DepthOfFieldVignetteStrength is {} DepthOfFieldVignetteStrengthitem)
+            {
+                foreach (var subItem in DepthOfFieldVignetteStrengthitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.MotionBlurStrength is {} MotionBlurStrengthitem)
+            {
+                foreach (var subItem in MotionBlurStrengthitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrEyeAdaptSpeedMult is {} HdrEyeAdaptSpeedMultitem)
+            {
+                foreach (var subItem in HdrEyeAdaptSpeedMultitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrEyeAdaptSpeedAdd is {} HdrEyeAdaptSpeedAdditem)
+            {
+                foreach (var subItem in HdrEyeAdaptSpeedAdditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrBloomBlurRadiusMult is {} HdrBloomBlurRadiusMultitem)
+            {
+                foreach (var subItem in HdrBloomBlurRadiusMultitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrBloomBlurRadiusAdd is {} HdrBloomBlurRadiusAdditem)
+            {
+                foreach (var subItem in HdrBloomBlurRadiusAdditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrBloomThresholdMult is {} HdrBloomThresholdMultitem)
+            {
+                foreach (var subItem in HdrBloomThresholdMultitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrBloomThresholdAdd is {} HdrBloomThresholdAdditem)
+            {
+                foreach (var subItem in HdrBloomThresholdAdditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrBloomScaleMult is {} HdrBloomScaleMultitem)
+            {
+                foreach (var subItem in HdrBloomScaleMultitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrBloomScaleAdd is {} HdrBloomScaleAdditem)
+            {
+                foreach (var subItem in HdrBloomScaleAdditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrTargetLumMinMult is {} HdrTargetLumMinMultitem)
+            {
+                foreach (var subItem in HdrTargetLumMinMultitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrTargetLumMinAdd is {} HdrTargetLumMinAdditem)
+            {
+                foreach (var subItem in HdrTargetLumMinAdditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrTargetLumMaxMult is {} HdrTargetLumMaxMultitem)
+            {
+                foreach (var subItem in HdrTargetLumMaxMultitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrTargetLumMaxAdd is {} HdrTargetLumMaxAdditem)
+            {
+                foreach (var subItem in HdrTargetLumMaxAdditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrSunlightScaleMult is {} HdrSunlightScaleMultitem)
+            {
+                foreach (var subItem in HdrSunlightScaleMultitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrSunlightScaleAdd is {} HdrSunlightScaleAdditem)
+            {
+                foreach (var subItem in HdrSunlightScaleAdditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrSkyScaleMult is {} HdrSkyScaleMultitem)
+            {
+                foreach (var subItem in HdrSkyScaleMultitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.HdrSkyScaleAdd is {} HdrSkyScaleAdditem)
+            {
+                foreach (var subItem in HdrSkyScaleAdditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown08 is {} Unknown08item)
+            {
+                foreach (var subItem in Unknown08item)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown48 is {} Unknown48item)
+            {
+                foreach (var subItem in Unknown48item)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown09 is {} Unknown09item)
+            {
+                foreach (var subItem in Unknown09item)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown49 is {} Unknown49item)
+            {
+                foreach (var subItem in Unknown49item)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown0A is {} Unknown0Aitem)
+            {
+                foreach (var subItem in Unknown0Aitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown4A is {} Unknown4Aitem)
+            {
+                foreach (var subItem in Unknown4Aitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown0B is {} Unknown0Bitem)
+            {
+                foreach (var subItem in Unknown0Bitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown4B is {} Unknown4Bitem)
+            {
+                foreach (var subItem in Unknown4Bitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown0C is {} Unknown0Citem)
+            {
+                foreach (var subItem in Unknown0Citem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown4C is {} Unknown4Citem)
+            {
+                foreach (var subItem in Unknown4Citem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown0D is {} Unknown0Ditem)
+            {
+                foreach (var subItem in Unknown0Ditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown4D is {} Unknown4Ditem)
+            {
+                foreach (var subItem in Unknown4Ditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown0E is {} Unknown0Eitem)
+            {
+                foreach (var subItem in Unknown0Eitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown4E is {} Unknown4Eitem)
+            {
+                foreach (var subItem in Unknown4Eitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown0F is {} Unknown0Fitem)
+            {
+                foreach (var subItem in Unknown0Fitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown4F is {} Unknown4Fitem)
+            {
+                foreach (var subItem in Unknown4Fitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown10 is {} Unknown10item)
+            {
+                foreach (var subItem in Unknown10item)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown50 is {} Unknown50item)
+            {
+                foreach (var subItem in Unknown50item)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.CinematicSaturationMult is {} CinematicSaturationMultitem)
+            {
+                foreach (var subItem in CinematicSaturationMultitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.CinematicSaturationAdd is {} CinematicSaturationAdditem)
+            {
+                foreach (var subItem in CinematicSaturationAdditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.CinematicBrightnessMult is {} CinematicBrightnessMultitem)
+            {
+                foreach (var subItem in CinematicBrightnessMultitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.CinematicBrightnessAdd is {} CinematicBrightnessAdditem)
+            {
+                foreach (var subItem in CinematicBrightnessAdditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.CinematicContrastMult is {} CinematicContrastMultitem)
+            {
+                foreach (var subItem in CinematicContrastMultitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.CinematicContrastAdd is {} CinematicContrastAdditem)
+            {
+                foreach (var subItem in CinematicContrastAdditem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown14 is {} Unknown14item)
+            {
+                foreach (var subItem in Unknown14item)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Unknown54 is {} Unknown54item)
+            {
+                foreach (var subItem in Unknown54item)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.DNAMDataTypeState);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -12269,616 +12625,752 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Animatable");
                     item.Animatable = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
                         reader: dataFrame,
                         byteLength: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Duration");
                     item.Duration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 192) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Counts1");
                     ImageSpaceAdapterBinaryCreateTranslation.FillBinaryCounts1Custom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RadialBlurUseTarget");
                     item.RadialBlurUseTarget = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
                         reader: dataFrame,
                         byteLength: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 8) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RadialBlurCenter");
                     item.RadialBlurCenter = P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Counts2");
                     ImageSpaceAdapterBinaryCreateTranslation.FillBinaryCounts2Custom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
                     item.Unknown3 = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthOfFieldFlags");
                     item.DepthOfFieldFlags = EnumBinaryTranslation<ImageSpaceAdapter.DepthOfFieldFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
                     dataFrame.SetPosition(dataFrame.Position + 2);
                     if (dataFrame.Remaining < 16) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Counts3");
                     ImageSpaceAdapterBinaryCreateTranslation.FillBinaryCounts3Custom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= ImageSpaceAdapter.DNAMDataType.Break0;
                         return (int)ImageSpaceAdapter_FieldIndex.DepthOfFieldFlags;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
                     item.Unknown2 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown2;
                 }
                 case RecordTypeInts.BNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "BlurRadius");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BlurRadius = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.BlurRadius;
                 }
                 case RecordTypeInts.VNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DoubleVisionStrength");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DoubleVisionStrength = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.DoubleVisionStrength;
                 }
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "TintColor");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TintColor = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ColorFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: ColorFrame.TryCreateFromBinary)
                         .CastExtendedList<ColorFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.TintColor;
                 }
                 case RecordTypeInts.NAM3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "FadeColor");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FadeColor = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ColorFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: ColorFrame.TryCreateFromBinary)
                         .CastExtendedList<ColorFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.FadeColor;
                 }
                 case RecordTypeInts.RNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RadialBlurStrength");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RadialBlurStrength = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.RadialBlurStrength;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RadialBlurRampUp");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RadialBlurRampUp = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.RadialBlurRampUp;
                 }
                 case RecordTypeInts.UNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RadialBlurStart");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RadialBlurStart = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.RadialBlurStart;
                 }
                 case RecordTypeInts.NAM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RadialBlurRampDown");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RadialBlurRampDown = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.RadialBlurRampDown;
                 }
                 case RecordTypeInts.NAM2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RadialBlurDownStart");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RadialBlurDownStart = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.RadialBlurDownStart;
                 }
                 case RecordTypeInts.WNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DepthOfFieldStrength");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DepthOfFieldStrength = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.DepthOfFieldStrength;
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DepthOfFieldDistance");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DepthOfFieldDistance = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.DepthOfFieldDistance;
                 }
                 case RecordTypeInts.YNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DepthOfFieldRange");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DepthOfFieldRange = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.DepthOfFieldRange;
                 }
                 case RecordTypeInts.NAM5:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DepthOfFieldVignetteRadius");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DepthOfFieldVignetteRadius = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.DepthOfFieldVignetteRadius;
                 }
                 case RecordTypeInts.NAM6:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DepthOfFieldVignetteStrength");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DepthOfFieldVignetteStrength = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.DepthOfFieldVignetteStrength;
                 }
                 case RecordTypeInts.NAM4:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MotionBlurStrength");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MotionBlurStrength = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.MotionBlurStrength;
                 }
                 case RecordTypeInts._0_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrEyeAdaptSpeedMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrEyeAdaptSpeedMult = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrEyeAdaptSpeedMult;
                 }
                 case RecordTypeInts.@IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrEyeAdaptSpeedAdd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrEyeAdaptSpeedAdd = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrEyeAdaptSpeedAdd;
                 }
                 case RecordTypeInts._1_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrBloomBlurRadiusMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrBloomBlurRadiusMult = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrBloomBlurRadiusMult;
                 }
                 case RecordTypeInts.AIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrBloomBlurRadiusAdd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrBloomBlurRadiusAdd = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrBloomBlurRadiusAdd;
                 }
                 case RecordTypeInts._2_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrBloomThresholdMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrBloomThresholdMult = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrBloomThresholdMult;
                 }
                 case RecordTypeInts.BIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrBloomThresholdAdd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrBloomThresholdAdd = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrBloomThresholdAdd;
                 }
                 case RecordTypeInts._3_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrBloomScaleMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrBloomScaleMult = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrBloomScaleMult;
                 }
                 case RecordTypeInts.CIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrBloomScaleAdd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrBloomScaleAdd = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrBloomScaleAdd;
                 }
                 case RecordTypeInts._4_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrTargetLumMinMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrTargetLumMinMult = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrTargetLumMinMult;
                 }
                 case RecordTypeInts.DIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrTargetLumMinAdd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrTargetLumMinAdd = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrTargetLumMinAdd;
                 }
                 case RecordTypeInts._5_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrTargetLumMaxMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrTargetLumMaxMult = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrTargetLumMaxMult;
                 }
                 case RecordTypeInts.EIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrTargetLumMaxAdd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrTargetLumMaxAdd = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrTargetLumMaxAdd;
                 }
                 case RecordTypeInts._6_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrSunlightScaleMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrSunlightScaleMult = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrSunlightScaleMult;
                 }
                 case RecordTypeInts.FIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrSunlightScaleAdd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrSunlightScaleAdd = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrSunlightScaleAdd;
                 }
                 case RecordTypeInts._7_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrSkyScaleMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrSkyScaleMult = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrSkyScaleMult;
                 }
                 case RecordTypeInts.GIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HdrSkyScaleAdd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdrSkyScaleAdd = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.HdrSkyScaleAdd;
                 }
                 case RecordTypeInts._8_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown08");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown08 = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown08;
                 }
                 case RecordTypeInts.HIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown48");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown48 = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown48;
                 }
                 case RecordTypeInts._9_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown09");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown09 = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown09;
                 }
                 case RecordTypeInts.IIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown49");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown49 = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown49;
                 }
                 case RecordTypeInts._A_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown0A");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown0A = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown0A;
                 }
                 case RecordTypeInts.JIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown4A");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown4A = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown4A;
                 }
                 case RecordTypeInts._B_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown0B");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown0B = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown0B;
                 }
                 case RecordTypeInts.KIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown4B");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown4B = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown4B;
                 }
                 case RecordTypeInts._C_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown0C");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown0C = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown0C;
                 }
                 case RecordTypeInts.LIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown4C");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown4C = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown4C;
                 }
                 case RecordTypeInts._D_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown0D");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown0D = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown0D;
                 }
                 case RecordTypeInts.MIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown4D");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown4D = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown4D;
                 }
                 case RecordTypeInts._E_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown0E");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown0E = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown0E;
                 }
                 case RecordTypeInts.NIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown4E");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown4E = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown4E;
                 }
                 case RecordTypeInts._F_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown0F");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown0F = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown0F;
                 }
                 case RecordTypeInts.OIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown4F");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown4F = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown4F;
                 }
                 case RecordTypeInts._10_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown10");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown10 = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown10;
                 }
                 case RecordTypeInts.PIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown50");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown50 = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown50;
                 }
                 case RecordTypeInts._11_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "CinematicSaturationMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CinematicSaturationMult = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.CinematicSaturationMult;
                 }
                 case RecordTypeInts.QIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "CinematicSaturationAdd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CinematicSaturationAdd = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.CinematicSaturationAdd;
                 }
                 case RecordTypeInts._12_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "CinematicBrightnessMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CinematicBrightnessMult = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.CinematicBrightnessMult;
                 }
                 case RecordTypeInts.RIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "CinematicBrightnessAdd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CinematicBrightnessAdd = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.CinematicBrightnessAdd;
                 }
                 case RecordTypeInts._13_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "CinematicContrastMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CinematicContrastMult = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.CinematicContrastMult;
                 }
                 case RecordTypeInts.SIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "CinematicContrastAdd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CinematicContrastAdd = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.CinematicContrastAdd;
                 }
                 case RecordTypeInts._14_IAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown14");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown14 = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown14;
                 }
                 case RecordTypeInts.TIAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown54");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unknown54 = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<KeyFrame>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: KeyFrame.TryCreateFromBinary)
                         .CastExtendedList<KeyFrame>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown54;
                 }
                 default:
@@ -12955,12 +13447,12 @@ namespace Mutagen.Bethesda.Fallout4
         public ImageSpaceAdapter.DNAMDataType DNAMDataTypeState { get; private set; }
         #region Animatable
         private int _AnimatableLocation => _DNAMLocation!.Value.Min;
-        private bool _Animatable_IsSet => _DNAMLocation.HasValue;
+        private bool _Animatable_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AnimatableLocation + 1 >= 4;
         public Boolean Animatable => _Animatable_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_AnimatableLocation, 4)) >= 1 : default(Boolean);
         #endregion
         #region Duration
         private int _DurationLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _Duration_IsSet => _DNAMLocation.HasValue;
+        private bool _Duration_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DurationLocation + 1 >= 4;
         public Single Duration => _Duration_IsSet ? _recordData.Slice(_DurationLocation, 4).Float() : default(Single);
         #endregion
         #region Counts1
@@ -12972,12 +13464,12 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region RadialBlurUseTarget
         private int _RadialBlurUseTargetLocation => _DNAMLocation!.Value.Min + 0xC8;
-        private bool _RadialBlurUseTarget_IsSet => _DNAMLocation.HasValue;
+        private bool _RadialBlurUseTarget_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _RadialBlurUseTargetLocation + 1 >= 4;
         public Boolean RadialBlurUseTarget => _RadialBlurUseTarget_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_RadialBlurUseTargetLocation, 4)) >= 1 : default(Boolean);
         #endregion
         #region RadialBlurCenter
         private int _RadialBlurCenterLocation => _DNAMLocation!.Value.Min + 0xCC;
-        private bool _RadialBlurCenter_IsSet => _DNAMLocation.HasValue;
+        private bool _RadialBlurCenter_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _RadialBlurCenterLocation + 1 >= 8;
         public P2Float RadialBlurCenter => _RadialBlurCenter_IsSet ? P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_RadialBlurCenterLocation, 8)) : default(P2Float);
         #endregion
         #region Counts2
@@ -12989,12 +13481,12 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region Unknown3
         private int _Unknown3Location => _DNAMLocation!.Value.Min + 0xE0;
-        private bool _Unknown3_IsSet => _DNAMLocation.HasValue;
+        private bool _Unknown3_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown3Location + 1 >= 1;
         public Byte Unknown3 => _Unknown3_IsSet ? _recordData.Span[_Unknown3Location] : default(Byte);
         #endregion
         #region DepthOfFieldFlags
         private int _DepthOfFieldFlagsLocation => _DNAMLocation!.Value.Min + 0xE1;
-        private bool _DepthOfFieldFlags_IsSet => _DNAMLocation.HasValue;
+        private bool _DepthOfFieldFlags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthOfFieldFlagsLocation + 1 >= 1;
         public ImageSpaceAdapter.DepthOfFieldFlag DepthOfFieldFlags => _DepthOfFieldFlags_IsSet ? (ImageSpaceAdapter.DepthOfFieldFlag)_recordData.Span.Slice(_DepthOfFieldFlagsLocation, 0x1)[0] : default(ImageSpaceAdapter.DepthOfFieldFlag);
         #endregion
         #region Counts3
@@ -13006,12 +13498,12 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region Unknown
         private int _UnknownLocation => _DNAMLocation!.Value.Min + 0xF4;
-        private bool _Unknown_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0);
+        private bool _Unknown_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _UnknownLocation + 1 >= 4;
         public UInt32 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_UnknownLocation, 4)) : default(UInt32);
         #endregion
         #region Unknown2
         private int _Unknown2Location => _DNAMLocation!.Value.Min + 0xF8;
-        private bool _Unknown2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0);
+        private bool _Unknown2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _Unknown2Location + 1 >= 4;
         public UInt32 Unknown2 => _Unknown2_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unknown2Location, 4)) : default(UInt32);
         #endregion
         public IReadOnlyList<IKeyFrameGetter>? BlurRadius { get; private set; }

@@ -893,7 +893,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IBlueprintComponentBODSRowGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.BODSItems);
+            foreach (var subItem in item.BODSItems)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1133,6 +1136,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.BODC:
                 {
                     if (lastParsed.ShortCircuit((int)BlueprintComponentBODSRow_FieldIndex.BODSItems, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "BODSItems");
                     item.BODSItems.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<BlueprintComponentBODSItem>.Instance.ParsePerItem(
                             reader: frame,
@@ -1141,6 +1145,7 @@ namespace Mutagen.Bethesda.Starfield
                             triggeringRecord: BlueprintComponentBODSItem_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: BlueprintComponentBODSItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)BlueprintComponentBODSRow_FieldIndex.BODSItems;
                 }
                 default:

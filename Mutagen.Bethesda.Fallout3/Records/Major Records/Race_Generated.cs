@@ -254,6 +254,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -279,6 +281,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1185,17 +1189,17 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
                 ret.Add((Older, null));
                 ret.Add((Younger, null));
-                ret.Add((Voices != null || DefaultOn, null));
-                ret.Add((DefaultHairStyles != null || DefaultOn, null));
-                ret.Add((DefaultHairColors != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystal(Voices, DefaultOn));
+                ret.Add(GenderedItem.GetCrystal(DefaultHairStyles, DefaultOn));
+                ret.Add(GenderedItem.GetCrystal(DefaultHairColors, DefaultOn));
                 ret.Add((FacegenMainClamp, null));
                 ret.Add((FacegenFaceClamp, null));
                 ret.Add((UnusedATTR, null));
-                ret.Add((HeadData != null || DefaultOn, null));
-                ret.Add((BodyData != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystalMask(HeadData, DefaultOn, m => m.OnOverall));
+                ret.Add(GenderedItem.GetCrystalMask(BodyData, DefaultOn, m => m.OnOverall));
                 ret.Add((Hairs, null));
                 ret.Add((Eyes, null));
-                ret.Add((FaceGenData != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystalMask(FaceGenData, DefaultOn, m => m.OnOverall));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1587,26 +1591,28 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        Name = 7,
-        Description = 8,
-        Relations = 9,
-        Data = 10,
-        Older = 11,
-        Younger = 12,
-        Voices = 13,
-        DefaultHairStyles = 14,
-        DefaultHairColors = 15,
-        FacegenMainClamp = 16,
-        FacegenFaceClamp = 17,
-        UnusedATTR = 18,
-        HeadData = 19,
-        BodyData = 20,
-        Hairs = 21,
-        Eyes = 22,
-        FaceGenData = 23,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        Name = 9,
+        Description = 10,
+        Relations = 11,
+        Data = 12,
+        Older = 13,
+        Younger = 14,
+        Voices = 15,
+        DefaultHairStyles = 16,
+        DefaultHairColors = 17,
+        FacegenMainClamp = 18,
+        FacegenFaceClamp = 19,
+        UnusedATTR = 20,
+        HeadData = 21,
+        BodyData = 22,
+        Hairs = 23,
+        Eyes = 24,
+        FaceGenData = 25,
     }
     #endregion
 
@@ -1619,7 +1625,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 17;
 
-        public const ushort FieldCount = 24;
+        public const ushort FieldCount = 26;
 
         public static readonly Type MaskType = typeof(Race.Mask<>);
 
@@ -2080,6 +2086,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Race_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (Race_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Race_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Race_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Race_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2102,6 +2112,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Race_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Race_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Race_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Race_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2221,7 +2235,10 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(Nameitem);
             }
             hash.Add(item.Description);
-            hash.Add(item.Relations);
+            foreach (var subItem in item.Relations)
+            {
+                hash.Add(subItem);
+            }
             if (item.Data is {} Dataitem)
             {
                 hash.Add(Dataitem);
@@ -2245,8 +2262,20 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 hash.Add(HashCode.Combine(BodyDataitem.Male, BodyDataitem.Female));
             }
-            hash.Add(item.Hairs);
-            hash.Add(item.Eyes);
+            if (item.Hairs is {} Hairsitem)
+            {
+                foreach (var subItem in Hairsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Eyes is {} Eyesitem)
+            {
+                foreach (var subItem in Eyesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.FaceGenData is {} FaceGenDataitem)
             {
                 hash.Add(HashCode.Combine(FaceGenDataitem.Male, FaceGenDataitem.Female));
@@ -2516,22 +2545,46 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.Younger.SetTo(rhs.Younger.FormKeyNullable);
             }
-            item.Voices = new GenderedItem<IFormLinkGetter<IVoiceTypeGetter>>(
-                male: new FormLink<IVoiceTypeGetter>(rhs.Voices.Male.FormKey),
-                female: new FormLink<IVoiceTypeGetter>(rhs.Voices.Female.FormKey));
-            if (rhs.DefaultHairStyles is not {} rhsDefaultHairStylesitem)
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Voices) ?? true))
             {
-                item.DefaultHairStyles = null;
+                var VoicesCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.Voices);
+                item.Voices = new GenderedItem<IFormLinkGetter<IVoiceTypeGetter>>(
+                    male: (VoicesCrystal?.GetShouldTranslate(0) ?? true)
+                        ? new FormLink<IVoiceTypeGetter>(rhs.Voices.Male.FormKey)
+                        : item.Voices.Male,
+                    female: (VoicesCrystal?.GetShouldTranslate(1) ?? true)
+                        ? new FormLink<IVoiceTypeGetter>(rhs.Voices.Female.FormKey)
+                        : item.Voices.Female);
             }
-            else
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHairStyles) ?? true))
             {
-                item.DefaultHairStyles = new GenderedItem<IFormLinkGetter<IHairGetter>>(
-                    male: new FormLink<IHairGetter>(rhsDefaultHairStylesitem.Male.FormKey),
-                    female: new FormLink<IHairGetter>(rhsDefaultHairStylesitem.Female.FormKey));
+                var DefaultHairStylesCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHairStyles);
+                if (rhs.DefaultHairStyles is not {} rhsDefaultHairStylesitem)
+                {
+                    item.DefaultHairStyles = null;
+                }
+                else
+                {
+                    item.DefaultHairStyles = new GenderedItem<IFormLinkGetter<IHairGetter>>(
+                        male: (DefaultHairStylesCrystal?.GetShouldTranslate(0) ?? true)
+                            ? new FormLink<IHairGetter>(rhsDefaultHairStylesitem.Male.FormKey)
+                            : (item.DefaultHairStyles?.Male ?? FormLink<IHairGetter>.Null),
+                        female: (DefaultHairStylesCrystal?.GetShouldTranslate(1) ?? true)
+                            ? new FormLink<IHairGetter>(rhsDefaultHairStylesitem.Female.FormKey)
+                            : (item.DefaultHairStyles?.Female ?? FormLink<IHairGetter>.Null));
+                }
             }
-            item.DefaultHairColors = new GenderedItem<Race.HairColor>(
-                male: rhs.DefaultHairColors.Male,
-                female: rhs.DefaultHairColors.Female);
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHairColors) ?? true))
+            {
+                var DefaultHairColorsCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHairColors);
+                item.DefaultHairColors = new GenderedItem<Race.HairColor>(
+                    male: (DefaultHairColorsCrystal?.GetShouldTranslate(0) ?? true)
+                        ? rhs.DefaultHairColors.Male
+                        : item.DefaultHairColors.Male,
+                    female: (DefaultHairColorsCrystal?.GetShouldTranslate(1) ?? true)
+                        ? rhs.DefaultHairColors.Female
+                        : item.DefaultHairColors.Female);
+            }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.FacegenMainClamp) ?? true))
             {
                 item.FacegenMainClamp = rhs.FacegenMainClamp;
@@ -2544,33 +2597,49 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.UnusedATTR = rhs.UnusedATTR;
             }
-            if (rhs.HeadData is not {} rhsHeadDataitem)
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.HeadData) ?? true))
             {
-                item.HeadData = null;
+                var HeadDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.HeadData);
+                if (rhs.HeadData is not {} rhsHeadDataitem)
+                {
+                    item.HeadData = null;
+                }
+                else
+                {
+                    item.HeadData = new GenderedItem<HeadData?>(
+                        male: (HeadDataCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsHeadDataitem.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                HeadDataCrystal?.GetSubCrystal(0))
+                            : item.HeadData?.Male,
+                        female: (HeadDataCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsHeadDataitem.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                HeadDataCrystal?.GetSubCrystal(1))
+                            : item.HeadData?.Female);
+                }
             }
-            else
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BodyData) ?? true))
             {
-                item.HeadData = new GenderedItem<HeadData?>(
-                    male: rhsHeadDataitem.Male?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsHeadDataitem.Female?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
-            }
-            if (rhs.BodyData is not {} rhsBodyDataitem)
-            {
-                item.BodyData = null;
-            }
-            else
-            {
-                item.BodyData = new GenderedItem<BodyData?>(
-                    male: rhsBodyDataitem.Male?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsBodyDataitem.Female?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
+                var BodyDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.BodyData);
+                if (rhs.BodyData is not {} rhsBodyDataitem)
+                {
+                    item.BodyData = null;
+                }
+                else
+                {
+                    item.BodyData = new GenderedItem<BodyData?>(
+                        male: (BodyDataCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsBodyDataitem.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                BodyDataCrystal?.GetSubCrystal(0))
+                            : item.BodyData?.Male,
+                        female: (BodyDataCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsBodyDataitem.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                BodyDataCrystal?.GetSubCrystal(1))
+                            : item.BodyData?.Female);
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Hairs) ?? true))
             {
@@ -2626,19 +2695,27 @@ namespace Mutagen.Bethesda.Fallout3
                     errorMask?.PopIndex();
                 }
             }
-            if (rhs.FaceGenData is not {} rhsFaceGenDataitem)
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.FaceGenData) ?? true))
             {
-                item.FaceGenData = null;
-            }
-            else
-            {
-                item.FaceGenData = new GenderedItem<FaceGenData?>(
-                    male: rhsFaceGenDataitem.Male?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsFaceGenDataitem.Female?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
+                var FaceGenDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.FaceGenData);
+                if (rhs.FaceGenData is not {} rhsFaceGenDataitem)
+                {
+                    item.FaceGenData = null;
+                }
+                else
+                {
+                    item.FaceGenData = new GenderedItem<FaceGenData?>(
+                        male: (FaceGenDataCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsFaceGenDataitem.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                FaceGenDataCrystal?.GetSubCrystal(0))
+                            : item.FaceGenData?.Male,
+                        female: (FaceGenDataCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsFaceGenDataitem.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                FaceGenDataCrystal?.GetSubCrystal(1))
+                            : item.FaceGenData?.Female);
+                }
             }
             DeepCopyInCustom(
                 item: item,
@@ -3051,6 +3128,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -3058,10 +3136,12 @@ namespace Mutagen.Bethesda.Fallout3
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Name;
                 }
                 case RecordTypeInts.DESC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Description");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Description = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -3069,33 +3149,42 @@ namespace Mutagen.Bethesda.Fallout3
                         source: StringsSource.DL,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Description;
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Relations");
                     item.Relations.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<RaceRelation>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: RaceRelation_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: RaceRelation.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Relations;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
                     item.Data = Mutagen.Bethesda.Fallout3.RaceData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Data;
                 }
                 case RecordTypeInts.ONAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Older");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Older.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Older;
                 }
                 case RecordTypeInts.YNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Younger");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Younger.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Younger;
                 }
                 case RecordTypeInts.NAM2:
@@ -3105,22 +3194,27 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.VTCK:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Voices");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Voices = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<IFormLinkGetter<IVoiceTypeGetter>>(
                         frame: frame,
                         transl: FormLinkBinaryTranslation.Instance.Parse);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Voices;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DefaultHairStyles");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DefaultHairStyles = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<IFormLinkGetter<IHairGetter>>(
                         frame: frame,
                         transl: FormLinkBinaryTranslation.Instance.Parse);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.DefaultHairStyles;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DefaultHairColors");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DefaultHairColors = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<Race.HairColor>(
                         frame: frame,
@@ -3130,28 +3224,36 @@ namespace Mutagen.Bethesda.Fallout3
                                 reader: r.SpawnWithLength(1),
                                 item: out genSubItem);
                         });
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.DefaultHairColors;
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FacegenMainClamp");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FacegenMainClamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.FacegenMainClamp;
                 }
                 case RecordTypeInts.UNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FacegenFaceClamp");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FacegenFaceClamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.FacegenFaceClamp;
                 }
                 case RecordTypeInts.ATTR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedATTR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.UnusedATTR = frame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.UnusedATTR;
                 }
                 case RecordTypeInts.NAM0:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HeadData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength; // Skip marker
                     item.HeadData = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<HeadData>(
                         frame: frame,
@@ -3159,10 +3261,12 @@ namespace Mutagen.Bethesda.Fallout3
                         femaleMarker: RecordTypes.FNAM,
                         transl: HeadData.TryCreateFromBinary,
                         existing: item.HeadData);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.HeadData;
                 }
                 case RecordTypeInts.NAM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BodyData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength; // Skip marker
                     item.BodyData = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<BodyData>(
                         frame: frame,
@@ -3170,37 +3274,44 @@ namespace Mutagen.Bethesda.Fallout3
                         femaleMarker: RecordTypes.FNAM,
                         transl: BodyData.TryCreateFromBinary,
                         existing: item.BodyData);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.BodyData;
                 }
                 case RecordTypeInts.HNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Hairs");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Hairs = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IHairGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IHairGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Hairs;
                 }
                 case RecordTypeInts.ENAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Eyes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Eyes = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IEyesGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IEyesGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Eyes;
                 }
                 case RecordTypeInts.MNAM:
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FaceGenData");
                     item.FaceGenData = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<FaceGenData>(
                         frame: frame,
                         maleMarker: RecordTypes.MNAM,
                         femaleMarker: RecordTypes.FNAM,
                         transl: FaceGenData.TryCreateFromBinary,
                         existing: item.FaceGenData);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.FaceGenData;
                 }
                 default:

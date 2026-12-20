@@ -1324,7 +1324,10 @@ namespace Mutagen.Bethesda.Fallout4
             IAssetLinkCache? linkCache,
             AssetLinkQuery queryCategories)
         {
-            obj.Textures.ForEach(x => x.Relink(mapping));
+            if (queryCategories.HasFlag(AssetLinkQuery.Listed))
+            {
+                obj.Textures.RemapListedAssetLinks(mapping);
+            }
         }
         
         #endregion
@@ -1563,13 +1566,25 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 hash.Add(Flagsitem);
             }
-            hash.Add(item.Conditions);
-            hash.Add(item.Textures);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.Textures)
+            {
+                hash.Add(subItem);
+            }
             if (item.BlendOperation is {} BlendOperationitem)
             {
                 hash.Add(BlendOperationitem);
             }
-            hash.Add(item.TemplateColors);
+            if (item.TemplateColors is {} TemplateColorsitem)
+            {
+                foreach (var subItem in TemplateColorsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.Default is {} Defaultitem)
             {
                 hash.Add(Defaultitem);
@@ -1964,15 +1979,20 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Slot");
                     item.Slot = EnumBinaryTranslation<TintTemplateOption.TintSlot, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 2);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Index");
                     item.Index = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)TintTemplateOption_FieldIndex.Index;
                 }
                 case RecordTypeInts.TTGP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -1980,28 +2000,34 @@ namespace Mutagen.Bethesda.Fallout4
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TintTemplateOption_FieldIndex.Name;
                 }
                 case RecordTypeInts.TTEF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<TintTemplateOption.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TintTemplateOption_FieldIndex.Flags;
                 }
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Condition_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TintTemplateOption_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.TTET:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Textures");
                     item.Textures.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAssetLink<Fallout4TextureAssetType>>.Instance.Parse(
                             reader: frame,
@@ -2012,30 +2038,37 @@ namespace Mutagen.Bethesda.Fallout4
                                     r,
                                     item: out listSubItem);
                             }));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TintTemplateOption_FieldIndex.Textures;
                 }
                 case RecordTypeInts.TTEB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlendOperation");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BlendOperation = EnumBinaryTranslation<BlendOperation, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TintTemplateOption_FieldIndex.BlendOperation;
                 }
                 case RecordTypeInts.TTEC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "TemplateColors");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TemplateColors = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<TintTemplateColor>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: TintTemplateColor.TryCreateFromBinary)
                         .CastExtendedList<TintTemplateColor>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TintTemplateOption_FieldIndex.TemplateColors;
                 }
                 case RecordTypeInts.TTED:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Default");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Default = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TintTemplateOption_FieldIndex.Default;
                 }
                 default:
@@ -2111,12 +2144,12 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _TETILocation;
         #region Slot
         private int _SlotLocation => _TETILocation!.Value.Min;
-        private bool _Slot_IsSet => _TETILocation.HasValue;
+        private bool _Slot_IsSet => _TETILocation.HasValue && _TETILocation!.Value.Max - _SlotLocation + 1 >= 2;
         public TintTemplateOption.TintSlot Slot => _Slot_IsSet ? (TintTemplateOption.TintSlot)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_SlotLocation, 0x2)) : default(TintTemplateOption.TintSlot);
         #endregion
         #region Index
         private int _IndexLocation => _TETILocation!.Value.Min + 0x2;
-        private bool _Index_IsSet => _TETILocation.HasValue;
+        private bool _Index_IsSet => _TETILocation.HasValue && _TETILocation!.Value.Max - _IndexLocation + 1 >= 2;
         public UInt16 Index => _Index_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_IndexLocation, 2)) : default(UInt16);
         #endregion
         #region Name

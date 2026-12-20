@@ -439,6 +439,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -479,6 +481,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2542,41 +2546,43 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        Name = 7,
-        Keywords = 8,
-        FilterString = 9,
-        Flora = 10,
-        ResourceGeneration = 11,
-        ProceduralObjectGeneration = 12,
-        ObjectSwaps = 13,
-        MaterialSwaps = 14,
-        Climate = 15,
-        Water = 16,
-        BlockDensityMult = 17,
-        CellDensityMult = 18,
-        ScanWorldspaceMult = 19,
-        Child = 20,
-        AmbienceSet = 21,
-        MusicType = 22,
-        TimeOfDay = 23,
-        PatternStyle = 24,
-        Color = 25,
-        SurfaceColor1 = 26,
-        SurfaceColor2 = 27,
-        RockTint = 28,
-        Type = 29,
-        MarkerObjectKeywords = 30,
-        Terrain = 31,
-        GroundLayerNormal = 32,
-        BTPS = 33,
-        DistantView = 34,
-        GlobalLayerMaterial = 35,
-        BlockDensityMultGlobal = 36,
-        CellDensityMultGlobal = 37,
-        ScanWorldspaceMultGlobal = 38,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        Name = 9,
+        Keywords = 10,
+        FilterString = 11,
+        Flora = 12,
+        ResourceGeneration = 13,
+        ProceduralObjectGeneration = 14,
+        ObjectSwaps = 15,
+        MaterialSwaps = 16,
+        Climate = 17,
+        Water = 18,
+        BlockDensityMult = 19,
+        CellDensityMult = 20,
+        ScanWorldspaceMult = 21,
+        Child = 22,
+        AmbienceSet = 23,
+        MusicType = 24,
+        TimeOfDay = 25,
+        PatternStyle = 26,
+        Color = 27,
+        SurfaceColor1 = 28,
+        SurfaceColor2 = 29,
+        RockTint = 30,
+        Type = 31,
+        MarkerObjectKeywords = 32,
+        Terrain = 33,
+        GroundLayerNormal = 34,
+        BTPS = 35,
+        DistantView = 36,
+        GlobalLayerMaterial = 37,
+        BlockDensityMultGlobal = 38,
+        CellDensityMultGlobal = 39,
+        ScanWorldspaceMultGlobal = 40,
     }
     #endregion
 
@@ -2589,7 +2595,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 32;
 
-        public const ushort FieldCount = 39;
+        public const ushort FieldCount = 41;
 
         public static readonly Type MaskType = typeof(Biome.Mask<>);
 
@@ -3182,6 +3188,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (Biome_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (Biome_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Biome_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Biome_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Biome_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3204,6 +3214,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Biome_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Biome_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Biome_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Biome_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -3382,16 +3396,40 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Nameitem);
             }
-            hash.Add(item.Keywords);
+            if (item.Keywords is {} Keywordsitem)
+            {
+                foreach (var subItem in Keywordsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.FilterString is {} FilterStringitem)
             {
                 hash.Add(FilterStringitem);
             }
-            hash.Add(item.Flora);
-            hash.Add(item.ResourceGeneration);
-            hash.Add(item.ProceduralObjectGeneration);
-            hash.Add(item.ObjectSwaps);
-            hash.Add(item.MaterialSwaps);
+            if (item.Flora is {} Floraitem)
+            {
+                foreach (var subItem in Floraitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            foreach (var subItem in item.ResourceGeneration)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.ProceduralObjectGeneration)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.ObjectSwaps)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.MaterialSwaps)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.Climate);
             hash.Add(item.Water);
             if (item.BlockDensityMult is {} BlockDensityMultitem)
@@ -3411,22 +3449,28 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.MusicType);
             hash.Add(item.TimeOfDay);
             hash.Add(item.PatternStyle);
-            hash.Add(item.Color);
-            hash.Add(item.SurfaceColor1);
-            hash.Add(item.SurfaceColor2);
-            hash.Add(item.RockTint);
+            hash.Add(item.Color.ToArgb());
+            hash.Add(item.SurfaceColor1.ToArgb());
+            hash.Add(item.SurfaceColor2.ToArgb());
+            hash.Add(item.RockTint.ToArgb());
             hash.Add(item.Type);
-            hash.Add(item.MarkerObjectKeywords);
-            hash.Add(item.Terrain);
+            foreach (var subItem in item.MarkerObjectKeywords)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.Terrain)
+            {
+                hash.Add(subItem);
+            }
             if (item.GroundLayerNormal is {} GroundLayerNormalitem)
             {
                 hash.Add(GroundLayerNormalitem);
             }
             if (item.BTPS is {} BTPSItem)
             {
-                hash.Add(BTPSItem);
+                hash.AddBytes(BTPSItem);
             }
-            hash.Add(item.DistantView);
+            hash.AddBytes(item.DistantView);
             if (item.GlobalLayerMaterial is {} GlobalLayerMaterialitem)
             {
                 hash.Add(GlobalLayerMaterialitem);
@@ -4388,6 +4432,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -4395,6 +4440,7 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.Name;
                 }
                 case RecordTypeInts.KSIZ:
@@ -4403,6 +4449,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)Biome_FieldIndex.Name)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Keywords");
                         item.Keywords = 
                             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                                 reader: frame,
@@ -4411,16 +4458,19 @@ namespace Mutagen.Bethesda.Starfield
                                 triggeringRecord: translationParams.ConvertToCustom(RecordTypes.KWDA),
                                 transl: FormLinkBinaryTranslation.Instance.Parse)
                             .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Biome_FieldIndex.Keywords, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Biome_FieldIndex.Type)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MarkerObjectKeywords");
                         item.MarkerObjectKeywords.SetTo(
                             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<BiomeMarkerType>.Instance.Parse(
                                 reader: frame,
                                 triggeringRecord: BiomeMarkerType_Registration.TriggerSpecs,
                                 translationParams: translationParams,
                                 transl: BiomeMarkerType.TryCreateFromBinary));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Biome_FieldIndex.MarkerObjectKeywords, nextRecordType);
                     }
                     else
@@ -4428,6 +4478,7 @@ namespace Mutagen.Bethesda.Starfield
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Keywords");
                                 item.Keywords = 
                                     Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                                         reader: frame,
@@ -4436,14 +4487,17 @@ namespace Mutagen.Bethesda.Starfield
                                         triggeringRecord: translationParams.ConvertToCustom(RecordTypes.KWDA),
                                         transl: FormLinkBinaryTranslation.Instance.Parse)
                                     .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Biome_FieldIndex.Keywords, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MarkerObjectKeywords");
                                 item.MarkerObjectKeywords.SetTo(
                                     Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<BiomeMarkerType>.Instance.Parse(
                                         reader: frame,
                                         triggeringRecord: BiomeMarkerType_Registration.TriggerSpecs,
                                         translationParams: translationParams,
                                         transl: BiomeMarkerType.TryCreateFromBinary));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Biome_FieldIndex.MarkerObjectKeywords, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -4452,30 +4506,36 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FilterString");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FilterString = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.FilterString;
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Flora");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flora = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IFloraGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IFloraGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.Flora;
                 }
                 case RecordTypeInts.RNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ResourceGeneration");
                     item.ResourceGeneration.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IResourceGenerationDataGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.RNAM),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.ResourceGeneration;
                 }
                 case RecordTypeInts.FNAM:
@@ -4483,135 +4543,173 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.GNAM:
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ProceduralObjectGeneration");
                     item.ProceduralObjectGeneration.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<BiomeProceduralObjectGeneration>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: BiomeProceduralObjectGeneration_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: BiomeProceduralObjectGeneration.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.ProceduralObjectGeneration;
                 }
                 case RecordTypeInts.ONAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ObjectSwaps");
                     item.ObjectSwaps.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IObjectSwapGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.ONAM),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.ObjectSwaps;
                 }
                 case RecordTypeInts.NAM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MaterialSwaps");
                     item.MaterialSwaps.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILayeredMaterialSwapGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.NAM1),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.MaterialSwaps;
                 }
                 case RecordTypeInts.ENAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Climate");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Climate.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.Climate;
                 }
                 case RecordTypeInts.MNAM:
                 case RecordTypeInts.INAM:
                 case RecordTypeInts.JNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Water");
                     item.Water = Mutagen.Bethesda.Starfield.BiomeWaterData.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.Water;
                 }
                 case RecordTypeInts.WNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlockDensityMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BlockDensityMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.BlockDensityMult;
                 }
                 case RecordTypeInts.YNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CellDensityMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CellDensityMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.CellDensityMult;
                 }
                 case RecordTypeInts.UNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScanWorldspaceMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ScanWorldspaceMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.ScanWorldspaceMult;
                 }
                 case RecordTypeInts.ZNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Child");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Child.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.Child;
                 }
                 case RecordTypeInts.BIAS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AmbienceSet");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AmbienceSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.AmbienceSet;
                 }
                 case RecordTypeInts.BIMT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MusicType");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MusicType.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.MusicType;
                 }
                 case RecordTypeInts.NAM0:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TimeOfDay");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TimeOfDay.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.TimeOfDay;
                 }
                 case RecordTypeInts.NNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PatternStyle");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.PatternStyle.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.PatternStyle;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Color");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Color = frame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.Color;
                 }
                 case RecordTypeInts.BMC1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SurfaceColor1");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SurfaceColor1 = frame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.SurfaceColor1;
                 }
                 case RecordTypeInts.BMC2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SurfaceColor2");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SurfaceColor2 = frame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.SurfaceColor2;
                 }
                 case RecordTypeInts.BMC3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RockTint");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RockTint = frame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.RockTint;
                 }
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Type = EnumBinaryTranslation<Biome.TypeEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.Type;
                 }
                 case RecordTypeInts.KNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MarkerObjectKeywords");
                     item.MarkerObjectKeywords.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<BiomeMarkerType>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: BiomeMarkerType_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: BiomeMarkerType.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.MarkerObjectKeywords;
                 }
                 case RecordTypeInts.LNAM:
@@ -4623,60 +4721,76 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.XX00:
                 case RecordTypeInts.YX00:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Terrain");
                     item.Terrain.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<BiomeTerrain>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: BiomeTerrain_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: BiomeTerrain.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.Terrain;
                 }
                 case RecordTypeInts.TX16:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GroundLayerNormal");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.GroundLayerNormal = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.GroundLayerNormal;
                 }
                 case RecordTypeInts.BTPS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BTPS");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BTPS = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.BTPS;
                 }
                 case RecordTypeInts.BDFS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DistantView");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DistantView = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.DistantView;
                 }
                 case RecordTypeInts.EFSD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GlobalLayerMaterial");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.GlobalLayerMaterial = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.GlobalLayerMaterial;
                 }
                 case RecordTypeInts.NAM2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlockDensityMultGlobal");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BlockDensityMultGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.BlockDensityMultGlobal;
                 }
                 case RecordTypeInts.NAM3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CellDensityMultGlobal");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CellDensityMultGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.CellDensityMultGlobal;
                 }
                 case RecordTypeInts.NAM4:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScanWorldspaceMultGlobal");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ScanWorldspaceMultGlobal.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.ScanWorldspaceMultGlobal;
                 }
                 default:

@@ -1148,8 +1148,17 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IBlueprintComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Items);
-            hash.Add(item.BODSRows);
+            if (item.Items is {} Itemsitem)
+            {
+                foreach (var subItem in Itemsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            foreach (var subItem in item.BODSRows)
+            {
+                hash.Add(subItem);
+            }
             if (item.BLUF is {} BLUFitem)
             {
                 hash.Add(BLUFitem);
@@ -1507,16 +1516,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.BUO4:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Items = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<BlueprintComponentItem>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: BlueprintComponentItem.TryCreateFromBinary)
                         .CastExtendedList<BlueprintComponentItem>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)BlueprintComponent_FieldIndex.Items;
                 }
                 case RecordTypeInts.BODM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "BODSRows");
                     item.BODSRows.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<BlueprintComponentBODSRow>.Instance.ParsePerItem(
                             reader: frame,
@@ -1525,18 +1537,23 @@ namespace Mutagen.Bethesda.Starfield
                             triggeringRecord: BlueprintComponentBODSRow_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: BlueprintComponentBODSRow.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)BlueprintComponent_FieldIndex.BODSRows;
                 }
                 case RecordTypeInts.BLUF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BLUF");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BLUF = frame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)BlueprintComponent_FieldIndex.BLUF;
                 }
                 case RecordTypeInts.BOID:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NextPartID");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.NextPartID = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)BlueprintComponent_FieldIndex.NextPartID;
                 }
                 default:

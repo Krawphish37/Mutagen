@@ -1066,12 +1066,16 @@ namespace Mutagen.Bethesda.Starfield
             IDialogResponseFlags item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
             item.Flags = frame.ReadInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ResetHours", true);
             item.ResetHours = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 integerType: FloatIntegerType.UShort,
                 multiplier: 24f,
                 divisor: 65535f);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

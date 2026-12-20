@@ -122,6 +122,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -138,6 +140,8 @@ namespace Mutagen.Bethesda.Skyrim
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags,
@@ -898,17 +902,19 @@ namespace Mutagen.Bethesda.Skyrim
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        SkyrimMajorRecordFlags = 6,
-        Parent = 7,
-        PreviousSibling = 8,
-        Conditions = 9,
-        Flags = 10,
-        QuestFlags = 11,
-        MaxConcurrentQuests = 12,
-        MaxNumQuestsToRun = 13,
-        Quests = 14,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        SkyrimMajorRecordFlags = 8,
+        Parent = 9,
+        PreviousSibling = 10,
+        Conditions = 11,
+        Flags = 12,
+        QuestFlags = 13,
+        MaxConcurrentQuests = 14,
+        MaxNumQuestsToRun = 15,
+        Quests = 16,
     }
     #endregion
 
@@ -921,7 +927,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 17;
 
         public static readonly Type MaskType = typeof(StoryManagerQuestNode.Mask<>);
 
@@ -1214,6 +1220,10 @@ namespace Mutagen.Bethesda.Skyrim
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case AStoryManagerNode_FieldIndex.EditorID:
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
+                case AStoryManagerNode_FieldIndex.UnknownSubrecords:
+                    return (StoryManagerQuestNode_FieldIndex)((int)index);
+                case AStoryManagerNode_FieldIndex.UnknownSubrecordsSource:
+                    return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case AStoryManagerNode_FieldIndex.FormVersion:
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case AStoryManagerNode_FieldIndex.Version2:
@@ -1243,6 +1253,10 @@ namespace Mutagen.Bethesda.Skyrim
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.EditorID:
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (StoryManagerQuestNode_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1265,6 +1279,10 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.VersionControl:
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (StoryManagerQuestNode_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (StoryManagerQuestNode_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1348,7 +1366,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(MaxNumQuestsToRunitem);
             }
-            hash.Add(item.Quests);
+            foreach (var subItem in item.Quests)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1869,25 +1890,33 @@ namespace Mutagen.Bethesda.Skyrim
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<AStoryManagerNode.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 2);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "QuestFlags");
                     item.QuestFlags = EnumBinaryTranslation<StoryManagerQuestNode.QuestFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 2);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)StoryManagerQuestNode_FieldIndex.QuestFlags;
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxConcurrentQuests");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MaxConcurrentQuests = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)StoryManagerQuestNode_FieldIndex.MaxConcurrentQuests;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxNumQuestsToRun");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MaxNumQuestsToRun = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)StoryManagerQuestNode_FieldIndex.MaxNumQuestsToRun;
                 }
                 case RecordTypeInts.NNAM:
@@ -1895,6 +1924,7 @@ namespace Mutagen.Bethesda.Skyrim
                 case RecordTypeInts.RNAM:
                 case RecordTypeInts.QNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Quests");
                     item.Quests.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<StoryManagerQuest>.Instance.ParsePerItem(
                             reader: frame,
@@ -1903,6 +1933,7 @@ namespace Mutagen.Bethesda.Skyrim
                             triggeringRecord: StoryManagerQuest_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: StoryManagerQuest.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)StoryManagerQuestNode_FieldIndex.Quests;
                 }
                 default:
@@ -1967,12 +1998,12 @@ namespace Mutagen.Bethesda.Skyrim
         private RangeInt32? _DNAMLocation;
         #region Flags
         private int _FlagsLocation => _DNAMLocation!.Value.Min;
-        private bool _Flags_IsSet => _DNAMLocation.HasValue;
+        private bool _Flags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FlagsLocation + 1 >= 2;
         public AStoryManagerNode.Flag Flags => _Flags_IsSet ? (AStoryManagerNode.Flag)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x2)) : default(AStoryManagerNode.Flag);
         #endregion
         #region QuestFlags
         private int _QuestFlagsLocation => _DNAMLocation!.Value.Min + 0x2;
-        private bool _QuestFlags_IsSet => _DNAMLocation.HasValue;
+        private bool _QuestFlags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _QuestFlagsLocation + 1 >= 2;
         public StoryManagerQuestNode.QuestFlag QuestFlags => _QuestFlags_IsSet ? (StoryManagerQuestNode.QuestFlag)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_QuestFlagsLocation, 0x2)) : default(StoryManagerQuestNode.QuestFlag);
         #endregion
         #region MaxConcurrentQuests

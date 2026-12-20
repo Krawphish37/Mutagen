@@ -814,7 +814,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             if (item.MOD2 is {} MOD2Item)
             {
-                hash.Add(MOD2Item);
+                hash.AddBytes(MOD2Item);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1076,8 +1076,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.MOD2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MOD2");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MOD2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CityMapsUsageComponent_FieldIndex.MOD2;
                 }
                 default:

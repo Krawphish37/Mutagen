@@ -1274,7 +1274,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Dataitem);
             }
-            hash.Add(item.Conditions);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1598,34 +1601,50 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Level");
                     item.Level = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
                     item.Unused = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Reference");
                     item.Reference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Count");
                     item.Count = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ChanceNone", true);
                     item.ChanceNone = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.ByteHundred);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused2");
                     item.Unused2 = dataFrame.ReadInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)LeveledBaseFormEntry_FieldIndex.Unused2;
                 }
                 case RecordTypeInts.COED:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
                     item.Data = Mutagen.Bethesda.Starfield.ExtraData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LeveledBaseFormEntry_FieldIndex.Data;
                 }
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Condition_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LeveledBaseFormEntry_FieldIndex.Conditions;
                 }
                 default:
@@ -1700,32 +1719,32 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _LVLOLocation;
         #region Level
         private int _LevelLocation => _LVLOLocation!.Value.Min;
-        private bool _Level_IsSet => _LVLOLocation.HasValue;
+        private bool _Level_IsSet => _LVLOLocation.HasValue && _LVLOLocation!.Value.Max - _LevelLocation + 1 >= 2;
         public Int16 Level => _Level_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_LevelLocation, 2)) : default(Int16);
         #endregion
         #region Unused
         private int _UnusedLocation => _LVLOLocation!.Value.Min + 0x2;
-        private bool _Unused_IsSet => _LVLOLocation.HasValue;
+        private bool _Unused_IsSet => _LVLOLocation.HasValue && _LVLOLocation!.Value.Max - _UnusedLocation + 1 >= 2;
         public Int16 Unused => _Unused_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_UnusedLocation, 2)) : default(Int16);
         #endregion
         #region Reference
         private int _ReferenceLocation => _LVLOLocation!.Value.Min + 0x4;
-        private bool _Reference_IsSet => _LVLOLocation.HasValue;
+        private bool _Reference_IsSet => _LVLOLocation.HasValue && _LVLOLocation!.Value.Max - _ReferenceLocation + 1 >= 4;
         public IFormLinkGetter<ILeveledBaseFormTargetGetter> Reference => _Reference_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ILeveledBaseFormTargetGetter>(_package, _recordData.Span.Slice(_ReferenceLocation, 0x4), isSet: _Reference_IsSet) : FormLink<ILeveledBaseFormTargetGetter>.Null;
         #endregion
         #region Count
         private int _CountLocation => _LVLOLocation!.Value.Min + 0x8;
-        private bool _Count_IsSet => _LVLOLocation.HasValue;
+        private bool _Count_IsSet => _LVLOLocation.HasValue && _LVLOLocation!.Value.Max - _CountLocation + 1 >= 2;
         public Int16 Count => _Count_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_CountLocation, 2)) : default(Int16);
         #endregion
         #region ChanceNone
         private int _ChanceNoneLocation => _LVLOLocation!.Value.Min + 0xA;
-        private bool _ChanceNone_IsSet => _LVLOLocation.HasValue;
+        private bool _ChanceNone_IsSet => _LVLOLocation.HasValue && _LVLOLocation!.Value.Max - _ChanceNoneLocation + 1 >= 1;
         public Percent ChanceNone => _ChanceNone_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ChanceNoneLocation, 1), FloatIntegerType.ByteHundred) : default(Percent);
         #endregion
         #region Unused2
         private int _Unused2Location => _LVLOLocation!.Value.Min + 0xB;
-        private bool _Unused2_IsSet => _LVLOLocation.HasValue;
+        private bool _Unused2_IsSet => _LVLOLocation.HasValue && _LVLOLocation!.Value.Max - _Unused2Location + 1 >= 1;
         public SByte Unused2 => _Unused2_IsSet ? (sbyte)_recordData.Slice(_Unused2Location, 1)[0] : default(SByte);
         #endregion
         #region Data

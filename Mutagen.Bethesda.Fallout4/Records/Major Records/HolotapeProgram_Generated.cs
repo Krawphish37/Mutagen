@@ -681,7 +681,7 @@ namespace Mutagen.Bethesda.Fallout4
             base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.File?.Relink(mapping);
+                obj.File = obj.File?.RelinkToNew(mapping);
             }
         }
         
@@ -1085,7 +1085,9 @@ namespace Mutagen.Bethesda.Fallout4
             MutagenFrame frame)
         {
             if (frame.Complete) return;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "File");
             item.File = AssetLinkBinaryTranslation.Instance.Parse<Fallout4ProgramAssetType>(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

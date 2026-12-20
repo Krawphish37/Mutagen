@@ -922,7 +922,13 @@ namespace Mutagen.Bethesda.Fallout3
         public virtual int GetHashCode(IRegionImpostersGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Imposters);
+            if (item.Imposters is {} Impostersitem)
+            {
+                foreach (var subItem in Impostersitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1214,12 +1220,14 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.RDID:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Imposters");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Imposters = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPlacedObjectGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IPlacedObjectGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)RegionImposters_FieldIndex.Imposters;
                 }
                 default:

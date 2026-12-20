@@ -360,6 +360,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -389,6 +391,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2469,30 +2473,32 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        Name = 8,
-        Data = 9,
-        Event = 10,
-        Location = 11,
-        QuestCompletionXp = 12,
-        TextDisplayGlobals = 13,
-        Filter = 14,
-        DialogConditions = 15,
-        UnusedConditions = 16,
-        Stages = 17,
-        Objectives = 18,
-        Aliases = 19,
-        Description = 20,
-        QuestGroup = 21,
-        SwfFile = 22,
-        Timestamp = 23,
-        Unknown = 24,
-        DialogBranches = 25,
-        DialogTopics = 26,
-        Scenes = 27,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        Name = 10,
+        Data = 11,
+        Event = 12,
+        Location = 13,
+        QuestCompletionXp = 14,
+        TextDisplayGlobals = 15,
+        Filter = 16,
+        DialogConditions = 17,
+        UnusedConditions = 18,
+        Stages = 19,
+        Objectives = 20,
+        Aliases = 21,
+        Description = 22,
+        QuestGroup = 23,
+        SwfFile = 24,
+        Timestamp = 25,
+        Unknown = 26,
+        DialogBranches = 27,
+        DialogTopics = 28,
+        Scenes = 29,
     }
     #endregion
 
@@ -2505,7 +2511,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 30;
 
         public static readonly Type MaskType = typeof(Quest.Mask<>);
 
@@ -2872,6 +2878,10 @@ namespace Mutagen.Bethesda.Fallout4
                     obj.Scenes.RemoveWhere(i => keys.Contains(i.FormKey));
                     break;
                 default:
+                    if (InterfaceEnumerationHelper.TryRemoveInterfaceRecordsFor(GameCategory.Fallout4, obj, keys, type))
+                    {
+                        break;
+                    }
                     if (throwIfUnknown)
                     {
                         throw new ArgumentException($"Unknown major record type: {type}");
@@ -2906,7 +2916,7 @@ namespace Mutagen.Bethesda.Fallout4
             base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.SwfFile?.Relink(mapping);
+                obj.SwfFile = obj.SwfFile?.RelinkToNew(mapping);
             }
         }
         
@@ -3280,6 +3290,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Quest_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (Quest_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Quest_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Quest_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Quest_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -3302,6 +3316,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Quest_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Quest_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Quest_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Quest_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -3454,16 +3472,40 @@ namespace Mutagen.Bethesda.Fallout4
             }
             hash.Add(item.Location);
             hash.Add(item.QuestCompletionXp);
-            hash.Add(item.TextDisplayGlobals);
+            foreach (var subItem in item.TextDisplayGlobals)
+            {
+                hash.Add(subItem);
+            }
             if (item.Filter is {} Filteritem)
             {
                 hash.Add(Filteritem);
             }
-            hash.Add(item.DialogConditions);
-            hash.Add(item.UnusedConditions);
-            hash.Add(item.Stages);
-            hash.Add(item.Objectives);
-            hash.Add(item.Aliases);
+            foreach (var subItem in item.DialogConditions)
+            {
+                hash.Add(subItem);
+            }
+            if (item.UnusedConditions is {} UnusedConditionsitem)
+            {
+                foreach (var subItem in UnusedConditionsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            foreach (var subItem in item.Stages)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.Objectives)
+            {
+                hash.Add(subItem);
+            }
+            if (item.Aliases is {} Aliasesitem)
+            {
+                foreach (var subItem in Aliasesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.Description is {} Descriptionitem)
             {
                 hash.Add(Descriptionitem);
@@ -3475,9 +3517,18 @@ namespace Mutagen.Bethesda.Fallout4
             }
             hash.Add(item.Timestamp);
             hash.Add(item.Unknown);
-            hash.Add(item.DialogBranches);
-            hash.Add(item.DialogTopics);
-            hash.Add(item.Scenes);
+            foreach (var subItem in item.DialogBranches)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.DialogTopics)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.Scenes)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -3807,13 +3858,13 @@ namespace Mutagen.Bethesda.Fallout4
                         var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
                         var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
-                        ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy();
+                        ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
                         parent.DialogTopics.Add(ret);
                         return ret;
                     },
                     duplicateInto: (m, r, e, f) =>
                     {
-                        var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                        var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
                         getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                         return dup;
                     });
@@ -3827,13 +3878,13 @@ namespace Mutagen.Bethesda.Fallout4
                         var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
                         var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
-                        ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy();
+                        ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
                         parent.DialogTopics.Add(ret);
                         return ret;
                     },
                     duplicateInto: (m, r, e, f) =>
                     {
-                        var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                        var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
                         getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                         return dup;
                     }))
@@ -3967,13 +4018,13 @@ namespace Mutagen.Bethesda.Fallout4
                                     var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
                                     var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
-                                    ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy();
+                                    ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
                                     parent.DialogTopics.Add(ret);
                                     return ret;
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                    var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
                                     getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                                     return dup;
                                 });
@@ -3990,13 +4041,13 @@ namespace Mutagen.Bethesda.Fallout4
                                 var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
                                 var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
-                                ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy();
+                                ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
                                 parent.DialogTopics.Add(ret);
                                 return ret;
                             },
                             duplicateInto: (m, r, e, f) =>
                             {
-                                var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
                                 getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                                 return dup;
                             }))
@@ -4022,13 +4073,13 @@ namespace Mutagen.Bethesda.Fallout4
                                     var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
                                     var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
-                                    ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy();
+                                    ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
                                     parent.DialogTopics.Add(ret);
                                     return ret;
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                    var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
                                     getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                                     return dup;
                                 });
@@ -4045,13 +4096,13 @@ namespace Mutagen.Bethesda.Fallout4
                                 var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
                                 var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
-                                ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy();
+                                ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
                                 parent.DialogTopics.Add(ret);
                                 return ret;
                             },
                             duplicateInto: (m, r, e, f) =>
                             {
-                                var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
                                 getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                                 return dup;
                             }))
@@ -4141,13 +4192,21 @@ namespace Mutagen.Bethesda.Fallout4
         }
         
         #region Duplicate
+        private static readonly Quest.TranslationMask DuplicateMask = new(defaultOn: true)
+        {
+            DialogBranches = false,
+            DialogTopics = false,
+            Scenes = false,
+        };
+        private static readonly TranslationCrystal DuplicateCrystal = DuplicateMask.GetCrystal();
+        
         public Quest Duplicate(
             IQuestGetter item,
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
             var newRec = new Quest(formKey, item.FormVersion);
-            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask);
+            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask ?? DuplicateCrystal);
             return newRec;
         }
         
@@ -4968,13 +5027,16 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Fallout4.QuestAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -4982,82 +5044,103 @@ namespace Mutagen.Bethesda.Fallout4
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Name;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
                     item.Data = Mutagen.Bethesda.Fallout4.QuestData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Data;
                 }
                 case RecordTypeInts.ENAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Event");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Event = RecordTypeBinaryTranslation.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Event;
                 }
                 case RecordTypeInts.LNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Location");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Location.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Location;
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QuestCompletionXp");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.QuestCompletionXp.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.QuestCompletionXp;
                 }
                 case RecordTypeInts.QTGL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "TextDisplayGlobals");
                     item.TextDisplayGlobals.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IGlobalGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.QTGL),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.TextDisplayGlobals;
                 }
                 case RecordTypeInts.FLTR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Filter");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Filter = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Filter;
                 }
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "DialogConditions");
                     QuestBinaryCreateTranslation.FillBinaryDialogConditionsCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.DialogConditions;
                 }
                 case RecordTypeInts.NEXT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "UnusedConditionsLogic");
                     return QuestBinaryCreateTranslation.FillBinaryUnusedConditionsLogicCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.INDX:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Stages");
                     item.Stages.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<QuestStage>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: QuestStage_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: QuestStage.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Stages;
                 }
                 case RecordTypeInts.QOBJ:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Objectives");
                     item.Objectives.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<QuestObjective>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: QuestObjective_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: QuestObjective.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Objectives;
                 }
                 case RecordTypeInts.ANAM:
@@ -5066,13 +5149,16 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.ALCS:
                 case RecordTypeInts.ALMI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "AliasParse");
                     return QuestBinaryCreateTranslation.FillBinaryAliasParseCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.NNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Description");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Description = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -5080,18 +5166,23 @@ namespace Mutagen.Bethesda.Fallout4
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Description;
                 }
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QuestGroup");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.QuestGroup.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.QuestGroup;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SwfFile");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SwfFile = AssetLinkBinaryTranslation.Instance.Parse<Fallout4InterfaceAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.SwfFile;
                 }
                 case RecordTypeInts.XXXX:

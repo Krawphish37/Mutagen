@@ -504,6 +504,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -561,6 +563,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2744,58 +2748,60 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        ObjectBounds = 8,
-        DirtinessScale = 9,
-        ObjectPaletteDefaults = 10,
-        XALG = 11,
-        Components = 12,
-        Name = 13,
-        Model = 14,
-        Destructible = 15,
-        Unused = 16,
-        Flags = 17,
-        Type = 18,
-        Gravity = 19,
-        Speed = 20,
-        Range = 21,
-        Light = 22,
-        MuzzleFlash = 23,
-        ExplosionAltTriggerProximity = 24,
-        ExplosionAltTriggerTimer = 25,
-        Explosion = 26,
-        MuzzleFlashDuration = 27,
-        FadeDuration = 28,
-        ImpactForce = 29,
-        DefaultWeaponSource = 30,
-        ConeSpread = 31,
-        CollisionRadius = 32,
-        Lifetime = 33,
-        RelaunchInterval = 34,
-        DecalData = 35,
-        CollisionLayer = 36,
-        TracerFrequency = 37,
-        UnknownPROD1 = 38,
-        UnknownPRODString1 = 39,
-        UnknownPROD2 = 40,
-        UnknownPROD3 = 41,
-        UnknownPROD4 = 42,
-        UnknownPRODString2 = 43,
-        UnknownPROD5 = 44,
-        UnknownPROD6 = 45,
-        UnknownPROD7 = 46,
-        UnknownPROD8 = 47,
-        MuzzleFlashModel = 48,
-        TextureFilesHashes = 49,
-        FLLD = 50,
-        ActiveSound = 51,
-        CountdownEndSound = 52,
-        DisableSound = 53,
-        SoundLevel = 54,
-        CurveTable = 55,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        ObjectBounds = 10,
+        DirtinessScale = 11,
+        ObjectPaletteDefaults = 12,
+        XALG = 13,
+        Components = 14,
+        Name = 15,
+        Model = 16,
+        Destructible = 17,
+        Unused = 18,
+        Flags = 19,
+        Type = 20,
+        Gravity = 21,
+        Speed = 22,
+        Range = 23,
+        Light = 24,
+        MuzzleFlash = 25,
+        ExplosionAltTriggerProximity = 26,
+        ExplosionAltTriggerTimer = 27,
+        Explosion = 28,
+        MuzzleFlashDuration = 29,
+        FadeDuration = 30,
+        ImpactForce = 31,
+        DefaultWeaponSource = 32,
+        ConeSpread = 33,
+        CollisionRadius = 34,
+        Lifetime = 35,
+        RelaunchInterval = 36,
+        DecalData = 37,
+        CollisionLayer = 38,
+        TracerFrequency = 39,
+        UnknownPROD1 = 40,
+        UnknownPRODString1 = 41,
+        UnknownPROD2 = 42,
+        UnknownPROD3 = 43,
+        UnknownPROD4 = 44,
+        UnknownPRODString2 = 45,
+        UnknownPROD5 = 46,
+        UnknownPROD6 = 47,
+        UnknownPROD7 = 48,
+        UnknownPROD8 = 49,
+        MuzzleFlashModel = 50,
+        TextureFilesHashes = 51,
+        FLLD = 52,
+        ActiveSound = 53,
+        CountdownEndSound = 54,
+        DisableSound = 55,
+        SoundLevel = 56,
+        CurveTable = 57,
     }
     #endregion
 
@@ -2808,7 +2814,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 49;
 
-        public const ushort FieldCount = 56;
+        public const ushort FieldCount = 58;
 
         public static readonly Type MaskType = typeof(Projectile.Mask<>);
 
@@ -3463,6 +3469,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (Projectile_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (Projectile_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Projectile_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Projectile_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Projectile_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3485,6 +3495,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Projectile_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Projectile_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Projectile_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Projectile_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -3769,7 +3783,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(XALGitem);
             }
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
@@ -3784,7 +3801,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (item.Unused is {} UnusedItem)
             {
-                hash.Add(UnusedItem);
+                hash.AddBytes(UnusedItem);
             }
             hash.Add(item.Flags);
             hash.Add(item.Type);
@@ -3820,11 +3837,11 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.MuzzleFlashModel);
             if (item.TextureFilesHashes is {} TextureFilesHashesItem)
             {
-                hash.Add(TextureFilesHashesItem);
+                hash.AddBytes(TextureFilesHashesItem);
             }
             if (item.FLLD is {} FLLDItem)
             {
-                hash.Add(FLLDItem);
+                hash.AddBytes(FLLDItem);
             }
             if (item.ActiveSound is {} ActiveSounditem)
             {
@@ -4928,47 +4945,60 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.VirtualMachineAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Starfield.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.ODTY:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirtinessScale", true);
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DirtinessScale = PercentBinaryTranslation.Parse(
                         reader: frame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.DirtinessScale;
                 }
                 case RecordTypeInts.OPDS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectPaletteDefaults");
                     item.ObjectPaletteDefaults = Mutagen.Bethesda.Starfield.ObjectPaletteDefaults.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.ObjectPaletteDefaults;
                 }
                 case RecordTypeInts.XALG:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XALG = frame.ReadUInt64();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.Components;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -4976,6 +5006,7 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.Name;
                 }
                 case RecordTypeInts.MODL:
@@ -4985,9 +5016,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MODC:
                 case RecordTypeInts.MODF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                     item.Model = Mutagen.Bethesda.Starfield.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.Model;
                 }
                 case RecordTypeInts.FLLD:
@@ -4995,15 +5028,19 @@ namespace Mutagen.Bethesda.Starfield
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)Projectile_FieldIndex.Name)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                         item.Model = Mutagen.Bethesda.Starfield.Model.CreateFromBinary(
                             frame: frame,
                             translationParams: translationParams.DoNotShortCircuit());
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Projectile_FieldIndex.Model, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Projectile_FieldIndex.TextureFilesHashes)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLLD");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.FLLD = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Projectile_FieldIndex.FLLD, nextRecordType);
                     }
                     else
@@ -5011,13 +5048,17 @@ namespace Mutagen.Bethesda.Starfield
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                                 item.Model = Mutagen.Bethesda.Starfield.Model.CreateFromBinary(
                                     frame: frame,
                                     translationParams: translationParams.DoNotShortCircuit());
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Projectile_FieldIndex.Model, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLLD");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.FLLD = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Projectile_FieldIndex.FLLD, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -5029,15 +5070,19 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DSDL:
                 case RecordTypeInts.DSTD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Destructible");
                     item.Destructible = Mutagen.Bethesda.Starfield.Destructible.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.Destructible;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.Unused;
                 }
                 case RecordTypeInts.PROD:
@@ -5045,122 +5090,198 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Projectile.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 2);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
                     item.Type = EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 2);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Gravity");
                     item.Gravity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Speed");
                     item.Speed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Range");
                     item.Range = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Light");
                     item.Light.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MuzzleFlash");
                     item.MuzzleFlash.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ExplosionAltTriggerProximity");
                     item.ExplosionAltTriggerProximity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ExplosionAltTriggerTimer");
                     item.ExplosionAltTriggerTimer = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Explosion");
                     item.Explosion.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MuzzleFlashDuration");
                     item.MuzzleFlashDuration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FadeDuration");
                     item.FadeDuration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImpactForce");
                     item.ImpactForce = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DefaultWeaponSource");
                     item.DefaultWeaponSource.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeSpread");
                     item.ConeSpread = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CollisionRadius");
                     item.CollisionRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Lifetime");
                     item.Lifetime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RelaunchInterval");
                     item.RelaunchInterval = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DecalData");
                     item.DecalData.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CollisionLayer");
                     item.CollisionLayer.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TracerFrequency");
                     item.TracerFrequency = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD1");
                     item.UnknownPROD1 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPRODString1");
                     item.UnknownPRODString1 = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
                         stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD2");
                     item.UnknownPROD2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD3");
                     item.UnknownPROD3 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD4");
                     item.UnknownPROD4 = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPRODString2");
                     item.UnknownPRODString2 = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
                         stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD5");
                     item.UnknownPROD5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD6");
                     item.UnknownPROD6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD7");
                     item.UnknownPROD7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD8");
                     item.UnknownPROD8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Projectile_FieldIndex.UnknownPROD8;
                 }
                 case RecordTypeInts.NAM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MuzzleFlashModel");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MuzzleFlashModel = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.MuzzleFlashModel;
                 }
                 case RecordTypeInts.NAM2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TextureFilesHashes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TextureFilesHashes = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.TextureFilesHashes;
                 }
                 case RecordTypeInts.PRAS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActiveSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.ActiveSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.ActiveSound;
                 }
                 case RecordTypeInts.PRCS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CountdownEndSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.CountdownEndSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.CountdownEndSound;
                 }
                 case RecordTypeInts.PRDS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisableSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.DisableSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.DisableSound;
                 }
                 case RecordTypeInts.VNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundLevel");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SoundLevel = EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.SoundLevel;
                 }
                 case RecordTypeInts.NAM3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CurveTable");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CurveTable.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.CurveTable;
                 }
                 case RecordTypeInts.XXXX:
@@ -5273,112 +5394,112 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _PRODLocation;
         #region Flags
         private int _FlagsLocation => _PRODLocation!.Value.Min;
-        private bool _Flags_IsSet => _PRODLocation.HasValue;
+        private bool _Flags_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _FlagsLocation + 1 >= 2;
         public Projectile.Flag Flags => _Flags_IsSet ? (Projectile.Flag)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x2)) : default(Projectile.Flag);
         #endregion
         #region Type
         private int _TypeLocation => _PRODLocation!.Value.Min + 0x2;
-        private bool _Type_IsSet => _PRODLocation.HasValue;
+        private bool _Type_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _TypeLocation + 1 >= 2;
         public Projectile.TypeEnum Type => _Type_IsSet ? (Projectile.TypeEnum)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x2)) : default(Projectile.TypeEnum);
         #endregion
         #region Gravity
         private int _GravityLocation => _PRODLocation!.Value.Min + 0x4;
-        private bool _Gravity_IsSet => _PRODLocation.HasValue;
+        private bool _Gravity_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _GravityLocation + 1 >= 4;
         public Single Gravity => _Gravity_IsSet ? _recordData.Slice(_GravityLocation, 4).Float() : default(Single);
         #endregion
         #region Speed
         private int _SpeedLocation => _PRODLocation!.Value.Min + 0x8;
-        private bool _Speed_IsSet => _PRODLocation.HasValue;
+        private bool _Speed_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _SpeedLocation + 1 >= 4;
         public Single Speed => _Speed_IsSet ? _recordData.Slice(_SpeedLocation, 4).Float() : default(Single);
         #endregion
         #region Range
         private int _RangeLocation => _PRODLocation!.Value.Min + 0xC;
-        private bool _Range_IsSet => _PRODLocation.HasValue;
+        private bool _Range_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _RangeLocation + 1 >= 4;
         public Single Range => _Range_IsSet ? _recordData.Slice(_RangeLocation, 4).Float() : default(Single);
         #endregion
         #region Light
         private int _LightLocation => _PRODLocation!.Value.Min + 0x10;
-        private bool _Light_IsSet => _PRODLocation.HasValue;
+        private bool _Light_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _LightLocation + 1 >= 4;
         public IFormLinkGetter<ILightGetter> Light => _Light_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ILightGetter>(_package, _recordData.Span.Slice(_LightLocation, 0x4), isSet: _Light_IsSet) : FormLink<ILightGetter>.Null;
         #endregion
         #region MuzzleFlash
         private int _MuzzleFlashLocation => _PRODLocation!.Value.Min + 0x14;
-        private bool _MuzzleFlash_IsSet => _PRODLocation.HasValue;
+        private bool _MuzzleFlash_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _MuzzleFlashLocation + 1 >= 4;
         public IFormLinkGetter<ILightGetter> MuzzleFlash => _MuzzleFlash_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ILightGetter>(_package, _recordData.Span.Slice(_MuzzleFlashLocation, 0x4), isSet: _MuzzleFlash_IsSet) : FormLink<ILightGetter>.Null;
         #endregion
         #region ExplosionAltTriggerProximity
         private int _ExplosionAltTriggerProximityLocation => _PRODLocation!.Value.Min + 0x18;
-        private bool _ExplosionAltTriggerProximity_IsSet => _PRODLocation.HasValue;
+        private bool _ExplosionAltTriggerProximity_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _ExplosionAltTriggerProximityLocation + 1 >= 4;
         public Single ExplosionAltTriggerProximity => _ExplosionAltTriggerProximity_IsSet ? _recordData.Slice(_ExplosionAltTriggerProximityLocation, 4).Float() : default(Single);
         #endregion
         #region ExplosionAltTriggerTimer
         private int _ExplosionAltTriggerTimerLocation => _PRODLocation!.Value.Min + 0x1C;
-        private bool _ExplosionAltTriggerTimer_IsSet => _PRODLocation.HasValue;
+        private bool _ExplosionAltTriggerTimer_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _ExplosionAltTriggerTimerLocation + 1 >= 4;
         public Single ExplosionAltTriggerTimer => _ExplosionAltTriggerTimer_IsSet ? _recordData.Slice(_ExplosionAltTriggerTimerLocation, 4).Float() : default(Single);
         #endregion
         #region Explosion
         private int _ExplosionLocation => _PRODLocation!.Value.Min + 0x20;
-        private bool _Explosion_IsSet => _PRODLocation.HasValue;
+        private bool _Explosion_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _ExplosionLocation + 1 >= 4;
         public IFormLinkGetter<IExplosionGetter> Explosion => _Explosion_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IExplosionGetter>(_package, _recordData.Span.Slice(_ExplosionLocation, 0x4), isSet: _Explosion_IsSet) : FormLink<IExplosionGetter>.Null;
         #endregion
         #region MuzzleFlashDuration
         private int _MuzzleFlashDurationLocation => _PRODLocation!.Value.Min + 0x24;
-        private bool _MuzzleFlashDuration_IsSet => _PRODLocation.HasValue;
+        private bool _MuzzleFlashDuration_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _MuzzleFlashDurationLocation + 1 >= 4;
         public Single MuzzleFlashDuration => _MuzzleFlashDuration_IsSet ? _recordData.Slice(_MuzzleFlashDurationLocation, 4).Float() : default(Single);
         #endregion
         #region FadeDuration
         private int _FadeDurationLocation => _PRODLocation!.Value.Min + 0x28;
-        private bool _FadeDuration_IsSet => _PRODLocation.HasValue;
+        private bool _FadeDuration_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _FadeDurationLocation + 1 >= 4;
         public Single FadeDuration => _FadeDuration_IsSet ? _recordData.Slice(_FadeDurationLocation, 4).Float() : default(Single);
         #endregion
         #region ImpactForce
         private int _ImpactForceLocation => _PRODLocation!.Value.Min + 0x2C;
-        private bool _ImpactForce_IsSet => _PRODLocation.HasValue;
+        private bool _ImpactForce_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _ImpactForceLocation + 1 >= 4;
         public Single ImpactForce => _ImpactForce_IsSet ? _recordData.Slice(_ImpactForceLocation, 4).Float() : default(Single);
         #endregion
         #region DefaultWeaponSource
         private int _DefaultWeaponSourceLocation => _PRODLocation!.Value.Min + 0x30;
-        private bool _DefaultWeaponSource_IsSet => _PRODLocation.HasValue;
+        private bool _DefaultWeaponSource_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _DefaultWeaponSourceLocation + 1 >= 4;
         public IFormLinkGetter<IWeaponGetter> DefaultWeaponSource => _DefaultWeaponSource_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IWeaponGetter>(_package, _recordData.Span.Slice(_DefaultWeaponSourceLocation, 0x4), isSet: _DefaultWeaponSource_IsSet) : FormLink<IWeaponGetter>.Null;
         #endregion
         #region ConeSpread
         private int _ConeSpreadLocation => _PRODLocation!.Value.Min + 0x34;
-        private bool _ConeSpread_IsSet => _PRODLocation.HasValue;
+        private bool _ConeSpread_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _ConeSpreadLocation + 1 >= 4;
         public Single ConeSpread => _ConeSpread_IsSet ? _recordData.Slice(_ConeSpreadLocation, 4).Float() : default(Single);
         #endregion
         #region CollisionRadius
         private int _CollisionRadiusLocation => _PRODLocation!.Value.Min + 0x38;
-        private bool _CollisionRadius_IsSet => _PRODLocation.HasValue;
+        private bool _CollisionRadius_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _CollisionRadiusLocation + 1 >= 4;
         public Single CollisionRadius => _CollisionRadius_IsSet ? _recordData.Slice(_CollisionRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region Lifetime
         private int _LifetimeLocation => _PRODLocation!.Value.Min + 0x3C;
-        private bool _Lifetime_IsSet => _PRODLocation.HasValue;
+        private bool _Lifetime_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _LifetimeLocation + 1 >= 4;
         public Single Lifetime => _Lifetime_IsSet ? _recordData.Slice(_LifetimeLocation, 4).Float() : default(Single);
         #endregion
         #region RelaunchInterval
         private int _RelaunchIntervalLocation => _PRODLocation!.Value.Min + 0x40;
-        private bool _RelaunchInterval_IsSet => _PRODLocation.HasValue;
+        private bool _RelaunchInterval_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _RelaunchIntervalLocation + 1 >= 4;
         public Single RelaunchInterval => _RelaunchInterval_IsSet ? _recordData.Slice(_RelaunchIntervalLocation, 4).Float() : default(Single);
         #endregion
         #region DecalData
         private int _DecalDataLocation => _PRODLocation!.Value.Min + 0x44;
-        private bool _DecalData_IsSet => _PRODLocation.HasValue;
+        private bool _DecalData_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _DecalDataLocation + 1 >= 4;
         public IFormLinkGetter<ITextureSetGetter> DecalData => _DecalData_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ITextureSetGetter>(_package, _recordData.Span.Slice(_DecalDataLocation, 0x4), isSet: _DecalData_IsSet) : FormLink<ITextureSetGetter>.Null;
         #endregion
         #region CollisionLayer
         private int _CollisionLayerLocation => _PRODLocation!.Value.Min + 0x48;
-        private bool _CollisionLayer_IsSet => _PRODLocation.HasValue;
+        private bool _CollisionLayer_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _CollisionLayerLocation + 1 >= 4;
         public IFormLinkGetter<ICollisionLayerGetter> CollisionLayer => _CollisionLayer_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ICollisionLayerGetter>(_package, _recordData.Span.Slice(_CollisionLayerLocation, 0x4), isSet: _CollisionLayer_IsSet) : FormLink<ICollisionLayerGetter>.Null;
         #endregion
         #region TracerFrequency
         private int _TracerFrequencyLocation => _PRODLocation!.Value.Min + 0x4C;
-        private bool _TracerFrequency_IsSet => _PRODLocation.HasValue;
+        private bool _TracerFrequency_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _TracerFrequencyLocation + 1 >= 1;
         public Byte TracerFrequency => _TracerFrequency_IsSet ? _recordData.Span[_TracerFrequencyLocation] : default(Byte);
         #endregion
         #region UnknownPROD1
         private int _UnknownPROD1Location => _PRODLocation!.Value.Min + 0x4D;
-        private bool _UnknownPROD1_IsSet => _PRODLocation.HasValue;
+        private bool _UnknownPROD1_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD1Location + 1 >= 4;
         public UInt32 UnknownPROD1 => _UnknownPROD1_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_UnknownPROD1Location, 4)) : default(UInt32);
         #endregion
         #region UnknownPRODString1
@@ -5389,17 +5510,17 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region UnknownPROD2
         private int _UnknownPROD2Location => UnknownPRODString1EndingPos;
-        private bool _UnknownPROD2_IsSet => _PRODLocation.HasValue;
+        private bool _UnknownPROD2_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD2Location + 1 >= 4;
         public Single UnknownPROD2 => _UnknownPROD2_IsSet ? _recordData.Slice(_UnknownPROD2Location, 4).Float() : default(Single);
         #endregion
         #region UnknownPROD3
         private int _UnknownPROD3Location => UnknownPRODString1EndingPos + 0x4;
-        private bool _UnknownPROD3_IsSet => _PRODLocation.HasValue;
+        private bool _UnknownPROD3_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD3Location + 1 >= 4;
         public UInt32 UnknownPROD3 => _UnknownPROD3_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_UnknownPROD3Location, 4)) : default(UInt32);
         #endregion
         #region UnknownPROD4
         private int _UnknownPROD4Location => UnknownPRODString1EndingPos + 0x8;
-        private bool _UnknownPROD4_IsSet => _PRODLocation.HasValue;
+        private bool _UnknownPROD4_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD4Location + 1 >= 1;
         public Byte UnknownPROD4 => _UnknownPROD4_IsSet ? _recordData.Span[_UnknownPROD4Location] : default(Byte);
         #endregion
         #region UnknownPRODString2
@@ -5410,22 +5531,22 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region UnknownPROD5
         private int _UnknownPROD5Location => UnknownPRODString2EndingPos;
-        private bool _UnknownPROD5_IsSet => _PRODLocation.HasValue;
+        private bool _UnknownPROD5_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD5Location + 1 >= 4;
         public Single UnknownPROD5 => _UnknownPROD5_IsSet ? _recordData.Slice(_UnknownPROD5Location, 4).Float() : default(Single);
         #endregion
         #region UnknownPROD6
         private int _UnknownPROD6Location => UnknownPRODString2EndingPos + 0x4;
-        private bool _UnknownPROD6_IsSet => _PRODLocation.HasValue;
+        private bool _UnknownPROD6_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD6Location + 1 >= 4;
         public Single UnknownPROD6 => _UnknownPROD6_IsSet ? _recordData.Slice(_UnknownPROD6Location, 4).Float() : default(Single);
         #endregion
         #region UnknownPROD7
         private int _UnknownPROD7Location => UnknownPRODString2EndingPos + 0x8;
-        private bool _UnknownPROD7_IsSet => _PRODLocation.HasValue;
+        private bool _UnknownPROD7_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD7Location + 1 >= 4;
         public Single UnknownPROD7 => _UnknownPROD7_IsSet ? _recordData.Slice(_UnknownPROD7Location, 4).Float() : default(Single);
         #endregion
         #region UnknownPROD8
         private int _UnknownPROD8Location => UnknownPRODString2EndingPos + 0xC;
-        private bool _UnknownPROD8_IsSet => _PRODLocation.HasValue;
+        private bool _UnknownPROD8_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD8Location + 1 >= 4;
         public Single UnknownPROD8 => _UnknownPROD8_IsSet ? _recordData.Slice(_UnknownPROD8Location, 4).Float() : default(Single);
         #endregion
         #region MuzzleFlashModel
@@ -5494,8 +5615,11 @@ namespace Mutagen.Bethesda.Starfield
                 offset: offset,
                 translationParams: translationParams,
                 fill: ret.FillRecordType);
-            ret.UnknownPRODString1EndingPos = ret._PRODLocation!.Value.Min + 0x51 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret._PRODLocation!.Value.Min + 0x51)) + 4;
-            ret.UnknownPRODString2EndingPos = ret.UnknownPRODString1EndingPos + 0x9 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownPRODString1EndingPos + 0x9)) + 4;
+            if (ret._PRODLocation.HasValue)
+            {
+                ret.UnknownPRODString1EndingPos = ret._PRODLocation!.Value.Min + 0x51 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret._PRODLocation!.Value.Min + 0x51)) + 4;
+                ret.UnknownPRODString2EndingPos = ret.UnknownPRODString1EndingPos + 0x9 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownPRODString1EndingPos + 0x9)) + 4;
+            }
             return ret;
         }
 

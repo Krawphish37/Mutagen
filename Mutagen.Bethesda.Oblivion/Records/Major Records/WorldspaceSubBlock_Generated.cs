@@ -1279,6 +1279,14 @@ namespace Mutagen.Bethesda.Oblivion
                         subItem.Remove(keys, type, throwIfUnknown: false);
                     }
                     break;
+                case "IPlace":
+                case "IPlaceGetter":
+                    obj.Items.RemoveWhere(i => keys.Contains(i.FormKey));
+                    foreach (var subItem in obj.Items)
+                    {
+                        subItem.Remove(keys, type, throwIfUnknown: false);
+                    }
+                    break;
                 case "IPlaced":
                 case "IPlacedGetter":
                     foreach (var subItem in obj.Items)
@@ -1332,6 +1340,10 @@ namespace Mutagen.Bethesda.Oblivion
                     }
                     break;
                 default:
+                    if (InterfaceEnumerationHelper.TryRemoveInterfaceRecordsFor(GameCategory.Oblivion, obj, keys, type))
+                    {
+                        break;
+                    }
                     if (throwIfUnknown)
                     {
                         throw new ArgumentException($"Unknown major record type: {type}");
@@ -1530,7 +1542,10 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.BlockNumberX);
             hash.Add(item.GroupType);
             hash.Add(item.LastModified);
-            hash.Add(item.Items);
+            foreach (var subItem in item.Items)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         

@@ -246,6 +246,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -268,6 +270,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1363,23 +1367,25 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        ObjectBounds = 7,
-        Name = 8,
-        Model = 9,
-        Script = 10,
-        Destructible = 11,
-        Description = 12,
-        LoopingSound = 13,
-        PasswordNote = 14,
-        BaseHackingDifficulty = 15,
-        Flags = 16,
-        ServerType = 17,
-        Unused = 18,
-        MenuItems = 19,
-        DNAMDataTypeState = 20,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        ObjectBounds = 9,
+        Name = 10,
+        Model = 11,
+        Script = 12,
+        Destructible = 13,
+        Description = 14,
+        LoopingSound = 15,
+        PasswordNote = 16,
+        BaseHackingDifficulty = 17,
+        Flags = 18,
+        ServerType = 19,
+        Unused = 20,
+        MenuItems = 21,
+        DNAMDataTypeState = 22,
     }
     #endregion
 
@@ -1392,7 +1398,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 14;
 
-        public const ushort FieldCount = 21;
+        public const ushort FieldCount = 23;
 
         public static readonly Type MaskType = typeof(Terminal.Mask<>);
 
@@ -1756,6 +1762,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Terminal_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (Terminal_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Terminal_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Terminal_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Terminal_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1778,6 +1788,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Terminal_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Terminal_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Terminal_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Terminal_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1912,7 +1926,10 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.Flags);
             hash.Add(item.ServerType);
             hash.Add(item.Unused);
-            hash.Add(item.MenuItems);
+            foreach (var subItem in item.MenuItems)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.DNAMDataTypeState);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -2561,16 +2578,20 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Fallout3.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Terminal_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Terminal_FieldIndex.Name;
                 }
                 case RecordTypeInts.MODL:
@@ -2579,44 +2600,56 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.MODS:
                 case RecordTypeInts.MODD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                     item.Model = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Terminal_FieldIndex.Model;
                 }
                 case RecordTypeInts.SCRI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Script");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Script.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Terminal_FieldIndex.Script;
                 }
                 case RecordTypeInts.DEST:
                 case RecordTypeInts.DSTD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Destructible");
                     item.Destructible = Mutagen.Bethesda.Fallout3.Destructible.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Terminal_FieldIndex.Destructible;
                 }
                 case RecordTypeInts.DESC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Description");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Description = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Terminal_FieldIndex.Description;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LoopingSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LoopingSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Terminal_FieldIndex.LoopingSound;
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PasswordNote");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.PasswordNote.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Terminal_FieldIndex.PasswordNote;
                 }
                 case RecordTypeInts.DNAM:
@@ -2624,36 +2657,46 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BaseHackingDifficulty");
                     item.BaseHackingDifficulty = EnumBinaryTranslation<Terminal.HackingDifficulty, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Terminal.TerminalFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ServerType");
                     item.ServerType = EnumBinaryTranslation<Terminal.TerminalServerType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= Terminal.DNAMDataType.Break0;
                         return (int)Terminal_FieldIndex.ServerType;
                     }
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
                     item.Unused = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Terminal_FieldIndex.Unused;
                 }
                 case RecordTypeInts.ITXT:
                 case RecordTypeInts.RNAM:
                 case RecordTypeInts.ANAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MenuItems");
                     item.MenuItems.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<TerminalMenuItem>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: TerminalMenuItem_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: TerminalMenuItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Terminal_FieldIndex.MenuItems;
                 }
                 default:
@@ -2750,22 +2793,22 @@ namespace Mutagen.Bethesda.Fallout3
         public Terminal.DNAMDataType DNAMDataTypeState { get; private set; }
         #region BaseHackingDifficulty
         private int _BaseHackingDifficultyLocation => _DNAMLocation!.Value.Min;
-        private bool _BaseHackingDifficulty_IsSet => _DNAMLocation.HasValue;
+        private bool _BaseHackingDifficulty_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _BaseHackingDifficultyLocation + 1 >= 1;
         public Terminal.HackingDifficulty BaseHackingDifficulty => _BaseHackingDifficulty_IsSet ? (Terminal.HackingDifficulty)_recordData.Span.Slice(_BaseHackingDifficultyLocation, 0x1)[0] : default(Terminal.HackingDifficulty);
         #endregion
         #region Flags
         private int _FlagsLocation => _DNAMLocation!.Value.Min + 0x1;
-        private bool _Flags_IsSet => _DNAMLocation.HasValue;
+        private bool _Flags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FlagsLocation + 1 >= 1;
         public Terminal.TerminalFlag Flags => _Flags_IsSet ? (Terminal.TerminalFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Terminal.TerminalFlag);
         #endregion
         #region ServerType
         private int _ServerTypeLocation => _DNAMLocation!.Value.Min + 0x2;
-        private bool _ServerType_IsSet => _DNAMLocation.HasValue;
+        private bool _ServerType_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ServerTypeLocation + 1 >= 1;
         public Terminal.TerminalServerType ServerType => _ServerType_IsSet ? (Terminal.TerminalServerType)_recordData.Span.Slice(_ServerTypeLocation, 0x1)[0] : default(Terminal.TerminalServerType);
         #endregion
         #region Unused
         private int _UnusedLocation => _DNAMLocation!.Value.Min + 0x3;
-        private bool _Unused_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Terminal.DNAMDataType.Break0);
+        private bool _Unused_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Terminal.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _UnusedLocation + 1 >= 1;
         public Byte Unused => _Unused_IsSet ? _recordData.Span[_UnusedLocation] : default(Byte);
         #endregion
         public IReadOnlyList<ITerminalMenuItemGetter> MenuItems { get; private set; } = [];

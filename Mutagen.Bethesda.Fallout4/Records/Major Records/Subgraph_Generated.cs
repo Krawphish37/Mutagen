@@ -1154,7 +1154,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.BehaviorGraph?.Relink(mapping);
+                obj.BehaviorGraph = obj.BehaviorGraph?.RelinkToNew(mapping);
             }
         }
         
@@ -1358,9 +1358,18 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 hash.Add(BehaviorGraphitem);
             }
-            hash.Add(item.ActorKeywords);
-            hash.Add(item.TargetKeywords);
-            hash.Add(item.AnimationPaths);
+            foreach (var subItem in item.ActorKeywords)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.TargetKeywords)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.AnimationPaths)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.Role);
             hash.Add(item.Perspective);
             return hash.ToHashCode();
@@ -1708,47 +1717,57 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.SGNM:
                 {
                     if (lastParsed.ShortCircuit((int)Subgraph_FieldIndex.Role, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BehaviorGraph");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BehaviorGraph = AssetLinkBinaryTranslation.Instance.Parse<Fallout4BehaviorAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Subgraph_FieldIndex.BehaviorGraph;
                 }
                 case RecordTypeInts.SAKD:
                 {
                     if (lastParsed.ShortCircuit((int)Subgraph_FieldIndex.Role, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ActorKeywords");
                     item.ActorKeywords.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.SAKD),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Subgraph_FieldIndex.ActorKeywords;
                 }
                 case RecordTypeInts.STKD:
                 {
                     if (lastParsed.ShortCircuit((int)Subgraph_FieldIndex.Role, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "TargetKeywords");
                     item.TargetKeywords.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.STKD),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Subgraph_FieldIndex.TargetKeywords;
                 }
                 case RecordTypeInts.SAPT:
                 {
                     if (lastParsed.ShortCircuit((int)Subgraph_FieldIndex.Role, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AnimationPaths");
                     item.AnimationPaths.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<String>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.SAPT),
                             transl: StringBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Subgraph_FieldIndex.AnimationPaths;
                 }
                 case RecordTypeInts.SRAF:
                 {
                     if (lastParsed.ShortCircuit((int)Subgraph_FieldIndex.Role, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Role");
                     SubgraphBinaryCreateTranslation.FillBinaryRoleCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Subgraph_FieldIndex.Role;
                 }
                 default:

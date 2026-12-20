@@ -402,6 +402,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -443,6 +445,8 @@ namespace Mutagen.Bethesda.Skyrim
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -2440,42 +2444,44 @@ namespace Mutagen.Bethesda.Skyrim
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        SkyrimMajorRecordFlags = 6,
-        LargeReferences = 7,
-        MaxHeight = 8,
-        Name = 9,
-        FixedDimensionsCenterCell = 10,
-        InteriorLighting = 11,
-        EncounterZone = 12,
-        Location = 13,
-        Parent = 14,
-        Climate = 15,
-        Water = 16,
-        LodWater = 17,
-        LodWaterHeight = 18,
-        LandDefaults = 19,
-        MapImage = 20,
-        CloudModel = 21,
-        MapData = 22,
-        WorldMapOffsetScale = 23,
-        WorldMapCellOffset = 24,
-        DistantLodMultiplier = 25,
-        Flags = 26,
-        ObjectBoundsMin = 27,
-        ObjectBoundsMax = 28,
-        Music = 29,
-        CanopyShadow = 30,
-        WaterNoiseTexture = 31,
-        HdLodDiffuseTexture = 32,
-        HdLodNormalTexture = 33,
-        WaterEnvironmentMap = 34,
-        OffsetData = 35,
-        TopCell = 36,
-        SubCellsTimestamp = 37,
-        SubCellsUnknown = 38,
-        SubCells = 39,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        SkyrimMajorRecordFlags = 8,
+        LargeReferences = 9,
+        MaxHeight = 10,
+        Name = 11,
+        FixedDimensionsCenterCell = 12,
+        InteriorLighting = 13,
+        EncounterZone = 14,
+        Location = 15,
+        Parent = 16,
+        Climate = 17,
+        Water = 18,
+        LodWater = 19,
+        LodWaterHeight = 20,
+        LandDefaults = 21,
+        MapImage = 22,
+        CloudModel = 23,
+        MapData = 24,
+        WorldMapOffsetScale = 25,
+        WorldMapCellOffset = 26,
+        DistantLodMultiplier = 27,
+        Flags = 28,
+        ObjectBoundsMin = 29,
+        ObjectBoundsMax = 30,
+        Music = 31,
+        CanopyShadow = 32,
+        WaterNoiseTexture = 33,
+        HdLodDiffuseTexture = 34,
+        HdLodNormalTexture = 35,
+        WaterEnvironmentMap = 36,
+        OffsetData = 37,
+        TopCell = 38,
+        SubCellsTimestamp = 39,
+        SubCellsUnknown = 40,
+        SubCells = 41,
     }
     #endregion
 
@@ -2488,7 +2494,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 33;
 
-        public const ushort FieldCount = 40;
+        public const ushort FieldCount = 42;
 
         public static readonly Type MaskType = typeof(Worldspace.Mask<>);
 
@@ -2812,7 +2818,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         if (obj.TopCell is {} APlacedTrapTopCellitem)
                         {
-                            APlacedTrapTopCellitem.Remove(keys, type, throwIfUnknown);
+                            APlacedTrapTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -2827,7 +2833,11 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(TopCellitem.FormKey))
+                            {
+                                obj.TopCell = null;
+                            }
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -2841,13 +2851,23 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         subItem.Remove(keys, type, throwIfUnknown: false);
                     }
+                    {
+                        if (obj.TopCell is {} TopCellitem)
+                        {
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(TopCellitem.FormKey))
+                            {
+                                obj.TopCell = null;
+                            }
+                        }
+                    }
                     break;
                 case "IKeywordLinkedReference":
                 case "IKeywordLinkedReferenceGetter":
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -2860,7 +2880,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -2873,7 +2893,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -2886,7 +2906,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -2901,7 +2921,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         if (obj.TopCell is {} LandscapeTopCellitem)
                         {
-                            LandscapeTopCellitem.Remove(keys, type, throwIfUnknown);
+                            LandscapeTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -2916,7 +2936,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         if (obj.TopCell is {} NavigationMeshTopCellitem)
                         {
-                            NavigationMeshTopCellitem.Remove(keys, type, throwIfUnknown);
+                            NavigationMeshTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -2931,7 +2951,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         if (obj.TopCell is {} PlacedNpcTopCellitem)
                         {
-                            PlacedNpcTopCellitem.Remove(keys, type, throwIfUnknown);
+                            PlacedNpcTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -2946,7 +2966,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         if (obj.TopCell is {} PlacedObjectTopCellitem)
                         {
-                            PlacedObjectTopCellitem.Remove(keys, type, throwIfUnknown);
+                            PlacedObjectTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -2967,6 +2987,10 @@ namespace Mutagen.Bethesda.Skyrim
                 case "IWorldspaceGridReference":
                     break;
                 default:
+                    if (InterfaceEnumerationHelper.TryRemoveInterfaceRecordsFor(GameCategory.Skyrim, obj, keys, type))
+                    {
+                        break;
+                    }
                     if (throwIfUnknown)
                     {
                         throw new ArgumentException($"Unknown major record type: {type}");
@@ -3041,12 +3065,12 @@ namespace Mutagen.Bethesda.Skyrim
             obj.SubCells.ForEach(x => x.RemapAssetLinks(mapping, queryCategories, linkCache));
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.MapImage?.Relink(mapping);
-                obj.CanopyShadow?.Relink(mapping);
-                obj.WaterNoiseTexture?.Relink(mapping);
-                obj.HdLodDiffuseTexture?.Relink(mapping);
-                obj.HdLodNormalTexture?.Relink(mapping);
-                obj.WaterEnvironmentMap?.Relink(mapping);
+                obj.MapImage = obj.MapImage?.RelinkToNew(mapping);
+                obj.CanopyShadow = obj.CanopyShadow?.RelinkToNew(mapping);
+                obj.WaterNoiseTexture = obj.WaterNoiseTexture?.RelinkToNew(mapping);
+                obj.HdLodDiffuseTexture = obj.HdLodDiffuseTexture?.RelinkToNew(mapping);
+                obj.HdLodNormalTexture = obj.HdLodNormalTexture?.RelinkToNew(mapping);
+                obj.WaterEnvironmentMap = obj.WaterEnvironmentMap?.RelinkToNew(mapping);
             }
             obj.CloudModel?.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.TopCell?.RemapAssetLinks(mapping, queryCategories, linkCache);
@@ -3066,9 +3090,11 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams,
                 fillStructs: WorldspaceBinaryCreateTranslation.FillBinaryStructs,
                 fillTyped: WorldspaceBinaryCreateTranslation.FillBinaryRecordTypes);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "CustomBinaryEnd");
             WorldspaceBinaryCreateTranslation.CustomBinaryEndImportPublic(
                 frame: frame,
                 obj: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         
         public override void CopyInFromBinary(
@@ -3415,6 +3441,10 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Worldspace_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.EditorID:
                     return (Worldspace_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Worldspace_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Worldspace_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Worldspace_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -3437,6 +3467,10 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Worldspace_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Worldspace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Worldspace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Worldspace_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -3635,7 +3669,10 @@ namespace Mutagen.Bethesda.Skyrim
         public virtual int GetHashCode(IWorldspaceGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.LargeReferences);
+            foreach (var subItem in item.LargeReferences)
+            {
+                hash.Add(subItem);
+            }
             if (item.MaxHeight is {} MaxHeightitem)
             {
                 hash.Add(MaxHeightitem);
@@ -3710,7 +3747,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if (item.OffsetData is {} OffsetDataItem)
             {
-                hash.Add(OffsetDataItem);
+                hash.AddBytes(OffsetDataItem);
             }
             if (item.TopCell is {} TopCellitem)
             {
@@ -3718,7 +3755,10 @@ namespace Mutagen.Bethesda.Skyrim
             }
             hash.Add(item.SubCellsTimestamp);
             hash.Add(item.SubCellsUnknown);
-            hash.Add(item.SubCells);
+            foreach (var subItem in item.SubCells)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -3884,6 +3924,14 @@ namespace Mutagen.Bethesda.Skyrim
                 case "IAPlacedTrapGetter":
                 case "IAPlacedTrap":
                 case "IAPlacedTrapInternal":
+                case "PlacedArrow":
+                case "PlacedBeam":
+                case "PlacedFlame":
+                case "PlacedCone":
+                case "PlacedBarrier":
+                case "PlacedTrap":
+                case "PlacedHazard":
+                case "PlacedMissile":
                     {
                         if (obj.TopCell is {} APlacedTrapTopCellitem)
                         {
@@ -4167,6 +4215,14 @@ namespace Mutagen.Bethesda.Skyrim
                 case "IAPlacedTrapGetter":
                 case "IAPlacedTrap":
                 case "IAPlacedTrapInternal":
+                case "PlacedArrow":
+                case "PlacedBeam":
+                case "PlacedFlame":
+                case "PlacedCone":
+                case "PlacedBarrier":
+                case "PlacedTrap":
+                case "PlacedHazard":
+                case "PlacedMissile":
                     {
                         if (obj.TopCell is {} WorldspaceTopCellitem)
                         {
@@ -4559,13 +4615,20 @@ namespace Mutagen.Bethesda.Skyrim
         }
         
         #region Duplicate
+        private static readonly Worldspace.TranslationMask DuplicateMask = new(defaultOn: true)
+        {
+            TopCell = false,
+            SubCells = false,
+        };
+        private static readonly TranslationCrystal DuplicateCrystal = DuplicateMask.GetCrystal();
+        
         public Worldspace Duplicate(
             IWorldspaceGetter item,
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
             var newRec = new Worldspace(formKey, item.FormVersion);
-            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask);
+            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask ?? DuplicateCrystal);
             return newRec;
         }
         
@@ -5414,23 +5477,28 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.RNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LargeReferences");
                     item.LargeReferences.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<WorldspaceGridReference>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: WorldspaceGridReference_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: WorldspaceGridReference.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.LargeReferences;
                 }
                 case RecordTypeInts.MHDT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxHeight");
                     item.MaxHeight = Mutagen.Bethesda.Skyrim.WorldspaceMaxHeight.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.MaxHeight;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -5438,84 +5506,111 @@ namespace Mutagen.Bethesda.Skyrim
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Name;
                 }
                 case RecordTypeInts.WCTR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FixedDimensionsCenterCell");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FixedDimensionsCenterCell = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.FixedDimensionsCenterCell;
                 }
                 case RecordTypeInts.LTMP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "InteriorLighting");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.InteriorLighting.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.InteriorLighting;
                 }
                 case RecordTypeInts.XEZN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EncounterZone");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EncounterZone.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.EncounterZone;
                 }
                 case RecordTypeInts.XLCN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Location");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Location.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Location;
                 }
                 case RecordTypeInts.WNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Parent");
                     item.Parent = Mutagen.Bethesda.Skyrim.WorldspaceParent.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Parent;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Climate");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Climate.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Climate;
                 }
                 case RecordTypeInts.NAM2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Water");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Water.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Water;
                 }
                 case RecordTypeInts.NAM3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LodWater");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LodWater.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.LodWater;
                 }
                 case RecordTypeInts.NAM4:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LodWaterHeight");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LodWaterHeight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.LodWaterHeight;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LandDefaults");
                     item.LandDefaults = Mutagen.Bethesda.Skyrim.WorldspaceLandDefaults.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.LandDefaults;
                 }
                 case RecordTypeInts.ICON:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MapImage");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MapImage = AssetLinkBinaryTranslation.Instance.Parse<SkyrimTextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.MapImage;
                 }
                 case RecordTypeInts.MODL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CloudModel");
                     item.CloudModel = Mutagen.Bethesda.Skyrim.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.CloudModel;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MapData");
                     item.MapData = Mutagen.Bethesda.Skyrim.WorldspaceMap.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.MapData;
                 }
                 case RecordTypeInts.ONAM:
@@ -5523,83 +5618,109 @@ namespace Mutagen.Bethesda.Skyrim
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WorldMapOffsetScale");
                     item.WorldMapOffsetScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WorldMapCellOffset");
                     item.WorldMapCellOffset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Worldspace_FieldIndex.WorldMapCellOffset;
                 }
                 case RecordTypeInts.NAMA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DistantLodMultiplier");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DistantLodMultiplier = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.DistantLodMultiplier;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<Worldspace.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Flags;
                 }
                 case RecordTypeInts.NAM0:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "ObjectBoundsMin");
                     WorldspaceBinaryCreateTranslation.FillBinaryObjectBoundsMinCustom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Worldspace_FieldIndex.ObjectBoundsMin;
                 }
                 case RecordTypeInts.NAM9:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "ObjectBoundsMax");
                     WorldspaceBinaryCreateTranslation.FillBinaryObjectBoundsMaxCustom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Worldspace_FieldIndex.ObjectBoundsMax;
                 }
                 case RecordTypeInts.ZNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Music");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Music.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Music;
                 }
                 case RecordTypeInts.NNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CanopyShadow");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CanopyShadow = AssetLinkBinaryTranslation.Instance.Parse<SkyrimTextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.CanopyShadow;
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WaterNoiseTexture");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WaterNoiseTexture = AssetLinkBinaryTranslation.Instance.Parse<SkyrimTextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.WaterNoiseTexture;
                 }
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HdLodDiffuseTexture");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdLodDiffuseTexture = AssetLinkBinaryTranslation.Instance.Parse<SkyrimTextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.HdLodDiffuseTexture;
                 }
                 case RecordTypeInts.UNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HdLodNormalTexture");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HdLodNormalTexture = AssetLinkBinaryTranslation.Instance.Parse<SkyrimTextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.HdLodNormalTexture;
                 }
                 case RecordTypeInts.XWEM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WaterEnvironmentMap");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WaterEnvironmentMap = AssetLinkBinaryTranslation.Instance.Parse<SkyrimTextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.WaterEnvironmentMap;
                 }
                 case RecordTypeInts.OFST:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OffsetData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.OffsetData = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.OffsetData;
                 }
                 case RecordTypeInts.XXXX:
@@ -5760,12 +5881,12 @@ namespace Mutagen.Bethesda.Skyrim
         private RangeInt32? _ONAMLocation;
         #region WorldMapOffsetScale
         private int _WorldMapOffsetScaleLocation => _ONAMLocation!.Value.Min;
-        private bool _WorldMapOffsetScale_IsSet => _ONAMLocation.HasValue;
+        private bool _WorldMapOffsetScale_IsSet => _ONAMLocation.HasValue && _ONAMLocation!.Value.Max - _WorldMapOffsetScaleLocation + 1 >= 4;
         public Single WorldMapOffsetScale => _WorldMapOffsetScale_IsSet ? _recordData.Slice(_WorldMapOffsetScaleLocation, 4).Float() : default(Single);
         #endregion
         #region WorldMapCellOffset
         private int _WorldMapCellOffsetLocation => _ONAMLocation!.Value.Min + 0x4;
-        private bool _WorldMapCellOffset_IsSet => _ONAMLocation.HasValue;
+        private bool _WorldMapCellOffset_IsSet => _ONAMLocation.HasValue && _ONAMLocation!.Value.Max - _WorldMapCellOffsetLocation + 1 >= 12;
         public P3Float WorldMapCellOffset => _WorldMapCellOffset_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_WorldMapCellOffsetLocation, 12)) : default(P3Float);
         #endregion
         #region DistantLodMultiplier

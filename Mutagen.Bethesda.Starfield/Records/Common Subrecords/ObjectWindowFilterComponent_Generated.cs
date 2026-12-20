@@ -871,7 +871,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             if (item.INTV is {} INTVItem)
             {
-                hash.Add(INTVItem);
+                hash.AddBytes(INTVItem);
             }
             if (item.FLTR is {} FLTRitem)
             {
@@ -1146,17 +1146,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.INTV:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "INTV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.INTV = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ObjectWindowFilterComponent_FieldIndex.INTV;
                 }
                 case RecordTypeInts.FLTR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLTR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FLTR = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ObjectWindowFilterComponent_FieldIndex.FLTR;
                 }
                 default:

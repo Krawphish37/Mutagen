@@ -178,6 +178,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -201,6 +203,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1259,24 +1263,26 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        Version = 7,
-        DynamicBoneCount = 8,
-        Unused = 9,
-        FeedbackEnabled = 10,
-        FootIkEnabled = 11,
-        LookIkEnabled = 12,
-        GrabIkEnabled = 13,
-        PoseMatchingEnabled = 14,
-        Unused2 = 15,
-        ActorBase = 16,
-        BodyPartData = 17,
-        FeedbackData = 18,
-        FeedbackDynamicBones = 19,
-        PoseMatchingData = 20,
-        DeathPose = 21,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        Version = 9,
+        DynamicBoneCount = 10,
+        Unused = 11,
+        FeedbackEnabled = 12,
+        FootIkEnabled = 13,
+        LookIkEnabled = 14,
+        GrabIkEnabled = 15,
+        PoseMatchingEnabled = 16,
+        Unused2 = 17,
+        ActorBase = 18,
+        BodyPartData = 19,
+        FeedbackData = 20,
+        FeedbackDynamicBones = 21,
+        PoseMatchingData = 22,
+        DeathPose = 23,
     }
     #endregion
 
@@ -1289,7 +1295,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 15;
 
-        public const ushort FieldCount = 22;
+        public const ushort FieldCount = 24;
 
         public static readonly Type MaskType = typeof(Ragdoll.Mask<>);
 
@@ -1628,6 +1634,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Ragdoll_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (Ragdoll_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Ragdoll_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Ragdoll_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Ragdoll_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1650,6 +1660,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Ragdoll_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Ragdoll_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Ragdoll_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Ragdoll_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1772,7 +1786,13 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.ActorBase);
             hash.Add(item.BodyPartData);
             hash.Add(item.FeedbackData);
-            hash.Add(item.FeedbackDynamicBones);
+            if (item.FeedbackDynamicBones is {} FeedbackDynamicBonesitem)
+            {
+                foreach (var subItem in FeedbackDynamicBonesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.PoseMatchingData);
             if (item.DeathPose is {} DeathPoseitem)
             {
@@ -2328,8 +2348,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.NVER:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Version");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Version = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Ragdoll_FieldIndex.Version;
                 }
                 case RecordTypeInts.DATA:
@@ -2337,62 +2359,90 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DynamicBoneCount");
                     item.DynamicBoneCount = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
                     item.Unused = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FeedbackEnabled");
                     item.FeedbackEnabled = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FootIkEnabled");
                     item.FootIkEnabled = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LookIkEnabled");
                     item.LookIkEnabled = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "GrabIkEnabled");
                     item.GrabIkEnabled = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PoseMatchingEnabled");
                     item.PoseMatchingEnabled = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused2");
                     item.Unused2 = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Ragdoll_FieldIndex.Unused2;
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActorBase");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ActorBase.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Ragdoll_FieldIndex.ActorBase;
                 }
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BodyPartData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BodyPartData.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Ragdoll_FieldIndex.BodyPartData;
                 }
                 case RecordTypeInts.RAFD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FeedbackData");
                     item.FeedbackData = Mutagen.Bethesda.Fallout3.RagdollFeedbackData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Ragdoll_FieldIndex.FeedbackData;
                 }
                 case RecordTypeInts.RAFB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "FeedbackDynamicBones");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FeedbackDynamicBones = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UInt16>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         .CastExtendedList<UInt16>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Ragdoll_FieldIndex.FeedbackDynamicBones;
                 }
                 case RecordTypeInts.RAPS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PoseMatchingData");
                     item.PoseMatchingData = Mutagen.Bethesda.Fallout3.RagdollPoseMatchingData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Ragdoll_FieldIndex.PoseMatchingData;
                 }
                 case RecordTypeInts.ANAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DeathPose");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DeathPose = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Ragdoll_FieldIndex.DeathPose;
                 }
                 default:
@@ -2461,42 +2511,42 @@ namespace Mutagen.Bethesda.Fallout3
         private RangeInt32? _DATALocation;
         #region DynamicBoneCount
         private int _DynamicBoneCountLocation => _DATALocation!.Value.Min;
-        private bool _DynamicBoneCount_IsSet => _DATALocation.HasValue;
+        private bool _DynamicBoneCount_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DynamicBoneCountLocation + 1 >= 4;
         public UInt32 DynamicBoneCount => _DynamicBoneCount_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_DynamicBoneCountLocation, 4)) : default(UInt32);
         #endregion
         #region Unused
         private int _UnusedLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _Unused_IsSet => _DATALocation.HasValue;
+        private bool _Unused_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnusedLocation + 1 >= 4;
         public UInt32 Unused => _Unused_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_UnusedLocation, 4)) : default(UInt32);
         #endregion
         #region FeedbackEnabled
         private int _FeedbackEnabledLocation => _DATALocation!.Value.Min + 0x8;
-        private bool _FeedbackEnabled_IsSet => _DATALocation.HasValue;
+        private bool _FeedbackEnabled_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FeedbackEnabledLocation + 1 >= 1;
         public Boolean FeedbackEnabled => _FeedbackEnabled_IsSet ? _recordData.Slice(_FeedbackEnabledLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region FootIkEnabled
         private int _FootIkEnabledLocation => _DATALocation!.Value.Min + 0x9;
-        private bool _FootIkEnabled_IsSet => _DATALocation.HasValue;
+        private bool _FootIkEnabled_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FootIkEnabledLocation + 1 >= 1;
         public Boolean FootIkEnabled => _FootIkEnabled_IsSet ? _recordData.Slice(_FootIkEnabledLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region LookIkEnabled
         private int _LookIkEnabledLocation => _DATALocation!.Value.Min + 0xA;
-        private bool _LookIkEnabled_IsSet => _DATALocation.HasValue;
+        private bool _LookIkEnabled_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _LookIkEnabledLocation + 1 >= 1;
         public Boolean LookIkEnabled => _LookIkEnabled_IsSet ? _recordData.Slice(_LookIkEnabledLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region GrabIkEnabled
         private int _GrabIkEnabledLocation => _DATALocation!.Value.Min + 0xB;
-        private bool _GrabIkEnabled_IsSet => _DATALocation.HasValue;
+        private bool _GrabIkEnabled_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _GrabIkEnabledLocation + 1 >= 1;
         public Boolean GrabIkEnabled => _GrabIkEnabled_IsSet ? _recordData.Slice(_GrabIkEnabledLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region PoseMatchingEnabled
         private int _PoseMatchingEnabledLocation => _DATALocation!.Value.Min + 0xC;
-        private bool _PoseMatchingEnabled_IsSet => _DATALocation.HasValue;
+        private bool _PoseMatchingEnabled_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _PoseMatchingEnabledLocation + 1 >= 1;
         public Boolean PoseMatchingEnabled => _PoseMatchingEnabled_IsSet ? _recordData.Slice(_PoseMatchingEnabledLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region Unused2
         private int _Unused2Location => _DATALocation!.Value.Min + 0xD;
-        private bool _Unused2_IsSet => _DATALocation.HasValue;
+        private bool _Unused2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unused2Location + 1 >= 1;
         public Byte Unused2 => _Unused2_IsSet ? _recordData.Span[_Unused2Location] : default(Byte);
         #endregion
         #region ActorBase

@@ -889,7 +889,10 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(IScriptEntryStructsGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Members);
+            foreach (var subItem in item.Members)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1118,11 +1121,13 @@ namespace Mutagen.Bethesda.Fallout4
             IScriptEntryStructs item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Members");
             item.Members.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ScriptProperty>.Instance.Parse(
-                    amount: checked((int)frame.ReadUInt32()),
+                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                     reader: frame,
                     transl: ScriptProperty.TryCreateFromBinary));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

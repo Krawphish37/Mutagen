@@ -119,6 +119,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -130,6 +132,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -829,12 +833,14 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        SlotParents = 7,
-        Flag = 8,
-        ConditionActorValue = 9,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        SlotParents = 9,
+        Flag = 10,
+        ConditionActorValue = 11,
     }
     #endregion
 
@@ -847,7 +853,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 10;
+        public const ushort FieldCount = 12;
 
         public static readonly Type MaskType = typeof(EquipType.Mask<>);
 
@@ -1109,6 +1115,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (EquipType_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (EquipType_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (EquipType_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (EquipType_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (EquipType_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1131,6 +1141,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (EquipType_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (EquipType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (EquipType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (EquipType_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1185,7 +1199,13 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(IEquipTypeGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.SlotParents);
+            if (item.SlotParents is {} SlotParentsitem)
+            {
+                foreach (var subItem in SlotParentsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.Flag is {} Flagitem)
             {
                 hash.Add(Flagitem);
@@ -1640,29 +1660,35 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SlotParents");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SlotParents = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IEquipTypeGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IEquipTypeGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)EquipType_FieldIndex.SlotParents;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flag");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flag = EnumBinaryTranslation<EquipType.Flags, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)EquipType_FieldIndex.Flag;
                 }
                 case RecordTypeInts.ANAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ConditionActorValue", true);
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ConditionActorValue.SetTo(
                         FormLinkBinaryTranslation.Instance.Parse(
                             reader: frame,
                             maxIsNone: true));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)EquipType_FieldIndex.ConditionActorValue;
                 }
                 default:

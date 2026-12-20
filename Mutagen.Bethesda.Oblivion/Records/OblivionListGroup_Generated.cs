@@ -872,7 +872,6 @@ namespace Mutagen.Bethesda.Oblivion
                 case "OblivionMajorRecord":
                 case "IMajorRecordGetter":
                 case "IOblivionMajorRecordGetter":
-                    if (!OblivionListGroup_Registration.SetterType.IsAssignableFrom(obj.GetType())) return;
                     this.Remove(obj, keys);
                     break;
                 default:
@@ -1050,7 +1049,10 @@ namespace Mutagen.Bethesda.Oblivion
             var hash = new HashCode();
             hash.Add(item.Type);
             hash.Add(item.LastModified);
-            hash.Add(item.Records);
+            foreach (var subItem in item.Records)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         

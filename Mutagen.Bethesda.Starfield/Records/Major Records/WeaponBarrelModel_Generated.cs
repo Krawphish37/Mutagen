@@ -102,6 +102,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -114,6 +116,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -772,13 +776,15 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        AllowCoverState = 7,
-        CoverDetectionDistance = 8,
-        EnterCoverAnimationTimeSeconds = 9,
-        HipfireDuringCoverAnimationTimeSeconds = 10,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        AllowCoverState = 9,
+        CoverDetectionDistance = 10,
+        EnterCoverAnimationTimeSeconds = 11,
+        HipfireDuringCoverAnimationTimeSeconds = 12,
     }
     #endregion
 
@@ -791,7 +797,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 11;
+        public const ushort FieldCount = 13;
 
         public static readonly Type MaskType = typeof(WeaponBarrelModel.Mask<>);
 
@@ -1040,6 +1046,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (WeaponBarrelModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (WeaponBarrelModel_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (WeaponBarrelModel_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (WeaponBarrelModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (WeaponBarrelModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1062,6 +1072,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (WeaponBarrelModel_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (WeaponBarrelModel_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (WeaponBarrelModel_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (WeaponBarrelModel_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1540,13 +1554,21 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AllowCoverState");
                     item.AllowCoverState = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CoverDetectionDistance");
                     item.CoverDetectionDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EnterCoverAnimationTimeSeconds");
                     item.EnterCoverAnimationTimeSeconds = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HipfireDuringCoverAnimationTimeSeconds");
                     item.HipfireDuringCoverAnimationTimeSeconds = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)WeaponBarrelModel_FieldIndex.HipfireDuringCoverAnimationTimeSeconds;
                 }
                 default:
@@ -1610,22 +1632,22 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _ZNAMLocation;
         #region AllowCoverState
         private int _AllowCoverStateLocation => _ZNAMLocation!.Value.Min;
-        private bool _AllowCoverState_IsSet => _ZNAMLocation.HasValue;
+        private bool _AllowCoverState_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _AllowCoverStateLocation + 1 >= 1;
         public Boolean AllowCoverState => _AllowCoverState_IsSet ? _recordData.Slice(_AllowCoverStateLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region CoverDetectionDistance
         private int _CoverDetectionDistanceLocation => _ZNAMLocation!.Value.Min + 0x1;
-        private bool _CoverDetectionDistance_IsSet => _ZNAMLocation.HasValue;
+        private bool _CoverDetectionDistance_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _CoverDetectionDistanceLocation + 1 >= 4;
         public Single CoverDetectionDistance => _CoverDetectionDistance_IsSet ? _recordData.Slice(_CoverDetectionDistanceLocation, 4).Float() : default(Single);
         #endregion
         #region EnterCoverAnimationTimeSeconds
         private int _EnterCoverAnimationTimeSecondsLocation => _ZNAMLocation!.Value.Min + 0x5;
-        private bool _EnterCoverAnimationTimeSeconds_IsSet => _ZNAMLocation.HasValue;
+        private bool _EnterCoverAnimationTimeSeconds_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _EnterCoverAnimationTimeSecondsLocation + 1 >= 4;
         public Single EnterCoverAnimationTimeSeconds => _EnterCoverAnimationTimeSeconds_IsSet ? _recordData.Slice(_EnterCoverAnimationTimeSecondsLocation, 4).Float() : default(Single);
         #endregion
         #region HipfireDuringCoverAnimationTimeSeconds
         private int _HipfireDuringCoverAnimationTimeSecondsLocation => _ZNAMLocation!.Value.Min + 0x9;
-        private bool _HipfireDuringCoverAnimationTimeSeconds_IsSet => _ZNAMLocation.HasValue;
+        private bool _HipfireDuringCoverAnimationTimeSeconds_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _HipfireDuringCoverAnimationTimeSecondsLocation + 1 >= 4;
         public Single HipfireDuringCoverAnimationTimeSeconds => _HipfireDuringCoverAnimationTimeSeconds_IsSet ? _recordData.Slice(_HipfireDuringCoverAnimationTimeSecondsLocation, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(

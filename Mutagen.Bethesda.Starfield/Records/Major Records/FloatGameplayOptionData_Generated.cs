@@ -1282,15 +1282,19 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.VNAM:
                 {
                     if (lastParsed.ShortCircuit((int)FloatGameplayOptionData_FieldIndex.Value1, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value1");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Value1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)FloatGameplayOptionData_FieldIndex.Value1;
                 }
                 case RecordTypeInts.WNAM:
                 {
                     if (lastParsed.ShortCircuit((int)FloatGameplayOptionData_FieldIndex.Value2, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value2");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Value2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)FloatGameplayOptionData_FieldIndex.Value2;
                 }
                 case RecordTypeInts.GPOD:
@@ -1299,11 +1303,17 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Min");
                     item.Min = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Max");
                     item.Max = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Step");
                     item.Step = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)FloatGameplayOptionData_FieldIndex.Step;
                 }
                 default:
@@ -1366,17 +1376,17 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _GPODLocation;
         #region Min
         private int _MinLocation => _GPODLocation!.Value.Min;
-        private bool _Min_IsSet => _GPODLocation.HasValue;
+        private bool _Min_IsSet => _GPODLocation.HasValue && _GPODLocation!.Value.Max - _MinLocation + 1 >= 4;
         public Single Min => _Min_IsSet ? _recordData.Slice(_MinLocation, 4).Float() : default(Single);
         #endregion
         #region Max
         private int _MaxLocation => _GPODLocation!.Value.Min + 0x4;
-        private bool _Max_IsSet => _GPODLocation.HasValue;
+        private bool _Max_IsSet => _GPODLocation.HasValue && _GPODLocation!.Value.Max - _MaxLocation + 1 >= 4;
         public Single Max => _Max_IsSet ? _recordData.Slice(_MaxLocation, 4).Float() : default(Single);
         #endregion
         #region Step
         private int _StepLocation => _GPODLocation!.Value.Min + 0x8;
-        private bool _Step_IsSet => _GPODLocation.HasValue;
+        private bool _Step_IsSet => _GPODLocation.HasValue && _GPODLocation!.Value.Max - _StepLocation + 1 >= 4;
         public Single Step => _Step_IsSet ? _recordData.Slice(_StepLocation, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(

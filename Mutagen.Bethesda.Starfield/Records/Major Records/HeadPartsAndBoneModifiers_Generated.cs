@@ -1047,8 +1047,14 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IHeadPartsAndBoneModifiersGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.HeadParts);
-            hash.Add(item.BoneModifiers);
+            foreach (var subItem in item.HeadParts)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.BoneModifiers)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1321,22 +1327,26 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.INDX:
                 {
                     if (lastParsed.ShortCircuit((int)HeadPartsAndBoneModifiers_FieldIndex.HeadParts, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "HeadParts");
                     item.HeadParts.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<RaceHeadPart>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: RaceHeadPart_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: RaceHeadPart.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)HeadPartsAndBoneModifiers_FieldIndex.HeadParts;
                 }
                 case RecordTypeInts.BNAM:
                 {
                     if (lastParsed.ShortCircuit((int)HeadPartsAndBoneModifiers_FieldIndex.BoneModifiers, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "BoneModifiers");
                     item.BoneModifiers.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IBoneModifierGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.BNAM),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)HeadPartsAndBoneModifiers_FieldIndex.BoneModifiers;
                 }
                 default:

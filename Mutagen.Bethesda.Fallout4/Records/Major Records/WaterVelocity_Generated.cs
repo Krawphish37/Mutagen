@@ -1065,8 +1065,8 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.Offset);
             hash.Add(item.Unknown);
             hash.Add(item.Angle);
-            hash.Add(item.Unknown2);
-            hash.Add(item.Unknown3);
+            hash.AddBytes(item.Unknown2);
+            hash.AddBytes(item.Unknown3);
             return hash.ToHashCode();
         }
         
@@ -1304,16 +1304,26 @@ namespace Mutagen.Bethesda.Fallout4
             IWaterVelocity item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Offset");
             item.Offset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Angle");
             item.Angle = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
             item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(20));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= WaterVelocity.VersioningBreaks.Break0;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
             item.Unknown3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(16));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1384,7 +1394,7 @@ namespace Mutagen.Bethesda.Fallout4
         public Int32 Unknown => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
         public P3Float Angle => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x10, 0xC));
         public ReadOnlyMemorySlice<Byte> Unknown2 => _structData.Span.Slice(0x1C, 0x14).ToArray();
-        public ReadOnlyMemorySlice<Byte> Unknown3 => _structData.Span.Length <= 0x30 ? UtilityTranslation.Zeros.Slice(16) : _structData.Span.Slice(0x30, 0x10).ToArray();
+        public ReadOnlyMemorySlice<Byte> Unknown3 => _structData.Span.Length <= 0x30 ? UtilityTranslation.Zeros.Slice(0, 16) : _structData.Span.Slice(0x30, 0x10).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

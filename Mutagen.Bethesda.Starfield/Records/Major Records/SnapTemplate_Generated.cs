@@ -193,6 +193,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -210,6 +212,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1355,18 +1359,20 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        Components = 7,
-        Parent = 8,
-        Nodes = 9,
-        ParentNodes = 10,
-        BNAM = 11,
-        NextNodeID = 12,
-        STPT = 13,
-        CNAM = 14,
-        SnapTemplateRnamTraversal = 15,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        Components = 9,
+        Parent = 10,
+        Nodes = 11,
+        ParentNodes = 12,
+        BNAM = 13,
+        NextNodeID = 14,
+        STPT = 15,
+        CNAM = 16,
+        SnapTemplateRnamTraversal = 17,
     }
     #endregion
 
@@ -1379,7 +1385,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 9;
 
-        public const ushort FieldCount = 16;
+        public const ushort FieldCount = 18;
 
         public static readonly Type MaskType = typeof(SnapTemplate.Mask<>);
 
@@ -1767,6 +1773,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (SnapTemplate_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (SnapTemplate_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SnapTemplate_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (SnapTemplate_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (SnapTemplate_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1789,6 +1799,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (SnapTemplate_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (SnapTemplate_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SnapTemplate_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (SnapTemplate_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1821,8 +1835,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplate_FieldIndex.BNAM) ?? true))
             {
-                if (!ObjectExt.NullSame(lhs.BNAM, rhs.BNAM)) return false;
-                if (!MemoryExtensions.SequenceEqual<Single>(lhs.BNAM!.Value.Span!, rhs.BNAM!.Value.Span!)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.BNAM, rhs.BNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplate_FieldIndex.NextNodeID) ?? true))
             {
@@ -1868,11 +1881,26 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ISnapTemplateGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.Parent);
-            hash.Add(item.Nodes);
-            hash.Add(item.ParentNodes);
-            hash.Add(item.BNAM);
+            foreach (var subItem in item.Nodes)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.ParentNodes)
+            {
+                hash.Add(subItem);
+            }
+            if (item.BNAM is {} BNAMitem)
+            {
+                foreach (var subItem in BNAMitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.NextNodeID is {} NextNodeIDitem)
             {
                 hash.Add(NextNodeIDitem);
@@ -1885,7 +1913,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(CNAMitem);
             }
-            hash.Add(item.SnapTemplateRnamTraversal);
+            foreach (var subItem in item.SnapTemplateRnamTraversal)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -2483,77 +2514,96 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SnapTemplate_FieldIndex.Components;
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Parent");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Parent.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SnapTemplate_FieldIndex.Parent;
                 }
                 case RecordTypeInts.ENAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Nodes");
                     item.Nodes.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<SnapNodeEntry>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: SnapNodeEntry_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: SnapNodeEntry.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SnapTemplate_FieldIndex.Nodes;
                 }
                 case RecordTypeInts.ONAM:
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ParentNodes");
                     item.ParentNodes.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<SnapParentNodeEntry>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: SnapParentNodeEntry_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: SnapParentNodeEntry.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SnapTemplate_FieldIndex.ParentNodes;
                 }
                 case RecordTypeInts.BNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "BNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BNAM = BinaryOverlayArrayHelper.FloatSliceFromFixedSize(frame.ReadBytes(4 * 6), 6).ToArray();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.ItemsBefore(frame, 6, 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SnapTemplate_FieldIndex.BNAM;
                 }
                 case RecordTypeInts.INAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NextNodeID");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.NextNodeID = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SnapTemplate_FieldIndex.NextNodeID;
                 }
                 case RecordTypeInts.STPT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "STPT");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.STPT = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SnapTemplate_FieldIndex.STPT;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CNAM = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SnapTemplate_FieldIndex.CNAM;
                 }
                 case RecordTypeInts.RNAM:
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SnapTemplateRnamTraversal");
                     item.SnapTemplateRnamTraversal.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<SnapTemplateRnamTraversal>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: SnapTemplateRnamTraversal_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: SnapTemplateRnamTraversal.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SnapTemplate_FieldIndex.SnapTemplateRnamTraversal;
                 }
                 default:

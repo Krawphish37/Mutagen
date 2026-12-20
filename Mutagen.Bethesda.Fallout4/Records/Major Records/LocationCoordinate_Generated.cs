@@ -950,7 +950,10 @@ namespace Mutagen.Bethesda.Fallout4
         {
             var hash = new HashCode();
             hash.Add(item.Location);
-            hash.Add(item.Coordinates);
+            foreach (var subItem in item.Coordinates)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1173,7 +1176,10 @@ namespace Mutagen.Bethesda.Fallout4
             ILocationCoordinate item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Location");
             item.Location.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Coordinates", true);
             item.Coordinates.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<P2Int16>.Instance.Parse(
                     reader: frame,
@@ -1184,6 +1190,7 @@ namespace Mutagen.Bethesda.Fallout4
                             swapCoords: true);
                         return true;
                     }));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

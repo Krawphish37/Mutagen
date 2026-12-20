@@ -906,7 +906,13 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(IInstanceNamingRuleSetGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Names);
+            if (item.Names is {} Namesitem)
+            {
+                foreach (var subItem in Namesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             return hash.ToHashCode();
         }
         
@@ -1161,6 +1167,7 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.VNAM:
                 {
                     if (lastParsed.ShortCircuit((int)InstanceNamingRuleSet_FieldIndex.Names, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Names");
                     item.Names = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<InstanceNamingRule>.Instance.ParsePerItem(
                             reader: frame,
@@ -1170,6 +1177,7 @@ namespace Mutagen.Bethesda.Fallout4
                             translationParams: translationParams,
                             transl: InstanceNamingRule.TryCreateFromBinary)
                         .CastExtendedList<InstanceNamingRule>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)InstanceNamingRuleSet_FieldIndex.Names;
                 }
                 default:

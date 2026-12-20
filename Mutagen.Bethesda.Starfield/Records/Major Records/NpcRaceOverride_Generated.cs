@@ -1830,25 +1830,43 @@ namespace Mutagen.Bethesda.Starfield
             INpcRaceOverride item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "FlagParse");
             NpcRaceOverrideBinaryCreateTranslation.FillBinaryFlagParseCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete) return;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Size");
             item.Size = Mutagen.Bethesda.Starfield.NpcRaceOverrideSize.CreateFromBinary(frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete) return;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
             item.Unknown1 = Mutagen.Bethesda.Starfield.NpcRaceOverrideUnknown1.CreateFromBinary(frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete) return;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
             item.Unknown2 = Mutagen.Bethesda.Starfield.NpcRaceOverrideUnknown2.CreateFromBinary(frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete) return;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnarmedWeapon");
             item.UnarmedWeapon = Mutagen.Bethesda.Starfield.NpcRaceOverrideUnarmedWeapon.CreateFromBinary(frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete) return;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flag");
             item.Flag = Mutagen.Bethesda.Starfield.NpcRaceOverrideFlag.CreateFromBinary(frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete) return;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown5");
             item.Unknown5 = Mutagen.Bethesda.Starfield.NpcRaceOverrideUnknown5.CreateFromBinary(frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete) return;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "General");
             item.General = Mutagen.Bethesda.Starfield.NpcRaceOverrideGeneral.CreateFromBinary(frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete) return;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown7");
             item.Unknown7 = Mutagen.Bethesda.Starfield.NpcRaceOverrideUnknown7.CreateFromBinary(frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
         public static partial void FillBinaryFlagParseCustom(

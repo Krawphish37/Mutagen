@@ -376,6 +376,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -416,6 +418,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2117,41 +2121,43 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        ObjectBounds = 7,
-        DirtinessScale = 8,
-        ObjectPaletteDefaults = 9,
-        XALG = 10,
-        DefaultLayer = 11,
-        Components = 12,
-        Name = 13,
-        Model = 14,
-        ObjectEffect = 15,
-        ImageSpaceModifier = 16,
-        Light = 17,
-        Sound1 = 18,
-        Sound2 = 19,
-        ImpactDataSet = 20,
-        PlacedObject = 21,
-        SpawnProjectile = 22,
-        Condition = 23,
-        Force = 24,
-        Damage = 25,
-        InnerRadius = 26,
-        OuterRadius = 27,
-        ISRadius = 28,
-        VerticalOffsetMult = 29,
-        Flags = 30,
-        SoundLevel = 31,
-        PlacedObjectAutofadeDelay = 32,
-        Stagger = 33,
-        SpawnPoint = 34,
-        SpawnSpreadDegrees = 35,
-        Count = 36,
-        Duration = 37,
-        DamageType = 38,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        ObjectBounds = 9,
+        DirtinessScale = 10,
+        ObjectPaletteDefaults = 11,
+        XALG = 12,
+        DefaultLayer = 13,
+        Components = 14,
+        Name = 15,
+        Model = 16,
+        ObjectEffect = 17,
+        ImageSpaceModifier = 18,
+        Light = 19,
+        Sound1 = 20,
+        Sound2 = 21,
+        ImpactDataSet = 22,
+        PlacedObject = 23,
+        SpawnProjectile = 24,
+        Condition = 25,
+        Force = 26,
+        Damage = 27,
+        InnerRadius = 28,
+        OuterRadius = 29,
+        ISRadius = 30,
+        VerticalOffsetMult = 31,
+        Flags = 32,
+        SoundLevel = 33,
+        PlacedObjectAutofadeDelay = 34,
+        Stagger = 35,
+        SpawnPoint = 36,
+        SpawnSpreadDegrees = 37,
+        Count = 38,
+        Duration = 39,
+        DamageType = 40,
     }
     #endregion
 
@@ -2164,7 +2170,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 32;
 
-        public const ushort FieldCount = 39;
+        public const ushort FieldCount = 41;
 
         public static readonly Type MaskType = typeof(Explosion.Mask<>);
 
@@ -2683,6 +2689,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (Explosion_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (Explosion_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Explosion_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Explosion_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Explosion_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2705,6 +2715,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Explosion_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Explosion_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Explosion_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Explosion_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2906,7 +2920,10 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(XALGitem);
             }
             hash.Add(item.DefaultLayer);
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
@@ -2938,7 +2955,13 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.SpawnSpreadDegrees);
             hash.Add(item.Count);
             hash.Add(item.Duration);
-            hash.Add(item.DamageType);
+            if (item.DamageType is {} DamageTypeitem)
+            {
+                foreach (var subItem in DamageTypeitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -3807,46 +3830,59 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Starfield.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Explosion_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.ODTY:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirtinessScale", true);
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DirtinessScale = PercentBinaryTranslation.Parse(
                         reader: frame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Explosion_FieldIndex.DirtinessScale;
                 }
                 case RecordTypeInts.OPDS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectPaletteDefaults");
                     item.ObjectPaletteDefaults = Mutagen.Bethesda.Starfield.ObjectPaletteDefaults.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Explosion_FieldIndex.ObjectPaletteDefaults;
                 }
                 case RecordTypeInts.XALG:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XALG = frame.ReadUInt64();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Explosion_FieldIndex.XALG;
                 }
                 case RecordTypeInts.DEFL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DefaultLayer");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DefaultLayer.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Explosion_FieldIndex.DefaultLayer;
                 }
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Explosion_FieldIndex.Components;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -3854,6 +3890,7 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Explosion_FieldIndex.Name;
                 }
                 case RecordTypeInts.MODL:
@@ -3864,21 +3901,27 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MODC:
                 case RecordTypeInts.MODF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                     item.Model = Mutagen.Bethesda.Starfield.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Explosion_FieldIndex.Model;
                 }
                 case RecordTypeInts.EITM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectEffect");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ObjectEffect.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Explosion_FieldIndex.ObjectEffect;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImageSpaceModifier");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ImageSpaceModifier.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Explosion_FieldIndex.ImageSpaceModifier;
                 }
                 case RecordTypeInts.DATA
@@ -3888,63 +3931,107 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Light");
                     item.Light.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Sound1");
                     item.Sound1 = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Sound2");
                     item.Sound2 = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImpactDataSet");
                     item.ImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PlacedObject");
                     item.PlacedObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpawnProjectile");
                     item.SpawnProjectile.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Condition");
                     item.Condition.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Force");
                     item.Force = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Damage");
                     item.Damage = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InnerRadius");
                     item.InnerRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OuterRadius");
                     item.OuterRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ISRadius");
                     item.ISRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VerticalOffsetMult");
                     item.VerticalOffsetMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Explosion.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SoundLevel");
                     item.SoundLevel = EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PlacedObjectAutofadeDelay");
                     item.PlacedObjectAutofadeDelay = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Stagger");
                     item.Stagger = EnumBinaryTranslation<Stagger, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpawnPoint");
                     item.SpawnPoint = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpawnSpreadDegrees");
                     item.SpawnSpreadDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Count");
                     item.Count = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Duration");
                     item.Duration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Explosion_FieldIndex.Duration;
                 }
                 case RecordTypeInts.DAMA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DamageType");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DamageType = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<DamageTypeValue>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: DamageTypeValue.TryCreateFromBinary)
                         .CastExtendedList<DamageTypeValue>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Explosion_FieldIndex.DamageType;
                 }
                 default:
@@ -4053,109 +4140,109 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _ENAMLocation;
         #region Light
         private int _LightLocation => _ENAMLocation!.Value.Min;
-        private bool _Light_IsSet => _ENAMLocation.HasValue;
+        private bool _Light_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _LightLocation + 1 >= 4;
         public IFormLinkGetter<ILightGetter> Light => _Light_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ILightGetter>(_package, _recordData.Span.Slice(_LightLocation, 0x4), isSet: _Light_IsSet) : FormLink<ILightGetter>.Null;
         #endregion
         #region Sound1
         private int _Sound1Location => _ENAMLocation!.Value.Min + 0x4;
-        private bool _Sound1_IsSet => _ENAMLocation.HasValue;
+        private bool _Sound1_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _Sound1Location + 1 >= 1;
         private ISoundReferenceGetter? _Sound1 => _Sound1_IsSet ? SoundReferenceBinaryOverlay.SoundReferenceFactory(_recordData.Slice(_Sound1Location), _package) : default;
         public ISoundReferenceGetter Sound1 => _Sound1 ?? new SoundReference();
         #endregion
         #region Sound2
         private int _Sound2Location => _ENAMLocation!.Value.Min + 0x2C;
-        private bool _Sound2_IsSet => _ENAMLocation.HasValue;
+        private bool _Sound2_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _Sound2Location + 1 >= 1;
         private ISoundReferenceGetter? _Sound2 => _Sound2_IsSet ? SoundReferenceBinaryOverlay.SoundReferenceFactory(_recordData.Slice(_Sound2Location), _package) : default;
         public ISoundReferenceGetter Sound2 => _Sound2 ?? new SoundReference();
         #endregion
         #region ImpactDataSet
         private int _ImpactDataSetLocation => _ENAMLocation!.Value.Min + 0x54;
-        private bool _ImpactDataSet_IsSet => _ENAMLocation.HasValue;
+        private bool _ImpactDataSet_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _ImpactDataSetLocation + 1 >= 4;
         public IFormLinkGetter<IImpactDataSetGetter> ImpactDataSet => _ImpactDataSet_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImpactDataSetGetter>(_package, _recordData.Span.Slice(_ImpactDataSetLocation, 0x4), isSet: _ImpactDataSet_IsSet) : FormLink<IImpactDataSetGetter>.Null;
         #endregion
         #region PlacedObject
         private int _PlacedObjectLocation => _ENAMLocation!.Value.Min + 0x58;
-        private bool _PlacedObject_IsSet => _ENAMLocation.HasValue;
+        private bool _PlacedObject_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _PlacedObjectLocation + 1 >= 4;
         public IFormLinkGetter<IExplodeSpawnGetter> PlacedObject => _PlacedObject_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IExplodeSpawnGetter>(_package, _recordData.Span.Slice(_PlacedObjectLocation, 0x4), isSet: _PlacedObject_IsSet) : FormLink<IExplodeSpawnGetter>.Null;
         #endregion
         #region SpawnProjectile
         private int _SpawnProjectileLocation => _ENAMLocation!.Value.Min + 0x5C;
-        private bool _SpawnProjectile_IsSet => _ENAMLocation.HasValue;
+        private bool _SpawnProjectile_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _SpawnProjectileLocation + 1 >= 4;
         public IFormLinkGetter<IProjectileGetter> SpawnProjectile => _SpawnProjectile_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IProjectileGetter>(_package, _recordData.Span.Slice(_SpawnProjectileLocation, 0x4), isSet: _SpawnProjectile_IsSet) : FormLink<IProjectileGetter>.Null;
         #endregion
         #region Condition
         private int _ConditionLocation => _ENAMLocation!.Value.Min + 0x60;
-        private bool _Condition_IsSet => _ENAMLocation.HasValue;
+        private bool _Condition_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _ConditionLocation + 1 >= 4;
         public IFormLinkGetter<IConditionRecordGetter> Condition => _Condition_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IConditionRecordGetter>(_package, _recordData.Span.Slice(_ConditionLocation, 0x4), isSet: _Condition_IsSet) : FormLink<IConditionRecordGetter>.Null;
         #endregion
         #region Force
         private int _ForceLocation => _ENAMLocation!.Value.Min + 0x64;
-        private bool _Force_IsSet => _ENAMLocation.HasValue;
+        private bool _Force_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _ForceLocation + 1 >= 4;
         public Single Force => _Force_IsSet ? _recordData.Slice(_ForceLocation, 4).Float() : default(Single);
         #endregion
         #region Damage
         private int _DamageLocation => _ENAMLocation!.Value.Min + 0x68;
-        private bool _Damage_IsSet => _ENAMLocation.HasValue;
+        private bool _Damage_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _DamageLocation + 1 >= 4;
         public Single Damage => _Damage_IsSet ? _recordData.Slice(_DamageLocation, 4).Float() : default(Single);
         #endregion
         #region InnerRadius
         private int _InnerRadiusLocation => _ENAMLocation!.Value.Min + 0x6C;
-        private bool _InnerRadius_IsSet => _ENAMLocation.HasValue;
+        private bool _InnerRadius_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _InnerRadiusLocation + 1 >= 4;
         public Single InnerRadius => _InnerRadius_IsSet ? _recordData.Slice(_InnerRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region OuterRadius
         private int _OuterRadiusLocation => _ENAMLocation!.Value.Min + 0x70;
-        private bool _OuterRadius_IsSet => _ENAMLocation.HasValue;
+        private bool _OuterRadius_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _OuterRadiusLocation + 1 >= 4;
         public Single OuterRadius => _OuterRadius_IsSet ? _recordData.Slice(_OuterRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region ISRadius
         private int _ISRadiusLocation => _ENAMLocation!.Value.Min + 0x74;
-        private bool _ISRadius_IsSet => _ENAMLocation.HasValue;
+        private bool _ISRadius_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _ISRadiusLocation + 1 >= 4;
         public Single ISRadius => _ISRadius_IsSet ? _recordData.Slice(_ISRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region VerticalOffsetMult
         private int _VerticalOffsetMultLocation => _ENAMLocation!.Value.Min + 0x78;
-        private bool _VerticalOffsetMult_IsSet => _ENAMLocation.HasValue;
+        private bool _VerticalOffsetMult_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _VerticalOffsetMultLocation + 1 >= 4;
         public Single VerticalOffsetMult => _VerticalOffsetMult_IsSet ? _recordData.Slice(_VerticalOffsetMultLocation, 4).Float() : default(Single);
         #endregion
         #region Flags
         private int _FlagsLocation => _ENAMLocation!.Value.Min + 0x7C;
-        private bool _Flags_IsSet => _ENAMLocation.HasValue;
+        private bool _Flags_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _FlagsLocation + 1 >= 4;
         public Explosion.Flag Flags => _Flags_IsSet ? (Explosion.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Explosion.Flag);
         #endregion
         #region SoundLevel
         private int _SoundLevelLocation => _ENAMLocation!.Value.Min + 0x80;
-        private bool _SoundLevel_IsSet => _ENAMLocation.HasValue;
+        private bool _SoundLevel_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _SoundLevelLocation + 1 >= 4;
         public SoundLevel SoundLevel => _SoundLevel_IsSet ? (SoundLevel)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SoundLevelLocation, 0x4)) : default(SoundLevel);
         #endregion
         #region PlacedObjectAutofadeDelay
         private int _PlacedObjectAutofadeDelayLocation => _ENAMLocation!.Value.Min + 0x84;
-        private bool _PlacedObjectAutofadeDelay_IsSet => _ENAMLocation.HasValue;
+        private bool _PlacedObjectAutofadeDelay_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _PlacedObjectAutofadeDelayLocation + 1 >= 4;
         public Single PlacedObjectAutofadeDelay => _PlacedObjectAutofadeDelay_IsSet ? _recordData.Slice(_PlacedObjectAutofadeDelayLocation, 4).Float() : default(Single);
         #endregion
         #region Stagger
         private int _StaggerLocation => _ENAMLocation!.Value.Min + 0x88;
-        private bool _Stagger_IsSet => _ENAMLocation.HasValue;
+        private bool _Stagger_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _StaggerLocation + 1 >= 4;
         public Stagger Stagger => _Stagger_IsSet ? (Stagger)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_StaggerLocation, 0x4)) : default(Stagger);
         #endregion
         #region SpawnPoint
         private int _SpawnPointLocation => _ENAMLocation!.Value.Min + 0x8C;
-        private bool _SpawnPoint_IsSet => _ENAMLocation.HasValue;
+        private bool _SpawnPoint_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _SpawnPointLocation + 1 >= 12;
         public P3Float SpawnPoint => _SpawnPoint_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_SpawnPointLocation, 12)) : default(P3Float);
         #endregion
         #region SpawnSpreadDegrees
         private int _SpawnSpreadDegreesLocation => _ENAMLocation!.Value.Min + 0x98;
-        private bool _SpawnSpreadDegrees_IsSet => _ENAMLocation.HasValue;
+        private bool _SpawnSpreadDegrees_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _SpawnSpreadDegreesLocation + 1 >= 4;
         public Single SpawnSpreadDegrees => _SpawnSpreadDegrees_IsSet ? _recordData.Slice(_SpawnSpreadDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region Count
         private int _CountLocation => _ENAMLocation!.Value.Min + 0x9C;
-        private bool _Count_IsSet => _ENAMLocation.HasValue;
+        private bool _Count_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _CountLocation + 1 >= 4;
         public UInt32 Count => _Count_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_CountLocation, 4)) : default(UInt32);
         #endregion
         #region Duration
         private int _DurationLocation => _ENAMLocation!.Value.Min + 0xA0;
-        private bool _Duration_IsSet => _ENAMLocation.HasValue;
+        private bool _Duration_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _DurationLocation + 1 >= 4;
         public Single Duration => _Duration_IsSet ? _recordData.Slice(_DurationLocation, 4).Float() : default(Single);
         #endregion
         public IReadOnlyList<IDamageTypeValueGetter>? DamageType { get; private set; }

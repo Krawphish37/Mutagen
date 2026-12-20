@@ -2814,7 +2814,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.Versioning);
             hash.Add(item.DodgePercentChance);
             hash.Add(item.LeftRightPercentChance);
-            hash.Add(item.Unknown);
+            hash.AddBytes(item.Unknown);
             hash.Add(item.DodgeLeftRightTimerMin);
             hash.Add(item.DodgeLeftRightTimerMax);
             hash.Add(item.DodgeForwardTimerMin);
@@ -2825,12 +2825,12 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.IdleTimerMax);
             hash.Add(item.BlockPercentChance);
             hash.Add(item.AttackPercentChance);
-            hash.Add(item.Unknown2);
+            hash.AddBytes(item.Unknown2);
             hash.Add(item.RecoilStaggerBonusToAttack);
             hash.Add(item.UnconsciousBonusToAttack);
             hash.Add(item.HandToHandBonusToAttack);
             hash.Add(item.PowerAttackPercentChance);
-            hash.Add(item.Unknown3);
+            hash.AddBytes(item.Unknown3);
             hash.Add(item.RecoilStaggerBonusToPowerAttack);
             hash.Add(item.UnconsciousBonusToPowerAttack);
             hash.Add(item.PowerAttackNormal);
@@ -2838,12 +2838,12 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.PowerAttackBack);
             hash.Add(item.PowerAttackLeft);
             hash.Add(item.PowerAttackRight);
-            hash.Add(item.Unknown4);
+            hash.AddBytes(item.Unknown4);
             hash.Add(item.HoldTimerMin);
             hash.Add(item.HoldTimerMax);
             hash.Add(item.Flags);
             hash.Add(item.AcrobaticDodgePercentChance);
-            hash.Add(item.Unknown5);
+            hash.AddBytes(item.Unknown5);
             hash.Add(item.RangeMultOptimal);
             hash.Add(item.RangeMultMax);
             hash.Add(item.SwitchDistanceMelee);
@@ -2852,7 +2852,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.RangedStandoffDistance);
             hash.Add(item.GroupStandoffDistance);
             hash.Add(item.RushingAttackPercentChance);
-            hash.Add(item.Unknown6);
+            hash.AddBytes(item.Unknown6);
             hash.Add(item.RushingAttackDistanceMult);
             return hash.ToHashCode();
         }
@@ -3361,78 +3361,164 @@ namespace Mutagen.Bethesda.Oblivion
             ICombatStyleData item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DodgePercentChance");
             item.DodgePercentChance = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LeftRightPercentChance");
             item.LeftRightPercentChance = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(2));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DodgeLeftRightTimerMin");
             item.DodgeLeftRightTimerMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DodgeLeftRightTimerMax");
             item.DodgeLeftRightTimerMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DodgeForwardTimerMin");
             item.DodgeForwardTimerMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DodgeForwardTimerMax");
             item.DodgeForwardTimerMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DodgeBackTimerMin");
             item.DodgeBackTimerMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DodgeBackTimerMax");
             item.DodgeBackTimerMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IdleTimerMin");
             item.IdleTimerMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IdleTimerMax");
             item.IdleTimerMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlockPercentChance");
             item.BlockPercentChance = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AttackPercentChance");
             item.AttackPercentChance = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
             item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(2));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RecoilStaggerBonusToAttack");
             item.RecoilStaggerBonusToAttack = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnconsciousBonusToAttack");
             item.UnconsciousBonusToAttack = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HandToHandBonusToAttack");
             item.HandToHandBonusToAttack = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PowerAttackPercentChance");
             item.PowerAttackPercentChance = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
             item.Unknown3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RecoilStaggerBonusToPowerAttack");
             item.RecoilStaggerBonusToPowerAttack = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnconsciousBonusToPowerAttack");
             item.UnconsciousBonusToPowerAttack = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PowerAttackNormal");
             item.PowerAttackNormal = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PowerAttackForward");
             item.PowerAttackForward = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PowerAttackBack");
             item.PowerAttackBack = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PowerAttackLeft");
             item.PowerAttackLeft = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PowerAttackRight");
             item.PowerAttackRight = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
             item.Unknown4 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HoldTimerMin");
             item.HoldTimerMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HoldTimerMax");
             item.HoldTimerMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
             item.Flags = EnumBinaryTranslation<CombatStyle.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AcrobaticDodgePercentChance");
             item.AcrobaticDodgePercentChance = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown5");
             item.Unknown5 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(2));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= CombatStyleData.VersioningBreaks.Break0 | CombatStyleData.VersioningBreaks.Break1 | CombatStyleData.VersioningBreaks.Break2 | CombatStyleData.VersioningBreaks.Break3 | CombatStyleData.VersioningBreaks.Break4;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RangeMultOptimal");
             item.RangeMultOptimal = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RangeMultMax");
             item.RangeMultMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= CombatStyleData.VersioningBreaks.Break1 | CombatStyleData.VersioningBreaks.Break2 | CombatStyleData.VersioningBreaks.Break3 | CombatStyleData.VersioningBreaks.Break4;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SwitchDistanceMelee");
             item.SwitchDistanceMelee = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SwitchDistanceRanged");
             item.SwitchDistanceRanged = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BuffStandoffDistance");
             item.BuffStandoffDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= CombatStyleData.VersioningBreaks.Break2 | CombatStyleData.VersioningBreaks.Break3 | CombatStyleData.VersioningBreaks.Break4;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RangedStandoffDistance");
             item.RangedStandoffDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GroupStandoffDistance");
             item.GroupStandoffDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= CombatStyleData.VersioningBreaks.Break3 | CombatStyleData.VersioningBreaks.Break4;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RushingAttackPercentChance");
             item.RushingAttackPercentChance = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown6");
             item.Unknown6 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RushingAttackDistanceMult");
             item.RushingAttackDistanceMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= CombatStyleData.VersioningBreaks.Break4;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "SecondaryFlags");
             CombatStyleDataBinaryCreateTranslation.FillBinarySecondaryFlagsCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
         public static partial void FillBinarySecondaryFlagsCustom(
@@ -3546,7 +3632,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Single RangedStandoffDistance => _structData.Length <= 0x68 ? default(Single) : _structData.Slice(0x68, 0x4).Float();
         public Single GroupStandoffDistance => _structData.Length <= 0x6C ? default(Single) : _structData.Slice(0x6C, 0x4).Float();
         public Byte RushingAttackPercentChance => _structData.Length <= 0x70 ? default(Byte) : _structData.Span[0x70];
-        public ReadOnlyMemorySlice<Byte> Unknown6 => _structData.Span.Length <= 0x71 ? UtilityTranslation.Zeros.Slice(3) : _structData.Span.Slice(0x71, 0x3).ToArray();
+        public ReadOnlyMemorySlice<Byte> Unknown6 => _structData.Span.Length <= 0x71 ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x71, 0x3).ToArray();
         public Single RushingAttackDistanceMult => _structData.Length <= 0x74 ? default(Single) : _structData.Slice(0x74, 0x4).Float();
         #region SecondaryFlags
         partial void SecondaryFlagsCustomParse(

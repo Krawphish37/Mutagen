@@ -928,7 +928,13 @@ namespace Mutagen.Bethesda.Skyrim
         public virtual int GetHashCode(IRegionObjectsGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Objects);
+            if (item.Objects is {} Objectsitem)
+            {
+                foreach (var subItem in Objectsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1227,12 +1233,14 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.RDOT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Objects");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Objects = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<RegionObject>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: RegionObject.TryCreateFromBinary)
                         .CastExtendedList<RegionObject>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)RegionObjects_FieldIndex.Objects;
                 }
                 default:

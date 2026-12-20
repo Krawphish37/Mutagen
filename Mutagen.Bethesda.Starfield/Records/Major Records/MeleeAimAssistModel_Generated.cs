@@ -118,6 +118,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -134,6 +136,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -912,17 +916,19 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        OuterConeAngleDegrees = 7,
-        InnerConeAngleDegrees = 8,
-        SteeringDegreesPerSec = 9,
-        SnapSteeringMultiplierOuterRing = 10,
-        SnapSteeringMultiplierInnerRing = 11,
-        MaxAimAssistDistance = 12,
-        MeleeAimAssistEnabled = 13,
-        Unknown = 14,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        OuterConeAngleDegrees = 9,
+        InnerConeAngleDegrees = 10,
+        SteeringDegreesPerSec = 11,
+        SnapSteeringMultiplierOuterRing = 12,
+        SnapSteeringMultiplierInnerRing = 13,
+        MaxAimAssistDistance = 14,
+        MeleeAimAssistEnabled = 15,
+        Unknown = 16,
     }
     #endregion
 
@@ -935,7 +941,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 17;
 
         public static readonly Type MaskType = typeof(MeleeAimAssistModel.Mask<>);
 
@@ -1208,6 +1214,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (MeleeAimAssistModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (MeleeAimAssistModel_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (MeleeAimAssistModel_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MeleeAimAssistModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (MeleeAimAssistModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1230,6 +1240,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (MeleeAimAssistModel_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (MeleeAimAssistModel_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (MeleeAimAssistModel_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MeleeAimAssistModel_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1756,21 +1770,37 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OuterConeAngleDegrees");
                     item.OuterConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InnerConeAngleDegrees");
                     item.InnerConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SteeringDegreesPerSec");
                     item.SteeringDegreesPerSec = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SnapSteeringMultiplierOuterRing");
                     item.SnapSteeringMultiplierOuterRing = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SnapSteeringMultiplierInnerRing");
                     item.SnapSteeringMultiplierInnerRing = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxAimAssistDistance");
                     item.MaxAimAssistDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MeleeAimAssistEnabled");
                     item.MeleeAimAssistEnabled = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)MeleeAimAssistModel_FieldIndex.Unknown;
                 }
                 default:
@@ -1834,42 +1864,42 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _SNAMLocation;
         #region OuterConeAngleDegrees
         private int _OuterConeAngleDegreesLocation => _SNAMLocation!.Value.Min;
-        private bool _OuterConeAngleDegrees_IsSet => _SNAMLocation.HasValue;
+        private bool _OuterConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _OuterConeAngleDegreesLocation + 1 >= 4;
         public Single OuterConeAngleDegrees => _OuterConeAngleDegrees_IsSet ? _recordData.Slice(_OuterConeAngleDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region InnerConeAngleDegrees
         private int _InnerConeAngleDegreesLocation => _SNAMLocation!.Value.Min + 0x4;
-        private bool _InnerConeAngleDegrees_IsSet => _SNAMLocation.HasValue;
+        private bool _InnerConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _InnerConeAngleDegreesLocation + 1 >= 4;
         public Single InnerConeAngleDegrees => _InnerConeAngleDegrees_IsSet ? _recordData.Slice(_InnerConeAngleDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region SteeringDegreesPerSec
         private int _SteeringDegreesPerSecLocation => _SNAMLocation!.Value.Min + 0x8;
-        private bool _SteeringDegreesPerSec_IsSet => _SNAMLocation.HasValue;
+        private bool _SteeringDegreesPerSec_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _SteeringDegreesPerSecLocation + 1 >= 4;
         public Single SteeringDegreesPerSec => _SteeringDegreesPerSec_IsSet ? _recordData.Slice(_SteeringDegreesPerSecLocation, 4).Float() : default(Single);
         #endregion
         #region SnapSteeringMultiplierOuterRing
         private int _SnapSteeringMultiplierOuterRingLocation => _SNAMLocation!.Value.Min + 0xC;
-        private bool _SnapSteeringMultiplierOuterRing_IsSet => _SNAMLocation.HasValue;
+        private bool _SnapSteeringMultiplierOuterRing_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _SnapSteeringMultiplierOuterRingLocation + 1 >= 4;
         public Single SnapSteeringMultiplierOuterRing => _SnapSteeringMultiplierOuterRing_IsSet ? _recordData.Slice(_SnapSteeringMultiplierOuterRingLocation, 4).Float() : default(Single);
         #endregion
         #region SnapSteeringMultiplierInnerRing
         private int _SnapSteeringMultiplierInnerRingLocation => _SNAMLocation!.Value.Min + 0x10;
-        private bool _SnapSteeringMultiplierInnerRing_IsSet => _SNAMLocation.HasValue;
+        private bool _SnapSteeringMultiplierInnerRing_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _SnapSteeringMultiplierInnerRingLocation + 1 >= 4;
         public Single SnapSteeringMultiplierInnerRing => _SnapSteeringMultiplierInnerRing_IsSet ? _recordData.Slice(_SnapSteeringMultiplierInnerRingLocation, 4).Float() : default(Single);
         #endregion
         #region MaxAimAssistDistance
         private int _MaxAimAssistDistanceLocation => _SNAMLocation!.Value.Min + 0x14;
-        private bool _MaxAimAssistDistance_IsSet => _SNAMLocation.HasValue;
+        private bool _MaxAimAssistDistance_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _MaxAimAssistDistanceLocation + 1 >= 4;
         public Single MaxAimAssistDistance => _MaxAimAssistDistance_IsSet ? _recordData.Slice(_MaxAimAssistDistanceLocation, 4).Float() : default(Single);
         #endregion
         #region MeleeAimAssistEnabled
         private int _MeleeAimAssistEnabledLocation => _SNAMLocation!.Value.Min + 0x18;
-        private bool _MeleeAimAssistEnabled_IsSet => _SNAMLocation.HasValue;
+        private bool _MeleeAimAssistEnabled_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _MeleeAimAssistEnabledLocation + 1 >= 1;
         public Boolean MeleeAimAssistEnabled => _MeleeAimAssistEnabled_IsSet ? _recordData.Slice(_MeleeAimAssistEnabledLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region Unknown
         private int _UnknownLocation => _SNAMLocation!.Value.Min + 0x19;
-        private bool _Unknown_IsSet => _SNAMLocation.HasValue;
+        private bool _Unknown_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _UnknownLocation + 1 >= 4;
         public Single Unknown => _Unknown_IsSet ? _recordData.Slice(_UnknownLocation, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(

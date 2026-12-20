@@ -1223,9 +1223,18 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.MaterialID);
-            hash.Add(item.AudioRules);
-            hash.Add(item.VfxRules);
-            hash.Add(item.FrictionRules);
+            foreach (var subItem in item.AudioRules)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.VfxRules)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.FrictionRules)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1541,22 +1550,30 @@ namespace Mutagen.Bethesda.Starfield
             IVehicleMaterialTable item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaterialID");
             item.MaterialID = GuidBinaryTranslation.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AudioRules");
             item.AudioRules.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<VehicleAudioRule>.Instance.Parse(
-                    amount: checked((int)frame.ReadUInt64()),
+                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt64()), 8),
                     reader: frame,
                     transl: VehicleAudioRule.TryCreateFromBinary));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "VfxRules");
             item.VfxRules.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<VehicleVfxRule>.Instance.Parse(
-                    amount: checked((int)frame.ReadUInt64()),
+                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt64()), 8),
                     reader: frame,
                     transl: VehicleVfxRule.TryCreateFromBinary));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "FrictionRules");
             item.FrictionRules.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<VehicleFrictionRule>.Instance.Parse(
-                    amount: checked((int)frame.ReadUInt64()),
+                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt64()), 8),
                     reader: frame,
                     transl: VehicleFrictionRule.TryCreateFromBinary));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

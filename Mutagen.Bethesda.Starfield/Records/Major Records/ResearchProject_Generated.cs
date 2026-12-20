@@ -241,6 +241,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -261,6 +263,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1441,21 +1445,23 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        Name = 7,
-        Description = 8,
-        WorkbenchKeyword = 9,
-        Conditions = 10,
-        RequiredItems = 11,
-        RequiredPerks = 12,
-        CreatedItem = 13,
-        NumberCreated = 14,
-        SortingPriority = 15,
-        Tier = 16,
-        CategoryKeyword = 17,
-        RequiredProjects = 18,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        Name = 9,
+        Description = 10,
+        WorkbenchKeyword = 11,
+        Conditions = 12,
+        RequiredItems = 13,
+        RequiredPerks = 14,
+        CreatedItem = 15,
+        NumberCreated = 16,
+        SortingPriority = 17,
+        Tier = 18,
+        CategoryKeyword = 19,
+        RequiredProjects = 20,
     }
     #endregion
 
@@ -1468,7 +1474,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 12;
 
-        public const ushort FieldCount = 19;
+        public const ushort FieldCount = 21;
 
         public static readonly Type MaskType = typeof(ResearchProject.Mask<>);
 
@@ -1845,6 +1851,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (ResearchProject_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (ResearchProject_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ResearchProject_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ResearchProject_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (ResearchProject_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1867,6 +1877,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (ResearchProject_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (ResearchProject_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ResearchProject_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ResearchProject_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1966,9 +1980,27 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(Descriptionitem);
             }
             hash.Add(item.WorkbenchKeyword);
-            hash.Add(item.Conditions);
-            hash.Add(item.RequiredItems);
-            hash.Add(item.RequiredPerks);
+            if (item.Conditions is {} Conditionsitem)
+            {
+                foreach (var subItem in Conditionsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.RequiredItems is {} RequiredItemsitem)
+            {
+                foreach (var subItem in RequiredItemsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.RequiredPerks is {} RequiredPerksitem)
+            {
+                foreach (var subItem in RequiredPerksitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.CreatedItem);
             if (item.NumberCreated is {} NumberCreateditem)
             {
@@ -1980,7 +2012,10 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.Tier);
             hash.Add(item.CategoryKeyword);
-            hash.Add(item.RequiredProjects);
+            foreach (var subItem in item.RequiredProjects)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -2633,6 +2668,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -2640,10 +2676,12 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.Name;
                 }
                 case RecordTypeInts.DESC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Description");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Description = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -2651,17 +2689,21 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.DL,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.Description;
                 }
                 case RecordTypeInts.BNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WorkbenchKeyword");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WorkbenchKeyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.WorkbenchKeyword;
                 }
                 case RecordTypeInts.CTDA:
                 case RecordTypeInts.CITC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.ParsePerItem(
                             reader: frame,
@@ -2671,67 +2713,84 @@ namespace Mutagen.Bethesda.Starfield
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary)
                         .CastExtendedList<Condition>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.FVPA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RequiredItems");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RequiredItems = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ResearchProjectRequiredItem>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: ResearchProjectRequiredItem.TryCreateFromBinary)
                         .CastExtendedList<ResearchProjectRequiredItem>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.RequiredItems;
                 }
                 case RecordTypeInts.RQPK:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RequiredPerks");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RequiredPerks = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ResearchProjectRequiredPerk>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: ResearchProjectRequiredPerk.TryCreateFromBinary)
                         .CastExtendedList<ResearchProjectRequiredPerk>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.RequiredPerks;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CreatedItem");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CreatedItem.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.CreatedItem;
                 }
                 case RecordTypeInts.NNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NumberCreated");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.NumberCreated = frame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.NumberCreated;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SortingPriority");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SortingPriority = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.SortingPriority;
                 }
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Tier");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Tier = EnumBinaryTranslation<ResearchProject.TierEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.Tier;
                 }
                 case RecordTypeInts.KNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CategoryKeyword");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CategoryKeyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.CategoryKeyword;
                 }
                 case RecordTypeInts.RNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RequiredProjects");
                     item.RequiredProjects.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IResearchProjectGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.RNAM),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.RequiredProjects;
                 }
                 default:

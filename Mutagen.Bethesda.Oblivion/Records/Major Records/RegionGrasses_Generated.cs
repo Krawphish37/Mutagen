@@ -922,7 +922,13 @@ namespace Mutagen.Bethesda.Oblivion
         public virtual int GetHashCode(IRegionGrassesGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Grasses);
+            if (item.Grasses is {} Grassesitem)
+            {
+                foreach (var subItem in Grassesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1214,12 +1220,14 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.RDGS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Grasses");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Grasses = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IGrassGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IGrassGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)RegionGrasses_FieldIndex.Grasses;
                 }
                 default:

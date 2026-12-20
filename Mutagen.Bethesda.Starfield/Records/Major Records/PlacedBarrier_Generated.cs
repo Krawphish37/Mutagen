@@ -99,6 +99,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -128,6 +130,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags,
@@ -726,30 +730,32 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        Emittance = 8,
-        RagdollData = 9,
-        ReferenceGroup = 10,
-        SourcePackIn = 11,
-        IgnoredBySandbox = 12,
-        OwnerFactionRank = 13,
-        LinkedReferences = 14,
-        IsLinkedRefTransient = 15,
-        Ownership = 16,
-        EncounterLocation = 17,
-        Layer = 18,
-        HeadTrackingWeight = 19,
-        LocationRefTypes = 20,
-        EnableParent = 21,
-        ActivationPoint = 22,
-        Scale = 23,
-        Position = 24,
-        Rotation = 25,
-        Comments = 26,
-        Projectile = 27,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        Emittance = 10,
+        RagdollData = 11,
+        ReferenceGroup = 12,
+        SourcePackIn = 13,
+        IgnoredBySandbox = 14,
+        OwnerFactionRank = 15,
+        LinkedReferences = 16,
+        IsLinkedRefTransient = 17,
+        Ownership = 18,
+        EncounterLocation = 19,
+        Layer = 20,
+        HeadTrackingWeight = 21,
+        LocationRefTypes = 22,
+        EnableParent = 23,
+        ActivationPoint = 24,
+        Scale = 25,
+        Position = 26,
+        Rotation = 27,
+        Comments = 28,
+        Projectile = 29,
     }
     #endregion
 
@@ -762,7 +768,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 30;
 
         public static readonly Type MaskType = typeof(PlacedBarrier.Mask<>);
 
@@ -1005,6 +1011,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (PlacedBarrier_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.EditorID:
                     return (PlacedBarrier_FieldIndex)((int)index);
+                case APlacedTrap_FieldIndex.UnknownSubrecords:
+                    return (PlacedBarrier_FieldIndex)((int)index);
+                case APlacedTrap_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedBarrier_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.FormVersion:
                     return (PlacedBarrier_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.Version2:
@@ -1068,6 +1078,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (PlacedBarrier_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (PlacedBarrier_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (PlacedBarrier_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedBarrier_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (PlacedBarrier_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1090,6 +1104,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (PlacedBarrier_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (PlacedBarrier_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (PlacedBarrier_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedBarrier_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

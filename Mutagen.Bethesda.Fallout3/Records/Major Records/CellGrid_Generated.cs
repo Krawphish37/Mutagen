@@ -1011,7 +1011,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.GridX);
             hash.Add(item.GridY);
             hash.Add(item.LandFlags);
-            hash.Add(item.Unknown);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -1241,17 +1241,25 @@ namespace Mutagen.Bethesda.Fallout3
             ICellGrid item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridX");
             item.GridX = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridY");
             item.GridY = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= CellGrid.VersioningBreaks.Break0;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LandFlags");
             item.LandFlags = EnumBinaryTranslation<Cell.LandFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1321,7 +1329,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Int32 GridX => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public Int32 GridY => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public Cell.LandFlag LandFlags => _structData.Span.Length <= 0x8 ? default(Cell.LandFlag) : (Cell.LandFlag)_structData.Span.Slice(0x8, 0x1)[0];
-        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x9 ? UtilityTranslation.Zeros.Slice(3) : _structData.Span.Slice(0x9, 0x3).ToArray();
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x9 ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x9, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

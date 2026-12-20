@@ -182,6 +182,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -201,6 +203,8 @@ namespace Mutagen.Bethesda.Skyrim
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1291,20 +1295,22 @@ namespace Mutagen.Bethesda.Skyrim
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        SkyrimMajorRecordFlags = 6,
-        Name = 7,
-        Description = 8,
-        Icon = 9,
-        Unknown = 10,
-        Teaches = 11,
-        MaxTrainingLevel = 12,
-        SkillWeights = 13,
-        BleedoutDefault = 14,
-        VoicePoints = 15,
-        StatWeights = 16,
-        Unknown2 = 17,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        SkyrimMajorRecordFlags = 8,
+        Name = 9,
+        Description = 10,
+        Icon = 11,
+        Unknown = 12,
+        Teaches = 13,
+        MaxTrainingLevel = 14,
+        SkillWeights = 15,
+        BleedoutDefault = 16,
+        VoicePoints = 17,
+        StatWeights = 18,
+        Unknown2 = 19,
     }
     #endregion
 
@@ -1317,7 +1323,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 11;
 
-        public const ushort FieldCount = 18;
+        public const ushort FieldCount = 20;
 
         public static readonly Type MaskType = typeof(Class.Mask<>);
 
@@ -1642,6 +1648,10 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Class_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.EditorID:
                     return (Class_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Class_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Class_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Class_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1664,6 +1674,10 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Class_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Class_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Class_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Class_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1704,7 +1718,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Class_FieldIndex.SkillWeights) ?? true))
             {
-                if (!lhs.SkillWeights.SequenceEqualNullable(rhs.SkillWeights)) return false;
+                if (!lhs.SkillWeights.DictEqualsNullable(rhs.SkillWeights)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Class_FieldIndex.BleedoutDefault) ?? true))
             {
@@ -1716,7 +1730,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Class_FieldIndex.StatWeights) ?? true))
             {
-                if (!lhs.StatWeights.SequenceEqualNullable(rhs.StatWeights)) return false;
+                if (!lhs.StatWeights.DictEqualsNullable(rhs.StatWeights)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Class_FieldIndex.Unknown2) ?? true))
             {
@@ -1765,10 +1779,20 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(Teachesitem);
             }
             hash.Add(item.MaxTrainingLevel);
-            hash.Add(item.SkillWeights);
+            var SkillWeightsHash = 0;
+            foreach (var subItem in item.SkillWeights)
+            {
+                SkillWeightsHash += HashCode.Combine(subItem.Key, subItem.Value);
+            }
+            hash.Add(SkillWeightsHash);
             hash.Add(item.BleedoutDefault);
             hash.Add(item.VoicePoints);
-            hash.Add(item.StatWeights);
+            var StatWeightsHash = 0;
+            foreach (var subItem in item.StatWeights)
+            {
+                StatWeightsHash += HashCode.Combine(subItem.Key, subItem.Value);
+            }
+            hash.Add(StatWeightsHash);
             hash.Add(item.Unknown2);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -2249,6 +2273,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -2256,10 +2281,12 @@ namespace Mutagen.Bethesda.Skyrim
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Class_FieldIndex.Name;
                 }
                 case RecordTypeInts.DESC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Description");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Description = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -2267,15 +2294,18 @@ namespace Mutagen.Bethesda.Skyrim
                         source: StringsSource.DL,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Class_FieldIndex.Description;
                 }
                 case RecordTypeInts.ICON:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Icon");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Icon = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Class_FieldIndex.Icon;
                 }
                 case RecordTypeInts.DATA:
@@ -2283,28 +2313,44 @@ namespace Mutagen.Bethesda.Skyrim
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Teaches");
                     ClassBinaryCreateTranslation.FillBinaryTeachesCustom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxTrainingLevel");
                     item.MaxTrainingLevel = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 18) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(dataFrame, "SkillWeights");
                     Mutagen.Bethesda.Plugins.Binary.Translations.DictBinaryTranslation<Byte>.Instance.Parse<Skill>(
                         reader: frame,
                         item: item.SkillWeights,
                         transl: ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BleedoutDefault");
                     item.BleedoutDefault = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VoicePoints");
                     item.VoicePoints = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 3) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(dataFrame, "StatWeights");
                     Mutagen.Bethesda.Plugins.Binary.Translations.DictBinaryTranslation<Byte>.Instance.Parse<BasicStat>(
                         reader: frame,
                         item: item.StatWeights,
                         transl: ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
                     item.Unknown2 = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Class_FieldIndex.Unknown2;
                 }
                 default:
@@ -2392,7 +2438,7 @@ namespace Mutagen.Bethesda.Skyrim
         private RangeInt32? _DATALocation;
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min;
-        private bool _Unknown_IsSet => _DATALocation.HasValue;
+        private bool _Unknown_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownLocation + 1 >= 4;
         public Int32 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownLocation, 4)) : default(Int32);
         #endregion
         #region Teaches
@@ -2402,38 +2448,38 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region MaxTrainingLevel
         private int _MaxTrainingLevelLocation => _DATALocation!.Value.Min + 0x5;
-        private bool _MaxTrainingLevel_IsSet => _DATALocation.HasValue;
+        private bool _MaxTrainingLevel_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _MaxTrainingLevelLocation + 1 >= 1;
         public Byte MaxTrainingLevel => _MaxTrainingLevel_IsSet ? _recordData.Span[_MaxTrainingLevelLocation] : default(Byte);
         #endregion
         #region SkillWeights
         private int _SkillWeightsLocation => _DATALocation!.Value.Min + 0x6;
-        private bool _SkillWeights_IsSet => _DATALocation.HasValue;
-        public IReadOnlyDictionary<Skill, Byte> SkillWeights => DictBinaryTranslation<Byte>.Instance.Parse<Skill>(
+        private bool _SkillWeights_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SkillWeightsLocation + 1 >= 18;
+        public IReadOnlyDictionary<Skill, Byte> SkillWeights => _SkillWeights_IsSet ? DictBinaryTranslation<Byte>.Instance.Parse<Skill>(
             new MutagenFrame(new MutagenMemoryReadStream(_recordData.Slice(_SkillWeightsLocation), _package.MetaData)),
             new Dictionary<Skill, Byte>(),
-            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
+            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse) : new Dictionary<Skill, Byte>();
         #endregion
         #region BleedoutDefault
         private int _BleedoutDefaultLocation => _DATALocation!.Value.Min + 0x18;
-        private bool _BleedoutDefault_IsSet => _DATALocation.HasValue;
+        private bool _BleedoutDefault_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _BleedoutDefaultLocation + 1 >= 4;
         public Single BleedoutDefault => _BleedoutDefault_IsSet ? _recordData.Slice(_BleedoutDefaultLocation, 4).Float() : default(Single);
         #endregion
         #region VoicePoints
         private int _VoicePointsLocation => _DATALocation!.Value.Min + 0x1C;
-        private bool _VoicePoints_IsSet => _DATALocation.HasValue;
+        private bool _VoicePoints_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _VoicePointsLocation + 1 >= 4;
         public UInt32 VoicePoints => _VoicePoints_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_VoicePointsLocation, 4)) : default(UInt32);
         #endregion
         #region StatWeights
         private int _StatWeightsLocation => _DATALocation!.Value.Min + 0x20;
-        private bool _StatWeights_IsSet => _DATALocation.HasValue;
-        public IReadOnlyDictionary<BasicStat, Byte> StatWeights => DictBinaryTranslation<Byte>.Instance.Parse<BasicStat>(
+        private bool _StatWeights_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _StatWeightsLocation + 1 >= 3;
+        public IReadOnlyDictionary<BasicStat, Byte> StatWeights => _StatWeights_IsSet ? DictBinaryTranslation<Byte>.Instance.Parse<BasicStat>(
             new MutagenFrame(new MutagenMemoryReadStream(_recordData.Slice(_StatWeightsLocation), _package.MetaData)),
             new Dictionary<BasicStat, Byte>(),
-            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
+            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse) : new Dictionary<BasicStat, Byte>();
         #endregion
         #region Unknown2
         private int _Unknown2Location => _DATALocation!.Value.Min + 0x23;
-        private bool _Unknown2_IsSet => _DATALocation.HasValue;
+        private bool _Unknown2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown2Location + 1 >= 1;
         public Byte Unknown2 => _Unknown2_IsSet ? _recordData.Span[_Unknown2Location] : default(Byte);
         #endregion
         partial void CustomFactoryEnd(

@@ -1216,8 +1216,14 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.Versioning);
             hash.Add(item.ExtraBindDataVersion);
             hash.Add(item.Script);
-            hash.Add(item.Fragments);
-            hash.Add(item.Aliases);
+            foreach (var subItem in item.Fragments)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.Aliases)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1623,19 +1629,29 @@ namespace Mutagen.Bethesda.Fallout4
                 item.Versioning |= QuestAdapter.VersioningBreaks.Break0;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ExtraBindDataVersion");
             item.ExtraBindDataVersion = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "FragmentCount");
             QuestAdapterBinaryCreateTranslation.FillBinaryFragmentCountCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Script");
             QuestAdapterBinaryCreateTranslation.FillBinaryScriptCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Fragments");
             QuestAdapterBinaryCreateTranslation.FillBinaryFragmentsCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Aliases");
             QuestAdapterBinaryCreateTranslation.FillBinaryAliasesCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
         public static partial void FillBinaryFragmentCountCustom(

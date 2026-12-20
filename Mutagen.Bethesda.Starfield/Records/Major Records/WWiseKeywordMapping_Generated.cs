@@ -137,6 +137,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -149,6 +151,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -953,13 +957,15 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        WMTI = 7,
-        Keywords = 8,
-        WMSS = 9,
-        Items = 10,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        WMTI = 9,
+        Keywords = 10,
+        WMSS = 11,
+        Items = 12,
     }
     #endregion
 
@@ -972,7 +978,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 11;
+        public const ushort FieldCount = 13;
 
         public static readonly Type MaskType = typeof(WWiseKeywordMapping.Mask<>);
 
@@ -1256,6 +1262,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (WWiseKeywordMapping_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (WWiseKeywordMapping_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (WWiseKeywordMapping_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (WWiseKeywordMapping_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (WWiseKeywordMapping_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1278,6 +1288,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (WWiseKeywordMapping_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (WWiseKeywordMapping_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (WWiseKeywordMapping_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (WWiseKeywordMapping_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1340,12 +1354,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(WMTIitem);
             }
-            hash.Add(item.Keywords);
+            if (item.Keywords is {} Keywordsitem)
+            {
+                foreach (var subItem in Keywordsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.WMSS is {} WMSSitem)
             {
                 hash.Add(WMSSitem);
             }
-            hash.Add(item.Items);
+            foreach (var subItem in item.Items)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1829,35 +1852,43 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.WMTI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WMTI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WMTI = frame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)WWiseKeywordMapping_FieldIndex.WMTI;
                 }
                 case RecordTypeInts.WMKA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Keywords");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Keywords = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)WWiseKeywordMapping_FieldIndex.Keywords;
                 }
                 case RecordTypeInts.WMSS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WMSS");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WMSS = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)WWiseKeywordMapping_FieldIndex.WMSS;
                 }
                 case RecordTypeInts.WMSI:
                 case RecordTypeInts.WMSD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
                     item.Items.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<WWiseKeywordMappingItem>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: WWiseKeywordMappingItem_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: WWiseKeywordMappingItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)WWiseKeywordMapping_FieldIndex.Items;
                 }
                 default:

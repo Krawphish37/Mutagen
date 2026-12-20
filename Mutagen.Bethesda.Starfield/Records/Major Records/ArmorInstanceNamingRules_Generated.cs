@@ -905,7 +905,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IArmorInstanceNamingRulesGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Rules);
+            foreach (var subItem in item.Rules)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1186,12 +1189,14 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.VNAM:
                 {
                     if (lastParsed.ShortCircuit((int)ArmorInstanceNamingRules_FieldIndex.Rules, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Rules");
                     item.Rules.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<InstanceNamingRuleSet<ArmorInstanceNamingRules.Target>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: InstanceNamingRuleSet_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: InstanceNamingRuleSet<ArmorInstanceNamingRules.Target>.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorInstanceNamingRules_FieldIndex.Rules;
                 }
                 default:

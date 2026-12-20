@@ -72,6 +72,18 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
     {
         var lastParsed = new PreviousParse();
         ModHeader headerMeta = stream.GetModHeader(package);
+        // The fill is the mod overlay's own method, so its target is the mod.
+        if (fill.Target is { } mod)
+        {
+            if (mod is Mutagen.Bethesda.Plugins.Records.IModGetter modGetter)
+            {
+                // Untyped link lookups find a record's type from the file's record headers (C177)
+                if (package.MetaData.RecordInfoCache is { } recordInfo)
+                {
+                    Mutagen.Bethesda.Plugins.Cache.Internals.ModRecordIndex.Register(modGetter, recordInfo);
+                }
+            }
+        }
         var minimumFinalPos = checked((int)(stream.Position + headerMeta.TotalLength));
         fill(
             stream: stream,
@@ -289,7 +301,9 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
         TypedParseParams translationParams,
         RecordTypeFillWrapper fill)
     {
-        var lastParsed = new PreviousParse();
+        // A parent that read an overflow (XXXX) hands the real length of our first subrecord over in LengthOverride
+        // (that subrecord's own header says 0). Apply it to the first subrecord only, like the parent's own loop does.
+        var lastParsed = new PreviousParse(parsedIndex: null, lengthOverride: translationParams.LengthOverride);
         Dictionary<RecordType, int>? recordParseCount = null;
         while (!stream.Complete && stream.Position < finalPos)
         {
@@ -332,6 +346,27 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
                 recordParseCount[parsed.DuplicateParseMarker.Value] = recordParseCount.GetOrAdd(parsed.DuplicateParseMarker.Value) + 1;
             }
             lastParsed = parsed;
+        }
+        LastTypelessEnd = stream.Position;
+    }
+
+    /// <summary>
+    /// Where the last <see cref="FillTypelessSubrecordTypes"/> on this thread stopped (its stream's position).
+    /// A typeless object's factory ends with that call, so right after the factory returns this is how far the object
+    /// read (see BinaryOverlayList.FactoryByCountPerItem).
+    /// </summary>
+    [ThreadStatic]
+    internal static int? LastTypelessEnd;
+
+    /// <summary>
+    /// A group's length counts its own header, so a group claiming less than its header would leave a location parse
+    /// where it is, or move it backwards, and the parse would never end. A record's length never can.
+    /// </summary>
+    internal static void ThrowIfGroupShorterThanHeader(ModKey modKey, long position, VariableHeader varMeta)
+    {
+        if (varMeta.IsGroup && varMeta.TotalLength < varMeta.HeaderLength)
+        {
+            throw new ModGroupsMalformedException(modKey, $"Group at {position} has length {varMeta.TotalLength}, shorter than its {varMeta.HeaderLength} byte header");
         }
     }
 
@@ -386,6 +421,7 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
             var varMeta = stream.MetaData.Constants.GetVariableHeader(stream, constants);
             var recType = translationParams.ConvertToStandard(varMeta.RecordType);
             if (!triggers.TriggeringRecordTypes.Contains(recType)) break;
+            ThrowIfGroupShorterThanHeader(stream.MetaData.ModKey, stream.Position, varMeta);
             if (skipHeader)
             {
                 stream.Position += varMeta.HeaderLength;
@@ -418,6 +454,7 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
             var isTrigger = trigger == recType;
             var includeTrigger = includeTriggers.TriggeringRecordTypes.Contains(recType);
             if (!isTrigger && !includeTrigger) break;
+            ThrowIfGroupShorterThanHeader(stream.MetaData.ModKey, stream.Position, varMeta);
             if (isTrigger)
             {
                 if (skipHeader)
@@ -452,6 +489,7 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
         for (uint i = 0; i < count;)
         {
             var varMeta = stream.MetaData.Constants.GetVariableHeader(stream, constants);
+            ThrowIfGroupShorterThanHeader(stream.MetaData.ModKey, stream.Position, varMeta);
             var recType = varMeta.RecordType;
             if (trigger == recType)
             {
@@ -725,6 +763,7 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
             var isTrigger = trigger == recType;
             var isIncludeTrigger = includeTrigger == recType;
             if (!isTrigger && !isIncludeTrigger) break;
+            ThrowIfGroupShorterThanHeader(stream.MetaData.ModKey, stream.Position, varMeta);
             if (isTrigger)
             {
                 if (skipHeader)
@@ -924,6 +963,17 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
     {
         lock (stream)
         {
+            // Noggog's BinaryReadStream (CSharpExt 4.3.0) loses its place in one case: after a read larger than its
+            // buffer, a seek to exactly the end of the window it has buffered since keeps the unread rest of that
+            // window and lands short, and the seek throws ("Value does not fall within the expected range"). An
+            // overlay reads its top-level groups in any order when they are written in parallel, so some orders hit
+            // it (a plugin whose group starts 4,096 bytes after the end of a group of more than 8 KB, with smaller
+            // groups between). A seek to the start first leaves the stream buffered from a known place; it costs one
+            // buffer's read per group extracted.
+            if (min != 0 && stream is BinaryReadStream)
+            {
+                stream.Position = 0;
+            }
             stream.Position = min;
             var size = checked((int)(max - min));
             if (stream.IsPersistantBacking)

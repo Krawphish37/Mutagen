@@ -198,6 +198,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -219,6 +221,8 @@ namespace Mutagen.Bethesda.Skyrim
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1296,22 +1300,24 @@ namespace Mutagen.Bethesda.Skyrim
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        SkyrimMajorRecordFlags = 6,
-        Type = 7,
-        Category = 8,
-        AlternateSoundFor = 9,
-        SoundFiles = 10,
-        OutputModel = 11,
-        String = 12,
-        Conditions = 13,
-        LoopAndRumble = 14,
-        PercentFrequencyShift = 15,
-        PercentFrequencyVariance = 16,
-        Priority = 17,
-        Variance = 18,
-        StaticAttenuation = 19,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        SkyrimMajorRecordFlags = 8,
+        Type = 9,
+        Category = 10,
+        AlternateSoundFor = 11,
+        SoundFiles = 12,
+        OutputModel = 13,
+        String = 14,
+        Conditions = 15,
+        LoopAndRumble = 16,
+        PercentFrequencyShift = 17,
+        PercentFrequencyVariance = 18,
+        Priority = 19,
+        Variance = 20,
+        StaticAttenuation = 21,
     }
     #endregion
 
@@ -1324,7 +1330,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 13;
 
-        public const ushort FieldCount = 20;
+        public const ushort FieldCount = 22;
 
         public static readonly Type MaskType = typeof(SoundDescriptor.Mask<>);
 
@@ -1468,7 +1474,10 @@ namespace Mutagen.Bethesda.Skyrim
             AssetLinkQuery queryCategories)
         {
             base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
-            obj.SoundFiles.ForEach(x => x.Relink(mapping));
+            if (queryCategories.HasFlag(AssetLinkQuery.Listed))
+            {
+                obj.SoundFiles.RemapListedAssetLinks(mapping);
+            }
         }
         
         #endregion
@@ -1697,6 +1706,10 @@ namespace Mutagen.Bethesda.Skyrim
                     return (SoundDescriptor_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.EditorID:
                     return (SoundDescriptor_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SoundDescriptor_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (SoundDescriptor_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (SoundDescriptor_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1719,6 +1732,10 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.VersionControl:
                     return (SoundDescriptor_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (SoundDescriptor_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SoundDescriptor_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (SoundDescriptor_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1823,13 +1840,19 @@ namespace Mutagen.Bethesda.Skyrim
             }
             hash.Add(item.Category);
             hash.Add(item.AlternateSoundFor);
-            hash.Add(item.SoundFiles);
+            foreach (var subItem in item.SoundFiles)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.OutputModel);
             if (item.String is {} Stringitem)
             {
                 hash.Add(Stringitem);
             }
-            hash.Add(item.Conditions);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
             if (item.LoopAndRumble is {} LoopAndRumbleitem)
             {
                 hash.Add(LoopAndRumbleitem);
@@ -2429,26 +2452,33 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Type = EnumBinaryTranslation<SoundDescriptor.DescriptorType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundDescriptor_FieldIndex.Type;
                 }
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Category");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Category.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundDescriptor_FieldIndex.Category;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AlternateSoundFor");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AlternateSoundFor.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundDescriptor_FieldIndex.AlternateSoundFor;
                 }
                 case RecordTypeInts.ANAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SoundFiles");
                     item.SoundFiles.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAssetLink<SkyrimSoundAssetType>>.Instance.Parse(
                             reader: frame,
@@ -2459,16 +2489,20 @@ namespace Mutagen.Bethesda.Skyrim
                                     r,
                                     item: out listSubItem);
                             }));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundDescriptor_FieldIndex.SoundFiles;
                 }
                 case RecordTypeInts.ONAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OutputModel");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.OutputModel.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundDescriptor_FieldIndex.OutputModel;
                 }
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "String");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.String = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -2476,21 +2510,26 @@ namespace Mutagen.Bethesda.Skyrim
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundDescriptor_FieldIndex.String;
                 }
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Condition_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundDescriptor_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.LNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LoopAndRumble");
                     item.LoopAndRumble = Mutagen.Bethesda.Skyrim.SoundLoopAndRumble.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundDescriptor_FieldIndex.LoopAndRumble;
                 }
                 case RecordTypeInts.BNAM:
@@ -2498,19 +2537,29 @@ namespace Mutagen.Bethesda.Skyrim
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PercentFrequencyShift");
                     item.PercentFrequencyShift = dataFrame.ReadInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PercentFrequencyVariance");
                     item.PercentFrequencyVariance = dataFrame.ReadInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Priority");
                     item.Priority = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Variance");
                     item.Variance = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StaticAttenuation", true);
                     item.StaticAttenuation = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UShort,
                         multiplier: null,
                         divisor: 100f);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)SoundDescriptor_FieldIndex.StaticAttenuation;
                 }
                 default:
@@ -2602,27 +2651,27 @@ namespace Mutagen.Bethesda.Skyrim
         private RangeInt32? _BNAMLocation;
         #region PercentFrequencyShift
         private int _PercentFrequencyShiftLocation => _BNAMLocation!.Value.Min;
-        private bool _PercentFrequencyShift_IsSet => _BNAMLocation.HasValue;
+        private bool _PercentFrequencyShift_IsSet => _BNAMLocation.HasValue && _BNAMLocation!.Value.Max - _PercentFrequencyShiftLocation + 1 >= 1;
         public SByte PercentFrequencyShift => _PercentFrequencyShift_IsSet ? (sbyte)_recordData.Slice(_PercentFrequencyShiftLocation, 1)[0] : default(SByte);
         #endregion
         #region PercentFrequencyVariance
         private int _PercentFrequencyVarianceLocation => _BNAMLocation!.Value.Min + 0x1;
-        private bool _PercentFrequencyVariance_IsSet => _BNAMLocation.HasValue;
+        private bool _PercentFrequencyVariance_IsSet => _BNAMLocation.HasValue && _BNAMLocation!.Value.Max - _PercentFrequencyVarianceLocation + 1 >= 1;
         public SByte PercentFrequencyVariance => _PercentFrequencyVariance_IsSet ? (sbyte)_recordData.Slice(_PercentFrequencyVarianceLocation, 1)[0] : default(SByte);
         #endregion
         #region Priority
         private int _PriorityLocation => _BNAMLocation!.Value.Min + 0x2;
-        private bool _Priority_IsSet => _BNAMLocation.HasValue;
+        private bool _Priority_IsSet => _BNAMLocation.HasValue && _BNAMLocation!.Value.Max - _PriorityLocation + 1 >= 1;
         public Byte Priority => _Priority_IsSet ? _recordData.Span[_PriorityLocation] : default(Byte);
         #endregion
         #region Variance
         private int _VarianceLocation => _BNAMLocation!.Value.Min + 0x3;
-        private bool _Variance_IsSet => _BNAMLocation.HasValue;
+        private bool _Variance_IsSet => _BNAMLocation.HasValue && _BNAMLocation!.Value.Max - _VarianceLocation + 1 >= 1;
         public Byte Variance => _Variance_IsSet ? _recordData.Span[_VarianceLocation] : default(Byte);
         #endregion
         #region StaticAttenuation
         private int _StaticAttenuationLocation => _BNAMLocation!.Value.Min + 0x4;
-        private bool _StaticAttenuation_IsSet => _BNAMLocation.HasValue;
+        private bool _StaticAttenuation_IsSet => _BNAMLocation.HasValue && _BNAMLocation!.Value.Max - _StaticAttenuationLocation + 1 >= 2;
         public Single StaticAttenuation => _StaticAttenuation_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_StaticAttenuationLocation, 2), FloatIntegerType.UShort, multiplier: null, divisor: 100f) : default(Single);
         #endregion
         partial void CustomFactoryEnd(

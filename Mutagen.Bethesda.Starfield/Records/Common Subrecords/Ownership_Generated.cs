@@ -1140,14 +1140,20 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Owner");
                     item.Owner.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoCrime");
                     item.NoCrime = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
                         reader: dataFrame,
                         byteLength: 4,
                         importantByteLength: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Ownership_FieldIndex.NoCrime;
                 }
                 default:
@@ -1222,17 +1228,17 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _XOWNLocation;
         #region Owner
         private int _OwnerLocation => _XOWNLocation!.Value.Min;
-        private bool _Owner_IsSet => _XOWNLocation.HasValue;
+        private bool _Owner_IsSet => _XOWNLocation.HasValue && _XOWNLocation!.Value.Max - _OwnerLocation + 1 >= 4;
         public IFormLinkGetter<IOwnerGetter> Owner => _Owner_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IOwnerGetter>(_package, _recordData.Span.Slice(_OwnerLocation, 0x4), isSet: _Owner_IsSet) : FormLink<IOwnerGetter>.Null;
         #endregion
         #region Unknown
         private int _UnknownLocation => _XOWNLocation!.Value.Min + 0x4;
-        private bool _Unknown_IsSet => _XOWNLocation.HasValue;
+        private bool _Unknown_IsSet => _XOWNLocation.HasValue && _XOWNLocation!.Value.Max - _UnknownLocation + 1 >= 4;
         public Int32 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownLocation, 4)) : default(Int32);
         #endregion
         #region NoCrime
         private int _NoCrimeLocation => _XOWNLocation!.Value.Min + 0x8;
-        private bool _NoCrime_IsSet => _XOWNLocation.HasValue;
+        private bool _NoCrime_IsSet => _XOWNLocation.HasValue && _XOWNLocation!.Value.Max - _NoCrimeLocation + 1 >= 4;
         public Boolean NoCrime => _NoCrime_IsSet ? _recordData.Slice(_NoCrimeLocation, 4)[0] >= 1 : default(Boolean);
         #endregion
         partial void CustomFactoryEnd(

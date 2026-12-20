@@ -166,6 +166,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -192,6 +194,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1259,27 +1263,29 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        Type = 7,
-        X = 8,
-        Y = 9,
-        Width = 10,
-        Height = 11,
-        Orientation = 12,
-        Font = 13,
-        FontColorR = 14,
-        FontColorG = 15,
-        FontColorB = 16,
-        Alignment = 17,
-        Unknown1 = 18,
-        Font2 = 19,
-        Font2ColorR = 20,
-        Font2ColorG = 21,
-        Font2ColorB = 22,
-        Unknown2 = 23,
-        Stats = 24,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        Type = 9,
+        X = 10,
+        Y = 11,
+        Width = 12,
+        Height = 13,
+        Orientation = 14,
+        Font = 15,
+        FontColorR = 16,
+        FontColorG = 17,
+        FontColorB = 18,
+        Alignment = 19,
+        Unknown1 = 20,
+        Font2 = 21,
+        Font2ColorR = 22,
+        Font2ColorG = 23,
+        Font2ColorB = 24,
+        Unknown2 = 25,
+        Stats = 26,
     }
     #endregion
 
@@ -1292,7 +1298,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 18;
 
-        public const ushort FieldCount = 25;
+        public const ushort FieldCount = 27;
 
         public static readonly Type MaskType = typeof(LoadScreenType.Mask<>);
 
@@ -1625,6 +1631,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (LoadScreenType_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (LoadScreenType_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (LoadScreenType_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (LoadScreenType_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (LoadScreenType_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1647,6 +1657,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (LoadScreenType_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (LoadScreenType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (LoadScreenType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (LoadScreenType_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1772,7 +1786,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.FontColorG);
             hash.Add(item.FontColorB);
             hash.Add(item.Alignment);
-            hash.Add(item.Unknown1);
+            hash.AddBytes(item.Unknown1);
             hash.Add(item.Font2);
             hash.Add(item.Font2ColorR);
             hash.Add(item.Font2ColorG);
@@ -2290,50 +2304,86 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
                     item.Type = EnumBinaryTranslation<LoadScreenType.LoadScreenTypeEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "X");
                     item.X = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Y");
                     item.Y = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Width");
                     item.Width = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Height");
                     item.Height = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Orientation");
                     item.Orientation = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Font");
                     item.Font = EnumBinaryTranslation<LoadScreenType.LoadScreenItemEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FontColorR");
                     item.FontColorR = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FontColorG");
                     item.FontColorG = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FontColorB");
                     item.FontColorB = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Alignment");
                     item.Alignment = EnumBinaryTranslation<LoadScreenType.LoadScreenAlignment, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown1");
                     item.Unknown1 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(20));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Font2");
                     item.Font2 = EnumBinaryTranslation<LoadScreenType.LoadScreenItemEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Font2ColorR");
                     item.Font2ColorR = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Font2ColorG");
                     item.Font2ColorG = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Font2ColorB");
                     item.Font2ColorB = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
                     item.Unknown2 = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Stats");
                     item.Stats = EnumBinaryTranslation<LoadScreenType.LoadScreenItemEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)LoadScreenType_FieldIndex.Stats;
                 }
                 default:
@@ -2397,92 +2447,92 @@ namespace Mutagen.Bethesda.Fallout3
         private RangeInt32? _DATALocation;
         #region Type
         private int _TypeLocation => _DATALocation!.Value.Min;
-        private bool _Type_IsSet => _DATALocation.HasValue;
+        private bool _Type_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TypeLocation + 1 >= 4;
         public LoadScreenType.LoadScreenTypeEnum Type => _Type_IsSet ? (LoadScreenType.LoadScreenTypeEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x4)) : default(LoadScreenType.LoadScreenTypeEnum);
         #endregion
         #region X
         private int _XLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _X_IsSet => _DATALocation.HasValue;
+        private bool _X_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _XLocation + 1 >= 4;
         public UInt32 X => _X_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_XLocation, 4)) : default(UInt32);
         #endregion
         #region Y
         private int _YLocation => _DATALocation!.Value.Min + 0x8;
-        private bool _Y_IsSet => _DATALocation.HasValue;
+        private bool _Y_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _YLocation + 1 >= 4;
         public UInt32 Y => _Y_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_YLocation, 4)) : default(UInt32);
         #endregion
         #region Width
         private int _WidthLocation => _DATALocation!.Value.Min + 0xC;
-        private bool _Width_IsSet => _DATALocation.HasValue;
+        private bool _Width_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _WidthLocation + 1 >= 4;
         public UInt32 Width => _Width_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_WidthLocation, 4)) : default(UInt32);
         #endregion
         #region Height
         private int _HeightLocation => _DATALocation!.Value.Min + 0x10;
-        private bool _Height_IsSet => _DATALocation.HasValue;
+        private bool _Height_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _HeightLocation + 1 >= 4;
         public UInt32 Height => _Height_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_HeightLocation, 4)) : default(UInt32);
         #endregion
         #region Orientation
         private int _OrientationLocation => _DATALocation!.Value.Min + 0x14;
-        private bool _Orientation_IsSet => _DATALocation.HasValue;
+        private bool _Orientation_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _OrientationLocation + 1 >= 4;
         public Single Orientation => _Orientation_IsSet ? _recordData.Slice(_OrientationLocation, 4).Float() : default(Single);
         #endregion
         #region Font
         private int _FontLocation => _DATALocation!.Value.Min + 0x18;
-        private bool _Font_IsSet => _DATALocation.HasValue;
+        private bool _Font_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FontLocation + 1 >= 4;
         public LoadScreenType.LoadScreenItemEnum Font => _Font_IsSet ? (LoadScreenType.LoadScreenItemEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FontLocation, 0x4)) : default(LoadScreenType.LoadScreenItemEnum);
         #endregion
         #region FontColorR
         private int _FontColorRLocation => _DATALocation!.Value.Min + 0x1C;
-        private bool _FontColorR_IsSet => _DATALocation.HasValue;
+        private bool _FontColorR_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FontColorRLocation + 1 >= 4;
         public Single FontColorR => _FontColorR_IsSet ? _recordData.Slice(_FontColorRLocation, 4).Float() : default(Single);
         #endregion
         #region FontColorG
         private int _FontColorGLocation => _DATALocation!.Value.Min + 0x20;
-        private bool _FontColorG_IsSet => _DATALocation.HasValue;
+        private bool _FontColorG_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FontColorGLocation + 1 >= 4;
         public Single FontColorG => _FontColorG_IsSet ? _recordData.Slice(_FontColorGLocation, 4).Float() : default(Single);
         #endregion
         #region FontColorB
         private int _FontColorBLocation => _DATALocation!.Value.Min + 0x24;
-        private bool _FontColorB_IsSet => _DATALocation.HasValue;
+        private bool _FontColorB_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FontColorBLocation + 1 >= 4;
         public Single FontColorB => _FontColorB_IsSet ? _recordData.Slice(_FontColorBLocation, 4).Float() : default(Single);
         #endregion
         #region Alignment
         private int _AlignmentLocation => _DATALocation!.Value.Min + 0x28;
-        private bool _Alignment_IsSet => _DATALocation.HasValue;
+        private bool _Alignment_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AlignmentLocation + 1 >= 4;
         public LoadScreenType.LoadScreenAlignment Alignment => _Alignment_IsSet ? (LoadScreenType.LoadScreenAlignment)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_AlignmentLocation, 0x4)) : default(LoadScreenType.LoadScreenAlignment);
         #endregion
         #region Unknown1
         private int _Unknown1Location => _DATALocation!.Value.Min + 0x2C;
         private bool _Unknown1_IsSet => _DATALocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unknown1 => _Unknown1_IsSet ? _recordData.Span.Slice(_Unknown1Location, 20).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> Unknown1 => _Unknown1_IsSet ? _recordData.Span.Slice(_Unknown1Location, 20).ToArray() : new byte[20];
         #endregion
         #region Font2
         private int _Font2Location => _DATALocation!.Value.Min + 0x40;
-        private bool _Font2_IsSet => _DATALocation.HasValue;
+        private bool _Font2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Font2Location + 1 >= 4;
         public LoadScreenType.LoadScreenItemEnum Font2 => _Font2_IsSet ? (LoadScreenType.LoadScreenItemEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_Font2Location, 0x4)) : default(LoadScreenType.LoadScreenItemEnum);
         #endregion
         #region Font2ColorR
         private int _Font2ColorRLocation => _DATALocation!.Value.Min + 0x44;
-        private bool _Font2ColorR_IsSet => _DATALocation.HasValue;
+        private bool _Font2ColorR_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Font2ColorRLocation + 1 >= 4;
         public Single Font2ColorR => _Font2ColorR_IsSet ? _recordData.Slice(_Font2ColorRLocation, 4).Float() : default(Single);
         #endregion
         #region Font2ColorG
         private int _Font2ColorGLocation => _DATALocation!.Value.Min + 0x48;
-        private bool _Font2ColorG_IsSet => _DATALocation.HasValue;
+        private bool _Font2ColorG_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Font2ColorGLocation + 1 >= 4;
         public Single Font2ColorG => _Font2ColorG_IsSet ? _recordData.Slice(_Font2ColorGLocation, 4).Float() : default(Single);
         #endregion
         #region Font2ColorB
         private int _Font2ColorBLocation => _DATALocation!.Value.Min + 0x4C;
-        private bool _Font2ColorB_IsSet => _DATALocation.HasValue;
+        private bool _Font2ColorB_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Font2ColorBLocation + 1 >= 4;
         public Single Font2ColorB => _Font2ColorB_IsSet ? _recordData.Slice(_Font2ColorBLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown2
         private int _Unknown2Location => _DATALocation!.Value.Min + 0x50;
-        private bool _Unknown2_IsSet => _DATALocation.HasValue;
+        private bool _Unknown2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown2Location + 1 >= 4;
         public Int32 Unknown2 => _Unknown2_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_Unknown2Location, 4)) : default(Int32);
         #endregion
         #region Stats
         private int _StatsLocation => _DATALocation!.Value.Min + 0x54;
-        private bool _Stats_IsSet => _DATALocation.HasValue;
+        private bool _Stats_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _StatsLocation + 1 >= 4;
         public LoadScreenType.LoadScreenItemEnum Stats => _Stats_IsSet ? (LoadScreenType.LoadScreenItemEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_StatsLocation, 0x4)) : default(LoadScreenType.LoadScreenItemEnum);
         #endregion
         partial void CustomFactoryEnd(

@@ -189,6 +189,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -206,6 +208,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1179,18 +1183,20 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        QuestStageOnWin = 8,
-        QuestStageOnLoss = 9,
-        SRAN = 10,
-        SGEN = 11,
-        Quest = 12,
-        Keywords = 13,
-        Scenes = 14,
-        DIFF = 15,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        QuestStageOnWin = 10,
+        QuestStageOnLoss = 11,
+        SRAN = 12,
+        SGEN = 13,
+        Quest = 14,
+        Keywords = 15,
+        Scenes = 16,
+        DIFF = 17,
     }
     #endregion
 
@@ -1203,7 +1209,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 9;
 
-        public const ushort FieldCount = 16;
+        public const ushort FieldCount = 18;
 
         public static readonly Type MaskType = typeof(SpeechChallenge.Mask<>);
 
@@ -1532,6 +1538,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (SpeechChallenge_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (SpeechChallenge_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SpeechChallenge_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (SpeechChallenge_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (SpeechChallenge_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1554,6 +1564,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (SpeechChallenge_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (SpeechChallenge_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SpeechChallenge_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (SpeechChallenge_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1651,11 +1665,23 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.SRAN);
             hash.Add(item.SGEN);
             hash.Add(item.Quest);
-            hash.Add(item.Keywords);
-            hash.Add(item.Scenes);
+            if (item.Keywords is {} Keywordsitem)
+            {
+                foreach (var subItem in Keywordsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Scenes is {} Scenesitem)
+            {
+                foreach (var subItem in Scenesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.DIFF is {} DIFFItem)
             {
-                hash.Add(DIFFItem);
+                hash.AddBytes(DIFFItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -2230,42 +2256,55 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.VirtualMachineAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SpeechChallenge_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.SPWI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QuestStageOnWin");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.QuestStageOnWin = frame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SpeechChallenge_FieldIndex.QuestStageOnWin;
                 }
                 case RecordTypeInts.SPLO:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QuestStageOnLoss");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.QuestStageOnLoss = frame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SpeechChallenge_FieldIndex.QuestStageOnLoss;
                 }
                 case RecordTypeInts.SRAN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SRAN");
                     item.SRAN = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SpeechChallenge_FieldIndex.SRAN;
                 }
                 case RecordTypeInts.SGEN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SGEN");
                     item.SGEN = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SpeechChallenge_FieldIndex.SGEN;
                 }
                 case RecordTypeInts.SPQU:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Quest");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Quest.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SpeechChallenge_FieldIndex.Quest;
                 }
                 case RecordTypeInts.KSIZ:
                 case RecordTypeInts.KWDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Keywords");
                     item.Keywords = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame,
@@ -2274,22 +2313,27 @@ namespace Mutagen.Bethesda.Starfield
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.KWDA),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SpeechChallenge_FieldIndex.Keywords;
                 }
                 case RecordTypeInts.SPMA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Scenes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Scenes = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISceneGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<ISceneGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SpeechChallenge_FieldIndex.Scenes;
                 }
                 case RecordTypeInts.DIFF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DIFF");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DIFF = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SpeechChallenge_FieldIndex.DIFF;
                 }
                 case RecordTypeInts.XXXX:

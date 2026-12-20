@@ -1079,7 +1079,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.MagicSchool);
             hash.Add(item.VisualEffect);
             hash.Add(item.Flags);
-            hash.Add(item.Unknown);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -1326,25 +1326,35 @@ namespace Mutagen.Bethesda.Oblivion
             IScriptEffectData item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Script");
             item.Script.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= ScriptEffectData.VersioningBreaks.Break0 | ScriptEffectData.VersioningBreaks.Break1;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MagicSchool");
             item.MagicSchool = EnumBinaryTranslation<MagicSchool, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VisualEffect");
             item.VisualEffect.SetTo(RecordTypeBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= ScriptEffectData.VersioningBreaks.Break1;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
             item.Flags = EnumBinaryTranslation<ScriptEffect.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1416,7 +1426,7 @@ namespace Mutagen.Bethesda.Oblivion
         public MagicSchool MagicSchool => _structData.Span.Length <= 0x4 ? default(MagicSchool) : (MagicSchool)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
         public IEDIDLinkGetter<IMagicEffectGetter> VisualEffect => _structData.Length <= 0x8 ? EDIDLink<IMagicEffectGetter>.Null : new EDIDLink<IMagicEffectGetter>(new RecordType(BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4))));
         public ScriptEffect.Flag Flags => _structData.Span.Length <= 0xC ? default(ScriptEffect.Flag) : (ScriptEffect.Flag)_structData.Span.Slice(0xC, 0x1)[0];
-        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0xD ? UtilityTranslation.Zeros.Slice(3) : _structData.Span.Slice(0xD, 0x3).ToArray();
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0xD ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0xD, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

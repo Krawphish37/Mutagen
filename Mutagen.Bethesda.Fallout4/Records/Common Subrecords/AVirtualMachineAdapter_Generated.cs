@@ -985,7 +985,10 @@ namespace Mutagen.Bethesda.Fallout4
             var hash = new HashCode();
             hash.Add(item.Version);
             hash.Add(item.ObjectFormat);
-            hash.Add(item.Scripts);
+            foreach (var subItem in item.Scripts)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1232,11 +1235,17 @@ namespace Mutagen.Bethesda.Fallout4
             IAVirtualMachineAdapter item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Version");
             item.Version = frame.ReadInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectFormat");
             item.ObjectFormat = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Scripts");
             AVirtualMachineAdapterBinaryCreateTranslation.FillBinaryScriptsCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
         public static partial void FillBinaryScriptsCustom(

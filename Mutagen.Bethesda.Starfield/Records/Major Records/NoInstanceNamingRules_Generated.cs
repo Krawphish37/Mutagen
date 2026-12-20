@@ -905,7 +905,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(INoInstanceNamingRulesGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Rules);
+            foreach (var subItem in item.Rules)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1186,12 +1189,14 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.VNAM:
                 {
                     if (lastParsed.ShortCircuit((int)NoInstanceNamingRules_FieldIndex.Rules, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Rules");
                     item.Rules.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<InstanceNamingRuleSet<NoInstanceNamingRules.Target>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: InstanceNamingRuleSet_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: InstanceNamingRuleSet<NoInstanceNamingRules.Target>.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NoInstanceNamingRules_FieldIndex.Rules;
                 }
                 default:

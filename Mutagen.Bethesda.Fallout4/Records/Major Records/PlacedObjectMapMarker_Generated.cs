@@ -1224,14 +1224,17 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.FNAM:
                 {
                     if (lastParsed.ShortCircuit((int)PlacedObjectMapMarker_FieldIndex.Flags, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<PlacedObjectMapMarker.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObjectMapMarker_FieldIndex.Flags;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -1239,6 +1242,7 @@ namespace Mutagen.Bethesda.Fallout4
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObjectMapMarker_FieldIndex.Name;
                 }
                 case RecordTypeInts.TNAM:
@@ -1246,11 +1250,15 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
                     item.Type = EnumBinaryTranslation<PlacedObjectMapMarker.Types, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)PlacedObjectMapMarker_FieldIndex.Unknown;
                 }
                 default:
@@ -1336,12 +1344,12 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _TNAMLocation;
         #region Type
         private int _TypeLocation => _TNAMLocation!.Value.Min;
-        private bool _Type_IsSet => _TNAMLocation.HasValue;
+        private bool _Type_IsSet => _TNAMLocation.HasValue && _TNAMLocation!.Value.Max - _TypeLocation + 1 >= 1;
         public PlacedObjectMapMarker.Types Type => _Type_IsSet ? (PlacedObjectMapMarker.Types)_recordData.Span.Slice(_TypeLocation, 0x1)[0] : default(PlacedObjectMapMarker.Types);
         #endregion
         #region Unknown
         private int _UnknownLocation => _TNAMLocation!.Value.Min + 0x1;
-        private bool _Unknown_IsSet => _TNAMLocation.HasValue;
+        private bool _Unknown_IsSet => _TNAMLocation.HasValue && _TNAMLocation!.Value.Max - _UnknownLocation + 1 >= 1;
         public Byte Unknown => _Unknown_IsSet ? _recordData.Span[_UnknownLocation] : default(Byte);
         #endregion
         partial void CustomFactoryEnd(

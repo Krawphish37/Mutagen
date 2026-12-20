@@ -337,6 +337,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -363,6 +365,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1839,27 +1843,29 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        Components = 8,
-        Name = 9,
-        Relations = 10,
-        Keyword = 11,
-        Flags = 12,
-        SharedCrimeFactionList = 13,
-        CrimeValues = 14,
-        Prisons = 15,
-        Ranks = 16,
-        VendorBuySellList = 17,
-        MerchantContainer = 18,
-        VendorValues = 19,
-        VendorLocation = 20,
-        Conditions = 21,
-        VoiceType = 22,
-        Herd = 23,
-        FormationRadius = 24,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        Components = 10,
+        Name = 11,
+        Relations = 12,
+        Keyword = 13,
+        Flags = 14,
+        SharedCrimeFactionList = 15,
+        CrimeValues = 16,
+        Prisons = 17,
+        Ranks = 18,
+        VendorBuySellList = 19,
+        MerchantContainer = 20,
+        VendorValues = 21,
+        VendorLocation = 22,
+        Conditions = 23,
+        VoiceType = 24,
+        Herd = 25,
+        FormationRadius = 26,
     }
     #endregion
 
@@ -1872,7 +1878,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 18;
 
-        public const ushort FieldCount = 25;
+        public const ushort FieldCount = 27;
 
         public static readonly Type MaskType = typeof(Faction.Mask<>);
 
@@ -2361,6 +2367,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (Faction_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (Faction_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Faction_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Faction_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Faction_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2383,6 +2393,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Faction_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Faction_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Faction_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Faction_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2521,12 +2535,18 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(VirtualMachineAdapteritem);
             }
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
             }
-            hash.Add(item.Relations);
+            foreach (var subItem in item.Relations)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.Keyword);
             hash.Add(item.Flags);
             hash.Add(item.SharedCrimeFactionList);
@@ -2534,8 +2554,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(CrimeValuesitem);
             }
-            hash.Add(item.Prisons);
-            hash.Add(item.Ranks);
+            if (item.Prisons is {} Prisonsitem)
+            {
+                foreach (var subItem in Prisonsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            foreach (var subItem in item.Ranks)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.VendorBuySellList);
             hash.Add(item.MerchantContainer);
             if (item.VendorValues is {} VendorValuesitem)
@@ -2546,7 +2575,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(VendorLocationitem);
             }
-            hash.Add(item.Conditions);
+            if (item.Conditions is {} Conditionsitem)
+            {
+                foreach (var subItem in Conditionsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.VoiceType);
             if (item.Herd is {} Herditem)
             {
@@ -3442,23 +3477,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.VirtualMachineAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.Components;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -3466,51 +3506,64 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.Name;
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Relations");
                     item.Relations.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Relation>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Relation_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Relation.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.Relations;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Keyword");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Keyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.Keyword;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<Faction.FactionFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.Flags;
                 }
                 case RecordTypeInts.CRGR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SharedCrimeFactionList");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SharedCrimeFactionList.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.SharedCrimeFactionList;
                 }
                 case RecordTypeInts.CRVA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CrimeValues");
                     item.CrimeValues = Mutagen.Bethesda.Starfield.CrimeValues.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.CrimeValues;
                 }
                 case RecordTypeInts.PRIS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Prisons");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Prisons = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<FactionPrisons>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FactionPrisons.TryCreateFromBinary)
                         .CastExtendedList<FactionPrisons>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.Prisons;
                 }
                 case RecordTypeInts.RNAM:
@@ -3518,40 +3571,51 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.FNAM:
                 case RecordTypeInts.INAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Ranks");
                     item.Ranks.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Rank>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Rank_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Rank.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.Ranks;
                 }
                 case RecordTypeInts.VEND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VendorBuySellList");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VendorBuySellList.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.VendorBuySellList;
                 }
                 case RecordTypeInts.VENC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MerchantContainer");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MerchantContainer.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.MerchantContainer;
                 }
                 case RecordTypeInts.VENV:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VendorValues");
                     item.VendorValues = Mutagen.Bethesda.Starfield.VendorValues.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.VendorValues;
                 }
                 case RecordTypeInts.PLVD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VendorLocation");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.VendorLocation = Mutagen.Bethesda.Starfield.LocationTargetRadius.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.VendorLocation;
                 }
                 case RecordTypeInts.CTDA:
                 case RecordTypeInts.CITC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.ParsePerItem(
                             reader: frame,
@@ -3561,31 +3625,38 @@ namespace Mutagen.Bethesda.Starfield
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary)
                         .CastExtendedList<Condition>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.VTCK:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VoiceType");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VoiceType.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.VoiceType;
                 }
                 case RecordTypeInts.CRHR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Herd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength;
                     var nextRec = frame.GetSubrecord();
                     if (nextRec.RecordType != RecordTypes.HERD) throw new ArgumentException("Marker was read but not followed by expected subrecord.");
                     contentLength = nextRec.ContentLength;
                     item.Herd = Mutagen.Bethesda.Starfield.FactionHerd.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.Herd;
                 }
                 case RecordTypeInts.CRGP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FormationRadius");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength;
                     var nextRec = frame.GetSubrecord();
                     if (nextRec.RecordType != RecordTypes.GRPH) throw new ArgumentException("Marker was read but not followed by expected subrecord.");
                     contentLength = nextRec.ContentLength;
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FormationRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Faction_FieldIndex.FormationRadius;
                 }
                 case RecordTypeInts.XXXX:

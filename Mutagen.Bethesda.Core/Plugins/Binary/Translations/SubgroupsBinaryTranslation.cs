@@ -29,6 +29,7 @@ internal sealed class SubgroupsBinaryTranslation<T>
         var fk = FormKeyBinaryTranslation.Instance.Parse(group.ContainedRecordTypeData, frame.MetaData.MasterReferences);
         record = MajorRecordInstantiator<T>.Activator(fk, frame.MetaData.Constants.Release);
         Subgroups.ParseSubgroups(frame, (IMajorRecord)record);
+        OrphanedSubgroupStandIns.Mark(record);
         return true;
     }
 
@@ -51,6 +52,22 @@ internal sealed class SubgroupsBinaryTranslation<T>
         majorWritable.FormVersion = package.MetaData.Constants.DefaultFormVersion!.Value;
         group.HeaderAndContentData.Span.CopyTo(bytes.AsSpan().Slice(majorWritable.HeaderLength));
         record = LoquiBinaryOverlayTranslation<T>.Create(new OverlayStream(bytes, package.MetaData), package, recordTypeConverter: null);
+        OrphanedSubgroupStandIns.Mark(record);
         return true;
     }
+}
+
+/// <summary>
+/// The records made to hold a child group whose own record the plugin doesn't have (Fallout 4's DLCRobot.esm holds the
+/// scenes of two Fallout4.esm quests without the quests). The stand-in only carries the group: writing it as a record
+/// would add an empty override of the master's record, which blanks that record in the game. So the writer writes its
+/// child group alone. A copy of a stand-in (DeepCopy, an override copied into another mod) is a real record.
+/// </summary>
+internal static class OrphanedSubgroupStandIns
+{
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, object> StandIns = new();
+
+    public static void Mark(object record) => StandIns.AddOrUpdate(record, StandIns);
+
+    public static bool IsStandIn(object record) => StandIns.TryGetValue(record, out _);
 }

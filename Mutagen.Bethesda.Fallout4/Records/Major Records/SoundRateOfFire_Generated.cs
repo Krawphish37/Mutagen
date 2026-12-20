@@ -775,7 +775,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.File?.Relink(mapping);
+                obj.File = obj.File?.RelinkToNew(mapping);
             }
         }
         
@@ -1141,15 +1141,19 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.INTV:
                 {
                     if (lastParsed.ShortCircuit((int)SoundRateOfFire_FieldIndex.RotationsPerMinute, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RotationsPerMinute");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RotationsPerMinute = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundRateOfFire_FieldIndex.RotationsPerMinute;
                 }
                 case RecordTypeInts.FNAM:
                 {
                     if (lastParsed.ShortCircuit((int)SoundRateOfFire_FieldIndex.File, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "File");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.File = AssetLinkBinaryTranslation.Instance.Parse<Fallout4SoundAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundRateOfFire_FieldIndex.File;
                 }
                 case RecordTypeInts.ITME: // End Marker

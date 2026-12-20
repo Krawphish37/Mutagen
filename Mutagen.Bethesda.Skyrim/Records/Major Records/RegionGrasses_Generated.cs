@@ -928,7 +928,13 @@ namespace Mutagen.Bethesda.Skyrim
         public virtual int GetHashCode(IRegionGrassesGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Grasses);
+            if (item.Grasses is {} Grassesitem)
+            {
+                foreach (var subItem in Grassesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1227,12 +1233,14 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.RDGS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Grasses");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Grasses = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<RegionGrass>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: RegionGrass.TryCreateFromBinary)
                         .CastExtendedList<RegionGrass>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)RegionGrasses_FieldIndex.Grasses;
                 }
                 default:

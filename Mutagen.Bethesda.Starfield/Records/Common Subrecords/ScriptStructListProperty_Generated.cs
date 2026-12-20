@@ -909,7 +909,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IScriptStructListPropertyGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Structs);
+            foreach (var subItem in item.Structs)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1183,11 +1186,13 @@ namespace Mutagen.Bethesda.Starfield
             ScriptPropertyBinaryCreateTranslation.FillBinaryStructs(
                 item: item,
                 frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Structs");
             item.Structs.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ScriptEntryStructs>.Instance.Parse(
-                    amount: checked((int)frame.ReadUInt32()),
+                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                     reader: frame,
                     transl: ScriptEntryStructs.TryCreateFromBinary));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

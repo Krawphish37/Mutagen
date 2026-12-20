@@ -399,6 +399,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -439,6 +441,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -2094,41 +2098,43 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        ObjectBounds = 7,
-        Name = 8,
-        Script = 9,
-        ObjectEffect = 10,
-        BipedData = 11,
-        MaleBipedModel = 12,
-        MaleWorldModel = 13,
-        MaleIcon = 14,
-        MaleMessageIcon = 15,
-        FemaleBipedModel = 16,
-        FemaleWorldModel = 17,
-        FemaleIcon = 18,
-        FemaleMessageIcon = 19,
-        RagdollConstraintTemplate = 20,
-        Destructible = 21,
-        RepairList = 22,
-        BipedModelList = 23,
-        EquipmentType = 24,
-        PickUpSound = 25,
-        DropSound = 26,
-        Value = 27,
-        Health = 28,
-        Weight = 29,
-        DamageResistance = 30,
-        DnamSlot1 = 31,
-        DamageThreshold = 32,
-        DnamSlot2 = 33,
-        DnamUnused = 34,
-        OverridesAnimationSounds = 35,
-        AnimationSounds = 36,
-        AnimationSoundsTemplate = 37,
-        DNAMDataTypeState = 38,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        ObjectBounds = 9,
+        Name = 10,
+        Script = 11,
+        ObjectEffect = 12,
+        BipedData = 13,
+        MaleBipedModel = 14,
+        MaleWorldModel = 15,
+        MaleIcon = 16,
+        MaleMessageIcon = 17,
+        FemaleBipedModel = 18,
+        FemaleWorldModel = 19,
+        FemaleIcon = 20,
+        FemaleMessageIcon = 21,
+        RagdollConstraintTemplate = 22,
+        Destructible = 23,
+        RepairList = 24,
+        BipedModelList = 25,
+        EquipmentType = 26,
+        PickUpSound = 27,
+        DropSound = 28,
+        Value = 29,
+        Health = 30,
+        Weight = 31,
+        DamageResistance = 32,
+        DnamSlot1 = 33,
+        DamageThreshold = 34,
+        DnamSlot2 = 35,
+        DnamUnused = 36,
+        OverridesAnimationSounds = 37,
+        AnimationSounds = 38,
+        AnimationSoundsTemplate = 39,
+        DNAMDataTypeState = 40,
     }
     #endregion
 
@@ -2141,7 +2147,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 32;
 
-        public const ushort FieldCount = 39;
+        public const ushort FieldCount = 41;
 
         public static readonly Type MaskType = typeof(Armor.Mask<>);
 
@@ -2685,6 +2691,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Armor_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (Armor_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Armor_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Armor_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Armor_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2707,6 +2717,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Armor_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Armor_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Armor_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Armor_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2970,7 +2984,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 hash.Add(OverridesAnimationSoundsitem);
             }
-            hash.Add(item.AnimationSounds);
+            foreach (var subItem in item.AnimationSounds)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.AnimationSoundsTemplate);
             hash.Add(item.DNAMDataTypeState);
             hash.Add(base.GetHashCode());
@@ -3887,42 +3904,54 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Fallout3.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.Name;
                 }
                 case RecordTypeInts.SCRI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Script");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Script.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.Script;
                 }
                 case RecordTypeInts.EITM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectEffect");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ObjectEffect.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.ObjectEffect;
                 }
                 case RecordTypeInts.BMDT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BipedData");
                     item.BipedData = Mutagen.Bethesda.Fallout3.BipedData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.BipedData;
                 }
                 case RecordTypeInts.MODL:
                 case RecordTypeInts.MODT:
                 case RecordTypeInts.MODS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaleBipedModel");
                     item.MaleBipedModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.MaleBipedModel;
                 }
                 case RecordTypeInts.MODB:
@@ -3931,30 +3960,38 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)Armor_FieldIndex.BipedData)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaleBipedModel");
                         item.MaleBipedModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                             frame: frame,
                             translationParams: translationParams.DoNotShortCircuit());
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Armor_FieldIndex.MaleBipedModel, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Armor_FieldIndex.MaleBipedModel)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaleWorldModel");
                         item.MaleWorldModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                             frame: frame,
                             translationParams: translationParams.With(Armor_Registration.MaleWorldModelConverter).DoNotShortCircuit());
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Armor_FieldIndex.MaleWorldModel, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Armor_FieldIndex.MaleMessageIcon)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FemaleBipedModel");
                         item.FemaleBipedModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                             frame: frame,
                             translationParams: translationParams.With(Armor_Registration.FemaleBipedModelConverter).DoNotShortCircuit());
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Armor_FieldIndex.FemaleBipedModel, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Armor_FieldIndex.FemaleBipedModel)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FemaleWorldModel");
                         item.FemaleWorldModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                             frame: frame,
                             translationParams: translationParams.With(Armor_Registration.FemaleWorldModelConverter).DoNotShortCircuit());
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Armor_FieldIndex.FemaleWorldModel, nextRecordType);
                     }
                     else
@@ -3962,24 +3999,32 @@ namespace Mutagen.Bethesda.Fallout3
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaleBipedModel");
                                 item.MaleBipedModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                                     frame: frame,
                                     translationParams: translationParams.DoNotShortCircuit());
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Armor_FieldIndex.MaleBipedModel, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaleWorldModel");
                                 item.MaleWorldModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                                     frame: frame,
                                     translationParams: translationParams.With(Armor_Registration.MaleWorldModelConverter).DoNotShortCircuit());
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Armor_FieldIndex.MaleWorldModel, nextRecordType);
                             case 2:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FemaleBipedModel");
                                 item.FemaleBipedModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                                     frame: frame,
                                     translationParams: translationParams.With(Armor_Registration.FemaleBipedModelConverter).DoNotShortCircuit());
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Armor_FieldIndex.FemaleBipedModel, nextRecordType);
                             case 3:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FemaleWorldModel");
                                 item.FemaleWorldModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                                     frame: frame,
                                     translationParams: translationParams.With(Armor_Registration.FemaleWorldModelConverter).DoNotShortCircuit());
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Armor_FieldIndex.FemaleWorldModel, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -3990,27 +4035,33 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.MO2T:
                 case RecordTypeInts.MO2S:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaleWorldModel");
                     item.MaleWorldModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(Armor_Registration.MaleWorldModelConverter).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.MaleWorldModel;
                 }
                 case RecordTypeInts.ICON:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaleIcon");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MaleIcon = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.MaleIcon;
                 }
                 case RecordTypeInts.MICO:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaleMessageIcon");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MaleMessageIcon = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.MaleMessageIcon;
                 }
                 case RecordTypeInts.MOD3:
@@ -4018,85 +4069,107 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.MO3S:
                 case RecordTypeInts.MOSD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FemaleBipedModel");
                     item.FemaleBipedModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(Armor_Registration.FemaleBipedModelConverter).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.FemaleBipedModel;
                 }
                 case RecordTypeInts.MOD4:
                 case RecordTypeInts.MO4T:
                 case RecordTypeInts.MO4S:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FemaleWorldModel");
                     item.FemaleWorldModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(Armor_Registration.FemaleWorldModelConverter).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.FemaleWorldModel;
                 }
                 case RecordTypeInts.ICO2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FemaleIcon");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FemaleIcon = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.FemaleIcon;
                 }
                 case RecordTypeInts.MIC2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FemaleMessageIcon");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FemaleMessageIcon = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.FemaleMessageIcon;
                 }
                 case RecordTypeInts.BMCT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RagdollConstraintTemplate");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RagdollConstraintTemplate = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.RagdollConstraintTemplate;
                 }
                 case RecordTypeInts.DEST:
                 case RecordTypeInts.DSTD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Destructible");
                     item.Destructible = Mutagen.Bethesda.Fallout3.Destructible.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.Destructible;
                 }
                 case RecordTypeInts.REPL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RepairList");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RepairList.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.RepairList;
                 }
                 case RecordTypeInts.BIPL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BipedModelList");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BipedModelList.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.BipedModelList;
                 }
                 case RecordTypeInts.ETYP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EquipmentType");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EquipmentType = EnumBinaryTranslation<EquipType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.EquipmentType;
                 }
                 case RecordTypeInts.YNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PickUpSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.PickUpSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.PickUpSound;
                 }
                 case RecordTypeInts.ZNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DropSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DropSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.DropSound;
                 }
                 case RecordTypeInts.DATA:
@@ -4104,11 +4177,17 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Value");
                     item.Value = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Health");
                     item.Health = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Weight");
                     item.Weight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Armor_FieldIndex.Weight;
                 }
                 case RecordTypeInts.DNAM:
@@ -4116,24 +4195,35 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DamageResistance");
                     item.DamageResistance = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DnamSlot1");
                     item.DnamSlot1 = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= Armor.DNAMDataType.Break0;
                         return (int)Armor_FieldIndex.DnamSlot1;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DamageThreshold");
                     item.DamageThreshold = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DnamSlot2");
                     item.DnamSlot2 = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DnamUnused");
                     item.DnamUnused = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Armor_FieldIndex.DnamUnused;
                 }
                 case RecordTypeInts.BNAM:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "OverridesAnimationSounds");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -4141,25 +4231,30 @@ namespace Mutagen.Bethesda.Fallout3
                             reader: frame.SpawnWithLength(contentLength),
                             byteLength: 4);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.OverridesAnimationSounds;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AnimationSounds");
                     item.AnimationSounds.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ArmorAnimationSound>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: ArmorAnimationSound_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: ArmorAnimationSound.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.AnimationSounds;
                 }
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "AnimationSoundsTemplate");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.AnimationSoundsTemplate.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.AnimationSoundsTemplate;
                 }
                 default:
@@ -4296,44 +4391,44 @@ namespace Mutagen.Bethesda.Fallout3
         private RangeInt32? _DATALocation;
         #region Value
         private int _ValueLocation => _DATALocation!.Value.Min;
-        private bool _Value_IsSet => _DATALocation.HasValue;
+        private bool _Value_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ValueLocation + 1 >= 4;
         public Int32 Value => _Value_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_ValueLocation, 4)) : default(Int32);
         #endregion
         #region Health
         private int _HealthLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _Health_IsSet => _DATALocation.HasValue;
+        private bool _Health_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _HealthLocation + 1 >= 4;
         public Int32 Health => _Health_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_HealthLocation, 4)) : default(Int32);
         #endregion
         #region Weight
         private int _WeightLocation => _DATALocation!.Value.Min + 0x8;
-        private bool _Weight_IsSet => _DATALocation.HasValue;
+        private bool _Weight_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _WeightLocation + 1 >= 4;
         public Single Weight => _Weight_IsSet ? _recordData.Slice(_WeightLocation, 4).Float() : default(Single);
         #endregion
         private RangeInt32? _DNAMLocation;
         public Armor.DNAMDataType DNAMDataTypeState { get; private set; }
         #region DamageResistance
         private int _DamageResistanceLocation => _DNAMLocation!.Value.Min;
-        private bool _DamageResistance_IsSet => _DNAMLocation.HasValue;
+        private bool _DamageResistance_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DamageResistanceLocation + 1 >= 2;
         public Int16 DamageResistance => _DamageResistance_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_DamageResistanceLocation, 2)) : default(Int16);
         #endregion
         #region DnamSlot1
         private int _DnamSlot1Location => _DNAMLocation!.Value.Min + 0x2;
-        private bool _DnamSlot1_IsSet => _DNAMLocation.HasValue;
+        private bool _DnamSlot1_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DnamSlot1Location + 1 >= 2;
         public UInt16 DnamSlot1 => _DnamSlot1_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_DnamSlot1Location, 2)) : default(UInt16);
         #endregion
         #region DamageThreshold
         private int _DamageThresholdLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _DamageThreshold_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Armor.DNAMDataType.Break0);
+        private bool _DamageThreshold_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Armor.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _DamageThresholdLocation + 1 >= 4;
         public Single DamageThreshold => _DamageThreshold_IsSet ? _recordData.Slice(_DamageThresholdLocation, 4).Float() : default(Single);
         #endregion
         #region DnamSlot2
         private int _DnamSlot2Location => _DNAMLocation!.Value.Min + 0x8;
-        private bool _DnamSlot2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Armor.DNAMDataType.Break0);
+        private bool _DnamSlot2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Armor.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _DnamSlot2Location + 1 >= 2;
         public UInt16 DnamSlot2 => _DnamSlot2_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_DnamSlot2Location, 2)) : default(UInt16);
         #endregion
         #region DnamUnused
         private int _DnamUnusedLocation => _DNAMLocation!.Value.Min + 0xA;
-        private bool _DnamUnused_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Armor.DNAMDataType.Break0);
+        private bool _DnamUnused_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Armor.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _DnamUnusedLocation + 1 >= 2;
         public UInt16 DnamUnused => _DnamUnused_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_DnamUnusedLocation, 2)) : default(UInt16);
         #endregion
         #region OverridesAnimationSounds

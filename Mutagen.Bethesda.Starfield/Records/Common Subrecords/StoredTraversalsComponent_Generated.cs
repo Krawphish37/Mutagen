@@ -1045,8 +1045,14 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IStoredTraversalsComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Traversals);
-            hash.Add(item.ActivatorTraversals);
+            foreach (var subItem in item.Traversals)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.ActivatorTraversals)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1381,16 +1387,20 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(dataFrame, "Traversals");
                     item.Traversals.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<TraversalReference>.Instance.Parse(
-                            amount: checked((int)frame.ReadUInt32()),
+                            amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                             reader: frame,
                             transl: TraversalReference.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(dataFrame, "ActivatorTraversals");
                     item.ActivatorTraversals.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<StoredTraversalsComponentItem>.Instance.Parse(
-                            amount: checked((int)frame.ReadUInt32()),
+                            amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                             reader: frame,
                             transl: StoredTraversalsComponentItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)StoredTraversalsComponent_FieldIndex.ActivatorTraversals;
                 }
                 case RecordTypeInts.XXXX:
@@ -1459,13 +1469,13 @@ namespace Mutagen.Bethesda.Starfield
         #region Traversals
         private int _TraversalsLocation => _STRDLocation!.Value.Min;
         private bool _Traversals_IsSet => _STRDLocation.HasValue;
-        public IReadOnlyList<ITraversalReferenceGetter> Traversals { get; private set; } = null!;
+        public IReadOnlyList<ITraversalReferenceGetter> Traversals { get; private set; } = [];
         protected int TraversalsEndingPos;
         #endregion
         #region ActivatorTraversals
         private int _ActivatorTraversalsLocation => TraversalsEndingPos;
         private bool _ActivatorTraversals_IsSet => _STRDLocation.HasValue;
-        public IReadOnlyList<IStoredTraversalsComponentItemGetter> ActivatorTraversals { get; private set; } = null!;
+        public IReadOnlyList<IStoredTraversalsComponentItemGetter> ActivatorTraversals { get; private set; } = [];
         protected int ActivatorTraversalsEndingPos;
         #endregion
         partial void CustomFactoryEnd(
@@ -1505,21 +1515,24 @@ namespace Mutagen.Bethesda.Starfield
                 offset: offset,
                 translationParams: translationParams,
                 fill: ret.FillRecordType);
+            if (ret._STRDLocation.HasValue)
             {
-                var tempStream = new OverlayStream(ret._recordData, package)
                 {
-                    Position = ret._TraversalsLocation
-                };
-                ret.Traversals = BinaryOverlayList.EagerFactoryByPrependedCount(tempStream, package, 4, (s, p) => TraversalReferenceBinaryOverlay.TraversalReferenceFactory(s, p));
-                ret.TraversalsEndingPos = tempStream.Position;
-            }
-            {
-                var tempStream = new OverlayStream(ret._recordData, package)
+                    var tempStream = new OverlayStream(ret._recordData, package)
+                    {
+                        Position = ret._TraversalsLocation
+                    };
+                    ret.Traversals = BinaryOverlayList.EagerFactoryByPrependedCount(tempStream, package, 4, (s, p) => TraversalReferenceBinaryOverlay.TraversalReferenceFactory(s, p));
+                    ret.TraversalsEndingPos = tempStream.Position;
+                }
                 {
-                    Position = ret._ActivatorTraversalsLocation
-                };
-                ret.ActivatorTraversals = BinaryOverlayList.EagerFactoryByPrependedCount(tempStream, package, 4, (s, p) => StoredTraversalsComponentItemBinaryOverlay.StoredTraversalsComponentItemFactory(s, p));
-                ret.ActivatorTraversalsEndingPos = tempStream.Position;
+                    var tempStream = new OverlayStream(ret._recordData, package)
+                    {
+                        Position = ret._ActivatorTraversalsLocation
+                    };
+                    ret.ActivatorTraversals = BinaryOverlayList.EagerFactoryByPrependedCount(tempStream, package, 4, (s, p) => StoredTraversalsComponentItemBinaryOverlay.StoredTraversalsComponentItemFactory(s, p));
+                    ret.ActivatorTraversalsEndingPos = tempStream.Position;
+                }
             }
             return ret;
         }

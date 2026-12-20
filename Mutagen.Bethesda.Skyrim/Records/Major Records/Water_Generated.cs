@@ -499,6 +499,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -576,6 +578,8 @@ namespace Mutagen.Bethesda.Skyrim
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -3282,78 +3286,80 @@ namespace Mutagen.Bethesda.Skyrim
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        SkyrimMajorRecordFlags = 6,
-        Name = 7,
-        UnusedNoisemaps = 8,
-        Opacity = 9,
-        Flags = 10,
-        MNAM = 11,
-        Material = 12,
-        OpenSound = 13,
-        Spell = 14,
-        ImageSpace = 15,
-        DamagePerSecond = 16,
-        Unknown = 17,
-        SpecularSunPower = 18,
-        WaterReflectivity = 19,
-        WaterFresnel = 20,
-        Unknown2 = 21,
-        FogAboveWaterDistanceNearPlane = 22,
-        FogAboveWaterDistanceFarPlane = 23,
-        ShallowColor = 24,
-        DeepColor = 25,
-        ReflectionColor = 26,
-        Unknown3 = 27,
-        DisplacementStartingSize = 28,
-        DisplacementFoce = 29,
-        DisplacementVelocity = 30,
-        DisplacementFalloff = 31,
-        DisplacementDampner = 32,
-        Unknown4 = 33,
-        NoiseFalloff = 34,
-        NoiseLayerOneWindDirection = 35,
-        NoiseLayerTwoWindDirection = 36,
-        NoiseLayerThreeWindDirection = 37,
-        NoiseLayerOneWindSpeed = 38,
-        NoiseLayerTwoWindSpeed = 39,
-        NoiseLayerThreeWindSpeed = 40,
-        Unknown5 = 41,
-        Unknown8 = 42,
-        FogAboveWaterAmount = 43,
-        Unknown6 = 44,
-        FogUnderWaterAmount = 45,
-        FogUnderWaterDistanceNearPlane = 46,
-        FogUnderWaterDistanceFarPlane = 47,
-        WaterRefractionMagnitude = 48,
-        SpecularPower = 49,
-        Unknown7 = 50,
-        SpecularRadius = 51,
-        SpecularBrightness = 52,
-        NoiseLayerOneUvScale = 53,
-        NoiseLayerTwoUvScale = 54,
-        NoiseLayerThreeUvScale = 55,
-        NoiseLayerOneAmplitudeScale = 56,
-        NoiseLayerTwoAmplitudeScale = 57,
-        NoiseLayerThreeAmplitudeScale = 58,
-        WaterReflectionMagnitude = 59,
-        SpecularSunSparkleMagnitude = 60,
-        SpecularSunSpecularMagnitude = 61,
-        DepthReflections = 62,
-        DepthRefraction = 63,
-        DepthNormals = 64,
-        DepthSpecularLighting = 65,
-        SpecularSunSparklePower = 66,
-        NoiseFlowmapScale = 67,
-        GNAM = 68,
-        LinearVelocity = 69,
-        AngularVelocity = 70,
-        NoiseLayerOneTexture = 71,
-        NoiseLayerTwoTexture = 72,
-        NoiseLayerThreeTexture = 73,
-        FlowNormalsNoiseTexture = 74,
-        DNAMDataTypeState = 75,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        SkyrimMajorRecordFlags = 8,
+        Name = 9,
+        UnusedNoisemaps = 10,
+        Opacity = 11,
+        Flags = 12,
+        MNAM = 13,
+        Material = 14,
+        OpenSound = 15,
+        Spell = 16,
+        ImageSpace = 17,
+        DamagePerSecond = 18,
+        Unknown = 19,
+        SpecularSunPower = 20,
+        WaterReflectivity = 21,
+        WaterFresnel = 22,
+        Unknown2 = 23,
+        FogAboveWaterDistanceNearPlane = 24,
+        FogAboveWaterDistanceFarPlane = 25,
+        ShallowColor = 26,
+        DeepColor = 27,
+        ReflectionColor = 28,
+        Unknown3 = 29,
+        DisplacementStartingSize = 30,
+        DisplacementFoce = 31,
+        DisplacementVelocity = 32,
+        DisplacementFalloff = 33,
+        DisplacementDampner = 34,
+        Unknown4 = 35,
+        NoiseFalloff = 36,
+        NoiseLayerOneWindDirection = 37,
+        NoiseLayerTwoWindDirection = 38,
+        NoiseLayerThreeWindDirection = 39,
+        NoiseLayerOneWindSpeed = 40,
+        NoiseLayerTwoWindSpeed = 41,
+        NoiseLayerThreeWindSpeed = 42,
+        Unknown5 = 43,
+        Unknown8 = 44,
+        FogAboveWaterAmount = 45,
+        Unknown6 = 46,
+        FogUnderWaterAmount = 47,
+        FogUnderWaterDistanceNearPlane = 48,
+        FogUnderWaterDistanceFarPlane = 49,
+        WaterRefractionMagnitude = 50,
+        SpecularPower = 51,
+        Unknown7 = 52,
+        SpecularRadius = 53,
+        SpecularBrightness = 54,
+        NoiseLayerOneUvScale = 55,
+        NoiseLayerTwoUvScale = 56,
+        NoiseLayerThreeUvScale = 57,
+        NoiseLayerOneAmplitudeScale = 58,
+        NoiseLayerTwoAmplitudeScale = 59,
+        NoiseLayerThreeAmplitudeScale = 60,
+        WaterReflectionMagnitude = 61,
+        SpecularSunSparkleMagnitude = 62,
+        SpecularSunSpecularMagnitude = 63,
+        DepthReflections = 64,
+        DepthRefraction = 65,
+        DepthNormals = 66,
+        DepthSpecularLighting = 67,
+        SpecularSunSparklePower = 68,
+        NoiseFlowmapScale = 69,
+        GNAM = 70,
+        LinearVelocity = 71,
+        AngularVelocity = 72,
+        NoiseLayerOneTexture = 73,
+        NoiseLayerTwoTexture = 74,
+        NoiseLayerThreeTexture = 75,
+        FlowNormalsNoiseTexture = 76,
+        DNAMDataTypeState = 77,
     }
     #endregion
 
@@ -3366,7 +3372,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 69;
 
-        public const ushort FieldCount = 76;
+        public const ushort FieldCount = 78;
 
         public static readonly Type MaskType = typeof(Water.Mask<>);
 
@@ -3587,10 +3593,10 @@ namespace Mutagen.Bethesda.Skyrim
             base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.NoiseLayerOneTexture?.Relink(mapping);
-                obj.NoiseLayerTwoTexture?.Relink(mapping);
-                obj.NoiseLayerThreeTexture?.Relink(mapping);
-                obj.FlowNormalsNoiseTexture?.Relink(mapping);
+                obj.NoiseLayerOneTexture = obj.NoiseLayerOneTexture?.RelinkToNew(mapping);
+                obj.NoiseLayerTwoTexture = obj.NoiseLayerTwoTexture?.RelinkToNew(mapping);
+                obj.NoiseLayerThreeTexture = obj.NoiseLayerThreeTexture?.RelinkToNew(mapping);
+                obj.FlowNormalsNoiseTexture = obj.FlowNormalsNoiseTexture?.RelinkToNew(mapping);
             }
         }
         
@@ -4091,6 +4097,10 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Water_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.EditorID:
                     return (Water_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Water_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Water_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Water_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -4113,6 +4123,10 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Water_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Water_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Water_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Water_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -4435,7 +4449,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(Nameitem);
             }
-            hash.Add(item.UnusedNoisemaps);
+            foreach (var subItem in item.UnusedNoisemaps)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.Opacity);
             if (item.Flags is {} Flagsitem)
             {
@@ -4443,7 +4460,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if (item.MNAM is {} MNAMItem)
             {
-                hash.Add(MNAMItem);
+                hash.AddBytes(MNAMItem);
             }
             hash.Add(item.Material);
             hash.Add(item.OpenSound);
@@ -4453,17 +4470,17 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(DamagePerSeconditem);
             }
-            hash.Add(item.Unknown);
+            hash.AddBytes(item.Unknown);
             hash.Add(item.SpecularSunPower);
             hash.Add(item.WaterReflectivity);
             hash.Add(item.WaterFresnel);
             hash.Add(item.Unknown2);
             hash.Add(item.FogAboveWaterDistanceNearPlane);
             hash.Add(item.FogAboveWaterDistanceFarPlane);
-            hash.Add(item.ShallowColor);
-            hash.Add(item.DeepColor);
-            hash.Add(item.ReflectionColor);
-            hash.Add(item.Unknown3);
+            hash.Add(item.ShallowColor.ToArgb());
+            hash.Add(item.DeepColor.ToArgb());
+            hash.Add(item.ReflectionColor.ToArgb());
+            hash.AddBytes(item.Unknown3);
             hash.Add(item.DisplacementStartingSize);
             hash.Add(item.DisplacementFoce);
             hash.Add(item.DisplacementVelocity);
@@ -4506,7 +4523,7 @@ namespace Mutagen.Bethesda.Skyrim
             hash.Add(item.NoiseFlowmapScale);
             if (item.GNAM is {} GNAMItem)
             {
-                hash.Add(GNAMItem);
+                hash.AddBytes(GNAMItem);
             }
             if (item.LinearVelocity is {} LinearVelocityitem)
             {
@@ -5503,6 +5520,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -5510,218 +5528,353 @@ namespace Mutagen.Bethesda.Skyrim
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.Name;
                 }
                 case RecordTypeInts.NNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "UnusedNoisemaps");
                     item.UnusedNoisemaps.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<String>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.NNAM),
                             transl: StringBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.UnusedNoisemaps;
                 }
                 case RecordTypeInts.ANAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Opacity");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Opacity = frame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.Opacity;
                 }
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<Water.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.Flags;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.MNAM;
                 }
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Material");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Material.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.Material;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OpenSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.OpenSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.OpenSound;
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Spell");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Spell.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.Spell;
                 }
                 case RecordTypeInts.INAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImageSpace");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ImageSpace.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.ImageSpace;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DamagePerSecond");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DamagePerSecond = frame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.DamagePerSecond;
                 }
                 case RecordTypeInts.DNAM:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(16));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpecularSunPower");
                     item.SpecularSunPower = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WaterReflectivity");
                     item.WaterReflectivity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WaterFresnel");
                     item.WaterFresnel = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
                     item.Unknown2 = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogAboveWaterDistanceNearPlane");
                     item.FogAboveWaterDistanceNearPlane = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogAboveWaterDistanceFarPlane");
                     item.FogAboveWaterDistanceFarPlane = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ShallowColor");
                     item.ShallowColor = dataFrame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DeepColor");
                     item.DeepColor = dataFrame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ReflectionColor");
                     item.ReflectionColor = dataFrame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
                     item.Unknown3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(20));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DisplacementStartingSize");
                     item.DisplacementStartingSize = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DisplacementFoce");
                     item.DisplacementFoce = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DisplacementVelocity");
                     item.DisplacementVelocity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DisplacementFalloff");
                     item.DisplacementFalloff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DisplacementDampner");
                     item.DisplacementDampner = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown4");
                     item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseFalloff");
                     item.NoiseFalloff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerOneWindDirection");
                     item.NoiseLayerOneWindDirection = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerTwoWindDirection");
                     item.NoiseLayerTwoWindDirection = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerThreeWindDirection");
                     item.NoiseLayerThreeWindDirection = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerOneWindSpeed");
                     item.NoiseLayerOneWindSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerTwoWindSpeed");
                     item.NoiseLayerTwoWindSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerThreeWindSpeed");
                     item.NoiseLayerThreeWindSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown5");
                     item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown8");
                     item.Unknown8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogAboveWaterAmount");
                     item.FogAboveWaterAmount = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown6");
                     item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogUnderWaterAmount");
                     item.FogUnderWaterAmount = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogUnderWaterDistanceNearPlane");
                     item.FogUnderWaterDistanceNearPlane = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogUnderWaterDistanceFarPlane");
                     item.FogUnderWaterDistanceFarPlane = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WaterRefractionMagnitude");
                     item.WaterRefractionMagnitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpecularPower");
                     item.SpecularPower = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown7");
                     item.Unknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpecularRadius");
                     item.SpecularRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpecularBrightness");
                     item.SpecularBrightness = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerOneUvScale");
                     item.NoiseLayerOneUvScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerTwoUvScale");
                     item.NoiseLayerTwoUvScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerThreeUvScale");
                     item.NoiseLayerThreeUvScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerOneAmplitudeScale");
                     item.NoiseLayerOneAmplitudeScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerTwoAmplitudeScale");
                     item.NoiseLayerTwoAmplitudeScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseLayerThreeAmplitudeScale");
                     item.NoiseLayerThreeAmplitudeScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WaterReflectionMagnitude");
                     item.WaterReflectionMagnitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpecularSunSparkleMagnitude");
                     item.SpecularSunSparkleMagnitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpecularSunSpecularMagnitude");
                     item.SpecularSunSpecularMagnitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthReflections");
                     item.DepthReflections = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthRefraction");
                     item.DepthRefraction = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthNormals");
                     item.DepthNormals = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthSpecularLighting");
                     item.DepthSpecularLighting = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpecularSunSparklePower");
                     item.SpecularSunSparklePower = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= Water.DNAMDataType.Break0;
                         return (int)Water_FieldIndex.SpecularSunSparklePower;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoiseFlowmapScale");
                     item.NoiseFlowmapScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Water_FieldIndex.NoiseFlowmapScale;
                 }
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.GNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.GNAM;
                 }
                 case RecordTypeInts.NAM0:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LinearVelocity");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LinearVelocity = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.LinearVelocity;
                 }
                 case RecordTypeInts.NAM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AngularVelocity");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AngularVelocity = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.AngularVelocity;
                 }
                 case RecordTypeInts.NAM2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NoiseLayerOneTexture");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.NoiseLayerOneTexture = AssetLinkBinaryTranslation.Instance.Parse<SkyrimTextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.NoiseLayerOneTexture;
                 }
                 case RecordTypeInts.NAM3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NoiseLayerTwoTexture");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.NoiseLayerTwoTexture = AssetLinkBinaryTranslation.Instance.Parse<SkyrimTextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.NoiseLayerTwoTexture;
                 }
                 case RecordTypeInts.NAM4:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NoiseLayerThreeTexture");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.NoiseLayerThreeTexture = AssetLinkBinaryTranslation.Instance.Parse<SkyrimTextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.NoiseLayerThreeTexture;
                 }
                 case RecordTypeInts.NAM5:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FlowNormalsNoiseTexture");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FlowNormalsNoiseTexture = AssetLinkBinaryTranslation.Instance.Parse<SkyrimTextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Water_FieldIndex.FlowNormalsNoiseTexture;
                 }
                 default:
@@ -5834,256 +5987,256 @@ namespace Mutagen.Bethesda.Skyrim
         #region Unknown
         private int _UnknownLocation => _DNAMLocation!.Value.Min;
         private bool _Unknown_IsSet => _DNAMLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 16).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 16).ToArray() : UtilityTranslation.Zeros.Slice(0, 16);
         #endregion
         #region SpecularSunPower
         private int _SpecularSunPowerLocation => _DNAMLocation!.Value.Min + 0x10;
-        private bool _SpecularSunPower_IsSet => _DNAMLocation.HasValue;
+        private bool _SpecularSunPower_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularSunPowerLocation + 1 >= 4;
         public Single SpecularSunPower => _SpecularSunPower_IsSet ? _recordData.Slice(_SpecularSunPowerLocation, 4).Float() : default(Single);
         #endregion
         #region WaterReflectivity
         private int _WaterReflectivityLocation => _DNAMLocation!.Value.Min + 0x14;
-        private bool _WaterReflectivity_IsSet => _DNAMLocation.HasValue;
+        private bool _WaterReflectivity_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _WaterReflectivityLocation + 1 >= 4;
         public Single WaterReflectivity => _WaterReflectivity_IsSet ? _recordData.Slice(_WaterReflectivityLocation, 4).Float() : default(Single);
         #endregion
         #region WaterFresnel
         private int _WaterFresnelLocation => _DNAMLocation!.Value.Min + 0x18;
-        private bool _WaterFresnel_IsSet => _DNAMLocation.HasValue;
+        private bool _WaterFresnel_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _WaterFresnelLocation + 1 >= 4;
         public Single WaterFresnel => _WaterFresnel_IsSet ? _recordData.Slice(_WaterFresnelLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown2
         private int _Unknown2Location => _DNAMLocation!.Value.Min + 0x1C;
-        private bool _Unknown2_IsSet => _DNAMLocation.HasValue;
+        private bool _Unknown2_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown2Location + 1 >= 4;
         public Int32 Unknown2 => _Unknown2_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_Unknown2Location, 4)) : default(Int32);
         #endregion
         #region FogAboveWaterDistanceNearPlane
         private int _FogAboveWaterDistanceNearPlaneLocation => _DNAMLocation!.Value.Min + 0x20;
-        private bool _FogAboveWaterDistanceNearPlane_IsSet => _DNAMLocation.HasValue;
+        private bool _FogAboveWaterDistanceNearPlane_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogAboveWaterDistanceNearPlaneLocation + 1 >= 4;
         public Single FogAboveWaterDistanceNearPlane => _FogAboveWaterDistanceNearPlane_IsSet ? _recordData.Slice(_FogAboveWaterDistanceNearPlaneLocation, 4).Float() : default(Single);
         #endregion
         #region FogAboveWaterDistanceFarPlane
         private int _FogAboveWaterDistanceFarPlaneLocation => _DNAMLocation!.Value.Min + 0x24;
-        private bool _FogAboveWaterDistanceFarPlane_IsSet => _DNAMLocation.HasValue;
+        private bool _FogAboveWaterDistanceFarPlane_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogAboveWaterDistanceFarPlaneLocation + 1 >= 4;
         public Single FogAboveWaterDistanceFarPlane => _FogAboveWaterDistanceFarPlane_IsSet ? _recordData.Slice(_FogAboveWaterDistanceFarPlaneLocation, 4).Float() : default(Single);
         #endregion
         #region ShallowColor
         private int _ShallowColorLocation => _DNAMLocation!.Value.Min + 0x28;
-        private bool _ShallowColor_IsSet => _DNAMLocation.HasValue;
+        private bool _ShallowColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ShallowColorLocation + 1 >= 4;
         public Color ShallowColor => _ShallowColor_IsSet ? _recordData.Slice(_ShallowColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
         #endregion
         #region DeepColor
         private int _DeepColorLocation => _DNAMLocation!.Value.Min + 0x2C;
-        private bool _DeepColor_IsSet => _DNAMLocation.HasValue;
+        private bool _DeepColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DeepColorLocation + 1 >= 4;
         public Color DeepColor => _DeepColor_IsSet ? _recordData.Slice(_DeepColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
         #endregion
         #region ReflectionColor
         private int _ReflectionColorLocation => _DNAMLocation!.Value.Min + 0x30;
-        private bool _ReflectionColor_IsSet => _DNAMLocation.HasValue;
+        private bool _ReflectionColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ReflectionColorLocation + 1 >= 4;
         public Color ReflectionColor => _ReflectionColor_IsSet ? _recordData.Slice(_ReflectionColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
         #endregion
         #region Unknown3
         private int _Unknown3Location => _DNAMLocation!.Value.Min + 0x34;
         private bool _Unknown3_IsSet => _DNAMLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unknown3 => _Unknown3_IsSet ? _recordData.Span.Slice(_Unknown3Location, 20).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> Unknown3 => _Unknown3_IsSet ? _recordData.Span.Slice(_Unknown3Location, 20).ToArray() : new byte[20];
         #endregion
         #region DisplacementStartingSize
         private int _DisplacementStartingSizeLocation => _DNAMLocation!.Value.Min + 0x48;
-        private bool _DisplacementStartingSize_IsSet => _DNAMLocation.HasValue;
+        private bool _DisplacementStartingSize_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DisplacementStartingSizeLocation + 1 >= 4;
         public Single DisplacementStartingSize => _DisplacementStartingSize_IsSet ? _recordData.Slice(_DisplacementStartingSizeLocation, 4).Float() : default(Single);
         #endregion
         #region DisplacementFoce
         private int _DisplacementFoceLocation => _DNAMLocation!.Value.Min + 0x4C;
-        private bool _DisplacementFoce_IsSet => _DNAMLocation.HasValue;
+        private bool _DisplacementFoce_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DisplacementFoceLocation + 1 >= 4;
         public Single DisplacementFoce => _DisplacementFoce_IsSet ? _recordData.Slice(_DisplacementFoceLocation, 4).Float() : default(Single);
         #endregion
         #region DisplacementVelocity
         private int _DisplacementVelocityLocation => _DNAMLocation!.Value.Min + 0x50;
-        private bool _DisplacementVelocity_IsSet => _DNAMLocation.HasValue;
+        private bool _DisplacementVelocity_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DisplacementVelocityLocation + 1 >= 4;
         public Single DisplacementVelocity => _DisplacementVelocity_IsSet ? _recordData.Slice(_DisplacementVelocityLocation, 4).Float() : default(Single);
         #endregion
         #region DisplacementFalloff
         private int _DisplacementFalloffLocation => _DNAMLocation!.Value.Min + 0x54;
-        private bool _DisplacementFalloff_IsSet => _DNAMLocation.HasValue;
+        private bool _DisplacementFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DisplacementFalloffLocation + 1 >= 4;
         public Single DisplacementFalloff => _DisplacementFalloff_IsSet ? _recordData.Slice(_DisplacementFalloffLocation, 4).Float() : default(Single);
         #endregion
         #region DisplacementDampner
         private int _DisplacementDampnerLocation => _DNAMLocation!.Value.Min + 0x58;
-        private bool _DisplacementDampner_IsSet => _DNAMLocation.HasValue;
+        private bool _DisplacementDampner_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DisplacementDampnerLocation + 1 >= 4;
         public Single DisplacementDampner => _DisplacementDampner_IsSet ? _recordData.Slice(_DisplacementDampnerLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown4
         private int _Unknown4Location => _DNAMLocation!.Value.Min + 0x5C;
-        private bool _Unknown4_IsSet => _DNAMLocation.HasValue;
+        private bool _Unknown4_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown4Location + 1 >= 4;
         public Single Unknown4 => _Unknown4_IsSet ? _recordData.Slice(_Unknown4Location, 4).Float() : default(Single);
         #endregion
         #region NoiseFalloff
         private int _NoiseFalloffLocation => _DNAMLocation!.Value.Min + 0x60;
-        private bool _NoiseFalloff_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseFalloffLocation + 1 >= 4;
         public Single NoiseFalloff => _NoiseFalloff_IsSet ? _recordData.Slice(_NoiseFalloffLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseLayerOneWindDirection
         private int _NoiseLayerOneWindDirectionLocation => _DNAMLocation!.Value.Min + 0x64;
-        private bool _NoiseLayerOneWindDirection_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseLayerOneWindDirection_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerOneWindDirectionLocation + 1 >= 4;
         public Single NoiseLayerOneWindDirection => _NoiseLayerOneWindDirection_IsSet ? _recordData.Slice(_NoiseLayerOneWindDirectionLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseLayerTwoWindDirection
         private int _NoiseLayerTwoWindDirectionLocation => _DNAMLocation!.Value.Min + 0x68;
-        private bool _NoiseLayerTwoWindDirection_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseLayerTwoWindDirection_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerTwoWindDirectionLocation + 1 >= 4;
         public Single NoiseLayerTwoWindDirection => _NoiseLayerTwoWindDirection_IsSet ? _recordData.Slice(_NoiseLayerTwoWindDirectionLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseLayerThreeWindDirection
         private int _NoiseLayerThreeWindDirectionLocation => _DNAMLocation!.Value.Min + 0x6C;
-        private bool _NoiseLayerThreeWindDirection_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseLayerThreeWindDirection_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerThreeWindDirectionLocation + 1 >= 4;
         public Single NoiseLayerThreeWindDirection => _NoiseLayerThreeWindDirection_IsSet ? _recordData.Slice(_NoiseLayerThreeWindDirectionLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseLayerOneWindSpeed
         private int _NoiseLayerOneWindSpeedLocation => _DNAMLocation!.Value.Min + 0x70;
-        private bool _NoiseLayerOneWindSpeed_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseLayerOneWindSpeed_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerOneWindSpeedLocation + 1 >= 4;
         public Single NoiseLayerOneWindSpeed => _NoiseLayerOneWindSpeed_IsSet ? _recordData.Slice(_NoiseLayerOneWindSpeedLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseLayerTwoWindSpeed
         private int _NoiseLayerTwoWindSpeedLocation => _DNAMLocation!.Value.Min + 0x74;
-        private bool _NoiseLayerTwoWindSpeed_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseLayerTwoWindSpeed_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerTwoWindSpeedLocation + 1 >= 4;
         public Single NoiseLayerTwoWindSpeed => _NoiseLayerTwoWindSpeed_IsSet ? _recordData.Slice(_NoiseLayerTwoWindSpeedLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseLayerThreeWindSpeed
         private int _NoiseLayerThreeWindSpeedLocation => _DNAMLocation!.Value.Min + 0x78;
-        private bool _NoiseLayerThreeWindSpeed_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseLayerThreeWindSpeed_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerThreeWindSpeedLocation + 1 >= 4;
         public Single NoiseLayerThreeWindSpeed => _NoiseLayerThreeWindSpeed_IsSet ? _recordData.Slice(_NoiseLayerThreeWindSpeedLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown5
         private int _Unknown5Location => _DNAMLocation!.Value.Min + 0x7C;
-        private bool _Unknown5_IsSet => _DNAMLocation.HasValue;
+        private bool _Unknown5_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown5Location + 1 >= 4;
         public Single Unknown5 => _Unknown5_IsSet ? _recordData.Slice(_Unknown5Location, 4).Float() : default(Single);
         #endregion
         #region Unknown8
         private int _Unknown8Location => _DNAMLocation!.Value.Min + 0x80;
-        private bool _Unknown8_IsSet => _DNAMLocation.HasValue;
+        private bool _Unknown8_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown8Location + 1 >= 4;
         public Single Unknown8 => _Unknown8_IsSet ? _recordData.Slice(_Unknown8Location, 4).Float() : default(Single);
         #endregion
         #region FogAboveWaterAmount
         private int _FogAboveWaterAmountLocation => _DNAMLocation!.Value.Min + 0x84;
-        private bool _FogAboveWaterAmount_IsSet => _DNAMLocation.HasValue;
+        private bool _FogAboveWaterAmount_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogAboveWaterAmountLocation + 1 >= 4;
         public Single FogAboveWaterAmount => _FogAboveWaterAmount_IsSet ? _recordData.Slice(_FogAboveWaterAmountLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown6
         private int _Unknown6Location => _DNAMLocation!.Value.Min + 0x88;
-        private bool _Unknown6_IsSet => _DNAMLocation.HasValue;
+        private bool _Unknown6_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown6Location + 1 >= 4;
         public Single Unknown6 => _Unknown6_IsSet ? _recordData.Slice(_Unknown6Location, 4).Float() : default(Single);
         #endregion
         #region FogUnderWaterAmount
         private int _FogUnderWaterAmountLocation => _DNAMLocation!.Value.Min + 0x8C;
-        private bool _FogUnderWaterAmount_IsSet => _DNAMLocation.HasValue;
+        private bool _FogUnderWaterAmount_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogUnderWaterAmountLocation + 1 >= 4;
         public Single FogUnderWaterAmount => _FogUnderWaterAmount_IsSet ? _recordData.Slice(_FogUnderWaterAmountLocation, 4).Float() : default(Single);
         #endregion
         #region FogUnderWaterDistanceNearPlane
         private int _FogUnderWaterDistanceNearPlaneLocation => _DNAMLocation!.Value.Min + 0x90;
-        private bool _FogUnderWaterDistanceNearPlane_IsSet => _DNAMLocation.HasValue;
+        private bool _FogUnderWaterDistanceNearPlane_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogUnderWaterDistanceNearPlaneLocation + 1 >= 4;
         public Single FogUnderWaterDistanceNearPlane => _FogUnderWaterDistanceNearPlane_IsSet ? _recordData.Slice(_FogUnderWaterDistanceNearPlaneLocation, 4).Float() : default(Single);
         #endregion
         #region FogUnderWaterDistanceFarPlane
         private int _FogUnderWaterDistanceFarPlaneLocation => _DNAMLocation!.Value.Min + 0x94;
-        private bool _FogUnderWaterDistanceFarPlane_IsSet => _DNAMLocation.HasValue;
+        private bool _FogUnderWaterDistanceFarPlane_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogUnderWaterDistanceFarPlaneLocation + 1 >= 4;
         public Single FogUnderWaterDistanceFarPlane => _FogUnderWaterDistanceFarPlane_IsSet ? _recordData.Slice(_FogUnderWaterDistanceFarPlaneLocation, 4).Float() : default(Single);
         #endregion
         #region WaterRefractionMagnitude
         private int _WaterRefractionMagnitudeLocation => _DNAMLocation!.Value.Min + 0x98;
-        private bool _WaterRefractionMagnitude_IsSet => _DNAMLocation.HasValue;
+        private bool _WaterRefractionMagnitude_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _WaterRefractionMagnitudeLocation + 1 >= 4;
         public Single WaterRefractionMagnitude => _WaterRefractionMagnitude_IsSet ? _recordData.Slice(_WaterRefractionMagnitudeLocation, 4).Float() : default(Single);
         #endregion
         #region SpecularPower
         private int _SpecularPowerLocation => _DNAMLocation!.Value.Min + 0x9C;
-        private bool _SpecularPower_IsSet => _DNAMLocation.HasValue;
+        private bool _SpecularPower_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularPowerLocation + 1 >= 4;
         public Single SpecularPower => _SpecularPower_IsSet ? _recordData.Slice(_SpecularPowerLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown7
         private int _Unknown7Location => _DNAMLocation!.Value.Min + 0xA0;
-        private bool _Unknown7_IsSet => _DNAMLocation.HasValue;
+        private bool _Unknown7_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown7Location + 1 >= 4;
         public Single Unknown7 => _Unknown7_IsSet ? _recordData.Slice(_Unknown7Location, 4).Float() : default(Single);
         #endregion
         #region SpecularRadius
         private int _SpecularRadiusLocation => _DNAMLocation!.Value.Min + 0xA4;
-        private bool _SpecularRadius_IsSet => _DNAMLocation.HasValue;
+        private bool _SpecularRadius_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularRadiusLocation + 1 >= 4;
         public Single SpecularRadius => _SpecularRadius_IsSet ? _recordData.Slice(_SpecularRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region SpecularBrightness
         private int _SpecularBrightnessLocation => _DNAMLocation!.Value.Min + 0xA8;
-        private bool _SpecularBrightness_IsSet => _DNAMLocation.HasValue;
+        private bool _SpecularBrightness_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularBrightnessLocation + 1 >= 4;
         public Single SpecularBrightness => _SpecularBrightness_IsSet ? _recordData.Slice(_SpecularBrightnessLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseLayerOneUvScale
         private int _NoiseLayerOneUvScaleLocation => _DNAMLocation!.Value.Min + 0xAC;
-        private bool _NoiseLayerOneUvScale_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseLayerOneUvScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerOneUvScaleLocation + 1 >= 4;
         public Single NoiseLayerOneUvScale => _NoiseLayerOneUvScale_IsSet ? _recordData.Slice(_NoiseLayerOneUvScaleLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseLayerTwoUvScale
         private int _NoiseLayerTwoUvScaleLocation => _DNAMLocation!.Value.Min + 0xB0;
-        private bool _NoiseLayerTwoUvScale_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseLayerTwoUvScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerTwoUvScaleLocation + 1 >= 4;
         public Single NoiseLayerTwoUvScale => _NoiseLayerTwoUvScale_IsSet ? _recordData.Slice(_NoiseLayerTwoUvScaleLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseLayerThreeUvScale
         private int _NoiseLayerThreeUvScaleLocation => _DNAMLocation!.Value.Min + 0xB4;
-        private bool _NoiseLayerThreeUvScale_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseLayerThreeUvScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerThreeUvScaleLocation + 1 >= 4;
         public Single NoiseLayerThreeUvScale => _NoiseLayerThreeUvScale_IsSet ? _recordData.Slice(_NoiseLayerThreeUvScaleLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseLayerOneAmplitudeScale
         private int _NoiseLayerOneAmplitudeScaleLocation => _DNAMLocation!.Value.Min + 0xB8;
-        private bool _NoiseLayerOneAmplitudeScale_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseLayerOneAmplitudeScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerOneAmplitudeScaleLocation + 1 >= 4;
         public Single NoiseLayerOneAmplitudeScale => _NoiseLayerOneAmplitudeScale_IsSet ? _recordData.Slice(_NoiseLayerOneAmplitudeScaleLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseLayerTwoAmplitudeScale
         private int _NoiseLayerTwoAmplitudeScaleLocation => _DNAMLocation!.Value.Min + 0xBC;
-        private bool _NoiseLayerTwoAmplitudeScale_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseLayerTwoAmplitudeScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerTwoAmplitudeScaleLocation + 1 >= 4;
         public Single NoiseLayerTwoAmplitudeScale => _NoiseLayerTwoAmplitudeScale_IsSet ? _recordData.Slice(_NoiseLayerTwoAmplitudeScaleLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseLayerThreeAmplitudeScale
         private int _NoiseLayerThreeAmplitudeScaleLocation => _DNAMLocation!.Value.Min + 0xC0;
-        private bool _NoiseLayerThreeAmplitudeScale_IsSet => _DNAMLocation.HasValue;
+        private bool _NoiseLayerThreeAmplitudeScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerThreeAmplitudeScaleLocation + 1 >= 4;
         public Single NoiseLayerThreeAmplitudeScale => _NoiseLayerThreeAmplitudeScale_IsSet ? _recordData.Slice(_NoiseLayerThreeAmplitudeScaleLocation, 4).Float() : default(Single);
         #endregion
         #region WaterReflectionMagnitude
         private int _WaterReflectionMagnitudeLocation => _DNAMLocation!.Value.Min + 0xC4;
-        private bool _WaterReflectionMagnitude_IsSet => _DNAMLocation.HasValue;
+        private bool _WaterReflectionMagnitude_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _WaterReflectionMagnitudeLocation + 1 >= 4;
         public Single WaterReflectionMagnitude => _WaterReflectionMagnitude_IsSet ? _recordData.Slice(_WaterReflectionMagnitudeLocation, 4).Float() : default(Single);
         #endregion
         #region SpecularSunSparkleMagnitude
         private int _SpecularSunSparkleMagnitudeLocation => _DNAMLocation!.Value.Min + 0xC8;
-        private bool _SpecularSunSparkleMagnitude_IsSet => _DNAMLocation.HasValue;
+        private bool _SpecularSunSparkleMagnitude_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularSunSparkleMagnitudeLocation + 1 >= 4;
         public Single SpecularSunSparkleMagnitude => _SpecularSunSparkleMagnitude_IsSet ? _recordData.Slice(_SpecularSunSparkleMagnitudeLocation, 4).Float() : default(Single);
         #endregion
         #region SpecularSunSpecularMagnitude
         private int _SpecularSunSpecularMagnitudeLocation => _DNAMLocation!.Value.Min + 0xCC;
-        private bool _SpecularSunSpecularMagnitude_IsSet => _DNAMLocation.HasValue;
+        private bool _SpecularSunSpecularMagnitude_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularSunSpecularMagnitudeLocation + 1 >= 4;
         public Single SpecularSunSpecularMagnitude => _SpecularSunSpecularMagnitude_IsSet ? _recordData.Slice(_SpecularSunSpecularMagnitudeLocation, 4).Float() : default(Single);
         #endregion
         #region DepthReflections
         private int _DepthReflectionsLocation => _DNAMLocation!.Value.Min + 0xD0;
-        private bool _DepthReflections_IsSet => _DNAMLocation.HasValue;
+        private bool _DepthReflections_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthReflectionsLocation + 1 >= 4;
         public Single DepthReflections => _DepthReflections_IsSet ? _recordData.Slice(_DepthReflectionsLocation, 4).Float() : default(Single);
         #endregion
         #region DepthRefraction
         private int _DepthRefractionLocation => _DNAMLocation!.Value.Min + 0xD4;
-        private bool _DepthRefraction_IsSet => _DNAMLocation.HasValue;
+        private bool _DepthRefraction_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthRefractionLocation + 1 >= 4;
         public Single DepthRefraction => _DepthRefraction_IsSet ? _recordData.Slice(_DepthRefractionLocation, 4).Float() : default(Single);
         #endregion
         #region DepthNormals
         private int _DepthNormalsLocation => _DNAMLocation!.Value.Min + 0xD8;
-        private bool _DepthNormals_IsSet => _DNAMLocation.HasValue;
+        private bool _DepthNormals_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthNormalsLocation + 1 >= 4;
         public Single DepthNormals => _DepthNormals_IsSet ? _recordData.Slice(_DepthNormalsLocation, 4).Float() : default(Single);
         #endregion
         #region DepthSpecularLighting
         private int _DepthSpecularLightingLocation => _DNAMLocation!.Value.Min + 0xDC;
-        private bool _DepthSpecularLighting_IsSet => _DNAMLocation.HasValue;
+        private bool _DepthSpecularLighting_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthSpecularLightingLocation + 1 >= 4;
         public Single DepthSpecularLighting => _DepthSpecularLighting_IsSet ? _recordData.Slice(_DepthSpecularLightingLocation, 4).Float() : default(Single);
         #endregion
         #region SpecularSunSparklePower
         private int _SpecularSunSparklePowerLocation => _DNAMLocation!.Value.Min + 0xE0;
-        private bool _SpecularSunSparklePower_IsSet => _DNAMLocation.HasValue;
+        private bool _SpecularSunSparklePower_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularSunSparklePowerLocation + 1 >= 4;
         public Single SpecularSunSparklePower => _SpecularSunSparklePower_IsSet ? _recordData.Slice(_SpecularSunSparklePowerLocation, 4).Float() : default(Single);
         #endregion
         #region NoiseFlowmapScale
         private int _NoiseFlowmapScaleLocation => _DNAMLocation!.Value.Min + 0xE4;
-        private bool _NoiseFlowmapScale_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Water.DNAMDataType.Break0);
+        private bool _NoiseFlowmapScale_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Water.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _NoiseFlowmapScaleLocation + 1 >= 4;
         public Single NoiseFlowmapScale => _NoiseFlowmapScale_IsSet ? _recordData.Slice(_NoiseFlowmapScaleLocation, 4).Float() : default(Single);
         #endregion
         #region GNAM

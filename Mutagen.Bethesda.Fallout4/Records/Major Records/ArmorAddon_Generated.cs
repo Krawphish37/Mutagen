@@ -196,6 +196,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -220,6 +222,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -963,20 +967,20 @@ namespace Mutagen.Bethesda.Fallout4
                 base.GetCrystal(ret);
                 ret.Add((BodyTemplate != null ? BodyTemplate.OnOverall : DefaultOn, BodyTemplate?.GetCrystal()));
                 ret.Add((Race, null));
-                ret.Add((Priority != null || DefaultOn, null));
-                ret.Add((WeightSliderEnabled != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystal(Priority, DefaultOn));
+                ret.Add(GenderedItem.GetCrystal(WeightSliderEnabled, DefaultOn));
                 ret.Add((Unknown, null));
                 ret.Add((DetectionSoundValue, null));
                 ret.Add((Unknown2, null));
                 ret.Add((WeaponAdjust, null));
-                ret.Add((WorldModel != null || DefaultOn, null));
-                ret.Add((FirstPersonModel != null || DefaultOn, null));
-                ret.Add((SkinTexture != null || DefaultOn, null));
-                ret.Add((TextureSwapList != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystalMask(WorldModel, DefaultOn, m => m.OnOverall));
+                ret.Add(GenderedItem.GetCrystalMask(FirstPersonModel, DefaultOn, m => m.OnOverall));
+                ret.Add(GenderedItem.GetCrystal(SkinTexture, DefaultOn));
+                ret.Add(GenderedItem.GetCrystal(TextureSwapList, DefaultOn));
                 ret.Add((AdditionalRaces, null));
                 ret.Add((FootstepSound, null));
                 ret.Add((ArtObject, null));
-                ret.Add((BoneData != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystal(BoneData, DefaultOn));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1375,25 +1379,27 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        BodyTemplate = 7,
-        Race = 8,
-        Priority = 9,
-        WeightSliderEnabled = 10,
-        Unknown = 11,
-        DetectionSoundValue = 12,
-        Unknown2 = 13,
-        WeaponAdjust = 14,
-        WorldModel = 15,
-        FirstPersonModel = 16,
-        SkinTexture = 17,
-        TextureSwapList = 18,
-        AdditionalRaces = 19,
-        FootstepSound = 20,
-        ArtObject = 21,
-        BoneData = 22,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        BodyTemplate = 9,
+        Race = 10,
+        Priority = 11,
+        WeightSliderEnabled = 12,
+        Unknown = 13,
+        DetectionSoundValue = 14,
+        Unknown2 = 15,
+        WeaponAdjust = 16,
+        WorldModel = 17,
+        FirstPersonModel = 18,
+        SkinTexture = 19,
+        TextureSwapList = 20,
+        AdditionalRaces = 21,
+        FootstepSound = 22,
+        ArtObject = 23,
+        BoneData = 24,
     }
     #endregion
 
@@ -1406,7 +1412,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 16;
 
-        public const ushort FieldCount = 23;
+        public const ushort FieldCount = 25;
 
         public static readonly Type MaskType = typeof(ArmorAddon.Mask<>);
 
@@ -1913,6 +1919,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (ArmorAddon_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (ArmorAddon_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ArmorAddon_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ArmorAddon_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (ArmorAddon_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1935,6 +1945,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (ArmorAddon_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (ArmorAddon_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ArmorAddon_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ArmorAddon_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2072,7 +2086,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 hash.Add(HashCode.Combine(TextureSwapListitem.Male, TextureSwapListitem.Female));
             }
-            hash.Add(item.AdditionalRaces);
+            foreach (var subItem in item.AdditionalRaces)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.FootstepSound);
             hash.Add(item.ArtObject);
             hash.Add(HashCode.Combine(item.BoneData.Male, item.BoneData.Female));
@@ -2298,12 +2315,28 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Race.SetTo(rhs.Race.FormKeyNullable);
             }
-            item.Priority = new GenderedItem<Byte>(
-                male: rhs.Priority.Male,
-                female: rhs.Priority.Female);
-            item.WeightSliderEnabled = new GenderedItem<Boolean>(
-                male: rhs.WeightSliderEnabled.Male,
-                female: rhs.WeightSliderEnabled.Female);
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.Priority) ?? true))
+            {
+                var PriorityCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.Priority);
+                item.Priority = new GenderedItem<Byte>(
+                    male: (PriorityCrystal?.GetShouldTranslate(0) ?? true)
+                        ? rhs.Priority.Male
+                        : item.Priority.Male,
+                    female: (PriorityCrystal?.GetShouldTranslate(1) ?? true)
+                        ? rhs.Priority.Female
+                        : item.Priority.Female);
+            }
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WeightSliderEnabled) ?? true))
+            {
+                var WeightSliderEnabledCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.WeightSliderEnabled);
+                item.WeightSliderEnabled = new GenderedItem<Boolean>(
+                    male: (WeightSliderEnabledCrystal?.GetShouldTranslate(0) ?? true)
+                        ? rhs.WeightSliderEnabled.Male
+                        : item.WeightSliderEnabled.Male,
+                    female: (WeightSliderEnabledCrystal?.GetShouldTranslate(1) ?? true)
+                        ? rhs.WeightSliderEnabled.Female
+                        : item.WeightSliderEnabled.Female);
+            }
             if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.Unknown) ?? true))
             {
                 item.Unknown = rhs.Unknown;
@@ -2320,53 +2353,85 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.WeaponAdjust = rhs.WeaponAdjust;
             }
-            if (rhs.WorldModel is not {} rhsWorldModelitem)
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WorldModel) ?? true))
             {
-                item.WorldModel = null;
+                var WorldModelCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.WorldModel);
+                if (rhs.WorldModel is not {} rhsWorldModelitem)
+                {
+                    item.WorldModel = null;
+                }
+                else
+                {
+                    item.WorldModel = new GenderedItem<Model?>(
+                        male: (WorldModelCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsWorldModelitem.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                WorldModelCrystal?.GetSubCrystal(0))
+                            : item.WorldModel?.Male,
+                        female: (WorldModelCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsWorldModelitem.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                WorldModelCrystal?.GetSubCrystal(1))
+                            : item.WorldModel?.Female);
+                }
             }
-            else
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.FirstPersonModel) ?? true))
             {
-                item.WorldModel = new GenderedItem<Model?>(
-                    male: rhsWorldModelitem.Male?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsWorldModelitem.Female?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
+                var FirstPersonModelCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.FirstPersonModel);
+                if (rhs.FirstPersonModel is not {} rhsFirstPersonModelitem)
+                {
+                    item.FirstPersonModel = null;
+                }
+                else
+                {
+                    item.FirstPersonModel = new GenderedItem<Model?>(
+                        male: (FirstPersonModelCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsFirstPersonModelitem.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                FirstPersonModelCrystal?.GetSubCrystal(0))
+                            : item.FirstPersonModel?.Male,
+                        female: (FirstPersonModelCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsFirstPersonModelitem.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                FirstPersonModelCrystal?.GetSubCrystal(1))
+                            : item.FirstPersonModel?.Female);
+                }
             }
-            if (rhs.FirstPersonModel is not {} rhsFirstPersonModelitem)
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.SkinTexture) ?? true))
             {
-                item.FirstPersonModel = null;
+                var SkinTextureCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.SkinTexture);
+                if (rhs.SkinTexture is not {} rhsSkinTextureitem)
+                {
+                    item.SkinTexture = null;
+                }
+                else
+                {
+                    item.SkinTexture = new GenderedItem<IFormLinkNullableGetter<ITextureSetGetter>>(
+                        male: (SkinTextureCrystal?.GetShouldTranslate(0) ?? true)
+                            ? new FormLinkNullable<ITextureSetGetter>(rhsSkinTextureitem.Male.FormKeyNullable)
+                            : (item.SkinTexture?.Male ?? FormLinkNullable<ITextureSetGetter>.Null),
+                        female: (SkinTextureCrystal?.GetShouldTranslate(1) ?? true)
+                            ? new FormLinkNullable<ITextureSetGetter>(rhsSkinTextureitem.Female.FormKeyNullable)
+                            : (item.SkinTexture?.Female ?? FormLinkNullable<ITextureSetGetter>.Null));
+                }
             }
-            else
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.TextureSwapList) ?? true))
             {
-                item.FirstPersonModel = new GenderedItem<Model?>(
-                    male: rhsFirstPersonModelitem.Male?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsFirstPersonModelitem.Female?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
-            }
-            if (rhs.SkinTexture is not {} rhsSkinTextureitem)
-            {
-                item.SkinTexture = null;
-            }
-            else
-            {
-                item.SkinTexture = new GenderedItem<IFormLinkNullableGetter<ITextureSetGetter>>(
-                    male: new FormLinkNullable<ITextureSetGetter>(rhsSkinTextureitem.Male.FormKeyNullable),
-                    female: new FormLinkNullable<ITextureSetGetter>(rhsSkinTextureitem.Female.FormKeyNullable));
-            }
-            if (rhs.TextureSwapList is not {} rhsTextureSwapListitem)
-            {
-                item.TextureSwapList = null;
-            }
-            else
-            {
-                item.TextureSwapList = new GenderedItem<IFormLinkNullableGetter<IFormListGetter>>(
-                    male: new FormLinkNullable<IFormListGetter>(rhsTextureSwapListitem.Male.FormKeyNullable),
-                    female: new FormLinkNullable<IFormListGetter>(rhsTextureSwapListitem.Female.FormKeyNullable));
+                var TextureSwapListCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.TextureSwapList);
+                if (rhs.TextureSwapList is not {} rhsTextureSwapListitem)
+                {
+                    item.TextureSwapList = null;
+                }
+                else
+                {
+                    item.TextureSwapList = new GenderedItem<IFormLinkNullableGetter<IFormListGetter>>(
+                        male: (TextureSwapListCrystal?.GetShouldTranslate(0) ?? true)
+                            ? new FormLinkNullable<IFormListGetter>(rhsTextureSwapListitem.Male.FormKeyNullable)
+                            : (item.TextureSwapList?.Male ?? FormLinkNullable<IFormListGetter>.Null),
+                        female: (TextureSwapListCrystal?.GetShouldTranslate(1) ?? true)
+                            ? new FormLinkNullable<IFormListGetter>(rhsTextureSwapListitem.Female.FormKeyNullable)
+                            : (item.TextureSwapList?.Female ?? FormLinkNullable<IFormListGetter>.Null));
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.AdditionalRaces) ?? true))
             {
@@ -2395,9 +2460,17 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.ArtObject.SetTo(rhs.ArtObject.FormKeyNullable);
             }
-            item.BoneData = new GenderedItem<ExtendedList<Bone>?>(
-                male: rhs.BoneData.Male?.Select(x => x.DeepCopy()).ToExtendedList<Bone>(),
-                female: rhs.BoneData.Female?.Select(x => x.DeepCopy()).ToExtendedList<Bone>());
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.BoneData) ?? true))
+            {
+                var BoneDataCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.BoneData);
+                item.BoneData = new GenderedItem<ExtendedList<Bone>?>(
+                    male: (BoneDataCrystal?.GetShouldTranslate(0) ?? true)
+                        ? rhs.BoneData.Male?.Select(x => x.DeepCopy()).ToExtendedList<Bone>()
+                        : item.BoneData.Male,
+                    female: (BoneDataCrystal?.GetShouldTranslate(1) ?? true)
+                        ? rhs.BoneData.Female?.Select(x => x.DeepCopy()).ToExtendedList<Bone>()
+                        : item.BoneData.Female);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,
@@ -2783,13 +2856,17 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.BOD2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BodyTemplate");
                     item.BodyTemplate = Mutagen.Bethesda.Fallout4.BodyTemplate.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.BodyTemplate;
                 }
                 case RecordTypeInts.RNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Race");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Race.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.Race;
                 }
                 case RecordTypeInts.DNAM:
@@ -2797,20 +2874,32 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Priority");
                     item.Priority = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<Byte>(
                         frame: frame,
                         transl: ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "WeightSliderEnabled");
                     ArmorAddonBinaryCreateTranslation.FillBinaryWeightSliderEnabledCustom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DetectionSoundValue");
                     item.DetectionSoundValue = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
                     item.Unknown2 = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WeaponAdjust");
                     item.WeaponAdjust = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)ArmorAddon_FieldIndex.WeaponAdjust;
                 }
                 case RecordTypeInts.MOD2:
@@ -2822,13 +2911,16 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.MO2S:
                 case RecordTypeInts.MO3S:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WorldModel");
                     item.WorldModel = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<Model>(
                         frame: frame,
                         femaleRecordConverter: ArmorAddon_Registration.WorldModelFemaleConverter,
                         maleRecordConverter: ArmorAddon_Registration.WorldModelMaleConverter,
                         shortCircuit: false,
                         transl: Model.TryCreateFromBinary,
-                        existing: item.WorldModel);
+                        existing: item.WorldModel,
+                        fill: static (r, i, p) => i.CopyInFromBinary(r, p));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.WorldModel;
                 }
                 case RecordTypeInts.MOD4:
@@ -2840,18 +2932,22 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.MO4S:
                 case RecordTypeInts.MO5S:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FirstPersonModel");
                     item.FirstPersonModel = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<Model>(
                         frame: frame,
                         femaleRecordConverter: ArmorAddon_Registration.FirstPersonModelFemaleConverter,
                         maleRecordConverter: ArmorAddon_Registration.FirstPersonModelMaleConverter,
                         shortCircuit: false,
                         transl: Model.TryCreateFromBinary,
-                        existing: item.FirstPersonModel);
+                        existing: item.FirstPersonModel,
+                        fill: static (r, i, p) => i.CopyInFromBinary(r, p));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.FirstPersonModel;
                 }
                 case RecordTypeInts.NAM0:
                 case RecordTypeInts.NAM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SkinTexture");
                     item.SkinTexture = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<IFormLinkNullableGetter<ITextureSetGetter>>(
                         frame: frame,
                         maleMarker: RecordTypes.NAM0,
@@ -2860,11 +2956,13 @@ namespace Mutagen.Bethesda.Fallout4
                         skipMarker: false,
                         fallback: FormLinkNullable<ITextureSetGetter>.Null,
                         existing: item.SkinTexture);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.SkinTexture;
                 }
                 case RecordTypeInts.NAM2:
                 case RecordTypeInts.NAM3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TextureSwapList");
                     item.TextureSwapList = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<IFormLinkNullableGetter<IFormListGetter>>(
                         frame: frame,
                         maleMarker: RecordTypes.NAM2,
@@ -2873,35 +2971,44 @@ namespace Mutagen.Bethesda.Fallout4
                         skipMarker: false,
                         fallback: FormLinkNullable<IFormListGetter>.Null,
                         existing: item.TextureSwapList);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.TextureSwapList;
                 }
                 case RecordTypeInts.MODL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AdditionalRaces");
                     item.AdditionalRaces.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IRaceGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.MODL),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.AdditionalRaces;
                 }
                 case RecordTypeInts.SNDD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FootstepSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FootstepSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.FootstepSound;
                 }
                 case RecordTypeInts.ONAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ArtObject");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ArtObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.ArtObject;
                 }
                 case RecordTypeInts.BSMP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "BoneDataParse");
                     return ArmorAddonBinaryCreateTranslation.FillBinaryBoneDataParseCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 default:
                     return Fallout4MajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -2984,7 +3091,7 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _DNAMLocation;
         #region Priority
         private int _PriorityLocation => _DNAMLocation!.Value.Min;
-        private bool _Priority_IsSet => _DNAMLocation.HasValue;
+        private bool _Priority_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PriorityLocation + 1 >= 2;
         public IGenderedItemGetter<Byte> Priority
         {
             get
@@ -2999,22 +3106,22 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region Unknown
         private int _UnknownLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _Unknown_IsSet => _DNAMLocation.HasValue;
+        private bool _Unknown_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _UnknownLocation + 1 >= 2;
         public UInt16 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_UnknownLocation, 2)) : default(UInt16);
         #endregion
         #region DetectionSoundValue
         private int _DetectionSoundValueLocation => _DNAMLocation!.Value.Min + 0x6;
-        private bool _DetectionSoundValue_IsSet => _DNAMLocation.HasValue;
+        private bool _DetectionSoundValue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DetectionSoundValueLocation + 1 >= 1;
         public Byte DetectionSoundValue => _DetectionSoundValue_IsSet ? _recordData.Span[_DetectionSoundValueLocation] : default(Byte);
         #endregion
         #region Unknown2
         private int _Unknown2Location => _DNAMLocation!.Value.Min + 0x7;
-        private bool _Unknown2_IsSet => _DNAMLocation.HasValue;
+        private bool _Unknown2_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown2Location + 1 >= 1;
         public Byte Unknown2 => _Unknown2_IsSet ? _recordData.Span[_Unknown2Location] : default(Byte);
         #endregion
         #region WeaponAdjust
         private int _WeaponAdjustLocation => _DNAMLocation!.Value.Min + 0x8;
-        private bool _WeaponAdjust_IsSet => _DNAMLocation.HasValue;
+        private bool _WeaponAdjust_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _WeaponAdjustLocation + 1 >= 4;
         public Single WeaponAdjust => _WeaponAdjust_IsSet ? _recordData.Slice(_WeaponAdjustLocation, 4).Float() : default(Single);
         #endregion
         #region WorldModel
@@ -3148,7 +3255,8 @@ namespace Mutagen.Bethesda.Fallout4
                         femaleRecordConverter: ArmorAddon_Registration.WorldModelFemaleConverter,
                         maleRecordConverter: ArmorAddon_Registration.WorldModelMaleConverter,
                         shortCircuit: false,
-                        existing: _WorldModelOverlay);
+                        existing: _WorldModelOverlay,
+                        merge: static (e, f, p) => { var m = e.DeepCopy(); m.CopyInFromBinary(f, p); return m; });
                     return (int)ArmorAddon_FieldIndex.WorldModel;
                 }
                 case RecordTypeInts.MOD4:
@@ -3167,7 +3275,8 @@ namespace Mutagen.Bethesda.Fallout4
                         femaleRecordConverter: ArmorAddon_Registration.FirstPersonModelFemaleConverter,
                         maleRecordConverter: ArmorAddon_Registration.FirstPersonModelMaleConverter,
                         shortCircuit: false,
-                        existing: _FirstPersonModelOverlay);
+                        existing: _FirstPersonModelOverlay,
+                        merge: static (e, f, p) => { var m = e.DeepCopy(); m.CopyInFromBinary(f, p); return m; });
                     return (int)ArmorAddon_FieldIndex.FirstPersonModel;
                 }
                 case RecordTypeInts.NAM0:

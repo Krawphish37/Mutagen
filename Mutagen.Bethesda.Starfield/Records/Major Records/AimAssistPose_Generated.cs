@@ -116,6 +116,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -126,6 +128,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -854,11 +858,13 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        AttachPoints = 7,
-        Connections = 8,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        AttachPoints = 9,
+        Connections = 10,
     }
     #endregion
 
@@ -871,7 +877,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 2;
 
-        public const ushort FieldCount = 9;
+        public const ushort FieldCount = 11;
 
         public static readonly Type MaskType = typeof(AimAssistPose.Mask<>);
 
@@ -1140,6 +1146,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (AimAssistPose_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (AimAssistPose_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (AimAssistPose_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AimAssistPose_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (AimAssistPose_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1162,6 +1172,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (AimAssistPose_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (AimAssistPose_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (AimAssistPose_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AimAssistPose_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1212,8 +1226,17 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IAimAssistPoseGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.AttachPoints);
-            hash.Add(item.Connections);
+            foreach (var subItem in item.AttachPoints)
+            {
+                hash.Add(subItem);
+            }
+            if (item.Connections is {} Connectionsitem)
+            {
+                foreach (var subItem in Connectionsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1679,6 +1702,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.AAAP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachPoints");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength; // Skip marker
                     item.AttachPoints.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AimAssistPosePoint>.Instance.Parse(
@@ -1686,6 +1710,7 @@ namespace Mutagen.Bethesda.Starfield
                             triggeringRecord: AimAssistPosePoint_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AimAssistPosePoint.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AimAssistPose_FieldIndex.AttachPoints;
                 }
                 case RecordTypeInts.ANAM:
@@ -1694,6 +1719,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WTMX:
                 case RecordTypeInts.AAPS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Connections");
                     item.Connections = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AimAssistPosePoint>.Instance.ParsePerItem(
                             reader: frame,
@@ -1703,6 +1729,7 @@ namespace Mutagen.Bethesda.Starfield
                             translationParams: translationParams,
                             transl: AimAssistPosePoint.TryCreateFromBinary)
                         .CastExtendedList<AimAssistPosePoint>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AimAssistPose_FieldIndex.Connections;
                 }
                 default:

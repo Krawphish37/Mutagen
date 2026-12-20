@@ -4,7 +4,10 @@ using Mutagen.Bethesda.Assets;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
+using Mutagen.Bethesda.Plugins.Binary.Overlay;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Internals;
+using Mutagen.Bethesda.Plugins.Masters;
 
 namespace Mutagen.Bethesda.Plugins.Records;
 
@@ -140,11 +143,55 @@ public static class IMajorRecordGetterExt
     }
 }
     
+/// <summary>
+/// Subrecords a record holds but no field claims. They're kept as raw bytes (UnknownSubrecords), with the plugin and
+/// master list they were read under (UnknownSubrecordsSource). They are not written.
+/// </summary>
+public static class MajorRecordUnknownSubrecords
+{
+    internal static string SourceKey(IReadOnlyMasterReferenceCollection masters)
+    {
+        return masters.CurrentMod + "|" + string.Join("|", masters.Masters.Select(x => x.Master.ToString()));
+    }
+
+    internal static byte[] Append(byte[]? existing, ReadOnlySpan<byte> subrecord)
+    {
+        var ret = new byte[(existing?.Length ?? 0) + subrecord.Length];
+        existing?.CopyTo(ret, 0);
+        subrecord.CopyTo(ret.AsSpan(existing?.Length ?? 0));
+        return ret;
+    }
+
+    internal static void Keep(IMajorRecordInternal item, MutagenFrame frame, int contentLength)
+    {
+        var total = frame.MetaData.Constants.SubConstants.HeaderLength + contentLength;
+        var pos = frame.Position;
+        var memory = frame.ReadMemory(total);
+        frame.Position = pos;
+        item.UnknownSubrecords = Append(item.UnknownSubrecords?.ToArray(), memory);
+        item.UnknownSubrecordsSource = SourceKey(frame.MetaData.MasterReferences.Raw);
+    }
+}
+
 [DebuggerDisplay("{GetType().Name} {this.EditorID?.ToString()} {this.FormKey.ToString()}")]
 internal abstract partial class MajorRecordBinaryOverlay : IMajorRecordGetter
 {
     public bool IsCompressed => Enums.HasFlag(MajorRecordFlagsRaw, Constants.CompressedFlag);
     public bool IsDeleted => Enums.HasFlag(MajorRecordFlagsRaw, Constants.DeletedFlag);
+
+    public ReadOnlyMemorySlice<byte>? UnknownSubrecords => _unknownSubrecords;
+    private byte[]? _unknownSubrecords;
+    public string? UnknownSubrecordsSource { get; private set; }
+
+    /// <summary>
+    /// Keeps a subrecord no field claimed, with its header. The stream stays where it is.
+    /// </summary>
+    protected void KeepUnknownSubrecord(OverlayStream stream)
+    {
+        var header = stream.GetSubrecordHeader();
+        _unknownSubrecords = MajorRecordUnknownSubrecords.Append(_unknownSubrecords, stream.RemainingMemory.Slice(0, header.TotalLength));
+        UnknownSubrecordsSource = MajorRecordUnknownSubrecords.SourceKey(_package.MetaData.MasterReferences.Raw);
+    }
 
     protected abstract ushort? FormVersionAbstract { get; }
     ushort? IMajorRecordGetter.FormVersion => FormVersionAbstract;

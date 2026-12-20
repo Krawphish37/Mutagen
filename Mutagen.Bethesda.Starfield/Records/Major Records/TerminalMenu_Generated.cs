@@ -199,6 +199,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -215,6 +217,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1158,17 +1162,19 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        Name = 8,
-        ShowBodyText = 9,
-        MenuButtonStyle = 10,
-        Style = 11,
-        INAM = 12,
-        BodyTexts = 13,
-        MenuItems = 14,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        Name = 10,
+        ShowBodyText = 11,
+        MenuButtonStyle = 12,
+        Style = 13,
+        INAM = 14,
+        BodyTexts = 15,
+        MenuItems = 16,
     }
     #endregion
 
@@ -1181,7 +1187,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 17;
 
         public static readonly Type MaskType = typeof(TerminalMenu.Mask<>);
 
@@ -1517,6 +1523,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (TerminalMenu_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (TerminalMenu_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (TerminalMenu_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (TerminalMenu_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (TerminalMenu_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1539,6 +1549,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (TerminalMenu_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (TerminalMenu_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (TerminalMenu_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (TerminalMenu_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1641,8 +1655,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(INAMitem);
             }
-            hash.Add(item.BodyTexts);
-            hash.Add(item.MenuItems);
+            if (item.BodyTexts is {} BodyTextsitem)
+            {
+                foreach (var subItem in BodyTextsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.MenuItems is {} MenuItemsitem)
+            {
+                foreach (var subItem in MenuItemsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -2219,13 +2245,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.VirtualMachineAdapterIndexed.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TerminalMenu_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -2233,34 +2262,42 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TerminalMenu_FieldIndex.Name;
                 }
                 case RecordTypeInts.TMVT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ShowBodyText");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ShowBodyText = EnumBinaryTranslation<TerminalMenu.ShowBodyTextOption, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TerminalMenu_FieldIndex.ShowBodyText;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MenuButtonStyle");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MenuButtonStyle = EnumBinaryTranslation<TerminalMenu.MenuButtonStyleOption, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TerminalMenu_FieldIndex.MenuButtonStyle;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Style");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Style = EnumBinaryTranslation<TerminalMenu.StyleOption, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TerminalMenu_FieldIndex.Style;
                 }
                 case RecordTypeInts.INAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "INAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.INAM = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -2268,10 +2305,12 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TerminalMenu_FieldIndex.INAM;
                 }
                 case RecordTypeInts.BSIZ:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "BodyTexts");
                     item.BodyTexts = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<TerminalMenuBodyText>.Instance.ParsePerItem(
                             reader: frame,
@@ -2281,10 +2320,12 @@ namespace Mutagen.Bethesda.Starfield
                             translationParams: translationParams,
                             transl: TerminalMenuBodyText.TryCreateFromBinary)
                         .CastExtendedList<TerminalMenuBodyText>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TerminalMenu_FieldIndex.BodyTexts;
                 }
                 case RecordTypeInts.ISIZ:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MenuItems");
                     item.MenuItems = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<TerminalMenuItem>.Instance.ParsePerItem(
                             reader: frame,
@@ -2294,6 +2335,7 @@ namespace Mutagen.Bethesda.Starfield
                             translationParams: translationParams,
                             transl: TerminalMenuItem.TryCreateFromBinary)
                         .CastExtendedList<TerminalMenuItem>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TerminalMenu_FieldIndex.MenuItems;
                 }
                 case RecordTypeInts.XXXX:

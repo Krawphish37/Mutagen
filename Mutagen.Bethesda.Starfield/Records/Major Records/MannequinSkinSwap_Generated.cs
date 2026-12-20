@@ -961,9 +961,12 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             if (item.MSSS is {} MSSSItem)
             {
-                hash.Add(MSSSItem);
+                hash.AddBytes(MSSSItem);
             }
-            hash.Add(item.Items);
+            foreach (var subItem in item.Items)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1218,20 +1221,24 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MSSS:
                 {
                     if (lastParsed.ShortCircuit((int)MannequinSkinSwap_FieldIndex.MSSS, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MSSS");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MSSS = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MannequinSkinSwap_FieldIndex.MSSS;
                 }
                 case RecordTypeInts.MSSI:
                 case RecordTypeInts.MSSA:
                 {
                     if (lastParsed.ShortCircuit((int)MannequinSkinSwap_FieldIndex.Items, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
                     item.Items.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<MannequinSkinSwapItem>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: MannequinSkinSwapItem_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: MannequinSkinSwapItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MannequinSkinSwap_FieldIndex.Items;
                 }
                 default:

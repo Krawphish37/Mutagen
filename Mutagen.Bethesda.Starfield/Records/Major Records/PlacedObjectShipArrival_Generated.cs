@@ -809,7 +809,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPlacedObjectShipArrivalGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Data);
+            hash.AddBytes(item.Data);
             return hash.ToHashCode();
         }
         
@@ -1013,7 +1013,9 @@ namespace Mutagen.Bethesda.Starfield
             IPlacedObjectShipArrival item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
             item.Data = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(17));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

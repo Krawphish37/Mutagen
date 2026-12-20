@@ -769,8 +769,8 @@ namespace Mutagen.Bethesda.Fallout4
         {
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.InventoryImage?.Relink(mapping);
-                obj.MessageIcon?.Relink(mapping);
+                obj.InventoryImage = obj.InventoryImage?.RelinkToNew(mapping);
+                obj.MessageIcon = obj.MessageIcon?.RelinkToNew(mapping);
             }
         }
         
@@ -1131,15 +1131,19 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.ICON:
                 {
                     if (lastParsed.ShortCircuit((int)Icons_FieldIndex.InventoryImage, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "InventoryImage");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.InventoryImage = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Icons_FieldIndex.InventoryImage;
                 }
                 case RecordTypeInts.MICO:
                 {
                     if (lastParsed.ShortCircuit((int)Icons_FieldIndex.MessageIcon, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MessageIcon");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MessageIcon = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Icons_FieldIndex.MessageIcon;
                 }
                 default:

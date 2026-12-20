@@ -178,6 +178,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -195,6 +197,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1072,18 +1076,20 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        Flags = 7,
-        ContextNotes = 8,
-        ActorReactions = 9,
-        ActorValue = 10,
-        EventSize = 11,
-        DistanceToPlayer = 12,
-        CooldownInMinutes = 13,
-        RequiredFaction = 14,
-        AddToEvent = 15,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        Flags = 9,
+        ContextNotes = 10,
+        ActorReactions = 11,
+        ActorValue = 12,
+        EventSize = 13,
+        DistanceToPlayer = 14,
+        CooldownInMinutes = 15,
+        RequiredFaction = 16,
+        AddToEvent = 17,
     }
     #endregion
 
@@ -1096,7 +1102,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 9;
 
-        public const ushort FieldCount = 16;
+        public const ushort FieldCount = 18;
 
         public static readonly Type MaskType = typeof(AffinityEvent.Mask<>);
 
@@ -1405,6 +1411,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (AffinityEvent_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (AffinityEvent_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (AffinityEvent_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AffinityEvent_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (AffinityEvent_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1427,6 +1437,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (AffinityEvent_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (AffinityEvent_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (AffinityEvent_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AffinityEvent_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1510,7 +1524,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(ContextNotesitem);
             }
-            hash.Add(item.ActorReactions);
+            foreach (var subItem in item.ActorReactions)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.ActorValue);
             hash.Add(item.EventSize);
             hash.Add(item.DistanceToPlayer);
@@ -2030,66 +2047,84 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<AffinityEvent.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AffinityEvent_FieldIndex.Flags;
                 }
                 case RecordTypeInts.NLDT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ContextNotes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ContextNotes = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AffinityEvent_FieldIndex.ContextNotes;
                 }
                 case RecordTypeInts.NNAM:
                 case RecordTypeInts.RNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ActorReactions");
                     item.ActorReactions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ActorReaction>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: ActorReaction_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: ActorReaction.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AffinityEvent_FieldIndex.ActorReactions;
                 }
                 case RecordTypeInts.ANAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActorValue");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ActorValue.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AffinityEvent_FieldIndex.ActorValue;
                 }
                 case RecordTypeInts.ENAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EventSize");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EventSize.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AffinityEvent_FieldIndex.EventSize;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DistanceToPlayer");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DistanceToPlayer.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AffinityEvent_FieldIndex.DistanceToPlayer;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CooldownInMinutes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CooldownInMinutes.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AffinityEvent_FieldIndex.CooldownInMinutes;
                 }
                 case RecordTypeInts.BNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RequiredFaction");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RequiredFaction.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AffinityEvent_FieldIndex.RequiredFaction;
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AddToEvent");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AddToEvent.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AffinityEvent_FieldIndex.AddToEvent;
                 }
                 default:

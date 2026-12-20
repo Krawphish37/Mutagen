@@ -920,7 +920,13 @@ namespace Mutagen.Bethesda.Oblivion
         public virtual int GetHashCode(IRegionWeatherGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Weathers);
+            if (item.Weathers is {} Weathersitem)
+            {
+                foreach (var subItem in Weathersitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1219,12 +1225,14 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.RDWT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Weathers");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Weathers = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<WeatherType>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: WeatherType.TryCreateFromBinary)
                         .CastExtendedList<WeatherType>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)RegionWeather_FieldIndex.Weathers;
                 }
                 default:

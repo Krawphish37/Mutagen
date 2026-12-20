@@ -455,6 +455,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -506,6 +508,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2683,52 +2687,54 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        ObjectBounds = 8,
-        DirtinessScale = 9,
-        ObjectPaletteDefaults = 10,
-        Transforms = 11,
-        DefaultLayer = 12,
-        XALG = 13,
-        Components = 14,
-        Model = 15,
-        Destructible = 16,
-        Keywords = 17,
-        Properties = 18,
-        Name = 19,
-        Time = 20,
-        Radius = 21,
-        Color = 22,
-        Flags = 23,
-        FalloffExponent = 24,
-        FOV = 25,
-        NearClip = 26,
-        FlickerPeriod = 27,
-        FlickerIntensityAmplitude = 28,
-        FlickerMovementAmplitude = 29,
-        ShadowOffset = 30,
-        InnerFOV = 31,
-        PbrLightTemperatureK = 32,
-        PbrLuminousPowerLm = 33,
-        Type = 34,
-        FlickerEffect = 35,
-        UseAdaptiveLighting = 36,
-        AdaptiveLightEc = 37,
-        AdaptiveLightEv100Min = 38,
-        AdaptiveLightEv100Max = 39,
-        RadiusFalloutExponent = 40,
-        Gobo = 41,
-        SoundReference = 42,
-        Lens = 43,
-        Barndoors = 44,
-        Roundness = 45,
-        GoboData = 46,
-        Layer = 47,
-        AreaLight = 48,
-        VolumetricLightIntensityScale = 49,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        ObjectBounds = 10,
+        DirtinessScale = 11,
+        ObjectPaletteDefaults = 12,
+        Transforms = 13,
+        DefaultLayer = 14,
+        XALG = 15,
+        Components = 16,
+        Model = 17,
+        Destructible = 18,
+        Keywords = 19,
+        Properties = 20,
+        Name = 21,
+        Time = 22,
+        Radius = 23,
+        Color = 24,
+        Flags = 25,
+        FalloffExponent = 26,
+        FOV = 27,
+        NearClip = 28,
+        FlickerPeriod = 29,
+        FlickerIntensityAmplitude = 30,
+        FlickerMovementAmplitude = 31,
+        ShadowOffset = 32,
+        InnerFOV = 33,
+        PbrLightTemperatureK = 34,
+        PbrLuminousPowerLm = 35,
+        Type = 36,
+        FlickerEffect = 37,
+        UseAdaptiveLighting = 38,
+        AdaptiveLightEc = 39,
+        AdaptiveLightEv100Min = 40,
+        AdaptiveLightEv100Max = 41,
+        RadiusFalloutExponent = 42,
+        Gobo = 43,
+        SoundReference = 44,
+        Lens = 45,
+        Barndoors = 46,
+        Roundness = 47,
+        GoboData = 48,
+        Layer = 49,
+        AreaLight = 50,
+        VolumetricLightIntensityScale = 51,
     }
     #endregion
 
@@ -2741,7 +2747,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 43;
 
-        public const ushort FieldCount = 50;
+        public const ushort FieldCount = 52;
 
         public static readonly Type MaskType = typeof(Light.Mask<>);
 
@@ -3383,6 +3389,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (Light_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (Light_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Light_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Light_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Light_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3405,6 +3415,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Light_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Light_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Light_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Light_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -3682,7 +3696,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(XALGitem);
             }
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             if (item.Model is {} Modelitem)
             {
                 hash.Add(Modelitem);
@@ -3691,15 +3708,27 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Destructibleitem);
             }
-            hash.Add(item.Keywords);
-            hash.Add(item.Properties);
+            if (item.Keywords is {} Keywordsitem)
+            {
+                foreach (var subItem in Keywordsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Properties is {} Propertiesitem)
+            {
+                foreach (var subItem in Propertiesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
             }
             hash.Add(item.Time);
             hash.Add(item.Radius);
-            hash.Add(item.Color);
+            hash.Add(item.Color.ToArgb());
             hash.Add(item.Flags);
             hash.Add(item.FalloffExponent);
             hash.Add(item.FOV);
@@ -4887,54 +4916,70 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.VirtualMachineAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Starfield.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.ODTY:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirtinessScale", true);
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DirtinessScale = PercentBinaryTranslation.Parse(
                         reader: frame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.DirtinessScale;
                 }
                 case RecordTypeInts.OPDS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectPaletteDefaults");
                     item.ObjectPaletteDefaults = Mutagen.Bethesda.Starfield.ObjectPaletteDefaults.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.ObjectPaletteDefaults;
                 }
                 case RecordTypeInts.PTT2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Transforms");
                     item.Transforms = Mutagen.Bethesda.Starfield.Transforms.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.Transforms;
                 }
                 case RecordTypeInts.DEFL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DefaultLayer");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DefaultLayer.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.DefaultLayer;
                 }
                 case RecordTypeInts.XALG:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XALG = frame.ReadUInt64();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.Components;
                 }
                 case RecordTypeInts.MODL:
@@ -4945,9 +4990,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MODC:
                 case RecordTypeInts.MODF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                     item.Model = Mutagen.Bethesda.Starfield.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.Model;
                 }
                 case RecordTypeInts.DEST:
@@ -4955,14 +5002,17 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DSDL:
                 case RecordTypeInts.DSTD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Destructible");
                     item.Destructible = Mutagen.Bethesda.Starfield.Destructible.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.Destructible;
                 }
                 case RecordTypeInts.KSIZ:
                 case RecordTypeInts.KWDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Keywords");
                     item.Keywords = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame,
@@ -4971,20 +5021,24 @@ namespace Mutagen.Bethesda.Starfield
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.KWDA),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.Keywords;
                 }
                 case RecordTypeInts.PRPS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Properties");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Properties = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectProperty>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: ObjectProperty.TryCreateFromBinary)
                         .CastExtendedList<ObjectProperty>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.Properties;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -4992,6 +5046,7 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.Name;
                 }
                 case RecordTypeInts.DAT2:
@@ -4999,114 +5054,174 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Time");
                     item.Time = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Radius");
                     item.Radius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Color");
                     item.Color = dataFrame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Light.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FalloffExponent");
                     item.FalloffExponent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FOV");
                     item.FOV = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NearClip");
                     item.NearClip = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerPeriod");
                     item.FlickerPeriod = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerIntensityAmplitude");
                     item.FlickerIntensityAmplitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerMovementAmplitude");
                     item.FlickerMovementAmplitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ShadowOffset");
                     item.ShadowOffset = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InnerFOV");
                     item.InnerFOV = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PbrLightTemperatureK");
                     item.PbrLightTemperatureK = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PbrLuminousPowerLm");
                     item.PbrLuminousPowerLm = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
                     item.Type = EnumBinaryTranslation<Light.LightType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerEffect");
                     item.FlickerEffect = EnumBinaryTranslation<Light.FlickerEffectOption, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UseAdaptiveLighting");
                     item.UseAdaptiveLighting = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
                         reader: dataFrame,
                         byteLength: 2,
                         importantByteLength: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdaptiveLightEc");
                     item.AdaptiveLightEc = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdaptiveLightEv100Min");
                     item.AdaptiveLightEv100Min = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdaptiveLightEv100Max");
                     item.AdaptiveLightEv100Max = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RadiusFalloutExponent");
                     item.RadiusFalloutExponent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Light_FieldIndex.RadiusFalloutExponent;
                 }
                 case RecordTypeInts.NAM0:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Gobo");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Gobo = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.Gobo;
                 }
                 case RecordTypeInts.LLSH:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundReference");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.SoundReference = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.SoundReference;
                 }
                 case RecordTypeInts.LNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Lens");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Lens.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.Lens;
                 }
                 case RecordTypeInts.FLBD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Barndoors");
                     item.Barndoors = Mutagen.Bethesda.Starfield.LightBarndoors.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.Barndoors;
                 }
                 case RecordTypeInts.FLRD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Roundness");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.Roundness = Mutagen.Bethesda.Starfield.LightRoundness.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.Roundness;
                 }
                 case RecordTypeInts.FLGD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GoboData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.GoboData = Mutagen.Bethesda.Starfield.LightGobo.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.GoboData;
                 }
                 case RecordTypeInts.LLLD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Layer");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Layer = EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.Layer;
                 }
                 case RecordTypeInts.FLAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AreaLight");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.AreaLight = Mutagen.Bethesda.Starfield.AreaLight.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.AreaLight;
                 }
                 case RecordTypeInts.FVLD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VolumetricLightIntensityScale");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VolumetricLightIntensityScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Light_FieldIndex.VolumetricLightIntensityScale;
                 }
                 case RecordTypeInts.XXXX:
@@ -5229,107 +5344,107 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _DAT2Location;
         #region Time
         private int _TimeLocation => _DAT2Location!.Value.Min;
-        private bool _Time_IsSet => _DAT2Location.HasValue;
+        private bool _Time_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _TimeLocation + 1 >= 4;
         public Int32 Time => _Time_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_TimeLocation, 4)) : default(Int32);
         #endregion
         #region Radius
         private int _RadiusLocation => _DAT2Location!.Value.Min + 0x4;
-        private bool _Radius_IsSet => _DAT2Location.HasValue;
+        private bool _Radius_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _RadiusLocation + 1 >= 4;
         public Single Radius => _Radius_IsSet ? _recordData.Slice(_RadiusLocation, 4).Float() : default(Single);
         #endregion
         #region Color
         private int _ColorLocation => _DAT2Location!.Value.Min + 0x8;
-        private bool _Color_IsSet => _DAT2Location.HasValue;
+        private bool _Color_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _ColorLocation + 1 >= 4;
         public Color Color => _Color_IsSet ? _recordData.Slice(_ColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
         #endregion
         #region Flags
         private int _FlagsLocation => _DAT2Location!.Value.Min + 0xC;
-        private bool _Flags_IsSet => _DAT2Location.HasValue;
+        private bool _Flags_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _FlagsLocation + 1 >= 4;
         public Light.Flag Flags => _Flags_IsSet ? (Light.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Light.Flag);
         #endregion
         #region FalloffExponent
         private int _FalloffExponentLocation => _DAT2Location!.Value.Min + 0x10;
-        private bool _FalloffExponent_IsSet => _DAT2Location.HasValue;
+        private bool _FalloffExponent_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _FalloffExponentLocation + 1 >= 4;
         public Single FalloffExponent => _FalloffExponent_IsSet ? _recordData.Slice(_FalloffExponentLocation, 4).Float() : Light.FalloffExponentDefault;
         #endregion
         #region FOV
         private int _FOVLocation => _DAT2Location!.Value.Min + 0x14;
-        private bool _FOV_IsSet => _DAT2Location.HasValue;
+        private bool _FOV_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _FOVLocation + 1 >= 4;
         public Single FOV => _FOV_IsSet ? _recordData.Slice(_FOVLocation, 4).Float() : Light.FOVDefault;
         #endregion
         #region NearClip
         private int _NearClipLocation => _DAT2Location!.Value.Min + 0x18;
-        private bool _NearClip_IsSet => _DAT2Location.HasValue;
+        private bool _NearClip_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _NearClipLocation + 1 >= 4;
         public Single NearClip => _NearClip_IsSet ? _recordData.Slice(_NearClipLocation, 4).Float() : default(Single);
         #endregion
         #region FlickerPeriod
         private int _FlickerPeriodLocation => _DAT2Location!.Value.Min + 0x1C;
-        private bool _FlickerPeriod_IsSet => _DAT2Location.HasValue;
+        private bool _FlickerPeriod_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _FlickerPeriodLocation + 1 >= 4;
         public Single FlickerPeriod => _FlickerPeriod_IsSet ? _recordData.Slice(_FlickerPeriodLocation, 4).Float() : default(Single);
         #endregion
         #region FlickerIntensityAmplitude
         private int _FlickerIntensityAmplitudeLocation => _DAT2Location!.Value.Min + 0x20;
-        private bool _FlickerIntensityAmplitude_IsSet => _DAT2Location.HasValue;
+        private bool _FlickerIntensityAmplitude_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _FlickerIntensityAmplitudeLocation + 1 >= 4;
         public Single FlickerIntensityAmplitude => _FlickerIntensityAmplitude_IsSet ? _recordData.Slice(_FlickerIntensityAmplitudeLocation, 4).Float() : default(Single);
         #endregion
         #region FlickerMovementAmplitude
         private int _FlickerMovementAmplitudeLocation => _DAT2Location!.Value.Min + 0x24;
-        private bool _FlickerMovementAmplitude_IsSet => _DAT2Location.HasValue;
+        private bool _FlickerMovementAmplitude_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _FlickerMovementAmplitudeLocation + 1 >= 4;
         public Single FlickerMovementAmplitude => _FlickerMovementAmplitude_IsSet ? _recordData.Slice(_FlickerMovementAmplitudeLocation, 4).Float() : default(Single);
         #endregion
         #region ShadowOffset
         private int _ShadowOffsetLocation => _DAT2Location!.Value.Min + 0x28;
-        private bool _ShadowOffset_IsSet => _DAT2Location.HasValue;
+        private bool _ShadowOffset_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _ShadowOffsetLocation + 1 >= 4;
         public Single ShadowOffset => _ShadowOffset_IsSet ? _recordData.Slice(_ShadowOffsetLocation, 4).Float() : default(Single);
         #endregion
         #region InnerFOV
         private int _InnerFOVLocation => _DAT2Location!.Value.Min + 0x2C;
-        private bool _InnerFOV_IsSet => _DAT2Location.HasValue;
+        private bool _InnerFOV_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _InnerFOVLocation + 1 >= 4;
         public Single InnerFOV => _InnerFOV_IsSet ? _recordData.Slice(_InnerFOVLocation, 4).Float() : default(Single);
         #endregion
         #region PbrLightTemperatureK
         private int _PbrLightTemperatureKLocation => _DAT2Location!.Value.Min + 0x30;
-        private bool _PbrLightTemperatureK_IsSet => _DAT2Location.HasValue;
+        private bool _PbrLightTemperatureK_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _PbrLightTemperatureKLocation + 1 >= 4;
         public UInt32 PbrLightTemperatureK => _PbrLightTemperatureK_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_PbrLightTemperatureKLocation, 4)) : default(UInt32);
         #endregion
         #region PbrLuminousPowerLm
         private int _PbrLuminousPowerLmLocation => _DAT2Location!.Value.Min + 0x34;
-        private bool _PbrLuminousPowerLm_IsSet => _DAT2Location.HasValue;
+        private bool _PbrLuminousPowerLm_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _PbrLuminousPowerLmLocation + 1 >= 4;
         public UInt32 PbrLuminousPowerLm => _PbrLuminousPowerLm_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_PbrLuminousPowerLmLocation, 4)) : default(UInt32);
         #endregion
         #region Type
         private int _TypeLocation => _DAT2Location!.Value.Min + 0x38;
-        private bool _Type_IsSet => _DAT2Location.HasValue;
+        private bool _Type_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _TypeLocation + 1 >= 1;
         public Light.LightType Type => _Type_IsSet ? (Light.LightType)_recordData.Span.Slice(_TypeLocation, 0x1)[0] : default(Light.LightType);
         #endregion
         #region FlickerEffect
         private int _FlickerEffectLocation => _DAT2Location!.Value.Min + 0x39;
-        private bool _FlickerEffect_IsSet => _DAT2Location.HasValue;
+        private bool _FlickerEffect_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _FlickerEffectLocation + 1 >= 1;
         public Light.FlickerEffectOption FlickerEffect => _FlickerEffect_IsSet ? (Light.FlickerEffectOption)_recordData.Span.Slice(_FlickerEffectLocation, 0x1)[0] : default(Light.FlickerEffectOption);
         #endregion
         #region UseAdaptiveLighting
         private int _UseAdaptiveLightingLocation => _DAT2Location!.Value.Min + 0x3A;
-        private bool _UseAdaptiveLighting_IsSet => _DAT2Location.HasValue;
+        private bool _UseAdaptiveLighting_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UseAdaptiveLightingLocation + 1 >= 2;
         public Boolean UseAdaptiveLighting => _UseAdaptiveLighting_IsSet ? _recordData.Slice(_UseAdaptiveLightingLocation, 2)[0] >= 1 : default(Boolean);
         #endregion
         #region AdaptiveLightEc
         private int _AdaptiveLightEcLocation => _DAT2Location!.Value.Min + 0x3C;
-        private bool _AdaptiveLightEc_IsSet => _DAT2Location.HasValue;
+        private bool _AdaptiveLightEc_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _AdaptiveLightEcLocation + 1 >= 4;
         public Single AdaptiveLightEc => _AdaptiveLightEc_IsSet ? _recordData.Slice(_AdaptiveLightEcLocation, 4).Float() : default(Single);
         #endregion
         #region AdaptiveLightEv100Min
         private int _AdaptiveLightEv100MinLocation => _DAT2Location!.Value.Min + 0x40;
-        private bool _AdaptiveLightEv100Min_IsSet => _DAT2Location.HasValue;
+        private bool _AdaptiveLightEv100Min_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _AdaptiveLightEv100MinLocation + 1 >= 4;
         public Single AdaptiveLightEv100Min => _AdaptiveLightEv100Min_IsSet ? _recordData.Slice(_AdaptiveLightEv100MinLocation, 4).Float() : default(Single);
         #endregion
         #region AdaptiveLightEv100Max
         private int _AdaptiveLightEv100MaxLocation => _DAT2Location!.Value.Min + 0x44;
-        private bool _AdaptiveLightEv100Max_IsSet => _DAT2Location.HasValue;
+        private bool _AdaptiveLightEv100Max_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _AdaptiveLightEv100MaxLocation + 1 >= 4;
         public Single AdaptiveLightEv100Max => _AdaptiveLightEv100Max_IsSet ? _recordData.Slice(_AdaptiveLightEv100MaxLocation, 4).Float() : default(Single);
         #endregion
         #region RadiusFalloutExponent
         private int _RadiusFalloutExponentLocation => _DAT2Location!.Value.Min + 0x48;
-        private bool _RadiusFalloutExponent_IsSet => _DAT2Location.HasValue;
+        private bool _RadiusFalloutExponent_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _RadiusFalloutExponentLocation + 1 >= 4;
         public Single RadiusFalloutExponent => _RadiusFalloutExponent_IsSet ? _recordData.Slice(_RadiusFalloutExponentLocation, 4).Float() : default(Single);
         #endregion
         #region Gobo

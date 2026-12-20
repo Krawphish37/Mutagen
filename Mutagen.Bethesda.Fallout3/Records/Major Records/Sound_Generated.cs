@@ -157,6 +157,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -172,6 +174,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1000,16 +1004,18 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        ObjectBounds = 7,
-        File = 8,
-        RandomChancePercent = 9,
-        Data = 10,
-        AttenuationCurve = 11,
-        ReverbAttenuationControl = 12,
-        Priority = 13,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        ObjectBounds = 9,
+        File = 10,
+        RandomChancePercent = 11,
+        Data = 12,
+        AttenuationCurve = 13,
+        ReverbAttenuationControl = 14,
+        Priority = 15,
     }
     #endregion
 
@@ -1022,7 +1028,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 7;
 
-        public const ushort FieldCount = 14;
+        public const ushort FieldCount = 16;
 
         public static readonly Type MaskType = typeof(Sound.Mask<>);
 
@@ -1325,6 +1331,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Sound_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (Sound_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Sound_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Sound_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Sound_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1347,6 +1357,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Sound_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Sound_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Sound_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Sound_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1387,8 +1401,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Sound_FieldIndex.AttenuationCurve) ?? true))
             {
-                if (!ObjectExt.NullSame(lhs.AttenuationCurve, rhs.AttenuationCurve)) return false;
-                if (!MemoryExtensions.SequenceEqual<Int16>(lhs.AttenuationCurve!.Value.Span!, rhs.AttenuationCurve!.Value.Span!)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.AttenuationCurve, rhs.AttenuationCurve)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Sound_FieldIndex.ReverbAttenuationControl) ?? true))
             {
@@ -1442,7 +1455,13 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 hash.Add(Dataitem);
             }
-            hash.Add(item.AttenuationCurve);
+            if (item.AttenuationCurve is {} AttenuationCurveitem)
+            {
+                foreach (var subItem in AttenuationCurveitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.ReverbAttenuationControl is {} ReverbAttenuationControlitem)
             {
                 hash.Add(ReverbAttenuationControlitem);
@@ -1946,39 +1965,50 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Fallout3.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Sound_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "File");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.File = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Sound_FieldIndex.File;
                 }
                 case RecordTypeInts.RNAM:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "RandomChancePercent");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.RandomChancePercent = frame.ReadUInt8();
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Sound_FieldIndex.RandomChancePercent;
                 }
                 case RecordTypeInts.SNDX:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
                     item.Data = Mutagen.Bethesda.Fallout3.SoundData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Sound_FieldIndex.Data;
                 }
                 case RecordTypeInts.SNDD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
                     item.Data = Mutagen.Bethesda.Fallout3.SoundDataExtended.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Sound_FieldIndex.Data;
                 }
                 case RecordTypeInts.ANAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttenuationCurve");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AttenuationCurve = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int16>.Instance.Parse(
@@ -1986,18 +2016,23 @@ namespace Mutagen.Bethesda.Fallout3
                             amount: 5,
                             transl: Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         .ToArray();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Sound_FieldIndex.AttenuationCurve;
                 }
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReverbAttenuationControl");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ReverbAttenuationControl = frame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Sound_FieldIndex.ReverbAttenuationControl;
                 }
                 case RecordTypeInts.HNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Priority");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Priority = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Sound_FieldIndex.Priority;
                 }
                 default:

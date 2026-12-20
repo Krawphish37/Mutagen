@@ -1008,9 +1008,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Name);
-            hash.Add(item.Color1);
-            hash.Add(item.Color2);
-            hash.Add(item.Color3);
+            hash.Add(item.Color1.ToArgb());
+            hash.Add(item.Color2.ToArgb());
+            hash.Add(item.Color3.ToArgb());
             hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
@@ -1255,11 +1255,13 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.BODS:
                 {
                     if (lastParsed.ShortCircuit((int)BlueprintComponentBODSItem_FieldIndex.Name, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)BlueprintComponentBODSItem_FieldIndex.Name;
                 }
                 case RecordTypeInts.BODV:
@@ -1267,13 +1269,21 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Color1");
                     item.Color1 = dataFrame.ReadColor(ColorBinaryType.NoAlphaFloat);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Color2");
                     item.Color2 = dataFrame.ReadColor(ColorBinaryType.NoAlphaFloat);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Color3");
                     item.Color3 = dataFrame.ReadColor(ColorBinaryType.NoAlphaFloat);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)BlueprintComponentBODSItem_FieldIndex.Unknown;
                 }
                 default:
@@ -1351,22 +1361,22 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _BODVLocation;
         #region Color1
         private int _Color1Location => _BODVLocation!.Value.Min;
-        private bool _Color1_IsSet => _BODVLocation.HasValue;
+        private bool _Color1_IsSet => _BODVLocation.HasValue && _BODVLocation!.Value.Max - _Color1Location + 1 >= 12;
         public Color Color1 => _Color1_IsSet ? _recordData.Slice(_Color1Location, 12).ReadColor(ColorBinaryType.NoAlphaFloat) : default(Color);
         #endregion
         #region Color2
         private int _Color2Location => _BODVLocation!.Value.Min + 0xC;
-        private bool _Color2_IsSet => _BODVLocation.HasValue;
+        private bool _Color2_IsSet => _BODVLocation.HasValue && _BODVLocation!.Value.Max - _Color2Location + 1 >= 12;
         public Color Color2 => _Color2_IsSet ? _recordData.Slice(_Color2Location, 12).ReadColor(ColorBinaryType.NoAlphaFloat) : default(Color);
         #endregion
         #region Color3
         private int _Color3Location => _BODVLocation!.Value.Min + 0x18;
-        private bool _Color3_IsSet => _BODVLocation.HasValue;
+        private bool _Color3_IsSet => _BODVLocation.HasValue && _BODVLocation!.Value.Max - _Color3Location + 1 >= 12;
         public Color Color3 => _Color3_IsSet ? _recordData.Slice(_Color3Location, 12).ReadColor(ColorBinaryType.NoAlphaFloat) : default(Color);
         #endregion
         #region Unknown
         private int _UnknownLocation => _BODVLocation!.Value.Min + 0x24;
-        private bool _Unknown_IsSet => _BODVLocation.HasValue;
+        private bool _Unknown_IsSet => _BODVLocation.HasValue && _BODVLocation!.Value.Max - _UnknownLocation + 1 >= 4;
         public Int32 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownLocation, 4)) : default(Int32);
         #endregion
         partial void CustomFactoryEnd(

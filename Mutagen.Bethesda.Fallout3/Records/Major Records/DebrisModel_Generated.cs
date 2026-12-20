@@ -1025,7 +1025,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.HasCollision);
             if (item.TextureFileHashes is {} TextureFileHashesItem)
             {
-                hash.Add(TextureFileHashesItem);
+                hash.AddBytes(TextureFileHashesItem);
             }
             hash.Add(item.DATADataTypeState);
             return hash.ToHashCode();
@@ -1291,24 +1291,32 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Percentage");
                     item.Percentage = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ModelFileName");
                     item.ModelFileName = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: false);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= DebrisModel.DATADataType.Break0;
                         return (int)DebrisModel_FieldIndex.ModelFileName;
                     }
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HasCollision");
                     item.HasCollision = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)DebrisModel_FieldIndex.HasCollision;
                 }
                 case RecordTypeInts.MODT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TextureFileHashes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TextureFileHashes = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DebrisModel_FieldIndex.TextureFileHashes;
                 }
                 default:
@@ -1383,7 +1391,7 @@ namespace Mutagen.Bethesda.Fallout3
         public DebrisModel.DATADataType DATADataTypeState { get; private set; }
         #region Percentage
         private int _PercentageLocation => _DATALocation!.Value.Min;
-        private bool _Percentage_IsSet => _DATALocation.HasValue;
+        private bool _Percentage_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _PercentageLocation + 1 >= 1;
         public Byte Percentage => _Percentage_IsSet ? _recordData.Span[_PercentageLocation] : default(Byte);
         #endregion
         #region ModelFileName
@@ -1392,7 +1400,7 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region HasCollision
         private int _HasCollisionLocation => ModelFileNameEndingPos;
-        private bool _HasCollision_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(DebrisModel.DATADataType.Break0);
+        private bool _HasCollision_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(DebrisModel.DATADataType.Break0) && _DATALocation!.Value.Max - _HasCollisionLocation + 1 >= 1;
         public Boolean HasCollision => _HasCollision_IsSet ? _recordData.Slice(_HasCollisionLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region TextureFileHashes
@@ -1436,8 +1444,6 @@ namespace Mutagen.Bethesda.Fallout3
                 offset: offset,
                 translationParams: translationParams,
                 fill: ret.FillRecordType);
-            ret.ModelFileName = BinaryStringUtility.ParseUnknownLengthString(ret._recordData.Slice(ret._DATALocation!.Value.Min + 0x1), package.MetaData.Encodings.NonTranslated);
-            ret.ModelFileNameEndingPos = ret._DATALocation!.Value.Min + 0x1 + ret.ModelFileName.Length + 1;
             return ret;
         }
 
@@ -1469,7 +1475,11 @@ namespace Mutagen.Bethesda.Fallout3
                     if (lastParsed.ShortCircuit((int)DebrisModel_FieldIndex.HasCollision, translationParams)) return ParseResult.Stop;
                     _DATALocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
                     var subLen = _package.MetaData.Constants.SubrecordHeader(_recordData.Slice((stream.Position - offset))).ContentLength;
-                    if (subLen <= ModelFileNameEndingPos)
+                    var ret = this;
+                    var package = _package;
+                    ret.ModelFileName = BinaryStringUtility.ParseUnknownLengthString(ret._recordData.Slice(ret._DATALocation!.Value.Min + 0x1), package.MetaData.Encodings.NonTranslated);
+                    ret.ModelFileNameEndingPos = ret._DATALocation!.Value.Min + 0x1 + ret.ModelFileName.Length + 1;
+                    if (subLen <= ret.ModelFileNameEndingPos - _DATALocation!.Value.Min)
                     {
                         this.DATADataTypeState |= DebrisModel.DATADataType.Break0;
                     }

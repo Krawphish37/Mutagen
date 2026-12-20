@@ -144,6 +144,8 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem OblivionMajorRecordFlags,
                 TItem PointToPointConnections,
                 TItem PGAG,
@@ -154,6 +156,8 @@ namespace Mutagen.Bethesda.Oblivion
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.PointToPointConnections = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PathGridPoint.Mask<TItem>?>>?>(PointToPointConnections, []);
@@ -998,11 +1002,13 @@ namespace Mutagen.Bethesda.Oblivion
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        OblivionMajorRecordFlags = 4,
-        PointToPointConnections = 5,
-        PGAG = 6,
-        InterCellConnections = 7,
-        PointToReferenceMappings = 8,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        OblivionMajorRecordFlags = 6,
+        PointToPointConnections = 7,
+        PGAG = 8,
+        InterCellConnections = 9,
+        PointToReferenceMappings = 10,
     }
     #endregion
 
@@ -1015,7 +1021,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 9;
+        public const ushort FieldCount = 11;
 
         public static readonly Type MaskType = typeof(PathGrid.Mask<>);
 
@@ -1311,6 +1317,10 @@ namespace Mutagen.Bethesda.Oblivion
                     return (PathGrid_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.EditorID:
                     return (PathGrid_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (PathGrid_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PathGrid_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (PathGrid_FieldIndex)((int)index);
                 default:
@@ -1329,6 +1339,10 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.VersionControl:
                     return (PathGrid_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (PathGrid_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (PathGrid_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PathGrid_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1387,13 +1401,28 @@ namespace Mutagen.Bethesda.Oblivion
         public virtual int GetHashCode(IPathGridGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.PointToPointConnections);
+            if (item.PointToPointConnections is {} PointToPointConnectionsitem)
+            {
+                foreach (var subItem in PointToPointConnectionsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.PGAG is {} PGAGItem)
             {
-                hash.Add(PGAGItem);
+                hash.AddBytes(PGAGItem);
             }
-            hash.Add(item.InterCellConnections);
-            hash.Add(item.PointToReferenceMappings);
+            if (item.InterCellConnections is {} InterCellConnectionsitem)
+            {
+                foreach (var subItem in InterCellConnectionsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            foreach (var subItem in item.PointToReferenceMappings)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1920,30 +1949,36 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "PointToPointConnections");
                     PathGridBinaryCreateTranslation.FillBinaryPointToPointConnectionsCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PathGrid_FieldIndex.PointToPointConnections;
                 }
                 case RecordTypeInts.PGRI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "InterCellConnections");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.InterCellConnections = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<InterCellPoint>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: InterCellPoint.TryCreateFromBinary)
                         .CastExtendedList<InterCellPoint>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PathGrid_FieldIndex.InterCellConnections;
                 }
                 case RecordTypeInts.PGRL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PointToReferenceMappings");
                     item.PointToReferenceMappings.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PointToReferenceMapping>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: PointToReferenceMapping_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: PointToReferenceMapping.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PathGrid_FieldIndex.PointToReferenceMappings;
                 }
                 default:

@@ -898,7 +898,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IGameplayOptionsGroupLeafGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.GameplayOptions);
+            foreach (var subItem in item.GameplayOptions)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1173,11 +1176,13 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.GOGL:
                 {
                     if (lastParsed.ShortCircuit((int)GameplayOptionsGroupLeaf_FieldIndex.GameplayOptions, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "GameplayOptions");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.GameplayOptions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IGameplayOptionGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)GameplayOptionsGroupLeaf_FieldIndex.GameplayOptions;
                 }
                 default:

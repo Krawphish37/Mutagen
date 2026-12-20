@@ -127,13 +127,13 @@ namespace Mutagen.Bethesda.Oblivion
         [DebuggerStepThrough]
         IEnumerable<IMajorRecord> IMajorRecordEnumerable.EnumerateMajorRecords(Type? type, bool throwIfUnknown) => this.EnumerateMajorRecords(type: type, throwIfUnknown: throwIfUnknown);
         [DebuggerStepThrough]
-        void IMajorRecordEnumerable.Remove(FormKey formKey) => this.Remove(formKey);
+        void IMajorRecordEnumerable.Remove(FormKey formKey) => OblivionGroupMixIn.Remove(this, formKey);
         #pragma warning disable CS0618 // Type or member is obsolete
         [DebuggerStepThrough]
-        void IMajorRecordEnumerable.Remove(HashSet<FormKey> formKeys) => this.Remove(formKeys);
+        void IMajorRecordEnumerable.Remove(HashSet<FormKey> formKeys) => OblivionGroupMixIn.Remove(this, formKeys);
         #pragma warning restore CS0618
         [DebuggerStepThrough]
-        void IMajorRecordEnumerable.Remove(IEnumerable<FormKey> formKeys) => this.Remove(formKeys);
+        void IMajorRecordEnumerable.Remove(IEnumerable<FormKey> formKeys) => OblivionGroupMixIn.Remove(this, formKeys);
         [DebuggerStepThrough]
         void IMajorRecordEnumerable.Remove(IEnumerable<IFormLinkIdentifier> formLinks) => this.Remove(formLinks);
         [DebuggerStepThrough]
@@ -853,6 +853,10 @@ namespace Mutagen.Bethesda.Oblivion
             HashSet<FormKey> keys)
         {
             obj.RecordCache.Remove(keys);
+            foreach (var item in obj.RecordCache.Items)
+            {
+                item.Remove(keys);
+            }
         }
         
         public void Remove(
@@ -869,13 +873,22 @@ namespace Mutagen.Bethesda.Oblivion
                 case "OblivionMajorRecord":
                 case "IMajorRecordGetter":
                 case "IOblivionMajorRecordGetter":
-                    if (!OblivionGroup_Registration.SetterType.IsAssignableFrom(obj.GetType())) return;
                     this.Remove(obj, keys);
                     break;
                 default:
                     if (type.IsAssignableFrom(typeof(T)))
                     {
                         obj.RecordCache.Remove(keys);
+                    }
+                    else
+                    {
+                        foreach (var key in keys)
+                        {
+                            if (obj.RecordCache.TryGetValue(key, out var record) && type.IsInstanceOfType(record))
+                            {
+                                obj.RecordCache.Remove(key);
+                            }
+                        }
                     }
                     foreach (var item in obj.RecordCache.Items)
                     {
@@ -1053,7 +1066,12 @@ namespace Mutagen.Bethesda.Oblivion
             var hash = new HashCode();
             hash.Add(item.Type);
             hash.Add(item.LastModified);
-            hash.Add(item.RecordCache);
+            var RecordCacheHash = 0;
+            foreach (var subItem in item.RecordCache)
+            {
+                RecordCacheHash += HashCode.Combine(subItem.Key, subItem.Value);
+            }
+            hash.Add(RecordCacheHash);
             return hash.ToHashCode();
         }
         
@@ -1148,9 +1166,10 @@ namespace Mutagen.Bethesda.Oblivion
                         yield break;
                     }
                     var assignable = type.IsAssignableFrom(typeof(T));
+                    var inheriting = !assignable && typeof(T).IsAssignableFrom(type);
                     foreach (var item in obj.RecordCache.Items)
                     {
-                        if (assignable)
+                        if (assignable || (inheriting && type.IsInstanceOfType(item)))
                         {
                             yield return item;
                         }

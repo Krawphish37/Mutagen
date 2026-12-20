@@ -226,6 +226,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -254,6 +256,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1504,29 +1508,31 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        ObjectBounds = 7,
-        DirtinessScale = 8,
-        ObjectPaletteDefaults = 9,
-        XALG = 10,
-        Components = 11,
-        Model = 12,
-        Contrast = 13,
-        ClusterScale = 14,
-        HeightRange = 15,
-        ColorRange = 16,
-        WindFrequency = 17,
-        AboveWaterClamp = 18,
-        BelowWaterClamp = 19,
-        MaxDensity = 20,
-        MinSlope = 21,
-        MaxSlope = 22,
-        Flags = 23,
-        Coverage = 24,
-        DirtinessMin = 25,
-        DirtinessMax = 26,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        ObjectBounds = 9,
+        DirtinessScale = 10,
+        ObjectPaletteDefaults = 11,
+        XALG = 12,
+        Components = 13,
+        Model = 14,
+        Contrast = 15,
+        ClusterScale = 16,
+        HeightRange = 17,
+        ColorRange = 18,
+        WindFrequency = 19,
+        AboveWaterClamp = 20,
+        BelowWaterClamp = 21,
+        MaxDensity = 22,
+        MinSlope = 23,
+        MaxSlope = 24,
+        Flags = 25,
+        Coverage = 26,
+        DirtinessMin = 27,
+        DirtinessMax = 28,
     }
     #endregion
 
@@ -1539,7 +1545,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 20;
 
-        public const ushort FieldCount = 27;
+        public const ushort FieldCount = 29;
 
         public static readonly Type MaskType = typeof(Grass.Mask<>);
 
@@ -1955,6 +1961,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (Grass_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (Grass_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Grass_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Grass_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Grass_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1977,6 +1987,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Grass_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Grass_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Grass_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Grass_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2121,7 +2135,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(XALGitem);
             }
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             if (item.Model is {} Modelitem)
             {
                 hash.Add(Modelitem);
@@ -2802,36 +2819,46 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Starfield.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Grass_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.ODTY:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirtinessScale", true);
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DirtinessScale = PercentBinaryTranslation.Parse(
                         reader: frame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Grass_FieldIndex.DirtinessScale;
                 }
                 case RecordTypeInts.OPDS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectPaletteDefaults");
                     item.ObjectPaletteDefaults = Mutagen.Bethesda.Starfield.ObjectPaletteDefaults.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Grass_FieldIndex.ObjectPaletteDefaults;
                 }
                 case RecordTypeInts.XALG:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XALG = frame.ReadUInt64();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Grass_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Grass_FieldIndex.Components;
                 }
                 case RecordTypeInts.MODL:
@@ -2842,9 +2869,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MODC:
                 case RecordTypeInts.MODF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                     item.Model = Mutagen.Bethesda.Starfield.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Grass_FieldIndex.Model;
                 }
                 case RecordTypeInts.DNAM:
@@ -2852,43 +2881,71 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Contrast");
                     item.Contrast = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ClusterScale");
                     item.ClusterScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HeightRange", true);
                     item.HeightRange = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ColorRange", true);
                     item.ColorRange = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WindFrequency");
                     item.WindFrequency = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AboveWaterClamp");
                     item.AboveWaterClamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BelowWaterClamp");
                     item.BelowWaterClamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxDensity");
                     item.MaxDensity = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MinSlope");
                     item.MinSlope = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxSlope");
                     item.MaxSlope = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Grass.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Coverage");
                     item.Coverage = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DirtinessMin", true);
                     item.DirtinessMin = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DirtinessMax", true);
                     item.DirtinessMax = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Grass_FieldIndex.DirtinessMax;
                 }
                 default:
@@ -2973,72 +3030,72 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _DNAMLocation;
         #region Contrast
         private int _ContrastLocation => _DNAMLocation!.Value.Min;
-        private bool _Contrast_IsSet => _DNAMLocation.HasValue;
+        private bool _Contrast_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ContrastLocation + 1 >= 4;
         public Single Contrast => _Contrast_IsSet ? _recordData.Slice(_ContrastLocation, 4).Float() : default(Single);
         #endregion
         #region ClusterScale
         private int _ClusterScaleLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _ClusterScale_IsSet => _DNAMLocation.HasValue;
+        private bool _ClusterScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ClusterScaleLocation + 1 >= 4;
         public Single ClusterScale => _ClusterScale_IsSet ? _recordData.Slice(_ClusterScaleLocation, 4).Float() : default(Single);
         #endregion
         #region HeightRange
         private int _HeightRangeLocation => _DNAMLocation!.Value.Min + 0x8;
-        private bool _HeightRange_IsSet => _DNAMLocation.HasValue;
+        private bool _HeightRange_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HeightRangeLocation + 1 >= 4;
         public Percent HeightRange => _HeightRange_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_HeightRangeLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region ColorRange
         private int _ColorRangeLocation => _DNAMLocation!.Value.Min + 0xC;
-        private bool _ColorRange_IsSet => _DNAMLocation.HasValue;
+        private bool _ColorRange_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ColorRangeLocation + 1 >= 4;
         public Percent ColorRange => _ColorRange_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ColorRangeLocation, 4), FloatIntegerType.UInt) : default(Percent);
         #endregion
         #region WindFrequency
         private int _WindFrequencyLocation => _DNAMLocation!.Value.Min + 0x10;
-        private bool _WindFrequency_IsSet => _DNAMLocation.HasValue;
+        private bool _WindFrequency_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _WindFrequencyLocation + 1 >= 4;
         public Single WindFrequency => _WindFrequency_IsSet ? _recordData.Slice(_WindFrequencyLocation, 4).Float() : default(Single);
         #endregion
         #region AboveWaterClamp
         private int _AboveWaterClampLocation => _DNAMLocation!.Value.Min + 0x14;
-        private bool _AboveWaterClamp_IsSet => _DNAMLocation.HasValue;
+        private bool _AboveWaterClamp_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AboveWaterClampLocation + 1 >= 4;
         public Single AboveWaterClamp => _AboveWaterClamp_IsSet ? _recordData.Slice(_AboveWaterClampLocation, 4).Float() : default(Single);
         #endregion
         #region BelowWaterClamp
         private int _BelowWaterClampLocation => _DNAMLocation!.Value.Min + 0x18;
-        private bool _BelowWaterClamp_IsSet => _DNAMLocation.HasValue;
+        private bool _BelowWaterClamp_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _BelowWaterClampLocation + 1 >= 4;
         public Single BelowWaterClamp => _BelowWaterClamp_IsSet ? _recordData.Slice(_BelowWaterClampLocation, 4).Float() : default(Single);
         #endregion
         #region MaxDensity
         private int _MaxDensityLocation => _DNAMLocation!.Value.Min + 0x1C;
-        private bool _MaxDensity_IsSet => _DNAMLocation.HasValue;
+        private bool _MaxDensity_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _MaxDensityLocation + 1 >= 1;
         public Byte MaxDensity => _MaxDensity_IsSet ? _recordData.Span[_MaxDensityLocation] : default(Byte);
         #endregion
         #region MinSlope
         private int _MinSlopeLocation => _DNAMLocation!.Value.Min + 0x1D;
-        private bool _MinSlope_IsSet => _DNAMLocation.HasValue;
+        private bool _MinSlope_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _MinSlopeLocation + 1 >= 1;
         public Byte MinSlope => _MinSlope_IsSet ? _recordData.Span[_MinSlopeLocation] : default(Byte);
         #endregion
         #region MaxSlope
         private int _MaxSlopeLocation => _DNAMLocation!.Value.Min + 0x1E;
-        private bool _MaxSlope_IsSet => _DNAMLocation.HasValue;
+        private bool _MaxSlope_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _MaxSlopeLocation + 1 >= 1;
         public Byte MaxSlope => _MaxSlope_IsSet ? _recordData.Span[_MaxSlopeLocation] : default(Byte);
         #endregion
         #region Flags
         private int _FlagsLocation => _DNAMLocation!.Value.Min + 0x1F;
-        private bool _Flags_IsSet => _DNAMLocation.HasValue;
+        private bool _Flags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FlagsLocation + 1 >= 1;
         public Grass.Flag Flags => _Flags_IsSet ? (Grass.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Grass.Flag);
         #endregion
         #region Coverage
         private int _CoverageLocation => _DNAMLocation!.Value.Min + 0x20;
-        private bool _Coverage_IsSet => _DNAMLocation.HasValue;
+        private bool _Coverage_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _CoverageLocation + 1 >= 4;
         public Single Coverage => _Coverage_IsSet ? _recordData.Slice(_CoverageLocation, 4).Float() : default(Single);
         #endregion
         #region DirtinessMin
         private int _DirtinessMinLocation => _DNAMLocation!.Value.Min + 0x24;
-        private bool _DirtinessMin_IsSet => _DNAMLocation.HasValue;
+        private bool _DirtinessMin_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DirtinessMinLocation + 1 >= 1;
         public Percent DirtinessMin => _DirtinessMin_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_DirtinessMinLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         #region DirtinessMax
         private int _DirtinessMaxLocation => _DNAMLocation!.Value.Min + 0x25;
-        private bool _DirtinessMax_IsSet => _DNAMLocation.HasValue;
+        private bool _DirtinessMax_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DirtinessMaxLocation + 1 >= 1;
         public Percent DirtinessMax => _DirtinessMax_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_DirtinessMaxLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         partial void CustomFactoryEnd(

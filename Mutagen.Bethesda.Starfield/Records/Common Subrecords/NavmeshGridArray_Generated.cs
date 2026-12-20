@@ -881,7 +881,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(INavmeshGridArrayGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.GridCell);
+            foreach (var subItem in item.GridCell)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1090,10 +1093,12 @@ namespace Mutagen.Bethesda.Starfield
             INavmeshGridArray item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "GridCell");
             item.GridCell.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int16>.Instance.Parse(
                     reader: frame,
                     transl: Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

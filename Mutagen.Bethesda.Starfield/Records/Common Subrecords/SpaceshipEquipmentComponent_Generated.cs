@@ -814,7 +814,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             if (item.ESSF is {} ESSFItem)
             {
-                hash.Add(ESSFItem);
+                hash.AddBytes(ESSFItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1076,8 +1076,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.ESSF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ESSF");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ESSF = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SpaceshipEquipmentComponent_FieldIndex.ESSF;
                 }
                 default:

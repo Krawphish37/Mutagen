@@ -1110,7 +1110,10 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.AliasID);
             hash.Add(item.Flags);
             hash.Add(item.Keyword);
-            hash.Add(item.Conditions);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.QSTADataTypeState);
             return hash.ToHashCode();
         }
@@ -1403,28 +1406,36 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AliasID");
                     item.AliasID = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Quest.TargetFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.QSTADataTypeState |= QuestObjectiveTarget.QSTADataType.Break0;
                         return (int)QuestObjectiveTarget_FieldIndex.Flags;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Keyword");
                     item.Keyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)QuestObjectiveTarget_FieldIndex.Keyword;
                 }
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Condition_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestObjectiveTarget_FieldIndex.Conditions;
                 }
                 default:
@@ -1500,17 +1511,17 @@ namespace Mutagen.Bethesda.Fallout4
         public QuestObjectiveTarget.QSTADataType QSTADataTypeState { get; private set; }
         #region AliasID
         private int _AliasIDLocation => _QSTALocation!.Value.Min;
-        private bool _AliasID_IsSet => _QSTALocation.HasValue;
+        private bool _AliasID_IsSet => _QSTALocation.HasValue && _QSTALocation!.Value.Max - _AliasIDLocation + 1 >= 4;
         public Int32 AliasID => _AliasID_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_AliasIDLocation, 4)) : default(Int32);
         #endregion
         #region Flags
         private int _FlagsLocation => _QSTALocation!.Value.Min + 0x4;
-        private bool _Flags_IsSet => _QSTALocation.HasValue;
+        private bool _Flags_IsSet => _QSTALocation.HasValue && _QSTALocation!.Value.Max - _FlagsLocation + 1 >= 4;
         public Quest.TargetFlag Flags => _Flags_IsSet ? (Quest.TargetFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Quest.TargetFlag);
         #endregion
         #region Keyword
         private int _KeywordLocation => _QSTALocation!.Value.Min + 0x8;
-        private bool _Keyword_IsSet => _QSTALocation.HasValue && !QSTADataTypeState.HasFlag(QuestObjectiveTarget.QSTADataType.Break0);
+        private bool _Keyword_IsSet => _QSTALocation.HasValue && !QSTADataTypeState.HasFlag(QuestObjectiveTarget.QSTADataType.Break0) && _QSTALocation!.Value.Max - _KeywordLocation + 1 >= 4;
         public IFormLinkGetter<IKeywordGetter> Keyword => _Keyword_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _recordData.Span.Slice(_KeywordLocation, 0x4), isSet: _Keyword_IsSet) : FormLink<IKeywordGetter>.Null;
         #endregion
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];

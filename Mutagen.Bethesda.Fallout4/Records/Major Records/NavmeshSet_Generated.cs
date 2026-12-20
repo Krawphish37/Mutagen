@@ -890,7 +890,10 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(INavmeshSetGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Navmeshes);
+            foreach (var subItem in item.Navmeshes)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1111,11 +1114,13 @@ namespace Mutagen.Bethesda.Fallout4
             INavmeshSet item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Navmeshes");
             item.Navmeshes.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INavigationMeshGetter>>.Instance.Parse(
-                    amount: checked((int)frame.ReadUInt32()),
+                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                     reader: frame,
                     transl: FormLinkBinaryTranslation.Instance.Parse));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

@@ -768,6 +768,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -858,6 +860,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -4334,91 +4338,93 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        CloudTextures = 7,
-        LNAM = 8,
-        Precipitation = 9,
-        VisualEffect = 10,
-        ONAM = 11,
-        Clouds = 12,
-        SkyUpperColor = 13,
-        FogNearColor = 14,
-        UnknownColor = 15,
-        AmbientColor = 16,
-        SunlightColor = 17,
-        SunColor = 18,
-        StarsColor = 19,
-        SkyLowerColor = 20,
-        HorizonColor = 21,
-        EffectLightingColor = 22,
-        CloudLodDiffuseColor = 23,
-        CloudLodAmbientColor = 24,
-        FogFarColor = 25,
-        SkyStaticsColor = 26,
-        WaterMultiplierColor = 27,
-        SunGlareColor = 28,
-        MoonGlareColor = 29,
-        FogNearHigh = 30,
-        FogFarHigh = 31,
-        NAM4 = 32,
-        FogDistanceDayNear = 33,
-        FogDistanceDayFar = 34,
-        FogDistanceNightNear = 35,
-        FogDistanceNightFar = 36,
-        FogDistanceDayPower = 37,
-        FogDistanceNightPower = 38,
-        FogDistanceDayMax = 39,
-        FogDistanceNightMax = 40,
-        FogDistanceDayNearHeightMid = 41,
-        FogDistanceDayNearHeightRange = 42,
-        FogDistanceNightNearHeightMid = 43,
-        FogDistanceNightNearHeightRange = 44,
-        FogDistanceDayHighDensityScale = 45,
-        FogDistanceNightHighDensityScale = 46,
-        FogDistanceDayFarHeightMid = 47,
-        FogDistanceDayFarHeightRange = 48,
-        FogDistanceNightFarHeightMid = 49,
-        FogDistanceNightFarHeightRange = 50,
-        WindSpeed = 51,
-        Unknown = 52,
-        TransDelta = 53,
-        SunGlare = 54,
-        SunDamage = 55,
-        PrecipitationBeginFadeIn = 56,
-        PrecipitationEndFadeOut = 57,
-        ThunderLightningBeginFadeIn = 58,
-        ThunderLightningEndFadeOut = 59,
-        ThunderLightningFrequency = 60,
-        Flags = 61,
-        LightningColor = 62,
-        VisualEffectBegin = 63,
-        VisualEffectEnd = 64,
-        WindDirection = 65,
-        WindDirectionRange = 66,
-        WindTurbulance = 67,
-        Sounds = 68,
-        SkyStatics = 69,
-        ImageSpaceSunrise = 70,
-        ImageSpaceDay = 71,
-        ImageSpaceSunset = 72,
-        ImageSpaceNight = 73,
-        ImageSpaceEarlySunrise = 74,
-        ImageSpaceLateSunrise = 75,
-        ImageSpaceEarlySunset = 76,
-        ImageSpaceLateSunset = 77,
-        GodRays = 78,
-        DirectionalAmbientLightingColors = 79,
-        Aurora = 80,
-        SunGlareLensFlare = 81,
-        Magic = 82,
-        VolatilityMult = 83,
-        VisibilityMult = 84,
-        NAM0DataTypeState = 85,
-        FNAMDataTypeState = 86,
-        DATADataTypeState = 87,
-        IMSPDataTypeState = 88,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        CloudTextures = 9,
+        LNAM = 10,
+        Precipitation = 11,
+        VisualEffect = 12,
+        ONAM = 13,
+        Clouds = 14,
+        SkyUpperColor = 15,
+        FogNearColor = 16,
+        UnknownColor = 17,
+        AmbientColor = 18,
+        SunlightColor = 19,
+        SunColor = 20,
+        StarsColor = 21,
+        SkyLowerColor = 22,
+        HorizonColor = 23,
+        EffectLightingColor = 24,
+        CloudLodDiffuseColor = 25,
+        CloudLodAmbientColor = 26,
+        FogFarColor = 27,
+        SkyStaticsColor = 28,
+        WaterMultiplierColor = 29,
+        SunGlareColor = 30,
+        MoonGlareColor = 31,
+        FogNearHigh = 32,
+        FogFarHigh = 33,
+        NAM4 = 34,
+        FogDistanceDayNear = 35,
+        FogDistanceDayFar = 36,
+        FogDistanceNightNear = 37,
+        FogDistanceNightFar = 38,
+        FogDistanceDayPower = 39,
+        FogDistanceNightPower = 40,
+        FogDistanceDayMax = 41,
+        FogDistanceNightMax = 42,
+        FogDistanceDayNearHeightMid = 43,
+        FogDistanceDayNearHeightRange = 44,
+        FogDistanceNightNearHeightMid = 45,
+        FogDistanceNightNearHeightRange = 46,
+        FogDistanceDayHighDensityScale = 47,
+        FogDistanceNightHighDensityScale = 48,
+        FogDistanceDayFarHeightMid = 49,
+        FogDistanceDayFarHeightRange = 50,
+        FogDistanceNightFarHeightMid = 51,
+        FogDistanceNightFarHeightRange = 52,
+        WindSpeed = 53,
+        Unknown = 54,
+        TransDelta = 55,
+        SunGlare = 56,
+        SunDamage = 57,
+        PrecipitationBeginFadeIn = 58,
+        PrecipitationEndFadeOut = 59,
+        ThunderLightningBeginFadeIn = 60,
+        ThunderLightningEndFadeOut = 61,
+        ThunderLightningFrequency = 62,
+        Flags = 63,
+        LightningColor = 64,
+        VisualEffectBegin = 65,
+        VisualEffectEnd = 66,
+        WindDirection = 67,
+        WindDirectionRange = 68,
+        WindTurbulance = 69,
+        Sounds = 70,
+        SkyStatics = 71,
+        ImageSpaceSunrise = 72,
+        ImageSpaceDay = 73,
+        ImageSpaceSunset = 74,
+        ImageSpaceNight = 75,
+        ImageSpaceEarlySunrise = 76,
+        ImageSpaceLateSunrise = 77,
+        ImageSpaceEarlySunset = 78,
+        ImageSpaceLateSunset = 79,
+        GodRays = 80,
+        DirectionalAmbientLightingColors = 81,
+        Aurora = 82,
+        SunGlareLensFlare = 83,
+        Magic = 84,
+        VolatilityMult = 85,
+        VisibilityMult = 86,
+        NAM0DataTypeState = 87,
+        FNAMDataTypeState = 88,
+        DATADataTypeState = 89,
+        IMSPDataTypeState = 90,
     }
     #endregion
 
@@ -4431,7 +4437,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 82;
 
-        public const ushort FieldCount = 89;
+        public const ushort FieldCount = 91;
 
         public static readonly Type MaskType = typeof(Weather.Mask<>);
 
@@ -4678,7 +4684,10 @@ namespace Mutagen.Bethesda.Fallout4
             AssetLinkQuery queryCategories)
         {
             base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
-            obj.CloudTextures.ForEach(x => x?.Relink(mapping));
+            if (queryCategories.HasFlag(AssetLinkQuery.Listed))
+            {
+                obj.CloudTextures.RemapListedAssetLinks(mapping);
+            }
             obj.Aurora?.RemapAssetLinks(mapping, queryCategories, linkCache);
         }
         
@@ -5311,6 +5320,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Weather_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (Weather_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Weather_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Weather_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Weather_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -5333,6 +5346,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Weather_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Weather_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Weather_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Weather_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -5525,8 +5542,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.NAM4) ?? true))
             {
-                if (!ObjectExt.NullSame(lhs.NAM4, rhs.NAM4)) return false;
-                if (!MemoryExtensions.SequenceEqual<Single>(lhs.NAM4!.Value.Span!, rhs.NAM4!.Value.Span!)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.NAM4, rhs.NAM4)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.FogDistanceDayNear) ?? true))
             {
@@ -5796,18 +5812,24 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(IWeatherGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.CloudTextures);
+            foreach (var subItem in item.CloudTextures)
+            {
+                hash.Add(subItem);
+            }
             if (item.LNAM is {} LNAMItem)
             {
-                hash.Add(LNAMItem);
+                hash.AddBytes(LNAMItem);
             }
             hash.Add(item.Precipitation);
             hash.Add(item.VisualEffect);
             if (item.ONAM is {} ONAMItem)
             {
-                hash.Add(ONAMItem);
+                hash.AddBytes(ONAMItem);
             }
-            hash.Add(item.Clouds);
+            foreach (var subItem in item.Clouds)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.SkyUpperColor);
             hash.Add(item.FogNearColor);
             hash.Add(item.UnknownColor);
@@ -5827,7 +5849,13 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.MoonGlareColor);
             hash.Add(item.FogNearHigh);
             hash.Add(item.FogFarHigh);
-            hash.Add(item.NAM4);
+            if (item.NAM4 is {} NAM4item)
+            {
+                foreach (var subItem in NAM4item)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.FogDistanceDayNear);
             hash.Add(item.FogDistanceDayFar);
             hash.Add(item.FogDistanceNightNear);
@@ -5857,14 +5885,20 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.ThunderLightningEndFadeOut);
             hash.Add(item.ThunderLightningFrequency);
             hash.Add(item.Flags);
-            hash.Add(item.LightningColor);
+            hash.Add(item.LightningColor.ToArgb());
             hash.Add(item.VisualEffectBegin);
             hash.Add(item.VisualEffectEnd);
             hash.Add(item.WindDirection);
             hash.Add(item.WindDirectionRange);
             hash.Add(item.WindTurbulance);
-            hash.Add(item.Sounds);
-            hash.Add(item.SkyStatics);
+            foreach (var subItem in item.Sounds)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.SkyStatics)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.ImageSpaceSunrise);
             hash.Add(item.ImageSpaceDay);
             hash.Add(item.ImageSpaceSunset);
@@ -7648,115 +7682,172 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.LNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.LNAM;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Precipitation");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Precipitation.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.Precipitation;
                 }
                 case RecordTypeInts.NNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VisualEffect");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VisualEffect.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.VisualEffect;
                 }
                 case RecordTypeInts.ONAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ONAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ONAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.ONAM;
                 }
                 case RecordTypeInts.RNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Clouds");
                     WeatherBinaryCreateTranslation.FillBinaryCloudsCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.Clouds;
                 }
                 case RecordTypeInts.QNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "CloudXSpeeds");
                     return WeatherBinaryCreateTranslation.FillBinaryCloudXSpeedsCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "CloudColors");
                     return WeatherBinaryCreateTranslation.FillBinaryCloudColorsCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.JNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "CloudAlphas");
                     return WeatherBinaryCreateTranslation.FillBinaryCloudAlphasCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.NAM0:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SkyUpperColor");
                     item.SkyUpperColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogNearColor");
                     item.FogNearColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownColor");
                     item.UnknownColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AmbientColor");
                     item.AmbientColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SunlightColor");
                     item.SunlightColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SunColor");
                     item.SunColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StarsColor");
                     item.StarsColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SkyLowerColor");
                     item.SkyLowerColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HorizonColor");
                     item.HorizonColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.NAM0DataTypeState |= Weather.NAM0DataType.Break0;
                         return (int)Weather_FieldIndex.HorizonColor;
                     }
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EffectLightingColor");
                     item.EffectLightingColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloudLodDiffuseColor");
                     item.CloudLodDiffuseColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CloudLodAmbientColor");
                     item.CloudLodAmbientColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogFarColor");
                     item.FogFarColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SkyStaticsColor");
                     item.SkyStaticsColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WaterMultiplierColor");
                     item.WaterMultiplierColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SunGlareColor");
                     item.SunGlareColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MoonGlareColor");
                     item.MoonGlareColor = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.NAM0DataTypeState |= Weather.NAM0DataType.Break1;
                         return (int)Weather_FieldIndex.MoonGlareColor;
                     }
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogNearHigh");
                     item.FogNearHigh = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogFarHigh");
                     item.FogFarHigh = Mutagen.Bethesda.Fallout4.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Weather_FieldIndex.FogFarHigh;
                 }
                 case RecordTypeInts.NAM4:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "NAM4");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.NAM4 = BinaryOverlayArrayHelper.FloatSliceFromFixedSize(frame.ReadBytes(4 * 32), 32).ToArray();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.ItemsBefore(frame, 32, 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.NAM4;
                 }
                 case RecordTypeInts.FNAM:
@@ -7764,51 +7855,101 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceDayNear");
                     item.FogDistanceDayNear = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceDayFar");
                     item.FogDistanceDayFar = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceNightNear");
                     item.FogDistanceNightNear = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceNightFar");
                     item.FogDistanceNightFar = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceDayPower");
                     item.FogDistanceDayPower = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceNightPower");
                     item.FogDistanceNightPower = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceDayMax");
                     item.FogDistanceDayMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceNightMax");
                     item.FogDistanceNightMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.FogDistanceDayNearHeightMid = Weather.FogDistanceDayNearHeightMidDefault;
+                        item.FogDistanceDayNearHeightRange = Weather.FogDistanceDayNearHeightRangeDefault;
+                        item.FogDistanceNightNearHeightMid = Weather.FogDistanceNightNearHeightMidDefault;
+                        item.FogDistanceNightNearHeightRange = Weather.FogDistanceNightNearHeightRangeDefault;
+                        item.FogDistanceDayHighDensityScale = Weather.FogDistanceDayHighDensityScaleDefault;
+                        item.FogDistanceNightHighDensityScale = Weather.FogDistanceNightHighDensityScaleDefault;
+                        item.FogDistanceDayFarHeightMid = Weather.FogDistanceDayFarHeightMidDefault;
+                        item.FogDistanceDayFarHeightRange = Weather.FogDistanceDayFarHeightRangeDefault;
+                        item.FogDistanceNightFarHeightMid = Weather.FogDistanceNightFarHeightMidDefault;
+                        item.FogDistanceNightFarHeightRange = Weather.FogDistanceNightFarHeightRangeDefault;
                         item.FNAMDataTypeState |= Weather.FNAMDataType.Break0;
                         return (int)Weather_FieldIndex.FogDistanceNightMax;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceDayNearHeightMid");
                     item.FogDistanceDayNearHeightMid = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceDayNearHeightRange");
                     item.FogDistanceDayNearHeightRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceNightNearHeightMid");
                     item.FogDistanceNightNearHeightMid = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceNightNearHeightRange");
                     item.FogDistanceNightNearHeightRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceDayHighDensityScale");
                     item.FogDistanceDayHighDensityScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceNightHighDensityScale");
                     item.FogDistanceNightHighDensityScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.FogDistanceDayFarHeightMid = Weather.FogDistanceDayFarHeightMidDefault;
+                        item.FogDistanceDayFarHeightRange = Weather.FogDistanceDayFarHeightRangeDefault;
+                        item.FogDistanceNightFarHeightMid = Weather.FogDistanceNightFarHeightMidDefault;
+                        item.FogDistanceNightFarHeightRange = Weather.FogDistanceNightFarHeightRangeDefault;
                         item.FNAMDataTypeState |= Weather.FNAMDataType.Break1;
                         return (int)Weather_FieldIndex.FogDistanceNightHighDensityScale;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceDayFarHeightMid");
                     item.FogDistanceDayFarHeightMid = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceDayFarHeightRange");
                     item.FogDistanceDayFarHeightRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceNightFarHeightMid");
                     item.FogDistanceNightFarHeightMid = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogDistanceNightFarHeightRange");
                     item.FogDistanceNightFarHeightRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Weather_FieldIndex.FogDistanceNightFarHeightRange;
                 }
                 case RecordTypeInts.DATA:
@@ -7816,106 +7957,146 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WindSpeed", true);
                     item.WindSpeed = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TransDelta", true);
                     item.TransDelta = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte,
                         multiplier: 4f,
                         divisor: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SunGlare", true);
                     item.SunGlare = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SunDamage", true);
                     item.SunDamage = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PrecipitationBeginFadeIn", true);
                     item.PrecipitationBeginFadeIn = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PrecipitationEndFadeOut", true);
                     item.PrecipitationEndFadeOut = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ThunderLightningBeginFadeIn", true);
                     item.ThunderLightningBeginFadeIn = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ThunderLightningEndFadeOut", true);
                     item.ThunderLightningEndFadeOut = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ThunderLightningFrequency", true);
                     item.ThunderLightningFrequency = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Weather.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 3) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LightningColor");
                     item.LightningColor = dataFrame.ReadColor(ColorBinaryType.NoAlpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VisualEffectBegin", true);
                     item.VisualEffectBegin = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VisualEffectEnd", true);
                     item.VisualEffectEnd = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WindDirection", true);
                     item.WindDirection = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte,
                         multiplier: null,
                         divisor: 360f);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WindDirectionRange", true);
                     item.WindDirectionRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte,
                         multiplier: null,
                         divisor: 180f);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= Weather.DATADataType.Break0;
                         return (int)Weather_FieldIndex.WindDirectionRange;
                     }
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WindTurbulance", true);
                     item.WindTurbulance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Weather_FieldIndex.WindTurbulance;
                 }
                 case RecordTypeInts.NAM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "DisabledCloudLayers");
                     return WeatherBinaryCreateTranslation.FillBinaryDisabledCloudLayersCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Sounds");
                     item.Sounds.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<WeatherSound>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: WeatherSound_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: WeatherSound.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.Sounds;
                 }
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SkyStatics");
                     item.SkyStatics.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IStaticGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.TNAM),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.SkyStatics;
                 }
                 case RecordTypeInts.IMSP:
@@ -7923,39 +8104,59 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImageSpaceSunrise");
                     item.ImageSpaceSunrise.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImageSpaceDay");
                     item.ImageSpaceDay.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImageSpaceSunset");
                     item.ImageSpaceSunset.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImageSpaceNight");
                     item.ImageSpaceNight.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.IMSPDataTypeState |= Weather.IMSPDataType.Break0;
                         return (int)Weather_FieldIndex.ImageSpaceNight;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImageSpaceEarlySunrise");
                     item.ImageSpaceEarlySunrise.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImageSpaceLateSunrise");
                     item.ImageSpaceLateSunrise.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImageSpaceEarlySunset");
                     item.ImageSpaceEarlySunset.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImageSpaceLateSunset");
                     item.ImageSpaceLateSunset.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Weather_FieldIndex.ImageSpaceLateSunset;
                 }
                 case RecordTypeInts.WGDR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GodRays");
                     item.GodRays = Mutagen.Bethesda.Fallout4.WeatherGodRays.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.GodRays;
                 }
                 case RecordTypeInts.DALC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "DirectionalAmbientLightingColors");
                     WeatherBinaryCreateTranslation.FillBinaryDirectionalAmbientLightingColorsCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.DirectionalAmbientLightingColors;
                 }
                 case RecordTypeInts.MODL:
@@ -7963,32 +8164,42 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.MODT:
                 case RecordTypeInts.MODS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Aurora");
                     item.Aurora = Mutagen.Bethesda.Fallout4.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.Aurora;
                 }
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SunGlareLensFlare");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SunGlareLensFlare.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.SunGlareLensFlare;
                 }
                 case RecordTypeInts.UNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Magic");
                     item.Magic = Mutagen.Bethesda.Fallout4.WeatherMagic.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.Magic;
                 }
                 case RecordTypeInts.VNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VolatilityMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VolatilityMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.VolatilityMult;
                 }
                 case RecordTypeInts.WNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VisibilityMult");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VisibilityMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.VisibilityMult;
                 }
                 default:
@@ -8137,115 +8348,115 @@ namespace Mutagen.Bethesda.Fallout4
         public Weather.NAM0DataType NAM0DataTypeState { get; private set; }
         #region SkyUpperColor
         private int _SkyUpperColorLocation => _NAM0Location!.Value.Min;
-        private bool _SkyUpperColor_IsSet => _NAM0Location.HasValue;
+        private bool _SkyUpperColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _SkyUpperColorLocation + 1 >= 1;
         private IWeatherColorGetter? _SkyUpperColor => _SkyUpperColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_SkyUpperColorLocation).Slice(0, _NAM0Location!.Value.Width - 0), _package) : default;
         public IWeatherColorGetter SkyUpperColor => _SkyUpperColor ?? new WeatherColor();
         #endregion
         #region FogNearColor
         private int _FogNearColorLocation => _NAM0Location!.Value.Min + 0x20;
-        private bool _FogNearColor_IsSet => _NAM0Location.HasValue;
+        private bool _FogNearColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _FogNearColorLocation + 1 >= 1;
         private IWeatherColorGetter? _FogNearColor => _FogNearColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_FogNearColorLocation).Slice(0, _NAM0Location!.Value.Width - 32), _package) : default;
         public IWeatherColorGetter FogNearColor => _FogNearColor ?? new WeatherColor();
         #endregion
         #region UnknownColor
         private int _UnknownColorLocation => _NAM0Location!.Value.Min + 0x40;
-        private bool _UnknownColor_IsSet => _NAM0Location.HasValue;
+        private bool _UnknownColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _UnknownColorLocation + 1 >= 1;
         private IWeatherColorGetter? _UnknownColor => _UnknownColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_UnknownColorLocation).Slice(0, _NAM0Location!.Value.Width - 64), _package) : default;
         public IWeatherColorGetter UnknownColor => _UnknownColor ?? new WeatherColor();
         #endregion
         #region AmbientColor
         private int _AmbientColorLocation => _NAM0Location!.Value.Min + 0x60;
-        private bool _AmbientColor_IsSet => _NAM0Location.HasValue;
+        private bool _AmbientColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _AmbientColorLocation + 1 >= 1;
         private IWeatherColorGetter? _AmbientColor => _AmbientColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_AmbientColorLocation).Slice(0, _NAM0Location!.Value.Width - 96), _package) : default;
         public IWeatherColorGetter AmbientColor => _AmbientColor ?? new WeatherColor();
         #endregion
         #region SunlightColor
         private int _SunlightColorLocation => _NAM0Location!.Value.Min + 0x80;
-        private bool _SunlightColor_IsSet => _NAM0Location.HasValue;
+        private bool _SunlightColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _SunlightColorLocation + 1 >= 1;
         private IWeatherColorGetter? _SunlightColor => _SunlightColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_SunlightColorLocation).Slice(0, _NAM0Location!.Value.Width - 128), _package) : default;
         public IWeatherColorGetter SunlightColor => _SunlightColor ?? new WeatherColor();
         #endregion
         #region SunColor
         private int _SunColorLocation => _NAM0Location!.Value.Min + 0xA0;
-        private bool _SunColor_IsSet => _NAM0Location.HasValue;
+        private bool _SunColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _SunColorLocation + 1 >= 1;
         private IWeatherColorGetter? _SunColor => _SunColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_SunColorLocation).Slice(0, _NAM0Location!.Value.Width - 160), _package) : default;
         public IWeatherColorGetter SunColor => _SunColor ?? new WeatherColor();
         #endregion
         #region StarsColor
         private int _StarsColorLocation => _NAM0Location!.Value.Min + 0xC0;
-        private bool _StarsColor_IsSet => _NAM0Location.HasValue;
+        private bool _StarsColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _StarsColorLocation + 1 >= 1;
         private IWeatherColorGetter? _StarsColor => _StarsColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_StarsColorLocation).Slice(0, _NAM0Location!.Value.Width - 192), _package) : default;
         public IWeatherColorGetter StarsColor => _StarsColor ?? new WeatherColor();
         #endregion
         #region SkyLowerColor
         private int _SkyLowerColorLocation => _NAM0Location!.Value.Min + 0xE0;
-        private bool _SkyLowerColor_IsSet => _NAM0Location.HasValue;
+        private bool _SkyLowerColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _SkyLowerColorLocation + 1 >= 1;
         private IWeatherColorGetter? _SkyLowerColor => _SkyLowerColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_SkyLowerColorLocation).Slice(0, _NAM0Location!.Value.Width - 224), _package) : default;
         public IWeatherColorGetter SkyLowerColor => _SkyLowerColor ?? new WeatherColor();
         #endregion
         #region HorizonColor
         private int _HorizonColorLocation => _NAM0Location!.Value.Min + 0x100;
-        private bool _HorizonColor_IsSet => _NAM0Location.HasValue;
+        private bool _HorizonColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _HorizonColorLocation + 1 >= 1;
         private IWeatherColorGetter? _HorizonColor => _HorizonColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_HorizonColorLocation).Slice(0, _NAM0Location!.Value.Width - 256), _package) : default;
         public IWeatherColorGetter HorizonColor => _HorizonColor ?? new WeatherColor();
         #endregion
         #region EffectLightingColor
         private int _EffectLightingColorLocation => _NAM0Location!.Value.Min + 0x120;
-        private bool _EffectLightingColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0);
+        private bool _EffectLightingColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _EffectLightingColorLocation + 1 >= 1;
         private IWeatherColorGetter? _EffectLightingColor => _EffectLightingColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_EffectLightingColorLocation).Slice(0, _NAM0Location!.Value.Width - 288), _package) : default;
         public IWeatherColorGetter EffectLightingColor => _EffectLightingColor ?? new WeatherColor();
         #endregion
         #region CloudLodDiffuseColor
         private int _CloudLodDiffuseColorLocation => _NAM0Location!.Value.Min + 0x140;
-        private bool _CloudLodDiffuseColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0);
+        private bool _CloudLodDiffuseColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _CloudLodDiffuseColorLocation + 1 >= 1;
         private IWeatherColorGetter? _CloudLodDiffuseColor => _CloudLodDiffuseColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_CloudLodDiffuseColorLocation).Slice(0, _NAM0Location!.Value.Width - 320), _package) : default;
         public IWeatherColorGetter CloudLodDiffuseColor => _CloudLodDiffuseColor ?? new WeatherColor();
         #endregion
         #region CloudLodAmbientColor
         private int _CloudLodAmbientColorLocation => _NAM0Location!.Value.Min + 0x160;
-        private bool _CloudLodAmbientColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0);
+        private bool _CloudLodAmbientColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _CloudLodAmbientColorLocation + 1 >= 1;
         private IWeatherColorGetter? _CloudLodAmbientColor => _CloudLodAmbientColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_CloudLodAmbientColorLocation).Slice(0, _NAM0Location!.Value.Width - 352), _package) : default;
         public IWeatherColorGetter CloudLodAmbientColor => _CloudLodAmbientColor ?? new WeatherColor();
         #endregion
         #region FogFarColor
         private int _FogFarColorLocation => _NAM0Location!.Value.Min + 0x180;
-        private bool _FogFarColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0);
+        private bool _FogFarColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _FogFarColorLocation + 1 >= 1;
         private IWeatherColorGetter? _FogFarColor => _FogFarColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_FogFarColorLocation).Slice(0, _NAM0Location!.Value.Width - 384), _package) : default;
         public IWeatherColorGetter FogFarColor => _FogFarColor ?? new WeatherColor();
         #endregion
         #region SkyStaticsColor
         private int _SkyStaticsColorLocation => _NAM0Location!.Value.Min + 0x1A0;
-        private bool _SkyStaticsColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0);
+        private bool _SkyStaticsColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _SkyStaticsColorLocation + 1 >= 1;
         private IWeatherColorGetter? _SkyStaticsColor => _SkyStaticsColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_SkyStaticsColorLocation).Slice(0, _NAM0Location!.Value.Width - 416), _package) : default;
         public IWeatherColorGetter SkyStaticsColor => _SkyStaticsColor ?? new WeatherColor();
         #endregion
         #region WaterMultiplierColor
         private int _WaterMultiplierColorLocation => _NAM0Location!.Value.Min + 0x1C0;
-        private bool _WaterMultiplierColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0);
+        private bool _WaterMultiplierColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _WaterMultiplierColorLocation + 1 >= 1;
         private IWeatherColorGetter? _WaterMultiplierColor => _WaterMultiplierColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_WaterMultiplierColorLocation).Slice(0, _NAM0Location!.Value.Width - 448), _package) : default;
         public IWeatherColorGetter WaterMultiplierColor => _WaterMultiplierColor ?? new WeatherColor();
         #endregion
         #region SunGlareColor
         private int _SunGlareColorLocation => _NAM0Location!.Value.Min + 0x1E0;
-        private bool _SunGlareColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0);
+        private bool _SunGlareColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _SunGlareColorLocation + 1 >= 1;
         private IWeatherColorGetter? _SunGlareColor => _SunGlareColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_SunGlareColorLocation).Slice(0, _NAM0Location!.Value.Width - 480), _package) : default;
         public IWeatherColorGetter SunGlareColor => _SunGlareColor ?? new WeatherColor();
         #endregion
         #region MoonGlareColor
         private int _MoonGlareColorLocation => _NAM0Location!.Value.Min + 0x200;
-        private bool _MoonGlareColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0);
+        private bool _MoonGlareColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _MoonGlareColorLocation + 1 >= 1;
         private IWeatherColorGetter? _MoonGlareColor => _MoonGlareColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_MoonGlareColorLocation).Slice(0, _NAM0Location!.Value.Width - 512), _package) : default;
         public IWeatherColorGetter MoonGlareColor => _MoonGlareColor ?? new WeatherColor();
         #endregion
         #region FogNearHigh
         private int _FogNearHighLocation => _NAM0Location!.Value.Min + 0x220;
-        private bool _FogNearHigh_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break1);
+        private bool _FogNearHigh_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break1) && _NAM0Location!.Value.Max - _FogNearHighLocation + 1 >= 1;
         private IWeatherColorGetter? _FogNearHigh => _FogNearHigh_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_FogNearHighLocation).Slice(0, _NAM0Location!.Value.Width - 544), _package) : default;
         public IWeatherColorGetter FogNearHigh => _FogNearHigh ?? new WeatherColor();
         #endregion
         #region FogFarHigh
         private int _FogFarHighLocation => _NAM0Location!.Value.Min + 0x240;
-        private bool _FogFarHigh_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break1);
+        private bool _FogFarHigh_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break1) && _NAM0Location!.Value.Max - _FogFarHighLocation + 1 >= 1;
         private IWeatherColorGetter? _FogFarHigh => _FogFarHigh_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_FogFarHighLocation).Slice(0, _NAM0Location!.Value.Width - 576), _package) : default;
         public IWeatherColorGetter FogFarHigh => _FogFarHigh ?? new WeatherColor();
         #endregion
@@ -8257,179 +8468,179 @@ namespace Mutagen.Bethesda.Fallout4
         public Weather.FNAMDataType FNAMDataTypeState { get; private set; }
         #region FogDistanceDayNear
         private int _FogDistanceDayNearLocation => _FNAMLocation!.Value.Min;
-        private bool _FogDistanceDayNear_IsSet => _FNAMLocation.HasValue;
+        private bool _FogDistanceDayNear_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceDayNearLocation + 1 >= 4;
         public Single FogDistanceDayNear => _FogDistanceDayNear_IsSet ? _recordData.Slice(_FogDistanceDayNearLocation, 4).Float() : default(Single);
         #endregion
         #region FogDistanceDayFar
         private int _FogDistanceDayFarLocation => _FNAMLocation!.Value.Min + 0x4;
-        private bool _FogDistanceDayFar_IsSet => _FNAMLocation.HasValue;
+        private bool _FogDistanceDayFar_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceDayFarLocation + 1 >= 4;
         public Single FogDistanceDayFar => _FogDistanceDayFar_IsSet ? _recordData.Slice(_FogDistanceDayFarLocation, 4).Float() : default(Single);
         #endregion
         #region FogDistanceNightNear
         private int _FogDistanceNightNearLocation => _FNAMLocation!.Value.Min + 0x8;
-        private bool _FogDistanceNightNear_IsSet => _FNAMLocation.HasValue;
+        private bool _FogDistanceNightNear_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceNightNearLocation + 1 >= 4;
         public Single FogDistanceNightNear => _FogDistanceNightNear_IsSet ? _recordData.Slice(_FogDistanceNightNearLocation, 4).Float() : default(Single);
         #endregion
         #region FogDistanceNightFar
         private int _FogDistanceNightFarLocation => _FNAMLocation!.Value.Min + 0xC;
-        private bool _FogDistanceNightFar_IsSet => _FNAMLocation.HasValue;
+        private bool _FogDistanceNightFar_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceNightFarLocation + 1 >= 4;
         public Single FogDistanceNightFar => _FogDistanceNightFar_IsSet ? _recordData.Slice(_FogDistanceNightFarLocation, 4).Float() : default(Single);
         #endregion
         #region FogDistanceDayPower
         private int _FogDistanceDayPowerLocation => _FNAMLocation!.Value.Min + 0x10;
-        private bool _FogDistanceDayPower_IsSet => _FNAMLocation.HasValue;
+        private bool _FogDistanceDayPower_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceDayPowerLocation + 1 >= 4;
         public Single FogDistanceDayPower => _FogDistanceDayPower_IsSet ? _recordData.Slice(_FogDistanceDayPowerLocation, 4).Float() : default(Single);
         #endregion
         #region FogDistanceNightPower
         private int _FogDistanceNightPowerLocation => _FNAMLocation!.Value.Min + 0x14;
-        private bool _FogDistanceNightPower_IsSet => _FNAMLocation.HasValue;
+        private bool _FogDistanceNightPower_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceNightPowerLocation + 1 >= 4;
         public Single FogDistanceNightPower => _FogDistanceNightPower_IsSet ? _recordData.Slice(_FogDistanceNightPowerLocation, 4).Float() : default(Single);
         #endregion
         #region FogDistanceDayMax
         private int _FogDistanceDayMaxLocation => _FNAMLocation!.Value.Min + 0x18;
-        private bool _FogDistanceDayMax_IsSet => _FNAMLocation.HasValue;
+        private bool _FogDistanceDayMax_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceDayMaxLocation + 1 >= 4;
         public Single FogDistanceDayMax => _FogDistanceDayMax_IsSet ? _recordData.Slice(_FogDistanceDayMaxLocation, 4).Float() : default(Single);
         #endregion
         #region FogDistanceNightMax
         private int _FogDistanceNightMaxLocation => _FNAMLocation!.Value.Min + 0x1C;
-        private bool _FogDistanceNightMax_IsSet => _FNAMLocation.HasValue;
+        private bool _FogDistanceNightMax_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceNightMaxLocation + 1 >= 4;
         public Single FogDistanceNightMax => _FogDistanceNightMax_IsSet ? _recordData.Slice(_FogDistanceNightMaxLocation, 4).Float() : default(Single);
         #endregion
         #region FogDistanceDayNearHeightMid
         private int _FogDistanceDayNearHeightMidLocation => _FNAMLocation!.Value.Min + 0x20;
-        private bool _FogDistanceDayNearHeightMid_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0);
+        private bool _FogDistanceDayNearHeightMid_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0) && _FNAMLocation!.Value.Max - _FogDistanceDayNearHeightMidLocation + 1 >= 4;
         public Single FogDistanceDayNearHeightMid => _FogDistanceDayNearHeightMid_IsSet ? _recordData.Slice(_FogDistanceDayNearHeightMidLocation, 4).Float() : Weather.FogDistanceDayNearHeightMidDefault;
         #endregion
         #region FogDistanceDayNearHeightRange
         private int _FogDistanceDayNearHeightRangeLocation => _FNAMLocation!.Value.Min + 0x24;
-        private bool _FogDistanceDayNearHeightRange_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0);
+        private bool _FogDistanceDayNearHeightRange_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0) && _FNAMLocation!.Value.Max - _FogDistanceDayNearHeightRangeLocation + 1 >= 4;
         public Single FogDistanceDayNearHeightRange => _FogDistanceDayNearHeightRange_IsSet ? _recordData.Slice(_FogDistanceDayNearHeightRangeLocation, 4).Float() : Weather.FogDistanceDayNearHeightRangeDefault;
         #endregion
         #region FogDistanceNightNearHeightMid
         private int _FogDistanceNightNearHeightMidLocation => _FNAMLocation!.Value.Min + 0x28;
-        private bool _FogDistanceNightNearHeightMid_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0);
+        private bool _FogDistanceNightNearHeightMid_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0) && _FNAMLocation!.Value.Max - _FogDistanceNightNearHeightMidLocation + 1 >= 4;
         public Single FogDistanceNightNearHeightMid => _FogDistanceNightNearHeightMid_IsSet ? _recordData.Slice(_FogDistanceNightNearHeightMidLocation, 4).Float() : Weather.FogDistanceNightNearHeightMidDefault;
         #endregion
         #region FogDistanceNightNearHeightRange
         private int _FogDistanceNightNearHeightRangeLocation => _FNAMLocation!.Value.Min + 0x2C;
-        private bool _FogDistanceNightNearHeightRange_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0);
+        private bool _FogDistanceNightNearHeightRange_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0) && _FNAMLocation!.Value.Max - _FogDistanceNightNearHeightRangeLocation + 1 >= 4;
         public Single FogDistanceNightNearHeightRange => _FogDistanceNightNearHeightRange_IsSet ? _recordData.Slice(_FogDistanceNightNearHeightRangeLocation, 4).Float() : Weather.FogDistanceNightNearHeightRangeDefault;
         #endregion
         #region FogDistanceDayHighDensityScale
         private int _FogDistanceDayHighDensityScaleLocation => _FNAMLocation!.Value.Min + 0x30;
-        private bool _FogDistanceDayHighDensityScale_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0);
+        private bool _FogDistanceDayHighDensityScale_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0) && _FNAMLocation!.Value.Max - _FogDistanceDayHighDensityScaleLocation + 1 >= 4;
         public Single FogDistanceDayHighDensityScale => _FogDistanceDayHighDensityScale_IsSet ? _recordData.Slice(_FogDistanceDayHighDensityScaleLocation, 4).Float() : Weather.FogDistanceDayHighDensityScaleDefault;
         #endregion
         #region FogDistanceNightHighDensityScale
         private int _FogDistanceNightHighDensityScaleLocation => _FNAMLocation!.Value.Min + 0x34;
-        private bool _FogDistanceNightHighDensityScale_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0);
+        private bool _FogDistanceNightHighDensityScale_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break0) && _FNAMLocation!.Value.Max - _FogDistanceNightHighDensityScaleLocation + 1 >= 4;
         public Single FogDistanceNightHighDensityScale => _FogDistanceNightHighDensityScale_IsSet ? _recordData.Slice(_FogDistanceNightHighDensityScaleLocation, 4).Float() : Weather.FogDistanceNightHighDensityScaleDefault;
         #endregion
         #region FogDistanceDayFarHeightMid
         private int _FogDistanceDayFarHeightMidLocation => _FNAMLocation!.Value.Min + 0x38;
-        private bool _FogDistanceDayFarHeightMid_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break1);
+        private bool _FogDistanceDayFarHeightMid_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break1) && _FNAMLocation!.Value.Max - _FogDistanceDayFarHeightMidLocation + 1 >= 4;
         public Single FogDistanceDayFarHeightMid => _FogDistanceDayFarHeightMid_IsSet ? _recordData.Slice(_FogDistanceDayFarHeightMidLocation, 4).Float() : Weather.FogDistanceDayFarHeightMidDefault;
         #endregion
         #region FogDistanceDayFarHeightRange
         private int _FogDistanceDayFarHeightRangeLocation => _FNAMLocation!.Value.Min + 0x3C;
-        private bool _FogDistanceDayFarHeightRange_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break1);
+        private bool _FogDistanceDayFarHeightRange_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break1) && _FNAMLocation!.Value.Max - _FogDistanceDayFarHeightRangeLocation + 1 >= 4;
         public Single FogDistanceDayFarHeightRange => _FogDistanceDayFarHeightRange_IsSet ? _recordData.Slice(_FogDistanceDayFarHeightRangeLocation, 4).Float() : Weather.FogDistanceDayFarHeightRangeDefault;
         #endregion
         #region FogDistanceNightFarHeightMid
         private int _FogDistanceNightFarHeightMidLocation => _FNAMLocation!.Value.Min + 0x40;
-        private bool _FogDistanceNightFarHeightMid_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break1);
+        private bool _FogDistanceNightFarHeightMid_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break1) && _FNAMLocation!.Value.Max - _FogDistanceNightFarHeightMidLocation + 1 >= 4;
         public Single FogDistanceNightFarHeightMid => _FogDistanceNightFarHeightMid_IsSet ? _recordData.Slice(_FogDistanceNightFarHeightMidLocation, 4).Float() : Weather.FogDistanceNightFarHeightMidDefault;
         #endregion
         #region FogDistanceNightFarHeightRange
         private int _FogDistanceNightFarHeightRangeLocation => _FNAMLocation!.Value.Min + 0x44;
-        private bool _FogDistanceNightFarHeightRange_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break1);
+        private bool _FogDistanceNightFarHeightRange_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Weather.FNAMDataType.Break1) && _FNAMLocation!.Value.Max - _FogDistanceNightFarHeightRangeLocation + 1 >= 4;
         public Single FogDistanceNightFarHeightRange => _FogDistanceNightFarHeightRange_IsSet ? _recordData.Slice(_FogDistanceNightFarHeightRangeLocation, 4).Float() : Weather.FogDistanceNightFarHeightRangeDefault;
         #endregion
         private RangeInt32? _DATALocation;
         public Weather.DATADataType DATADataTypeState { get; private set; }
         #region WindSpeed
         private int _WindSpeedLocation => _DATALocation!.Value.Min;
-        private bool _WindSpeed_IsSet => _DATALocation.HasValue;
+        private bool _WindSpeed_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _WindSpeedLocation + 1 >= 1;
         public Percent WindSpeed => _WindSpeed_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_WindSpeedLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min + 0x1;
-        private bool _Unknown_IsSet => _DATALocation.HasValue;
+        private bool _Unknown_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownLocation + 1 >= 2;
         public UInt16 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_UnknownLocation, 2)) : default(UInt16);
         #endregion
         #region TransDelta
         private int _TransDeltaLocation => _DATALocation!.Value.Min + 0x3;
-        private bool _TransDelta_IsSet => _DATALocation.HasValue;
+        private bool _TransDelta_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TransDeltaLocation + 1 >= 1;
         public Single TransDelta => _TransDelta_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_TransDeltaLocation, 1), FloatIntegerType.Byte, multiplier: 4f, divisor: null) : default(Single);
         #endregion
         #region SunGlare
         private int _SunGlareLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _SunGlare_IsSet => _DATALocation.HasValue;
+        private bool _SunGlare_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SunGlareLocation + 1 >= 1;
         public Percent SunGlare => _SunGlare_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SunGlareLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         #region SunDamage
         private int _SunDamageLocation => _DATALocation!.Value.Min + 0x5;
-        private bool _SunDamage_IsSet => _DATALocation.HasValue;
+        private bool _SunDamage_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SunDamageLocation + 1 >= 1;
         public Percent SunDamage => _SunDamage_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_SunDamageLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         #region PrecipitationBeginFadeIn
         private int _PrecipitationBeginFadeInLocation => _DATALocation!.Value.Min + 0x6;
-        private bool _PrecipitationBeginFadeIn_IsSet => _DATALocation.HasValue;
+        private bool _PrecipitationBeginFadeIn_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _PrecipitationBeginFadeInLocation + 1 >= 1;
         public Percent PrecipitationBeginFadeIn => _PrecipitationBeginFadeIn_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_PrecipitationBeginFadeInLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         #region PrecipitationEndFadeOut
         private int _PrecipitationEndFadeOutLocation => _DATALocation!.Value.Min + 0x7;
-        private bool _PrecipitationEndFadeOut_IsSet => _DATALocation.HasValue;
+        private bool _PrecipitationEndFadeOut_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _PrecipitationEndFadeOutLocation + 1 >= 1;
         public Percent PrecipitationEndFadeOut => _PrecipitationEndFadeOut_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_PrecipitationEndFadeOutLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         #region ThunderLightningBeginFadeIn
         private int _ThunderLightningBeginFadeInLocation => _DATALocation!.Value.Min + 0x8;
-        private bool _ThunderLightningBeginFadeIn_IsSet => _DATALocation.HasValue;
+        private bool _ThunderLightningBeginFadeIn_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ThunderLightningBeginFadeInLocation + 1 >= 1;
         public Percent ThunderLightningBeginFadeIn => _ThunderLightningBeginFadeIn_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ThunderLightningBeginFadeInLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         #region ThunderLightningEndFadeOut
         private int _ThunderLightningEndFadeOutLocation => _DATALocation!.Value.Min + 0x9;
-        private bool _ThunderLightningEndFadeOut_IsSet => _DATALocation.HasValue;
+        private bool _ThunderLightningEndFadeOut_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ThunderLightningEndFadeOutLocation + 1 >= 1;
         public Percent ThunderLightningEndFadeOut => _ThunderLightningEndFadeOut_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ThunderLightningEndFadeOutLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         #region ThunderLightningFrequency
         private int _ThunderLightningFrequencyLocation => _DATALocation!.Value.Min + 0xA;
-        private bool _ThunderLightningFrequency_IsSet => _DATALocation.HasValue;
+        private bool _ThunderLightningFrequency_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ThunderLightningFrequencyLocation + 1 >= 1;
         public Percent ThunderLightningFrequency => _ThunderLightningFrequency_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ThunderLightningFrequencyLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0xB;
-        private bool _Flags_IsSet => _DATALocation.HasValue;
+        private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 1;
         public Weather.Flag Flags => _Flags_IsSet ? (Weather.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Weather.Flag);
         #endregion
         #region LightningColor
         private int _LightningColorLocation => _DATALocation!.Value.Min + 0xC;
-        private bool _LightningColor_IsSet => _DATALocation.HasValue;
+        private bool _LightningColor_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _LightningColorLocation + 1 >= 3;
         public Color LightningColor => _LightningColor_IsSet ? _recordData.Slice(_LightningColorLocation, 3).ReadColor(ColorBinaryType.NoAlpha) : default(Color);
         #endregion
         #region VisualEffectBegin
         private int _VisualEffectBeginLocation => _DATALocation!.Value.Min + 0xF;
-        private bool _VisualEffectBegin_IsSet => _DATALocation.HasValue;
+        private bool _VisualEffectBegin_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _VisualEffectBeginLocation + 1 >= 1;
         public Percent VisualEffectBegin => _VisualEffectBegin_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_VisualEffectBeginLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         #region VisualEffectEnd
         private int _VisualEffectEndLocation => _DATALocation!.Value.Min + 0x10;
-        private bool _VisualEffectEnd_IsSet => _DATALocation.HasValue;
+        private bool _VisualEffectEnd_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _VisualEffectEndLocation + 1 >= 1;
         public Percent VisualEffectEnd => _VisualEffectEnd_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_VisualEffectEndLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         #region WindDirection
         private int _WindDirectionLocation => _DATALocation!.Value.Min + 0x11;
-        private bool _WindDirection_IsSet => _DATALocation.HasValue;
+        private bool _WindDirection_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _WindDirectionLocation + 1 >= 1;
         public Single WindDirection => _WindDirection_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_WindDirectionLocation, 1), FloatIntegerType.Byte, multiplier: null, divisor: 360f) : default(Single);
         #endregion
         #region WindDirectionRange
         private int _WindDirectionRangeLocation => _DATALocation!.Value.Min + 0x12;
-        private bool _WindDirectionRange_IsSet => _DATALocation.HasValue;
+        private bool _WindDirectionRange_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _WindDirectionRangeLocation + 1 >= 1;
         public Single WindDirectionRange => _WindDirectionRange_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_WindDirectionRangeLocation, 1), FloatIntegerType.Byte, multiplier: null, divisor: 180f) : default(Single);
         #endregion
         #region WindTurbulance
         private int _WindTurbulanceLocation => _DATALocation!.Value.Min + 0x13;
-        private bool _WindTurbulance_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Weather.DATADataType.Break0);
+        private bool _WindTurbulance_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Weather.DATADataType.Break0) && _DATALocation!.Value.Max - _WindTurbulanceLocation + 1 >= 1;
         public Percent WindTurbulance => _WindTurbulance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_WindTurbulanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
         #region DisabledCloudLayers
@@ -8444,42 +8655,42 @@ namespace Mutagen.Bethesda.Fallout4
         public Weather.IMSPDataType IMSPDataTypeState { get; private set; }
         #region ImageSpaceSunrise
         private int _ImageSpaceSunriseLocation => _IMSPLocation!.Value.Min;
-        private bool _ImageSpaceSunrise_IsSet => _IMSPLocation.HasValue;
+        private bool _ImageSpaceSunrise_IsSet => _IMSPLocation.HasValue && _IMSPLocation!.Value.Max - _ImageSpaceSunriseLocation + 1 >= 4;
         public IFormLinkGetter<IImageSpaceGetter> ImageSpaceSunrise => _ImageSpaceSunrise_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceGetter>(_package, _recordData.Span.Slice(_ImageSpaceSunriseLocation, 0x4), isSet: _ImageSpaceSunrise_IsSet) : FormLink<IImageSpaceGetter>.Null;
         #endregion
         #region ImageSpaceDay
         private int _ImageSpaceDayLocation => _IMSPLocation!.Value.Min + 0x4;
-        private bool _ImageSpaceDay_IsSet => _IMSPLocation.HasValue;
+        private bool _ImageSpaceDay_IsSet => _IMSPLocation.HasValue && _IMSPLocation!.Value.Max - _ImageSpaceDayLocation + 1 >= 4;
         public IFormLinkGetter<IImageSpaceGetter> ImageSpaceDay => _ImageSpaceDay_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceGetter>(_package, _recordData.Span.Slice(_ImageSpaceDayLocation, 0x4), isSet: _ImageSpaceDay_IsSet) : FormLink<IImageSpaceGetter>.Null;
         #endregion
         #region ImageSpaceSunset
         private int _ImageSpaceSunsetLocation => _IMSPLocation!.Value.Min + 0x8;
-        private bool _ImageSpaceSunset_IsSet => _IMSPLocation.HasValue;
+        private bool _ImageSpaceSunset_IsSet => _IMSPLocation.HasValue && _IMSPLocation!.Value.Max - _ImageSpaceSunsetLocation + 1 >= 4;
         public IFormLinkGetter<IImageSpaceGetter> ImageSpaceSunset => _ImageSpaceSunset_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceGetter>(_package, _recordData.Span.Slice(_ImageSpaceSunsetLocation, 0x4), isSet: _ImageSpaceSunset_IsSet) : FormLink<IImageSpaceGetter>.Null;
         #endregion
         #region ImageSpaceNight
         private int _ImageSpaceNightLocation => _IMSPLocation!.Value.Min + 0xC;
-        private bool _ImageSpaceNight_IsSet => _IMSPLocation.HasValue;
+        private bool _ImageSpaceNight_IsSet => _IMSPLocation.HasValue && _IMSPLocation!.Value.Max - _ImageSpaceNightLocation + 1 >= 4;
         public IFormLinkGetter<IImageSpaceGetter> ImageSpaceNight => _ImageSpaceNight_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceGetter>(_package, _recordData.Span.Slice(_ImageSpaceNightLocation, 0x4), isSet: _ImageSpaceNight_IsSet) : FormLink<IImageSpaceGetter>.Null;
         #endregion
         #region ImageSpaceEarlySunrise
         private int _ImageSpaceEarlySunriseLocation => _IMSPLocation!.Value.Min + 0x10;
-        private bool _ImageSpaceEarlySunrise_IsSet => _IMSPLocation.HasValue && !IMSPDataTypeState.HasFlag(Weather.IMSPDataType.Break0);
+        private bool _ImageSpaceEarlySunrise_IsSet => _IMSPLocation.HasValue && !IMSPDataTypeState.HasFlag(Weather.IMSPDataType.Break0) && _IMSPLocation!.Value.Max - _ImageSpaceEarlySunriseLocation + 1 >= 4;
         public IFormLinkGetter<IImageSpaceGetter> ImageSpaceEarlySunrise => _ImageSpaceEarlySunrise_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceGetter>(_package, _recordData.Span.Slice(_ImageSpaceEarlySunriseLocation, 0x4), isSet: _ImageSpaceEarlySunrise_IsSet) : FormLink<IImageSpaceGetter>.Null;
         #endregion
         #region ImageSpaceLateSunrise
         private int _ImageSpaceLateSunriseLocation => _IMSPLocation!.Value.Min + 0x14;
-        private bool _ImageSpaceLateSunrise_IsSet => _IMSPLocation.HasValue && !IMSPDataTypeState.HasFlag(Weather.IMSPDataType.Break0);
+        private bool _ImageSpaceLateSunrise_IsSet => _IMSPLocation.HasValue && !IMSPDataTypeState.HasFlag(Weather.IMSPDataType.Break0) && _IMSPLocation!.Value.Max - _ImageSpaceLateSunriseLocation + 1 >= 4;
         public IFormLinkGetter<IImageSpaceGetter> ImageSpaceLateSunrise => _ImageSpaceLateSunrise_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceGetter>(_package, _recordData.Span.Slice(_ImageSpaceLateSunriseLocation, 0x4), isSet: _ImageSpaceLateSunrise_IsSet) : FormLink<IImageSpaceGetter>.Null;
         #endregion
         #region ImageSpaceEarlySunset
         private int _ImageSpaceEarlySunsetLocation => _IMSPLocation!.Value.Min + 0x18;
-        private bool _ImageSpaceEarlySunset_IsSet => _IMSPLocation.HasValue && !IMSPDataTypeState.HasFlag(Weather.IMSPDataType.Break0);
+        private bool _ImageSpaceEarlySunset_IsSet => _IMSPLocation.HasValue && !IMSPDataTypeState.HasFlag(Weather.IMSPDataType.Break0) && _IMSPLocation!.Value.Max - _ImageSpaceEarlySunsetLocation + 1 >= 4;
         public IFormLinkGetter<IImageSpaceGetter> ImageSpaceEarlySunset => _ImageSpaceEarlySunset_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceGetter>(_package, _recordData.Span.Slice(_ImageSpaceEarlySunsetLocation, 0x4), isSet: _ImageSpaceEarlySunset_IsSet) : FormLink<IImageSpaceGetter>.Null;
         #endregion
         #region ImageSpaceLateSunset
         private int _ImageSpaceLateSunsetLocation => _IMSPLocation!.Value.Min + 0x1C;
-        private bool _ImageSpaceLateSunset_IsSet => _IMSPLocation.HasValue && !IMSPDataTypeState.HasFlag(Weather.IMSPDataType.Break0);
+        private bool _ImageSpaceLateSunset_IsSet => _IMSPLocation.HasValue && !IMSPDataTypeState.HasFlag(Weather.IMSPDataType.Break0) && _IMSPLocation!.Value.Max - _ImageSpaceLateSunsetLocation + 1 >= 4;
         public IFormLinkGetter<IImageSpaceGetter> ImageSpaceLateSunset => _ImageSpaceLateSunset_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceGetter>(_package, _recordData.Span.Slice(_ImageSpaceLateSunsetLocation, 0x4), isSet: _ImageSpaceLateSunset_IsSet) : FormLink<IImageSpaceGetter>.Null;
         #endregion
         #region GodRays

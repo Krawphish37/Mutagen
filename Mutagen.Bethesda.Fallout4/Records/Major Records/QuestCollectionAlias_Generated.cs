@@ -892,7 +892,10 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(IQuestCollectionAliasGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Collection);
+            foreach (var subItem in item.Collection)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1169,12 +1172,14 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.ALCS:
                 {
                     if (lastParsed.ShortCircuit((int)QuestCollectionAlias_FieldIndex.Collection, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Collection");
                     item.Collection.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<CollectionAlias>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: CollectionAlias_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: CollectionAlias.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestCollectionAlias_FieldIndex.Collection;
                 }
                 default:

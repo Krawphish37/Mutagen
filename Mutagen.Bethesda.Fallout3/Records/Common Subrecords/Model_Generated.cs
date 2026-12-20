@@ -1119,9 +1119,15 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if (item.Hashes is {} HashesItem)
             {
-                hash.Add(HashesItem);
+                hash.AddBytes(HashesItem);
             }
-            hash.Add(item.AlternateTextures);
+            if (item.AlternateTextures is {} AlternateTexturesitem)
+            {
+                foreach (var subItem in AlternateTexturesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.FaceGenFlags is {} FaceGenFlagsitem)
             {
                 hash.Add(FaceGenFlagsitem);
@@ -1419,46 +1425,56 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.MODL:
                 {
                     if (lastParsed.ShortCircuit((int)Model_FieldIndex.File, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "File");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.File = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Model_FieldIndex.File;
                 }
                 case RecordTypeInts.MODB:
                 {
                     if (lastParsed.ShortCircuit((int)Model_FieldIndex.MODB, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MODB");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MODB = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Model_FieldIndex.MODB;
                 }
                 case RecordTypeInts.MODT:
                 {
                     if (lastParsed.ShortCircuit((int)Model_FieldIndex.Hashes, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Hashes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Hashes = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Model_FieldIndex.Hashes;
                 }
                 case RecordTypeInts.MODS:
                 {
                     if (lastParsed.ShortCircuit((int)Model_FieldIndex.AlternateTextures, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AlternateTextures");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AlternateTextures = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AlternateTexture>.Instance.Parse(
-                            amount: checked((int)frame.ReadUInt32()),
+                            amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                             reader: frame,
                             transl: AlternateTexture.TryCreateFromBinary)
                         .CastExtendedList<AlternateTexture>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Model_FieldIndex.AlternateTextures;
                 }
                 case RecordTypeInts.MODD:
                 {
                     if (lastParsed.ShortCircuit((int)Model_FieldIndex.FaceGenFlags, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FaceGenFlags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FaceGenFlags = EnumBinaryTranslation<Model.FaceGenFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Model_FieldIndex.FaceGenFlags;
                 }
                 default:

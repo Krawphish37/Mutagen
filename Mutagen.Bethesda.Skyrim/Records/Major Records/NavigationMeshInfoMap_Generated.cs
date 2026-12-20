@@ -132,6 +132,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -144,6 +146,8 @@ namespace Mutagen.Bethesda.Skyrim
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -876,13 +880,15 @@ namespace Mutagen.Bethesda.Skyrim
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        SkyrimMajorRecordFlags = 6,
-        NavMeshVersion = 7,
-        MapInfos = 8,
-        PreferredPathing = 9,
-        NVSI = 10,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        SkyrimMajorRecordFlags = 8,
+        NavMeshVersion = 9,
+        MapInfos = 10,
+        PreferredPathing = 11,
+        NVSI = 12,
     }
     #endregion
 
@@ -895,7 +901,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 11;
+        public const ushort FieldCount = 13;
 
         public static readonly Type MaskType = typeof(NavigationMeshInfoMap.Mask<>);
 
@@ -1169,6 +1175,10 @@ namespace Mutagen.Bethesda.Skyrim
                     return (NavigationMeshInfoMap_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.EditorID:
                     return (NavigationMeshInfoMap_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (NavigationMeshInfoMap_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (NavigationMeshInfoMap_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (NavigationMeshInfoMap_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1191,6 +1201,10 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.VersionControl:
                     return (NavigationMeshInfoMap_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (NavigationMeshInfoMap_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (NavigationMeshInfoMap_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (NavigationMeshInfoMap_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1257,14 +1271,17 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(NavMeshVersionitem);
             }
-            hash.Add(item.MapInfos);
+            foreach (var subItem in item.MapInfos)
+            {
+                hash.Add(subItem);
+            }
             if (item.PreferredPathing is {} PreferredPathingitem)
             {
                 hash.Add(PreferredPathingitem);
             }
             if (item.NVSI is {} NVSIItem)
             {
-                hash.Add(NVSIItem);
+                hash.AddBytes(NVSIItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1752,29 +1769,37 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.NVER:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NavMeshVersion");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.NavMeshVersion = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMeshInfoMap_FieldIndex.NavMeshVersion;
                 }
                 case RecordTypeInts.NVMI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MapInfos");
                     item.MapInfos.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<NavigationMapInfo>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: NavigationMapInfo_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: NavigationMapInfo.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMeshInfoMap_FieldIndex.MapInfos;
                 }
                 case RecordTypeInts.NVPP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PreferredPathing");
                     item.PreferredPathing = Mutagen.Bethesda.Skyrim.PreferredPathing.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMeshInfoMap_FieldIndex.PreferredPathing;
                 }
                 case RecordTypeInts.NVSI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NVSI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.NVSI = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMeshInfoMap_FieldIndex.NVSI;
                 }
                 default:

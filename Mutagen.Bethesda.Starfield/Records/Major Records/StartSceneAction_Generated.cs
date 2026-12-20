@@ -1001,7 +1001,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IStartSceneActionGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.StartScenes);
+            foreach (var subItem in item.StartScenes)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.HTID);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1296,17 +1299,21 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.STSC:
                 case RecordTypeInts.INTT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "StartScenes");
                     item.StartScenes.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<StartScene>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: StartScene_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: StartScene.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)StartSceneAction_FieldIndex.StartScenes;
                 }
                 case RecordTypeInts.HTID:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HTID");
                     item.HTID = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)StartSceneAction_FieldIndex.HTID;
                 }
                 default:

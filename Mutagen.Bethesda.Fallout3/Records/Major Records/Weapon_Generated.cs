@@ -1249,6 +1249,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -1381,6 +1383,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -5748,133 +5752,135 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        ObjectBounds = 7,
-        Name = 8,
-        Model = 9,
-        LargeIconFilename = 10,
-        SmallIconFilename = 11,
-        Script = 12,
-        ObjectEffect = 13,
-        EnchantmentChargeAmount = 14,
-        Ammo = 15,
-        Destructible = 16,
-        RepairList = 17,
-        EquipmentType = 18,
-        BipedModelList = 19,
-        PickUpSound = 20,
-        DropSound = 21,
-        ShellCasingModel = 22,
-        ScopeModel = 23,
-        ScopeEffect = 24,
-        WorldModel = 25,
-        ModelMod1 = 26,
-        ModelMod2 = 27,
-        ModelMod1And2 = 28,
-        ModelMod3 = 29,
-        ModelMod1And3 = 30,
-        ModelMod2And3 = 31,
-        ModelMod1And2And3 = 32,
-        VatsAttackName = 33,
-        EmbeddedWeaponNode = 34,
-        ImpactDataSet = 35,
-        FirstPersonModel = 36,
-        FirstPersonModelMod1 = 37,
-        FirstPersonModelMod2 = 38,
-        FirstPersonModelMod1And2 = 39,
-        FirstPersonModelMod3 = 40,
-        FirstPersonModelMod1And3 = 41,
-        FirstPersonModelMod2And3 = 42,
-        FirstPersonModelMod1And2And3 = 43,
-        WeaponMod1 = 44,
-        WeaponMod2 = 45,
-        WeaponMod3 = 46,
-        SoundGunShoot3D = 47,
-        SoundGunShootDist = 48,
-        SoundGunShoot2D = 49,
-        SoundGunShoot3DLooping = 50,
-        SoundMeleeSwingGunNoAmmo = 51,
-        SoundBlock = 52,
-        SoundIdle = 53,
-        SoundEquip = 54,
-        SoundUnequip = 55,
-        SoundMod1Shoot3D = 56,
-        SoundMod1ShootDist = 57,
-        SoundMod1Shoot2D = 58,
-        Value = 59,
-        Health = 60,
-        Weight = 61,
-        BaseDamage = 62,
-        ClipSize = 63,
-        AnimationType = 64,
-        AnimationMultiplier = 65,
-        Reach = 66,
-        Flags = 67,
-        GripAnimation = 68,
-        AmmoUse = 69,
-        ReloadAnimation = 70,
-        MinSpread = 71,
-        Spread = 72,
-        DnamUnused1 = 73,
-        SightFov = 74,
-        DnamUnused2 = 75,
-        Projectile = 76,
-        BaseVatsToHitChance = 77,
-        AttackAnimation = 78,
-        ProjectileCount = 79,
-        EmbeddedWeaponActorValue = 80,
-        MinRange = 81,
-        MaxRange = 82,
-        OnHit = 83,
-        AnimationAttackMultiplier = 84,
-        FireRate = 85,
-        OverrideActionPoints = 86,
-        RumbleLeftMotorStrength = 87,
-        RumbleRightMotorStrength = 88,
-        RumbleDuration = 89,
-        OverrideDamageToWeaponMult = 90,
-        AttackShotsPerSec = 91,
-        ReloadTime = 92,
-        JamTime = 93,
-        AimArc = 94,
-        Skill = 95,
-        RumblePattern = 96,
-        RumbleWavelength = 97,
-        LimbDamageMult = 98,
-        ResistType = 99,
-        SightUsage = 100,
-        SemiAutomaticFireDelayMin = 101,
-        SemiAutomaticFireDelayMax = 102,
-        DnamUnknownFloat = 103,
-        EffectMod1 = 104,
-        EffectMod2 = 105,
-        EffectMod3 = 106,
-        ValueAMod1 = 107,
-        ValueAMod2 = 108,
-        ValueAMod3 = 109,
-        PowerAttackAnimationOverride = 110,
-        StrengthReq = 111,
-        DnamUnknown1 = 112,
-        ReloadAnimationMod = 113,
-        DnamUnknown2 = 114,
-        RegenRate = 115,
-        KillImpulse = 116,
-        ValueBMod1 = 117,
-        ValueBMod2 = 118,
-        ValueBMod3 = 119,
-        ImpulseDist = 120,
-        SkillReq = 121,
-        CriticalDamage = 122,
-        CrdtUnused1 = 123,
-        CriticalPercentMult = 124,
-        CriticalOnDeath = 125,
-        Unknown = 126,
-        CriticalEffect = 127,
-        Vats = 128,
-        SoundLevel = 129,
-        DNAMDataTypeState = 130,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        ObjectBounds = 9,
+        Name = 10,
+        Model = 11,
+        LargeIconFilename = 12,
+        SmallIconFilename = 13,
+        Script = 14,
+        ObjectEffect = 15,
+        EnchantmentChargeAmount = 16,
+        Ammo = 17,
+        Destructible = 18,
+        RepairList = 19,
+        EquipmentType = 20,
+        BipedModelList = 21,
+        PickUpSound = 22,
+        DropSound = 23,
+        ShellCasingModel = 24,
+        ScopeModel = 25,
+        ScopeEffect = 26,
+        WorldModel = 27,
+        ModelMod1 = 28,
+        ModelMod2 = 29,
+        ModelMod1And2 = 30,
+        ModelMod3 = 31,
+        ModelMod1And3 = 32,
+        ModelMod2And3 = 33,
+        ModelMod1And2And3 = 34,
+        VatsAttackName = 35,
+        EmbeddedWeaponNode = 36,
+        ImpactDataSet = 37,
+        FirstPersonModel = 38,
+        FirstPersonModelMod1 = 39,
+        FirstPersonModelMod2 = 40,
+        FirstPersonModelMod1And2 = 41,
+        FirstPersonModelMod3 = 42,
+        FirstPersonModelMod1And3 = 43,
+        FirstPersonModelMod2And3 = 44,
+        FirstPersonModelMod1And2And3 = 45,
+        WeaponMod1 = 46,
+        WeaponMod2 = 47,
+        WeaponMod3 = 48,
+        SoundGunShoot3D = 49,
+        SoundGunShootDist = 50,
+        SoundGunShoot2D = 51,
+        SoundGunShoot3DLooping = 52,
+        SoundMeleeSwingGunNoAmmo = 53,
+        SoundBlock = 54,
+        SoundIdle = 55,
+        SoundEquip = 56,
+        SoundUnequip = 57,
+        SoundMod1Shoot3D = 58,
+        SoundMod1ShootDist = 59,
+        SoundMod1Shoot2D = 60,
+        Value = 61,
+        Health = 62,
+        Weight = 63,
+        BaseDamage = 64,
+        ClipSize = 65,
+        AnimationType = 66,
+        AnimationMultiplier = 67,
+        Reach = 68,
+        Flags = 69,
+        GripAnimation = 70,
+        AmmoUse = 71,
+        ReloadAnimation = 72,
+        MinSpread = 73,
+        Spread = 74,
+        DnamUnused1 = 75,
+        SightFov = 76,
+        DnamUnused2 = 77,
+        Projectile = 78,
+        BaseVatsToHitChance = 79,
+        AttackAnimation = 80,
+        ProjectileCount = 81,
+        EmbeddedWeaponActorValue = 82,
+        MinRange = 83,
+        MaxRange = 84,
+        OnHit = 85,
+        AnimationAttackMultiplier = 86,
+        FireRate = 87,
+        OverrideActionPoints = 88,
+        RumbleLeftMotorStrength = 89,
+        RumbleRightMotorStrength = 90,
+        RumbleDuration = 91,
+        OverrideDamageToWeaponMult = 92,
+        AttackShotsPerSec = 93,
+        ReloadTime = 94,
+        JamTime = 95,
+        AimArc = 96,
+        Skill = 97,
+        RumblePattern = 98,
+        RumbleWavelength = 99,
+        LimbDamageMult = 100,
+        ResistType = 101,
+        SightUsage = 102,
+        SemiAutomaticFireDelayMin = 103,
+        SemiAutomaticFireDelayMax = 104,
+        DnamUnknownFloat = 105,
+        EffectMod1 = 106,
+        EffectMod2 = 107,
+        EffectMod3 = 108,
+        ValueAMod1 = 109,
+        ValueAMod2 = 110,
+        ValueAMod3 = 111,
+        PowerAttackAnimationOverride = 112,
+        StrengthReq = 113,
+        DnamUnknown1 = 114,
+        ReloadAnimationMod = 115,
+        DnamUnknown2 = 116,
+        RegenRate = 117,
+        KillImpulse = 118,
+        ValueBMod1 = 119,
+        ValueBMod2 = 120,
+        ValueBMod3 = 121,
+        ImpulseDist = 122,
+        SkillReq = 123,
+        CriticalDamage = 124,
+        CrdtUnused1 = 125,
+        CriticalPercentMult = 126,
+        CriticalOnDeath = 127,
+        Unknown = 128,
+        CriticalEffect = 129,
+        Vats = 130,
+        SoundLevel = 131,
+        DNAMDataTypeState = 132,
     }
     #endregion
 
@@ -5887,7 +5893,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 124;
 
-        public const ushort FieldCount = 131;
+        public const ushort FieldCount = 133;
 
         public static readonly Type MaskType = typeof(Weapon.Mask<>);
 
@@ -7039,6 +7045,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Weapon_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (Weapon_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Weapon_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Weapon_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Weapon_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -7061,6 +7071,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Weapon_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Weapon_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Weapon_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Weapon_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -7803,7 +7817,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.CrdtUnused1);
             hash.Add(item.CriticalPercentMult);
             hash.Add(item.CriticalOnDeath);
-            hash.Add(item.Unknown);
+            hash.AddBytes(item.Unknown);
             hash.Add(item.CriticalEffect);
             if (item.Vats is {} Vatsitem)
             {
@@ -9597,25 +9611,31 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Fallout3.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.Name;
                 }
                 case RecordTypeInts.MODL:
                 case RecordTypeInts.MODT:
                 case RecordTypeInts.MODS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                     item.Model = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.Model;
                 }
                 case RecordTypeInts.MODB:
@@ -9624,30 +9644,38 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.Name)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                         item.Model = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                             frame: frame,
                             translationParams: translationParams.DoNotShortCircuit());
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Weapon_FieldIndex.Model, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.DropSound)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ShellCasingModel");
                         item.ShellCasingModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                             frame: frame,
                             translationParams: translationParams.With(Weapon_Registration.ShellCasingModelConverter).DoNotShortCircuit());
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Weapon_FieldIndex.ShellCasingModel, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.ShellCasingModel)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScopeModel");
                         item.ScopeModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                             frame: frame,
                             translationParams: translationParams.With(Weapon_Registration.ScopeModelConverter).DoNotShortCircuit());
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Weapon_FieldIndex.ScopeModel, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.ScopeEffect)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WorldModel");
                         item.WorldModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                             frame: frame,
                             translationParams: translationParams.With(Weapon_Registration.WorldModelConverter).DoNotShortCircuit());
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Weapon_FieldIndex.WorldModel, nextRecordType);
                     }
                     else
@@ -9655,24 +9683,32 @@ namespace Mutagen.Bethesda.Fallout3
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
                                 item.Model = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                                     frame: frame,
                                     translationParams: translationParams.DoNotShortCircuit());
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Weapon_FieldIndex.Model, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ShellCasingModel");
                                 item.ShellCasingModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                                     frame: frame,
                                     translationParams: translationParams.With(Weapon_Registration.ShellCasingModelConverter).DoNotShortCircuit());
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Weapon_FieldIndex.ShellCasingModel, nextRecordType);
                             case 2:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScopeModel");
                                 item.ScopeModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                                     frame: frame,
                                     translationParams: translationParams.With(Weapon_Registration.ScopeModelConverter).DoNotShortCircuit());
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Weapon_FieldIndex.ScopeModel, nextRecordType);
                             case 3:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WorldModel");
                                 item.WorldModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                                     frame: frame,
                                     translationParams: translationParams.With(Weapon_Registration.WorldModelConverter).DoNotShortCircuit());
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Weapon_FieldIndex.WorldModel, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -9681,121 +9717,154 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.ICON:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LargeIconFilename");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LargeIconFilename = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.LargeIconFilename;
                 }
                 case RecordTypeInts.MICO:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SmallIconFilename");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SmallIconFilename = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.SmallIconFilename;
                 }
                 case RecordTypeInts.SCRI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Script");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Script.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.Script;
                 }
                 case RecordTypeInts.EITM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectEffect");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ObjectEffect.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ObjectEffect;
                 }
                 case RecordTypeInts.EAMT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EnchantmentChargeAmount");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EnchantmentChargeAmount = frame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.EnchantmentChargeAmount;
                 }
                 case RecordTypeInts.NAM0:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Ammo");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Ammo.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.Ammo;
                 }
                 case RecordTypeInts.DEST:
                 case RecordTypeInts.DSTD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Destructible");
                     item.Destructible = Mutagen.Bethesda.Fallout3.Destructible.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.Destructible;
                 }
                 case RecordTypeInts.REPL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RepairList");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RepairList.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.RepairList;
                 }
                 case RecordTypeInts.ETYP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EquipmentType");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EquipmentType = EnumBinaryTranslation<EquipType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.EquipmentType;
                 }
                 case RecordTypeInts.BIPL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BipedModelList");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BipedModelList.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.BipedModelList;
                 }
                 case RecordTypeInts.YNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PickUpSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.PickUpSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.PickUpSound;
                 }
                 case RecordTypeInts.ZNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DropSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DropSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.DropSound;
                 }
                 case RecordTypeInts.MOD2:
                 case RecordTypeInts.MO2T:
                 case RecordTypeInts.MO2S:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ShellCasingModel");
                     item.ShellCasingModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(Weapon_Registration.ShellCasingModelConverter).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ShellCasingModel;
                 }
                 case RecordTypeInts.MOD3:
                 case RecordTypeInts.MO3T:
                 case RecordTypeInts.MO3S:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScopeModel");
                     item.ScopeModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(Weapon_Registration.ScopeModelConverter).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ScopeModel;
                 }
                 case RecordTypeInts.EFSD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScopeEffect");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ScopeEffect.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ScopeEffect;
                 }
                 case RecordTypeInts.MOD4:
                 case RecordTypeInts.MO4T:
                 case RecordTypeInts.MO4S:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WorldModel");
                     item.WorldModel = Mutagen.Bethesda.Fallout3.Model.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(Weapon_Registration.WorldModelConverter).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.WorldModel;
                 }
                 case RecordTypeInts.MWD1:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "ModelMod1");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -9804,10 +9873,12 @@ namespace Mutagen.Bethesda.Fallout3
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ModelMod1;
                 }
                 case RecordTypeInts.MWD2:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "ModelMod2");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -9816,10 +9887,12 @@ namespace Mutagen.Bethesda.Fallout3
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ModelMod2;
                 }
                 case RecordTypeInts.MWD3:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "ModelMod1And2");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -9828,10 +9901,12 @@ namespace Mutagen.Bethesda.Fallout3
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ModelMod1And2;
                 }
                 case RecordTypeInts.MWD4:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "ModelMod3");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -9840,10 +9915,12 @@ namespace Mutagen.Bethesda.Fallout3
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ModelMod3;
                 }
                 case RecordTypeInts.MWD5:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "ModelMod1And3");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -9852,10 +9929,12 @@ namespace Mutagen.Bethesda.Fallout3
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ModelMod1And3;
                 }
                 case RecordTypeInts.MWD6:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "ModelMod2And3");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -9864,10 +9943,12 @@ namespace Mutagen.Bethesda.Fallout3
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ModelMod2And3;
                 }
                 case RecordTypeInts.MWD7:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "ModelMod1And2And3");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -9876,10 +9957,12 @@ namespace Mutagen.Bethesda.Fallout3
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ModelMod1And2And3;
                 }
                 case RecordTypeInts.VANM:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "VatsAttackName");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -9888,117 +9971,144 @@ namespace Mutagen.Bethesda.Fallout3
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.VatsAttackName;
                 }
                 case RecordTypeInts.NNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EmbeddedWeaponNode");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EmbeddedWeaponNode = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.EmbeddedWeaponNode;
                 }
                 case RecordTypeInts.INAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImpactDataSet");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ImpactDataSet;
                 }
                 case RecordTypeInts.WNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FirstPersonModel");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FirstPersonModel.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.FirstPersonModel;
                 }
                 case RecordTypeInts.WNM1:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "FirstPersonModelMod1");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.FirstPersonModelMod1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.FirstPersonModelMod1;
                 }
                 case RecordTypeInts.WNM2:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "FirstPersonModelMod2");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.FirstPersonModelMod2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.FirstPersonModelMod2;
                 }
                 case RecordTypeInts.WNM3:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "FirstPersonModelMod1And2");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.FirstPersonModelMod1And2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.FirstPersonModelMod1And2;
                 }
                 case RecordTypeInts.WNM4:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "FirstPersonModelMod3");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.FirstPersonModelMod3.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.FirstPersonModelMod3;
                 }
                 case RecordTypeInts.WNM5:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "FirstPersonModelMod1And3");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.FirstPersonModelMod1And3.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.FirstPersonModelMod1And3;
                 }
                 case RecordTypeInts.WNM6:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "FirstPersonModelMod2And3");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.FirstPersonModelMod2And3.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.FirstPersonModelMod2And3;
                 }
                 case RecordTypeInts.WNM7:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "FirstPersonModelMod1And2And3");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.FirstPersonModelMod1And2And3.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.FirstPersonModelMod1And2And3;
                 }
                 case RecordTypeInts.WMI1:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "WeaponMod1");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.WeaponMod1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.WeaponMod1;
                 }
                 case RecordTypeInts.WMI2:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "WeaponMod2");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.WeaponMod2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.WeaponMod2;
                 }
                 case RecordTypeInts.WMI3:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "WeaponMod3");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.WeaponMod3.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.WeaponMod3;
                 }
                 case RecordTypeInts.SNAM:
@@ -10006,14 +10116,18 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.WeaponMod3)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundGunShoot3D");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SoundGunShoot3D.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Weapon_FieldIndex.SoundGunShoot3D, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.SoundGunShoot3D)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundGunShootDist");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SoundGunShootDist.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Weapon_FieldIndex.SoundGunShootDist, nextRecordType);
                     }
                     else
@@ -10021,12 +10135,16 @@ namespace Mutagen.Bethesda.Fallout3
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundGunShoot3D");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SoundGunShoot3D.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Weapon_FieldIndex.SoundGunShoot3D, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundGunShootDist");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SoundGunShootDist.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Weapon_FieldIndex.SoundGunShootDist, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -10035,44 +10153,58 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundGunShoot2D");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SoundGunShoot2D.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.SoundGunShoot2D;
                 }
                 case RecordTypeInts.NAM7:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundGunShoot3DLooping");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SoundGunShoot3DLooping.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.SoundGunShoot3DLooping;
                 }
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundMeleeSwingGunNoAmmo");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SoundMeleeSwingGunNoAmmo.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.SoundMeleeSwingGunNoAmmo;
                 }
                 case RecordTypeInts.NAM6:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundBlock");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SoundBlock.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.SoundBlock;
                 }
                 case RecordTypeInts.UNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundIdle");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SoundIdle.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.SoundIdle;
                 }
                 case RecordTypeInts.NAM9:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundEquip");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SoundEquip.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.SoundEquip;
                 }
                 case RecordTypeInts.NAM8:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundUnequip");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SoundUnequip.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.SoundUnequip;
                 }
                 case RecordTypeInts.WMS1:
@@ -10080,14 +10212,18 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.SoundUnequip)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundMod1Shoot3D");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SoundMod1Shoot3D.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Weapon_FieldIndex.SoundMod1Shoot3D, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.SoundMod1Shoot3D)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundMod1ShootDist");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SoundMod1ShootDist.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Weapon_FieldIndex.SoundMod1ShootDist, nextRecordType);
                     }
                     else
@@ -10095,12 +10231,16 @@ namespace Mutagen.Bethesda.Fallout3
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundMod1Shoot3D");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SoundMod1Shoot3D.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Weapon_FieldIndex.SoundMod1Shoot3D, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundMod1ShootDist");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SoundMod1ShootDist.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Weapon_FieldIndex.SoundMod1ShootDist, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -10109,11 +10249,13 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.WMS2:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "SoundMod1Shoot2D");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SoundMod1Shoot2D.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.SoundMod1Shoot2D;
                 }
                 case RecordTypeInts.DATA:
@@ -10121,15 +10263,25 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Value");
                     item.Value = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Health");
                     item.Health = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Weight");
                     item.Weight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BaseDamage");
                     item.BaseDamage = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ClipSize");
                     item.ClipSize = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Weapon_FieldIndex.ClipSize;
                 }
                 case RecordTypeInts.DNAM:
@@ -10137,188 +10289,310 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AnimationType");
                     item.AnimationType = EnumBinaryTranslation<Weapon.WeaponAnimationType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AnimationMultiplier");
                     item.AnimationMultiplier = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Reach");
                     item.Reach = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Flags");
                     WeaponBinaryCreateTranslation.FillBinaryFlagsCustom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "GripAnimation");
                     item.GripAnimation = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AmmoUse");
                     item.AmmoUse = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ReloadAnimation");
                     item.ReloadAnimation = EnumBinaryTranslation<Weapon.ReloadAnim, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MinSpread");
                     item.MinSpread = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Spread");
                     item.Spread = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DnamUnused1");
                     item.DnamUnused1 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SightFov");
                     item.SightFov = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DnamUnused2");
                     item.DnamUnused2 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Projectile");
                     item.Projectile.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BaseVatsToHitChance");
                     item.BaseVatsToHitChance = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AttackAnimation");
                     item.AttackAnimation = EnumBinaryTranslation<Weapon.AttackAnim, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ProjectileCount");
                     item.ProjectileCount = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EmbeddedWeaponActorValue");
                     item.EmbeddedWeaponActorValue = EnumBinaryTranslation<Weapon.EmbeddedWeaponAV, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MinRange");
                     item.MinRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxRange");
                     item.MaxRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OnHit");
                     item.OnHit = EnumBinaryTranslation<Weapon.WeaponOnHit, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Flags2");
                     WeaponBinaryCreateTranslation.FillBinaryFlags2Custom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AnimationAttackMultiplier");
                     item.AnimationAttackMultiplier = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FireRate");
                     item.FireRate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OverrideActionPoints");
                     item.OverrideActionPoints = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RumbleLeftMotorStrength");
                     item.RumbleLeftMotorStrength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RumbleRightMotorStrength");
                     item.RumbleRightMotorStrength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RumbleDuration");
                     item.RumbleDuration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OverrideDamageToWeaponMult");
                     item.OverrideDamageToWeaponMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AttackShotsPerSec");
                     item.AttackShotsPerSec = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ReloadTime");
                     item.ReloadTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "JamTime");
                     item.JamTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AimArc");
                     item.AimArc = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Skill");
                     item.Skill = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RumblePattern");
                     item.RumblePattern = EnumBinaryTranslation<Weapon.WeaponRumblePattern, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RumbleWavelength");
                     item.RumbleWavelength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LimbDamageMult");
                     item.LimbDamageMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.PowerAttackAnimationOverride = Weapon.PowerAttackAnimationOverrideDefault;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break0;
                         return (int)Weapon_FieldIndex.LimbDamageMult;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ResistType");
                     item.ResistType = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.PowerAttackAnimationOverride = Weapon.PowerAttackAnimationOverrideDefault;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break1;
                         return (int)Weapon_FieldIndex.ResistType;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SightUsage");
                     item.SightUsage = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SemiAutomaticFireDelayMin");
                     item.SemiAutomaticFireDelayMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SemiAutomaticFireDelayMax");
                     item.SemiAutomaticFireDelayMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.PowerAttackAnimationOverride = Weapon.PowerAttackAnimationOverrideDefault;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break2;
                         return (int)Weapon_FieldIndex.SemiAutomaticFireDelayMax;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DnamUnknownFloat");
                     item.DnamUnknownFloat = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EffectMod1");
                     item.EffectMod1 = EnumBinaryTranslation<Weapon.ModEffect, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EffectMod2");
                     item.EffectMod2 = EnumBinaryTranslation<Weapon.ModEffect, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EffectMod3");
                     item.EffectMod3 = EnumBinaryTranslation<Weapon.ModEffect, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ValueAMod1");
                     item.ValueAMod1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ValueAMod2");
                     item.ValueAMod2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ValueAMod3");
                     item.ValueAMod3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.PowerAttackAnimationOverride = Weapon.PowerAttackAnimationOverrideDefault;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break3;
                         return (int)Weapon_FieldIndex.ValueAMod3;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PowerAttackAnimationOverride");
                     item.PowerAttackAnimationOverride = EnumBinaryTranslation<Weapon.PowerAttackAnim, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StrengthReq");
                     item.StrengthReq = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break4;
                         return (int)Weapon_FieldIndex.StrengthReq;
                     }
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DnamUnknown1");
                     item.DnamUnknown1 = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ReloadAnimationMod");
                     item.ReloadAnimationMod = EnumBinaryTranslation<Weapon.ReloadAnim, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DnamUnknown2");
                     item.DnamUnknown2 = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RegenRate");
                     item.RegenRate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break5;
                         return (int)Weapon_FieldIndex.RegenRate;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "KillImpulse");
                     item.KillImpulse = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ValueBMod1");
                     item.ValueBMod1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ValueBMod2");
                     item.ValueBMod2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ValueBMod3");
                     item.ValueBMod3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break6;
                         return (int)Weapon_FieldIndex.ValueBMod3;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImpulseDist");
                     item.ImpulseDist = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break7;
                         return (int)Weapon_FieldIndex.ImpulseDist;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SkillReq");
                     item.SkillReq = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Weapon_FieldIndex.SkillReq;
                 }
                 case RecordTypeInts.CRDT:
@@ -10326,20 +10600,33 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CriticalDamage");
                     item.CriticalDamage = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CrdtUnused1");
                     item.CrdtUnused1 = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CriticalPercentMult");
                     item.CriticalPercentMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CriticalOnDeath");
                     item.CriticalOnDeath = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CriticalEffect");
                     item.CriticalEffect.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Weapon_FieldIndex.CriticalEffect;
                 }
                 case RecordTypeInts.VATS:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.HandRead(frame, "Vats");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         WeaponBinaryCreateTranslation.FillBinaryVatsCustom(
@@ -10347,14 +10634,17 @@ namespace Mutagen.Bethesda.Fallout3
                             item: item,
                             lastParsed: lastParsed);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.Vats;
                 }
                 case RecordTypeInts.VNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundLevel");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SoundLevel = EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.SoundLevel;
                 }
                 default:
@@ -10630,44 +10920,44 @@ namespace Mutagen.Bethesda.Fallout3
         private RangeInt32? _DATALocation;
         #region Value
         private int _ValueLocation => _DATALocation!.Value.Min;
-        private bool _Value_IsSet => _DATALocation.HasValue;
+        private bool _Value_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ValueLocation + 1 >= 4;
         public Int32 Value => _Value_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_ValueLocation, 4)) : default(Int32);
         #endregion
         #region Health
         private int _HealthLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _Health_IsSet => _DATALocation.HasValue;
+        private bool _Health_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _HealthLocation + 1 >= 4;
         public Int32 Health => _Health_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_HealthLocation, 4)) : default(Int32);
         #endregion
         #region Weight
         private int _WeightLocation => _DATALocation!.Value.Min + 0x8;
-        private bool _Weight_IsSet => _DATALocation.HasValue;
+        private bool _Weight_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _WeightLocation + 1 >= 4;
         public Single Weight => _Weight_IsSet ? _recordData.Slice(_WeightLocation, 4).Float() : default(Single);
         #endregion
         #region BaseDamage
         private int _BaseDamageLocation => _DATALocation!.Value.Min + 0xC;
-        private bool _BaseDamage_IsSet => _DATALocation.HasValue;
+        private bool _BaseDamage_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _BaseDamageLocation + 1 >= 2;
         public Int16 BaseDamage => _BaseDamage_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_BaseDamageLocation, 2)) : default(Int16);
         #endregion
         #region ClipSize
         private int _ClipSizeLocation => _DATALocation!.Value.Min + 0xE;
-        private bool _ClipSize_IsSet => _DATALocation.HasValue;
+        private bool _ClipSize_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ClipSizeLocation + 1 >= 1;
         public Byte ClipSize => _ClipSize_IsSet ? _recordData.Span[_ClipSizeLocation] : default(Byte);
         #endregion
         private RangeInt32? _DNAMLocation;
         public Weapon.DNAMDataType DNAMDataTypeState { get; private set; }
         #region AnimationType
         private int _AnimationTypeLocation => _DNAMLocation!.Value.Min;
-        private bool _AnimationType_IsSet => _DNAMLocation.HasValue;
+        private bool _AnimationType_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AnimationTypeLocation + 1 >= 4;
         public Weapon.WeaponAnimationType AnimationType => _AnimationType_IsSet ? (Weapon.WeaponAnimationType)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_AnimationTypeLocation, 0x4)) : default(Weapon.WeaponAnimationType);
         #endregion
         #region AnimationMultiplier
         private int _AnimationMultiplierLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _AnimationMultiplier_IsSet => _DNAMLocation.HasValue;
+        private bool _AnimationMultiplier_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AnimationMultiplierLocation + 1 >= 4;
         public Single AnimationMultiplier => _AnimationMultiplier_IsSet ? _recordData.Slice(_AnimationMultiplierLocation, 4).Float() : default(Single);
         #endregion
         #region Reach
         private int _ReachLocation => _DNAMLocation!.Value.Min + 0x8;
-        private bool _Reach_IsSet => _DNAMLocation.HasValue;
+        private bool _Reach_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ReachLocation + 1 >= 4;
         public Single Reach => _Reach_IsSet ? _recordData.Slice(_ReachLocation, 4).Float() : default(Single);
         #endregion
         #region Flags
@@ -10677,82 +10967,82 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region GripAnimation
         private int _GripAnimationLocation => _DNAMLocation!.Value.Min + 0xD;
-        private bool _GripAnimation_IsSet => _DNAMLocation.HasValue;
+        private bool _GripAnimation_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _GripAnimationLocation + 1 >= 1;
         public Byte GripAnimation => _GripAnimation_IsSet ? _recordData.Span[_GripAnimationLocation] : default(Byte);
         #endregion
         #region AmmoUse
         private int _AmmoUseLocation => _DNAMLocation!.Value.Min + 0xE;
-        private bool _AmmoUse_IsSet => _DNAMLocation.HasValue;
+        private bool _AmmoUse_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AmmoUseLocation + 1 >= 1;
         public Byte AmmoUse => _AmmoUse_IsSet ? _recordData.Span[_AmmoUseLocation] : default(Byte);
         #endregion
         #region ReloadAnimation
         private int _ReloadAnimationLocation => _DNAMLocation!.Value.Min + 0xF;
-        private bool _ReloadAnimation_IsSet => _DNAMLocation.HasValue;
+        private bool _ReloadAnimation_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ReloadAnimationLocation + 1 >= 1;
         public Weapon.ReloadAnim ReloadAnimation => _ReloadAnimation_IsSet ? (Weapon.ReloadAnim)_recordData.Span.Slice(_ReloadAnimationLocation, 0x1)[0] : default(Weapon.ReloadAnim);
         #endregion
         #region MinSpread
         private int _MinSpreadLocation => _DNAMLocation!.Value.Min + 0x10;
-        private bool _MinSpread_IsSet => _DNAMLocation.HasValue;
+        private bool _MinSpread_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _MinSpreadLocation + 1 >= 4;
         public Single MinSpread => _MinSpread_IsSet ? _recordData.Slice(_MinSpreadLocation, 4).Float() : default(Single);
         #endregion
         #region Spread
         private int _SpreadLocation => _DNAMLocation!.Value.Min + 0x14;
-        private bool _Spread_IsSet => _DNAMLocation.HasValue;
+        private bool _Spread_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpreadLocation + 1 >= 4;
         public Single Spread => _Spread_IsSet ? _recordData.Slice(_SpreadLocation, 4).Float() : default(Single);
         #endregion
         #region DnamUnused1
         private int _DnamUnused1Location => _DNAMLocation!.Value.Min + 0x18;
-        private bool _DnamUnused1_IsSet => _DNAMLocation.HasValue;
+        private bool _DnamUnused1_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DnamUnused1Location + 1 >= 4;
         public UInt32 DnamUnused1 => _DnamUnused1_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_DnamUnused1Location, 4)) : default(UInt32);
         #endregion
         #region SightFov
         private int _SightFovLocation => _DNAMLocation!.Value.Min + 0x1C;
-        private bool _SightFov_IsSet => _DNAMLocation.HasValue;
+        private bool _SightFov_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SightFovLocation + 1 >= 4;
         public Single SightFov => _SightFov_IsSet ? _recordData.Slice(_SightFovLocation, 4).Float() : default(Single);
         #endregion
         #region DnamUnused2
         private int _DnamUnused2Location => _DNAMLocation!.Value.Min + 0x20;
-        private bool _DnamUnused2_IsSet => _DNAMLocation.HasValue;
+        private bool _DnamUnused2_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DnamUnused2Location + 1 >= 4;
         public UInt32 DnamUnused2 => _DnamUnused2_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_DnamUnused2Location, 4)) : default(UInt32);
         #endregion
         #region Projectile
         private int _ProjectileLocation => _DNAMLocation!.Value.Min + 0x24;
-        private bool _Projectile_IsSet => _DNAMLocation.HasValue;
+        private bool _Projectile_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ProjectileLocation + 1 >= 4;
         public IFormLinkGetter<IProjectileGetter> Projectile => _Projectile_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IProjectileGetter>(_package, _recordData.Span.Slice(_ProjectileLocation, 0x4), isSet: _Projectile_IsSet) : FormLink<IProjectileGetter>.Null;
         #endregion
         #region BaseVatsToHitChance
         private int _BaseVatsToHitChanceLocation => _DNAMLocation!.Value.Min + 0x28;
-        private bool _BaseVatsToHitChance_IsSet => _DNAMLocation.HasValue;
+        private bool _BaseVatsToHitChance_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _BaseVatsToHitChanceLocation + 1 >= 1;
         public Byte BaseVatsToHitChance => _BaseVatsToHitChance_IsSet ? _recordData.Span[_BaseVatsToHitChanceLocation] : default(Byte);
         #endregion
         #region AttackAnimation
         private int _AttackAnimationLocation => _DNAMLocation!.Value.Min + 0x29;
-        private bool _AttackAnimation_IsSet => _DNAMLocation.HasValue;
+        private bool _AttackAnimation_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AttackAnimationLocation + 1 >= 1;
         public Weapon.AttackAnim AttackAnimation => _AttackAnimation_IsSet ? (Weapon.AttackAnim)_recordData.Span.Slice(_AttackAnimationLocation, 0x1)[0] : default(Weapon.AttackAnim);
         #endregion
         #region ProjectileCount
         private int _ProjectileCountLocation => _DNAMLocation!.Value.Min + 0x2A;
-        private bool _ProjectileCount_IsSet => _DNAMLocation.HasValue;
+        private bool _ProjectileCount_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ProjectileCountLocation + 1 >= 1;
         public Byte ProjectileCount => _ProjectileCount_IsSet ? _recordData.Span[_ProjectileCountLocation] : default(Byte);
         #endregion
         #region EmbeddedWeaponActorValue
         private int _EmbeddedWeaponActorValueLocation => _DNAMLocation!.Value.Min + 0x2B;
-        private bool _EmbeddedWeaponActorValue_IsSet => _DNAMLocation.HasValue;
+        private bool _EmbeddedWeaponActorValue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _EmbeddedWeaponActorValueLocation + 1 >= 1;
         public Weapon.EmbeddedWeaponAV EmbeddedWeaponActorValue => _EmbeddedWeaponActorValue_IsSet ? (Weapon.EmbeddedWeaponAV)_recordData.Span.Slice(_EmbeddedWeaponActorValueLocation, 0x1)[0] : default(Weapon.EmbeddedWeaponAV);
         #endregion
         #region MinRange
         private int _MinRangeLocation => _DNAMLocation!.Value.Min + 0x2C;
-        private bool _MinRange_IsSet => _DNAMLocation.HasValue;
+        private bool _MinRange_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _MinRangeLocation + 1 >= 4;
         public Single MinRange => _MinRange_IsSet ? _recordData.Slice(_MinRangeLocation, 4).Float() : default(Single);
         #endregion
         #region MaxRange
         private int _MaxRangeLocation => _DNAMLocation!.Value.Min + 0x30;
-        private bool _MaxRange_IsSet => _DNAMLocation.HasValue;
+        private bool _MaxRange_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _MaxRangeLocation + 1 >= 4;
         public Single MaxRange => _MaxRange_IsSet ? _recordData.Slice(_MaxRangeLocation, 4).Float() : default(Single);
         #endregion
         #region OnHit
         private int _OnHitLocation => _DNAMLocation!.Value.Min + 0x34;
-        private bool _OnHit_IsSet => _DNAMLocation.HasValue;
+        private bool _OnHit_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _OnHitLocation + 1 >= 4;
         public Weapon.WeaponOnHit OnHit => _OnHit_IsSet ? (Weapon.WeaponOnHit)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_OnHitLocation, 0x4)) : default(Weapon.WeaponOnHit);
         #endregion
         #region Flags2
@@ -10764,223 +11054,223 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region AnimationAttackMultiplier
         private int _AnimationAttackMultiplierLocation => _DNAMLocation!.Value.Min + 0x3C;
-        private bool _AnimationAttackMultiplier_IsSet => _DNAMLocation.HasValue;
+        private bool _AnimationAttackMultiplier_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AnimationAttackMultiplierLocation + 1 >= 4;
         public Single AnimationAttackMultiplier => _AnimationAttackMultiplier_IsSet ? _recordData.Slice(_AnimationAttackMultiplierLocation, 4).Float() : default(Single);
         #endregion
         #region FireRate
         private int _FireRateLocation => _DNAMLocation!.Value.Min + 0x40;
-        private bool _FireRate_IsSet => _DNAMLocation.HasValue;
+        private bool _FireRate_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FireRateLocation + 1 >= 4;
         public Single FireRate => _FireRate_IsSet ? _recordData.Slice(_FireRateLocation, 4).Float() : default(Single);
         #endregion
         #region OverrideActionPoints
         private int _OverrideActionPointsLocation => _DNAMLocation!.Value.Min + 0x44;
-        private bool _OverrideActionPoints_IsSet => _DNAMLocation.HasValue;
+        private bool _OverrideActionPoints_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _OverrideActionPointsLocation + 1 >= 4;
         public Single OverrideActionPoints => _OverrideActionPoints_IsSet ? _recordData.Slice(_OverrideActionPointsLocation, 4).Float() : default(Single);
         #endregion
         #region RumbleLeftMotorStrength
         private int _RumbleLeftMotorStrengthLocation => _DNAMLocation!.Value.Min + 0x48;
-        private bool _RumbleLeftMotorStrength_IsSet => _DNAMLocation.HasValue;
+        private bool _RumbleLeftMotorStrength_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _RumbleLeftMotorStrengthLocation + 1 >= 4;
         public Single RumbleLeftMotorStrength => _RumbleLeftMotorStrength_IsSet ? _recordData.Slice(_RumbleLeftMotorStrengthLocation, 4).Float() : default(Single);
         #endregion
         #region RumbleRightMotorStrength
         private int _RumbleRightMotorStrengthLocation => _DNAMLocation!.Value.Min + 0x4C;
-        private bool _RumbleRightMotorStrength_IsSet => _DNAMLocation.HasValue;
+        private bool _RumbleRightMotorStrength_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _RumbleRightMotorStrengthLocation + 1 >= 4;
         public Single RumbleRightMotorStrength => _RumbleRightMotorStrength_IsSet ? _recordData.Slice(_RumbleRightMotorStrengthLocation, 4).Float() : default(Single);
         #endregion
         #region RumbleDuration
         private int _RumbleDurationLocation => _DNAMLocation!.Value.Min + 0x50;
-        private bool _RumbleDuration_IsSet => _DNAMLocation.HasValue;
+        private bool _RumbleDuration_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _RumbleDurationLocation + 1 >= 4;
         public Single RumbleDuration => _RumbleDuration_IsSet ? _recordData.Slice(_RumbleDurationLocation, 4).Float() : default(Single);
         #endregion
         #region OverrideDamageToWeaponMult
         private int _OverrideDamageToWeaponMultLocation => _DNAMLocation!.Value.Min + 0x54;
-        private bool _OverrideDamageToWeaponMult_IsSet => _DNAMLocation.HasValue;
+        private bool _OverrideDamageToWeaponMult_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _OverrideDamageToWeaponMultLocation + 1 >= 4;
         public Single OverrideDamageToWeaponMult => _OverrideDamageToWeaponMult_IsSet ? _recordData.Slice(_OverrideDamageToWeaponMultLocation, 4).Float() : default(Single);
         #endregion
         #region AttackShotsPerSec
         private int _AttackShotsPerSecLocation => _DNAMLocation!.Value.Min + 0x58;
-        private bool _AttackShotsPerSec_IsSet => _DNAMLocation.HasValue;
+        private bool _AttackShotsPerSec_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AttackShotsPerSecLocation + 1 >= 4;
         public Single AttackShotsPerSec => _AttackShotsPerSec_IsSet ? _recordData.Slice(_AttackShotsPerSecLocation, 4).Float() : default(Single);
         #endregion
         #region ReloadTime
         private int _ReloadTimeLocation => _DNAMLocation!.Value.Min + 0x5C;
-        private bool _ReloadTime_IsSet => _DNAMLocation.HasValue;
+        private bool _ReloadTime_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ReloadTimeLocation + 1 >= 4;
         public Single ReloadTime => _ReloadTime_IsSet ? _recordData.Slice(_ReloadTimeLocation, 4).Float() : default(Single);
         #endregion
         #region JamTime
         private int _JamTimeLocation => _DNAMLocation!.Value.Min + 0x60;
-        private bool _JamTime_IsSet => _DNAMLocation.HasValue;
+        private bool _JamTime_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _JamTimeLocation + 1 >= 4;
         public Single JamTime => _JamTime_IsSet ? _recordData.Slice(_JamTimeLocation, 4).Float() : default(Single);
         #endregion
         #region AimArc
         private int _AimArcLocation => _DNAMLocation!.Value.Min + 0x64;
-        private bool _AimArc_IsSet => _DNAMLocation.HasValue;
+        private bool _AimArc_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AimArcLocation + 1 >= 4;
         public Single AimArc => _AimArc_IsSet ? _recordData.Slice(_AimArcLocation, 4).Float() : default(Single);
         #endregion
         #region Skill
         private int _SkillLocation => _DNAMLocation!.Value.Min + 0x68;
-        private bool _Skill_IsSet => _DNAMLocation.HasValue;
+        private bool _Skill_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SkillLocation + 1 >= 4;
         public Int32 Skill => _Skill_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_SkillLocation, 4)) : default(Int32);
         #endregion
         #region RumblePattern
         private int _RumblePatternLocation => _DNAMLocation!.Value.Min + 0x6C;
-        private bool _RumblePattern_IsSet => _DNAMLocation.HasValue;
+        private bool _RumblePattern_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _RumblePatternLocation + 1 >= 4;
         public Weapon.WeaponRumblePattern RumblePattern => _RumblePattern_IsSet ? (Weapon.WeaponRumblePattern)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_RumblePatternLocation, 0x4)) : default(Weapon.WeaponRumblePattern);
         #endregion
         #region RumbleWavelength
         private int _RumbleWavelengthLocation => _DNAMLocation!.Value.Min + 0x70;
-        private bool _RumbleWavelength_IsSet => _DNAMLocation.HasValue;
+        private bool _RumbleWavelength_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _RumbleWavelengthLocation + 1 >= 4;
         public Single RumbleWavelength => _RumbleWavelength_IsSet ? _recordData.Slice(_RumbleWavelengthLocation, 4).Float() : default(Single);
         #endregion
         #region LimbDamageMult
         private int _LimbDamageMultLocation => _DNAMLocation!.Value.Min + 0x74;
-        private bool _LimbDamageMult_IsSet => _DNAMLocation.HasValue;
+        private bool _LimbDamageMult_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _LimbDamageMultLocation + 1 >= 4;
         public Single LimbDamageMult => _LimbDamageMult_IsSet ? _recordData.Slice(_LimbDamageMultLocation, 4).Float() : default(Single);
         #endregion
         #region ResistType
         private int _ResistTypeLocation => _DNAMLocation!.Value.Min + 0x78;
-        private bool _ResistType_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break0);
+        private bool _ResistType_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _ResistTypeLocation + 1 >= 4;
         public Int32 ResistType => _ResistType_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_ResistTypeLocation, 4)) : default(Int32);
         #endregion
         #region SightUsage
         private int _SightUsageLocation => _DNAMLocation!.Value.Min + 0x7C;
-        private bool _SightUsage_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break1);
+        private bool _SightUsage_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break1) && _DNAMLocation!.Value.Max - _SightUsageLocation + 1 >= 4;
         public Single SightUsage => _SightUsage_IsSet ? _recordData.Slice(_SightUsageLocation, 4).Float() : default(Single);
         #endregion
         #region SemiAutomaticFireDelayMin
         private int _SemiAutomaticFireDelayMinLocation => _DNAMLocation!.Value.Min + 0x80;
-        private bool _SemiAutomaticFireDelayMin_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break1);
+        private bool _SemiAutomaticFireDelayMin_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break1) && _DNAMLocation!.Value.Max - _SemiAutomaticFireDelayMinLocation + 1 >= 4;
         public Single SemiAutomaticFireDelayMin => _SemiAutomaticFireDelayMin_IsSet ? _recordData.Slice(_SemiAutomaticFireDelayMinLocation, 4).Float() : default(Single);
         #endregion
         #region SemiAutomaticFireDelayMax
         private int _SemiAutomaticFireDelayMaxLocation => _DNAMLocation!.Value.Min + 0x84;
-        private bool _SemiAutomaticFireDelayMax_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break1);
+        private bool _SemiAutomaticFireDelayMax_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break1) && _DNAMLocation!.Value.Max - _SemiAutomaticFireDelayMaxLocation + 1 >= 4;
         public Single SemiAutomaticFireDelayMax => _SemiAutomaticFireDelayMax_IsSet ? _recordData.Slice(_SemiAutomaticFireDelayMaxLocation, 4).Float() : default(Single);
         #endregion
         #region DnamUnknownFloat
         private int _DnamUnknownFloatLocation => _DNAMLocation!.Value.Min + 0x88;
-        private bool _DnamUnknownFloat_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2);
+        private bool _DnamUnknownFloat_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2) && _DNAMLocation!.Value.Max - _DnamUnknownFloatLocation + 1 >= 4;
         public Single DnamUnknownFloat => _DnamUnknownFloat_IsSet ? _recordData.Slice(_DnamUnknownFloatLocation, 4).Float() : default(Single);
         #endregion
         #region EffectMod1
         private int _EffectMod1Location => _DNAMLocation!.Value.Min + 0x8C;
-        private bool _EffectMod1_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2);
+        private bool _EffectMod1_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2) && _DNAMLocation!.Value.Max - _EffectMod1Location + 1 >= 4;
         public Weapon.ModEffect EffectMod1 => _EffectMod1_IsSet ? (Weapon.ModEffect)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_EffectMod1Location, 0x4)) : default(Weapon.ModEffect);
         #endregion
         #region EffectMod2
         private int _EffectMod2Location => _DNAMLocation!.Value.Min + 0x90;
-        private bool _EffectMod2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2);
+        private bool _EffectMod2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2) && _DNAMLocation!.Value.Max - _EffectMod2Location + 1 >= 4;
         public Weapon.ModEffect EffectMod2 => _EffectMod2_IsSet ? (Weapon.ModEffect)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_EffectMod2Location, 0x4)) : default(Weapon.ModEffect);
         #endregion
         #region EffectMod3
         private int _EffectMod3Location => _DNAMLocation!.Value.Min + 0x94;
-        private bool _EffectMod3_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2);
+        private bool _EffectMod3_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2) && _DNAMLocation!.Value.Max - _EffectMod3Location + 1 >= 4;
         public Weapon.ModEffect EffectMod3 => _EffectMod3_IsSet ? (Weapon.ModEffect)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_EffectMod3Location, 0x4)) : default(Weapon.ModEffect);
         #endregion
         #region ValueAMod1
         private int _ValueAMod1Location => _DNAMLocation!.Value.Min + 0x98;
-        private bool _ValueAMod1_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2);
+        private bool _ValueAMod1_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2) && _DNAMLocation!.Value.Max - _ValueAMod1Location + 1 >= 4;
         public Single ValueAMod1 => _ValueAMod1_IsSet ? _recordData.Slice(_ValueAMod1Location, 4).Float() : default(Single);
         #endregion
         #region ValueAMod2
         private int _ValueAMod2Location => _DNAMLocation!.Value.Min + 0x9C;
-        private bool _ValueAMod2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2);
+        private bool _ValueAMod2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2) && _DNAMLocation!.Value.Max - _ValueAMod2Location + 1 >= 4;
         public Single ValueAMod2 => _ValueAMod2_IsSet ? _recordData.Slice(_ValueAMod2Location, 4).Float() : default(Single);
         #endregion
         #region ValueAMod3
         private int _ValueAMod3Location => _DNAMLocation!.Value.Min + 0xA0;
-        private bool _ValueAMod3_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2);
+        private bool _ValueAMod3_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2) && _DNAMLocation!.Value.Max - _ValueAMod3Location + 1 >= 4;
         public Single ValueAMod3 => _ValueAMod3_IsSet ? _recordData.Slice(_ValueAMod3Location, 4).Float() : default(Single);
         #endregion
         #region PowerAttackAnimationOverride
         private int _PowerAttackAnimationOverrideLocation => _DNAMLocation!.Value.Min + 0xA4;
-        private bool _PowerAttackAnimationOverride_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break3);
+        private bool _PowerAttackAnimationOverride_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break3) && _DNAMLocation!.Value.Max - _PowerAttackAnimationOverrideLocation + 1 >= 4;
         public Weapon.PowerAttackAnim PowerAttackAnimationOverride => _PowerAttackAnimationOverride_IsSet ? (Weapon.PowerAttackAnim)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_PowerAttackAnimationOverrideLocation, 0x4)) : Weapon.PowerAttackAnimationOverrideDefault;
         #endregion
         #region StrengthReq
         private int _StrengthReqLocation => _DNAMLocation!.Value.Min + 0xA8;
-        private bool _StrengthReq_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break3);
+        private bool _StrengthReq_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break3) && _DNAMLocation!.Value.Max - _StrengthReqLocation + 1 >= 4;
         public UInt32 StrengthReq => _StrengthReq_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_StrengthReqLocation, 4)) : default(UInt32);
         #endregion
         #region DnamUnknown1
         private int _DnamUnknown1Location => _DNAMLocation!.Value.Min + 0xAC;
-        private bool _DnamUnknown1_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break4);
+        private bool _DnamUnknown1_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break4) && _DNAMLocation!.Value.Max - _DnamUnknown1Location + 1 >= 1;
         public Byte DnamUnknown1 => _DnamUnknown1_IsSet ? _recordData.Span[_DnamUnknown1Location] : default(Byte);
         #endregion
         #region ReloadAnimationMod
         private int _ReloadAnimationModLocation => _DNAMLocation!.Value.Min + 0xAD;
-        private bool _ReloadAnimationMod_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break4);
+        private bool _ReloadAnimationMod_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break4) && _DNAMLocation!.Value.Max - _ReloadAnimationModLocation + 1 >= 1;
         public Weapon.ReloadAnim ReloadAnimationMod => _ReloadAnimationMod_IsSet ? (Weapon.ReloadAnim)_recordData.Span.Slice(_ReloadAnimationModLocation, 0x1)[0] : default(Weapon.ReloadAnim);
         #endregion
         #region DnamUnknown2
         private int _DnamUnknown2Location => _DNAMLocation!.Value.Min + 0xAE;
-        private bool _DnamUnknown2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break4);
+        private bool _DnamUnknown2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break4) && _DNAMLocation!.Value.Max - _DnamUnknown2Location + 1 >= 2;
         public UInt16 DnamUnknown2 => _DnamUnknown2_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_DnamUnknown2Location, 2)) : default(UInt16);
         #endregion
         #region RegenRate
         private int _RegenRateLocation => _DNAMLocation!.Value.Min + 0xB0;
-        private bool _RegenRate_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break4);
+        private bool _RegenRate_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break4) && _DNAMLocation!.Value.Max - _RegenRateLocation + 1 >= 4;
         public Single RegenRate => _RegenRate_IsSet ? _recordData.Slice(_RegenRateLocation, 4).Float() : default(Single);
         #endregion
         #region KillImpulse
         private int _KillImpulseLocation => _DNAMLocation!.Value.Min + 0xB4;
-        private bool _KillImpulse_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break5);
+        private bool _KillImpulse_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break5) && _DNAMLocation!.Value.Max - _KillImpulseLocation + 1 >= 4;
         public Single KillImpulse => _KillImpulse_IsSet ? _recordData.Slice(_KillImpulseLocation, 4).Float() : default(Single);
         #endregion
         #region ValueBMod1
         private int _ValueBMod1Location => _DNAMLocation!.Value.Min + 0xB8;
-        private bool _ValueBMod1_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break5);
+        private bool _ValueBMod1_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break5) && _DNAMLocation!.Value.Max - _ValueBMod1Location + 1 >= 4;
         public Single ValueBMod1 => _ValueBMod1_IsSet ? _recordData.Slice(_ValueBMod1Location, 4).Float() : default(Single);
         #endregion
         #region ValueBMod2
         private int _ValueBMod2Location => _DNAMLocation!.Value.Min + 0xBC;
-        private bool _ValueBMod2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break5);
+        private bool _ValueBMod2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break5) && _DNAMLocation!.Value.Max - _ValueBMod2Location + 1 >= 4;
         public Single ValueBMod2 => _ValueBMod2_IsSet ? _recordData.Slice(_ValueBMod2Location, 4).Float() : default(Single);
         #endregion
         #region ValueBMod3
         private int _ValueBMod3Location => _DNAMLocation!.Value.Min + 0xC0;
-        private bool _ValueBMod3_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break5);
+        private bool _ValueBMod3_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break5) && _DNAMLocation!.Value.Max - _ValueBMod3Location + 1 >= 4;
         public Single ValueBMod3 => _ValueBMod3_IsSet ? _recordData.Slice(_ValueBMod3Location, 4).Float() : default(Single);
         #endregion
         #region ImpulseDist
         private int _ImpulseDistLocation => _DNAMLocation!.Value.Min + 0xC4;
-        private bool _ImpulseDist_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break6);
+        private bool _ImpulseDist_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break6) && _DNAMLocation!.Value.Max - _ImpulseDistLocation + 1 >= 4;
         public Single ImpulseDist => _ImpulseDist_IsSet ? _recordData.Slice(_ImpulseDistLocation, 4).Float() : default(Single);
         #endregion
         #region SkillReq
         private int _SkillReqLocation => _DNAMLocation!.Value.Min + 0xC8;
-        private bool _SkillReq_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break7);
+        private bool _SkillReq_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break7) && _DNAMLocation!.Value.Max - _SkillReqLocation + 1 >= 4;
         public UInt32 SkillReq => _SkillReq_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_SkillReqLocation, 4)) : default(UInt32);
         #endregion
         private RangeInt32? _CRDTLocation;
         #region CriticalDamage
         private int _CriticalDamageLocation => _CRDTLocation!.Value.Min;
-        private bool _CriticalDamage_IsSet => _CRDTLocation.HasValue;
+        private bool _CriticalDamage_IsSet => _CRDTLocation.HasValue && _CRDTLocation!.Value.Max - _CriticalDamageLocation + 1 >= 2;
         public UInt16 CriticalDamage => _CriticalDamage_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_CriticalDamageLocation, 2)) : default(UInt16);
         #endregion
         #region CrdtUnused1
         private int _CrdtUnused1Location => _CRDTLocation!.Value.Min + 0x2;
-        private bool _CrdtUnused1_IsSet => _CRDTLocation.HasValue;
+        private bool _CrdtUnused1_IsSet => _CRDTLocation.HasValue && _CRDTLocation!.Value.Max - _CrdtUnused1Location + 1 >= 2;
         public UInt16 CrdtUnused1 => _CrdtUnused1_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_CrdtUnused1Location, 2)) : default(UInt16);
         #endregion
         #region CriticalPercentMult
         private int _CriticalPercentMultLocation => _CRDTLocation!.Value.Min + 0x4;
-        private bool _CriticalPercentMult_IsSet => _CRDTLocation.HasValue;
+        private bool _CriticalPercentMult_IsSet => _CRDTLocation.HasValue && _CRDTLocation!.Value.Max - _CriticalPercentMultLocation + 1 >= 4;
         public Single CriticalPercentMult => _CriticalPercentMult_IsSet ? _recordData.Slice(_CriticalPercentMultLocation, 4).Float() : default(Single);
         #endregion
         #region CriticalOnDeath
         private int _CriticalOnDeathLocation => _CRDTLocation!.Value.Min + 0x8;
-        private bool _CriticalOnDeath_IsSet => _CRDTLocation.HasValue;
+        private bool _CriticalOnDeath_IsSet => _CRDTLocation.HasValue && _CRDTLocation!.Value.Max - _CriticalOnDeathLocation + 1 >= 1;
         public Boolean CriticalOnDeath => _CriticalOnDeath_IsSet ? _recordData.Slice(_CriticalOnDeathLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region Unknown
         private int _UnknownLocation => _CRDTLocation!.Value.Min + 0x9;
         private bool _Unknown_IsSet => _CRDTLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 3).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
         #endregion
         #region CriticalEffect
         private int _CriticalEffectLocation => _CRDTLocation!.Value.Min + 0xC;
-        private bool _CriticalEffect_IsSet => _CRDTLocation.HasValue;
+        private bool _CriticalEffect_IsSet => _CRDTLocation.HasValue && _CRDTLocation!.Value.Max - _CriticalEffectLocation + 1 >= 4;
         public IFormLinkGetter<ISpellGetter> CriticalEffect => _CriticalEffect_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ISpellGetter>(_package, _recordData.Span.Slice(_CriticalEffectLocation, 0x4), isSet: _CriticalEffect_IsSet) : FormLink<ISpellGetter>.Null;
         #endregion
         #region Vats

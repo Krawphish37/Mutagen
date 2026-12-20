@@ -904,7 +904,13 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IFormLinkDataComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Links);
+            if (item.Links is {} Linksitem)
+            {
+                foreach (var subItem in Linksitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1204,6 +1210,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.FLFM:
                 case RecordTypeInts.ITMC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Links");
                     item.Links = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<FormLinkComponentLink>.Instance.ParsePerItem(
                             reader: frame,
@@ -1213,6 +1220,7 @@ namespace Mutagen.Bethesda.Starfield
                             translationParams: translationParams,
                             transl: FormLinkComponentLink.TryCreateFromBinary)
                         .CastExtendedList<FormLinkComponentLink>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)FormLinkDataComponent_FieldIndex.Links;
                 }
                 default:

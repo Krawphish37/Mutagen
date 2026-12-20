@@ -935,10 +935,10 @@ namespace Mutagen.Bethesda.Oblivion
         public virtual int GetHashCode(IWeatherColorsGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Sunrise);
-            hash.Add(item.Day);
-            hash.Add(item.Sunset);
-            hash.Add(item.Night);
+            hash.Add(item.Sunrise.ToArgb());
+            hash.Add(item.Day.ToArgb());
+            hash.Add(item.Sunset.ToArgb());
+            hash.Add(item.Night.ToArgb());
             return hash.ToHashCode();
         }
         
@@ -1154,10 +1154,18 @@ namespace Mutagen.Bethesda.Oblivion
             IWeatherColors item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sunrise");
             item.Sunrise = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Day");
             item.Day = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sunset");
             item.Sunset = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Night");
             item.Night = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

@@ -1464,7 +1464,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.Versioning);
             hash.Add(item.CompareOperator);
             hash.Add(item.Flags);
-            hash.Add(item.Fluff);
+            hash.AddBytes(item.Fluff);
             hash.Add(item.ComparisonValue);
             hash.Add(item.ComparisonGlobal);
             hash.Add(item.Function);
@@ -1832,38 +1832,54 @@ namespace Mutagen.Bethesda.Fallout3
             ICondition item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "InitialParser");
             ConditionBinaryCreateTranslation.FillBinaryInitialParserCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Fluff");
             item.Fluff = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ComparisonValue");
             ConditionBinaryCreateTranslation.FillBinaryComparisonValueCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Function");
             item.Function = EnumBinaryTranslation<Condition.FunctionEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "FirstParameter");
             ConditionBinaryCreateTranslation.FillBinaryFirstParameterCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "SecondParameter");
             ConditionBinaryCreateTranslation.FillBinarySecondParameterCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= Condition.VersioningBreaks.Break0 | Condition.VersioningBreaks.Break1;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RunOnType");
             item.RunOnType = EnumBinaryTranslation<Condition.RunOn, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= Condition.VersioningBreaks.Break1;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Reference");
             ConditionBinaryCreateTranslation.FillBinaryReferenceCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
         public static partial void FillBinaryInitialParserCustom(

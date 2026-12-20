@@ -403,6 +403,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -440,6 +442,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2467,38 +2471,40 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        Flags = 8,
-        Phases = 9,
-        Actors = 10,
-        Actions = 11,
-        Quest = 12,
-        LastActionIndex = 13,
-        VNAM = 14,
-        Conditions = 15,
-        SetParentQuestStage = 16,
-        Notes = 17,
-        Template = 18,
-        BOLV = 19,
-        Index = 20,
-        SCPI = 21,
-        JNAM = 22,
-        SCPP = 23,
-        SCSP = 24,
-        SPMA = 25,
-        SPEX = 26,
-        SPRK = 27,
-        SPRW = 28,
-        SPRP = 29,
-        SPDF = 30,
-        SPPQ = 31,
-        SPKW = 32,
-        SPPK = 33,
-        SPKY = 34,
-        DEVT = 35,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        Flags = 10,
+        Phases = 11,
+        Actors = 12,
+        Actions = 13,
+        Quest = 14,
+        LastActionIndex = 15,
+        VNAM = 16,
+        Conditions = 17,
+        SetParentQuestStage = 18,
+        Notes = 19,
+        Template = 20,
+        BOLV = 21,
+        Index = 22,
+        SCPI = 23,
+        JNAM = 24,
+        SCPP = 25,
+        SCSP = 26,
+        SPMA = 27,
+        SPEX = 28,
+        SPRK = 29,
+        SPRW = 30,
+        SPRP = 31,
+        SPDF = 32,
+        SPPQ = 33,
+        SPKW = 34,
+        SPPK = 35,
+        SPKY = 36,
+        DEVT = 37,
     }
     #endregion
 
@@ -2511,7 +2517,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 29;
 
-        public const ushort FieldCount = 36;
+        public const ushort FieldCount = 38;
 
         public static readonly Type MaskType = typeof(Scene.Mask<>);
 
@@ -3106,6 +3112,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (Scene_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (Scene_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Scene_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Scene_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Scene_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3128,6 +3138,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Scene_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Scene_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Scene_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Scene_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -3302,9 +3316,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Flagsitem);
             }
-            hash.Add(item.Phases);
-            hash.Add(item.Actors);
-            hash.Add(item.Actions);
+            foreach (var subItem in item.Phases)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.Actors)
+            {
+                hash.Add(subItem);
+            }
+            if (item.Actions is {} Actionsitem)
+            {
+                foreach (var subItem in Actionsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.Quest);
             if (item.LastActionIndex is {} LastActionIndexitem)
             {
@@ -3312,9 +3338,12 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (item.VNAM is {} VNAMItem)
             {
-                hash.Add(VNAMItem);
+                hash.AddBytes(VNAMItem);
             }
-            hash.Add(item.Conditions);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
             if (item.SetParentQuestStage is {} SetParentQuestStageitem)
             {
                 hash.Add(SetParentQuestStageitem);
@@ -3326,7 +3355,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Template);
             if (item.BOLV is {} BOLVItem)
             {
-                hash.Add(BOLVItem);
+                hash.AddBytes(BOLVItem);
             }
             if (item.Index is {} Indexitem)
             {
@@ -3334,30 +3363,60 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (item.SCPI is {} SCPIItem)
             {
-                hash.Add(SCPIItem);
+                hash.AddBytes(SCPIItem);
             }
             if (item.JNAM is {} JNAMItem)
             {
-                hash.Add(JNAMItem);
+                hash.AddBytes(JNAMItem);
             }
             hash.Add(item.SCPP);
             hash.Add(item.SCSP);
-            hash.Add(item.SPMA);
-            hash.Add(item.SPEX);
+            if (item.SPMA is {} SPMAitem)
+            {
+                foreach (var subItem in SPMAitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.SPEX is {} SPEXitem)
+            {
+                foreach (var subItem in SPEXitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.SPRK is {} SPRKItem)
             {
-                hash.Add(SPRKItem);
+                hash.AddBytes(SPRKItem);
             }
             if (item.SPRW is {} SPRWItem)
             {
-                hash.Add(SPRWItem);
+                hash.AddBytes(SPRWItem);
             }
             hash.Add(item.SPRP);
             hash.Add(item.SPDF);
             hash.Add(item.SPPQ);
-            hash.Add(item.SPKW);
-            hash.Add(item.SPPK);
-            hash.Add(item.SPKY);
+            if (item.SPKW is {} SPKWitem)
+            {
+                foreach (var subItem in SPKWitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.SPPK is {} SPPKitem)
+            {
+                foreach (var subItem in SPPKitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.SPKY is {} SPKYitem)
+            {
+                foreach (var subItem in SPKYitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.DEVT);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -4405,210 +4464,268 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.SceneAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<Scene.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.Flags;
                 }
                 case RecordTypeInts.HNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Phases");
                     item.Phases.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ScenePhase>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: ScenePhase_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: ScenePhase.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.Phases;
                 }
                 case RecordTypeInts.ALID:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Actors");
                     item.Actors.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<SceneActor>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: SceneActor_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: SceneActor.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.Actors;
                 }
                 case RecordTypeInts.ANAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Actions");
                     SceneBinaryCreateTranslation.FillBinaryActionsCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.Actions;
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Quest");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Quest.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.Quest;
                 }
                 case RecordTypeInts.INAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LastActionIndex");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LastActionIndex = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.LastActionIndex;
                 }
                 case RecordTypeInts.VNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.VNAM;
                 }
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Condition_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.SCQS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SetParentQuestStage");
                     item.SetParentQuestStage = Mutagen.Bethesda.Starfield.SceneSetParentQuestStage.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SetParentQuestStage;
                 }
                 case RecordTypeInts.NNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Notes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Notes = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.Notes;
                 }
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Template");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Template.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.Template;
                 }
                 case RecordTypeInts.BOLV:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BOLV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BOLV = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.BOLV;
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Index");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Index = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.Index;
                 }
                 case RecordTypeInts.SCPI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SCPI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SCPI = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SCPI;
                 }
                 case RecordTypeInts.JNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.JNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.JNAM;
                 }
                 case RecordTypeInts.SCPP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SCPP");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SCPP.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SCPP;
                 }
                 case RecordTypeInts.SCSP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SCSP");
                     item.SCSP = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SCSP;
                 }
                 case RecordTypeInts.SPMA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SPMA");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SPMA = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISceneGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<ISceneGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SPMA;
                 }
                 case RecordTypeInts.SPEX:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SPEX");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SPEX = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISceneGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<ISceneGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SPEX;
                 }
                 case RecordTypeInts.SPRK:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPRK");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SPRK = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SPRK;
                 }
                 case RecordTypeInts.SPRW:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPRW");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SPRW = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SPRW;
                 }
                 case RecordTypeInts.SPRP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPRP");
                     item.SPRP = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SPRP;
                 }
                 case RecordTypeInts.SPDF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPDF");
                     item.SPDF = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SPDF;
                 }
                 case RecordTypeInts.SPPQ:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SPPQ");
                     item.SPPQ = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SPPQ;
                 }
                 case RecordTypeInts.SPKW:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SPKW");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SPKW = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SPKW;
                 }
                 case RecordTypeInts.SPPK:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SPPK");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SPPK = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPerkGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IPerkGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SPPK;
                 }
                 case RecordTypeInts.SPKY:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SPKY");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SPKY = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.SPKY;
                 }
                 case RecordTypeInts.DEVT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DEVT");
                     item.DEVT = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Scene_FieldIndex.DEVT;
                 }
                 case RecordTypeInts.XXXX:

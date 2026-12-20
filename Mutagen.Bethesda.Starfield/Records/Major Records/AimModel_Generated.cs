@@ -154,6 +154,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -179,6 +181,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1227,26 +1231,28 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        ConeOfFireDegreesX = 7,
-        ConeOfFireDegreesY = 8,
-        ConeOfFireIncreasePerShot = 9,
-        ConeOfFireIncreasePerSec = 10,
-        ConeOfFireDecreaseDelaySeconds = 11,
-        ConeOfFireSneakMult = 12,
-        RecoilDiminishSpringForce = 13,
-        RecoilDiminishSightsMult = 14,
-        RecoilDegreesPerShotX = 15,
-        RecoilDegreesPerShotY = 16,
-        RecoilHipMult = 17,
-        RecoilShotsForRunaway = 18,
-        RecoilArc = 19,
-        RecoilArcRotate = 20,
-        ConeOfFireIronSightsMult = 21,
-        RecoilBaseStability = 22,
-        ConeOfFireIgnoresMovement = 23,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        ConeOfFireDegreesX = 9,
+        ConeOfFireDegreesY = 10,
+        ConeOfFireIncreasePerShot = 11,
+        ConeOfFireIncreasePerSec = 12,
+        ConeOfFireDecreaseDelaySeconds = 13,
+        ConeOfFireSneakMult = 14,
+        RecoilDiminishSpringForce = 15,
+        RecoilDiminishSightsMult = 16,
+        RecoilDegreesPerShotX = 17,
+        RecoilDegreesPerShotY = 18,
+        RecoilHipMult = 19,
+        RecoilShotsForRunaway = 20,
+        RecoilArc = 21,
+        RecoilArcRotate = 22,
+        ConeOfFireIronSightsMult = 23,
+        RecoilBaseStability = 24,
+        ConeOfFireIgnoresMovement = 25,
     }
     #endregion
 
@@ -1259,7 +1265,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 17;
 
-        public const ushort FieldCount = 24;
+        public const ushort FieldCount = 26;
 
         public static readonly Type MaskType = typeof(AimModel.Mask<>);
 
@@ -1586,6 +1592,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (AimModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (AimModel_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (AimModel_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AimModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (AimModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1608,6 +1618,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (AimModel_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (AimModel_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (AimModel_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AimModel_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2240,39 +2254,73 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireDegreesX");
                     item.ConeOfFireDegreesX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireDegreesY");
                     item.ConeOfFireDegreesY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireIncreasePerShot");
                     item.ConeOfFireIncreasePerShot = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireIncreasePerSec");
                     item.ConeOfFireIncreasePerSec = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireDecreaseDelaySeconds");
                     item.ConeOfFireDecreaseDelaySeconds = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireSneakMult");
                     item.ConeOfFireSneakMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilDiminishSpringForce");
                     item.RecoilDiminishSpringForce = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilDiminishSightsMult");
                     item.RecoilDiminishSightsMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilDegreesPerShotX");
                     item.RecoilDegreesPerShotX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilDegreesPerShotY");
                     item.RecoilDegreesPerShotY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilHipMult");
                     item.RecoilHipMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilShotsForRunaway");
                     item.RecoilShotsForRunaway = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilArc");
                     item.RecoilArc = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilArcRotate");
                     item.RecoilArcRotate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireIronSightsMult");
                     item.ConeOfFireIronSightsMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilBaseStability");
                     item.RecoilBaseStability = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireIgnoresMovement");
                     item.ConeOfFireIgnoresMovement = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)AimModel_FieldIndex.ConeOfFireIgnoresMovement;
                 }
                 default:
@@ -2336,87 +2384,87 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _ANAMLocation;
         #region ConeOfFireDegreesX
         private int _ConeOfFireDegreesXLocation => _ANAMLocation!.Value.Min;
-        private bool _ConeOfFireDegreesX_IsSet => _ANAMLocation.HasValue;
+        private bool _ConeOfFireDegreesX_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireDegreesXLocation + 1 >= 4;
         public Single ConeOfFireDegreesX => _ConeOfFireDegreesX_IsSet ? _recordData.Slice(_ConeOfFireDegreesXLocation, 4).Float() : default(Single);
         #endregion
         #region ConeOfFireDegreesY
         private int _ConeOfFireDegreesYLocation => _ANAMLocation!.Value.Min + 0x4;
-        private bool _ConeOfFireDegreesY_IsSet => _ANAMLocation.HasValue;
+        private bool _ConeOfFireDegreesY_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireDegreesYLocation + 1 >= 4;
         public Single ConeOfFireDegreesY => _ConeOfFireDegreesY_IsSet ? _recordData.Slice(_ConeOfFireDegreesYLocation, 4).Float() : default(Single);
         #endregion
         #region ConeOfFireIncreasePerShot
         private int _ConeOfFireIncreasePerShotLocation => _ANAMLocation!.Value.Min + 0x8;
-        private bool _ConeOfFireIncreasePerShot_IsSet => _ANAMLocation.HasValue;
+        private bool _ConeOfFireIncreasePerShot_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireIncreasePerShotLocation + 1 >= 4;
         public Single ConeOfFireIncreasePerShot => _ConeOfFireIncreasePerShot_IsSet ? _recordData.Slice(_ConeOfFireIncreasePerShotLocation, 4).Float() : default(Single);
         #endregion
         #region ConeOfFireIncreasePerSec
         private int _ConeOfFireIncreasePerSecLocation => _ANAMLocation!.Value.Min + 0xC;
-        private bool _ConeOfFireIncreasePerSec_IsSet => _ANAMLocation.HasValue;
+        private bool _ConeOfFireIncreasePerSec_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireIncreasePerSecLocation + 1 >= 4;
         public Single ConeOfFireIncreasePerSec => _ConeOfFireIncreasePerSec_IsSet ? _recordData.Slice(_ConeOfFireIncreasePerSecLocation, 4).Float() : default(Single);
         #endregion
         #region ConeOfFireDecreaseDelaySeconds
         private int _ConeOfFireDecreaseDelaySecondsLocation => _ANAMLocation!.Value.Min + 0x10;
-        private bool _ConeOfFireDecreaseDelaySeconds_IsSet => _ANAMLocation.HasValue;
+        private bool _ConeOfFireDecreaseDelaySeconds_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireDecreaseDelaySecondsLocation + 1 >= 4;
         public Single ConeOfFireDecreaseDelaySeconds => _ConeOfFireDecreaseDelaySeconds_IsSet ? _recordData.Slice(_ConeOfFireDecreaseDelaySecondsLocation, 4).Float() : default(Single);
         #endregion
         #region ConeOfFireSneakMult
         private int _ConeOfFireSneakMultLocation => _ANAMLocation!.Value.Min + 0x14;
-        private bool _ConeOfFireSneakMult_IsSet => _ANAMLocation.HasValue;
+        private bool _ConeOfFireSneakMult_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireSneakMultLocation + 1 >= 4;
         public Single ConeOfFireSneakMult => _ConeOfFireSneakMult_IsSet ? _recordData.Slice(_ConeOfFireSneakMultLocation, 4).Float() : default(Single);
         #endregion
         #region RecoilDiminishSpringForce
         private int _RecoilDiminishSpringForceLocation => _ANAMLocation!.Value.Min + 0x18;
-        private bool _RecoilDiminishSpringForce_IsSet => _ANAMLocation.HasValue;
+        private bool _RecoilDiminishSpringForce_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilDiminishSpringForceLocation + 1 >= 4;
         public Single RecoilDiminishSpringForce => _RecoilDiminishSpringForce_IsSet ? _recordData.Slice(_RecoilDiminishSpringForceLocation, 4).Float() : default(Single);
         #endregion
         #region RecoilDiminishSightsMult
         private int _RecoilDiminishSightsMultLocation => _ANAMLocation!.Value.Min + 0x1C;
-        private bool _RecoilDiminishSightsMult_IsSet => _ANAMLocation.HasValue;
+        private bool _RecoilDiminishSightsMult_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilDiminishSightsMultLocation + 1 >= 4;
         public Single RecoilDiminishSightsMult => _RecoilDiminishSightsMult_IsSet ? _recordData.Slice(_RecoilDiminishSightsMultLocation, 4).Float() : default(Single);
         #endregion
         #region RecoilDegreesPerShotX
         private int _RecoilDegreesPerShotXLocation => _ANAMLocation!.Value.Min + 0x20;
-        private bool _RecoilDegreesPerShotX_IsSet => _ANAMLocation.HasValue;
+        private bool _RecoilDegreesPerShotX_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilDegreesPerShotXLocation + 1 >= 4;
         public Single RecoilDegreesPerShotX => _RecoilDegreesPerShotX_IsSet ? _recordData.Slice(_RecoilDegreesPerShotXLocation, 4).Float() : default(Single);
         #endregion
         #region RecoilDegreesPerShotY
         private int _RecoilDegreesPerShotYLocation => _ANAMLocation!.Value.Min + 0x24;
-        private bool _RecoilDegreesPerShotY_IsSet => _ANAMLocation.HasValue;
+        private bool _RecoilDegreesPerShotY_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilDegreesPerShotYLocation + 1 >= 4;
         public Single RecoilDegreesPerShotY => _RecoilDegreesPerShotY_IsSet ? _recordData.Slice(_RecoilDegreesPerShotYLocation, 4).Float() : default(Single);
         #endregion
         #region RecoilHipMult
         private int _RecoilHipMultLocation => _ANAMLocation!.Value.Min + 0x28;
-        private bool _RecoilHipMult_IsSet => _ANAMLocation.HasValue;
+        private bool _RecoilHipMult_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilHipMultLocation + 1 >= 4;
         public Single RecoilHipMult => _RecoilHipMult_IsSet ? _recordData.Slice(_RecoilHipMultLocation, 4).Float() : default(Single);
         #endregion
         #region RecoilShotsForRunaway
         private int _RecoilShotsForRunawayLocation => _ANAMLocation!.Value.Min + 0x2C;
-        private bool _RecoilShotsForRunaway_IsSet => _ANAMLocation.HasValue;
+        private bool _RecoilShotsForRunaway_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilShotsForRunawayLocation + 1 >= 4;
         public UInt32 RecoilShotsForRunaway => _RecoilShotsForRunaway_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_RecoilShotsForRunawayLocation, 4)) : default(UInt32);
         #endregion
         #region RecoilArc
         private int _RecoilArcLocation => _ANAMLocation!.Value.Min + 0x30;
-        private bool _RecoilArc_IsSet => _ANAMLocation.HasValue;
+        private bool _RecoilArc_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilArcLocation + 1 >= 4;
         public Single RecoilArc => _RecoilArc_IsSet ? _recordData.Slice(_RecoilArcLocation, 4).Float() : default(Single);
         #endregion
         #region RecoilArcRotate
         private int _RecoilArcRotateLocation => _ANAMLocation!.Value.Min + 0x34;
-        private bool _RecoilArcRotate_IsSet => _ANAMLocation.HasValue;
+        private bool _RecoilArcRotate_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilArcRotateLocation + 1 >= 4;
         public Single RecoilArcRotate => _RecoilArcRotate_IsSet ? _recordData.Slice(_RecoilArcRotateLocation, 4).Float() : default(Single);
         #endregion
         #region ConeOfFireIronSightsMult
         private int _ConeOfFireIronSightsMultLocation => _ANAMLocation!.Value.Min + 0x38;
-        private bool _ConeOfFireIronSightsMult_IsSet => _ANAMLocation.HasValue;
+        private bool _ConeOfFireIronSightsMult_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireIronSightsMultLocation + 1 >= 4;
         public Single ConeOfFireIronSightsMult => _ConeOfFireIronSightsMult_IsSet ? _recordData.Slice(_ConeOfFireIronSightsMultLocation, 4).Float() : default(Single);
         #endregion
         #region RecoilBaseStability
         private int _RecoilBaseStabilityLocation => _ANAMLocation!.Value.Min + 0x3C;
-        private bool _RecoilBaseStability_IsSet => _ANAMLocation.HasValue;
+        private bool _RecoilBaseStability_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilBaseStabilityLocation + 1 >= 4;
         public Single RecoilBaseStability => _RecoilBaseStability_IsSet ? _recordData.Slice(_RecoilBaseStabilityLocation, 4).Float() : default(Single);
         #endregion
         #region ConeOfFireIgnoresMovement
         private int _ConeOfFireIgnoresMovementLocation => _ANAMLocation!.Value.Min + 0x40;
-        private bool _ConeOfFireIgnoresMovement_IsSet => _ANAMLocation.HasValue;
+        private bool _ConeOfFireIgnoresMovement_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireIgnoresMovementLocation + 1 >= 1;
         public Boolean ConeOfFireIgnoresMovement => _ConeOfFireIgnoresMovement_IsSet ? _recordData.Slice(_ConeOfFireIgnoresMovementLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         partial void CustomFactoryEnd(

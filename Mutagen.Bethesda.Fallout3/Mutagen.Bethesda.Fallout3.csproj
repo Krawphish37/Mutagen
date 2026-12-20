@@ -1439,9 +1439,6 @@
     <Compile Include="Records\Major Records\CreatureSoundItem_Generated.cs">
       <DependentUpon>Creature.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\Eye_Generated.cs">
-      <DependentUpon>Eye.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\NpcConfiguration_Generated.cs">
       <DependentUpon>Npc.xml</DependentUpon>
     </Compile>

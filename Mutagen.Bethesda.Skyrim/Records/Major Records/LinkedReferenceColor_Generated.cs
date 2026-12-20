@@ -854,8 +854,8 @@ namespace Mutagen.Bethesda.Skyrim
         public virtual int GetHashCode(ILinkedReferenceColorGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Start);
-            hash.Add(item.End);
+            hash.Add(item.Start.ToArgb());
+            hash.Add(item.End.ToArgb());
             return hash.ToHashCode();
         }
         
@@ -1066,8 +1066,12 @@ namespace Mutagen.Bethesda.Skyrim
             ILinkedReferenceColor item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Start");
             item.Start = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "End");
             item.End = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

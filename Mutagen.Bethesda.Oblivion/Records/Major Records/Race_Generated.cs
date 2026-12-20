@@ -256,6 +256,8 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem OblivionMajorRecordFlags,
                 TItem Name,
                 TItem Description,
@@ -279,6 +281,8 @@ namespace Mutagen.Bethesda.Oblivion
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Name = Name;
@@ -1316,14 +1320,14 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Spells, null));
                 ret.Add((Relations == null ? DefaultOn : !Relations.GetCrystal().CopyNothing, Relations?.GetCrystal()));
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
-                ret.Add((Voices != null || DefaultOn, null));
-                ret.Add((DefaultHair != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystal(Voices, DefaultOn));
+                ret.Add(GenderedItem.GetCrystal(DefaultHair, DefaultOn));
                 ret.Add((DefaultHairColor, null));
                 ret.Add((FaceGenMainClamp, null));
                 ret.Add((FaceGenFaceClamp, null));
-                ret.Add((RaceStats != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystalMask(RaceStats, DefaultOn, m => m.OnOverall));
                 ret.Add((FaceData == null ? DefaultOn : !FaceData.GetCrystal().CopyNothing, FaceData?.GetCrystal()));
-                ret.Add((BodyData != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystalMask(BodyData, DefaultOn, m => m.OnOverall));
                 ret.Add((Hairs, null));
                 ret.Add((Eyes, null));
                 ret.Add((FaceGenData != null ? FaceGenData.OnOverall : DefaultOn, FaceGenData?.GetCrystal()));
@@ -1707,24 +1711,26 @@ namespace Mutagen.Bethesda.Oblivion
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        OblivionMajorRecordFlags = 4,
-        Name = 5,
-        Description = 6,
-        Spells = 7,
-        Relations = 8,
-        Data = 9,
-        Voices = 10,
-        DefaultHair = 11,
-        DefaultHairColor = 12,
-        FaceGenMainClamp = 13,
-        FaceGenFaceClamp = 14,
-        RaceStats = 15,
-        FaceData = 16,
-        BodyData = 17,
-        Hairs = 18,
-        Eyes = 19,
-        FaceGenData = 20,
-        SNAM = 21,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        OblivionMajorRecordFlags = 6,
+        Name = 7,
+        Description = 8,
+        Spells = 9,
+        Relations = 10,
+        Data = 11,
+        Voices = 12,
+        DefaultHair = 13,
+        DefaultHairColor = 14,
+        FaceGenMainClamp = 15,
+        FaceGenFaceClamp = 16,
+        RaceStats = 17,
+        FaceData = 18,
+        BodyData = 19,
+        Hairs = 20,
+        Eyes = 21,
+        FaceGenData = 22,
+        SNAM = 23,
     }
     #endregion
 
@@ -1737,7 +1743,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 17;
 
-        public const ushort FieldCount = 22;
+        public const ushort FieldCount = 24;
 
         public static readonly Type MaskType = typeof(Race.Mask<>);
 
@@ -2196,6 +2202,10 @@ namespace Mutagen.Bethesda.Oblivion
                     return (Race_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.EditorID:
                     return (Race_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Race_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Race_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (Race_FieldIndex)((int)index);
                 default:
@@ -2214,6 +2224,10 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Race_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Race_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Race_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Race_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2340,8 +2354,14 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 hash.Add(Descriptionitem);
             }
-            hash.Add(item.Spells);
-            hash.Add(item.Relations);
+            foreach (var subItem in item.Spells)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.Relations)
+            {
+                hash.Add(subItem);
+            }
             if (item.Data is {} Dataitem)
             {
                 hash.Add(Dataitem);
@@ -2370,13 +2390,28 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 hash.Add(HashCode.Combine(RaceStatsitem.Male, RaceStatsitem.Female));
             }
-            hash.Add(item.FaceData);
+            foreach (var subItem in item.FaceData)
+            {
+                hash.Add(subItem);
+            }
             if (item.BodyData is {} BodyDataitem)
             {
                 hash.Add(HashCode.Combine(BodyDataitem.Male, BodyDataitem.Female));
             }
-            hash.Add(item.Hairs);
-            hash.Add(item.Eyes);
+            if (item.Hairs is {} Hairsitem)
+            {
+                foreach (var subItem in Hairsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Eyes is {} Eyesitem)
+            {
+                foreach (var subItem in Eyesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.FaceGenData is {} FaceGenDataitem)
             {
                 hash.Add(FaceGenDataitem);
@@ -2623,25 +2658,41 @@ namespace Mutagen.Bethesda.Oblivion
                     errorMask?.PopIndex();
                 }
             }
-            if (rhs.Voices is not {} rhsVoicesitem)
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Voices) ?? true))
             {
-                item.Voices = null;
+                var VoicesCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.Voices);
+                if (rhs.Voices is not {} rhsVoicesitem)
+                {
+                    item.Voices = null;
+                }
+                else
+                {
+                    item.Voices = new GenderedItem<IFormLinkGetter<IRaceGetter>>(
+                        male: (VoicesCrystal?.GetShouldTranslate(0) ?? true)
+                            ? new FormLink<IRaceGetter>(rhsVoicesitem.Male.FormKey)
+                            : (item.Voices?.Male ?? FormLink<IRaceGetter>.Null),
+                        female: (VoicesCrystal?.GetShouldTranslate(1) ?? true)
+                            ? new FormLink<IRaceGetter>(rhsVoicesitem.Female.FormKey)
+                            : (item.Voices?.Female ?? FormLink<IRaceGetter>.Null));
+                }
             }
-            else
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHair) ?? true))
             {
-                item.Voices = new GenderedItem<IFormLinkGetter<IRaceGetter>>(
-                    male: new FormLink<IRaceGetter>(rhsVoicesitem.Male.FormKey),
-                    female: new FormLink<IRaceGetter>(rhsVoicesitem.Female.FormKey));
-            }
-            if (rhs.DefaultHair is not {} rhsDefaultHairitem)
-            {
-                item.DefaultHair = null;
-            }
-            else
-            {
-                item.DefaultHair = new GenderedItem<IFormLinkGetter<IHairGetter>>(
-                    male: new FormLink<IHairGetter>(rhsDefaultHairitem.Male.FormKey),
-                    female: new FormLink<IHairGetter>(rhsDefaultHairitem.Female.FormKey));
+                var DefaultHairCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHair);
+                if (rhs.DefaultHair is not {} rhsDefaultHairitem)
+                {
+                    item.DefaultHair = null;
+                }
+                else
+                {
+                    item.DefaultHair = new GenderedItem<IFormLinkGetter<IHairGetter>>(
+                        male: (DefaultHairCrystal?.GetShouldTranslate(0) ?? true)
+                            ? new FormLink<IHairGetter>(rhsDefaultHairitem.Male.FormKey)
+                            : (item.DefaultHair?.Male ?? FormLink<IHairGetter>.Null),
+                        female: (DefaultHairCrystal?.GetShouldTranslate(1) ?? true)
+                            ? new FormLink<IHairGetter>(rhsDefaultHairitem.Female.FormKey)
+                            : (item.DefaultHair?.Female ?? FormLink<IHairGetter>.Null));
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHairColor) ?? true))
             {
@@ -2655,19 +2706,27 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.FaceGenFaceClamp = rhs.FaceGenFaceClamp;
             }
-            if (rhs.RaceStats is not {} rhsRaceStatsitem)
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.RaceStats) ?? true))
             {
-                item.RaceStats = null;
-            }
-            else
-            {
-                item.RaceStats = new GenderedItem<RaceStats>(
-                    male: rhsRaceStatsitem.Male.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsRaceStatsitem.Female.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
+                var RaceStatsCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.RaceStats);
+                if (rhs.RaceStats is not {} rhsRaceStatsitem)
+                {
+                    item.RaceStats = null;
+                }
+                else
+                {
+                    item.RaceStats = new GenderedItem<RaceStats>(
+                        male: (RaceStatsCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsRaceStatsitem.Male.DeepCopy(
+                                errorMask: errorMask,
+                                RaceStatsCrystal?.GetSubCrystal(0))
+                            : (item.RaceStats?.Male ?? new RaceStats()),
+                        female: (RaceStatsCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsRaceStatsitem.Female.DeepCopy(
+                                errorMask: errorMask,
+                                RaceStatsCrystal?.GetSubCrystal(1))
+                            : (item.RaceStats?.Female ?? new RaceStats()));
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.FaceData) ?? true))
             {
@@ -2693,19 +2752,27 @@ namespace Mutagen.Bethesda.Oblivion
                     errorMask?.PopIndex();
                 }
             }
-            if (rhs.BodyData is not {} rhsBodyDataitem)
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BodyData) ?? true))
             {
-                item.BodyData = null;
-            }
-            else
-            {
-                item.BodyData = new GenderedItem<BodyData?>(
-                    male: rhsBodyDataitem.Male?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsBodyDataitem.Female?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
+                var BodyDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.BodyData);
+                if (rhs.BodyData is not {} rhsBodyDataitem)
+                {
+                    item.BodyData = null;
+                }
+                else
+                {
+                    item.BodyData = new GenderedItem<BodyData?>(
+                        male: (BodyDataCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsBodyDataitem.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                BodyDataCrystal?.GetSubCrystal(0))
+                            : item.BodyData?.Male,
+                        female: (BodyDataCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsBodyDataitem.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                BodyDataCrystal?.GetSubCrystal(1))
+                            : item.BodyData?.Female);
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Hairs) ?? true))
             {
@@ -3191,90 +3258,113 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Name;
                 }
                 case RecordTypeInts.DESC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Description");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Description = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Description;
                 }
                 case RecordTypeInts.SPLO:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Spells");
                     item.Spells.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISpellGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.SPLO),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Spells;
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Relations");
                     item.Relations.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<RaceRelation>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: RaceRelation_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: RaceRelation.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Relations;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
                     item.Data = Mutagen.Bethesda.Oblivion.RaceData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Data;
                 }
                 case RecordTypeInts.VNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Voices");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Voices = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<IFormLinkGetter<IRaceGetter>>(
                         frame: frame,
                         transl: FormLinkBinaryTranslation.Instance.Parse);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Voices;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DefaultHair");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DefaultHair = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<IFormLinkGetter<IHairGetter>>(
                         frame: frame,
                         transl: FormLinkBinaryTranslation.Instance.Parse);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.DefaultHair;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DefaultHairColor");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DefaultHairColor = frame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.DefaultHairColor;
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FaceGenMainClamp");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FaceGenMainClamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.FaceGenMainClamp;
                 }
                 case RecordTypeInts.UNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FaceGenFaceClamp");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FaceGenFaceClamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.FaceGenFaceClamp;
                 }
                 case RecordTypeInts.ATTR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RaceStats");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RaceStats = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<RaceStats>(
                         frame: frame,
                         transl: RaceStats.TryCreateFromBinary);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.RaceStats;
                 }
                 case RecordTypeInts.NAM0:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "FaceData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength; // Skip marker
                     item.FaceData.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<FacePartItem>.Instance.Parse(
@@ -3282,10 +3372,12 @@ namespace Mutagen.Bethesda.Oblivion
                             triggeringRecord: FacePartItem_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: FacePartItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.FaceData;
                 }
                 case RecordTypeInts.NAM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BodyData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength; // Skip marker
                     item.BodyData = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<BodyData>(
                         frame: frame,
@@ -3293,41 +3385,50 @@ namespace Mutagen.Bethesda.Oblivion
                         femaleMarker: RecordTypes.FNAM,
                         transl: BodyData.TryCreateFromBinary,
                         existing: item.BodyData);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.BodyData;
                 }
                 case RecordTypeInts.HNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Hairs");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Hairs = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IHairGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IHairGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Hairs;
                 }
                 case RecordTypeInts.ENAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Eyes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Eyes = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IEyeGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IEyeGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Eyes;
                 }
                 case RecordTypeInts.FGGS:
                 case RecordTypeInts.FGGA:
                 case RecordTypeInts.FGTS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FaceGenData");
                     item.FaceGenData = Mutagen.Bethesda.Oblivion.FaceGenData.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.FaceGenData;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SNAM = frame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.SNAM;
                 }
                 default:

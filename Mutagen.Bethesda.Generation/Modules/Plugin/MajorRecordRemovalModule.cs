@@ -1,6 +1,8 @@
 using Loqui.Generation;
+using Mutagen.Bethesda.Generation.Modules.Aspects;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Plugins.Records.Mapping;
 using Noggog;
 using Mutagen.Bethesda.Generation.Fields;
 using Noggog.StructuredStrings;
@@ -27,14 +29,19 @@ public class MajorRecordRemovalModule : GenerationModule
     {
         if (!onlyGetter)
         {
+            // A keyed group's own Remove calls only remove its top level records, so these go to
+            // the generated removal, which also removes the records within them
+            var untypedRemove = obj.IterateFields().Any(f => f is DictType { Mode: DictMode.KeyedValue })
+                ? $"{obj.MixInClassName}.Remove(this, "
+                : "this.Remove(";
             sb.AppendLine("[DebuggerStepThrough]");
-            sb.AppendLine($"void {nameof(IMajorRecordEnumerable)}.Remove({nameof(FormKey)} formKey) => this.Remove(formKey);");
+            sb.AppendLine($"void {nameof(IMajorRecordEnumerable)}.Remove({nameof(FormKey)} formKey) => {untypedRemove}formKey);");
             sb.AppendLine("#pragma warning disable CS0618 // Type or member is obsolete");
             sb.AppendLine("[DebuggerStepThrough]");
-            sb.AppendLine($"void {nameof(IMajorRecordEnumerable)}.Remove(HashSet<{nameof(FormKey)}> formKeys) => this.Remove(formKeys);");
+            sb.AppendLine($"void {nameof(IMajorRecordEnumerable)}.Remove(HashSet<{nameof(FormKey)}> formKeys) => {untypedRemove}formKeys);");
             sb.AppendLine("#pragma warning restore CS0618");
             sb.AppendLine("[DebuggerStepThrough]");
-            sb.AppendLine($"void {nameof(IMajorRecordEnumerable)}.Remove(IEnumerable<{nameof(FormKey)}> formKeys) => this.Remove(formKeys);");
+            sb.AppendLine($"void {nameof(IMajorRecordEnumerable)}.Remove(IEnumerable<{nameof(FormKey)}> formKeys) => {untypedRemove}formKeys);");
             sb.AppendLine("[DebuggerStepThrough]");
             sb.AppendLine($"void {nameof(IMajorRecordEnumerable)}.Remove(IEnumerable<{nameof(IFormLinkIdentifier)}> formLinks) => this.Remove(formLinks);");
             sb.AppendLine("[DebuggerStepThrough]");
@@ -385,6 +392,17 @@ public class MajorRecordRemovalModule : GenerationModule
                     {
                         sb.AppendLine($"{fieldAccessor}{loqui.NullChar}.Remove(keys);");
                     }
+                    // A group's own Remove only removes its top level records, so the records within
+                    // them, such as cells within worldspaces or topics within quests, are removed here
+                    if (field is GroupType groupType
+                        && await MajorRecordModule.HasMajorRecordsInTree(groupType.GetGroupTarget(), includeBaseClass: true) != Case.No)
+                    {
+                        sb.AppendLine($"foreach (var item in {fieldAccessor}.RecordCache.Items)");
+                        using (sb.CurlyBrace())
+                        {
+                            sb.AppendLine("item.Remove(keys);");
+                        }
+                    }
                     var isMajorRecord = loqui.TargetObjectGeneration != null && await loqui.TargetObjectGeneration.IsMajorRecord();
                     if (isMajorRecord)
                     {
@@ -429,6 +447,15 @@ public class MajorRecordRemovalModule : GenerationModule
                             case Case.No:
                             default:
                                 break;
+                        }
+                    }
+                    // Records within the remaining records, such as cells within worldspaces or topics within quests
+                    if (await MajorRecordModule.HasMajorRecords(dictLoqui, includeBaseClass: true, includeSelf: false) != Case.No)
+                    {
+                        sb.AppendLine($"foreach (var item in {accessor}.{field.Name}.Items)");
+                        using (sb.CurlyBrace())
+                        {
+                            sb.AppendLine("item.Remove(keys);");
                         }
                     }
                 }
@@ -510,7 +537,11 @@ public class MajorRecordRemovalModule : GenerationModule
                 }
                 using (sb.IncreaseDepth())
                 {
-                    sb.AppendLine($"if (!{obj.RegistrationName}.SetterType.IsAssignableFrom(obj.GetType())) return;");
+                    // A generic object's registered setter type is open, so is never assignable from the object
+                    if (obj.Generics.Count == 0)
+                    {
+                        sb.AppendLine($"if (!{obj.RegistrationName}.SetterType.IsAssignableFrom(obj.GetType())) return;");
+                    }
                     sb.AppendLine("this.Remove(obj, keys);");
                     sb.AppendLine("break;");
                 }
@@ -636,7 +667,9 @@ public class MajorRecordRemovalModule : GenerationModule
                     {
                         StructuredStringBuilder subFg = new StructuredStringBuilder();
                         HashSet<ObjectGeneration> passedObjects = new HashSet<ObjectGeneration>();
-                        HashSet<TypeGeneration> deepObjects = new HashSet<TypeGeneration>();
+                        // By reference, as LoquiType equality would see all of the groups as one field
+                        HashSet<TypeGeneration> deepObjects = new HashSet<TypeGeneration>(ReferenceEqualityComparer.Instance);
+                        List<GroupType> grups = new List<GroupType>();
                         foreach (var subObj in interf.Value.OrderBy(x => x.Name))
                         {
                             var grup = obj.Fields
@@ -646,8 +679,7 @@ public class MajorRecordRemovalModule : GenerationModule
 
                             if (grup != null)
                             {
-                                subFg.AppendLine($"Remove({accessor}, keys, typeof({grup.GetGroupTarget().Interface(getter: true)}), throwIfUnknown: throwIfUnknown);");
-                                passedObjects.Add(grup.GetGroupTarget());
+                                grups.Add(grup);
                             }
                             else if (deepRecordMapping.TryGetValue(subObj, out var deepRec))
                             {
@@ -657,7 +689,25 @@ public class MajorRecordRemovalModule : GenerationModule
                                 }
                             }
                         }
-                        foreach (var deepObj in deepObjects)
+                        foreach (var grup in grups)
+                        {
+                            // A group that also holds other records implementing the interface, such as the Cells
+                            // within Worldspaces, is asked with the interface below, which removes its own records too
+                            if (deepObjects.Contains(grup)) continue;
+                            subFg.AppendLine($"Remove({accessor}, keys, typeof({grup.GetGroupTarget().Interface(getter: true)}), throwIfUnknown: throwIfUnknown);");
+                            passedObjects.Add(grup.GetGroupTarget());
+                        }
+                        // Records held directly that implement the interface, such as the Cells of a sub block
+                        // or a Worldspace's TopCell, are removed themselves as well
+                        var directObjects = new Dictionary<TypeGeneration, bool>(ReferenceEqualityComparer.Instance);
+                        foreach (var field in obj.IterateFields())
+                        {
+                            if (await HoldsInterfaceRecordsDirectly(field, interf.Key, interf.Value, interfs) is { } needsTypeCheck)
+                            {
+                                directObjects[field] = needsTypeCheck;
+                            }
+                        }
+                        foreach (var deepObj in deepObjects.Concat(directObjects.Keys.Where(f => !deepObjects.Contains(f))))
                         {
                             bool remSelf = false;
                             switch (deepObj)
@@ -671,7 +721,17 @@ public class MajorRecordRemovalModule : GenerationModule
                                 default:
                                     break;
                             }
-                            await ApplyRemovalLines(deepObj, subFg, accessor, blackList: passedObjects, removeSelf: remSelf);
+                            string removeSelfTypeCheck = null;
+                            if (!remSelf && directObjects.TryGetValue(deepObj, out var needsTypeCheck))
+                            {
+                                remSelf = true;
+                                if (needsTypeCheck)
+                                {
+                                    removeSelfTypeCheck = $"{interf.Key}Getter";
+                                }
+                            }
+                            await ApplyRemovalLines(deepObj, subFg, accessor, blackList: passedObjects, removeSelf: remSelf,
+                                removeSelfTypeCheck: removeSelfTypeCheck, removedObjects: interf.Value);
                         }
                         if (!subFg.Empty)
                         {
@@ -755,6 +815,16 @@ public class MajorRecordRemovalModule : GenerationModule
                     }
                     else
                     {
+                        // Link and aspect interfaces not listed above, as the enumeration does
+                        if (LinkInterfaceModule.ObjectMappings.TryGetValue(obj.ProtoGen.Protocol, out _)
+                            || AspectInterfaceModule.ObjectMappings.TryGetValue(obj.ProtoGen.Protocol, out _))
+                        {
+                            sb.AppendLine($"if ({nameof(InterfaceEnumerationHelper)}.TryRemoveInterfaceRecordsFor(GameCategory.{obj.ProtoGen.Protocol.Namespace}, {accessor}, keys, type))");
+                            using (sb.CurlyBrace())
+                            {
+                                sb.AppendLine("break;");
+                            }
+                        }
                         sb.AppendLine("if (throwIfUnknown)");
                         using (sb.CurlyBrace())
                         {
@@ -801,14 +871,75 @@ public class MajorRecordRemovalModule : GenerationModule
         sb.AppendLine("#pragma warning restore CS0618");
     }
 
+    /// <summary>
+    /// Whether a field directly holds major records that implement a marker interface
+    /// </summary>
+    /// <returns>Null if it does not, otherwise whether only some of the records it holds implement it</returns>
+    static async Task<bool?> HoldsInterfaceRecordsDirectly(
+        TypeGeneration field,
+        string interf,
+        IReadOnlyCollection<ObjectGeneration> implementingObjects,
+        Dictionary<string, List<ObjectGeneration>> interfs)
+    {
+        if (field is GroupType) return null;
+        var loqui = field switch
+        {
+            LoquiType l => l,
+            ContainerType { SubTypeGeneration: LoquiType l } => l,
+            _ => null
+        };
+        if (loqui == null) return null;
+        switch (loqui.RefType)
+        {
+            case LoquiType.LoquiRefType.Direct:
+                var target = loqui.TargetObjectGeneration;
+                if (target == null
+                    || target.IsListGroup()
+                    || !await target.IsMajorRecord())
+                {
+                    return null;
+                }
+                if (implementingObjects.Contains(target)
+                    || target.BaseClassTrail().Any(implementingObjects.Contains))
+                {
+                    return false;
+                }
+                return await AnyInheritingObject(target, implementingObjects.Contains) ? true : null;
+            case LoquiType.LoquiRefType.Interface:
+                if (loqui.Interface(getter: false) == interf) return false;
+                if (interfs.TryGetValue(loqui.SetterInterface, out var held)
+                    && held.Any(implementingObjects.Contains))
+                {
+                    return true;
+                }
+                return null;
+            case LoquiType.LoquiRefType.Generic:
+            default:
+                return null;
+        }
+    }
+
+    static async Task<bool> AnyInheritingObject(ObjectGeneration obj, Func<ObjectGeneration, bool> predicate)
+    {
+        foreach (var inheriting in await obj.InheritingObjects())
+        {
+            if (predicate(inheriting) || await AnyInheritingObject(inheriting, predicate)) return true;
+        }
+        return false;
+    }
+
     async Task ApplyRemovalLines(
         TypeGeneration field,
         StructuredStringBuilder fieldGen,
         Accessor accessor,
         bool removeSelf,
         ObjectGeneration obj = null,
-        HashSet<ObjectGeneration> blackList = null)
+        HashSet<ObjectGeneration> blackList = null,
+        string removeSelfTypeCheck = null,
+        IReadOnlyCollection<ObjectGeneration> removedObjects = null)
     {
+        // Only records of this type are removed themselves, when they are not all known to be
+        var typeCheck = removeSelfTypeCheck == null ? null : $" && i is {removeSelfTypeCheck}";
         if (field is GroupType group)
         {
             if (blackList?.Contains(group.GetGroupTarget()) ?? false) return;
@@ -834,7 +965,16 @@ public class MajorRecordRemovalModule : GenerationModule
                 return;
             }
             var subFg = new StructuredStringBuilder();
-            subFg.AppendLine($"{fieldAccessor}.Remove(keys, type, throwIfUnknown);");
+            // The record within does not need to know the type itself (ex: a Cell asked to remove Cells)
+            subFg.AppendLine($"{fieldAccessor}.Remove(keys, type, throwIfUnknown: false);");
+            if (removeSelf && loqui.Nullable)
+            {
+                subFg.AppendLine($"if (keys.Contains({fieldAccessor}.FormKey){(removeSelfTypeCheck == null ? null : $" && {fieldAccessor} is {removeSelfTypeCheck}")})");
+                using (subFg.CurlyBrace())
+                {
+                    subFg.AppendLine($"{accessor}.{loqui.Name} = null;");
+                }
+            }
             if (loqui.Singleton
                 || !loqui.Nullable)
             {
@@ -872,7 +1012,7 @@ public class MajorRecordRemovalModule : GenerationModule
                 {
                     if (removeSelf)
                     {
-                        fieldGen.AppendLine($"obj.{field.Name}.RemoveWhere(i => keys.Contains(i.FormKey));");
+                        fieldGen.AppendLine($"obj.{field.Name}.RemoveWhere(i => keys.Contains(i.FormKey){typeCheck});");
                     }
                     switch (await MajorRecordModule.HasMajorRecords(contLoqui, includeBaseClass: true, includeSelf: false))
                     {
@@ -892,7 +1032,8 @@ public class MajorRecordRemovalModule : GenerationModule
             }
             if (contLoqui.TargetObjectGeneration != null
                 && contLoqui.TargetObjectGeneration.IsListGroup()
-                && (await contLoqui.TargetObjectGeneration.GetGroupLoquiType()).TargetObjectGeneration == obj)
+                && (await contLoqui.TargetObjectGeneration.GetGroupLoquiType()).TargetObjectGeneration is { } listGroupTarget
+                && (listGroupTarget == obj || (removedObjects?.Contains(listGroupTarget) ?? false)))
             {
                 fieldGen.AppendLine($"{accessor}.{field.Name}.RemoveWhere(i => i.{contLoqui.TargetObjectGeneration.Fields.FirstOrDefault(f => f is ContainerType).Name}.Count == 0);");
             }
@@ -907,6 +1048,21 @@ public class MajorRecordRemovalModule : GenerationModule
                 using (fieldGen.CurlyBrace())
                 {
                     fieldGen.AppendLine($"obj.RecordCache.Remove(keys);");
+                }
+                // A type inheriting from the group's record type (ex: IWeaponModification in a group of
+                // AObjectModification) only removes the records that are of that type
+                fieldGen.AppendLine("else");
+                using (fieldGen.CurlyBrace())
+                {
+                    fieldGen.AppendLine("foreach (var key in keys)");
+                    using (fieldGen.CurlyBrace())
+                    {
+                        fieldGen.AppendLine("if (obj.RecordCache.TryGetValue(key, out var record) && type.IsInstanceOfType(record))");
+                        using (fieldGen.CurlyBrace())
+                        {
+                            fieldGen.AppendLine("obj.RecordCache.Remove(key);");
+                        }
+                    }
                 }
                 fieldGen.AppendLine($"foreach (var item in obj.{field.Name}.Items)");
                 using (fieldGen.CurlyBrace())

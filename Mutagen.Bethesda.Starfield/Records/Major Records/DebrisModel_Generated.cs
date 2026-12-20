@@ -845,7 +845,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.ModelFilename.Relink(mapping);
+                obj.ModelFilename = obj.ModelFilename.RelinkToNew(mapping);
             }
         }
         
@@ -992,7 +992,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.HasCollision);
             if (item.TextureFileHashes is {} TextureFileHashesItem)
             {
-                hash.Add(TextureFileHashesItem);
+                hash.AddBytes(TextureFileHashesItem);
             }
             return hash.ToHashCode();
         }
@@ -1241,19 +1241,27 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Percentage");
                     item.Percentage = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ModelFilename");
                     item.ModelFilename.GivenPath = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: false);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HasCollision");
                     item.HasCollision = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)DebrisModel_FieldIndex.HasCollision;
                 }
                 case RecordTypeInts.MODT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TextureFileHashes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TextureFileHashes = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DebrisModel_FieldIndex.TextureFileHashes;
                 }
                 default:
@@ -1328,7 +1336,7 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _DATALocation;
         #region Percentage
         private int _PercentageLocation => _DATALocation!.Value.Min;
-        private bool _Percentage_IsSet => _DATALocation.HasValue;
+        private bool _Percentage_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _PercentageLocation + 1 >= 1;
         public Byte Percentage => _Percentage_IsSet ? _recordData.Span[_PercentageLocation] : default(Byte);
         #endregion
         #region ModelFilename
@@ -1337,7 +1345,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region HasCollision
         private int _HasCollisionLocation => ModelFilenameEndingPos;
-        private bool _HasCollision_IsSet => _DATALocation.HasValue;
+        private bool _HasCollision_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _HasCollisionLocation + 1 >= 1;
         public Boolean HasCollision => _HasCollision_IsSet ? _recordData.Slice(_HasCollisionLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region TextureFileHashes
@@ -1381,8 +1389,11 @@ namespace Mutagen.Bethesda.Starfield
                 offset: offset,
                 translationParams: translationParams,
                 fill: ret.FillRecordType);
-            ret.ModelFilename = new AssetLink<StarfieldModelAssetType>(BinaryStringUtility.ParseUnknownLengthString(ret._recordData.Slice(ret._DATALocation!.Value.Min + 0x1), package.MetaData.Encodings.NonTranslated));
-            ret.ModelFilenameEndingPos = ret._DATALocation!.Value.Min + 0x1 + ret.ModelFilename.GivenPath.Length + 1;
+            if (ret._DATALocation.HasValue)
+            {
+                ret.ModelFilename = new AssetLink<StarfieldModelAssetType>(BinaryStringUtility.ParseUnknownLengthString(ret._recordData.Slice(ret._DATALocation!.Value.Min + 0x1), package.MetaData.Encodings.NonTranslated));
+                ret.ModelFilenameEndingPos = ret._DATALocation!.Value.Min + 0x1 + ret.ModelFilename.GivenPath.Length + 1;
+            }
             return ret;
         }
 

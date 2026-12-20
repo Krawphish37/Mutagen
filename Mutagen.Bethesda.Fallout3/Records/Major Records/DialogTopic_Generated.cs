@@ -224,6 +224,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -245,6 +247,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1780,22 +1784,24 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        AssociatedQuests = 7,
-        RemovedQuests = 8,
-        Name = 9,
-        Priority = 10,
-        DumbResponse = 11,
-        Type = 12,
-        Flags = 13,
-        InfoOrderMastersOnly = 14,
-        InfoOrderAllPreviousModules = 15,
-        Timestamp = 16,
-        Unknown = 17,
-        Responses = 18,
-        DATADataTypeState = 19,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        AssociatedQuests = 9,
+        RemovedQuests = 10,
+        Name = 11,
+        Priority = 12,
+        DumbResponse = 13,
+        Type = 14,
+        Flags = 15,
+        InfoOrderMastersOnly = 16,
+        InfoOrderAllPreviousModules = 17,
+        Timestamp = 18,
+        Unknown = 19,
+        Responses = 20,
+        DATADataTypeState = 21,
     }
     #endregion
 
@@ -1808,7 +1814,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 13;
 
-        public const ushort FieldCount = 20;
+        public const ushort FieldCount = 22;
 
         public static readonly Type MaskType = typeof(DialogTopic.Mask<>);
 
@@ -2032,6 +2038,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case "IDialogTopicAssociatedQuest":
                     break;
                 default:
+                    if (InterfaceEnumerationHelper.TryRemoveInterfaceRecordsFor(GameCategory.Fallout3, obj, keys, type))
+                    {
+                        break;
+                    }
                     if (throwIfUnknown)
                     {
                         throw new ArgumentException($"Unknown major record type: {type}");
@@ -2058,9 +2068,11 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams,
                 fillStructs: DialogTopicBinaryCreateTranslation.FillBinaryStructs,
                 fillTyped: DialogTopicBinaryCreateTranslation.FillBinaryRecordTypes);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "CustomBinaryEnd");
             DialogTopicBinaryCreateTranslation.CustomBinaryEndImportPublic(
                 frame: frame,
                 obj: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         
         public override void CopyInFromBinary(
@@ -2310,6 +2322,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (DialogTopic_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (DialogTopic_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (DialogTopic_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (DialogTopic_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (DialogTopic_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2332,6 +2348,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (DialogTopic_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (DialogTopic_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (DialogTopic_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (DialogTopic_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2426,8 +2446,14 @@ namespace Mutagen.Bethesda.Fallout3
         public virtual int GetHashCode(IDialogTopicGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.AssociatedQuests);
-            hash.Add(item.RemovedQuests);
+            foreach (var subItem in item.AssociatedQuests)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.RemovedQuests)
+            {
+                hash.Add(subItem);
+            }
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
@@ -2442,11 +2468,26 @@ namespace Mutagen.Bethesda.Fallout3
             }
             hash.Add(item.Type);
             hash.Add(item.Flags);
-            hash.Add(item.InfoOrderMastersOnly);
-            hash.Add(item.InfoOrderAllPreviousModules);
+            if (item.InfoOrderMastersOnly is {} InfoOrderMastersOnlyitem)
+            {
+                foreach (var subItem in InfoOrderMastersOnlyitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.InfoOrderAllPreviousModules is {} InfoOrderAllPreviousModulesitem)
+            {
+                foreach (var subItem in InfoOrderAllPreviousModulesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.Timestamp);
             hash.Add(item.Unknown);
-            hash.Add(item.Responses);
+            foreach (var subItem in item.Responses)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.DATADataTypeState);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -2756,13 +2797,19 @@ namespace Mutagen.Bethesda.Fallout3
         }
         
         #region Duplicate
+        private static readonly DialogTopic.TranslationMask DuplicateMask = new(defaultOn: true)
+        {
+            Responses = false,
+        };
+        private static readonly TranslationCrystal DuplicateCrystal = DuplicateMask.GetCrystal();
+        
         public DialogTopic Duplicate(
             IDialogTopicGetter item,
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
             var newRec = new DialogTopic(formKey, default(Fallout3Release));
-            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask);
+            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask ?? DuplicateCrystal);
             return newRec;
         }
         
@@ -3365,40 +3412,49 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.QSTI:
                 case RecordTypeInts.INFC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AssociatedQuests");
                     item.AssociatedQuests.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<DialogTopicAssociatedQuest>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: DialogTopicAssociatedQuest_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: DialogTopicAssociatedQuest.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogTopic_FieldIndex.AssociatedQuests;
                 }
                 case RecordTypeInts.QSTR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedQuests");
                     item.RemovedQuests.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IQuestGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.QSTR),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogTopic_FieldIndex.RemovedQuests;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogTopic_FieldIndex.Name;
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Priority");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Priority = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogTopic_FieldIndex.Priority;
                 }
                 case RecordTypeInts.TDUM:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "DumbResponse");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -3407,6 +3463,7 @@ namespace Mutagen.Bethesda.Fallout3
                             stringBinaryType: StringBinaryType.NullTerminate,
                             parseWhole: true);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)DialogTopic_FieldIndex.DumbResponse;
                 }
                 case RecordTypeInts.DATA:
@@ -3414,38 +3471,46 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
                     item.Type = EnumBinaryTranslation<DialogTopic.TopicType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= DialogTopic.DATADataType.Break0;
                         return (int)DialogTopic_FieldIndex.Type;
                     }
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<DialogTopic.TopicFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)DialogTopic_FieldIndex.Flags;
                 }
                 case RecordTypeInts.INOM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "InfoOrderMastersOnly");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.InfoOrderMastersOnly = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IDialogResponsesGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IDialogResponsesGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogTopic_FieldIndex.InfoOrderMastersOnly;
                 }
                 case RecordTypeInts.INOA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "InfoOrderAllPreviousModules");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.InfoOrderAllPreviousModules = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IDialogResponsesGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IDialogResponsesGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogTopic_FieldIndex.InfoOrderAllPreviousModules;
                 }
                 default:
@@ -3546,12 +3611,12 @@ namespace Mutagen.Bethesda.Fallout3
         public DialogTopic.DATADataType DATADataTypeState { get; private set; }
         #region Type
         private int _TypeLocation => _DATALocation!.Value.Min;
-        private bool _Type_IsSet => _DATALocation.HasValue;
+        private bool _Type_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TypeLocation + 1 >= 1;
         public DialogTopic.TopicType Type => _Type_IsSet ? (DialogTopic.TopicType)_recordData.Span.Slice(_TypeLocation, 0x1)[0] : default(DialogTopic.TopicType);
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x1;
-        private bool _Flags_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(DialogTopic.DATADataType.Break0);
+        private bool _Flags_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(DialogTopic.DATADataType.Break0) && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 1;
         public DialogTopic.TopicFlag Flags => _Flags_IsSet ? (DialogTopic.TopicFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(DialogTopic.TopicFlag);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IDialogResponsesGetter>>? InfoOrderMastersOnly { get; private set; }

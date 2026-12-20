@@ -8,6 +8,7 @@ using Mutagen.Bethesda.Translations.Binary;
 using Mutagen.Bethesda.Plugins.Exceptions; 
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Plugins.Binary.Parameters;
 
 namespace Mutagen.Bethesda.Plugins.Binary.Translations; 
  
@@ -26,6 +27,7 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
         { 
             if (!HeaderTranslation.TryGetRecordType(reader.Reader, triggeringRecord)) break; 
             var startingPos = reader.Position; 
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             MutagenFrame subFrame; 
             if (!IsLoqui) 
             { 
@@ -39,7 +41,9 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
             if (transl(subFrame, out var subItem)) 
             { 
                 ret.Add(subItem); 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
  
             if (reader.Position == startingPos) 
             { 
@@ -62,6 +66,7 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
         { 
             if (!HeaderTranslation.TryGetRecordType(reader.Reader, triggeringRecord)) break; 
             var startingPos = reader.Position; 
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             MutagenFrame subFrame; 
             if (!IsLoqui) 
             { 
@@ -75,7 +80,9 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
             if (transl(subFrame, out var subItem)) 
             { 
                 ret.Add(subItem); 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
  
             if (reader.Position == startingPos) 
             { 
@@ -169,10 +176,13 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 reader.Position += header.HeaderLength; 
             } 
             var startingPos = reader.Position; 
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             if (transl(skipHeader ? reader.SpawnWithLength(header.ContentLength) : reader, out var subItem, translationParams)) 
             { 
                 ret.Add(subItem); 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
  
             if (reader.Position == startingPos) 
             { 
@@ -203,7 +213,15 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 throw new NotImplementedException(); 
             } 
             var totalLen = header.TotalLength; 
-            var subFrame = reader.ReadAndReframe(checked((int)totalLen)); 
+            // Each item is parsed on its own thread, so it needs its own ParsingMeta.
+            // MajorRecordParse sets and clears per-record trackers like FormVersion on it,
+            // which would otherwise race with the other items being parsed at the same time.
+            var offset = reader.PositionWithOffset;
+            var subFrame = new MutagenFrame(
+                new MutagenMemoryReadStream(
+                    reader.ReadMemory(checked((int)totalLen), readSafe: true),
+                    reader.MetaData.CloneForParallelParse(),
+                    offsetReference: offset));
             frames.Add(subFrame); 
         } 
         var ret = new TryGet<T>[frames.Count]; 
@@ -264,10 +282,13 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 reader.Position += reader.MetaData.Constants.SubConstants.HeaderLength; 
             } 
             var startingPos = reader.Position; 
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             if (transl(reader, out var subIitem)) 
             { 
                 ret.Add(subIitem); 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
             if (reader.Position == startingPos) 
             { 
                 throw SubrecordException.Enrich( 
@@ -296,10 +317,13 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 reader.Position += reader.MetaData.Constants.SubConstants.HeaderLength; 
             } 
             var startingPos = reader.Position; 
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             if (transl(reader, out var subIitem, translationParams)) 
             { 
                 ret.Add(subIitem); 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
             if (reader.Position == startingPos) 
             { 
                 throw SubrecordException.Enrich( 
@@ -326,10 +350,13 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
             if (nextRecord != itemStartMarker) break; 
             reader.Position += reader.MetaData.Constants.SubConstants.HeaderLength; 
             var startingPos = reader.Position; 
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             if (transl(reader, out var subIitem, translationParams)) 
             { 
                 ret.Add(subIitem); 
-            }
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
+            } 
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
 
             reader.TryReadSubrecord(itemEndMarker, out _);
             if (reader.Position == startingPos) 
@@ -362,12 +389,15 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                     break;
                 }
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             if (transl(reader, out var subItem, translationParams)) 
             { 
                 ret.Add(subItem); 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
             else 
             { 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
                 break; 
             } 
         } 
@@ -384,10 +414,13 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
         var ret = new ExtendedList<T>(); 
         for (int i = 0; i < amount; i++) 
         { 
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             if (transl(reader, out var subItem, translationParams)) 
             { 
                 ret.Add(subItem); 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
         } 
         return ret; 
     } 
@@ -429,9 +462,18 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
         int amount, 
         RecordType triggeringRecord, 
         BinaryMasterParseDelegate<T> transl, 
-        TypedParseParams translationParams = default) 
+        TypedParseParams translationParams = default, 
+        bool skipHeader = false) 
     { 
-        if (amount == 0) return new ExtendedList<T>(); 
+        if (amount == 0) 
+        { 
+            // Items stored in one subrecord: an empty list may still have its (empty) subrecord 
+            if (skipHeader && reader.Reader.TryGetSubrecordHeader(triggeringRecord, out var emptyHeader)) 
+            { 
+                reader.Position += emptyHeader.TotalLength; 
+            } 
+            return new ExtendedList<T>(); 
+        } 
         translationParams = translationParams.ShortCircuit(); 
         var subHeader = reader.GetSubrecordHeader(); 
         if (subHeader.RecordType != triggeringRecord) 
@@ -440,7 +482,7 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 new MalformedDataException($"Unexpected record encountered: {subHeader.RecordType}"), 
                 triggeringRecord); 
         } 
-        if (!IsLoqui) 
+        if (!IsLoqui || skipHeader) 
         { 
             reader.Position += reader.MetaData.Constants.SubConstants.HeaderLength; 
         } 
@@ -448,10 +490,13 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
         var startingPos = reader.Position; 
         for (int i = 0; i < amount; i++) 
         { 
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             if (transl(reader, out var subIitem, translationParams)) 
             { 
                 ret.Add(subIitem); 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
         } 
         if (reader.Position == startingPos) 
         { 
@@ -468,7 +513,8 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
         RecordType countRecord, 
         int countLengthLength, 
         BinaryMasterParseDelegate<T> transl, 
-        TypedParseParams translationParams = default) 
+        TypedParseParams translationParams = default, 
+        bool skipHeader = false) 
     { 
         translationParams = translationParams.ShortCircuit(); 
         var subHeader = reader.GetSubrecord(); 
@@ -482,13 +528,15 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 4 => checked((int)BinaryPrimitives.ReadUInt32LittleEndian(subHeader.Content)), 
                 _ => throw new NotImplementedException(), 
             }; 
-            reader.Position += subHeader.TotalLength; 
+            reader.Position += subHeader.TotalLength;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Count(reader, reader.PositionWithOffset - subHeader.TotalLength);
             return Parse( 
                 reader, 
                 count, 
                 triggeringRecord, 
                 transl, 
-                translationParams); 
+                translationParams, 
+                skipHeader: skipHeader); 
         } 
         else 
         { 
@@ -531,10 +579,13 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
             { 
                 break; 
             } 
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             if (transl(reader, out var subIitem)) 
             { 
                 ret.Add(subIitem); 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
         } 
         if (ret.Count != 0 && reader.Position == startingPos)  
         { 
@@ -565,6 +616,7 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 _ => throw new NotImplementedException(), 
             }; 
             reader.Position += subHeader.TotalLength;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Count(reader, reader.PositionWithOffset - subHeader.TotalLength);
             return Parse( 
                 reader, 
                 count, 
@@ -585,7 +637,7 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
         MutagenFrame reader, 
         int amount, 
         RecordType triggeringRecord, 
-        BinarySubParseDelegate<MutagenFrame, T> transl) 
+        BinarySubParseDelegate<MutagenFrame, T> transl)
     { 
         var ret = new ExtendedList<T>();
         // Plugins can count fewer entries than follow, so read on past the count while entries follow.
@@ -603,17 +655,23 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
             if (!IsLoqui)
             {
                 reader.Position += reader.MetaData.Constants.SubConstants.HeaderLength;
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
                 if (transl(reader.SpawnWithLength(subHeader.ContentLength), out var subIitem))
                 {
                     ret.Add(subIitem);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
                 }
+                else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
             }
             else
             {
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
                 if (transl(reader, out var subIitem))
                 {
                     ret.Add(subIitem);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
                 }
+                else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
             }
             if (reader.Position == startingPos)
             {
@@ -643,7 +701,8 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 4 => checked((int)BinaryPrimitives.ReadUInt32LittleEndian(subHeader.Content)), 
                 _ => throw new NotImplementedException(), 
             }; 
-            reader.Position += subHeader.TotalLength; 
+            reader.Position += subHeader.TotalLength;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Count(reader, reader.PositionWithOffset - subHeader.TotalLength);
             return ParsePerItem( 
                 reader, 
                 count, 
@@ -681,7 +740,8 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 4 => checked((int)BinaryPrimitives.ReadUInt32LittleEndian(subHeader.Content)), 
                 _ => throw new NotImplementedException(), 
             }; 
-            reader.Position += subHeader.TotalLength; 
+            reader.Position += subHeader.TotalLength;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Count(reader, reader.PositionWithOffset - subHeader.TotalLength);
             return ParsePerItem( 
                 reader, 
                 count, 
@@ -742,10 +802,13 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
             { 
                 reader.Position += reader.MetaData.Constants.SubConstants.HeaderLength; 
             } 
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             if (transl(reader, out var subIitem, translationParams)) 
             { 
                 ret.Add(subIitem); 
-            }
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
+            } 
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
             if (reader.Position == startingPos) 
             { 
                 throw SubrecordException.Enrich( 
@@ -1221,7 +1284,7 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
             {
                 count = 0;
             }
-            writer.Write(count, counterLength); 
+            writer.Write(count, counterLength);
         } 
     }
 
@@ -1443,13 +1506,49 @@ internal static class ListBinaryTranslationExt
             }
             catch (ArgumentException)
             {
-                throw new RecordCollisionException(
-                    reader.MetaData.ModKey,
-                    entry.FormKey, 
-                    typeof(T));
+                if (item is not ICache<T, FormKey> byFormKey
+                    || !byFormKey.TryGetValue(entry.FormKey, out var earlier))
+                {
+                    throw new RecordCollisionException(
+                        reader.MetaData.ModKey,
+                        entry.FormKey,
+                        typeof(T));
+                }
+                if (reader.MetaData.DuplicateFormKeys == DuplicateFormKeyOption.Refuse)
+                {
+                    // Refused (C204); Starfield refuses such a plugin when it is opened, other games here
+                    var masters = reader.MetaData.MasterReferences;
+                    throw new DuplicateFormKeyException(reader.MetaData.ModKey, new[]
+                    {
+                        new DuplicateFormKeyPair(entry.FormKey,
+                            triggeringRecord, earlier.EditorID,
+                            masters.GetFormID(earlier.FormKey).Raw,
+                            triggeringRecord, entry.EditorID,
+                            masters.GetFormID(entry.FormKey).Raw),
+                    });
+                }
+                KeepLater(byFormKey, earlier, entry, reader.MetaData);
             }
         }
-    } 
+    }
+
+    /// <summary>
+    /// Two records of the group read as the same FormKey (DuplicateRecords): the group keeps the later one, in its own
+    /// place, as the game does; the earlier one is dropped
+    /// </summary>
+    private static void KeepLater<T>(ICache<T, FormKey> cache, T earlier, T later, ParsingMeta meta)
+        where T : IMajorRecordGetter
+    {
+        var items = cache.Items.ToList();
+        // Rebuilt in file order, the later record at its own place (a cache keeps the order records are added in)
+        cache.Clear();
+        foreach (var x in items)
+        {
+            if (!ReferenceEquals(x, earlier)) cache.Add(x);
+        }
+        cache.Add(later);
+        (meta.Duplicates ??= new DuplicateRecords.Set()).Add(earlier, meta.ModKey, typeof(T));
+    }
     #endregion 
 }
  

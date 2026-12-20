@@ -174,6 +174,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -204,6 +206,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1402,31 +1406,33 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        InnerConeAngleDegrees = 7,
-        OuterConeAngleDegrees = 8,
-        SteeringDegreesPerSec = 9,
-        PitchScale = 10,
-        InnerSteeringRing = 11,
-        OuterSteeringRing = 12,
-        Friction = 13,
-        MoveFollowDegreesPerSec = 14,
-        AdsSnapSteeringMult = 15,
-        AdsSnapSeconds = 16,
-        AdsSnapConeAngleDegrees = 17,
-        NoSteering = 18,
-        BulletBendingConeAngleDegrees = 19,
-        AdsSnapSteeringMultiplierInnerRing = 20,
-        AdsSnapSteeringMultiplierOuterRing = 21,
-        AdsMultiplierInnerConeAngleDegrees = 22,
-        AdsMultiplierOuterConeAngleDegrees = 23,
-        AdsMultiplierInnerSteeringRing = 24,
-        AdsMultiplierOuterSteeringRing = 25,
-        AdsMultiplierFriction = 26,
-        AdsMultiplierSteeringDegreesPerSec = 27,
-        AimAssistEnabled = 28,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        InnerConeAngleDegrees = 9,
+        OuterConeAngleDegrees = 10,
+        SteeringDegreesPerSec = 11,
+        PitchScale = 12,
+        InnerSteeringRing = 13,
+        OuterSteeringRing = 14,
+        Friction = 15,
+        MoveFollowDegreesPerSec = 16,
+        AdsSnapSteeringMult = 17,
+        AdsSnapSeconds = 18,
+        AdsSnapConeAngleDegrees = 19,
+        NoSteering = 20,
+        BulletBendingConeAngleDegrees = 21,
+        AdsSnapSteeringMultiplierInnerRing = 22,
+        AdsSnapSteeringMultiplierOuterRing = 23,
+        AdsMultiplierInnerConeAngleDegrees = 24,
+        AdsMultiplierOuterConeAngleDegrees = 25,
+        AdsMultiplierInnerSteeringRing = 26,
+        AdsMultiplierOuterSteeringRing = 27,
+        AdsMultiplierFriction = 28,
+        AdsMultiplierSteeringDegreesPerSec = 29,
+        AimAssistEnabled = 30,
     }
     #endregion
 
@@ -1439,7 +1445,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 22;
 
-        public const ushort FieldCount = 29;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(AimAssistModel.Mask<>);
 
@@ -1796,6 +1802,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (AimAssistModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (AimAssistModel_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (AimAssistModel_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AimAssistModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (AimAssistModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1818,6 +1828,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (AimAssistModel_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (AimAssistModel_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (AimAssistModel_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AimAssistModel_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2512,49 +2526,93 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InnerConeAngleDegrees");
                     item.InnerConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OuterConeAngleDegrees");
                     item.OuterConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SteeringDegreesPerSec");
                     item.SteeringDegreesPerSec = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PitchScale");
                     item.PitchScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InnerSteeringRing");
                     item.InnerSteeringRing = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OuterSteeringRing");
                     item.OuterSteeringRing = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Friction");
                     item.Friction = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MoveFollowDegreesPerSec");
                     item.MoveFollowDegreesPerSec = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsSnapSteeringMult");
                     item.AdsSnapSteeringMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsSnapSeconds");
                     item.AdsSnapSeconds = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsSnapConeAngleDegrees");
                     item.AdsSnapConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoSteering");
                     item.NoSteering = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BulletBendingConeAngleDegrees");
                     item.BulletBendingConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsSnapSteeringMultiplierInnerRing");
                     item.AdsSnapSteeringMultiplierInnerRing = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsSnapSteeringMultiplierOuterRing");
                     item.AdsSnapSteeringMultiplierOuterRing = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsMultiplierInnerConeAngleDegrees");
                     item.AdsMultiplierInnerConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsMultiplierOuterConeAngleDegrees");
                     item.AdsMultiplierOuterConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsMultiplierInnerSteeringRing");
                     item.AdsMultiplierInnerSteeringRing = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsMultiplierOuterSteeringRing");
                     item.AdsMultiplierOuterSteeringRing = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsMultiplierFriction");
                     item.AdsMultiplierFriction = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsMultiplierSteeringDegreesPerSec");
                     item.AdsMultiplierSteeringDegreesPerSec = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AimAssistEnabled");
                     item.AimAssistEnabled = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)AimAssistModel_FieldIndex.AimAssistEnabled;
                 }
                 default:
@@ -2618,112 +2676,112 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _SNAMLocation;
         #region InnerConeAngleDegrees
         private int _InnerConeAngleDegreesLocation => _SNAMLocation!.Value.Min;
-        private bool _InnerConeAngleDegrees_IsSet => _SNAMLocation.HasValue;
+        private bool _InnerConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _InnerConeAngleDegreesLocation + 1 >= 4;
         public Single InnerConeAngleDegrees => _InnerConeAngleDegrees_IsSet ? _recordData.Slice(_InnerConeAngleDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region OuterConeAngleDegrees
         private int _OuterConeAngleDegreesLocation => _SNAMLocation!.Value.Min + 0x4;
-        private bool _OuterConeAngleDegrees_IsSet => _SNAMLocation.HasValue;
+        private bool _OuterConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _OuterConeAngleDegreesLocation + 1 >= 4;
         public Single OuterConeAngleDegrees => _OuterConeAngleDegrees_IsSet ? _recordData.Slice(_OuterConeAngleDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region SteeringDegreesPerSec
         private int _SteeringDegreesPerSecLocation => _SNAMLocation!.Value.Min + 0x8;
-        private bool _SteeringDegreesPerSec_IsSet => _SNAMLocation.HasValue;
+        private bool _SteeringDegreesPerSec_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _SteeringDegreesPerSecLocation + 1 >= 4;
         public Single SteeringDegreesPerSec => _SteeringDegreesPerSec_IsSet ? _recordData.Slice(_SteeringDegreesPerSecLocation, 4).Float() : default(Single);
         #endregion
         #region PitchScale
         private int _PitchScaleLocation => _SNAMLocation!.Value.Min + 0xC;
-        private bool _PitchScale_IsSet => _SNAMLocation.HasValue;
+        private bool _PitchScale_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _PitchScaleLocation + 1 >= 4;
         public Single PitchScale => _PitchScale_IsSet ? _recordData.Slice(_PitchScaleLocation, 4).Float() : default(Single);
         #endregion
         #region InnerSteeringRing
         private int _InnerSteeringRingLocation => _SNAMLocation!.Value.Min + 0x10;
-        private bool _InnerSteeringRing_IsSet => _SNAMLocation.HasValue;
+        private bool _InnerSteeringRing_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _InnerSteeringRingLocation + 1 >= 4;
         public Single InnerSteeringRing => _InnerSteeringRing_IsSet ? _recordData.Slice(_InnerSteeringRingLocation, 4).Float() : default(Single);
         #endregion
         #region OuterSteeringRing
         private int _OuterSteeringRingLocation => _SNAMLocation!.Value.Min + 0x14;
-        private bool _OuterSteeringRing_IsSet => _SNAMLocation.HasValue;
+        private bool _OuterSteeringRing_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _OuterSteeringRingLocation + 1 >= 4;
         public Single OuterSteeringRing => _OuterSteeringRing_IsSet ? _recordData.Slice(_OuterSteeringRingLocation, 4).Float() : default(Single);
         #endregion
         #region Friction
         private int _FrictionLocation => _SNAMLocation!.Value.Min + 0x18;
-        private bool _Friction_IsSet => _SNAMLocation.HasValue;
+        private bool _Friction_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _FrictionLocation + 1 >= 4;
         public Single Friction => _Friction_IsSet ? _recordData.Slice(_FrictionLocation, 4).Float() : default(Single);
         #endregion
         #region MoveFollowDegreesPerSec
         private int _MoveFollowDegreesPerSecLocation => _SNAMLocation!.Value.Min + 0x1C;
-        private bool _MoveFollowDegreesPerSec_IsSet => _SNAMLocation.HasValue;
+        private bool _MoveFollowDegreesPerSec_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _MoveFollowDegreesPerSecLocation + 1 >= 4;
         public Single MoveFollowDegreesPerSec => _MoveFollowDegreesPerSec_IsSet ? _recordData.Slice(_MoveFollowDegreesPerSecLocation, 4).Float() : default(Single);
         #endregion
         #region AdsSnapSteeringMult
         private int _AdsSnapSteeringMultLocation => _SNAMLocation!.Value.Min + 0x20;
-        private bool _AdsSnapSteeringMult_IsSet => _SNAMLocation.HasValue;
+        private bool _AdsSnapSteeringMult_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AdsSnapSteeringMultLocation + 1 >= 4;
         public Single AdsSnapSteeringMult => _AdsSnapSteeringMult_IsSet ? _recordData.Slice(_AdsSnapSteeringMultLocation, 4).Float() : default(Single);
         #endregion
         #region AdsSnapSeconds
         private int _AdsSnapSecondsLocation => _SNAMLocation!.Value.Min + 0x24;
-        private bool _AdsSnapSeconds_IsSet => _SNAMLocation.HasValue;
+        private bool _AdsSnapSeconds_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AdsSnapSecondsLocation + 1 >= 4;
         public Single AdsSnapSeconds => _AdsSnapSeconds_IsSet ? _recordData.Slice(_AdsSnapSecondsLocation, 4).Float() : default(Single);
         #endregion
         #region AdsSnapConeAngleDegrees
         private int _AdsSnapConeAngleDegreesLocation => _SNAMLocation!.Value.Min + 0x28;
-        private bool _AdsSnapConeAngleDegrees_IsSet => _SNAMLocation.HasValue;
+        private bool _AdsSnapConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AdsSnapConeAngleDegreesLocation + 1 >= 4;
         public Single AdsSnapConeAngleDegrees => _AdsSnapConeAngleDegrees_IsSet ? _recordData.Slice(_AdsSnapConeAngleDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region NoSteering
         private int _NoSteeringLocation => _SNAMLocation!.Value.Min + 0x2C;
-        private bool _NoSteering_IsSet => _SNAMLocation.HasValue;
+        private bool _NoSteering_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _NoSteeringLocation + 1 >= 4;
         public Single NoSteering => _NoSteering_IsSet ? _recordData.Slice(_NoSteeringLocation, 4).Float() : default(Single);
         #endregion
         #region BulletBendingConeAngleDegrees
         private int _BulletBendingConeAngleDegreesLocation => _SNAMLocation!.Value.Min + 0x30;
-        private bool _BulletBendingConeAngleDegrees_IsSet => _SNAMLocation.HasValue;
+        private bool _BulletBendingConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _BulletBendingConeAngleDegreesLocation + 1 >= 4;
         public Single BulletBendingConeAngleDegrees => _BulletBendingConeAngleDegrees_IsSet ? _recordData.Slice(_BulletBendingConeAngleDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region AdsSnapSteeringMultiplierInnerRing
         private int _AdsSnapSteeringMultiplierInnerRingLocation => _SNAMLocation!.Value.Min + 0x34;
-        private bool _AdsSnapSteeringMultiplierInnerRing_IsSet => _SNAMLocation.HasValue;
+        private bool _AdsSnapSteeringMultiplierInnerRing_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AdsSnapSteeringMultiplierInnerRingLocation + 1 >= 4;
         public Single AdsSnapSteeringMultiplierInnerRing => _AdsSnapSteeringMultiplierInnerRing_IsSet ? _recordData.Slice(_AdsSnapSteeringMultiplierInnerRingLocation, 4).Float() : default(Single);
         #endregion
         #region AdsSnapSteeringMultiplierOuterRing
         private int _AdsSnapSteeringMultiplierOuterRingLocation => _SNAMLocation!.Value.Min + 0x38;
-        private bool _AdsSnapSteeringMultiplierOuterRing_IsSet => _SNAMLocation.HasValue;
+        private bool _AdsSnapSteeringMultiplierOuterRing_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AdsSnapSteeringMultiplierOuterRingLocation + 1 >= 4;
         public Single AdsSnapSteeringMultiplierOuterRing => _AdsSnapSteeringMultiplierOuterRing_IsSet ? _recordData.Slice(_AdsSnapSteeringMultiplierOuterRingLocation, 4).Float() : default(Single);
         #endregion
         #region AdsMultiplierInnerConeAngleDegrees
         private int _AdsMultiplierInnerConeAngleDegreesLocation => _SNAMLocation!.Value.Min + 0x3C;
-        private bool _AdsMultiplierInnerConeAngleDegrees_IsSet => _SNAMLocation.HasValue;
+        private bool _AdsMultiplierInnerConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AdsMultiplierInnerConeAngleDegreesLocation + 1 >= 4;
         public Single AdsMultiplierInnerConeAngleDegrees => _AdsMultiplierInnerConeAngleDegrees_IsSet ? _recordData.Slice(_AdsMultiplierInnerConeAngleDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region AdsMultiplierOuterConeAngleDegrees
         private int _AdsMultiplierOuterConeAngleDegreesLocation => _SNAMLocation!.Value.Min + 0x40;
-        private bool _AdsMultiplierOuterConeAngleDegrees_IsSet => _SNAMLocation.HasValue;
+        private bool _AdsMultiplierOuterConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AdsMultiplierOuterConeAngleDegreesLocation + 1 >= 4;
         public Single AdsMultiplierOuterConeAngleDegrees => _AdsMultiplierOuterConeAngleDegrees_IsSet ? _recordData.Slice(_AdsMultiplierOuterConeAngleDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region AdsMultiplierInnerSteeringRing
         private int _AdsMultiplierInnerSteeringRingLocation => _SNAMLocation!.Value.Min + 0x44;
-        private bool _AdsMultiplierInnerSteeringRing_IsSet => _SNAMLocation.HasValue;
+        private bool _AdsMultiplierInnerSteeringRing_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AdsMultiplierInnerSteeringRingLocation + 1 >= 4;
         public Single AdsMultiplierInnerSteeringRing => _AdsMultiplierInnerSteeringRing_IsSet ? _recordData.Slice(_AdsMultiplierInnerSteeringRingLocation, 4).Float() : default(Single);
         #endregion
         #region AdsMultiplierOuterSteeringRing
         private int _AdsMultiplierOuterSteeringRingLocation => _SNAMLocation!.Value.Min + 0x48;
-        private bool _AdsMultiplierOuterSteeringRing_IsSet => _SNAMLocation.HasValue;
+        private bool _AdsMultiplierOuterSteeringRing_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AdsMultiplierOuterSteeringRingLocation + 1 >= 4;
         public Single AdsMultiplierOuterSteeringRing => _AdsMultiplierOuterSteeringRing_IsSet ? _recordData.Slice(_AdsMultiplierOuterSteeringRingLocation, 4).Float() : default(Single);
         #endregion
         #region AdsMultiplierFriction
         private int _AdsMultiplierFrictionLocation => _SNAMLocation!.Value.Min + 0x4C;
-        private bool _AdsMultiplierFriction_IsSet => _SNAMLocation.HasValue;
+        private bool _AdsMultiplierFriction_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AdsMultiplierFrictionLocation + 1 >= 4;
         public Single AdsMultiplierFriction => _AdsMultiplierFriction_IsSet ? _recordData.Slice(_AdsMultiplierFrictionLocation, 4).Float() : default(Single);
         #endregion
         #region AdsMultiplierSteeringDegreesPerSec
         private int _AdsMultiplierSteeringDegreesPerSecLocation => _SNAMLocation!.Value.Min + 0x50;
-        private bool _AdsMultiplierSteeringDegreesPerSec_IsSet => _SNAMLocation.HasValue;
+        private bool _AdsMultiplierSteeringDegreesPerSec_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AdsMultiplierSteeringDegreesPerSecLocation + 1 >= 4;
         public Single AdsMultiplierSteeringDegreesPerSec => _AdsMultiplierSteeringDegreesPerSec_IsSet ? _recordData.Slice(_AdsMultiplierSteeringDegreesPerSecLocation, 4).Float() : default(Single);
         #endregion
         #region AimAssistEnabled
         private int _AimAssistEnabledLocation => _SNAMLocation!.Value.Min + 0x54;
-        private bool _AimAssistEnabled_IsSet => _SNAMLocation.HasValue;
+        private bool _AimAssistEnabled_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _AimAssistEnabledLocation + 1 >= 1;
         public Boolean AimAssistEnabled => _AimAssistEnabled_IsSet ? _recordData.Slice(_AimAssistEnabledLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         partial void CustomFactoryEnd(

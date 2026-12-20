@@ -997,7 +997,13 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IHeadTrackingGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Aliases);
+            if (item.Aliases is {} Aliasesitem)
+            {
+                foreach (var subItem in Aliasesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.ForceRotate);
             hash.Add(item.ForceRotateMustComplete);
             return hash.ToHashCode();
@@ -1250,22 +1256,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.HTID:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Aliases");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Aliases = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int32>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         .CastExtendedList<Int32>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)HeadTracking_FieldIndex.Aliases;
                 }
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ForceRotate");
                     item.ForceRotate = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)HeadTracking_FieldIndex.ForceRotate;
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ForceRotateMustComplete");
                     item.ForceRotateMustComplete = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)HeadTracking_FieldIndex.ForceRotateMustComplete;
                 }
                 case RecordTypeInts.HNAM: // End Marker

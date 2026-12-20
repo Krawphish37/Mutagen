@@ -879,7 +879,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Resource);
-            hash.Add(item.Floats);
+            hash.AddBytes(item.Floats);
             return hash.ToHashCode();
         }
         
@@ -1099,14 +1099,18 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.RNAM:
                 {
                     if (lastParsed.ShortCircuit((int)ResourceGenerationDataItem_FieldIndex.Resource, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Resource");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Resource.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResourceGenerationDataItem_FieldIndex.Resource;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Floats");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Floats = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResourceGenerationDataItem_FieldIndex.Floats;
                 }
                 default:
@@ -1184,7 +1188,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region Floats
         private int? _FloatsLocation;
-        public ReadOnlyMemorySlice<Byte> Floats => _FloatsLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FloatsLocation.Value, _package.MetaData.Constants) : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> Floats => _FloatsLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FloatsLocation.Value, _package.MetaData.Constants) : new byte[140];
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -902,7 +902,13 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IOverlayDesignatedPlacementInfoComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Items);
+            if (item.Items is {} Itemsitem)
+            {
+                foreach (var subItem in Itemsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1200,13 +1206,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Items = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<OverlayDesignatedPlacementInfoItem>.Instance.Parse(
-                            amount: checked((int)frame.ReadUInt32()),
+                            amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                             reader: frame,
                             transl: OverlayDesignatedPlacementInfoItem.TryCreateFromBinary)
                         .CastExtendedList<OverlayDesignatedPlacementInfoItem>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)OverlayDesignatedPlacementInfoComponent_FieldIndex.Items;
                 }
                 default:

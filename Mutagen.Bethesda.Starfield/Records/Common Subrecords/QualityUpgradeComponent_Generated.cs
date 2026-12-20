@@ -904,7 +904,13 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IQualityUpgradeComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.QualityMods);
+            if (item.QualityMods is {} QualityModsitem)
+            {
+                foreach (var subItem in QualityModsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1194,12 +1200,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.QUPA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "QualityMods");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.QualityMods = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IObjectModificationGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IObjectModificationGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QualityUpgradeComponent_FieldIndex.QualityMods;
                 }
                 default:

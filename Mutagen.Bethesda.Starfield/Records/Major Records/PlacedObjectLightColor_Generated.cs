@@ -854,7 +854,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPlacedObjectLightColorGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.UnknownColor);
+            hash.Add(item.UnknownColor.ToArgb());
             hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
@@ -1064,8 +1064,12 @@ namespace Mutagen.Bethesda.Starfield
             IPlacedObjectLightColor item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownColor");
             item.UnknownColor = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = frame.ReadInt64();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

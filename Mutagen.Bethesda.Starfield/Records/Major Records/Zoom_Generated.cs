@@ -130,6 +130,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -147,6 +149,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -959,18 +963,20 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        ImagespaceModifier = 7,
-        CameraOffset = 8,
-        FovMult = 9,
-        Overlay = 10,
-        AdsDistanceFromCameraOffset = 11,
-        AdsHeightDelayEnabled = 12,
-        AdsHeightDelaySeconds = 13,
-        AdsDepthEnabled = 14,
-        AdsDepthDelaySeconds = 15,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        ImagespaceModifier = 9,
+        CameraOffset = 10,
+        FovMult = 11,
+        Overlay = 12,
+        AdsDistanceFromCameraOffset = 13,
+        AdsHeightDelayEnabled = 14,
+        AdsHeightDelaySeconds = 15,
+        AdsDepthEnabled = 16,
+        AdsDepthDelaySeconds = 17,
     }
     #endregion
 
@@ -983,7 +989,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 9;
 
-        public const ushort FieldCount = 16;
+        public const ushort FieldCount = 18;
 
         public static readonly Type MaskType = typeof(Zoom.Mask<>);
 
@@ -1263,6 +1269,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (Zoom_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (Zoom_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Zoom_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Zoom_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Zoom_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1285,6 +1295,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Zoom_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Zoom_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Zoom_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Zoom_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1823,25 +1837,43 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImagespaceModifier");
                     item.ImagespaceModifier.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CameraOffset");
                     item.CameraOffset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FovMult");
                     item.FovMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Overlay");
                     item.Overlay = EnumBinaryTranslation<Zoom.OverlayType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsDistanceFromCameraOffset");
                     item.AdsDistanceFromCameraOffset = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsHeightDelayEnabled");
                     item.AdsHeightDelayEnabled = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsHeightDelaySeconds");
                     item.AdsHeightDelaySeconds = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsDepthEnabled");
                     item.AdsDepthEnabled = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdsDepthDelaySeconds");
                     item.AdsDepthDelaySeconds = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Zoom_FieldIndex.AdsDepthDelaySeconds;
                 }
                 default:
@@ -1906,47 +1938,47 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _ZNAMLocation;
         #region ImagespaceModifier
         private int _ImagespaceModifierLocation => _ZNAMLocation!.Value.Min;
-        private bool _ImagespaceModifier_IsSet => _ZNAMLocation.HasValue;
+        private bool _ImagespaceModifier_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _ImagespaceModifierLocation + 1 >= 4;
         public IFormLinkGetter<IImageSpaceAdapterGetter> ImagespaceModifier => _ImagespaceModifier_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceAdapterGetter>(_package, _recordData.Span.Slice(_ImagespaceModifierLocation, 0x4), isSet: _ImagespaceModifier_IsSet) : FormLink<IImageSpaceAdapterGetter>.Null;
         #endregion
         #region CameraOffset
         private int _CameraOffsetLocation => _ZNAMLocation!.Value.Min + 0x4;
-        private bool _CameraOffset_IsSet => _ZNAMLocation.HasValue;
+        private bool _CameraOffset_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _CameraOffsetLocation + 1 >= 12;
         public P3Float CameraOffset => _CameraOffset_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_CameraOffsetLocation, 12)) : default(P3Float);
         #endregion
         #region FovMult
         private int _FovMultLocation => _ZNAMLocation!.Value.Min + 0x10;
-        private bool _FovMult_IsSet => _ZNAMLocation.HasValue;
+        private bool _FovMult_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _FovMultLocation + 1 >= 4;
         public Single FovMult => _FovMult_IsSet ? _recordData.Slice(_FovMultLocation, 4).Float() : default(Single);
         #endregion
         #region Overlay
         private int _OverlayLocation => _ZNAMLocation!.Value.Min + 0x14;
-        private bool _Overlay_IsSet => _ZNAMLocation.HasValue;
+        private bool _Overlay_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _OverlayLocation + 1 >= 1;
         public Zoom.OverlayType Overlay => _Overlay_IsSet ? (Zoom.OverlayType)_recordData.Span.Slice(_OverlayLocation, 0x1)[0] : default(Zoom.OverlayType);
         #endregion
         #region AdsDistanceFromCameraOffset
         private int _AdsDistanceFromCameraOffsetLocation => _ZNAMLocation!.Value.Min + 0x15;
-        private bool _AdsDistanceFromCameraOffset_IsSet => _ZNAMLocation.HasValue;
+        private bool _AdsDistanceFromCameraOffset_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _AdsDistanceFromCameraOffsetLocation + 1 >= 4;
         public Single AdsDistanceFromCameraOffset => _AdsDistanceFromCameraOffset_IsSet ? _recordData.Slice(_AdsDistanceFromCameraOffsetLocation, 4).Float() : default(Single);
         #endregion
         #region AdsHeightDelayEnabled
         private int _AdsHeightDelayEnabledLocation => _ZNAMLocation!.Value.Min + 0x19;
-        private bool _AdsHeightDelayEnabled_IsSet => _ZNAMLocation.HasValue;
+        private bool _AdsHeightDelayEnabled_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _AdsHeightDelayEnabledLocation + 1 >= 1;
         public Boolean AdsHeightDelayEnabled => _AdsHeightDelayEnabled_IsSet ? _recordData.Slice(_AdsHeightDelayEnabledLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region AdsHeightDelaySeconds
         private int _AdsHeightDelaySecondsLocation => _ZNAMLocation!.Value.Min + 0x1A;
-        private bool _AdsHeightDelaySeconds_IsSet => _ZNAMLocation.HasValue;
+        private bool _AdsHeightDelaySeconds_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _AdsHeightDelaySecondsLocation + 1 >= 4;
         public Single AdsHeightDelaySeconds => _AdsHeightDelaySeconds_IsSet ? _recordData.Slice(_AdsHeightDelaySecondsLocation, 4).Float() : default(Single);
         #endregion
         #region AdsDepthEnabled
         private int _AdsDepthEnabledLocation => _ZNAMLocation!.Value.Min + 0x1E;
-        private bool _AdsDepthEnabled_IsSet => _ZNAMLocation.HasValue;
+        private bool _AdsDepthEnabled_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _AdsDepthEnabledLocation + 1 >= 1;
         public Boolean AdsDepthEnabled => _AdsDepthEnabled_IsSet ? _recordData.Slice(_AdsDepthEnabledLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
         #region AdsDepthDelaySeconds
         private int _AdsDepthDelaySecondsLocation => _ZNAMLocation!.Value.Min + 0x1F;
-        private bool _AdsDepthDelaySeconds_IsSet => _ZNAMLocation.HasValue;
+        private bool _AdsDepthDelaySeconds_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _AdsDepthDelaySecondsLocation + 1 >= 4;
         public Single AdsDepthDelaySeconds => _AdsDepthDelaySeconds_IsSet ? _recordData.Slice(_AdsDepthDelaySecondsLocation, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(

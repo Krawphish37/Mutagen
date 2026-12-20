@@ -1144,15 +1144,19 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.RSMC:
                 {
                     if (lastParsed.ShortCircuit((int)SoundKeywordMappingItem_FieldIndex.RSMC, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RSMC");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RSMC = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundKeywordMappingItem_FieldIndex.RSMC;
                 }
                 case RecordTypeInts.RSMH:
                 {
                     if (lastParsed.ShortCircuit((int)SoundKeywordMappingItem_FieldIndex.RSMH, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RSMH");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.RSMH = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundKeywordMappingItem_FieldIndex.RSMH;
                 }
                 default:

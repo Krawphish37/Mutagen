@@ -882,7 +882,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.XCZR);
             if (item.XCZA is {} XCZAItem)
             {
-                hash.Add(XCZAItem);
+                hash.AddBytes(XCZAItem);
             }
             return hash.ToHashCode();
         }
@@ -1110,14 +1110,18 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.XCZR:
                 {
                     if (lastParsed.ShortCircuit((int)PlacedObjectXCZRXCZA_FieldIndex.XCZR, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XCZR.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObjectXCZRXCZA_FieldIndex.XCZR;
                 }
                 case RecordTypeInts.XCZA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZA");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XCZA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObjectXCZRXCZA_FieldIndex.XCZA;
                 }
                 default:

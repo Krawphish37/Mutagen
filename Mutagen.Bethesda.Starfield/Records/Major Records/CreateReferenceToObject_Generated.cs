@@ -1203,8 +1203,10 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.ALCO:
                 {
                     if (lastParsed.ShortCircuit((int)CreateReferenceToObject_FieldIndex.Object, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Object");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Object.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CreateReferenceToObject_FieldIndex.Object;
                 }
                 case RecordTypeInts.ALCA:
@@ -1212,19 +1214,25 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AliasID");
                     item.AliasID = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Create");
                     item.Create = EnumBinaryTranslation<CreateReferenceToObject.CreateEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 2);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)CreateReferenceToObject_FieldIndex.Create;
                 }
                 case RecordTypeInts.ALCL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Level");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Level = EnumBinaryTranslation<Level, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CreateReferenceToObject_FieldIndex.Level;
                 }
                 default:
@@ -1303,12 +1311,12 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _ALCALocation;
         #region AliasID
         private int _AliasIDLocation => _ALCALocation!.Value.Min;
-        private bool _AliasID_IsSet => _ALCALocation.HasValue;
+        private bool _AliasID_IsSet => _ALCALocation.HasValue && _ALCALocation!.Value.Max - _AliasIDLocation + 1 >= 2;
         public Int16 AliasID => _AliasID_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_AliasIDLocation, 2)) : default(Int16);
         #endregion
         #region Create
         private int _CreateLocation => _ALCALocation!.Value.Min + 0x2;
-        private bool _Create_IsSet => _ALCALocation.HasValue;
+        private bool _Create_IsSet => _ALCALocation.HasValue && _ALCALocation!.Value.Max - _CreateLocation + 1 >= 2;
         public CreateReferenceToObject.CreateEnum Create => _Create_IsSet ? (CreateReferenceToObject.CreateEnum)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_CreateLocation, 0x2)) : default(CreateReferenceToObject.CreateEnum);
         #endregion
         #region Level

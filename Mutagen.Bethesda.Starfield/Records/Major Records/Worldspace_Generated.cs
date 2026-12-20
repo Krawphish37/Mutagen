@@ -472,6 +472,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -515,6 +517,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2833,44 +2837,46 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        Components = 7,
-        LargeReferences = 8,
-        Name = 9,
-        EncounterLocation = 10,
-        Location = 11,
-        Biome = 12,
-        Parent = 13,
-        Climate = 14,
-        Water = 15,
-        NAM7 = 16,
-        LodWater = 17,
-        LodWaterHeight = 18,
-        LandDefaults = 19,
-        MapData = 20,
-        WorldMapOffset = 21,
-        DistantLodMultiplier = 22,
-        Flags = 23,
-        FNAM = 24,
-        ObjectBoundsMin = 25,
-        ObjectBoundsMax = 26,
-        Music = 27,
-        AmbienceSet = 28,
-        EnvironmentMap = 29,
-        WaterEnvironmentMap = 30,
-        GNAM = 31,
-        LandscapeTextures = 32,
-        CellWaterHeightLocations = 33,
-        WaterHeights = 34,
-        HNAM = 35,
-        OffsetData = 36,
-        CellSizeData = 37,
-        TopCell = 38,
-        SubCellsTimestamp = 39,
-        SubCellsUnknown = 40,
-        SubCells = 41,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        Components = 9,
+        LargeReferences = 10,
+        Name = 11,
+        EncounterLocation = 12,
+        Location = 13,
+        Biome = 14,
+        Parent = 15,
+        Climate = 16,
+        Water = 17,
+        NAM7 = 18,
+        LodWater = 19,
+        LodWaterHeight = 20,
+        LandDefaults = 21,
+        MapData = 22,
+        WorldMapOffset = 23,
+        DistantLodMultiplier = 24,
+        Flags = 25,
+        FNAM = 26,
+        ObjectBoundsMin = 27,
+        ObjectBoundsMax = 28,
+        Music = 29,
+        AmbienceSet = 30,
+        EnvironmentMap = 31,
+        WaterEnvironmentMap = 32,
+        GNAM = 33,
+        LandscapeTextures = 34,
+        CellWaterHeightLocations = 35,
+        WaterHeights = 36,
+        HNAM = 37,
+        OffsetData = 38,
+        CellSizeData = 39,
+        TopCell = 40,
+        SubCellsTimestamp = 41,
+        SubCellsUnknown = 42,
+        SubCells = 43,
     }
     #endregion
 
@@ -2883,7 +2889,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 35;
 
-        public const ushort FieldCount = 42;
+        public const ushort FieldCount = 44;
 
         public static readonly Type MaskType = typeof(Worldspace.Mask<>);
 
@@ -3422,7 +3428,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (obj.TopCell is {} APlacedTrapTopCellitem)
                         {
-                            APlacedTrapTopCellitem.Remove(keys, type, throwIfUnknown);
+                            APlacedTrapTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -3437,7 +3443,11 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(TopCellitem.FormKey))
+                            {
+                                obj.TopCell = null;
+                            }
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -3450,7 +3460,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -3467,7 +3477,11 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(TopCellitem.FormKey))
+                            {
+                                obj.TopCell = null;
+                            }
                         }
                     }
                     break;
@@ -3477,13 +3491,23 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         subItem.Remove(keys, type, throwIfUnknown: false);
                     }
+                    {
+                        if (obj.TopCell is {} TopCellitem)
+                        {
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(TopCellitem.FormKey))
+                            {
+                                obj.TopCell = null;
+                            }
+                        }
+                    }
                     break;
                 case "IKeywordLinkedReference":
                 case "IKeywordLinkedReferenceGetter":
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -3496,7 +3520,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -3509,7 +3533,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -3522,7 +3546,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -3535,7 +3559,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -3549,13 +3573,23 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         subItem.Remove(keys, type, throwIfUnknown: false);
                     }
+                    {
+                        if (obj.TopCell is {} TopCellitem)
+                        {
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(TopCellitem.FormKey))
+                            {
+                                obj.TopCell = null;
+                            }
+                        }
+                    }
                     break;
                 case "ITraversalTarget":
                 case "ITraversalTargetGetter":
                     {
                         if (obj.TopCell is {} TopCellitem)
                         {
-                            TopCellitem.Remove(keys, type, throwIfUnknown);
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -3570,7 +3604,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (obj.TopCell is {} NavigationMeshTopCellitem)
                         {
-                            NavigationMeshTopCellitem.Remove(keys, type, throwIfUnknown);
+                            NavigationMeshTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -3585,7 +3619,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (obj.TopCell is {} PlacedNpcTopCellitem)
                         {
-                            PlacedNpcTopCellitem.Remove(keys, type, throwIfUnknown);
+                            PlacedNpcTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -3600,7 +3634,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (obj.TopCell is {} PlacedObjectTopCellitem)
                         {
-                            PlacedObjectTopCellitem.Remove(keys, type, throwIfUnknown);
+                            PlacedObjectTopCellitem.Remove(keys, type, throwIfUnknown: false);
                         }
                     }
                     foreach (var subItem in obj.SubCells)
@@ -3621,6 +3655,10 @@ namespace Mutagen.Bethesda.Starfield
                 case "IWorldspaceGridReference":
                     break;
                 default:
+                    if (InterfaceEnumerationHelper.TryRemoveInterfaceRecordsFor(GameCategory.Starfield, obj, keys, type))
+                    {
+                        break;
+                    }
                     if (throwIfUnknown)
                     {
                         throw new ArgumentException($"Unknown major record type: {type}");
@@ -3686,9 +3724,11 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams,
                 fillStructs: WorldspaceBinaryCreateTranslation.FillBinaryStructs,
                 fillTyped: WorldspaceBinaryCreateTranslation.FillBinaryRecordTypes);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "CustomBinaryEnd");
             WorldspaceBinaryCreateTranslation.CustomBinaryEndImportPublic(
                 frame: frame,
                 obj: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         
         public override void CopyInFromBinary(
@@ -4095,6 +4135,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (Worldspace_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (Worldspace_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Worldspace_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Worldspace_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Worldspace_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -4117,6 +4161,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Worldspace_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Worldspace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Worldspace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Worldspace_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -4319,8 +4367,14 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IWorldspaceGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Components);
-            hash.Add(item.LargeReferences);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.LargeReferences)
+            {
+                hash.Add(subItem);
+            }
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
@@ -4365,7 +4419,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (item.FNAM is {} FNAMItem)
             {
-                hash.Add(FNAMItem);
+                hash.AddBytes(FNAMItem);
             }
             hash.Add(item.ObjectBoundsMin);
             hash.Add(item.ObjectBoundsMax);
@@ -4383,20 +4437,35 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(GNAMitem);
             }
-            hash.Add(item.LandscapeTextures);
-            hash.Add(item.CellWaterHeightLocations);
-            hash.Add(item.WaterHeights);
+            foreach (var subItem in item.LandscapeTextures)
+            {
+                hash.Add(subItem);
+            }
+            if (item.CellWaterHeightLocations is {} CellWaterHeightLocationsitem)
+            {
+                foreach (var subItem in CellWaterHeightLocationsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.WaterHeights is {} WaterHeightsitem)
+            {
+                foreach (var subItem in WaterHeightsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.HNAM is {} HNAMItem)
             {
-                hash.Add(HNAMItem);
+                hash.AddBytes(HNAMItem);
             }
             if (item.OffsetData is {} OffsetDataItem)
             {
-                hash.Add(OffsetDataItem);
+                hash.AddBytes(OffsetDataItem);
             }
             if (item.CellSizeData is {} CellSizeDataItem)
             {
-                hash.Add(CellSizeDataItem);
+                hash.AddBytes(CellSizeDataItem);
             }
             if (item.TopCell is {} TopCellitem)
             {
@@ -4404,7 +4473,10 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.SubCellsTimestamp);
             hash.Add(item.SubCellsUnknown);
-            hash.Add(item.SubCells);
+            foreach (var subItem in item.SubCells)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -4580,6 +4652,14 @@ namespace Mutagen.Bethesda.Starfield
                 case "IAPlacedTrapGetter":
                 case "IAPlacedTrap":
                 case "IAPlacedTrapInternal":
+                case "PlacedArrow":
+                case "PlacedBeam":
+                case "PlacedFlame":
+                case "PlacedCone":
+                case "PlacedBarrier":
+                case "PlacedTrap":
+                case "PlacedHazard":
+                case "PlacedMissile":
                     {
                         if (obj.TopCell is {} APlacedTrapTopCellitem)
                         {
@@ -4846,6 +4926,14 @@ namespace Mutagen.Bethesda.Starfield
                 case "IAPlacedTrapGetter":
                 case "IAPlacedTrap":
                 case "IAPlacedTrapInternal":
+                case "PlacedArrow":
+                case "PlacedBeam":
+                case "PlacedFlame":
+                case "PlacedCone":
+                case "PlacedBarrier":
+                case "PlacedTrap":
+                case "PlacedHazard":
+                case "PlacedMissile":
                     {
                         if (obj.TopCell is {} WorldspaceTopCellitem)
                         {
@@ -5164,13 +5252,20 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         #region Duplicate
+        private static readonly Worldspace.TranslationMask DuplicateMask = new(defaultOn: true)
+        {
+            TopCell = false,
+            SubCells = false,
+        };
+        private static readonly TranslationCrystal DuplicateCrystal = DuplicateMask.GetCrystal();
+        
         public Worldspace Duplicate(
             IWorldspaceGetter item,
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
             var newRec = new Worldspace(formKey, item.FormVersion);
-            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask);
+            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask ?? DuplicateCrystal);
             return newRec;
         }
         
@@ -6140,26 +6235,31 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Components;
                 }
                 case RecordTypeInts.RNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LargeReferences");
                     item.LargeReferences.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<WorldspaceGridReference>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: WorldspaceGridReference_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: WorldspaceGridReference.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.LargeReferences;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -6167,200 +6267,257 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Name;
                 }
                 case RecordTypeInts.XEZN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EncounterLocation");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EncounterLocation.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.EncounterLocation;
                 }
                 case RecordTypeInts.XLCN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Location");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Location.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Location;
                 }
                 case RecordTypeInts.BNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Biome");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Biome.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Biome;
                 }
                 case RecordTypeInts.WNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Parent");
                     item.Parent = Mutagen.Bethesda.Starfield.WorldspaceParent.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Parent;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Climate");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Climate.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Climate;
                 }
                 case RecordTypeInts.NAM2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Water");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Water.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Water;
                 }
                 case RecordTypeInts.NAM7:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM7");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.NAM7 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.NAM7;
                 }
                 case RecordTypeInts.NAM3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LodWater");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LodWater.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.LodWater;
                 }
                 case RecordTypeInts.NAM4:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LodWaterHeight");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LodWaterHeight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.LodWaterHeight;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LandDefaults");
                     item.LandDefaults = Mutagen.Bethesda.Starfield.WorldspaceLandDefaults.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.LandDefaults;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MapData");
                     item.MapData = Mutagen.Bethesda.Starfield.WorldspaceMap.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.MapData;
                 }
                 case RecordTypeInts.ONAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WorldMapOffset");
                     item.WorldMapOffset = Mutagen.Bethesda.Starfield.WorldspaceWorldMapOffset.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.WorldMapOffset;
                 }
                 case RecordTypeInts.NAMA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DistantLodMultiplier");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DistantLodMultiplier = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.DistantLodMultiplier;
                 }
                 case RecordTypeInts.DATA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Flags = EnumBinaryTranslation<Worldspace.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Flags;
                 }
                 case RecordTypeInts.FNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.NAM0:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "ObjectBoundsMin");
                     WorldspaceBinaryCreateTranslation.FillBinaryObjectBoundsMinCustom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Worldspace_FieldIndex.ObjectBoundsMin;
                 }
                 case RecordTypeInts.NAM9:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "ObjectBoundsMax");
                     WorldspaceBinaryCreateTranslation.FillBinaryObjectBoundsMaxCustom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Worldspace_FieldIndex.ObjectBoundsMax;
                 }
                 case RecordTypeInts.ZNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Music");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Music.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Music;
                 }
                 case RecordTypeInts.WAMB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AmbienceSet");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AmbienceSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.AmbienceSet;
                 }
                 case RecordTypeInts.XEMP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EnvironmentMap");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EnvironmentMap = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.EnvironmentMap;
                 }
                 case RecordTypeInts.XWEM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WaterEnvironmentMap");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WaterEnvironmentMap = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.WaterEnvironmentMap;
                 }
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.GNAM = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.GNAM;
                 }
                 case RecordTypeInts.LNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LandscapeTextures");
                     item.LandscapeTextures.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILandscapeTextureGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.LNAM),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.LandscapeTextures;
                 }
                 case RecordTypeInts.XCLW:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "CellWaterHeightLocations");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CellWaterHeightLocations = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<P2Int16>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         .CastExtendedList<P2Int16>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.CellWaterHeightLocations;
                 }
                 case RecordTypeInts.WHGT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "WaterHeights");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WaterHeights = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Single>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         .CastExtendedList<Single>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.WaterHeights;
                 }
                 case RecordTypeInts.HNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.OFST:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OffsetData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.OffsetData = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.OffsetData;
                 }
                 case RecordTypeInts.CLSZ:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CellSizeData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CellSizeData = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.CellSizeData;
                 }
                 case RecordTypeInts.XXXX:

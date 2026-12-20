@@ -1289,10 +1289,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(DialogueTargetActoritem);
             }
-            hash.Add(item.DialogueList);
+            foreach (var subItem in item.DialogueList)
+            {
+                hash.Add(subItem);
+            }
             if (item.ATTR is {} ATTRItem)
             {
-                hash.Add(ATTRItem);
+                hash.AddBytes(ATTRItem);
             }
             hash.Add(item.ACBS);
             hash.Add(item.JAIL);
@@ -1688,21 +1691,27 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.WED0:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WED0");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.WED0 = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlayerDialogueSceneAction_FieldIndex.WED0;
                 }
                 case RecordTypeInts.HNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
                     item.HNAM = Mutagen.Bethesda.Starfield.HeadTracking.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlayerDialogueSceneAction_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.DTGT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DialogueTargetActor");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DialogueTargetActor = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlayerDialogueSceneAction_FieldIndex.DialogueTargetActor;
                 }
                 case RecordTypeInts.ESCE:
@@ -1713,28 +1722,36 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.PAPN:
                 case RecordTypeInts.ESCS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DialogueList");
                     item.DialogueList.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PlayerDialogueSceneActionItem>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: PlayerDialogueSceneActionItem_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: PlayerDialogueSceneActionItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlayerDialogueSceneAction_FieldIndex.DialogueList;
                 }
                 case RecordTypeInts.ATTR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ATTR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ATTR = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlayerDialogueSceneAction_FieldIndex.ATTR;
                 }
                 case RecordTypeInts.ACBS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ACBS");
                     item.ACBS = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlayerDialogueSceneAction_FieldIndex.ACBS;
                 }
                 case RecordTypeInts.JAIL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JAIL");
                     item.JAIL = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlayerDialogueSceneAction_FieldIndex.JAIL;
                 }
                 default:

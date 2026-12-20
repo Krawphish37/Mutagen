@@ -283,6 +283,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -330,6 +332,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -2033,48 +2037,50 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        HdrEyeAdaptSpeed = 7,
-        HdrBlurRadius = 8,
-        HdrBlurPasses = 9,
-        HdrEmissiveMult = 10,
-        HdrTargetLum = 11,
-        HdrUpperLumClamp = 12,
-        HdrBrightScale = 13,
-        HdrBrightClamp = 14,
-        HdrLumRampNoTex = 15,
-        HdrLumRampMin = 16,
-        HdrLumRampMax = 17,
-        HdrSunlightDimmer = 18,
-        HdrGrassDimmer = 19,
-        HdrTreeDimmer = 20,
-        HdrSkinDimmer = 21,
-        BloomBlurRadius = 22,
-        BloomAlphaMultInterior = 23,
-        BloomAlphaMultExterior = 24,
-        GetHitBlurRadius = 25,
-        GetHitBlurDampingConstant = 26,
-        GetHitDampingConstant = 27,
-        NightEyeTintRed = 28,
-        NightEyeTintGreen = 29,
-        NightEyeTintBlue = 30,
-        NightEyeBrightness = 31,
-        CinematicSaturation = 32,
-        CinematicContrastAvgLumValue = 33,
-        CinematicContrastValue = 34,
-        CinematicBrightnessValue = 35,
-        CinematicTintRed = 36,
-        CinematicTintGreen = 37,
-        CinematicTintBlue = 38,
-        CinematicTintValue = 39,
-        Unknown = 40,
-        Unused1 = 41,
-        Unused2 = 42,
-        Unused3 = 43,
-        Flags = 44,
-        DNAMDataTypeState = 45,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        HdrEyeAdaptSpeed = 9,
+        HdrBlurRadius = 10,
+        HdrBlurPasses = 11,
+        HdrEmissiveMult = 12,
+        HdrTargetLum = 13,
+        HdrUpperLumClamp = 14,
+        HdrBrightScale = 15,
+        HdrBrightClamp = 16,
+        HdrLumRampNoTex = 17,
+        HdrLumRampMin = 18,
+        HdrLumRampMax = 19,
+        HdrSunlightDimmer = 20,
+        HdrGrassDimmer = 21,
+        HdrTreeDimmer = 22,
+        HdrSkinDimmer = 23,
+        BloomBlurRadius = 24,
+        BloomAlphaMultInterior = 25,
+        BloomAlphaMultExterior = 26,
+        GetHitBlurRadius = 27,
+        GetHitBlurDampingConstant = 28,
+        GetHitDampingConstant = 29,
+        NightEyeTintRed = 30,
+        NightEyeTintGreen = 31,
+        NightEyeTintBlue = 32,
+        NightEyeBrightness = 33,
+        CinematicSaturation = 34,
+        CinematicContrastAvgLumValue = 35,
+        CinematicContrastValue = 36,
+        CinematicBrightnessValue = 37,
+        CinematicTintRed = 38,
+        CinematicTintGreen = 39,
+        CinematicTintBlue = 40,
+        CinematicTintValue = 41,
+        Unknown = 42,
+        Unused1 = 43,
+        Unused2 = 44,
+        Unused3 = 45,
+        Flags = 46,
+        DNAMDataTypeState = 47,
     }
     #endregion
 
@@ -2087,7 +2093,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 39;
 
-        public const ushort FieldCount = 46;
+        public const ushort FieldCount = 48;
 
         public static readonly Type MaskType = typeof(ImageSpace.Mask<>);
 
@@ -2546,6 +2552,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (ImageSpace_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (ImageSpace_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ImageSpace_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ImageSpace_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (ImageSpace_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2568,6 +2578,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (ImageSpace_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (ImageSpace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ImageSpace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ImageSpace_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -3485,96 +3499,172 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrEyeAdaptSpeed");
                     item.HdrEyeAdaptSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrBlurRadius");
                     item.HdrBlurRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrBlurPasses");
                     item.HdrBlurPasses = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrEmissiveMult");
                     item.HdrEmissiveMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrTargetLum");
                     item.HdrTargetLum = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrUpperLumClamp");
                     item.HdrUpperLumClamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrBrightScale");
                     item.HdrBrightScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrBrightClamp");
                     item.HdrBrightClamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrLumRampNoTex");
                     item.HdrLumRampNoTex = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrLumRampMin");
                     item.HdrLumRampMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrLumRampMax");
                     item.HdrLumRampMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrSunlightDimmer");
                     item.HdrSunlightDimmer = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrGrassDimmer");
                     item.HdrGrassDimmer = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrTreeDimmer");
                     item.HdrTreeDimmer = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 14)) ValuePositionRecorder.Field(dataFrame, "HdrSkinDimmer");
                     if (frame.MetaData.FormVersion!.Value >= 14)
                     {
                         item.HdrSkinDimmer = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 14)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BloomBlurRadius");
                     item.BloomBlurRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BloomAlphaMultInterior");
                     item.BloomAlphaMultInterior = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BloomAlphaMultExterior");
                     item.BloomAlphaMultExterior = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "GetHitBlurRadius");
                     item.GetHitBlurRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "GetHitBlurDampingConstant");
                     item.GetHitBlurDampingConstant = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "GetHitDampingConstant");
                     item.GetHitDampingConstant = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NightEyeTintRed");
                     item.NightEyeTintRed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NightEyeTintGreen");
                     item.NightEyeTintGreen = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NightEyeTintBlue");
                     item.NightEyeTintBlue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NightEyeBrightness");
                     item.NightEyeBrightness = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CinematicSaturation");
                     item.CinematicSaturation = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CinematicContrastAvgLumValue");
                     item.CinematicContrastAvgLumValue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CinematicContrastValue");
                     item.CinematicContrastValue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CinematicBrightnessValue");
                     item.CinematicBrightnessValue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CinematicTintRed");
                     item.CinematicTintRed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CinematicTintGreen");
                     item.CinematicTintGreen = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CinematicTintBlue");
                     item.CinematicTintBlue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CinematicTintValue");
                     item.CinematicTintValue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= ImageSpace.DNAMDataType.Break0;
                         return (int)ImageSpace_FieldIndex.Unknown;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused1");
                     item.Unused1 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused2");
                     item.Unused2 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused3");
                     item.Unused3 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= ImageSpace.DNAMDataType.Break1;
                         return (int)ImageSpace_FieldIndex.Unused3;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<ImageSpace.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)ImageSpace_FieldIndex.Flags;
                 }
                 default:
@@ -3639,193 +3729,193 @@ namespace Mutagen.Bethesda.Fallout3
         public ImageSpace.DNAMDataType DNAMDataTypeState { get; private set; }
         #region HdrEyeAdaptSpeed
         private int _HdrEyeAdaptSpeedLocation => _DNAMLocation!.Value.Min;
-        private bool _HdrEyeAdaptSpeed_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrEyeAdaptSpeed_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrEyeAdaptSpeedLocation + 1 >= 4;
         public Single HdrEyeAdaptSpeed => _HdrEyeAdaptSpeed_IsSet ? _recordData.Slice(_HdrEyeAdaptSpeedLocation, 4).Float() : default(Single);
         #endregion
         #region HdrBlurRadius
         private int _HdrBlurRadiusLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _HdrBlurRadius_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrBlurRadius_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrBlurRadiusLocation + 1 >= 4;
         public Single HdrBlurRadius => _HdrBlurRadius_IsSet ? _recordData.Slice(_HdrBlurRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region HdrBlurPasses
         private int _HdrBlurPassesLocation => _DNAMLocation!.Value.Min + 0x8;
-        private bool _HdrBlurPasses_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrBlurPasses_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrBlurPassesLocation + 1 >= 4;
         public Single HdrBlurPasses => _HdrBlurPasses_IsSet ? _recordData.Slice(_HdrBlurPassesLocation, 4).Float() : default(Single);
         #endregion
         #region HdrEmissiveMult
         private int _HdrEmissiveMultLocation => _DNAMLocation!.Value.Min + 0xC;
-        private bool _HdrEmissiveMult_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrEmissiveMult_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrEmissiveMultLocation + 1 >= 4;
         public Single HdrEmissiveMult => _HdrEmissiveMult_IsSet ? _recordData.Slice(_HdrEmissiveMultLocation, 4).Float() : default(Single);
         #endregion
         #region HdrTargetLum
         private int _HdrTargetLumLocation => _DNAMLocation!.Value.Min + 0x10;
-        private bool _HdrTargetLum_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrTargetLum_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrTargetLumLocation + 1 >= 4;
         public Single HdrTargetLum => _HdrTargetLum_IsSet ? _recordData.Slice(_HdrTargetLumLocation, 4).Float() : default(Single);
         #endregion
         #region HdrUpperLumClamp
         private int _HdrUpperLumClampLocation => _DNAMLocation!.Value.Min + 0x14;
-        private bool _HdrUpperLumClamp_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrUpperLumClamp_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrUpperLumClampLocation + 1 >= 4;
         public Single HdrUpperLumClamp => _HdrUpperLumClamp_IsSet ? _recordData.Slice(_HdrUpperLumClampLocation, 4).Float() : default(Single);
         #endregion
         #region HdrBrightScale
         private int _HdrBrightScaleLocation => _DNAMLocation!.Value.Min + 0x18;
-        private bool _HdrBrightScale_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrBrightScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrBrightScaleLocation + 1 >= 4;
         public Single HdrBrightScale => _HdrBrightScale_IsSet ? _recordData.Slice(_HdrBrightScaleLocation, 4).Float() : default(Single);
         #endregion
         #region HdrBrightClamp
         private int _HdrBrightClampLocation => _DNAMLocation!.Value.Min + 0x1C;
-        private bool _HdrBrightClamp_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrBrightClamp_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrBrightClampLocation + 1 >= 4;
         public Single HdrBrightClamp => _HdrBrightClamp_IsSet ? _recordData.Slice(_HdrBrightClampLocation, 4).Float() : default(Single);
         #endregion
         #region HdrLumRampNoTex
         private int _HdrLumRampNoTexLocation => _DNAMLocation!.Value.Min + 0x20;
-        private bool _HdrLumRampNoTex_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrLumRampNoTex_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrLumRampNoTexLocation + 1 >= 4;
         public Single HdrLumRampNoTex => _HdrLumRampNoTex_IsSet ? _recordData.Slice(_HdrLumRampNoTexLocation, 4).Float() : default(Single);
         #endregion
         #region HdrLumRampMin
         private int _HdrLumRampMinLocation => _DNAMLocation!.Value.Min + 0x24;
-        private bool _HdrLumRampMin_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrLumRampMin_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrLumRampMinLocation + 1 >= 4;
         public Single HdrLumRampMin => _HdrLumRampMin_IsSet ? _recordData.Slice(_HdrLumRampMinLocation, 4).Float() : default(Single);
         #endregion
         #region HdrLumRampMax
         private int _HdrLumRampMaxLocation => _DNAMLocation!.Value.Min + 0x28;
-        private bool _HdrLumRampMax_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrLumRampMax_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrLumRampMaxLocation + 1 >= 4;
         public Single HdrLumRampMax => _HdrLumRampMax_IsSet ? _recordData.Slice(_HdrLumRampMaxLocation, 4).Float() : default(Single);
         #endregion
         #region HdrSunlightDimmer
         private int _HdrSunlightDimmerLocation => _DNAMLocation!.Value.Min + 0x2C;
-        private bool _HdrSunlightDimmer_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrSunlightDimmer_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrSunlightDimmerLocation + 1 >= 4;
         public Single HdrSunlightDimmer => _HdrSunlightDimmer_IsSet ? _recordData.Slice(_HdrSunlightDimmerLocation, 4).Float() : default(Single);
         #endregion
         #region HdrGrassDimmer
         private int _HdrGrassDimmerLocation => _DNAMLocation!.Value.Min + 0x30;
-        private bool _HdrGrassDimmer_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrGrassDimmer_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrGrassDimmerLocation + 1 >= 4;
         public Single HdrGrassDimmer => _HdrGrassDimmer_IsSet ? _recordData.Slice(_HdrGrassDimmerLocation, 4).Float() : default(Single);
         #endregion
         #region HdrTreeDimmer
         private int _HdrTreeDimmerLocation => _DNAMLocation!.Value.Min + 0x34;
-        private bool _HdrTreeDimmer_IsSet => _DNAMLocation.HasValue;
+        private bool _HdrTreeDimmer_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HdrTreeDimmerLocation + 1 >= 4;
         public Single HdrTreeDimmer => _HdrTreeDimmer_IsSet ? _recordData.Slice(_HdrTreeDimmerLocation, 4).Float() : default(Single);
         #endregion
         #region HdrSkinDimmer
         private int _HdrSkinDimmerLocation => _DNAMLocation!.Value.Min + 0x38;
-        private bool _HdrSkinDimmer_IsSet => _DNAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 14;
+        private bool _HdrSkinDimmer_IsSet => _DNAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 14 && _DNAMLocation!.Value.Max - _HdrSkinDimmerLocation + 1 >= 4;
         public Single HdrSkinDimmer => _HdrSkinDimmer_IsSet ? _recordData.Slice(_HdrSkinDimmerLocation, 4).Float() : default(Single);
         int HdrSkinDimmerVersioningOffset => _package.FormVersion!.FormVersion!.Value < 14 ? -4 : 0;
         #endregion
         #region BloomBlurRadius
         private int _BloomBlurRadiusLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x3C;
-        private bool _BloomBlurRadius_IsSet => _DNAMLocation.HasValue;
+        private bool _BloomBlurRadius_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _BloomBlurRadiusLocation + 1 >= 4;
         public Single BloomBlurRadius => _BloomBlurRadius_IsSet ? _recordData.Slice(_BloomBlurRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region BloomAlphaMultInterior
         private int _BloomAlphaMultInteriorLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x40;
-        private bool _BloomAlphaMultInterior_IsSet => _DNAMLocation.HasValue;
+        private bool _BloomAlphaMultInterior_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _BloomAlphaMultInteriorLocation + 1 >= 4;
         public Single BloomAlphaMultInterior => _BloomAlphaMultInterior_IsSet ? _recordData.Slice(_BloomAlphaMultInteriorLocation, 4).Float() : default(Single);
         #endregion
         #region BloomAlphaMultExterior
         private int _BloomAlphaMultExteriorLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x44;
-        private bool _BloomAlphaMultExterior_IsSet => _DNAMLocation.HasValue;
+        private bool _BloomAlphaMultExterior_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _BloomAlphaMultExteriorLocation + 1 >= 4;
         public Single BloomAlphaMultExterior => _BloomAlphaMultExterior_IsSet ? _recordData.Slice(_BloomAlphaMultExteriorLocation, 4).Float() : default(Single);
         #endregion
         #region GetHitBlurRadius
         private int _GetHitBlurRadiusLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x48;
-        private bool _GetHitBlurRadius_IsSet => _DNAMLocation.HasValue;
+        private bool _GetHitBlurRadius_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _GetHitBlurRadiusLocation + 1 >= 4;
         public Single GetHitBlurRadius => _GetHitBlurRadius_IsSet ? _recordData.Slice(_GetHitBlurRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region GetHitBlurDampingConstant
         private int _GetHitBlurDampingConstantLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x4C;
-        private bool _GetHitBlurDampingConstant_IsSet => _DNAMLocation.HasValue;
+        private bool _GetHitBlurDampingConstant_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _GetHitBlurDampingConstantLocation + 1 >= 4;
         public Single GetHitBlurDampingConstant => _GetHitBlurDampingConstant_IsSet ? _recordData.Slice(_GetHitBlurDampingConstantLocation, 4).Float() : default(Single);
         #endregion
         #region GetHitDampingConstant
         private int _GetHitDampingConstantLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x50;
-        private bool _GetHitDampingConstant_IsSet => _DNAMLocation.HasValue;
+        private bool _GetHitDampingConstant_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _GetHitDampingConstantLocation + 1 >= 4;
         public Single GetHitDampingConstant => _GetHitDampingConstant_IsSet ? _recordData.Slice(_GetHitDampingConstantLocation, 4).Float() : default(Single);
         #endregion
         #region NightEyeTintRed
         private int _NightEyeTintRedLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x54;
-        private bool _NightEyeTintRed_IsSet => _DNAMLocation.HasValue;
+        private bool _NightEyeTintRed_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NightEyeTintRedLocation + 1 >= 4;
         public Single NightEyeTintRed => _NightEyeTintRed_IsSet ? _recordData.Slice(_NightEyeTintRedLocation, 4).Float() : default(Single);
         #endregion
         #region NightEyeTintGreen
         private int _NightEyeTintGreenLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x58;
-        private bool _NightEyeTintGreen_IsSet => _DNAMLocation.HasValue;
+        private bool _NightEyeTintGreen_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NightEyeTintGreenLocation + 1 >= 4;
         public Single NightEyeTintGreen => _NightEyeTintGreen_IsSet ? _recordData.Slice(_NightEyeTintGreenLocation, 4).Float() : default(Single);
         #endregion
         #region NightEyeTintBlue
         private int _NightEyeTintBlueLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x5C;
-        private bool _NightEyeTintBlue_IsSet => _DNAMLocation.HasValue;
+        private bool _NightEyeTintBlue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NightEyeTintBlueLocation + 1 >= 4;
         public Single NightEyeTintBlue => _NightEyeTintBlue_IsSet ? _recordData.Slice(_NightEyeTintBlueLocation, 4).Float() : default(Single);
         #endregion
         #region NightEyeBrightness
         private int _NightEyeBrightnessLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x60;
-        private bool _NightEyeBrightness_IsSet => _DNAMLocation.HasValue;
+        private bool _NightEyeBrightness_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NightEyeBrightnessLocation + 1 >= 4;
         public Single NightEyeBrightness => _NightEyeBrightness_IsSet ? _recordData.Slice(_NightEyeBrightnessLocation, 4).Float() : default(Single);
         #endregion
         #region CinematicSaturation
         private int _CinematicSaturationLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x64;
-        private bool _CinematicSaturation_IsSet => _DNAMLocation.HasValue;
+        private bool _CinematicSaturation_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _CinematicSaturationLocation + 1 >= 4;
         public Single CinematicSaturation => _CinematicSaturation_IsSet ? _recordData.Slice(_CinematicSaturationLocation, 4).Float() : default(Single);
         #endregion
         #region CinematicContrastAvgLumValue
         private int _CinematicContrastAvgLumValueLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x68;
-        private bool _CinematicContrastAvgLumValue_IsSet => _DNAMLocation.HasValue;
+        private bool _CinematicContrastAvgLumValue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _CinematicContrastAvgLumValueLocation + 1 >= 4;
         public Single CinematicContrastAvgLumValue => _CinematicContrastAvgLumValue_IsSet ? _recordData.Slice(_CinematicContrastAvgLumValueLocation, 4).Float() : default(Single);
         #endregion
         #region CinematicContrastValue
         private int _CinematicContrastValueLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x6C;
-        private bool _CinematicContrastValue_IsSet => _DNAMLocation.HasValue;
+        private bool _CinematicContrastValue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _CinematicContrastValueLocation + 1 >= 4;
         public Single CinematicContrastValue => _CinematicContrastValue_IsSet ? _recordData.Slice(_CinematicContrastValueLocation, 4).Float() : default(Single);
         #endregion
         #region CinematicBrightnessValue
         private int _CinematicBrightnessValueLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x70;
-        private bool _CinematicBrightnessValue_IsSet => _DNAMLocation.HasValue;
+        private bool _CinematicBrightnessValue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _CinematicBrightnessValueLocation + 1 >= 4;
         public Single CinematicBrightnessValue => _CinematicBrightnessValue_IsSet ? _recordData.Slice(_CinematicBrightnessValueLocation, 4).Float() : default(Single);
         #endregion
         #region CinematicTintRed
         private int _CinematicTintRedLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x74;
-        private bool _CinematicTintRed_IsSet => _DNAMLocation.HasValue;
+        private bool _CinematicTintRed_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _CinematicTintRedLocation + 1 >= 4;
         public Single CinematicTintRed => _CinematicTintRed_IsSet ? _recordData.Slice(_CinematicTintRedLocation, 4).Float() : default(Single);
         #endregion
         #region CinematicTintGreen
         private int _CinematicTintGreenLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x78;
-        private bool _CinematicTintGreen_IsSet => _DNAMLocation.HasValue;
+        private bool _CinematicTintGreen_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _CinematicTintGreenLocation + 1 >= 4;
         public Single CinematicTintGreen => _CinematicTintGreen_IsSet ? _recordData.Slice(_CinematicTintGreenLocation, 4).Float() : default(Single);
         #endregion
         #region CinematicTintBlue
         private int _CinematicTintBlueLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x7C;
-        private bool _CinematicTintBlue_IsSet => _DNAMLocation.HasValue;
+        private bool _CinematicTintBlue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _CinematicTintBlueLocation + 1 >= 4;
         public Single CinematicTintBlue => _CinematicTintBlue_IsSet ? _recordData.Slice(_CinematicTintBlueLocation, 4).Float() : default(Single);
         #endregion
         #region CinematicTintValue
         private int _CinematicTintValueLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x80;
-        private bool _CinematicTintValue_IsSet => _DNAMLocation.HasValue;
+        private bool _CinematicTintValue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _CinematicTintValueLocation + 1 >= 4;
         public Single CinematicTintValue => _CinematicTintValue_IsSet ? _recordData.Slice(_CinematicTintValueLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown
         private int _UnknownLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x84;
-        private bool _Unknown_IsSet => _DNAMLocation.HasValue;
+        private bool _Unknown_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _UnknownLocation + 1 >= 4;
         public Int32 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownLocation, 4)) : default(Int32);
         #endregion
         #region Unused1
         private int _Unused1Location => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x88;
-        private bool _Unused1_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break0);
+        private bool _Unused1_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _Unused1Location + 1 >= 4;
         public UInt32 Unused1 => _Unused1_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unused1Location, 4)) : default(UInt32);
         #endregion
         #region Unused2
         private int _Unused2Location => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x8C;
-        private bool _Unused2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break0);
+        private bool _Unused2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _Unused2Location + 1 >= 4;
         public UInt32 Unused2 => _Unused2_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unused2Location, 4)) : default(UInt32);
         #endregion
         #region Unused3
         private int _Unused3Location => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x90;
-        private bool _Unused3_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break0);
+        private bool _Unused3_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _Unused3Location + 1 >= 4;
         public UInt32 Unused3 => _Unused3_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unused3Location, 4)) : default(UInt32);
         #endregion
         #region Flags
         private int _FlagsLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x94;
-        private bool _Flags_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break1);
+        private bool _Flags_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break1) && _DNAMLocation!.Value.Max - _FlagsLocation + 1 >= 4;
         public ImageSpace.Flag Flags => _Flags_IsSet ? (ImageSpace.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(ImageSpace.Flag);
         #endregion
         partial void CustomFactoryEnd(

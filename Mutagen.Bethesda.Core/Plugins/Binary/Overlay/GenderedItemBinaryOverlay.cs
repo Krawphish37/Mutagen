@@ -8,8 +8,9 @@ using Noggog.StructuredStrings;
 
 namespace Mutagen.Bethesda.Plugins.Binary.Overlay;
 
-internal sealed class GenderedItemBinaryOverlay<T> : PluginBinaryOverlay, IGenderedItemGetter<T>
+internal sealed class GenderedItemBinaryOverlay<T> : IGenderedItemGetter<T>, IGenderedItemEquality
 {
+    private readonly BinaryOverlayFactoryPackage _package;
     private readonly ReadOnlyMemorySlice<byte>? _maleData;
     private readonly ReadOnlyMemorySlice<byte>? _femaleData;
     private readonly T _maleFallback;
@@ -29,8 +30,8 @@ internal sealed class GenderedItemBinaryOverlay<T> : PluginBinaryOverlay, IGende
         Func<ReadOnlyMemorySlice<byte>, BinaryOverlayFactoryPackage, T> creator,
         T fallback,
         IGenderedItemGetter<T>? existing)
-        : base(new MemoryPair(bytes, bytes), package)
     {
+        _package = package;
         _creator = creator;
         var prior = existing as GenderedItemBinaryOverlay<T>;
         if (male.HasValue)
@@ -71,6 +72,13 @@ internal sealed class GenderedItemBinaryOverlay<T> : PluginBinaryOverlay, IGende
 
     public void Print(StructuredStringBuilder fg, string? name) => GenderedItem.Print(this, fg, name);
 
+    object? IGenderedItemEquality.MaleItem => Male;
+    object? IGenderedItemEquality.FemaleItem => Female;
+
+    public override bool Equals(object? obj) => GenderedItem.ItemsEqual(Male, Female, obj);
+
+    public override int GetHashCode() => GenderedItem.ItemsHash(Male, Female);
+
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
 
@@ -84,11 +92,20 @@ internal static class GenderedItemBinaryOverlay
         IGenderedItemGetter<T?>? existing,
         RecordTypeConverter? maleRecordConverter = null,
         bool shortCircuit = true,
-        bool parseNonConvertedItems = false)
+        bool parseNonConvertedItems = false,
+        Func<T, MutagenFrame, TypedParseParams, T>? merge = null)
         where T : class
     {
         var initialPos = stream.Position;
         T? maleObj = existing?.Male, femaleObj = existing?.Female;
+        var maleParams = new TypedParseParams(
+            lengthOverride: null,
+            recordTypeConverter: maleRecordConverter,
+            doNotShortCircuit: !shortCircuit);
+        var femaleParams = new TypedParseParams(
+            lengthOverride: null,
+            recordTypeConverter: femaleRecordConverter,
+            doNotShortCircuit: !shortCircuit);
         for (int i = 0; i < 2; i++)
         {
             if (stream.Complete) break;
@@ -96,33 +113,22 @@ internal static class GenderedItemBinaryOverlay
             var recType = subHeader.RecordType;
             if (maleRecordConverter != null && maleRecordConverter.ToConversions.TryGetValue(recType, out var _))
             {
-                maleObj = creator(stream, package, new TypedParseParams(
-                    lengthOverride: null,
-                    recordTypeConverter: maleRecordConverter,
-                    doNotShortCircuit: !shortCircuit));
+                maleObj = ParseHalf(stream, package, creator, merge, maleObj, maleParams);
             }
             else if (femaleRecordConverter.ToConversions.TryGetValue(recType, out var _))
             {
-                femaleObj = creator(stream, package, new TypedParseParams(
-                    lengthOverride: null,
-                    recordTypeConverter: femaleRecordConverter,
-                    doNotShortCircuit: !shortCircuit));
+                femaleObj = ParseHalf(stream, package, creator, merge, femaleObj, femaleParams);
             }
             else if (maleRecordConverter == null && i == 0)
             {
-                maleObj = creator(stream, package, new TypedParseParams(
-                    lengthOverride: null,
-                    recordTypeConverter: maleRecordConverter,
-                    doNotShortCircuit: !shortCircuit));
+                maleObj = ParseHalf(stream, package, creator, merge, maleObj, maleParams);
             }
             else if (parseNonConvertedItems && ((maleObj == null && i == 0) || femaleObj == null))
             {
+                // A subrecord that isn't either half's own goes to a half not read yet
                 var male = maleObj == null && i == 0;
                 var startPos = stream.Position;
-                var item = creator(stream, package, new TypedParseParams(
-                    lengthOverride: null,
-                    recordTypeConverter: male ? maleRecordConverter : femaleRecordConverter,
-                    doNotShortCircuit: !shortCircuit));
+                var item = creator(stream, package, male ? maleParams : femaleParams);
                 if (stream.Position == startPos) break;
                 if (male)
                 {
@@ -131,6 +137,18 @@ internal static class GenderedItemBinaryOverlay
                 else
                 {
                     femaleObj = item;
+                }
+            }
+            else if (parseNonConvertedItems && merge != null && maleObj != null && femaleObj != null)
+            {
+                // Both halves are held: add it to them in turn (DarkStar patches: MOD2 MOD4 ... STOP FLLD FLLD)
+                if (i == 0)
+                {
+                    maleObj = ParseHalf(stream, package, creator, merge, maleObj, maleParams);
+                }
+                else
+                {
+                    femaleObj = ParseHalf(stream, package, creator, merge, femaleObj, femaleParams);
                 }
             }
             else
@@ -146,6 +164,28 @@ internal static class GenderedItemBinaryOverlay
         }
 
         return new GenderedItem<T?>(maleObj, femaleObj);
+    }
+
+    private static T? ParseHalf<T>(
+        OverlayStream stream,
+        BinaryOverlayFactoryPackage package,
+        Func<OverlayStream, BinaryOverlayFactoryPackage, TypedParseParams, T> creator,
+        Func<T, MutagenFrame, TypedParseParams, T>? merge,
+        T? held,
+        TypedParseParams translationParams)
+        where T : class
+    {
+        var startPos = stream.Position;
+        var item = creator(stream, package, translationParams);
+        if (stream.Position == startPos) return held;
+        if (held == null || merge == null) return item;
+
+        // The half was already read, so add these subrecords to it rather than replacing it
+        stream.Position = startPos;
+        var frame = new MutagenFrame(new MutagenMemoryReadStream(stream.RemainingMemory, package.MetaData));
+        var merged = merge(held, frame, translationParams);
+        stream.Position += checked((int)frame.Position);
+        return merged;
     }
 
     internal static GenderedItemBinaryOverlay<T> FactorySkipMarkers<T>(

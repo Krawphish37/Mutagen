@@ -902,7 +902,10 @@ namespace Mutagen.Bethesda.Skyrim
         public virtual int GetHashCode(IScriptBoolListPropertyGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Data);
+            foreach (var subItem in item.Data)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1157,11 +1160,13 @@ namespace Mutagen.Bethesda.Skyrim
             ScriptPropertyBinaryCreateTranslation.FillBinaryStructs(
                 item: item,
                 frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Data");
             item.Data.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Boolean>.Instance.Parse(
-                    amount: checked((int)frame.ReadUInt32()),
+                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                     reader: frame,
                     transl: BooleanBinaryTranslation<MutagenFrame>.Instance.Parse));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

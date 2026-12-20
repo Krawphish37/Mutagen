@@ -423,7 +423,7 @@ namespace Mutagen.Bethesda.Fallout4
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Number, null));
-                ret.Add((Title != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystal(Title, DefaultOn));
                 ret.Add((Insignia, null));
             }
 
@@ -813,7 +813,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.Insignia?.Relink(mapping);
+                obj.Insignia = obj.Insignia?.RelinkToNew(mapping);
             }
         }
         
@@ -1012,15 +1012,23 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Number = rhs.Number;
             }
-            if (rhs.Title is not {} rhsTitleitem)
+            if ((copyMask?.GetShouldTranslate((int)Rank_FieldIndex.Title) ?? true))
             {
-                item.Title = null;
-            }
-            else
-            {
-                item.Title = new GenderedItem<TranslatedString?>(
-                    male: rhsTitleitem.Male?.DeepCopy(),
-                    female: rhsTitleitem.Female?.DeepCopy());
+                var TitleCrystal = copyMask?.GetSubCrystal((int)Rank_FieldIndex.Title);
+                if (rhs.Title is not {} rhsTitleitem)
+                {
+                    item.Title = null;
+                }
+                else
+                {
+                    item.Title = new GenderedItem<TranslatedString?>(
+                        male: (TitleCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsTitleitem.Male?.DeepCopy()
+                            : item.Title?.Male,
+                        female: (TitleCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsTitleitem.Female?.DeepCopy()
+                            : item.Title?.Female);
+                }
             }
             item.Insignia = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Insignia, rhs.Insignia);
             DeepCopyInCustom(
@@ -1213,14 +1221,17 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.RNAM:
                 {
                     if (lastParsed.ShortCircuit((int)Rank_FieldIndex.Number, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Number");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Number = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Rank_FieldIndex.Number;
                 }
                 case RecordTypeInts.MNAM:
                 case RecordTypeInts.FNAM:
                 {
                     if (lastParsed.ShortCircuit((int)Rank_FieldIndex.Title, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Title");
                     item.Title = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<TranslatedString>(
                         frame: frame,
                         maleMarker: RecordTypes.MNAM,
@@ -1237,13 +1248,16 @@ namespace Mutagen.Bethesda.Fallout4
                                 source: StringsSource.Normal);
                         },
                         existing: item.Title);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Rank_FieldIndex.Title;
                 }
                 case RecordTypeInts.INAM:
                 {
                     if (lastParsed.ShortCircuit((int)Rank_FieldIndex.Insignia, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Insignia");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Insignia = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Rank_FieldIndex.Insignia;
                 }
                 default:

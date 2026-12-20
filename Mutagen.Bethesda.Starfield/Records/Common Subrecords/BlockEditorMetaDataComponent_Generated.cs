@@ -1327,12 +1327,15 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.UnknownByte);
             hash.Add(item.UnknownString2);
             hash.Add(item.UnknownString3);
-            hash.Add(item.UnknownInts);
+            foreach (var subItem in item.UnknownInts)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.UnknownInt1);
             hash.Add(item.UnknownInt2);
             hash.Add(item.UnknownInt3);
             hash.Add(item.UnknownInt4);
-            hash.Add(item.UnknownEnding);
+            hash.AddBytes(item.UnknownEnding);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1668,34 +1671,54 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownString1");
                     item.UnknownString1 = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
                         stringBinaryType: StringBinaryType.PrependLength,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownByte");
                     item.UnknownByte = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownString2");
                     item.UnknownString2 = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
                         stringBinaryType: StringBinaryType.PrependLength,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownString3");
                     item.UnknownString3 = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
                         stringBinaryType: StringBinaryType.PrependLength,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(dataFrame, "UnknownInts");
                     item.UnknownInts.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int32>.Instance.Parse(
-                            amount: checked((int)frame.ReadUInt32()),
+                            amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                             reader: frame,
                             transl: Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownInt1");
                     item.UnknownInt1 = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownInt2");
                     item.UnknownInt2 = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownInt3");
                     item.UnknownInt3 = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownInt4");
                     item.UnknownInt4 = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownEnding");
                     item.UnknownEnding = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)BlockEditorMetaDataComponent_FieldIndex.UnknownEnding;
                 }
                 default:
@@ -1763,7 +1786,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region UnknownByte
         private int _UnknownByteLocation => UnknownString1EndingPos;
-        private bool _UnknownByte_IsSet => _DAT2Location.HasValue;
+        private bool _UnknownByte_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownByteLocation + 1 >= 1;
         public Byte UnknownByte => _UnknownByte_IsSet ? _recordData.Span[_UnknownByteLocation] : default(Byte);
         #endregion
         #region UnknownString2
@@ -1779,27 +1802,27 @@ namespace Mutagen.Bethesda.Starfield
         protected int UnknownString3EndingPos;
         #endregion
         #region UnknownInts
-        public IReadOnlyList<Int32> UnknownInts => BinaryOverlayList.FactoryByCountLength<Int32>(_recordData.Slice(UnknownString3EndingPos), _package, 4, countLength: 4, (s, p) => BinaryPrimitives.ReadInt32LittleEndian(s));
+        public IReadOnlyList<Int32> UnknownInts => _DAT2Location.HasValue ? BinaryOverlayList.FactoryByCountLength<Int32>(_recordData.Slice(UnknownString3EndingPos), _package, 4, countLength: 4, (s, p) => BinaryPrimitives.ReadInt32LittleEndian(s)) : Array.Empty<Int32>();
         protected int UnknownIntsEndingPos;
         #endregion
         #region UnknownInt1
         private int _UnknownInt1Location => UnknownIntsEndingPos;
-        private bool _UnknownInt1_IsSet => _DAT2Location.HasValue;
+        private bool _UnknownInt1_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt1Location + 1 >= 4;
         public Int32 UnknownInt1 => _UnknownInt1_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt1Location, 4)) : default(Int32);
         #endregion
         #region UnknownInt2
         private int _UnknownInt2Location => UnknownIntsEndingPos + 0x4;
-        private bool _UnknownInt2_IsSet => _DAT2Location.HasValue;
+        private bool _UnknownInt2_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt2Location + 1 >= 4;
         public Int32 UnknownInt2 => _UnknownInt2_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt2Location, 4)) : default(Int32);
         #endregion
         #region UnknownInt3
         private int _UnknownInt3Location => UnknownIntsEndingPos + 0x8;
-        private bool _UnknownInt3_IsSet => _DAT2Location.HasValue;
+        private bool _UnknownInt3_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt3Location + 1 >= 4;
         public Int32 UnknownInt3 => _UnknownInt3_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt3Location, 4)) : default(Int32);
         #endregion
         #region UnknownInt4
         private int _UnknownInt4Location => UnknownIntsEndingPos + 0xC;
-        private bool _UnknownInt4_IsSet => _DAT2Location.HasValue;
+        private bool _UnknownInt4_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt4Location + 1 >= 4;
         public Int32 UnknownInt4 => _UnknownInt4_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt4Location, 4)) : default(Int32);
         #endregion
         #region UnknownEnding
@@ -1845,10 +1868,13 @@ namespace Mutagen.Bethesda.Starfield
                 offset: offset,
                 translationParams: translationParams,
                 fill: ret.FillRecordType);
-            ret.UnknownString1EndingPos = ret._DAT2Location!.Value.Min + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret._DAT2Location!.Value.Min)) + 4;
-            ret.UnknownString2EndingPos = ret.UnknownString1EndingPos + 0x1 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString1EndingPos + 0x1)) + 4;
-            ret.UnknownString3EndingPos = ret.UnknownString2EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString2EndingPos)) + 4;
-            ret.UnknownIntsEndingPos = ret.UnknownString3EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString3EndingPos)) * 4 + 4;
+            if (ret._DAT2Location.HasValue)
+            {
+                ret.UnknownString1EndingPos = ret._DAT2Location!.Value.Min + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret._DAT2Location!.Value.Min)) + 4;
+                ret.UnknownString2EndingPos = ret.UnknownString1EndingPos + 0x1 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString1EndingPos + 0x1)) + 4;
+                ret.UnknownString3EndingPos = ret.UnknownString2EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString2EndingPos)) + 4;
+                ret.UnknownIntsEndingPos = ret.UnknownString3EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString3EndingPos)) * 4 + 4;
+            }
             return ret;
         }
 

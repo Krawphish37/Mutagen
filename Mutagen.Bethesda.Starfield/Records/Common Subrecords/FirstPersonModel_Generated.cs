@@ -855,7 +855,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.File?.Relink(mapping);
+                obj.File = obj.File?.RelinkToNew(mapping);
             }
         }
         
@@ -1258,29 +1258,37 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MOD4:
                 {
                     if (lastParsed.ShortCircuit((int)FirstPersonModel_FieldIndex.File, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "File");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.File = AssetLinkBinaryTranslation.Instance.Parse<StarfieldModelAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)FirstPersonModel_FieldIndex.File;
                 }
                 case RecordTypeInts.FLLD:
                 {
                     if (lastParsed.ShortCircuit((int)FirstPersonModel_FieldIndex.LightLayer, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightLayer");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LightLayer = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)FirstPersonModel_FieldIndex.LightLayer;
                 }
                 case RecordTypeInts.MO4S:
                 {
                     if (lastParsed.ShortCircuit((int)FirstPersonModel_FieldIndex.MaterialSwap, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaterialSwap");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MaterialSwap.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)FirstPersonModel_FieldIndex.MaterialSwap;
                 }
                 case RecordTypeInts.MO4C:
                 {
                     if (lastParsed.ShortCircuit((int)FirstPersonModel_FieldIndex.ColorRemappingIndex, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ColorRemappingIndex");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ColorRemappingIndex = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)FirstPersonModel_FieldIndex.ColorRemappingIndex;
                 }
                 default:

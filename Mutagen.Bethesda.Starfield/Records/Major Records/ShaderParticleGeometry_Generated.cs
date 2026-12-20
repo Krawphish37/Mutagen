@@ -211,6 +211,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -245,6 +247,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1584,35 +1588,37 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        GravityVelocity = 8,
-        Unknown1 = 9,
-        RotationVelocity = 10,
-        Unknown2 = 11,
-        ParticleSizeX = 12,
-        Unknown3 = 13,
-        ParticleSizeY = 14,
-        Unknown4 = 15,
-        CenterOffsetMin = 16,
-        Unknown5 = 17,
-        CenterOffsetMax = 18,
-        Unknown6 = 19,
-        InitialRotation = 20,
-        Unknown7 = 21,
-        NumSubtexturesX = 22,
-        Unknown8 = 23,
-        NumSubtexturesY = 24,
-        Unknown9 = 25,
-        Type = 26,
-        Unknown10 = 27,
-        BoxSize = 28,
-        Unknown11 = 29,
-        ParticleDensity = 30,
-        Unknown12 = 31,
-        ParticleTexture = 32,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        GravityVelocity = 10,
+        Unknown1 = 11,
+        RotationVelocity = 12,
+        Unknown2 = 13,
+        ParticleSizeX = 14,
+        Unknown3 = 15,
+        ParticleSizeY = 16,
+        Unknown4 = 17,
+        CenterOffsetMin = 18,
+        Unknown5 = 19,
+        CenterOffsetMax = 20,
+        Unknown6 = 21,
+        InitialRotation = 22,
+        Unknown7 = 23,
+        NumSubtexturesX = 24,
+        Unknown8 = 25,
+        NumSubtexturesY = 26,
+        Unknown9 = 27,
+        Type = 28,
+        Unknown10 = 29,
+        BoxSize = 30,
+        Unknown11 = 31,
+        ParticleDensity = 32,
+        Unknown12 = 33,
+        ParticleTexture = 34,
     }
     #endregion
 
@@ -1625,7 +1631,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 26;
 
-        public const ushort FieldCount = 33;
+        public const ushort FieldCount = 35;
 
         public static readonly Type MaskType = typeof(ShaderParticleGeometry.Mask<>);
 
@@ -2016,6 +2022,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ShaderParticleGeometry_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2038,6 +2048,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (ShaderParticleGeometry_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ShaderParticleGeometry_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2823,9 +2837,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.VirtualMachineAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ShaderParticleGeometry_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.DATA:
@@ -2833,64 +2849,114 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "GravityVelocity");
                     item.GravityVelocity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown1");
                     item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RotationVelocity");
                     item.RotationVelocity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
                     item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ParticleSizeX");
                     item.ParticleSizeX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
                     item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ParticleSizeY");
                     item.ParticleSizeY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown4");
                     item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CenterOffsetMin");
                     item.CenterOffsetMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown5");
                     item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CenterOffsetMax");
                     item.CenterOffsetMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown6");
                     item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InitialRotation");
                     item.InitialRotation = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown7");
                     item.Unknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NumSubtexturesX");
                     item.NumSubtexturesX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown8");
                     item.Unknown8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NumSubtexturesY");
                     item.NumSubtexturesY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown9");
                     item.Unknown9 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
                     item.Type = EnumBinaryTranslation<ShaderParticleGeometry.ShaderParticleType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown10");
                     item.Unknown10 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BoxSize");
                     item.BoxSize = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown11");
                     item.Unknown11 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ParticleDensity");
                     item.ParticleDensity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown12");
                     item.Unknown12 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)ShaderParticleGeometry_FieldIndex.Unknown12;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParticleTexture");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ParticleTexture = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ShaderParticleGeometry_FieldIndex.ParticleTexture;
                 }
                 case RecordTypeInts.XXXX:
@@ -2966,122 +3032,122 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _DATALocation;
         #region GravityVelocity
         private int _GravityVelocityLocation => _DATALocation!.Value.Min;
-        private bool _GravityVelocity_IsSet => _DATALocation.HasValue;
+        private bool _GravityVelocity_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _GravityVelocityLocation + 1 >= 4;
         public Single GravityVelocity => _GravityVelocity_IsSet ? _recordData.Slice(_GravityVelocityLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown1
         private int _Unknown1Location => _DATALocation!.Value.Min + 0x4;
-        private bool _Unknown1_IsSet => _DATALocation.HasValue;
+        private bool _Unknown1_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown1Location + 1 >= 4;
         public Single Unknown1 => _Unknown1_IsSet ? _recordData.Slice(_Unknown1Location, 4).Float() : default(Single);
         #endregion
         #region RotationVelocity
         private int _RotationVelocityLocation => _DATALocation!.Value.Min + 0x8;
-        private bool _RotationVelocity_IsSet => _DATALocation.HasValue;
+        private bool _RotationVelocity_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _RotationVelocityLocation + 1 >= 4;
         public Single RotationVelocity => _RotationVelocity_IsSet ? _recordData.Slice(_RotationVelocityLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown2
         private int _Unknown2Location => _DATALocation!.Value.Min + 0xC;
-        private bool _Unknown2_IsSet => _DATALocation.HasValue;
+        private bool _Unknown2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown2Location + 1 >= 4;
         public Single Unknown2 => _Unknown2_IsSet ? _recordData.Slice(_Unknown2Location, 4).Float() : default(Single);
         #endregion
         #region ParticleSizeX
         private int _ParticleSizeXLocation => _DATALocation!.Value.Min + 0x10;
-        private bool _ParticleSizeX_IsSet => _DATALocation.HasValue;
+        private bool _ParticleSizeX_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ParticleSizeXLocation + 1 >= 4;
         public Single ParticleSizeX => _ParticleSizeX_IsSet ? _recordData.Slice(_ParticleSizeXLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown3
         private int _Unknown3Location => _DATALocation!.Value.Min + 0x14;
-        private bool _Unknown3_IsSet => _DATALocation.HasValue;
+        private bool _Unknown3_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown3Location + 1 >= 4;
         public Single Unknown3 => _Unknown3_IsSet ? _recordData.Slice(_Unknown3Location, 4).Float() : default(Single);
         #endregion
         #region ParticleSizeY
         private int _ParticleSizeYLocation => _DATALocation!.Value.Min + 0x18;
-        private bool _ParticleSizeY_IsSet => _DATALocation.HasValue;
+        private bool _ParticleSizeY_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ParticleSizeYLocation + 1 >= 4;
         public Single ParticleSizeY => _ParticleSizeY_IsSet ? _recordData.Slice(_ParticleSizeYLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown4
         private int _Unknown4Location => _DATALocation!.Value.Min + 0x1C;
-        private bool _Unknown4_IsSet => _DATALocation.HasValue;
+        private bool _Unknown4_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown4Location + 1 >= 4;
         public Single Unknown4 => _Unknown4_IsSet ? _recordData.Slice(_Unknown4Location, 4).Float() : default(Single);
         #endregion
         #region CenterOffsetMin
         private int _CenterOffsetMinLocation => _DATALocation!.Value.Min + 0x20;
-        private bool _CenterOffsetMin_IsSet => _DATALocation.HasValue;
+        private bool _CenterOffsetMin_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CenterOffsetMinLocation + 1 >= 4;
         public Single CenterOffsetMin => _CenterOffsetMin_IsSet ? _recordData.Slice(_CenterOffsetMinLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown5
         private int _Unknown5Location => _DATALocation!.Value.Min + 0x24;
-        private bool _Unknown5_IsSet => _DATALocation.HasValue;
+        private bool _Unknown5_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown5Location + 1 >= 4;
         public Single Unknown5 => _Unknown5_IsSet ? _recordData.Slice(_Unknown5Location, 4).Float() : default(Single);
         #endregion
         #region CenterOffsetMax
         private int _CenterOffsetMaxLocation => _DATALocation!.Value.Min + 0x28;
-        private bool _CenterOffsetMax_IsSet => _DATALocation.HasValue;
+        private bool _CenterOffsetMax_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CenterOffsetMaxLocation + 1 >= 4;
         public Single CenterOffsetMax => _CenterOffsetMax_IsSet ? _recordData.Slice(_CenterOffsetMaxLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown6
         private int _Unknown6Location => _DATALocation!.Value.Min + 0x2C;
-        private bool _Unknown6_IsSet => _DATALocation.HasValue;
+        private bool _Unknown6_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown6Location + 1 >= 4;
         public Single Unknown6 => _Unknown6_IsSet ? _recordData.Slice(_Unknown6Location, 4).Float() : default(Single);
         #endregion
         #region InitialRotation
         private int _InitialRotationLocation => _DATALocation!.Value.Min + 0x30;
-        private bool _InitialRotation_IsSet => _DATALocation.HasValue;
+        private bool _InitialRotation_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _InitialRotationLocation + 1 >= 4;
         public Single InitialRotation => _InitialRotation_IsSet ? _recordData.Slice(_InitialRotationLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown7
         private int _Unknown7Location => _DATALocation!.Value.Min + 0x34;
-        private bool _Unknown7_IsSet => _DATALocation.HasValue;
+        private bool _Unknown7_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown7Location + 1 >= 4;
         public Single Unknown7 => _Unknown7_IsSet ? _recordData.Slice(_Unknown7Location, 4).Float() : default(Single);
         #endregion
         #region NumSubtexturesX
         private int _NumSubtexturesXLocation => _DATALocation!.Value.Min + 0x38;
-        private bool _NumSubtexturesX_IsSet => _DATALocation.HasValue;
+        private bool _NumSubtexturesX_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _NumSubtexturesXLocation + 1 >= 4;
         public Single NumSubtexturesX => _NumSubtexturesX_IsSet ? _recordData.Slice(_NumSubtexturesXLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown8
         private int _Unknown8Location => _DATALocation!.Value.Min + 0x3C;
-        private bool _Unknown8_IsSet => _DATALocation.HasValue;
+        private bool _Unknown8_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown8Location + 1 >= 4;
         public Single Unknown8 => _Unknown8_IsSet ? _recordData.Slice(_Unknown8Location, 4).Float() : default(Single);
         #endregion
         #region NumSubtexturesY
         private int _NumSubtexturesYLocation => _DATALocation!.Value.Min + 0x40;
-        private bool _NumSubtexturesY_IsSet => _DATALocation.HasValue;
+        private bool _NumSubtexturesY_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _NumSubtexturesYLocation + 1 >= 4;
         public Single NumSubtexturesY => _NumSubtexturesY_IsSet ? _recordData.Slice(_NumSubtexturesYLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown9
         private int _Unknown9Location => _DATALocation!.Value.Min + 0x44;
-        private bool _Unknown9_IsSet => _DATALocation.HasValue;
+        private bool _Unknown9_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown9Location + 1 >= 4;
         public Single Unknown9 => _Unknown9_IsSet ? _recordData.Slice(_Unknown9Location, 4).Float() : default(Single);
         #endregion
         #region Type
         private int _TypeLocation => _DATALocation!.Value.Min + 0x48;
-        private bool _Type_IsSet => _DATALocation.HasValue;
+        private bool _Type_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TypeLocation + 1 >= 4;
         public ShaderParticleGeometry.ShaderParticleType Type => _Type_IsSet ? (ShaderParticleGeometry.ShaderParticleType)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x4)) : default(ShaderParticleGeometry.ShaderParticleType);
         #endregion
         #region Unknown10
         private int _Unknown10Location => _DATALocation!.Value.Min + 0x4C;
-        private bool _Unknown10_IsSet => _DATALocation.HasValue;
+        private bool _Unknown10_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown10Location + 1 >= 4;
         public Single Unknown10 => _Unknown10_IsSet ? _recordData.Slice(_Unknown10Location, 4).Float() : default(Single);
         #endregion
         #region BoxSize
         private int _BoxSizeLocation => _DATALocation!.Value.Min + 0x50;
-        private bool _BoxSize_IsSet => _DATALocation.HasValue;
+        private bool _BoxSize_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _BoxSizeLocation + 1 >= 4;
         public UInt32 BoxSize => _BoxSize_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_BoxSizeLocation, 4)) : default(UInt32);
         #endregion
         #region Unknown11
         private int _Unknown11Location => _DATALocation!.Value.Min + 0x54;
-        private bool _Unknown11_IsSet => _DATALocation.HasValue;
+        private bool _Unknown11_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown11Location + 1 >= 4;
         public Single Unknown11 => _Unknown11_IsSet ? _recordData.Slice(_Unknown11Location, 4).Float() : default(Single);
         #endregion
         #region ParticleDensity
         private int _ParticleDensityLocation => _DATALocation!.Value.Min + 0x58;
-        private bool _ParticleDensity_IsSet => _DATALocation.HasValue;
+        private bool _ParticleDensity_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ParticleDensityLocation + 1 >= 4;
         public Single ParticleDensity => _ParticleDensity_IsSet ? _recordData.Slice(_ParticleDensityLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown12
         private int _Unknown12Location => _DATALocation!.Value.Min + 0x5C;
-        private bool _Unknown12_IsSet => _DATALocation.HasValue;
+        private bool _Unknown12_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown12Location + 1 >= 4;
         public Single Unknown12 => _Unknown12_IsSet ? _recordData.Slice(_Unknown12Location, 4).Float() : default(Single);
         #endregion
         #region ParticleTexture

@@ -889,7 +889,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPERSItemsGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Items);
+            foreach (var subItem in item.Items)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1116,10 +1119,12 @@ namespace Mutagen.Bethesda.Starfield
             IPERSItems item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
             item.Items.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PERSItem>.Instance.Parse(
                     reader: frame,
                     transl: PERSItem.TryCreateFromBinary));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

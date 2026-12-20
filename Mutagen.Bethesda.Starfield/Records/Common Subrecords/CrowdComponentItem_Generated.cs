@@ -1152,8 +1152,20 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ICrowdComponentItemGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Properties);
-            hash.Add(item.Conditions);
+            if (item.Properties is {} Propertiesitem)
+            {
+                foreach (var subItem in Propertiesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.Conditions is {} Conditionsitem)
+            {
+                foreach (var subItem in Conditionsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.STRV is {} STRVitem)
             {
                 hash.Add(STRVitem);
@@ -1482,18 +1494,21 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.PRPS:
                 {
                     if (lastParsed.ShortCircuit((int)CrowdComponentItem_FieldIndex.Properties, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Properties");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Properties = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectProperty>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: ObjectProperty.TryCreateFromBinary)
                         .CastExtendedList<ObjectProperty>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CrowdComponentItem_FieldIndex.Properties;
                 }
                 case RecordTypeInts.CTDA:
                 case RecordTypeInts.CITC:
                 {
                     if (lastParsed.ShortCircuit((int)CrowdComponentItem_FieldIndex.Conditions, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.ParsePerItem(
                             reader: frame,
@@ -1503,23 +1518,28 @@ namespace Mutagen.Bethesda.Starfield
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary)
                         .CastExtendedList<Condition>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CrowdComponentItem_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.STRV:
                 {
                     if (lastParsed.ShortCircuit((int)CrowdComponentItem_FieldIndex.STRV, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "STRV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.STRV = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CrowdComponentItem_FieldIndex.STRV;
                 }
                 case RecordTypeInts.FLTV:
                 {
                     if (lastParsed.ShortCircuit((int)CrowdComponentItem_FieldIndex.FLTV, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLTV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FLTV = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CrowdComponentItem_FieldIndex.FLTV;
                 }
                 default:

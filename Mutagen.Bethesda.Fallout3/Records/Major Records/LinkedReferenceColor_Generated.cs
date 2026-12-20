@@ -854,8 +854,8 @@ namespace Mutagen.Bethesda.Fallout3
         public virtual int GetHashCode(ILinkedReferenceColorGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.LinkStartColor);
-            hash.Add(item.LinkEndColor);
+            hash.Add(item.LinkStartColor.ToArgb());
+            hash.Add(item.LinkEndColor.ToArgb());
             return hash.ToHashCode();
         }
         
@@ -1066,8 +1066,12 @@ namespace Mutagen.Bethesda.Fallout3
             ILinkedReferenceColor item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LinkStartColor");
             item.LinkStartColor = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LinkEndColor");
             item.LinkEndColor = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

@@ -962,6 +962,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -1055,6 +1057,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -5097,94 +5101,96 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        XALG = 8,
-        Components = 9,
-        Base = 10,
-        XMSP = 11,
-        XPWR = 12,
-        XLTW = 13,
-        XTRV = 14,
-        VolumeData = 15,
-        ShipArrival = 16,
-        LevelModifier = 17,
-        Action = 18,
-        Primitive = 19,
-        PlacedObjectXCZRXCZA = 20,
-        VolumeReflectionProbeOffsetIntensity = 21,
-        DebugText = 22,
-        Emittance = 23,
-        Radius = 24,
-        Lighting = 25,
-        LightBarndoorData = 26,
-        LightArea = 27,
-        CurrentZoneCell = 28,
-        Patrol = 29,
-        RagdollData = 30,
-        TeleportDestination = 31,
-        TeleportName = 32,
-        ReferenceGroup = 33,
-        LocationRefTypes = 34,
-        LayeredMaterialSwaps = 35,
-        XPCK = 36,
-        SourcePackIn = 37,
-        PersistentLocation = 38,
-        ProjectedDecal = 39,
-        ProjectedDecalReferences = 40,
-        ConstrainedDecal = 41,
-        IsIgnoredBySandbox = 42,
-        FactionRank = 43,
-        GoboAnimatedProperties = 44,
-        Collision = 45,
-        PowerLinks = 46,
-        Count = 47,
-        XFLG = 48,
-        LightFlicker = 49,
-        MapMarker = 50,
-        LightLayerData = 51,
-        LightStaticShadowMap = 52,
-        LightVolumetricData = 53,
-        LightRadiusFalloutExponent = 54,
-        Ownership = 55,
-        LightColors = 56,
-        GroupedPackIn = 57,
-        BlueprintPartOrigin = 58,
-        Layer = 59,
-        BOLV = 60,
-        XWCN = 61,
-        XWCU = 62,
-        Location = 63,
-        XTRI = 64,
-        LightRoundedness = 65,
-        LinkedReferences = 66,
-        IsLinkedRefTransient = 67,
-        XLIB = 68,
-        SnapLinks = 69,
-        EncounterZone = 70,
-        GeometryDirtinessScale = 71,
-        Lock = 72,
-        Properties = 73,
-        ExternalEmittance = 74,
-        HeadTrackingWeight = 75,
-        Spline = 76,
-        XNSE = 77,
-        AttachRef = 78,
-        RagdollBipedRotation = 79,
-        HealthPercent = 80,
-        TimeOfDay = 81,
-        EnableParent = 82,
-        Traversals = 83,
-        NumTraversalFluffBytes = 84,
-        NavigationDoorLink = 85,
-        IsActivationPoint = 86,
-        Scale = 87,
-        OpenByDefault = 88,
-        Position = 89,
-        Rotation = 90,
-        Comments = 91,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        XALG = 10,
+        Components = 11,
+        Base = 12,
+        XMSP = 13,
+        XPWR = 14,
+        XLTW = 15,
+        XTRV = 16,
+        VolumeData = 17,
+        ShipArrival = 18,
+        LevelModifier = 19,
+        Action = 20,
+        Primitive = 21,
+        PlacedObjectXCZRXCZA = 22,
+        VolumeReflectionProbeOffsetIntensity = 23,
+        DebugText = 24,
+        Emittance = 25,
+        Radius = 26,
+        Lighting = 27,
+        LightBarndoorData = 28,
+        LightArea = 29,
+        CurrentZoneCell = 30,
+        Patrol = 31,
+        RagdollData = 32,
+        TeleportDestination = 33,
+        TeleportName = 34,
+        ReferenceGroup = 35,
+        LocationRefTypes = 36,
+        LayeredMaterialSwaps = 37,
+        XPCK = 38,
+        SourcePackIn = 39,
+        PersistentLocation = 40,
+        ProjectedDecal = 41,
+        ProjectedDecalReferences = 42,
+        ConstrainedDecal = 43,
+        IsIgnoredBySandbox = 44,
+        FactionRank = 45,
+        GoboAnimatedProperties = 46,
+        Collision = 47,
+        PowerLinks = 48,
+        Count = 49,
+        XFLG = 50,
+        LightFlicker = 51,
+        MapMarker = 52,
+        LightLayerData = 53,
+        LightStaticShadowMap = 54,
+        LightVolumetricData = 55,
+        LightRadiusFalloutExponent = 56,
+        Ownership = 57,
+        LightColors = 58,
+        GroupedPackIn = 59,
+        BlueprintPartOrigin = 60,
+        Layer = 61,
+        BOLV = 62,
+        XWCN = 63,
+        XWCU = 64,
+        Location = 65,
+        XTRI = 66,
+        LightRoundedness = 67,
+        LinkedReferences = 68,
+        IsLinkedRefTransient = 69,
+        XLIB = 70,
+        SnapLinks = 71,
+        EncounterZone = 72,
+        GeometryDirtinessScale = 73,
+        Lock = 74,
+        Properties = 75,
+        ExternalEmittance = 76,
+        HeadTrackingWeight = 77,
+        Spline = 78,
+        XNSE = 79,
+        AttachRef = 80,
+        RagdollBipedRotation = 81,
+        HealthPercent = 82,
+        TimeOfDay = 83,
+        EnableParent = 84,
+        Traversals = 85,
+        NumTraversalFluffBytes = 86,
+        NavigationDoorLink = 87,
+        IsActivationPoint = 88,
+        Scale = 89,
+        OpenByDefault = 90,
+        Position = 91,
+        Rotation = 92,
+        Comments = 93,
     }
     #endregion
 
@@ -5197,7 +5203,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 85;
 
-        public const ushort FieldCount = 92;
+        public const ushort FieldCount = 94;
 
         public static readonly Type MaskType = typeof(PlacedObject.Mask<>);
 
@@ -6398,6 +6404,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (PlacedObject_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (PlacedObject_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (PlacedObject_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedObject_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (PlacedObject_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -6420,6 +6430,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (PlacedObject_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (PlacedObject_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (PlacedObject_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedObject_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -6914,7 +6928,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(XALGitem);
             }
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.Base);
             hash.Add(item.XMSP);
             hash.Add(item.XPWR);
@@ -6943,7 +6960,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Primitiveitem);
             }
-            hash.Add(item.PlacedObjectXCZRXCZA);
+            foreach (var subItem in item.PlacedObjectXCZRXCZA)
+            {
+                hash.Add(subItem);
+            }
             if (item.VolumeReflectionProbeOffsetIntensity is {} VolumeReflectionProbeOffsetIntensityitem)
             {
                 hash.Add(VolumeReflectionProbeOffsetIntensityitem);
@@ -6977,15 +6997,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Patrolitem);
             }
-            hash.Add(item.RagdollData);
+            if (item.RagdollData is {} RagdollDataitem)
+            {
+                foreach (var subItem in RagdollDataitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.TeleportDestination is {} TeleportDestinationitem)
             {
                 hash.Add(TeleportDestinationitem);
             }
             hash.Add(item.TeleportName);
             hash.Add(item.ReferenceGroup);
-            hash.Add(item.LocationRefTypes);
-            hash.Add(item.LayeredMaterialSwaps);
+            if (item.LocationRefTypes is {} LocationRefTypesitem)
+            {
+                foreach (var subItem in LocationRefTypesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.LayeredMaterialSwaps is {} LayeredMaterialSwapsitem)
+            {
+                foreach (var subItem in LayeredMaterialSwapsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.XPCK);
             hash.Add(item.SourcePackIn);
             hash.Add(item.PersistentLocation);
@@ -6993,7 +7031,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(ProjectedDecalitem);
             }
-            hash.Add(item.ProjectedDecalReferences);
+            if (item.ProjectedDecalReferences is {} ProjectedDecalReferencesitem)
+            {
+                foreach (var subItem in ProjectedDecalReferencesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.ConstrainedDecal is {} ConstrainedDecalitem)
             {
                 hash.Add(ConstrainedDecalitem);
@@ -7011,14 +7055,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Collisionitem);
             }
-            hash.Add(item.PowerLinks);
+            foreach (var subItem in item.PowerLinks)
+            {
+                hash.Add(subItem);
+            }
             if (item.Count is {} Countitem)
             {
                 hash.Add(Countitem);
             }
             if (item.XFLG is {} XFLGItem)
             {
-                hash.Add(XFLGItem);
+                hash.AddBytes(XFLGItem);
             }
             if (item.LightFlicker is {} LightFlickeritem)
             {
@@ -7048,7 +7095,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Ownershipitem);
             }
-            hash.Add(item.LightColors);
+            foreach (var subItem in item.LightColors)
+            {
+                hash.Add(subItem);
+            }
             if (item.GroupedPackIn is {} GroupedPackInitem)
             {
                 hash.Add(GroupedPackInitem);
@@ -7065,7 +7115,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.XWCN);
             if (item.XWCU is {} XWCUItem)
             {
-                hash.Add(XWCUItem);
+                hash.AddBytes(XWCUItem);
             }
             hash.Add(item.Location);
             if (item.XTRI is {} XTRIitem)
@@ -7076,10 +7126,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(LightRoundednessitem);
             }
-            hash.Add(item.LinkedReferences);
+            foreach (var subItem in item.LinkedReferences)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.IsLinkedRefTransient);
             hash.Add(item.XLIB);
-            hash.Add(item.SnapLinks);
+            if (item.SnapLinks is {} SnapLinksitem)
+            {
+                foreach (var subItem in SnapLinksitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.EncounterZone);
             if (item.GeometryDirtinessScale is {} GeometryDirtinessScaleitem)
             {
@@ -7089,7 +7148,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Lockitem);
             }
-            hash.Add(item.Properties);
+            if (item.Properties is {} Propertiesitem)
+            {
+                foreach (var subItem in Propertiesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.ExternalEmittance is {} ExternalEmittanceitem)
             {
                 hash.Add(ExternalEmittanceitem);
@@ -7104,7 +7169,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (item.XNSE is {} XNSEItem)
             {
-                hash.Add(XNSEItem);
+                hash.AddBytes(XNSEItem);
             }
             hash.Add(item.AttachRef);
             if (item.RagdollBipedRotation is {} RagdollBipedRotationitem)
@@ -7120,7 +7185,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(EnableParentitem);
             }
-            hash.Add(item.Traversals);
+            if (item.Traversals is {} Traversalsitem)
+            {
+                foreach (var subItem in Traversalsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.NumTraversalFluffBytes);
             if (item.NavigationDoorLink is {} NavigationDoorLinkitem)
             {
@@ -9493,531 +9564,693 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.VirtualMachineAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.XALG:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XALG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XALG = frame.ReadUInt64();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XALG;
                 }
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Components;
                 }
                 case RecordTypeInts.NAME:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Base");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Base.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Base;
                 }
                 case RecordTypeInts.XMSP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XMSP");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XMSP.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XMSP;
                 }
                 case RecordTypeInts.XPWR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XPWR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XPWR.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XPWR;
                 }
                 case RecordTypeInts.XLTW:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XLTW");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XLTW.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XLTW;
                 }
                 case RecordTypeInts.XTRV:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XTRV");
                     item.XTRV = Mutagen.Bethesda.Starfield.XTRV.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XTRV;
                 }
                 case RecordTypeInts.XVL2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VolumeData");
                     item.VolumeData = Mutagen.Bethesda.Starfield.PlacedObjectVolumeData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.VolumeData;
                 }
                 case RecordTypeInts.XSAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ShipArrival");
                     item.ShipArrival = Mutagen.Bethesda.Starfield.PlacedObjectShipArrival.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.ShipArrival;
                 }
                 case RecordTypeInts.XLCM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LevelModifier");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LevelModifier = EnumBinaryTranslation<Level, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LevelModifier;
                 }
                 case RecordTypeInts.XACT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Action");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Action = EnumBinaryTranslation<PlacedObject.ActionFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Action;
                 }
                 case RecordTypeInts.XPRM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Primitive");
                     item.Primitive = Mutagen.Bethesda.Starfield.PlacedPrimitive.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Primitive;
                 }
                 case RecordTypeInts.XCZR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PlacedObjectXCZRXCZA");
                     item.PlacedObjectXCZRXCZA.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PlacedObjectXCZRXCZA>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: PlacedObjectXCZRXCZA_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: PlacedObjectXCZRXCZA.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.PlacedObjectXCZRXCZA;
                 }
                 case RecordTypeInts.XVOI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VolumeReflectionProbeOffsetIntensity");
                     item.VolumeReflectionProbeOffsetIntensity = Mutagen.Bethesda.Starfield.VolumeReflectionProbeOffsetIntensity.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.VolumeReflectionProbeOffsetIntensity;
                 }
                 case RecordTypeInts.XDTS:
                 case RecordTypeInts.XDTF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DebugText");
                     item.DebugText = Mutagen.Bethesda.Starfield.PlacedObjectDebugText.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.DebugText;
                 }
                 case RecordTypeInts.XEMI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Emittance");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Emittance.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Emittance;
                 }
                 case RecordTypeInts.XRDS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Radius");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Radius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Radius;
                 }
                 case RecordTypeInts.XLIG:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Lighting");
                     item.Lighting = Mutagen.Bethesda.Starfield.PlacedObjectLighting.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Lighting;
                 }
                 case RecordTypeInts.XLBD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightBarndoorData");
                     item.LightBarndoorData = Mutagen.Bethesda.Starfield.PlacedObjectLightBarndoorData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LightBarndoorData;
                 }
                 case RecordTypeInts.XALD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightArea");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.LightArea = Mutagen.Bethesda.Starfield.AreaLight.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LightArea;
                 }
                 case RecordTypeInts.XCZC:
                 case RecordTypeInts.XCZA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CurrentZoneCell");
                     item.CurrentZoneCell = Mutagen.Bethesda.Starfield.PlacedObjectCurrentZoneCell.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.CurrentZoneCell;
                 }
                 case RecordTypeInts.XPRD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Patrol");
                     item.Patrol = Mutagen.Bethesda.Starfield.Patrol.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Patrol;
                 }
                 case RecordTypeInts.XRGD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RagdollData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RagdollData = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<RagdollData>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: RagdollData.TryCreateFromBinary)
                         .CastExtendedList<RagdollData>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.RagdollData;
                 }
                 case RecordTypeInts.XTEL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TeleportDestination");
                     item.TeleportDestination = Mutagen.Bethesda.Starfield.TeleportDestination.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.TeleportDestination;
                 }
                 case RecordTypeInts.XTNM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TeleportName");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TeleportName.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.TeleportName;
                 }
                 case RecordTypeInts.XRFG:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReferenceGroup");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ReferenceGroup.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.ReferenceGroup;
                 }
                 case RecordTypeInts.XLRT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LocationRefTypes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LocationRefTypes = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILocationReferenceTypeGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<ILocationReferenceTypeGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LocationRefTypes;
                 }
                 case RecordTypeInts.XLMS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LayeredMaterialSwaps");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LayeredMaterialSwaps = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILayeredMaterialSwapGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<ILayeredMaterialSwapGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LayeredMaterialSwaps;
                 }
                 case RecordTypeInts.XPCK:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XPCK");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XPCK.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XPCK;
                 }
                 case RecordTypeInts.XPCS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SourcePackIn");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SourcePackIn.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.SourcePackIn;
                 }
                 case RecordTypeInts.XLCN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PersistentLocation");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.PersistentLocation.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.PersistentLocation;
                 }
                 case RecordTypeInts.XPDD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ProjectedDecal");
                     item.ProjectedDecal = Mutagen.Bethesda.Starfield.PlacedObjectProjectedDecal.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.ProjectedDecal;
                 }
                 case RecordTypeInts.XPDO:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ProjectedDecalReferences");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ProjectedDecalReferences = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPlacedGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IPlacedGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.ProjectedDecalReferences;
                 }
                 case RecordTypeInts.XCDD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ConstrainedDecal");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ConstrainedDecal = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.ConstrainedDecal;
                 }
                 case RecordTypeInts.XIS2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsIgnoredBySandbox");
                     item.IsIgnoredBySandbox = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.IsIgnoredBySandbox;
                 }
                 case RecordTypeInts.XRNK:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FactionRank");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FactionRank = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.FactionRank;
                 }
                 case RecordTypeInts.XLGD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GoboAnimatedProperties");
                     item.GoboAnimatedProperties = Mutagen.Bethesda.Starfield.PlacedObjectGoboAnimatedProperties.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.GoboAnimatedProperties;
                 }
                 case RecordTypeInts.XCOL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Collision");
                     item.Collision = Mutagen.Bethesda.Starfield.PlacedObjectCollision.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Collision;
                 }
                 case RecordTypeInts.XPLK:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PowerLinks");
                     item.PowerLinks.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PowerLink>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: PowerLink_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: PowerLink.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.PowerLinks;
                 }
                 case RecordTypeInts.XCNT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Count");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Count = frame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Count;
                 }
                 case RecordTypeInts.XFLG:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XFLG");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XFLG = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XFLG;
                 }
                 case RecordTypeInts.XLFD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightFlicker");
                     item.LightFlicker = Mutagen.Bethesda.Starfield.PlacedObjectLightFlicker.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LightFlicker;
                 }
                 case RecordTypeInts.XMRK:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MapMarker");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength; // Skip marker
                     item.MapMarker = Mutagen.Bethesda.Starfield.PlacedObjectMapMarker.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.MapMarker;
                 }
                 case RecordTypeInts.XLLD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightLayerData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LightLayerData = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         byteLength: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LightLayerData;
                 }
                 case RecordTypeInts.XLSM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightStaticShadowMap");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LightStaticShadowMap = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         byteLength: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LightStaticShadowMap;
                 }
                 case RecordTypeInts.XLVD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightVolumetricData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LightVolumetricData = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LightVolumetricData;
                 }
                 case RecordTypeInts.XRFE:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightRadiusFalloutExponent");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.LightRadiusFalloutExponent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LightRadiusFalloutExponent;
                 }
                 case RecordTypeInts.XOWN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Ownership");
                     item.Ownership = Mutagen.Bethesda.Starfield.Ownership.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Ownership;
                 }
                 case RecordTypeInts.XLCD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LightColors");
                     item.LightColors.AddRange(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PlacedObjectLightColor>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: PlacedObjectLightColor_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: PlacedObjectLightColor.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LightColors;
                 }
                 case RecordTypeInts.XWPK:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GroupedPackIn");
                     item.GroupedPackIn = Mutagen.Bethesda.Starfield.GroupedPackIn.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.GroupedPackIn;
                 }
                 case RecordTypeInts.XBPO:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BlueprintPartOrigin");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BlueprintPartOrigin = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.BlueprintPartOrigin;
                 }
                 case RecordTypeInts.XLYR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Layer");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Layer.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Layer;
                 }
                 case RecordTypeInts.BOLV:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BOLV");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BOLV = frame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.BOLV;
                 }
                 case RecordTypeInts.XWCN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XWCN");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XWCN.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XWCN;
                 }
                 case RecordTypeInts.XWCU:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XWCU");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XWCU = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XWCU;
                 }
                 case RecordTypeInts.XLRL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Location");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Location.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Location;
                 }
                 case RecordTypeInts.XTRI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XTRI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XTRI = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XTRI;
                 }
                 case RecordTypeInts.XLRD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightRoundedness");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.LightRoundedness = Mutagen.Bethesda.Starfield.LightRoundness.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LightRoundedness;
                 }
                 case RecordTypeInts.XLKR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LinkedReferences");
                     item.LinkedReferences.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LinkedReferences>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: LinkedReferences_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: LinkedReferences.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.LinkedReferences;
                 }
                 case RecordTypeInts.XLKT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsLinkedRefTransient");
                     item.IsLinkedRefTransient = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.IsLinkedRefTransient;
                 }
                 case RecordTypeInts.XLIB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XLIB");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XLIB.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XLIB;
                 }
                 case RecordTypeInts.XSL1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SnapLinks");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SnapLinks = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<SnapLink>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: SnapLink.TryCreateFromBinary)
                         .CastExtendedList<SnapLink>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.SnapLinks;
                 }
                 case RecordTypeInts.XEZN:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EncounterZone");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EncounterZone.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.EncounterZone;
                 }
                 case RecordTypeInts.XGDS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GeometryDirtinessScale");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.GeometryDirtinessScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.GeometryDirtinessScale;
                 }
                 case RecordTypeInts.XLOC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Lock");
                     item.Lock = Mutagen.Bethesda.Starfield.LockData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Lock;
                 }
                 case RecordTypeInts.XPPS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Properties");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Properties = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectProperty>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: ObjectProperty.TryCreateFromBinary)
                         .CastExtendedList<ObjectProperty>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Properties;
                 }
                 case RecordTypeInts.XEED:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ExternalEmittance");
                     item.ExternalEmittance = Mutagen.Bethesda.Starfield.ExternalEmittance.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.ExternalEmittance;
                 }
                 case RecordTypeInts.XHTW:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HeadTrackingWeight");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HeadTrackingWeight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.HeadTrackingWeight;
                 }
                 case RecordTypeInts.XBSD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Spline");
                     item.Spline = Mutagen.Bethesda.Starfield.PlacedObjectSpline.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Spline;
                 }
                 case RecordTypeInts.XNSE:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XNSE");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.XNSE = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XNSE;
                 }
                 case RecordTypeInts.XATR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AttachRef");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AttachRef.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.AttachRef;
                 }
                 case RecordTypeInts.XRGB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RagdollBipedRotation");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RagdollBipedRotation = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.RagdollBipedRotation;
                 }
                 case RecordTypeInts.XHLT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HealthPercent", true);
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.HealthPercent = PercentBinaryTranslation.Parse(
                         reader: frame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.HealthPercent;
                 }
                 case RecordTypeInts.TODD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TimeOfDay");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TimeOfDay.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.TimeOfDay;
                 }
                 case RecordTypeInts.XESP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EnableParent");
                     item.EnableParent = Mutagen.Bethesda.Starfield.EnableParent.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.EnableParent;
                 }
                 case RecordTypeInts.XTV2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Traversals");
                     PlacedObjectBinaryCreateTranslation.FillBinaryTraversalsCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Traversals;
                 }
                 case RecordTypeInts.XNDP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NavigationDoorLink");
                     item.NavigationDoorLink = Mutagen.Bethesda.Starfield.NavigationDoorLink.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.NavigationDoorLink;
                 }
                 case RecordTypeInts.XATP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsActivationPoint");
                     item.IsActivationPoint = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.IsActivationPoint;
                 }
                 case RecordTypeInts.XSCL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Scale");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Scale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Scale;
                 }
                 case RecordTypeInts.ONAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OpenByDefault");
                     item.OpenByDefault = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.OpenByDefault;
                 }
                 case RecordTypeInts.DATA:
@@ -10025,18 +10258,24 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Position");
                     item.Position = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Rotation");
                     item.Rotation = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)PlacedObject_FieldIndex.Rotation;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Comments");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Comments = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.Comments;
                 }
                 case RecordTypeInts.XXXX:
@@ -10388,12 +10627,12 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _DATALocation;
         #region Position
         private int _PositionLocation => _DATALocation!.Value.Min;
-        private bool _Position_IsSet => _DATALocation.HasValue;
+        private bool _Position_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _PositionLocation + 1 >= 12;
         public P3Float Position => _Position_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_PositionLocation, 12)) : default(P3Float);
         #endregion
         #region Rotation
         private int _RotationLocation => _DATALocation!.Value.Min + 0xC;
-        private bool _Rotation_IsSet => _DATALocation.HasValue;
+        private bool _Rotation_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _RotationLocation + 1 >= 12;
         public P3Float Rotation => _Rotation_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_RotationLocation, 12)) : default(P3Float);
         #endregion
         #region Comments

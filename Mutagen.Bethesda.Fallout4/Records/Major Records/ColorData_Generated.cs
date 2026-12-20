@@ -791,7 +791,7 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(IColorDataGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Color);
+            hash.Add(item.Color.ToArgb());
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1021,7 +1021,9 @@ namespace Mutagen.Bethesda.Fallout4
             IColorData item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Color");
             item.Color = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

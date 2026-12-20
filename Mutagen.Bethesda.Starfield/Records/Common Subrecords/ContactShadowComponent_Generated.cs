@@ -892,7 +892,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IContactShadowComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Items);
+            foreach (var subItem in item.Items)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1173,12 +1176,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.FLCS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
                     item.Items.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ContactShadowComponentItem>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: ContactShadowComponentItem_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: ContactShadowComponentItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ContactShadowComponent_FieldIndex.Items;
                 }
                 default:

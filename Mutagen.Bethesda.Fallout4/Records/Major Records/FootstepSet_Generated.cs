@@ -162,6 +162,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -175,6 +177,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1202,14 +1206,16 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        WalkFootsteps = 7,
-        RunFootsteps = 8,
-        SprintFootsteps = 9,
-        SneakFootsteps = 10,
-        SwimFootsteps = 11,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        WalkFootsteps = 9,
+        RunFootsteps = 10,
+        SprintFootsteps = 11,
+        SneakFootsteps = 12,
+        SwimFootsteps = 13,
     }
     #endregion
 
@@ -1222,7 +1228,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 12;
+        public const ushort FieldCount = 14;
 
         public static readonly Type MaskType = typeof(FootstepSet.Mask<>);
 
@@ -1547,6 +1553,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (FootstepSet_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (FootstepSet_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (FootstepSet_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (FootstepSet_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (FootstepSet_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1569,6 +1579,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (FootstepSet_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (FootstepSet_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (FootstepSet_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (FootstepSet_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1631,11 +1645,26 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(IFootstepSetGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.WalkFootsteps);
-            hash.Add(item.RunFootsteps);
-            hash.Add(item.SprintFootsteps);
-            hash.Add(item.SneakFootsteps);
-            hash.Add(item.SwimFootsteps);
+            foreach (var subItem in item.WalkFootsteps)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.RunFootsteps)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.SprintFootsteps)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.SneakFootsteps)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.SwimFootsteps)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -2169,10 +2198,12 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.XCNT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Count");
                     return FootstepSetBinaryCreateTranslation.FillBinaryCountCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 default:
                     return Fallout4MajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(

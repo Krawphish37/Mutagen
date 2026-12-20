@@ -282,6 +282,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -315,6 +317,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1448,12 +1452,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Unknown, null));
                 ret.Add((DetectionSoundValue, null));
                 ret.Add((HealthBarOffset, null));
-                ret.Add((WorldModel != null || DefaultOn, null));
-                ret.Add((FirstPersonModel != null || DefaultOn, null));
-                ret.Add((AltSkeleton != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystalMask(WorldModel, DefaultOn, m => m.OnOverall));
+                ret.Add(GenderedItem.GetCrystalMask(FirstPersonModel, DefaultOn, m => m.OnOverall));
+                ret.Add(GenderedItem.GetCrystal(AltSkeleton, DefaultOn));
                 ret.Add((ExtraLightLayers, null));
-                ret.Add((SkinTexture != null || DefaultOn, null));
-                ret.Add((Morphs != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystalMask(SkinTexture, DefaultOn, m => m.OnOverall));
+                ret.Add(GenderedItem.GetCrystalMask(Morphs, DefaultOn, m => m.OnOverall));
                 ret.Add((AdditionalRaces, null));
                 ret.Add((FootstepSound, null));
                 ret.Add((ArtObject, null));
@@ -1462,7 +1466,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ActorValueModulationEntryType, null));
                 ret.Add((ActorValueModulationSubType, null));
                 ret.Add((ActorValueModulationEntryValue, null));
-                ret.Add((BoneDataModifiers != null || DefaultOn, null));
+                ret.Add(GenderedItem.GetCrystal(BoneDataModifiers, DefaultOn));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1888,34 +1892,36 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        Components = 8,
-        FirstPersonFlags = 9,
-        Race = 10,
-        WeaponAdjust = 11,
-        MalePriority = 12,
-        FemalePriority = 13,
-        Unknown = 14,
-        DetectionSoundValue = 15,
-        HealthBarOffset = 16,
-        WorldModel = 17,
-        FirstPersonModel = 18,
-        AltSkeleton = 19,
-        ExtraLightLayers = 20,
-        SkinTexture = 21,
-        Morphs = 22,
-        AdditionalRaces = 23,
-        FootstepSound = 24,
-        ArtObject = 25,
-        BodyPartData = 26,
-        ActorValueModulationGroupType = 27,
-        ActorValueModulationEntryType = 28,
-        ActorValueModulationSubType = 29,
-        ActorValueModulationEntryValue = 30,
-        BoneDataModifiers = 31,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        Components = 10,
+        FirstPersonFlags = 11,
+        Race = 12,
+        WeaponAdjust = 13,
+        MalePriority = 14,
+        FemalePriority = 15,
+        Unknown = 16,
+        DetectionSoundValue = 17,
+        HealthBarOffset = 18,
+        WorldModel = 19,
+        FirstPersonModel = 20,
+        AltSkeleton = 21,
+        ExtraLightLayers = 22,
+        SkinTexture = 23,
+        Morphs = 24,
+        AdditionalRaces = 25,
+        FootstepSound = 26,
+        ArtObject = 27,
+        BodyPartData = 28,
+        ActorValueModulationGroupType = 29,
+        ActorValueModulationEntryType = 30,
+        ActorValueModulationSubType = 31,
+        ActorValueModulationEntryValue = 32,
+        BoneDataModifiers = 33,
     }
     #endregion
 
@@ -1928,7 +1934,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 25;
 
-        public const ushort FieldCount = 32;
+        public const ushort FieldCount = 34;
 
         public static readonly Type MaskType = typeof(ArmorAddon.Mask<>);
 
@@ -2186,6 +2192,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.FootstepSound.Relink(mapping);
             obj.ArtObject.Relink(mapping);
             obj.BodyPartData.Relink(mapping);
+            obj.BoneDataModifiers.RemapLinks(mapping);
         }
         
         public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IArmorAddon obj, bool iterateNestedRecords = true)
@@ -2556,6 +2563,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (ArmorAddon_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (ArmorAddon_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ArmorAddon_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ArmorAddon_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (ArmorAddon_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2578,6 +2589,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (ArmorAddon_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (ArmorAddon_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ArmorAddon_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ArmorAddon_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2728,7 +2743,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(VirtualMachineAdapteritem);
             }
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             if (item.FirstPersonFlags is {} FirstPersonFlagsitem)
             {
                 hash.Add(FirstPersonFlagsitem);
@@ -2752,7 +2770,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(HashCode.Combine(AltSkeletonitem.Male, AltSkeletonitem.Female));
             }
-            hash.Add(item.ExtraLightLayers);
+            foreach (var subItem in item.ExtraLightLayers)
+            {
+                hash.Add(subItem);
+            }
             if (item.SkinTexture is {} SkinTextureitem)
             {
                 hash.Add(HashCode.Combine(SkinTextureitem.Male, SkinTextureitem.Female));
@@ -2761,7 +2782,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(HashCode.Combine(Morphsitem.Male, Morphsitem.Female));
             }
-            hash.Add(item.AdditionalRaces);
+            foreach (var subItem in item.AdditionalRaces)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.FootstepSound);
             hash.Add(item.ArtObject);
             hash.Add(item.BodyPartData);
@@ -2867,6 +2891,10 @@ namespace Mutagen.Bethesda.Starfield
             if (FormLinkInformation.TryFactory(obj.BodyPartData, out var BodyPartDataInfo))
             {
                 yield return BodyPartDataInfo;
+            }
+            foreach (var item in obj.BoneDataModifiers.SelectMany(l => l))
+            {
+                yield return FormLinkInformation.Factory(item);
             }
             yield break;
         }
@@ -3074,43 +3102,67 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.HealthBarOffset = rhs.HealthBarOffset;
             }
-            if (rhs.WorldModel is not {} rhsWorldModelitem)
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WorldModel) ?? true))
             {
-                item.WorldModel = null;
+                var WorldModelCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.WorldModel);
+                if (rhs.WorldModel is not {} rhsWorldModelitem)
+                {
+                    item.WorldModel = null;
+                }
+                else
+                {
+                    item.WorldModel = new GenderedItem<Model?>(
+                        male: (WorldModelCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsWorldModelitem.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                WorldModelCrystal?.GetSubCrystal(0))
+                            : item.WorldModel?.Male,
+                        female: (WorldModelCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsWorldModelitem.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                WorldModelCrystal?.GetSubCrystal(1))
+                            : item.WorldModel?.Female);
+                }
             }
-            else
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.FirstPersonModel) ?? true))
             {
-                item.WorldModel = new GenderedItem<Model?>(
-                    male: rhsWorldModelitem.Male?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsWorldModelitem.Female?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
+                var FirstPersonModelCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.FirstPersonModel);
+                if (rhs.FirstPersonModel is not {} rhsFirstPersonModelitem)
+                {
+                    item.FirstPersonModel = null;
+                }
+                else
+                {
+                    item.FirstPersonModel = new GenderedItem<Model?>(
+                        male: (FirstPersonModelCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsFirstPersonModelitem.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                FirstPersonModelCrystal?.GetSubCrystal(0))
+                            : item.FirstPersonModel?.Male,
+                        female: (FirstPersonModelCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsFirstPersonModelitem.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                FirstPersonModelCrystal?.GetSubCrystal(1))
+                            : item.FirstPersonModel?.Female);
+                }
             }
-            if (rhs.FirstPersonModel is not {} rhsFirstPersonModelitem)
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.AltSkeleton) ?? true))
             {
-                item.FirstPersonModel = null;
-            }
-            else
-            {
-                item.FirstPersonModel = new GenderedItem<Model?>(
-                    male: rhsFirstPersonModelitem.Male?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsFirstPersonModelitem.Female?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
-            }
-            if (rhs.AltSkeleton is not {} rhsAltSkeletonitem)
-            {
-                item.AltSkeleton = null;
-            }
-            else
-            {
-                item.AltSkeleton = new GenderedItem<String?>(
-                    male: rhsAltSkeletonitem.Male,
-                    female: rhsAltSkeletonitem.Female);
+                var AltSkeletonCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.AltSkeleton);
+                if (rhs.AltSkeleton is not {} rhsAltSkeletonitem)
+                {
+                    item.AltSkeleton = null;
+                }
+                else
+                {
+                    item.AltSkeleton = new GenderedItem<String?>(
+                        male: (AltSkeletonCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsAltSkeletonitem.Male
+                            : item.AltSkeleton?.Male,
+                        female: (AltSkeletonCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsAltSkeletonitem.Female
+                            : item.AltSkeleton?.Female);
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.ExtraLightLayers) ?? true))
             {
@@ -3129,33 +3181,49 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if (rhs.SkinTexture is not {} rhsSkinTextureitem)
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.SkinTexture) ?? true))
             {
-                item.SkinTexture = null;
+                var SkinTextureCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.SkinTexture);
+                if (rhs.SkinTexture is not {} rhsSkinTextureitem)
+                {
+                    item.SkinTexture = null;
+                }
+                else
+                {
+                    item.SkinTexture = new GenderedItem<ArmorAddonSkinTexture?>(
+                        male: (SkinTextureCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsSkinTextureitem.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                SkinTextureCrystal?.GetSubCrystal(0))
+                            : item.SkinTexture?.Male,
+                        female: (SkinTextureCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsSkinTextureitem.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                SkinTextureCrystal?.GetSubCrystal(1))
+                            : item.SkinTexture?.Female);
+                }
             }
-            else
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.Morphs) ?? true))
             {
-                item.SkinTexture = new GenderedItem<ArmorAddonSkinTexture?>(
-                    male: rhsSkinTextureitem.Male?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsSkinTextureitem.Female?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
-            }
-            if (rhs.Morphs is not {} rhsMorphsitem)
-            {
-                item.Morphs = null;
-            }
-            else
-            {
-                item.Morphs = new GenderedItem<ArmorAddonMorph?>(
-                    male: rhsMorphsitem.Male?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)),
-                    female: rhsMorphsitem.Female?.DeepCopy(
-                        errorMask: errorMask,
-                        default(TranslationCrystal)));
+                var MorphsCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.Morphs);
+                if (rhs.Morphs is not {} rhsMorphsitem)
+                {
+                    item.Morphs = null;
+                }
+                else
+                {
+                    item.Morphs = new GenderedItem<ArmorAddonMorph?>(
+                        male: (MorphsCrystal?.GetShouldTranslate(0) ?? true)
+                            ? rhsMorphsitem.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                MorphsCrystal?.GetSubCrystal(0))
+                            : item.Morphs?.Male,
+                        female: (MorphsCrystal?.GetShouldTranslate(1) ?? true)
+                            ? rhsMorphsitem.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                MorphsCrystal?.GetSubCrystal(1))
+                            : item.Morphs?.Female);
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.AdditionalRaces) ?? true))
             {
@@ -3204,9 +3272,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ActorValueModulationEntryValue = rhs.ActorValueModulationEntryValue;
             }
-            item.BoneDataModifiers = new GenderedItem<ExtendedList<IFormLinkGetter<IBoneModifierGetter>>>(
-                male: rhs.BoneDataModifiers.Male.Select(x => new FormLink<IBoneModifierGetter>(x.FormKey)).ToExtendedList<IFormLinkGetter<IBoneModifierGetter>>(),
-                female: rhs.BoneDataModifiers.Female.Select(x => new FormLink<IBoneModifierGetter>(x.FormKey)).ToExtendedList<IFormLinkGetter<IBoneModifierGetter>>());
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.BoneDataModifiers) ?? true))
+            {
+                var BoneDataModifiersCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.BoneDataModifiers);
+                item.BoneDataModifiers = new GenderedItem<ExtendedList<IFormLinkGetter<IBoneModifierGetter>>>(
+                    male: (BoneDataModifiersCrystal?.GetShouldTranslate(0) ?? true)
+                        ? rhs.BoneDataModifiers.Male.Select(x => new FormLink<IBoneModifierGetter>(x.FormKey)).ToExtendedList<IFormLinkGetter<IBoneModifierGetter>>()
+                        : item.BoneDataModifiers.Male,
+                    female: (BoneDataModifiersCrystal?.GetShouldTranslate(1) ?? true)
+                        ? rhs.BoneDataModifiers.Female.Select(x => new FormLink<IBoneModifierGetter>(x.FormKey)).ToExtendedList<IFormLinkGetter<IBoneModifierGetter>>()
+                        : item.BoneDataModifiers.Female);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,
@@ -3634,33 +3710,41 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.VirtualMachineAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.Components;
                 }
                 case RecordTypeInts.BO64:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FirstPersonFlags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FirstPersonFlags = EnumBinaryTranslation<FirstPersonFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.FirstPersonFlags;
                 }
                 case RecordTypeInts.RNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Race");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Race.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.Race;
                 }
                 case RecordTypeInts.DNAM:
@@ -3668,17 +3752,29 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WeaponAdjust");
                     item.WeaponAdjust = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MalePriority");
                     item.MalePriority = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FemalePriority");
                     item.FemalePriority = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DetectionSoundValue");
                     item.DetectionSoundValue = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HealthBarOffset");
                     item.HealthBarOffset = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)ArmorAddon_FieldIndex.HealthBarOffset;
                 }
                 case RecordTypeInts.MOD2:
@@ -3692,12 +3788,15 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MO2F:
                 case RecordTypeInts.MO3F:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WorldModel");
                     item.WorldModel = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<Model>(
                         frame: frame,
                         femaleRecordConverter: ArmorAddon_Registration.WorldModelFemaleConverter,
                         maleRecordConverter: ArmorAddon_Registration.WorldModelMaleConverter,
                         transl: Model.TryCreateFromBinary,
-                        existing: item.WorldModel);
+                        existing: item.WorldModel,
+                        fill: static (r, i, p) => i.CopyInFromBinary(r, p));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.WorldModel;
                 }
                 case RecordTypeInts.FLLD:
@@ -3706,31 +3805,39 @@ namespace Mutagen.Bethesda.Starfield
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)ArmorAddon_FieldIndex.HealthBarOffset)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WorldModel");
                         item.WorldModel = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<Model>(
                             frame: frame,
                             femaleRecordConverter: ArmorAddon_Registration.WorldModelFemaleConverter,
                             maleRecordConverter: ArmorAddon_Registration.WorldModelMaleConverter,
                             transl: Model.TryCreateFromBinary,
-                            existing: item.WorldModel);
+                            existing: item.WorldModel,
+                            fill: static (r, i, p) => i.CopyInFromBinary(r, p));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)ArmorAddon_FieldIndex.WorldModel, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)ArmorAddon_FieldIndex.WorldModel)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FirstPersonModel");
                         item.FirstPersonModel = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<Model>(
                             frame: frame,
                             femaleRecordConverter: ArmorAddon_Registration.FirstPersonModelFemaleConverter,
                             maleRecordConverter: ArmorAddon_Registration.FirstPersonModelMaleConverter,
                             transl: Model.TryCreateFromBinary,
-                            existing: item.FirstPersonModel);
+                            existing: item.FirstPersonModel,
+                            fill: static (r, i, p) => i.CopyInFromBinary(r, p));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)ArmorAddon_FieldIndex.FirstPersonModel, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)ArmorAddon_FieldIndex.AltSkeleton)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ExtraLightLayers");
                         item.ExtraLightLayers.SetTo(
                             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UInt32>.Instance.Parse(
                                 reader: frame,
                                 triggeringRecord: translationParams.ConvertToCustom(RecordTypes.FLLD),
                                 transl: UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)ArmorAddon_FieldIndex.ExtraLightLayers, nextRecordType);
                     }
                     else
@@ -3738,27 +3845,35 @@ namespace Mutagen.Bethesda.Starfield
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WorldModel");
                                 item.WorldModel = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<Model>(
                                     frame: frame,
                                     femaleRecordConverter: ArmorAddon_Registration.WorldModelFemaleConverter,
                                     maleRecordConverter: ArmorAddon_Registration.WorldModelMaleConverter,
                                     transl: Model.TryCreateFromBinary,
-                                    existing: item.WorldModel);
+                                    existing: item.WorldModel,
+                                    fill: static (r, i, p) => i.CopyInFromBinary(r, p));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)ArmorAddon_FieldIndex.WorldModel, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FirstPersonModel");
                                 item.FirstPersonModel = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<Model>(
                                     frame: frame,
                                     femaleRecordConverter: ArmorAddon_Registration.FirstPersonModelFemaleConverter,
                                     maleRecordConverter: ArmorAddon_Registration.FirstPersonModelMaleConverter,
                                     transl: Model.TryCreateFromBinary,
-                                    existing: item.FirstPersonModel);
+                                    existing: item.FirstPersonModel,
+                                    fill: static (r, i, p) => i.CopyInFromBinary(r, p));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)ArmorAddon_FieldIndex.FirstPersonModel, nextRecordType);
                             case 2:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ExtraLightLayers");
                                 item.ExtraLightLayers.SetTo(
                                     Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UInt32>.Instance.Parse(
                                         reader: frame,
                                         triggeringRecord: translationParams.ConvertToCustom(RecordTypes.FLLD),
                                         transl: UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)ArmorAddon_FieldIndex.ExtraLightLayers, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -3776,17 +3891,21 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MO4F:
                 case RecordTypeInts.MO5F:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FirstPersonModel");
                     item.FirstPersonModel = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<Model>(
                         frame: frame,
                         femaleRecordConverter: ArmorAddon_Registration.FirstPersonModelFemaleConverter,
                         maleRecordConverter: ArmorAddon_Registration.FirstPersonModelMaleConverter,
                         transl: Model.TryCreateFromBinary,
-                        existing: item.FirstPersonModel);
+                        existing: item.FirstPersonModel,
+                        fill: static (r, i, p) => i.CopyInFromBinary(r, p));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.FirstPersonModel;
                 }
                 case RecordTypeInts.MOD6:
                 case RecordTypeInts.MOD7:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AltSkeleton");
                     item.AltSkeleton = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<String>(
                         frame: frame,
                         maleMarker: RecordTypes.MOD6,
@@ -3794,6 +3913,7 @@ namespace Mutagen.Bethesda.Starfield
                         transl: StringBinaryTranslation.Instance.Parse,
                         skipMarker: false,
                         existing: item.AltSkeleton);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.AltSkeleton;
                 }
                 case RecordTypeInts.NAM1:
@@ -3801,12 +3921,15 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.NAM3:
                 case RecordTypeInts.NAM2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SkinTexture");
                     item.SkinTexture = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<ArmorAddonSkinTexture>(
                         frame: frame,
                         femaleRecordConverter: ArmorAddon_Registration.SkinTextureFemaleConverter,
                         shortCircuit: false,
                         transl: ArmorAddonSkinTexture.TryCreateFromBinary,
-                        existing: item.SkinTexture);
+                        existing: item.SkinTexture,
+                        fill: static (r, i, p) => i.CopyInFromBinary(r, p));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.SkinTexture;
                 }
                 case RecordTypeInts.NAM6:
@@ -3814,78 +3937,98 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.NAM7:
                 case RecordTypeInts.NAM5:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Morphs");
                     item.Morphs = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.Parse<ArmorAddonMorph>(
                         frame: frame,
                         femaleRecordConverter: ArmorAddon_Registration.MorphsFemaleConverter,
                         shortCircuit: false,
                         transl: ArmorAddonMorph.TryCreateFromBinary,
-                        existing: item.Morphs);
+                        existing: item.Morphs,
+                        fill: static (r, i, p) => i.CopyInFromBinary(r, p));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.Morphs;
                 }
                 case RecordTypeInts.MODL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AdditionalRaces");
                     item.AdditionalRaces.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IRaceGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.MODL),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.AdditionalRaces;
                 }
                 case RecordTypeInts.SNDD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FootstepSound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FootstepSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.FootstepSound;
                 }
                 case RecordTypeInts.ONAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ArtObject");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ArtObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.ArtObject;
                 }
                 case RecordTypeInts.PNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BodyPartData");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.BodyPartData.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.BodyPartData;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActorValueModulationGroupType");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ActorValueModulationGroupType = EnumBinaryTranslation<ActorValueModulation.GroupType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: frame,
                         length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.ActorValueModulationGroupType;
                 }
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActorValueModulationEntryType");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ActorValueModulationEntryType = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.ActorValueModulationEntryType;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActorValueModulationSubType");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ActorValueModulationSubType = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.ActorValueModulationSubType;
                 }
                 case RecordTypeInts.VNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActorValueModulationEntryValue");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ActorValueModulationEntryValue = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.ActorValueModulationEntryValue;
                 }
                 case RecordTypeInts.BSMP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BoneDataModifiers");
                     item.BoneDataModifiers = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<ExtendedList<IFormLinkGetter<IBoneModifierGetter>>>(
                         frame: frame,
                         genderEnumRecord: RecordTypes.BSMP,
@@ -3901,6 +4044,7 @@ namespace Mutagen.Bethesda.Starfield
                             return true;
                         },
                         existing: item.BoneDataModifiers);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ArmorAddon_FieldIndex.BoneDataModifiers;
                 }
                 case RecordTypeInts.XXXX:
@@ -3987,32 +4131,32 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _DNAMLocation;
         #region WeaponAdjust
         private int _WeaponAdjustLocation => _DNAMLocation!.Value.Min;
-        private bool _WeaponAdjust_IsSet => _DNAMLocation.HasValue;
+        private bool _WeaponAdjust_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _WeaponAdjustLocation + 1 >= 4;
         public Single WeaponAdjust => _WeaponAdjust_IsSet ? _recordData.Slice(_WeaponAdjustLocation, 4).Float() : default(Single);
         #endregion
         #region MalePriority
         private int _MalePriorityLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _MalePriority_IsSet => _DNAMLocation.HasValue;
+        private bool _MalePriority_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _MalePriorityLocation + 1 >= 1;
         public Byte MalePriority => _MalePriority_IsSet ? _recordData.Span[_MalePriorityLocation] : default(Byte);
         #endregion
         #region FemalePriority
         private int _FemalePriorityLocation => _DNAMLocation!.Value.Min + 0x5;
-        private bool _FemalePriority_IsSet => _DNAMLocation.HasValue;
+        private bool _FemalePriority_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FemalePriorityLocation + 1 >= 1;
         public Byte FemalePriority => _FemalePriority_IsSet ? _recordData.Span[_FemalePriorityLocation] : default(Byte);
         #endregion
         #region Unknown
         private int _UnknownLocation => _DNAMLocation!.Value.Min + 0x6;
-        private bool _Unknown_IsSet => _DNAMLocation.HasValue;
+        private bool _Unknown_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _UnknownLocation + 1 >= 2;
         public UInt16 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_UnknownLocation, 2)) : default(UInt16);
         #endregion
         #region DetectionSoundValue
         private int _DetectionSoundValueLocation => _DNAMLocation!.Value.Min + 0x8;
-        private bool _DetectionSoundValue_IsSet => _DNAMLocation.HasValue;
+        private bool _DetectionSoundValue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DetectionSoundValueLocation + 1 >= 1;
         public Byte DetectionSoundValue => _DetectionSoundValue_IsSet ? _recordData.Span[_DetectionSoundValueLocation] : default(Byte);
         #endregion
         #region HealthBarOffset
         private int _HealthBarOffsetLocation => _DNAMLocation!.Value.Min + 0x9;
-        private bool _HealthBarOffset_IsSet => _DNAMLocation.HasValue;
+        private bool _HealthBarOffset_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HealthBarOffsetLocation + 1 >= 4;
         public Single HealthBarOffset => _HealthBarOffset_IsSet ? _recordData.Slice(_HealthBarOffsetLocation, 4).Float() : default(Single);
         #endregion
         #region WorldModel
@@ -4191,7 +4335,8 @@ namespace Mutagen.Bethesda.Starfield
                         femaleRecordConverter: ArmorAddon_Registration.WorldModelFemaleConverter,
                         maleRecordConverter: ArmorAddon_Registration.WorldModelMaleConverter,
                         parseNonConvertedItems: true,
-                        existing: _WorldModelOverlay);
+                        existing: _WorldModelOverlay,
+                        merge: static (e, f, p) => { var m = e.DeepCopy(); m.CopyInFromBinary(f, p); return m; });
                     return (int)ArmorAddon_FieldIndex.WorldModel;
                 }
                 case RecordTypeInts.FLLD:
@@ -4207,7 +4352,8 @@ namespace Mutagen.Bethesda.Starfield
                             femaleRecordConverter: ArmorAddon_Registration.WorldModelFemaleConverter,
                             maleRecordConverter: ArmorAddon_Registration.WorldModelMaleConverter,
                             parseNonConvertedItems: true,
-                            existing: _WorldModelOverlay);
+                            existing: _WorldModelOverlay,
+                            merge: static (e, f, p) => { var m = e.DeepCopy(); m.CopyInFromBinary(f, p); return m; });
                         return new ParseResult((int)ArmorAddon_FieldIndex.WorldModel, type);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)ArmorAddon_FieldIndex.WorldModel)
@@ -4219,7 +4365,8 @@ namespace Mutagen.Bethesda.Starfield
                             femaleRecordConverter: ArmorAddon_Registration.FirstPersonModelFemaleConverter,
                             maleRecordConverter: ArmorAddon_Registration.FirstPersonModelMaleConverter,
                             parseNonConvertedItems: true,
-                            existing: _FirstPersonModelOverlay);
+                            existing: _FirstPersonModelOverlay,
+                            merge: static (e, f, p) => { var m = e.DeepCopy(); m.CopyInFromBinary(f, p); return m; });
                         return new ParseResult((int)ArmorAddon_FieldIndex.FirstPersonModel, type);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)ArmorAddon_FieldIndex.AltSkeleton)
@@ -4249,7 +4396,8 @@ namespace Mutagen.Bethesda.Starfield
                                     femaleRecordConverter: ArmorAddon_Registration.WorldModelFemaleConverter,
                                     maleRecordConverter: ArmorAddon_Registration.WorldModelMaleConverter,
                                     parseNonConvertedItems: true,
-                                    existing: _WorldModelOverlay);
+                                    existing: _WorldModelOverlay,
+                                    merge: static (e, f, p) => { var m = e.DeepCopy(); m.CopyInFromBinary(f, p); return m; });
                                 return new ParseResult((int)ArmorAddon_FieldIndex.WorldModel, type);
                             }
                             case 1:
@@ -4261,7 +4409,8 @@ namespace Mutagen.Bethesda.Starfield
                                     femaleRecordConverter: ArmorAddon_Registration.FirstPersonModelFemaleConverter,
                                     maleRecordConverter: ArmorAddon_Registration.FirstPersonModelMaleConverter,
                                     parseNonConvertedItems: true,
-                                    existing: _FirstPersonModelOverlay);
+                                    existing: _FirstPersonModelOverlay,
+                                    merge: static (e, f, p) => { var m = e.DeepCopy(); m.CopyInFromBinary(f, p); return m; });
                                 return new ParseResult((int)ArmorAddon_FieldIndex.FirstPersonModel, type);
                             }
                             case 2:
@@ -4301,7 +4450,8 @@ namespace Mutagen.Bethesda.Starfield
                         femaleRecordConverter: ArmorAddon_Registration.FirstPersonModelFemaleConverter,
                         maleRecordConverter: ArmorAddon_Registration.FirstPersonModelMaleConverter,
                         parseNonConvertedItems: true,
-                        existing: _FirstPersonModelOverlay);
+                        existing: _FirstPersonModelOverlay,
+                        merge: static (e, f, p) => { var m = e.DeepCopy(); m.CopyInFromBinary(f, p); return m; });
                     return (int)ArmorAddon_FieldIndex.FirstPersonModel;
                 }
                 case RecordTypeInts.MOD6:
@@ -4327,7 +4477,8 @@ namespace Mutagen.Bethesda.Starfield
                         creator: static (s, p, r) => ArmorAddonSkinTextureBinaryOverlay.ArmorAddonSkinTextureFactory(s, p, r),
                         femaleRecordConverter: ArmorAddon_Registration.SkinTextureFemaleConverter,
                         shortCircuit: false,
-                        existing: _SkinTextureOverlay);
+                        existing: _SkinTextureOverlay,
+                        merge: static (e, f, p) => { var m = e.DeepCopy(); m.CopyInFromBinary(f, p); return m; });
                     return (int)ArmorAddon_FieldIndex.SkinTexture;
                 }
                 case RecordTypeInts.NAM6:
@@ -4341,7 +4492,8 @@ namespace Mutagen.Bethesda.Starfield
                         creator: static (s, p, r) => ArmorAddonMorphBinaryOverlay.ArmorAddonMorphFactory(s, p, r),
                         femaleRecordConverter: ArmorAddon_Registration.MorphsFemaleConverter,
                         shortCircuit: false,
-                        existing: _MorphsOverlay);
+                        existing: _MorphsOverlay,
+                        merge: static (e, f, p) => { var m = e.DeepCopy(); m.CopyInFromBinary(f, p); return m; });
                     return (int)ArmorAddon_FieldIndex.Morphs;
                 }
                 case RecordTypeInts.MODL:

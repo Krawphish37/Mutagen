@@ -903,7 +903,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.Texture?.Relink(mapping);
+                obj.Texture = obj.Texture?.RelinkToNew(mapping);
             }
         }
         

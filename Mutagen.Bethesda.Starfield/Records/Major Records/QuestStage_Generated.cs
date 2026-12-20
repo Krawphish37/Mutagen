@@ -1060,7 +1060,10 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Index);
             hash.Add(item.Flags);
             hash.Add(item.Unknown);
-            hash.Add(item.LogEntries);
+            foreach (var subItem in item.LogEntries)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1326,13 +1329,19 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Index");
                     item.Index = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<QuestStage.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)QuestStage_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.QSDT:
@@ -1346,12 +1355,14 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.QRCR:
                 case RecordTypeInts.QRRD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LogEntries");
                     item.LogEntries.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<QuestLogEntry>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: QuestLogEntry_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: QuestLogEntry.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestStage_FieldIndex.LogEntries;
                 }
                 default:
@@ -1426,17 +1437,17 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _INDXLocation;
         #region Index
         private int _IndexLocation => _INDXLocation!.Value.Min;
-        private bool _Index_IsSet => _INDXLocation.HasValue;
+        private bool _Index_IsSet => _INDXLocation.HasValue && _INDXLocation!.Value.Max - _IndexLocation + 1 >= 2;
         public UInt16 Index => _Index_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_IndexLocation, 2)) : default(UInt16);
         #endregion
         #region Flags
         private int _FlagsLocation => _INDXLocation!.Value.Min + 0x2;
-        private bool _Flags_IsSet => _INDXLocation.HasValue;
+        private bool _Flags_IsSet => _INDXLocation.HasValue && _INDXLocation!.Value.Max - _FlagsLocation + 1 >= 1;
         public QuestStage.Flag Flags => _Flags_IsSet ? (QuestStage.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(QuestStage.Flag);
         #endregion
         #region Unknown
         private int _UnknownLocation => _INDXLocation!.Value.Min + 0x3;
-        private bool _Unknown_IsSet => _INDXLocation.HasValue;
+        private bool _Unknown_IsSet => _INDXLocation.HasValue && _INDXLocation!.Value.Max - _UnknownLocation + 1 >= 1;
         public Byte Unknown => _Unknown_IsSet ? _recordData.Span[_UnknownLocation] : default(Byte);
         #endregion
         public IReadOnlyList<IQuestLogEntryGetter> LogEntries { get; private set; } = [];

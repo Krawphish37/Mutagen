@@ -1048,8 +1048,20 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IDisplayCaseComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Items);
-            hash.Add(item.DCED);
+            if (item.Items is {} Itemsitem)
+            {
+                foreach (var subItem in Itemsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.DCED is {} DCEDitem)
+            {
+                foreach (var subItem in DCEDitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1377,22 +1389,26 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.DCSD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Items = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<DisplayCaseComponentItem>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: DisplayCaseComponentItem.TryCreateFromBinary)
                         .CastExtendedList<DisplayCaseComponentItem>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DisplayCaseComponent_FieldIndex.Items;
                 }
                 case RecordTypeInts.DCED:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DCED");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DCED = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UInt32>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         .CastExtendedList<UInt32>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DisplayCaseComponent_FieldIndex.DCED;
                 }
                 default:

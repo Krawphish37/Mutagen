@@ -210,6 +210,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -242,6 +244,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1511,33 +1515,35 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        HdrEyeAdaptSpeed = 7,
-        HdrTonemapE = 8,
-        HdrBloomThreshold = 9,
-        HdrBloomScale = 10,
-        HdrAutoExposureMax = 11,
-        HdrAutoExposureMin = 12,
-        HdrSunlightScale = 13,
-        HdrSkyScale = 14,
-        HdrMiddleGray = 15,
-        CinematicSaturation = 16,
-        CinematicBrightness = 17,
-        CinematicContrast = 18,
-        TintAmount = 19,
-        TintColor = 20,
-        DepthOfFieldStrength = 21,
-        DepthOfFieldDistance = 22,
-        DepthOfFieldRange = 23,
-        DepthOfFieldUnused = 24,
-        DepthOfFieldBlurRadius = 25,
-        DepthOfFieldSky = 26,
-        DepthOfFieldVignetteRadius = 27,
-        DepthOfFieldVignetteStrength = 28,
-        Lut = 29,
-        DNAMDataTypeState = 30,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        HdrEyeAdaptSpeed = 9,
+        HdrTonemapE = 10,
+        HdrBloomThreshold = 11,
+        HdrBloomScale = 12,
+        HdrAutoExposureMax = 13,
+        HdrAutoExposureMin = 14,
+        HdrSunlightScale = 15,
+        HdrSkyScale = 16,
+        HdrMiddleGray = 17,
+        CinematicSaturation = 18,
+        CinematicBrightness = 19,
+        CinematicContrast = 20,
+        TintAmount = 21,
+        TintColor = 22,
+        DepthOfFieldStrength = 23,
+        DepthOfFieldDistance = 24,
+        DepthOfFieldRange = 25,
+        DepthOfFieldUnused = 26,
+        DepthOfFieldBlurRadius = 27,
+        DepthOfFieldSky = 28,
+        DepthOfFieldVignetteRadius = 29,
+        DepthOfFieldVignetteStrength = 30,
+        Lut = 31,
+        DNAMDataTypeState = 32,
     }
     #endregion
 
@@ -1550,7 +1556,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 24;
 
-        public const ushort FieldCount = 31;
+        public const ushort FieldCount = 33;
 
         public static readonly Type MaskType = typeof(ImageSpace.Mask<>);
 
@@ -1698,7 +1704,7 @@ namespace Mutagen.Bethesda.Fallout4
             base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
             if (queryCategories.HasFlag(AssetLinkQuery.Listed))
             {
-                obj.Lut?.Relink(mapping);
+                obj.Lut = obj.Lut?.RelinkToNew(mapping);
             }
         }
         
@@ -1951,6 +1957,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (ImageSpace_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (ImageSpace_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ImageSpace_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ImageSpace_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (ImageSpace_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1973,6 +1983,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (ImageSpace_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (ImageSpace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ImageSpace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ImageSpace_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2124,7 +2138,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.CinematicBrightness);
             hash.Add(item.CinematicContrast);
             hash.Add(item.TintAmount);
-            hash.Add(item.TintColor);
+            hash.Add(item.TintColor.ToArgb());
             hash.Add(item.DepthOfFieldStrength);
             hash.Add(item.DepthOfFieldDistance);
             hash.Add(item.DepthOfFieldRange);
@@ -2786,33 +2800,53 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.ENAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ENAMParsing");
                     return ImageSpaceBinaryCreateTranslation.FillBinaryENAMParsingCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.HNAM:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrEyeAdaptSpeed");
                     item.HdrEyeAdaptSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrTonemapE");
                     item.HdrTonemapE = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrBloomThreshold");
                     item.HdrBloomThreshold = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrBloomScale");
                     item.HdrBloomScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrAutoExposureMax");
                     item.HdrAutoExposureMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrAutoExposureMin");
                     item.HdrAutoExposureMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrSunlightScale");
                     item.HdrSunlightScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrSkyScale");
                     item.HdrSkyScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HdrMiddleGray");
                     item.HdrMiddleGray = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)ImageSpace_FieldIndex.HdrMiddleGray;
                 }
                 case RecordTypeInts.CNAM:
@@ -2820,11 +2854,17 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CinematicSaturation");
                     item.CinematicSaturation = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CinematicBrightness");
                     item.CinematicBrightness = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CinematicContrast");
                     item.CinematicContrast = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)ImageSpace_FieldIndex.CinematicContrast;
                 }
                 case RecordTypeInts.TNAM:
@@ -2832,9 +2872,13 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TintAmount");
                     item.TintAmount = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TintColor");
                     item.TintColor = dataFrame.ReadColor(ColorBinaryType.NoAlphaFloat);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)ImageSpace_FieldIndex.TintColor;
                 }
                 case RecordTypeInts.DNAM:
@@ -2842,34 +2886,52 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthOfFieldStrength");
                     item.DepthOfFieldStrength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthOfFieldDistance");
                     item.DepthOfFieldDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthOfFieldRange");
                     item.DepthOfFieldRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthOfFieldUnused");
                     item.DepthOfFieldUnused = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "DepthOfFieldBlurRadius");
                     ImageSpaceBinaryCreateTranslation.FillBinaryDepthOfFieldBlurRadiusCustom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "DepthOfFieldSky");
                     ImageSpaceBinaryCreateTranslation.FillBinaryDepthOfFieldSkyCustom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= ImageSpace.DNAMDataType.Break0;
                         return (int)ImageSpace_FieldIndex.DepthOfFieldSky;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthOfFieldVignetteRadius");
                     item.DepthOfFieldVignetteRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DepthOfFieldVignetteStrength");
                     item.DepthOfFieldVignetteStrength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)ImageSpace_FieldIndex.DepthOfFieldVignetteStrength;
                 }
                 case RecordTypeInts.TX00:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Lut");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Lut = AssetLinkBinaryTranslation.Instance.Parse<Fallout4TextureAssetType>(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpace_FieldIndex.Lut;
                 }
                 default:
@@ -2953,96 +3015,96 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _HNAMLocation;
         #region HdrEyeAdaptSpeed
         private int _HdrEyeAdaptSpeedLocation => _HNAMLocation!.Value.Min;
-        private bool _HdrEyeAdaptSpeed_IsSet => _HNAMLocation.HasValue;
+        private bool _HdrEyeAdaptSpeed_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrEyeAdaptSpeedLocation + 1 >= 4;
         public Single HdrEyeAdaptSpeed => _HdrEyeAdaptSpeed_IsSet ? _recordData.Slice(_HdrEyeAdaptSpeedLocation, 4).Float() : default(Single);
         #endregion
         #region HdrTonemapE
         private int _HdrTonemapELocation => _HNAMLocation!.Value.Min + 0x4;
-        private bool _HdrTonemapE_IsSet => _HNAMLocation.HasValue;
+        private bool _HdrTonemapE_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrTonemapELocation + 1 >= 4;
         public Single HdrTonemapE => _HdrTonemapE_IsSet ? _recordData.Slice(_HdrTonemapELocation, 4).Float() : default(Single);
         #endregion
         #region HdrBloomThreshold
         private int _HdrBloomThresholdLocation => _HNAMLocation!.Value.Min + 0x8;
-        private bool _HdrBloomThreshold_IsSet => _HNAMLocation.HasValue;
+        private bool _HdrBloomThreshold_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrBloomThresholdLocation + 1 >= 4;
         public Single HdrBloomThreshold => _HdrBloomThreshold_IsSet ? _recordData.Slice(_HdrBloomThresholdLocation, 4).Float() : default(Single);
         #endregion
         #region HdrBloomScale
         private int _HdrBloomScaleLocation => _HNAMLocation!.Value.Min + 0xC;
-        private bool _HdrBloomScale_IsSet => _HNAMLocation.HasValue;
+        private bool _HdrBloomScale_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrBloomScaleLocation + 1 >= 4;
         public Single HdrBloomScale => _HdrBloomScale_IsSet ? _recordData.Slice(_HdrBloomScaleLocation, 4).Float() : default(Single);
         #endregion
         #region HdrAutoExposureMax
         private int _HdrAutoExposureMaxLocation => _HNAMLocation!.Value.Min + 0x10;
-        private bool _HdrAutoExposureMax_IsSet => _HNAMLocation.HasValue;
+        private bool _HdrAutoExposureMax_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrAutoExposureMaxLocation + 1 >= 4;
         public Single HdrAutoExposureMax => _HdrAutoExposureMax_IsSet ? _recordData.Slice(_HdrAutoExposureMaxLocation, 4).Float() : default(Single);
         #endregion
         #region HdrAutoExposureMin
         private int _HdrAutoExposureMinLocation => _HNAMLocation!.Value.Min + 0x14;
-        private bool _HdrAutoExposureMin_IsSet => _HNAMLocation.HasValue;
+        private bool _HdrAutoExposureMin_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrAutoExposureMinLocation + 1 >= 4;
         public Single HdrAutoExposureMin => _HdrAutoExposureMin_IsSet ? _recordData.Slice(_HdrAutoExposureMinLocation, 4).Float() : default(Single);
         #endregion
         #region HdrSunlightScale
         private int _HdrSunlightScaleLocation => _HNAMLocation!.Value.Min + 0x18;
-        private bool _HdrSunlightScale_IsSet => _HNAMLocation.HasValue;
+        private bool _HdrSunlightScale_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrSunlightScaleLocation + 1 >= 4;
         public Single HdrSunlightScale => _HdrSunlightScale_IsSet ? _recordData.Slice(_HdrSunlightScaleLocation, 4).Float() : default(Single);
         #endregion
         #region HdrSkyScale
         private int _HdrSkyScaleLocation => _HNAMLocation!.Value.Min + 0x1C;
-        private bool _HdrSkyScale_IsSet => _HNAMLocation.HasValue;
+        private bool _HdrSkyScale_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrSkyScaleLocation + 1 >= 4;
         public Single HdrSkyScale => _HdrSkyScale_IsSet ? _recordData.Slice(_HdrSkyScaleLocation, 4).Float() : default(Single);
         #endregion
         #region HdrMiddleGray
         private int _HdrMiddleGrayLocation => _HNAMLocation!.Value.Min + 0x20;
-        private bool _HdrMiddleGray_IsSet => _HNAMLocation.HasValue;
+        private bool _HdrMiddleGray_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrMiddleGrayLocation + 1 >= 4;
         public Single HdrMiddleGray => _HdrMiddleGray_IsSet ? _recordData.Slice(_HdrMiddleGrayLocation, 4).Float() : default(Single);
         #endregion
         private RangeInt32? _CNAMLocation;
         #region CinematicSaturation
         private int _CinematicSaturationLocation => _CNAMLocation!.Value.Min;
-        private bool _CinematicSaturation_IsSet => _CNAMLocation.HasValue;
+        private bool _CinematicSaturation_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _CinematicSaturationLocation + 1 >= 4;
         public Single CinematicSaturation => _CinematicSaturation_IsSet ? _recordData.Slice(_CinematicSaturationLocation, 4).Float() : default(Single);
         #endregion
         #region CinematicBrightness
         private int _CinematicBrightnessLocation => _CNAMLocation!.Value.Min + 0x4;
-        private bool _CinematicBrightness_IsSet => _CNAMLocation.HasValue;
+        private bool _CinematicBrightness_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _CinematicBrightnessLocation + 1 >= 4;
         public Single CinematicBrightness => _CinematicBrightness_IsSet ? _recordData.Slice(_CinematicBrightnessLocation, 4).Float() : default(Single);
         #endregion
         #region CinematicContrast
         private int _CinematicContrastLocation => _CNAMLocation!.Value.Min + 0x8;
-        private bool _CinematicContrast_IsSet => _CNAMLocation.HasValue;
+        private bool _CinematicContrast_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _CinematicContrastLocation + 1 >= 4;
         public Single CinematicContrast => _CinematicContrast_IsSet ? _recordData.Slice(_CinematicContrastLocation, 4).Float() : default(Single);
         #endregion
         private RangeInt32? _TNAMLocation;
         #region TintAmount
         private int _TintAmountLocation => _TNAMLocation!.Value.Min;
-        private bool _TintAmount_IsSet => _TNAMLocation.HasValue;
+        private bool _TintAmount_IsSet => _TNAMLocation.HasValue && _TNAMLocation!.Value.Max - _TintAmountLocation + 1 >= 4;
         public Single TintAmount => _TintAmount_IsSet ? _recordData.Slice(_TintAmountLocation, 4).Float() : default(Single);
         #endregion
         #region TintColor
         private int _TintColorLocation => _TNAMLocation!.Value.Min + 0x4;
-        private bool _TintColor_IsSet => _TNAMLocation.HasValue;
+        private bool _TintColor_IsSet => _TNAMLocation.HasValue && _TNAMLocation!.Value.Max - _TintColorLocation + 1 >= 12;
         public Color TintColor => _TintColor_IsSet ? _recordData.Slice(_TintColorLocation, 12).ReadColor(ColorBinaryType.NoAlphaFloat) : default(Color);
         #endregion
         private RangeInt32? _DNAMLocation;
         public ImageSpace.DNAMDataType DNAMDataTypeState { get; private set; }
         #region DepthOfFieldStrength
         private int _DepthOfFieldStrengthLocation => _DNAMLocation!.Value.Min;
-        private bool _DepthOfFieldStrength_IsSet => _DNAMLocation.HasValue;
+        private bool _DepthOfFieldStrength_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthOfFieldStrengthLocation + 1 >= 4;
         public Single DepthOfFieldStrength => _DepthOfFieldStrength_IsSet ? _recordData.Slice(_DepthOfFieldStrengthLocation, 4).Float() : default(Single);
         #endregion
         #region DepthOfFieldDistance
         private int _DepthOfFieldDistanceLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _DepthOfFieldDistance_IsSet => _DNAMLocation.HasValue;
+        private bool _DepthOfFieldDistance_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthOfFieldDistanceLocation + 1 >= 4;
         public Single DepthOfFieldDistance => _DepthOfFieldDistance_IsSet ? _recordData.Slice(_DepthOfFieldDistanceLocation, 4).Float() : default(Single);
         #endregion
         #region DepthOfFieldRange
         private int _DepthOfFieldRangeLocation => _DNAMLocation!.Value.Min + 0x8;
-        private bool _DepthOfFieldRange_IsSet => _DNAMLocation.HasValue;
+        private bool _DepthOfFieldRange_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthOfFieldRangeLocation + 1 >= 4;
         public Single DepthOfFieldRange => _DepthOfFieldRange_IsSet ? _recordData.Slice(_DepthOfFieldRangeLocation, 4).Float() : default(Single);
         #endregion
         #region DepthOfFieldUnused
         private int _DepthOfFieldUnusedLocation => _DNAMLocation!.Value.Min + 0xC;
-        private bool _DepthOfFieldUnused_IsSet => _DNAMLocation.HasValue;
+        private bool _DepthOfFieldUnused_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthOfFieldUnusedLocation + 1 >= 2;
         public Int16 DepthOfFieldUnused => _DepthOfFieldUnused_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_DepthOfFieldUnusedLocation, 2)) : default(Int16);
         #endregion
         #region DepthOfFieldBlurRadius
@@ -3057,12 +3119,12 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region DepthOfFieldVignetteRadius
         private int _DepthOfFieldVignetteRadiusLocation => _DNAMLocation!.Value.Min + 0x10;
-        private bool _DepthOfFieldVignetteRadius_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break0);
+        private bool _DepthOfFieldVignetteRadius_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _DepthOfFieldVignetteRadiusLocation + 1 >= 4;
         public Single DepthOfFieldVignetteRadius => _DepthOfFieldVignetteRadius_IsSet ? _recordData.Slice(_DepthOfFieldVignetteRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region DepthOfFieldVignetteStrength
         private int _DepthOfFieldVignetteStrengthLocation => _DNAMLocation!.Value.Min + 0x14;
-        private bool _DepthOfFieldVignetteStrength_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break0);
+        private bool _DepthOfFieldVignetteStrength_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpace.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _DepthOfFieldVignetteStrengthLocation + 1 >= 4;
         public Single DepthOfFieldVignetteStrength => _DepthOfFieldVignetteStrength_IsSet ? _recordData.Slice(_DepthOfFieldVignetteStrengthLocation, 4).Float() : default(Single);
         #endregion
         #region Lut

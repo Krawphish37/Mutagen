@@ -1009,7 +1009,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.Position);
             hash.Add(item.Rotation);
             hash.Add(item.Scale);
-            hash.Add(item.Unknown);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -1249,8 +1249,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.FMRI:
                 {
                     if (lastParsed.ShortCircuit((int)NpcFaceMorph_FieldIndex.Index, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Index");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Index = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NpcFaceMorph_FieldIndex.Index;
                 }
                 case RecordTypeInts.FMRS:
@@ -1259,12 +1261,20 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Position");
                     item.Position = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Rotation");
                     item.Rotation = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Scale");
                     item.Scale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(8));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)NpcFaceMorph_FieldIndex.Unknown;
                 }
                 default:
@@ -1342,23 +1352,23 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _FMRSLocation;
         #region Position
         private int _PositionLocation => _FMRSLocation!.Value.Min;
-        private bool _Position_IsSet => _FMRSLocation.HasValue;
+        private bool _Position_IsSet => _FMRSLocation.HasValue && _FMRSLocation!.Value.Max - _PositionLocation + 1 >= 12;
         public P3Float Position => _Position_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_PositionLocation, 12)) : default(P3Float);
         #endregion
         #region Rotation
         private int _RotationLocation => _FMRSLocation!.Value.Min + 0xC;
-        private bool _Rotation_IsSet => _FMRSLocation.HasValue;
+        private bool _Rotation_IsSet => _FMRSLocation.HasValue && _FMRSLocation!.Value.Max - _RotationLocation + 1 >= 12;
         public P3Float Rotation => _Rotation_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_RotationLocation, 12)) : default(P3Float);
         #endregion
         #region Scale
         private int _ScaleLocation => _FMRSLocation!.Value.Min + 0x18;
-        private bool _Scale_IsSet => _FMRSLocation.HasValue;
+        private bool _Scale_IsSet => _FMRSLocation.HasValue && _FMRSLocation!.Value.Max - _ScaleLocation + 1 >= 4;
         public Single Scale => _Scale_IsSet ? _recordData.Slice(_ScaleLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown
         private int _UnknownLocation => _FMRSLocation!.Value.Min + 0x1C;
         private bool _Unknown_IsSet => _FMRSLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 8).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 8).ToArray() : UtilityTranslation.Zeros.Slice(0, 8);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

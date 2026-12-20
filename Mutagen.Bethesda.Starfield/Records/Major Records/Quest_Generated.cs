@@ -482,6 +482,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -521,6 +523,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -3175,40 +3179,42 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        Name = 8,
-        Components = 9,
-        Data = 10,
-        QuestType = 11,
-        QuestFaction = 12,
-        Event = 13,
-        Location = 14,
-        QuestTimeLimit = 15,
-        SourceQuest = 16,
-        QDUPs = 17,
-        TextDisplayGlobals = 18,
-        Filter = 19,
-        Summary = 20,
-        DialogConditions = 21,
-        UnusedConditions = 22,
-        Stages = 23,
-        Objectives = 24,
-        Aliases = 25,
-        QuestGroup = 26,
-        SwfFile = 27,
-        MissionTypeKeyword = 28,
-        MissionBoardDescription = 29,
-        MissionBoardInfoPanels = 30,
-        Keywords = 31,
-        ScriptComment = 32,
-        Timestamp = 33,
-        Unknown = 34,
-        DialogBranches = 35,
-        DialogTopics = 36,
-        Scenes = 37,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        Name = 10,
+        Components = 11,
+        Data = 12,
+        QuestType = 13,
+        QuestFaction = 14,
+        Event = 15,
+        Location = 16,
+        QuestTimeLimit = 17,
+        SourceQuest = 18,
+        QDUPs = 19,
+        TextDisplayGlobals = 20,
+        Filter = 21,
+        Summary = 22,
+        DialogConditions = 23,
+        UnusedConditions = 24,
+        Stages = 25,
+        Objectives = 26,
+        Aliases = 27,
+        QuestGroup = 28,
+        SwfFile = 29,
+        MissionTypeKeyword = 30,
+        MissionBoardDescription = 31,
+        MissionBoardInfoPanels = 32,
+        Keywords = 33,
+        ScriptComment = 34,
+        Timestamp = 35,
+        Unknown = 36,
+        DialogBranches = 37,
+        DialogTopics = 38,
+        Scenes = 39,
     }
     #endregion
 
@@ -3221,7 +3227,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 31;
 
-        public const ushort FieldCount = 38;
+        public const ushort FieldCount = 40;
 
         public static readonly Type MaskType = typeof(Quest.Mask<>);
 
@@ -3997,6 +4003,10 @@ namespace Mutagen.Bethesda.Starfield
                     obj.Scenes.RemoveWhere(i => keys.Contains(i.FormKey));
                     break;
                 default:
+                    if (InterfaceEnumerationHelper.TryRemoveInterfaceRecordsFor(GameCategory.Starfield, obj, keys, type))
+                    {
+                        break;
+                    }
                     if (throwIfUnknown)
                     {
                         throw new ArgumentException($"Unknown major record type: {type}");
@@ -4518,6 +4528,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (Quest_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (Quest_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Quest_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Quest_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Quest_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -4540,6 +4554,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Quest_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Quest_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Quest_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Quest_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -4722,7 +4740,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Nameitem);
             }
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             if (item.Data is {} Dataitem)
             {
                 hash.Add(Dataitem);
@@ -4736,8 +4757,17 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Location);
             hash.Add(item.QuestTimeLimit);
             hash.Add(item.SourceQuest);
-            hash.Add(item.QDUPs);
-            hash.Add(item.TextDisplayGlobals);
+            if (item.QDUPs is {} QDUPsitem)
+            {
+                foreach (var subItem in QDUPsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            foreach (var subItem in item.TextDisplayGlobals)
+            {
+                hash.Add(subItem);
+            }
             if (item.Filter is {} Filteritem)
             {
                 hash.Add(Filteritem);
@@ -4746,11 +4776,32 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Summaryitem);
             }
-            hash.Add(item.DialogConditions);
-            hash.Add(item.UnusedConditions);
-            hash.Add(item.Stages);
-            hash.Add(item.Objectives);
-            hash.Add(item.Aliases);
+            foreach (var subItem in item.DialogConditions)
+            {
+                hash.Add(subItem);
+            }
+            if (item.UnusedConditions is {} UnusedConditionsitem)
+            {
+                foreach (var subItem in UnusedConditionsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            foreach (var subItem in item.Stages)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.Objectives)
+            {
+                hash.Add(subItem);
+            }
+            if (item.Aliases is {} Aliasesitem)
+            {
+                foreach (var subItem in Aliasesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.QuestGroup);
             if (item.SwfFile is {} SwfFileitem)
             {
@@ -4761,17 +4812,35 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(MissionBoardDescriptionitem);
             }
-            hash.Add(item.MissionBoardInfoPanels);
-            hash.Add(item.Keywords);
+            foreach (var subItem in item.MissionBoardInfoPanels)
+            {
+                hash.Add(subItem);
+            }
+            if (item.Keywords is {} Keywordsitem)
+            {
+                foreach (var subItem in Keywordsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.ScriptComment is {} ScriptCommentitem)
             {
                 hash.Add(ScriptCommentitem);
             }
             hash.Add(item.Timestamp);
             hash.Add(item.Unknown);
-            hash.Add(item.DialogBranches);
-            hash.Add(item.DialogTopics);
-            hash.Add(item.Scenes);
+            foreach (var subItem in item.DialogBranches)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.DialogTopics)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.Scenes)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -5142,13 +5211,13 @@ namespace Mutagen.Bethesda.Starfield
                         var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
                         var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
-                        ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy();
+                        ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
                         parent.DialogTopics.Add(ret);
                         return ret;
                     },
                     duplicateInto: (m, r, e, f) =>
                     {
-                        var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                        var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
                         getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                         return dup;
                     });
@@ -5162,13 +5231,13 @@ namespace Mutagen.Bethesda.Starfield
                         var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
                         var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
-                        ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy();
+                        ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
                         parent.DialogTopics.Add(ret);
                         return ret;
                     },
                     duplicateInto: (m, r, e, f) =>
                     {
-                        var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                        var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
                         getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                         return dup;
                     }))
@@ -5306,13 +5375,13 @@ namespace Mutagen.Bethesda.Starfield
                                     var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
                                     var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
-                                    ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy();
+                                    ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
                                     parent.DialogTopics.Add(ret);
                                     return ret;
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                    var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
                                     getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                                     return dup;
                                 });
@@ -5329,13 +5398,13 @@ namespace Mutagen.Bethesda.Starfield
                                 var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
                                 var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
-                                ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy();
+                                ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
                                 parent.DialogTopics.Add(ret);
                                 return ret;
                             },
                             duplicateInto: (m, r, e, f) =>
                             {
-                                var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
                                 getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                                 return dup;
                             }))
@@ -5361,13 +5430,13 @@ namespace Mutagen.Bethesda.Starfield
                                     var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
                                     var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
-                                    ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy();
+                                    ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
                                     parent.DialogTopics.Add(ret);
                                     return ret;
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                    var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
                                     getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                                     return dup;
                                 });
@@ -5384,13 +5453,13 @@ namespace Mutagen.Bethesda.Starfield
                                 var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
                                 var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
-                                ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy();
+                                ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
                                 parent.DialogTopics.Add(ret);
                                 return ret;
                             },
                             duplicateInto: (m, r, e, f) =>
                             {
-                                var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
+                                var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
                                 getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                                 return dup;
                             }))
@@ -5490,13 +5559,21 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         #region Duplicate
+        private static readonly Quest.TranslationMask DuplicateMask = new(defaultOn: true)
+        {
+            DialogBranches = false,
+            DialogTopics = false,
+            Scenes = false,
+        };
+        private static readonly TranslationCrystal DuplicateCrystal = DuplicateMask.GetCrystal();
+        
         public Quest Duplicate(
             IQuestGetter item,
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
             var newRec = new Quest(formKey, item.FormVersion);
-            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask);
+            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask ?? DuplicateCrystal);
             return newRec;
         }
         
@@ -6516,13 +6593,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.QuestAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -6530,129 +6610,162 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Name;
                 }
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Components;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
                     item.Data = Mutagen.Bethesda.Starfield.QuestData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Data;
                 }
                 case RecordTypeInts.QTYP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QuestType");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.QuestType.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.QuestType;
                 }
                 case RecordTypeInts.FTYP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QuestFaction");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.QuestFaction.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.QuestFaction;
                 }
                 case RecordTypeInts.ENAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Event");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Event = RecordTypeBinaryTranslation.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Event;
                 }
                 case RecordTypeInts.LNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Location");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Location.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Location;
                 }
                 case RecordTypeInts.QTLM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QuestTimeLimit");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.QuestTimeLimit.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.QuestTimeLimit;
                 }
                 case RecordTypeInts.QSRC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SourceQuest");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SourceQuest.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.SourceQuest;
                 }
                 case RecordTypeInts.QDUP:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "QDUPs");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.QDUPs = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IDialogResponsesGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IDialogResponsesGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.QDUPs;
                 }
                 case RecordTypeInts.QTGL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "TextDisplayGlobals");
                     item.TextDisplayGlobals.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IGlobalGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.QTGL),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.TextDisplayGlobals;
                 }
                 case RecordTypeInts.FLTR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Filter");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Filter = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Filter;
                 }
                 case RecordTypeInts.NAM3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Summary");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Summary = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Summary;
                 }
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "DialogConditions");
                     QuestBinaryCreateTranslation.FillBinaryDialogConditionsCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.DialogConditions;
                 }
                 case RecordTypeInts.NEXT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "UnusedConditionsLogic");
                     return QuestBinaryCreateTranslation.FillBinaryUnusedConditionsLogicCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.INDX:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Stages");
                     item.Stages.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<QuestStage>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: QuestStage_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: QuestStage.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Stages;
                 }
                 case RecordTypeInts.QOBJ:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Objectives");
                     item.Objectives.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<QuestObjective>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: QuestObjective_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: QuestObjective.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Objectives;
                 }
                 case RecordTypeInts.ANAM:
@@ -6661,34 +6774,43 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.ALCS:
                 case RecordTypeInts.ALMI:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "AliasParse");
                     return QuestBinaryCreateTranslation.FillBinaryAliasParseCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QuestGroup");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.QuestGroup.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.QuestGroup;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SwfFile");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SwfFile = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.SwfFile;
                 }
                 case RecordTypeInts.QMTY:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MissionTypeKeyword");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MissionTypeKeyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.MissionTypeKeyword;
                 }
                 case RecordTypeInts.QMSU:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MissionBoardDescription");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MissionBoardDescription = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -6696,23 +6818,27 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.MissionBoardDescription;
                 }
                 case RecordTypeInts.QMDT:
                 case RecordTypeInts.QMDP:
                 case RecordTypeInts.QMDS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MissionBoardInfoPanels");
                     item.MissionBoardInfoPanels.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<QuestMissionBoardPanel>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: QuestMissionBoardPanel_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: QuestMissionBoardPanel.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.MissionBoardInfoPanels;
                 }
                 case RecordTypeInts.KSIZ:
                 case RecordTypeInts.KWDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Keywords");
                     item.Keywords = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame,
@@ -6721,15 +6847,18 @@ namespace Mutagen.Bethesda.Starfield
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.KWDA),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Keywords;
                 }
                 case RecordTypeInts.SCCM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScriptComment");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ScriptComment = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.ScriptComment;
                 }
                 case RecordTypeInts.XXXX:

@@ -101,16 +101,27 @@ public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
     /// <inheritdoc />
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return InternalCache.GetEnumerator();
+        return GetEnumerator();
     }
 
     /// <inheritdoc />
-    public void Add(TMajor record) => InternalCache.Add(record);
+    public void Add(TMajor record)
+    {
+        InternalCache.Add(record);
+        NoteOwn(record);
+    }
+
+    // Tells the mod's FormKey allocator about an own record, so it never hands out an ID one already uses
+    private void NoteOwn(TMajor record)
+    {
+        if (SourceMod is AMod mod && record.FormKey.ModKey == mod.ModKey) mod.NoteOwnId(record.FormKey.ID);
+    }
 
     /// <inheritdoc />
     public TMajor AddReturn(TMajor record)
     {
         InternalCache.Add(record);
+        NoteOwn(record);
         return record;
     }
 
@@ -133,13 +144,23 @@ public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
     }
 
     /// <inheritdoc />
-    public void Set(TMajor record) => InternalCache.Set(record);
+    public void Set(TMajor record)
+    {
+        InternalCache.Set(record);
+        NoteOwn(record);
+    }
 
     /// <inheritdoc />
     public void SetUntyped(IMajorRecord record) => Set(ConfirmCorrectType(record, nameof(record)));
 
     /// <inheritdoc />
-    public void Set(IEnumerable<TMajor> records) => InternalCache.Set(records);
+    public void Set(IEnumerable<TMajor> records)
+    {
+        foreach (var record in records)
+        {
+            Set(record);
+        }
+    }
 
     /// <inheritdoc />
     public void SetUntyped(IEnumerable<IMajorRecord> records) => SetUntyped(records.Select(r => ConfirmCorrectType(r, nameof(records))));
@@ -285,6 +306,8 @@ internal sealed class GroupMajorRecordCacheWrapper<T> : IReadOnlyCache<T, FormKe
         where TStream : IMutagenReadStream
     {
         Dictionary<FormKey, int> locationDict = new Dictionary<FormKey, int>();
+        // The records' file order, kept only once two records of the group read as the same FormKey (DuplicateRecords)
+        List<FormKey>? order = null;
 
         stream.Position -= package.MetaData.Constants.GroupConstants.HeaderLength;
         var groupMeta = stream.GetGroupHeader(package.MetaData);
@@ -305,6 +328,7 @@ internal sealed class GroupMajorRecordCacheWrapper<T> : IReadOnlyCache<T, FormKe
                     try
                     {
                         locationDict.Add(formKey, checked((int)(stream.Position - offset)));
+                        order?.Add(formKey);
                     }
                     catch (ArgumentException)
                     {
@@ -325,22 +349,52 @@ internal sealed class GroupMajorRecordCacheWrapper<T> : IReadOnlyCache<T, FormKe
                 {
                     throw new RecordException(formKey: formKey, recordType: null, modKey: package.MetaData.ModKey, edid: null, message: "Unexpected type encountered when parsing MajorRecord locations: " + majorMeta.RecordType);
                 }
-                try
+                var pos = checked((int)(stream.Position - offset));
+                if (locationDict.TryGetValue(formKey, out var earlierPos))
                 {
-                    locationDict.Add(formKey, checked((int)(stream.Position - offset)));
+                    if (package.MetaData.DuplicateFormKeys == Mutagen.Bethesda.Plugins.Binary.Parameters.DuplicateFormKeyOption.Refuse)
+                    {
+                        // Refused (C204); Starfield refuses such a plugin when it is opened, other games here
+                        var first = LoquiBinaryOverlayTranslation<T>.Create(
+                            stream: new OverlayStream(data.Slice(earlierPos), package), package: package, recordTypeConverter: null);
+                        var second = LoquiBinaryOverlayTranslation<T>.Create(
+                            stream: new OverlayStream(data.Slice(pos), package), package: package, recordTypeConverter: null);
+                        var firstMeta = package.MetaData.Constants.MajorRecordHeader(data.Slice(earlierPos));
+                        throw new DuplicateFormKeyException(package.MetaData.ModKey, new[]
+                        {
+                            new DuplicateFormKeyPair(formKey,
+                                firstMeta.RecordType, first.EditorID, firstMeta.FormID.Raw,
+                                majorMeta.RecordType, second.EditorID, majorMeta.FormID.Raw),
+                        });
+                    }
+                    // The group keeps the later record, in its own place, as the game does; the earlier one is dropped
+                    order ??= locationDict.Keys.ToList();
+                    var index = order.IndexOf(formKey);
+                    order.RemoveAt(index);
+                    order.Add(formKey);
+                    locationDict[formKey] = pos;
+                    var earlier = LoquiBinaryOverlayTranslation<T>.Create(
+                        stream: new OverlayStream(data.Slice(earlierPos), package),
+                        package: package,
+                        recordTypeConverter: null);
+                    (package.MetaData.Duplicates ??= new DuplicateRecords.Set()).Add(
+                        earlier, package.MetaData.ModKey, typeof(T));
                 }
-                catch (ArgumentException)
+                else
                 {
-                    throw new RecordCollisionException(
-                        stream.MetaData.ModKey,
-                        formKey,
-                        typeof(T));
+                    locationDict.Add(formKey, pos);
+                    order?.Add(formKey);
                 }
                 stream.Position += checked((int)majorMeta.TotalLength);
                 lastParsed = formKey;
             }
         }
 
+        if (order != null)
+        {
+            // In file order (a dictionary keeps the order keys are added in)
+            locationDict = order.ToDictionary(k => k, k => locationDict[k]);
+        }
         return new GroupMajorRecordCacheWrapper<T>(
             locationDict,
             data,
@@ -388,7 +442,7 @@ internal abstract class AGroupBinaryOverlay<TMajor> : PluginBinaryOverlay, IGrou
 
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return _recordCache.GetEnumerator();
+        return GetEnumerator();
     }
 
     protected AGroupBinaryOverlay(

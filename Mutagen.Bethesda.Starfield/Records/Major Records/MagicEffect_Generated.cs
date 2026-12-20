@@ -525,6 +525,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -579,6 +581,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2902,55 +2906,57 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        Components = 8,
-        Name = 9,
-        MenuDisplayObject = 10,
-        Keywords = 11,
-        MagicSkill = 12,
-        CastingArt = 13,
-        MovementType = 14,
-        HitShader = 15,
-        EnchantShader = 16,
-        EnchantArt = 17,
-        EquipAbility = 18,
-        Explosion = 19,
-        HitEffectArt = 20,
-        ImageSpaceModifier = 21,
-        ImpactData = 22,
-        CastingLight = 23,
-        PerkToApply = 24,
-        SecondActorValue = 25,
-        Projectile = 26,
-        ResistValue = 27,
-        ThirdActorValue = 28,
-        ScriptEffectAIDelayTime = 29,
-        ScriptEffectAIScore = 30,
-        Archetype = 31,
-        SpellmakingArea = 32,
-        SpellmakingCastingTime = 33,
-        BaseCost = 34,
-        CastingSoundLevel = 35,
-        CastType = 36,
-        TargetType = 37,
-        DualCastingScale = 38,
-        Flags = 39,
-        MinimumSkillLevel = 40,
-        UnknownCounterEffectCount = 41,
-        SecondActorValueWeight = 42,
-        SkillUsageMultiplier = 43,
-        TaperCurve = 44,
-        TaperDuration = 45,
-        TaperWeight = 46,
-        Unknown2 = 47,
-        CounterEffects = 48,
-        Sounds = 49,
-        Description = 50,
-        Conditions = 51,
-        DATADataTypeState = 52,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        Components = 10,
+        Name = 11,
+        MenuDisplayObject = 12,
+        Keywords = 13,
+        MagicSkill = 14,
+        CastingArt = 15,
+        MovementType = 16,
+        HitShader = 17,
+        EnchantShader = 18,
+        EnchantArt = 19,
+        EquipAbility = 20,
+        Explosion = 21,
+        HitEffectArt = 22,
+        ImageSpaceModifier = 23,
+        ImpactData = 24,
+        CastingLight = 25,
+        PerkToApply = 26,
+        SecondActorValue = 27,
+        Projectile = 28,
+        ResistValue = 29,
+        ThirdActorValue = 30,
+        ScriptEffectAIDelayTime = 31,
+        ScriptEffectAIScore = 32,
+        Archetype = 33,
+        SpellmakingArea = 34,
+        SpellmakingCastingTime = 35,
+        BaseCost = 36,
+        CastingSoundLevel = 37,
+        CastType = 38,
+        TargetType = 39,
+        DualCastingScale = 40,
+        Flags = 41,
+        MinimumSkillLevel = 42,
+        UnknownCounterEffectCount = 43,
+        SecondActorValueWeight = 44,
+        SkillUsageMultiplier = 45,
+        TaperCurve = 46,
+        TaperDuration = 47,
+        TaperWeight = 48,
+        Unknown2 = 49,
+        CounterEffects = 50,
+        Sounds = 51,
+        Description = 52,
+        Conditions = 53,
+        DATADataTypeState = 54,
     }
     #endregion
 
@@ -2963,7 +2969,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 46;
 
-        public const ushort FieldCount = 53;
+        public const ushort FieldCount = 55;
 
         public static readonly Type MaskType = typeof(MagicEffect.Mask<>);
 
@@ -3601,6 +3607,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (MagicEffect_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (MagicEffect_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (MagicEffect_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MagicEffect_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (MagicEffect_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3623,6 +3633,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (MagicEffect_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (MagicEffect_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (MagicEffect_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MagicEffect_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -3861,13 +3875,22 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(VirtualMachineAdapteritem);
             }
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
             }
             hash.Add(item.MenuDisplayObject);
-            hash.Add(item.Keywords);
+            if (item.Keywords is {} Keywordsitem)
+            {
+                foreach (var subItem in Keywordsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.MagicSkill);
             hash.Add(item.CastingArt);
             hash.Add(item.MovementType);
@@ -3903,14 +3926,23 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.TaperCurve);
             hash.Add(item.TaperDuration);
             hash.Add(item.TaperWeight);
-            hash.Add(item.Unknown2);
-            hash.Add(item.CounterEffects);
-            hash.Add(item.Sounds);
+            hash.AddBytes(item.Unknown2);
+            foreach (var subItem in item.CounterEffects)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.Sounds)
+            {
+                hash.Add(subItem);
+            }
             if (item.Description is {} Descriptionitem)
             {
                 hash.Add(Descriptionitem);
             }
-            hash.Add(item.Conditions);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.DATADataTypeState);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -4930,23 +4962,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.VirtualMachineAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MagicEffect_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MagicEffect_FieldIndex.Components;
                 }
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -4954,17 +4991,21 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MagicEffect_FieldIndex.Name;
                 }
                 case RecordTypeInts.MDOB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MenuDisplayObject");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MenuDisplayObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MagicEffect_FieldIndex.MenuDisplayObject;
                 }
                 case RecordTypeInts.KSIZ:
                 case RecordTypeInts.KWDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Keywords");
                     item.Keywords = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                             reader: frame,
@@ -4973,6 +5014,7 @@ namespace Mutagen.Bethesda.Starfield
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.KWDA),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MagicEffect_FieldIndex.Keywords;
                 }
                 case RecordTypeInts.DATA:
@@ -4980,117 +5022,196 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "AssociatedItem");
                     MagicEffectBinaryCreateTranslation.FillBinaryAssociatedItemCustom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MagicSkill");
                     item.MagicSkill.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CastingArt");
                     item.CastingArt.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MovementType");
                     item.MovementType.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HitShader");
                     item.HitShader.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EnchantShader");
                     item.EnchantShader.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EnchantArt");
                     item.EnchantArt.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EquipAbility");
                     item.EquipAbility.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Explosion");
                     item.Explosion.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HitEffectArt");
                     item.HitEffectArt.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImageSpaceModifier");
                     item.ImageSpaceModifier.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImpactData");
                     item.ImpactData.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CastingLight");
                     item.CastingLight.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PerkToApply");
                     item.PerkToApply.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SecondActorValue");
                     item.SecondActorValue.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Projectile");
                     item.Projectile.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ResistValue");
                     item.ResistValue.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ThirdActorValue");
                     item.ThirdActorValue.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ScriptEffectAIDelayTime");
                     item.ScriptEffectAIDelayTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ScriptEffectAIScore");
                     item.ScriptEffectAIScore = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Archetype");
                     MagicEffectBinaryCreateTranslation.FillBinaryArchetypeCustom(
                         frame: dataFrame,
                         item: item);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpellmakingArea");
                     item.SpellmakingArea = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpellmakingCastingTime");
                     item.SpellmakingCastingTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BaseCost");
                     item.BaseCost = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CastingSoundLevel");
                     item.CastingSoundLevel = EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CastType");
                     item.CastType = EnumBinaryTranslation<CastType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TargetType");
                     item.TargetType = EnumBinaryTranslation<TargetType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DualCastingScale");
                     item.DualCastingScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<MagicEffect.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MinimumSkillLevel");
                     item.MinimumSkillLevel = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownCounterEffectCount");
                     item.UnknownCounterEffectCount = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SecondActorValueWeight");
                     item.SecondActorValueWeight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SkillUsageMultiplier");
                     item.SkillUsageMultiplier = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TaperCurve");
                     item.TaperCurve = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TaperDuration");
                     item.TaperDuration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TaperWeight");
                     item.TaperWeight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= MagicEffect.DATADataType.Break0;
                         return (int)MagicEffect_FieldIndex.TaperWeight;
                     }
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
                     item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(6));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)MagicEffect_FieldIndex.Unknown2;
                 }
                 case RecordTypeInts.ESCE:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "CounterEffects");
                     item.CounterEffects.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IMagicEffectGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.ESCE),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MagicEffect_FieldIndex.CounterEffects;
                 }
                 case RecordTypeInts.ESSH:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Sounds");
                     item.Sounds.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<MagicEffectSound>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: MagicEffectSound_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: MagicEffectSound.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MagicEffect_FieldIndex.Sounds;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Description");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Description = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -5098,16 +5219,19 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MagicEffect_FieldIndex.Description;
                 }
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Condition_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MagicEffect_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.XXXX:
@@ -5222,97 +5346,97 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region MagicSkill
         private int _MagicSkillLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _MagicSkill_IsSet => _DATALocation.HasValue;
+        private bool _MagicSkill_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _MagicSkillLocation + 1 >= 4;
         public IFormLinkGetter<IActorValueInformationGetter> MagicSkill => _MagicSkill_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IActorValueInformationGetter>(_package, _recordData.Span.Slice(_MagicSkillLocation, 0x4), isSet: _MagicSkill_IsSet) : FormLink<IActorValueInformationGetter>.Null;
         #endregion
         #region CastingArt
         private int _CastingArtLocation => _DATALocation!.Value.Min + 0x8;
-        private bool _CastingArt_IsSet => _DATALocation.HasValue;
+        private bool _CastingArt_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CastingArtLocation + 1 >= 4;
         public IFormLinkGetter<IArtObjectGetter> CastingArt => _CastingArt_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IArtObjectGetter>(_package, _recordData.Span.Slice(_CastingArtLocation, 0x4), isSet: _CastingArt_IsSet) : FormLink<IArtObjectGetter>.Null;
         #endregion
         #region MovementType
         private int _MovementTypeLocation => _DATALocation!.Value.Min + 0xC;
-        private bool _MovementType_IsSet => _DATALocation.HasValue;
+        private bool _MovementType_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _MovementTypeLocation + 1 >= 4;
         public IFormLinkGetter<IMovementTypeGetter> MovementType => _MovementType_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IMovementTypeGetter>(_package, _recordData.Span.Slice(_MovementTypeLocation, 0x4), isSet: _MovementType_IsSet) : FormLink<IMovementTypeGetter>.Null;
         #endregion
         #region HitShader
         private int _HitShaderLocation => _DATALocation!.Value.Min + 0x10;
-        private bool _HitShader_IsSet => _DATALocation.HasValue;
+        private bool _HitShader_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _HitShaderLocation + 1 >= 4;
         public IFormLinkGetter<IEffectShaderGetter> HitShader => _HitShader_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IEffectShaderGetter>(_package, _recordData.Span.Slice(_HitShaderLocation, 0x4), isSet: _HitShader_IsSet) : FormLink<IEffectShaderGetter>.Null;
         #endregion
         #region EnchantShader
         private int _EnchantShaderLocation => _DATALocation!.Value.Min + 0x14;
-        private bool _EnchantShader_IsSet => _DATALocation.HasValue;
+        private bool _EnchantShader_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _EnchantShaderLocation + 1 >= 4;
         public IFormLinkGetter<IEffectShaderGetter> EnchantShader => _EnchantShader_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IEffectShaderGetter>(_package, _recordData.Span.Slice(_EnchantShaderLocation, 0x4), isSet: _EnchantShader_IsSet) : FormLink<IEffectShaderGetter>.Null;
         #endregion
         #region EnchantArt
         private int _EnchantArtLocation => _DATALocation!.Value.Min + 0x18;
-        private bool _EnchantArt_IsSet => _DATALocation.HasValue;
+        private bool _EnchantArt_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _EnchantArtLocation + 1 >= 4;
         public IFormLinkGetter<IArtObjectGetter> EnchantArt => _EnchantArt_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IArtObjectGetter>(_package, _recordData.Span.Slice(_EnchantArtLocation, 0x4), isSet: _EnchantArt_IsSet) : FormLink<IArtObjectGetter>.Null;
         #endregion
         #region EquipAbility
         private int _EquipAbilityLocation => _DATALocation!.Value.Min + 0x1C;
-        private bool _EquipAbility_IsSet => _DATALocation.HasValue;
+        private bool _EquipAbility_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _EquipAbilityLocation + 1 >= 4;
         public IFormLinkGetter<ISpellGetter> EquipAbility => _EquipAbility_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ISpellGetter>(_package, _recordData.Span.Slice(_EquipAbilityLocation, 0x4), isSet: _EquipAbility_IsSet) : FormLink<ISpellGetter>.Null;
         #endregion
         #region Explosion
         private int _ExplosionLocation => _DATALocation!.Value.Min + 0x20;
-        private bool _Explosion_IsSet => _DATALocation.HasValue;
+        private bool _Explosion_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ExplosionLocation + 1 >= 4;
         public IFormLinkGetter<IExplosionGetter> Explosion => _Explosion_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IExplosionGetter>(_package, _recordData.Span.Slice(_ExplosionLocation, 0x4), isSet: _Explosion_IsSet) : FormLink<IExplosionGetter>.Null;
         #endregion
         #region HitEffectArt
         private int _HitEffectArtLocation => _DATALocation!.Value.Min + 0x24;
-        private bool _HitEffectArt_IsSet => _DATALocation.HasValue;
+        private bool _HitEffectArt_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _HitEffectArtLocation + 1 >= 4;
         public IFormLinkGetter<IArtObjectGetter> HitEffectArt => _HitEffectArt_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IArtObjectGetter>(_package, _recordData.Span.Slice(_HitEffectArtLocation, 0x4), isSet: _HitEffectArt_IsSet) : FormLink<IArtObjectGetter>.Null;
         #endregion
         #region ImageSpaceModifier
         private int _ImageSpaceModifierLocation => _DATALocation!.Value.Min + 0x28;
-        private bool _ImageSpaceModifier_IsSet => _DATALocation.HasValue;
+        private bool _ImageSpaceModifier_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ImageSpaceModifierLocation + 1 >= 4;
         public IFormLinkGetter<IImageSpaceAdapterGetter> ImageSpaceModifier => _ImageSpaceModifier_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceAdapterGetter>(_package, _recordData.Span.Slice(_ImageSpaceModifierLocation, 0x4), isSet: _ImageSpaceModifier_IsSet) : FormLink<IImageSpaceAdapterGetter>.Null;
         #endregion
         #region ImpactData
         private int _ImpactDataLocation => _DATALocation!.Value.Min + 0x2C;
-        private bool _ImpactData_IsSet => _DATALocation.HasValue;
+        private bool _ImpactData_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ImpactDataLocation + 1 >= 4;
         public IFormLinkGetter<IImpactDataSetGetter> ImpactData => _ImpactData_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImpactDataSetGetter>(_package, _recordData.Span.Slice(_ImpactDataLocation, 0x4), isSet: _ImpactData_IsSet) : FormLink<IImpactDataSetGetter>.Null;
         #endregion
         #region CastingLight
         private int _CastingLightLocation => _DATALocation!.Value.Min + 0x30;
-        private bool _CastingLight_IsSet => _DATALocation.HasValue;
+        private bool _CastingLight_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CastingLightLocation + 1 >= 4;
         public IFormLinkGetter<ILightGetter> CastingLight => _CastingLight_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ILightGetter>(_package, _recordData.Span.Slice(_CastingLightLocation, 0x4), isSet: _CastingLight_IsSet) : FormLink<ILightGetter>.Null;
         #endregion
         #region PerkToApply
         private int _PerkToApplyLocation => _DATALocation!.Value.Min + 0x34;
-        private bool _PerkToApply_IsSet => _DATALocation.HasValue;
+        private bool _PerkToApply_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _PerkToApplyLocation + 1 >= 4;
         public IFormLinkGetter<IPerkGetter> PerkToApply => _PerkToApply_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IPerkGetter>(_package, _recordData.Span.Slice(_PerkToApplyLocation, 0x4), isSet: _PerkToApply_IsSet) : FormLink<IPerkGetter>.Null;
         #endregion
         #region SecondActorValue
         private int _SecondActorValueLocation => _DATALocation!.Value.Min + 0x38;
-        private bool _SecondActorValue_IsSet => _DATALocation.HasValue;
+        private bool _SecondActorValue_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SecondActorValueLocation + 1 >= 4;
         public IFormLinkGetter<IActorValueInformationGetter> SecondActorValue => _SecondActorValue_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IActorValueInformationGetter>(_package, _recordData.Span.Slice(_SecondActorValueLocation, 0x4), isSet: _SecondActorValue_IsSet) : FormLink<IActorValueInformationGetter>.Null;
         #endregion
         #region Projectile
         private int _ProjectileLocation => _DATALocation!.Value.Min + 0x3C;
-        private bool _Projectile_IsSet => _DATALocation.HasValue;
+        private bool _Projectile_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ProjectileLocation + 1 >= 4;
         public IFormLinkGetter<IProjectileGetter> Projectile => _Projectile_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IProjectileGetter>(_package, _recordData.Span.Slice(_ProjectileLocation, 0x4), isSet: _Projectile_IsSet) : FormLink<IProjectileGetter>.Null;
         #endregion
         #region ResistValue
         private int _ResistValueLocation => _DATALocation!.Value.Min + 0x40;
-        private bool _ResistValue_IsSet => _DATALocation.HasValue;
+        private bool _ResistValue_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ResistValueLocation + 1 >= 4;
         public IFormLinkGetter<IActorValueInformationGetter> ResistValue => _ResistValue_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IActorValueInformationGetter>(_package, _recordData.Span.Slice(_ResistValueLocation, 0x4), isSet: _ResistValue_IsSet) : FormLink<IActorValueInformationGetter>.Null;
         #endregion
         #region ThirdActorValue
         private int _ThirdActorValueLocation => _DATALocation!.Value.Min + 0x44;
-        private bool _ThirdActorValue_IsSet => _DATALocation.HasValue;
+        private bool _ThirdActorValue_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ThirdActorValueLocation + 1 >= 4;
         public IFormLinkGetter<IActorValueInformationGetter> ThirdActorValue => _ThirdActorValue_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IActorValueInformationGetter>(_package, _recordData.Span.Slice(_ThirdActorValueLocation, 0x4), isSet: _ThirdActorValue_IsSet) : FormLink<IActorValueInformationGetter>.Null;
         #endregion
         #region ScriptEffectAIDelayTime
         private int _ScriptEffectAIDelayTimeLocation => _DATALocation!.Value.Min + 0x48;
-        private bool _ScriptEffectAIDelayTime_IsSet => _DATALocation.HasValue;
+        private bool _ScriptEffectAIDelayTime_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ScriptEffectAIDelayTimeLocation + 1 >= 4;
         public Single ScriptEffectAIDelayTime => _ScriptEffectAIDelayTime_IsSet ? _recordData.Slice(_ScriptEffectAIDelayTimeLocation, 4).Float() : default(Single);
         #endregion
         #region ScriptEffectAIScore
         private int _ScriptEffectAIScoreLocation => _DATALocation!.Value.Min + 0x4C;
-        private bool _ScriptEffectAIScore_IsSet => _DATALocation.HasValue;
+        private bool _ScriptEffectAIScore_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ScriptEffectAIScoreLocation + 1 >= 4;
         public Single ScriptEffectAIScore => _ScriptEffectAIScore_IsSet ? _recordData.Slice(_ScriptEffectAIScoreLocation, 4).Float() : default(Single);
         #endregion
         #region Archetype
@@ -5322,83 +5446,83 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region SpellmakingArea
         private int _SpellmakingAreaLocation => _DATALocation!.Value.Min + 0x54;
-        private bool _SpellmakingArea_IsSet => _DATALocation.HasValue;
+        private bool _SpellmakingArea_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SpellmakingAreaLocation + 1 >= 4;
         public Single SpellmakingArea => _SpellmakingArea_IsSet ? _recordData.Slice(_SpellmakingAreaLocation, 4).Float() : default(Single);
         #endregion
         #region SpellmakingCastingTime
         private int _SpellmakingCastingTimeLocation => _DATALocation!.Value.Min + 0x58;
-        private bool _SpellmakingCastingTime_IsSet => _DATALocation.HasValue;
+        private bool _SpellmakingCastingTime_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SpellmakingCastingTimeLocation + 1 >= 4;
         public Single SpellmakingCastingTime => _SpellmakingCastingTime_IsSet ? _recordData.Slice(_SpellmakingCastingTimeLocation, 4).Float() : default(Single);
         #endregion
         #region BaseCost
         private int _BaseCostLocation => _DATALocation!.Value.Min + 0x5C;
-        private bool _BaseCost_IsSet => _DATALocation.HasValue;
+        private bool _BaseCost_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _BaseCostLocation + 1 >= 4;
         public Single BaseCost => _BaseCost_IsSet ? _recordData.Slice(_BaseCostLocation, 4).Float() : default(Single);
         #endregion
         #region CastingSoundLevel
         private int _CastingSoundLevelLocation => _DATALocation!.Value.Min + 0x60;
-        private bool _CastingSoundLevel_IsSet => _DATALocation.HasValue;
+        private bool _CastingSoundLevel_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CastingSoundLevelLocation + 1 >= 4;
         public SoundLevel CastingSoundLevel => _CastingSoundLevel_IsSet ? (SoundLevel)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_CastingSoundLevelLocation, 0x4)) : default(SoundLevel);
         #endregion
         #region CastType
         private int _CastTypeLocation => _DATALocation!.Value.Min + 0x64;
-        private bool _CastType_IsSet => _DATALocation.HasValue;
+        private bool _CastType_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CastTypeLocation + 1 >= 1;
         public CastType CastType => _CastType_IsSet ? (CastType)_recordData.Span.Slice(_CastTypeLocation, 0x1)[0] : default(CastType);
         #endregion
         #region TargetType
         private int _TargetTypeLocation => _DATALocation!.Value.Min + 0x65;
-        private bool _TargetType_IsSet => _DATALocation.HasValue;
+        private bool _TargetType_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TargetTypeLocation + 1 >= 1;
         public TargetType TargetType => _TargetType_IsSet ? (TargetType)_recordData.Span.Slice(_TargetTypeLocation, 0x1)[0] : default(TargetType);
         #endregion
         #region DualCastingScale
         private int _DualCastingScaleLocation => _DATALocation!.Value.Min + 0x66;
-        private bool _DualCastingScale_IsSet => _DATALocation.HasValue;
+        private bool _DualCastingScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DualCastingScaleLocation + 1 >= 4;
         public Single DualCastingScale => _DualCastingScale_IsSet ? _recordData.Slice(_DualCastingScaleLocation, 4).Float() : default(Single);
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x6A;
-        private bool _Flags_IsSet => _DATALocation.HasValue;
+        private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 4;
         public MagicEffect.Flag Flags => _Flags_IsSet ? (MagicEffect.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(MagicEffect.Flag);
         #endregion
         #region MinimumSkillLevel
         private int _MinimumSkillLevelLocation => _DATALocation!.Value.Min + 0x6E;
-        private bool _MinimumSkillLevel_IsSet => _DATALocation.HasValue;
+        private bool _MinimumSkillLevel_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _MinimumSkillLevelLocation + 1 >= 4;
         public UInt32 MinimumSkillLevel => _MinimumSkillLevel_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_MinimumSkillLevelLocation, 4)) : default(UInt32);
         #endregion
         #region UnknownCounterEffectCount
         private int _UnknownCounterEffectCountLocation => _DATALocation!.Value.Min + 0x72;
-        private bool _UnknownCounterEffectCount_IsSet => _DATALocation.HasValue;
+        private bool _UnknownCounterEffectCount_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownCounterEffectCountLocation + 1 >= 2;
         public UInt16 UnknownCounterEffectCount => _UnknownCounterEffectCount_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_UnknownCounterEffectCountLocation, 2)) : default(UInt16);
         #endregion
         #region SecondActorValueWeight
         private int _SecondActorValueWeightLocation => _DATALocation!.Value.Min + 0x74;
-        private bool _SecondActorValueWeight_IsSet => _DATALocation.HasValue;
+        private bool _SecondActorValueWeight_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SecondActorValueWeightLocation + 1 >= 4;
         public Single SecondActorValueWeight => _SecondActorValueWeight_IsSet ? _recordData.Slice(_SecondActorValueWeightLocation, 4).Float() : default(Single);
         #endregion
         #region SkillUsageMultiplier
         private int _SkillUsageMultiplierLocation => _DATALocation!.Value.Min + 0x78;
-        private bool _SkillUsageMultiplier_IsSet => _DATALocation.HasValue;
+        private bool _SkillUsageMultiplier_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SkillUsageMultiplierLocation + 1 >= 4;
         public Single SkillUsageMultiplier => _SkillUsageMultiplier_IsSet ? _recordData.Slice(_SkillUsageMultiplierLocation, 4).Float() : default(Single);
         #endregion
         #region TaperCurve
         private int _TaperCurveLocation => _DATALocation!.Value.Min + 0x7C;
-        private bool _TaperCurve_IsSet => _DATALocation.HasValue;
+        private bool _TaperCurve_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TaperCurveLocation + 1 >= 4;
         public Single TaperCurve => _TaperCurve_IsSet ? _recordData.Slice(_TaperCurveLocation, 4).Float() : default(Single);
         #endregion
         #region TaperDuration
         private int _TaperDurationLocation => _DATALocation!.Value.Min + 0x80;
-        private bool _TaperDuration_IsSet => _DATALocation.HasValue;
+        private bool _TaperDuration_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TaperDurationLocation + 1 >= 4;
         public Single TaperDuration => _TaperDuration_IsSet ? _recordData.Slice(_TaperDurationLocation, 4).Float() : default(Single);
         #endregion
         #region TaperWeight
         private int _TaperWeightLocation => _DATALocation!.Value.Min + 0x84;
-        private bool _TaperWeight_IsSet => _DATALocation.HasValue;
+        private bool _TaperWeight_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TaperWeightLocation + 1 >= 4;
         public Single TaperWeight => _TaperWeight_IsSet ? _recordData.Slice(_TaperWeightLocation, 4).Float() : default(Single);
         #endregion
         #region Unknown2
         private int _Unknown2Location => _DATALocation!.Value.Min + 0x88;
         private bool _Unknown2_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(MagicEffect.DATADataType.Break0);
-        public ReadOnlyMemorySlice<Byte> Unknown2 => _Unknown2_IsSet ? _recordData.Span.Slice(_Unknown2Location, 6).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> Unknown2 => _Unknown2_IsSet ? _recordData.Span.Slice(_Unknown2Location, 6).ToArray() : UtilityTranslation.Zeros.Slice(0, 6);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IMagicEffectGetter>> CounterEffects { get; private set; } = [];
         public IReadOnlyList<IMagicEffectSoundGetter> Sounds { get; private set; } = [];

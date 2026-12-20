@@ -903,11 +903,20 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.LevelMin);
             hash.Add(item.LevelMax);
             hash.Add(item.Default);
-            hash.Add(item.Keywords);
+            foreach (var subItem in item.Keywords)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(item.MinLevelForRanks);
             hash.Add(item.AltLevelsPerTier);
-            hash.Add(item.Includes);
-            hash.Add(item.Properties);
+            foreach (var subItem in item.Includes)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.Properties)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1256,12 +1265,15 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.OBTF:
                 {
                     if (lastParsed.ShortCircuit((int)ObjectTemplate_FieldIndex.IsEditorOnly, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsEditorOnly");
                     item.IsEditorOnly = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ObjectTemplate_FieldIndex.IsEditorOnly;
                 }
                 case RecordTypeInts.FULL:
                 {
                     if (lastParsed.ShortCircuit((int)ObjectTemplate_FieldIndex.Name, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -1269,15 +1281,18 @@ namespace Mutagen.Bethesda.Fallout4
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ObjectTemplate_FieldIndex.Name;
                 }
                 case RecordTypeInts.OBTS:
                 {
                     if (lastParsed.ShortCircuit((int)ObjectTemplate_FieldIndex.AddonIndex, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "OBTSLogic");
                     return ObjectTemplateBinaryCreateTranslation<T>.FillBinaryOBTSLogicCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 default:
                     return ParseResult.Stop;

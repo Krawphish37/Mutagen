@@ -897,7 +897,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (item.CS3F is {} CS3FItem)
             {
-                hash.Add(CS3FItem);
+                hash.AddBytes(CS3FItem);
             }
             return hash.ToHashCode();
         }
@@ -1157,15 +1157,19 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.CS3S:
                 {
                     if (lastParsed.ShortCircuit((int)NpcSound_FieldIndex.Sound, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.Sound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NpcSound_FieldIndex.Sound;
                 }
                 case RecordTypeInts.CS3F:
                 {
                     if (lastParsed.ShortCircuit((int)NpcSound_FieldIndex.CS3F, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CS3F");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CS3F = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NpcSound_FieldIndex.CS3F;
                 }
                 default:

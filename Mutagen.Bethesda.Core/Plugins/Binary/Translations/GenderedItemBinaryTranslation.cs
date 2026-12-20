@@ -19,14 +19,18 @@ internal sealed class GenderedItemBinaryTranslation
         MutagenFrame frame,
         BinarySubParseDelegate<MutagenFrame, TItem> transl)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Male");
         if (!transl(frame, out var male))
         {
             throw new ArgumentException();
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Female");
         if (!transl(frame, out var female))
         {
             throw new ArgumentException();
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return new GenderedItem<TItem>(male, female);
     }
     
@@ -47,16 +51,20 @@ internal sealed class GenderedItemBinaryTranslation
             switch ((GenderEnum)markerRec.AsInt32())
             {
                 case GenderEnum.Male:
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Male");
                     if (!transl(frame, out male))
                     {
                         throw new ArgumentException();
                     }
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     break;
                 case GenderEnum.Female:
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Female");
                     if (!transl(frame, out female))
                     {
                         throw new ArgumentException();
                     }
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     break;
             }
         }
@@ -76,14 +84,18 @@ internal sealed class GenderedItemBinaryTranslation
         IBinaryReadStream reader,
         BinarySubParseDelegate<IBinaryReadStream, TItem> transl)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(reader, "Male");
         if (!transl(reader, out var male))
         {
             throw new ArgumentException();
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(reader, "Female");
         if (!transl(reader, out var female))
         {
             throw new ArgumentException();
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
         return new GenderedItem<TItem>(male, female);
     }
 
@@ -93,36 +105,67 @@ internal sealed class GenderedItemBinaryTranslation
         RecordTypeConverter femaleRecordConverter,
         IGenderedItemGetter<TItem?>? existing,
         RecordTypeConverter? maleRecordConverter = null,
-        bool shortCircuit = true)
+        bool shortCircuit = true,
+        BinaryMasterFillDelegate<TItem>? fill = null)
         where TItem : class
     {
         TItem? male = existing?.Male, female = existing?.Female;
-        if (MayRead(frame, male, maleRecordConverter)
-            && transl(frame, out var parsedMale, new TypedParseParams(
-                lengthOverride: null,
-                recordTypeConverter: maleRecordConverter,
-                doNotShortCircuit: !shortCircuit)))
-        {
-            male = parsedMale;
-        }
-        if (MayRead(frame, female, femaleRecordConverter)
-            && transl(frame, out var parsedFemale, new TypedParseParams(
-                lengthOverride: null,
-                recordTypeConverter: femaleRecordConverter,
-                doNotShortCircuit: !shortCircuit)))
-        {
-            female = parsedFemale;
-        }
+        male = ParseHalf(frame, "Male", transl, fill, male, female, maleRecordConverter, new TypedParseParams(
+            lengthOverride: null,
+            recordTypeConverter: maleRecordConverter,
+            doNotShortCircuit: !shortCircuit));
+        female = ParseHalf(frame, "Female", transl, fill, female, male, femaleRecordConverter, new TypedParseParams(
+            lengthOverride: null,
+            recordTypeConverter: femaleRecordConverter,
+            doNotShortCircuit: !shortCircuit));
         return new GenderedItem<TItem?>(male, female);
     }
 
-    // A held half is replaced only by a subrecord its own converter maps
-    private static bool MayRead<TItem>(MutagenFrame frame, TItem? held, RecordTypeConverter? converter)
+    // A gendered field split by record type converters can be triggered again later in the record, so each half
+    // starts from the pair already read:
+    // - a half not read yet reads what follows (and stays unset if nothing of it follows);
+    // - a held half takes a subrecord its own converter maps: added to it (fill), or else replacing it;
+    // - a subrecord that isn't the half's own (e.g. FLLD) goes to a half not read yet; only once both halves are held
+    //   is it added to them in turn (DarkStar patches: MOD2 MOD4 ... STOP FLLD FLLD)
+    private static TItem? ParseHalf<TItem>(
+        MutagenFrame frame,
+        string half,
+        BinaryMasterParseDelegate<TItem> transl,
+        BinaryMasterFillDelegate<TItem>? fill,
+        TItem? held,
+        TItem? other,
+        RecordTypeConverter? converter,
+        TypedParseParams translationParams)
         where TItem : class
     {
-        if (held == null || converter == null) return true;
-        if (frame.Reader.Complete) return false;
-        return converter.ToConversions.ContainsKey(frame.GetSubrecordHeader().RecordType);
+        if (frame.Reader.Complete) return held;
+        var own = converter != null && converter.ToConversions.ContainsKey(frame.GetSubrecordHeader().RecordType);
+        if (held == null || own)
+        {
+            if (held != null && fill != null)
+            {
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, half);
+                fill(frame, held, translationParams);
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                return held;
+            }
+            var startPos = frame.Position;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, half);
+            if (transl(frame, out var item, translationParams) && frame.Position != startPos)
+            {
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                return item;
+            }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
+            return held;
+        }
+        if (other != null && fill != null)
+        {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, half);
+            fill(frame, held, translationParams);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        }
+        return held;
     }
 
     public static GenderedItem<TItem> ParseRequired<TItem>(
@@ -134,14 +177,18 @@ internal sealed class GenderedItemBinaryTranslation
             lengthOverride: null,
             recordTypeConverter: recordTypeConverter,
             doNotShortCircuit: false);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Male");
         if (!transl(frame, out var male, p))
         {
             throw new ArgumentException();
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Female");
         if (!transl(frame, out var female, p))
         {
             throw new ArgumentException();
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return new GenderedItem<TItem>(male, female);
     }
 
@@ -165,11 +212,13 @@ internal sealed class GenderedItemBinaryTranslation
                 break;
             }
             TItem? item;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, type == maleMarker ? "Male" : "Female");
             if (skipMarker)
             {
                 frame.Position += subHeader.TotalLength;
                 if (!transl(frame, out item))
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
                     continue;
                 }
             }
@@ -178,9 +227,11 @@ internal sealed class GenderedItemBinaryTranslation
                 frame.Position += subHeader.HeaderLength;
                 if (!transl(frame.SpawnWithLength(subHeader.ContentLength), out item))
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
                     continue;
                 }
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (type == maleMarker)
             {
                 male = item;
@@ -218,11 +269,13 @@ internal sealed class GenderedItemBinaryTranslation
                 break;
             }
             TItem item;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, type == maleMarker ? "Male" : "Female");
             if (skipMarker)
             {
                 frame.Position += subHeader.TotalLength;
                 if (!transl(frame, out var translItem))
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
                     continue;
                 }
                 item = translItem;
@@ -232,10 +285,12 @@ internal sealed class GenderedItemBinaryTranslation
                 frame.Position += subHeader.HeaderLength;
                 if (!transl(frame.SpawnWithLength(subHeader.ContentLength), out var translItem))
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
                     continue;
                 }
                 item = translItem;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (type == maleMarker)
             {
                 male = item;
@@ -273,18 +328,24 @@ internal sealed class GenderedItemBinaryTranslation
             if (type == maleMarker)
             {
                 frame.Position += subHeader.TotalLength;
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Male");
                 if (transl(frame, out var item, maleRecordConverter))
                 {
                     male = item;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
+                else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
             }
             else if (type == femaleMarker)
             {
                 frame.Position += subHeader.TotalLength;
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Female");
                 if (transl(frame, out var item, femaleRecordConverter))
                 {
                     female = item;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
+                else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
             }
             else
             {
@@ -334,11 +395,13 @@ internal sealed class GenderedItemBinaryTranslation
                 break;
             }
             TItem? item;
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, type == maleMarker ? "Male" : "Female");
             if (skipMarker)
             {
                 frame.Position += subHeader.TotalLength;
                 if (!transl(frame, out item))
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
                     continue;
                 }
             }
@@ -347,9 +410,11 @@ internal sealed class GenderedItemBinaryTranslation
                 frame.Position += subHeader.HeaderLength;
                 if (!transl(frame.SpawnWithLength(subHeader.ContentLength), out item))
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
                     continue;
                 }
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (type == maleMarker)
             {
                 male = item;
@@ -394,10 +459,13 @@ internal sealed class GenderedItemBinaryTranslation
             TypedParseParams p = new TypedParseParams(null, 
                 recordTypeConverter: type == maleMarker ? null : femaleRecordConverter,
                 doNotShortCircuit: false);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, type == maleMarker ? "Male" : "Female");
             if (!transl(frame, out var item, p))
             {
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
                 continue;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (type == maleMarker)
             {
                 male = item;
@@ -443,10 +511,13 @@ internal sealed class GenderedItemBinaryTranslation
             TypedParseParams p = new TypedParseParams(null, 
                 recordTypeConverter: type == maleMarker ? null : femaleRecordConverter,
                 doNotShortCircuit: false);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, type == maleMarker ? "Male" : "Female");
             if (!transl(frame, out var item, p))
             {
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
                 continue;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (type == maleMarker)
             {
                 male = item;

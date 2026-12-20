@@ -314,6 +314,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -351,6 +353,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1877,38 +1881,40 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        GeneralFlags = 7,
-        Unused = 8,
-        BehaviorFlags = 9,
-        Flags = 10,
-        Unused2 = 11,
-        Location = 12,
-        Location2 = 13,
-        ScheduleMonth = 14,
-        ScheduleDayOfWeek = 15,
-        ScheduleDate = 16,
-        ScheduleTime = 17,
-        Duration = 18,
-        Target = 19,
-        Conditions = 20,
-        IdleAnimations = 21,
-        CombatStyle = 22,
-        IsEatMarker = 23,
-        EscortDistance = 24,
-        FollowStartLocationTriggerRadius = 25,
-        IsRepeatable = 26,
-        WeaponData = 27,
-        Target2 = 28,
-        IsUseItem = 29,
-        IsAmbush = 30,
-        DialogueData = 31,
-        DialogueLocation = 32,
-        OnBegin = 33,
-        OnEnd = 34,
-        OnChange = 35,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        GeneralFlags = 9,
+        Unused = 10,
+        BehaviorFlags = 11,
+        Flags = 12,
+        Unused2 = 13,
+        Location = 14,
+        Location2 = 15,
+        ScheduleMonth = 16,
+        ScheduleDayOfWeek = 17,
+        ScheduleDate = 18,
+        ScheduleTime = 19,
+        Duration = 20,
+        Target = 21,
+        Conditions = 22,
+        IdleAnimations = 23,
+        CombatStyle = 24,
+        IsEatMarker = 25,
+        EscortDistance = 26,
+        FollowStartLocationTriggerRadius = 27,
+        IsRepeatable = 28,
+        WeaponData = 29,
+        Target2 = 30,
+        IsUseItem = 31,
+        IsAmbush = 32,
+        DialogueData = 33,
+        DialogueLocation = 34,
+        OnBegin = 35,
+        OnEnd = 36,
+        OnChange = 37,
     }
     #endregion
 
@@ -1921,7 +1927,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 29;
 
-        public const ushort FieldCount = 36;
+        public const ushort FieldCount = 38;
 
         public static readonly Type MaskType = typeof(Package.Mask<>);
 
@@ -2428,6 +2434,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Package_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (Package_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Package_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Package_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Package_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2450,6 +2460,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (Package_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (Package_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (Package_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Package_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2684,7 +2698,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 hash.Add(Targetitem);
             }
-            hash.Add(item.Conditions);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
             if (item.IdleAnimations is {} IdleAnimationsitem)
             {
                 hash.Add(IdleAnimationsitem);
@@ -3786,16 +3803,20 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 case RecordTypeInts.PKDT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Flags");
                     PackageBinaryCreateTranslation.FillBinaryFlagsCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.Flags;
                 }
                 case RecordTypeInts.PLDT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Location");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.Location = Mutagen.Bethesda.Fallout3.PackageLocation.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.Location;
                 }
                 case RecordTypeInts.PLD2:
@@ -3803,14 +3824,18 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)Package_FieldIndex.Location)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Location2");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                         item.Location2 = Mutagen.Bethesda.Fallout3.PackageLocation.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Package_FieldIndex.Location2, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)Package_FieldIndex.DialogueData)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DialogueLocation");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                         item.DialogueLocation = Mutagen.Bethesda.Fallout3.PackageLocation.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Package_FieldIndex.DialogueLocation, nextRecordType);
                     }
                     else
@@ -3818,12 +3843,16 @@ namespace Mutagen.Bethesda.Fallout3
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Location2");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                                 item.Location2 = Mutagen.Bethesda.Fallout3.PackageLocation.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Package_FieldIndex.Location2, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DialogueLocation");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                                 item.DialogueLocation = Mutagen.Bethesda.Fallout3.PackageLocation.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)Package_FieldIndex.DialogueLocation, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -3835,121 +3864,163 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ScheduleMonth");
                     item.ScheduleMonth = dataFrame.ReadInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ScheduleDayOfWeek");
                     item.ScheduleDayOfWeek = EnumBinaryTranslation<Package.DayOfWeek, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ScheduleDate");
                     item.ScheduleDate = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ScheduleTime");
                     item.ScheduleTime = dataFrame.ReadInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Duration");
                     item.Duration = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Package_FieldIndex.Duration;
                 }
                 case RecordTypeInts.PTDT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Target");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.Target = Mutagen.Bethesda.Fallout3.PackageTarget.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.Target;
                 }
                 case RecordTypeInts.CTDA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
                     item.Conditions.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Condition_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.IDLF:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IdleAnimations");
                     item.IdleAnimations = Mutagen.Bethesda.Fallout3.PackageIdles.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.IdleAnimations;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CombatStyle");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CombatStyle.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.CombatStyle;
                 }
                 case RecordTypeInts.PKED:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsEatMarker");
                     item.IsEatMarker = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.IsEatMarker;
                 }
                 case RecordTypeInts.PKE2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EscortDistance");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EscortDistance = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.EscortDistance;
                 }
                 case RecordTypeInts.PKFD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FollowStartLocationTriggerRadius");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.FollowStartLocationTriggerRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.FollowStartLocationTriggerRadius;
                 }
                 case RecordTypeInts.PKPT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "IsRepeatable");
                     PackageBinaryCreateTranslation.FillBinaryIsRepeatableCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.IsRepeatable;
                 }
                 case RecordTypeInts.PKW3:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WeaponData");
                     item.WeaponData = Mutagen.Bethesda.Fallout3.PackageWeaponData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.WeaponData;
                 }
                 case RecordTypeInts.PTD2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Target2");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
                     item.Target2 = Mutagen.Bethesda.Fallout3.PackageTarget.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.Target2;
                 }
                 case RecordTypeInts.PUID:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsUseItem");
                     item.IsUseItem = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.IsUseItem;
                 }
                 case RecordTypeInts.PKAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsAmbush");
                     item.IsAmbush = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.IsAmbush;
                 }
                 case RecordTypeInts.PKDD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DialogueData");
                     item.DialogueData = Mutagen.Bethesda.Fallout3.PackageDialogueData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.DialogueData;
                 }
                 case RecordTypeInts.POBA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnBegin");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength; // Skip marker
                     item.OnBegin = Mutagen.Bethesda.Fallout3.PackageEvent.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.OnBegin;
                 }
                 case RecordTypeInts.POEA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnEnd");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength; // Skip marker
                     item.OnEnd = Mutagen.Bethesda.Fallout3.PackageEvent.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.OnEnd;
                 }
                 case RecordTypeInts.POCA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnChange");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength; // Skip marker
                     item.OnChange = Mutagen.Bethesda.Fallout3.PackageEvent.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Package_FieldIndex.OnChange;
                 }
                 default:
@@ -4026,27 +4097,27 @@ namespace Mutagen.Bethesda.Fallout3
         private RangeInt32? _PSDTLocation;
         #region ScheduleMonth
         private int _ScheduleMonthLocation => _PSDTLocation!.Value.Min;
-        private bool _ScheduleMonth_IsSet => _PSDTLocation.HasValue;
+        private bool _ScheduleMonth_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _ScheduleMonthLocation + 1 >= 1;
         public SByte ScheduleMonth => _ScheduleMonth_IsSet ? (sbyte)_recordData.Slice(_ScheduleMonthLocation, 1)[0] : default(SByte);
         #endregion
         #region ScheduleDayOfWeek
         private int _ScheduleDayOfWeekLocation => _PSDTLocation!.Value.Min + 0x1;
-        private bool _ScheduleDayOfWeek_IsSet => _PSDTLocation.HasValue;
+        private bool _ScheduleDayOfWeek_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _ScheduleDayOfWeekLocation + 1 >= 1;
         public Package.DayOfWeek ScheduleDayOfWeek => _ScheduleDayOfWeek_IsSet ? (Package.DayOfWeek)_recordData.Span.Slice(_ScheduleDayOfWeekLocation, 0x1)[0] : default(Package.DayOfWeek);
         #endregion
         #region ScheduleDate
         private int _ScheduleDateLocation => _PSDTLocation!.Value.Min + 0x2;
-        private bool _ScheduleDate_IsSet => _PSDTLocation.HasValue;
+        private bool _ScheduleDate_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _ScheduleDateLocation + 1 >= 1;
         public Byte ScheduleDate => _ScheduleDate_IsSet ? _recordData.Span[_ScheduleDateLocation] : default(Byte);
         #endregion
         #region ScheduleTime
         private int _ScheduleTimeLocation => _PSDTLocation!.Value.Min + 0x3;
-        private bool _ScheduleTime_IsSet => _PSDTLocation.HasValue;
+        private bool _ScheduleTime_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _ScheduleTimeLocation + 1 >= 1;
         public SByte ScheduleTime => _ScheduleTime_IsSet ? (sbyte)_recordData.Slice(_ScheduleTimeLocation, 1)[0] : default(SByte);
         #endregion
         #region Duration
         private int _DurationLocation => _PSDTLocation!.Value.Min + 0x4;
-        private bool _Duration_IsSet => _PSDTLocation.HasValue;
+        private bool _Duration_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _DurationLocation + 1 >= 4;
         public Int32 Duration => _Duration_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_DurationLocation, 4)) : default(Int32);
         #endregion
         public IPackageTargetGetter? Target { get; private set; }

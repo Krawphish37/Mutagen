@@ -1141,14 +1141,18 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WMSI:
                 {
                     if (lastParsed.ShortCircuit((int)WWiseKeywordMappingItem_FieldIndex.WMSI, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WMSI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WMSI = frame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)WWiseKeywordMappingItem_FieldIndex.WMSI;
                 }
                 case RecordTypeInts.WMSD:
                 {
                     if (lastParsed.ShortCircuit((int)WWiseKeywordMappingItem_FieldIndex.Sound, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sound");
                     item.Sound = Mutagen.Bethesda.Starfield.WWiseKeywordMappingSoundItem.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)WWiseKeywordMappingItem_FieldIndex.Sound;
                 }
                 default:

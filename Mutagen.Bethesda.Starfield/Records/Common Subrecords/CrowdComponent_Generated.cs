@@ -1026,9 +1026,12 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (item.CDNS is {} CDNSItem)
             {
-                hash.Add(CDNSItem);
+                hash.AddBytes(CDNSItem);
             }
-            hash.Add(item.Items);
+            foreach (var subItem in item.Items)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1336,14 +1339,18 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.CDND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CDND");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CDND = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CrowdComponent_FieldIndex.CDND;
                 }
                 case RecordTypeInts.CDNS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CDNS");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CDNS = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CrowdComponent_FieldIndex.CDNS;
                 }
                 case RecordTypeInts.PRPS:
@@ -1352,12 +1359,14 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.STRV:
                 case RecordTypeInts.FLTV:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
                     item.Items.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<CrowdComponentItem>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: CrowdComponentItem_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: CrowdComponentItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CrowdComponent_FieldIndex.Items;
                 }
                 default:

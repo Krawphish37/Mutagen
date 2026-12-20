@@ -140,6 +140,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -153,6 +155,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -977,14 +981,16 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        Quest = 7,
-        Scenes = 8,
-        VNAM = 9,
-        XNAMs = 10,
-        VNAM2 = 11,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        Quest = 9,
+        Scenes = 10,
+        VNAM = 11,
+        XNAMs = 12,
+        VNAM2 = 13,
     }
     #endregion
 
@@ -997,7 +1003,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 12;
+        public const ushort FieldCount = 14;
 
         public static readonly Type MaskType = typeof(SceneCollection.Mask<>);
 
@@ -1285,6 +1291,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (SceneCollection_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (SceneCollection_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SceneCollection_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (SceneCollection_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (SceneCollection_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1307,6 +1317,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (SceneCollection_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (SceneCollection_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SceneCollection_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (SceneCollection_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1370,12 +1384,18 @@ namespace Mutagen.Bethesda.Fallout4
         {
             var hash = new HashCode();
             hash.Add(item.Quest);
-            hash.Add(item.Scenes);
+            foreach (var subItem in item.Scenes)
+            {
+                hash.Add(subItem);
+            }
             if (item.VNAM is {} VNAMitem)
             {
                 hash.Add(VNAMitem);
             }
-            hash.Add(item.XNAMs);
+            foreach (var subItem in item.XNAMs)
+            {
+                hash.Add(subItem);
+            }
             if (item.VNAM2 is {} VNAM2item)
             {
                 hash.Add(VNAM2item);
@@ -1853,18 +1873,22 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.QNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Quest");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Quest.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SceneCollection_FieldIndex.Quest;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Scenes");
                     item.Scenes.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<SceneCollectionItem>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: SceneCollectionItem_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: SceneCollectionItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SceneCollection_FieldIndex.Scenes;
                 }
                 case RecordTypeInts.VNAM:
@@ -1872,14 +1896,18 @@ namespace Mutagen.Bethesda.Fallout4
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)SceneCollection_FieldIndex.Scenes)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNAM");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.VNAM = frame.ReadInt32();
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)SceneCollection_FieldIndex.VNAM, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)SceneCollection_FieldIndex.XNAMs)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNAM2");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.VNAM2 = frame.ReadInt32();
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)SceneCollection_FieldIndex.VNAM2, nextRecordType);
                     }
                     else
@@ -1887,12 +1915,16 @@ namespace Mutagen.Bethesda.Fallout4
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNAM");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.VNAM = frame.ReadInt32();
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)SceneCollection_FieldIndex.VNAM, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VNAM2");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.VNAM2 = frame.ReadInt32();
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)SceneCollection_FieldIndex.VNAM2, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -1901,11 +1933,13 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.XNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "XNAMs");
                     item.XNAMs.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<P2Int>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.XNAM),
                             transl: P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SceneCollection_FieldIndex.XNAMs;
                 }
                 default:

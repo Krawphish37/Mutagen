@@ -247,6 +247,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -271,6 +273,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1420,25 +1424,27 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        VirtualMachineAdapter = 7,
-        ObjectBounds = 8,
-        DirtinessScale = 9,
-        ObjectPaletteDefaults = 10,
-        Components = 11,
-        Transforms = 12,
-        PTTA = 13,
-        SnapBehavior = 14,
-        Material = 15,
-        UnknownData1 = 16,
-        UnknownData2 = 17,
-        UnknownData3 = 18,
-        UnknownData4 = 19,
-        UnknownData5 = 20,
-        UnknownData6 = 21,
-        DATADataTypeState = 22,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        VirtualMachineAdapter = 9,
+        ObjectBounds = 10,
+        DirtinessScale = 11,
+        ObjectPaletteDefaults = 12,
+        Components = 13,
+        Transforms = 14,
+        PTTA = 15,
+        SnapBehavior = 16,
+        Material = 17,
+        UnknownData1 = 18,
+        UnknownData2 = 19,
+        UnknownData3 = 20,
+        UnknownData4 = 21,
+        UnknownData5 = 22,
+        UnknownData6 = 23,
+        DATADataTypeState = 24,
     }
     #endregion
 
@@ -1451,7 +1457,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 16;
 
-        public const ushort FieldCount = 23;
+        public const ushort FieldCount = 25;
 
         public static readonly Type MaskType = typeof(ProjectedDecal.Mask<>);
 
@@ -1846,6 +1852,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (ProjectedDecal_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (ProjectedDecal_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ProjectedDecal_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ProjectedDecal_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (ProjectedDecal_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1868,6 +1878,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (ProjectedDecal_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (ProjectedDecal_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (ProjectedDecal_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ProjectedDecal_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -2004,7 +2018,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(ObjectPaletteDefaultsitem);
             }
-            hash.Add(item.Components);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             if (item.Transforms is {} Transformsitem)
             {
                 hash.Add(Transformsitem);
@@ -2743,59 +2760,77 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VMAD:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VirtualMachineAdapter");
                     item.VirtualMachineAdapter = Mutagen.Bethesda.Starfield.VirtualMachineAdapter.CreateFromBinary(
                         frame: frame,
                         translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ProjectedDecal_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.OBND:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
                     item.ObjectBounds = Mutagen.Bethesda.Starfield.ObjectBounds.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ProjectedDecal_FieldIndex.ObjectBounds;
                 }
                 case RecordTypeInts.ODTY:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirtinessScale", true);
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DirtinessScale = PercentBinaryTranslation.Parse(
                         reader: frame,
                         integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ProjectedDecal_FieldIndex.DirtinessScale;
                 }
                 case RecordTypeInts.OPDS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectPaletteDefaults");
                     item.ObjectPaletteDefaults = Mutagen.Bethesda.Starfield.ObjectPaletteDefaults.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ProjectedDecal_FieldIndex.ObjectPaletteDefaults;
                 }
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ProjectedDecal_FieldIndex.Components;
                 }
                 case RecordTypeInts.PTT2:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Transforms");
                     item.Transforms = Mutagen.Bethesda.Starfield.Transforms.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ProjectedDecal_FieldIndex.Transforms;
                 }
                 case RecordTypeInts.PTTA:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PTTA");
                     item.PTTA = Mutagen.Bethesda.Starfield.PTTA.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ProjectedDecal_FieldIndex.PTTA;
                 }
                 case RecordTypeInts.SNBH:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SnapBehavior");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.SnapBehavior.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ProjectedDecal_FieldIndex.SnapBehavior;
                 }
                 case RecordTypeInts.DODT:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Material");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Material.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ProjectedDecal_FieldIndex.Material;
                 }
                 case RecordTypeInts.DATA:
@@ -2803,22 +2838,34 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownData1");
                     item.UnknownData1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownData2");
                     item.UnknownData2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownData3");
                     item.UnknownData3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownData4");
                     item.UnknownData4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownData5");
                     item.UnknownData5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= ProjectedDecal.DATADataType.Break0;
                         return (int)ProjectedDecal_FieldIndex.UnknownData5;
                     }
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownData6");
                     item.UnknownData6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)ProjectedDecal_FieldIndex.UnknownData6;
                 }
                 case RecordTypeInts.XXXX:
@@ -2926,32 +2973,32 @@ namespace Mutagen.Bethesda.Starfield
         public ProjectedDecal.DATADataType DATADataTypeState { get; private set; }
         #region UnknownData1
         private int _UnknownData1Location => _DATALocation!.Value.Min;
-        private bool _UnknownData1_IsSet => _DATALocation.HasValue;
+        private bool _UnknownData1_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownData1Location + 1 >= 4;
         public Single UnknownData1 => _UnknownData1_IsSet ? _recordData.Slice(_UnknownData1Location, 4).Float() : default(Single);
         #endregion
         #region UnknownData2
         private int _UnknownData2Location => _DATALocation!.Value.Min + 0x4;
-        private bool _UnknownData2_IsSet => _DATALocation.HasValue;
+        private bool _UnknownData2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownData2Location + 1 >= 4;
         public Single UnknownData2 => _UnknownData2_IsSet ? _recordData.Slice(_UnknownData2Location, 4).Float() : default(Single);
         #endregion
         #region UnknownData3
         private int _UnknownData3Location => _DATALocation!.Value.Min + 0x8;
-        private bool _UnknownData3_IsSet => _DATALocation.HasValue;
+        private bool _UnknownData3_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownData3Location + 1 >= 4;
         public Single UnknownData3 => _UnknownData3_IsSet ? _recordData.Slice(_UnknownData3Location, 4).Float() : default(Single);
         #endregion
         #region UnknownData4
         private int _UnknownData4Location => _DATALocation!.Value.Min + 0xC;
-        private bool _UnknownData4_IsSet => _DATALocation.HasValue;
+        private bool _UnknownData4_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownData4Location + 1 >= 4;
         public Single UnknownData4 => _UnknownData4_IsSet ? _recordData.Slice(_UnknownData4Location, 4).Float() : default(Single);
         #endregion
         #region UnknownData5
         private int _UnknownData5Location => _DATALocation!.Value.Min + 0x10;
-        private bool _UnknownData5_IsSet => _DATALocation.HasValue;
+        private bool _UnknownData5_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownData5Location + 1 >= 4;
         public Single UnknownData5 => _UnknownData5_IsSet ? _recordData.Slice(_UnknownData5Location, 4).Float() : default(Single);
         #endregion
         #region UnknownData6
         private int _UnknownData6Location => _DATALocation!.Value.Min + 0x14;
-        private bool _UnknownData6_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(ProjectedDecal.DATADataType.Break0);
+        private bool _UnknownData6_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(ProjectedDecal.DATADataType.Break0) && _DATALocation!.Value.Max - _UnknownData6Location + 1 >= 4;
         public Single UnknownData6 => _UnknownData6_IsSet ? _recordData.Slice(_UnknownData6Location, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(

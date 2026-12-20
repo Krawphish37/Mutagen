@@ -693,6 +693,7 @@ public class MajorRecordEnumerationModule : GenerationModule
                                     break;
                                 case ObjectGeneration targetObj:
                                     targetObj.AppendSwitchCases(sb);
+                                    await targetObj.AppendInheritingClassSwitchCases(sb);
                                     break;
                                 case string str:
                                     if (str != "default:")
@@ -859,6 +860,16 @@ public class MajorRecordEnumerationModule : GenerationModule
                     switch (await MajorRecordModule.HasMajorRecords(contLoqui, includeBaseClass: true))
                     {
                         case Case.Yes:
+                            if (contLoqui.RefType == LoquiType.LoquiRefType.Interface)
+                            {
+                                // Lets lists that know their items' types skip the others without constructing them
+                                fieldGen.AppendLine($"foreach (var subItem in {accessor}.{field.Name}{(field.Nullable ? ".EmptyIfNull()" : null)}.WhereAssignableTo(type))");
+                                using (fieldGen.CurlyBrace())
+                                {
+                                    await LoquiTypeHandler(fieldGen, $"subItem", contLoqui, generic: "TMajor", checkType: false);
+                                }
+                                break;
+                            }
                             fieldGen.AppendLine($"foreach (var subItem in {accessor}.{field.Name}{(field.Nullable ? ".EmptyIfNull()" : null)})");
                             using (fieldGen.CurlyBrace())
                             {
@@ -886,10 +897,11 @@ public class MajorRecordEnumerationModule : GenerationModule
             if (dictLoqui.RefType == LoquiType.LoquiRefType.Generic)
             {
                 fieldGen.AppendLine($"var assignable = type.IsAssignableFrom(typeof({dictLoqui.GenericDef.Name}));");
+                fieldGen.AppendLine($"var inheriting = !assignable && typeof({dictLoqui.GenericDef.Name}).IsAssignableFrom(type);");
                 fieldGen.AppendLine($"foreach (var item in obj.{field.Name}.Items)");
                 using (fieldGen.CurlyBrace())
                 {
-                    fieldGen.AppendLine($"if (assignable)");
+                    fieldGen.AppendLine($"if (assignable || (inheriting && type.IsInstanceOfType(item)))");
                     using (fieldGen.CurlyBrace())
                     {
                         fieldGen.AppendLine($"yield return item;");

@@ -171,6 +171,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -189,6 +191,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1047,19 +1051,21 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        Name = 7,
-        FeatureType = 8,
-        XOffset = 9,
-        YOffset = 10,
-        UnknownFNAM1 = 11,
-        Width = 12,
-        Height = 13,
-        UnknownFNAM2 = 14,
-        Texture = 15,
-        ImageSpace = 16,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        Name = 9,
+        FeatureType = 10,
+        XOffset = 11,
+        YOffset = 12,
+        UnknownFNAM1 = 13,
+        Width = 14,
+        Height = 15,
+        UnknownFNAM2 = 16,
+        Texture = 17,
+        ImageSpace = 18,
     }
     #endregion
 
@@ -1072,7 +1078,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 10;
 
-        public const ushort FieldCount = 17;
+        public const ushort FieldCount = 19;
 
         public static readonly Type MaskType = typeof(PhotoModeFeature.Mask<>);
 
@@ -1363,6 +1369,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (PhotoModeFeature_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (PhotoModeFeature_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (PhotoModeFeature_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PhotoModeFeature_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (PhotoModeFeature_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1385,6 +1395,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (PhotoModeFeature_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (PhotoModeFeature_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (PhotoModeFeature_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PhotoModeFeature_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1943,6 +1957,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.FULL:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
@@ -1950,6 +1965,7 @@ namespace Mutagen.Bethesda.Starfield
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PhotoModeFeature_FieldIndex.Name;
                 }
                 case RecordTypeInts.FNAM:
@@ -1957,36 +1973,54 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FeatureType");
                     item.FeatureType = EnumBinaryTranslation<PhotoModeFeature.Mode, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "XOffset");
                     item.XOffset = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "YOffset");
                     item.YOffset = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 8) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownFNAM1");
                     item.UnknownFNAM1 = dataFrame.ReadInt64();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Width");
                     item.Width = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Height");
                     item.Height = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownFNAM2");
                     item.UnknownFNAM2 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)PhotoModeFeature_FieldIndex.UnknownFNAM2;
                 }
                 case RecordTypeInts.HNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Texture");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Texture = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PhotoModeFeature_FieldIndex.Texture;
                 }
                 case RecordTypeInts.INAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImageSpace");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ImageSpace.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PhotoModeFeature_FieldIndex.ImageSpace;
                 }
                 default:
@@ -2063,37 +2097,37 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _FNAMLocation;
         #region FeatureType
         private int _FeatureTypeLocation => _FNAMLocation!.Value.Min;
-        private bool _FeatureType_IsSet => _FNAMLocation.HasValue;
+        private bool _FeatureType_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FeatureTypeLocation + 1 >= 1;
         public PhotoModeFeature.Mode FeatureType => _FeatureType_IsSet ? (PhotoModeFeature.Mode)_recordData.Span.Slice(_FeatureTypeLocation, 0x1)[0] : default(PhotoModeFeature.Mode);
         #endregion
         #region XOffset
         private int _XOffsetLocation => _FNAMLocation!.Value.Min + 0x1;
-        private bool _XOffset_IsSet => _FNAMLocation.HasValue;
+        private bool _XOffset_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _XOffsetLocation + 1 >= 4;
         public Single XOffset => _XOffset_IsSet ? _recordData.Slice(_XOffsetLocation, 4).Float() : default(Single);
         #endregion
         #region YOffset
         private int _YOffsetLocation => _FNAMLocation!.Value.Min + 0x5;
-        private bool _YOffset_IsSet => _FNAMLocation.HasValue;
+        private bool _YOffset_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _YOffsetLocation + 1 >= 4;
         public Single YOffset => _YOffset_IsSet ? _recordData.Slice(_YOffsetLocation, 4).Float() : default(Single);
         #endregion
         #region UnknownFNAM1
         private int _UnknownFNAM1Location => _FNAMLocation!.Value.Min + 0x9;
-        private bool _UnknownFNAM1_IsSet => _FNAMLocation.HasValue;
+        private bool _UnknownFNAM1_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _UnknownFNAM1Location + 1 >= 8;
         public Int64 UnknownFNAM1 => _UnknownFNAM1_IsSet ? BinaryPrimitives.ReadInt64LittleEndian(_recordData.Slice(_UnknownFNAM1Location, 8)) : default(Int64);
         #endregion
         #region Width
         private int _WidthLocation => _FNAMLocation!.Value.Min + 0x11;
-        private bool _Width_IsSet => _FNAMLocation.HasValue;
+        private bool _Width_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _WidthLocation + 1 >= 4;
         public UInt32 Width => _Width_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_WidthLocation, 4)) : default(UInt32);
         #endregion
         #region Height
         private int _HeightLocation => _FNAMLocation!.Value.Min + 0x15;
-        private bool _Height_IsSet => _FNAMLocation.HasValue;
+        private bool _Height_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _HeightLocation + 1 >= 4;
         public UInt32 Height => _Height_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_HeightLocation, 4)) : default(UInt32);
         #endregion
         #region UnknownFNAM2
         private int _UnknownFNAM2Location => _FNAMLocation!.Value.Min + 0x19;
-        private bool _UnknownFNAM2_IsSet => _FNAMLocation.HasValue;
+        private bool _UnknownFNAM2_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _UnknownFNAM2Location + 1 >= 4;
         public UInt32 UnknownFNAM2 => _UnknownFNAM2_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_UnknownFNAM2Location, 4)) : default(UInt32);
         #endregion
         #region Texture

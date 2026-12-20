@@ -877,11 +877,11 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             if (item.WFIR is {} WFIRItem)
             {
-                hash.Add(WFIRItem);
+                hash.AddBytes(WFIRItem);
             }
             if (item.WAIM is {} WAIMItem)
             {
-                hash.Add(WAIMItem);
+                hash.AddBytes(WAIMItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1158,14 +1158,18 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.WFIR:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WFIR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WFIR = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AdaptiveTriggerDataComponent_FieldIndex.WFIR;
                 }
                 case RecordTypeInts.WAIM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WAIM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WAIM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AdaptiveTriggerDataComponent_FieldIndex.WAIM;
                 }
                 default:

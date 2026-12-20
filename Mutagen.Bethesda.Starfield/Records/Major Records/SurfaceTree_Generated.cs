@@ -186,6 +186,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -202,6 +204,8 @@ namespace Mutagen.Bethesda.Starfield
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1189,17 +1193,19 @@ namespace Mutagen.Bethesda.Starfield
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        StarfieldMajorRecordFlags = 6,
-        Components = 7,
-        CNAM = 8,
-        DNAM = 9,
-        SurfacePatterns = 10,
-        GNAM = 11,
-        SurfacePatterns2 = 12,
-        GNAM2 = 13,
-        Filter = 14,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        StarfieldMajorRecordFlags = 8,
+        Components = 9,
+        CNAM = 10,
+        DNAM = 11,
+        SurfacePatterns = 12,
+        GNAM = 13,
+        SurfacePatterns2 = 14,
+        GNAM2 = 15,
+        Filter = 16,
     }
     #endregion
 
@@ -1212,7 +1218,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 17;
 
         public static readonly Type MaskType = typeof(SurfaceTree.Mask<>);
 
@@ -1562,6 +1568,10 @@ namespace Mutagen.Bethesda.Starfield
                     return (SurfaceTree_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
                     return (SurfaceTree_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SurfaceTree_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (SurfaceTree_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (SurfaceTree_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1584,6 +1594,10 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.VersionControl:
                     return (SurfaceTree_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (SurfaceTree_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (SurfaceTree_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (SurfaceTree_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1658,18 +1672,27 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ISurfaceTreeGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Components);
-            hash.Add(item.CNAM);
-            hash.Add(item.DNAM);
-            hash.Add(item.SurfacePatterns);
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
+            hash.AddBytes(item.CNAM);
+            hash.AddBytes(item.DNAM);
+            foreach (var subItem in item.SurfacePatterns)
+            {
+                hash.Add(subItem);
+            }
             if (item.GNAM is {} GNAMItem)
             {
-                hash.Add(GNAMItem);
+                hash.AddBytes(GNAMItem);
             }
-            hash.Add(item.SurfacePatterns2);
+            foreach (var subItem in item.SurfacePatterns2)
+            {
+                hash.Add(subItem);
+            }
             if (item.GNAM2 is {} GNAM2Item)
             {
-                hash.Add(GNAM2Item);
+                hash.AddBytes(GNAM2Item);
             }
             hash.Add(item.Filter);
             hash.Add(base.GetHashCode());
@@ -2205,24 +2228,30 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.BFCB:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
                     item.Components.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: AComponent_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfaceTree_FieldIndex.Components;
                 }
                 case RecordTypeInts.CNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.CNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfaceTree_FieldIndex.CNAM;
                 }
                 case RecordTypeInts.DNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.DNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfaceTree_FieldIndex.DNAM;
                 }
                 case RecordTypeInts.FNAM:
@@ -2230,22 +2259,26 @@ namespace Mutagen.Bethesda.Starfield
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.DNAM)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SurfacePatterns");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SurfacePatterns.SetTo(
                             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISurfacePatternGetter>>.Instance.Parse(
                                 reader: frame,
                                 amount: 65536,
                                 transl: FormLinkBinaryTranslation.Instance.Parse));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)SurfaceTree_FieldIndex.SurfacePatterns, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.GNAM)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SurfacePatterns2");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.SurfacePatterns2.SetTo(
                             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISurfacePatternGetter>>.Instance.Parse(
                                 reader: frame,
                                 amount: 65536,
                                 transl: FormLinkBinaryTranslation.Instance.Parse));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)SurfaceTree_FieldIndex.SurfacePatterns2, nextRecordType);
                     }
                     else
@@ -2253,20 +2286,24 @@ namespace Mutagen.Bethesda.Starfield
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SurfacePatterns");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SurfacePatterns.SetTo(
                                     Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISurfacePatternGetter>>.Instance.Parse(
                                         reader: frame,
                                         amount: 65536,
                                         transl: FormLinkBinaryTranslation.Instance.Parse));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)SurfaceTree_FieldIndex.SurfacePatterns, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SurfacePatterns2");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.SurfacePatterns2.SetTo(
                                     Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISurfacePatternGetter>>.Instance.Parse(
                                         reader: frame,
                                         amount: 65536,
                                         transl: FormLinkBinaryTranslation.Instance.Parse));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)SurfaceTree_FieldIndex.SurfacePatterns2, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -2278,14 +2315,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.SurfacePatterns)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.GNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)SurfaceTree_FieldIndex.GNAM, nextRecordType);
                     }
                     else if (lastParsed.ParsedIndex.Value <= (int)SurfaceTree_FieldIndex.SurfacePatterns2)
                     {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM2");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         item.GNAM2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)SurfaceTree_FieldIndex.GNAM2, nextRecordType);
                     }
                     else
@@ -2293,12 +2334,16 @@ namespace Mutagen.Bethesda.Starfield
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.GNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)SurfaceTree_FieldIndex.GNAM, nextRecordType);
                             case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM2");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 item.GNAM2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)SurfaceTree_FieldIndex.GNAM2, nextRecordType);
                             default:
                                 throw new NotImplementedException();
@@ -2307,11 +2352,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM1:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Filter");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Filter = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfaceTree_FieldIndex.Filter;
                 }
                 case RecordTypeInts.XXXX:

@@ -1174,13 +1174,13 @@ namespace Mutagen.Bethesda.Skyrim
         {
             var hash = new HashCode();
             hash.Add(item.Versioning);
-            hash.Add(item.DirectionalXPlus);
-            hash.Add(item.DirectionalXMinus);
-            hash.Add(item.DirectionalYPlus);
-            hash.Add(item.DirectionalYMinus);
-            hash.Add(item.DirectionalZPlus);
-            hash.Add(item.DirectionalZMinus);
-            hash.Add(item.Specular);
+            hash.Add(item.DirectionalXPlus.ToArgb());
+            hash.Add(item.DirectionalXMinus.ToArgb());
+            hash.Add(item.DirectionalYPlus.ToArgb());
+            hash.Add(item.DirectionalYMinus.ToArgb());
+            hash.Add(item.DirectionalZPlus.ToArgb());
+            hash.Add(item.DirectionalZMinus.ToArgb());
+            hash.Add(item.Specular.ToArgb());
             hash.Add(item.Scale);
             return hash.ToHashCode();
         }
@@ -1430,19 +1430,35 @@ namespace Mutagen.Bethesda.Skyrim
             IAmbientColors item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirectionalXPlus");
             item.DirectionalXPlus = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirectionalXMinus");
             item.DirectionalXMinus = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirectionalYPlus");
             item.DirectionalYPlus = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirectionalYMinus");
             item.DirectionalYMinus = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirectionalZPlus");
             item.DirectionalZPlus = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirectionalZMinus");
             item.DirectionalZMinus = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= AmbientColors.VersioningBreaks.Break0;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Specular");
             item.Specular = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Scale");
             item.Scale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

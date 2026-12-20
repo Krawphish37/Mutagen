@@ -190,7 +190,27 @@ public class GenderedTypeBinaryTranslationGeneration : BinaryTranslationGenerati
             {
                 args.Add($"existing: {itemAccessor}");
             }
+
+            if (MergesIntoExisting(gender))
+            {
+                args.Add("fill: static (r, i, p) => i.CopyInFromBinary(r, p)");
+            }
         }
+    }
+
+    /// <summary>
+    /// Gendered loqui fields split by record type converters, with no markers, can be triggered more than once
+    /// in a record (eg. a trailing FLLD).  Those parses add to the halves already read instead of replacing them.
+    /// </summary>
+    private static bool MergesIntoExisting(GenderedType gender)
+    {
+        return gender.SubTypeGeneration is LoquiType
+               && gender.SubTypeGeneration.IsNullable
+               && gender.FemaleConversions != null
+               && !gender.MaleMarker.HasValue
+               && !gender.GenderEnumRecord.HasValue
+               && !gender.MarkerPerGender
+               && !gender.SubTypeGeneration.GetFieldData().MarkerType.HasValue;
     }
 
     public override async Task GenerateCopyInRet(
@@ -467,7 +487,7 @@ public class GenderedTypeBinaryTranslationGeneration : BinaryTranslationGenerati
             else
             {
                 DataBinaryTranslationGeneration.GenerateWrapperExtraMembers(sb, dataType, objGen, typeGen,
-                    passedLengthAccessor);
+                    passedLengthAccessor, expectedLength: subLen * 2);
                 sb.AppendLine(
                     $"public IGenderedItemGetter<{gendered.SubTypeGeneration.TypeName(getter: true, needsCovariance: true)}>{(typeGen.Nullable ? "?" : null)} {typeGen.Name}");
                 using (sb.CurlyBrace())
@@ -654,6 +674,11 @@ public class GenderedTypeBinaryTranslationGeneration : BinaryTranslationGenerati
                         }
 
                         args.Add($"existing: _{typeGen.Name}Overlay");
+
+                        if (callName == "Factory" && MergesIntoExisting(gendered))
+                        {
+                            args.Add("merge: static (e, f, p) => { var m = e.DeepCopy(); m.CopyInFromBinary(f, p); return m; }");
+                        }
                     }
                 }
                 else

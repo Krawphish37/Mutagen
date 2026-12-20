@@ -123,6 +123,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -140,6 +142,8 @@ namespace Mutagen.Bethesda.Fallout4
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -948,18 +952,20 @@ namespace Mutagen.Bethesda.Fallout4
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout4MajorRecordFlags = 6,
-        BackColor = 7,
-        ForwardColor = 8,
-        Intensity = 9,
-        AirColorScale = 10,
-        BackColorScale = 11,
-        ForwardColorScale = 12,
-        BackPhase = 13,
-        AirColor = 14,
-        ForwardPhase = 15,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout4MajorRecordFlags = 8,
+        BackColor = 9,
+        ForwardColor = 10,
+        Intensity = 11,
+        AirColorScale = 12,
+        BackColorScale = 13,
+        ForwardColorScale = 14,
+        BackPhase = 15,
+        AirColor = 16,
+        ForwardPhase = 17,
     }
     #endregion
 
@@ -972,7 +978,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 9;
 
-        public const ushort FieldCount = 16;
+        public const ushort FieldCount = 18;
 
         public static readonly Type MaskType = typeof(GodRays.Mask<>);
 
@@ -1251,6 +1257,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return (GodRays_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.EditorID:
                     return (GodRays_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (GodRays_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (GodRays_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (GodRays_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1273,6 +1283,10 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.VersionControl:
                     return (GodRays_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (GodRays_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (GodRays_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (GodRays_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1351,14 +1365,14 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(IGodRaysGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.BackColor);
-            hash.Add(item.ForwardColor);
+            hash.Add(item.BackColor.ToArgb());
+            hash.Add(item.ForwardColor.ToArgb());
             hash.Add(item.Intensity);
             hash.Add(item.AirColorScale);
             hash.Add(item.BackColorScale);
             hash.Add(item.ForwardColorScale);
             hash.Add(item.BackPhase);
-            hash.Add(item.AirColor);
+            hash.Add(item.AirColor.ToArgb());
             hash.Add(item.ForwardPhase);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1816,23 +1830,41 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackColor");
                     item.BackColor = dataFrame.ReadColor(ColorBinaryType.NoAlphaFloat);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardColor");
                     item.ForwardColor = dataFrame.ReadColor(ColorBinaryType.NoAlphaFloat);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Intensity");
                     item.Intensity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AirColorScale");
                     item.AirColorScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackColorScale");
                     item.BackColorScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardColorScale");
                     item.ForwardColorScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackPhase");
                     item.BackPhase = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AirColor");
                     item.AirColor = dataFrame.ReadColor(ColorBinaryType.NoAlphaFloat);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardPhase");
                     item.ForwardPhase = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)GodRays_FieldIndex.ForwardPhase;
                 }
                 default:
@@ -1896,47 +1928,47 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _DATALocation;
         #region BackColor
         private int _BackColorLocation => _DATALocation!.Value.Min;
-        private bool _BackColor_IsSet => _DATALocation.HasValue;
+        private bool _BackColor_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _BackColorLocation + 1 >= 12;
         public Color BackColor => _BackColor_IsSet ? _recordData.Slice(_BackColorLocation, 12).ReadColor(ColorBinaryType.NoAlphaFloat) : default(Color);
         #endregion
         #region ForwardColor
         private int _ForwardColorLocation => _DATALocation!.Value.Min + 0xC;
-        private bool _ForwardColor_IsSet => _DATALocation.HasValue;
+        private bool _ForwardColor_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ForwardColorLocation + 1 >= 12;
         public Color ForwardColor => _ForwardColor_IsSet ? _recordData.Slice(_ForwardColorLocation, 12).ReadColor(ColorBinaryType.NoAlphaFloat) : default(Color);
         #endregion
         #region Intensity
         private int _IntensityLocation => _DATALocation!.Value.Min + 0x18;
-        private bool _Intensity_IsSet => _DATALocation.HasValue;
+        private bool _Intensity_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _IntensityLocation + 1 >= 4;
         public Single Intensity => _Intensity_IsSet ? _recordData.Slice(_IntensityLocation, 4).Float() : default(Single);
         #endregion
         #region AirColorScale
         private int _AirColorScaleLocation => _DATALocation!.Value.Min + 0x1C;
-        private bool _AirColorScale_IsSet => _DATALocation.HasValue;
+        private bool _AirColorScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AirColorScaleLocation + 1 >= 4;
         public Single AirColorScale => _AirColorScale_IsSet ? _recordData.Slice(_AirColorScaleLocation, 4).Float() : default(Single);
         #endregion
         #region BackColorScale
         private int _BackColorScaleLocation => _DATALocation!.Value.Min + 0x20;
-        private bool _BackColorScale_IsSet => _DATALocation.HasValue;
+        private bool _BackColorScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _BackColorScaleLocation + 1 >= 4;
         public Single BackColorScale => _BackColorScale_IsSet ? _recordData.Slice(_BackColorScaleLocation, 4).Float() : default(Single);
         #endregion
         #region ForwardColorScale
         private int _ForwardColorScaleLocation => _DATALocation!.Value.Min + 0x24;
-        private bool _ForwardColorScale_IsSet => _DATALocation.HasValue;
+        private bool _ForwardColorScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ForwardColorScaleLocation + 1 >= 4;
         public Single ForwardColorScale => _ForwardColorScale_IsSet ? _recordData.Slice(_ForwardColorScaleLocation, 4).Float() : default(Single);
         #endregion
         #region BackPhase
         private int _BackPhaseLocation => _DATALocation!.Value.Min + 0x28;
-        private bool _BackPhase_IsSet => _DATALocation.HasValue;
+        private bool _BackPhase_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _BackPhaseLocation + 1 >= 4;
         public Single BackPhase => _BackPhase_IsSet ? _recordData.Slice(_BackPhaseLocation, 4).Float() : default(Single);
         #endregion
         #region AirColor
         private int _AirColorLocation => _DATALocation!.Value.Min + 0x2C;
-        private bool _AirColor_IsSet => _DATALocation.HasValue;
+        private bool _AirColor_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AirColorLocation + 1 >= 12;
         public Color AirColor => _AirColor_IsSet ? _recordData.Slice(_AirColorLocation, 12).ReadColor(ColorBinaryType.NoAlphaFloat) : default(Color);
         #endregion
         #region ForwardPhase
         private int _ForwardPhaseLocation => _DATALocation!.Value.Min + 0x38;
-        private bool _ForwardPhase_IsSet => _DATALocation.HasValue;
+        private bool _ForwardPhase_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ForwardPhaseLocation + 1 >= 4;
         public Single ForwardPhase => _ForwardPhase_IsSet ? _recordData.Slice(_ForwardPhaseLocation, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(

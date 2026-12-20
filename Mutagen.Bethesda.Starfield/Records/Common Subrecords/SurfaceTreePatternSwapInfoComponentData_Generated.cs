@@ -960,8 +960,11 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ISurfaceTreePatternSwapInfoComponentDataGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Data);
-            hash.Add(item.Unknown);
+            foreach (var subItem in item.Data)
+            {
+                hash.Add(subItem);
+            }
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -1205,12 +1208,16 @@ namespace Mutagen.Bethesda.Starfield
             ISurfaceTreePatternSwapInfoComponentData item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Data");
             item.Data.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<SurfaceTreePatternSwapInfoItem>.Instance.Parse(
-                    amount: checked((int)frame.ReadUInt32()),
+                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                     reader: frame,
                     transl: SurfaceTreePatternSwapInfoItem.TryCreateFromBinary));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }

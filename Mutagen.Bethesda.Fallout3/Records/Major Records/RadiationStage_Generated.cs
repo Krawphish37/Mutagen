@@ -102,6 +102,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -112,6 +114,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -703,11 +707,13 @@ namespace Mutagen.Bethesda.Fallout3
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        Fallout3MajorRecordFlags = 6,
-        TriggerThreshold = 7,
-        ActorEffect = 8,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        Fallout3MajorRecordFlags = 8,
+        TriggerThreshold = 9,
+        ActorEffect = 10,
     }
     #endregion
 
@@ -720,7 +726,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 2;
 
-        public const ushort FieldCount = 9;
+        public const ushort FieldCount = 11;
 
         public static readonly Type MaskType = typeof(RadiationStage.Mask<>);
 
@@ -958,6 +964,10 @@ namespace Mutagen.Bethesda.Fallout3
                     return (RadiationStage_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.EditorID:
                     return (RadiationStage_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (RadiationStage_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (RadiationStage_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (RadiationStage_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -980,6 +990,10 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.VersionControl:
                     return (RadiationStage_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (RadiationStage_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (RadiationStage_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (RadiationStage_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1435,9 +1449,13 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TriggerThreshold");
                     item.TriggerThreshold = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ActorEffect");
                     item.ActorEffect.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)RadiationStage_FieldIndex.ActorEffect;
                 }
                 default:
@@ -1502,12 +1520,12 @@ namespace Mutagen.Bethesda.Fallout3
         private RangeInt32? _DATALocation;
         #region TriggerThreshold
         private int _TriggerThresholdLocation => _DATALocation!.Value.Min;
-        private bool _TriggerThreshold_IsSet => _DATALocation.HasValue;
+        private bool _TriggerThreshold_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TriggerThresholdLocation + 1 >= 4;
         public UInt32 TriggerThreshold => _TriggerThreshold_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_TriggerThresholdLocation, 4)) : default(UInt32);
         #endregion
         #region ActorEffect
         private int _ActorEffectLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _ActorEffect_IsSet => _DATALocation.HasValue;
+        private bool _ActorEffect_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ActorEffectLocation + 1 >= 4;
         public IFormLinkGetter<ISpellGetter> ActorEffect => _ActorEffect_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ISpellGetter>(_package, _recordData.Span.Slice(_ActorEffectLocation, 0x4), isSet: _ActorEffect_IsSet) : FormLink<ISpellGetter>.Null;
         #endregion
         partial void CustomFactoryEnd(

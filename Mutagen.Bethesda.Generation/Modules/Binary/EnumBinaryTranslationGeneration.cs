@@ -218,7 +218,7 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
 
         if (dataType != null)
         {
-            DataBinaryTranslationGeneration.GenerateWrapperExtraMembers(sb, dataType, objGen, typeGen, passedLengthAccessor);
+            DataBinaryTranslationGeneration.GenerateWrapperExtraMembers(sb, dataType, objGen, typeGen, passedLengthAccessor, expectedLength: eType.ByteLength);
         }
 
         bool isSetCheck = dataType != null || data.HasVersioning || data.HasModHeaderVersioning;
@@ -231,6 +231,11 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
                 sb.AppendLine("get");
                 using (sb.CurlyBrace())
                 {
+                    if (dataType != null)
+                    {
+                        // Location can only be computed if the data subrecord was present
+                        sb.AppendLine($"if (!_{typeGen.Name}_IsSet) return null;");
+                    }
                     sb.AppendLine($"var val = {getType};");
                     sb.AppendLine($"if (((int)val) == {StoredFallback(eType)}) return null;");
                     sb.AppendLine("return val;");

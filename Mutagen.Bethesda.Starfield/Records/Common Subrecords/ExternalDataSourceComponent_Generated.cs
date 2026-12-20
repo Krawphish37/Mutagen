@@ -1153,8 +1153,17 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.ExternalBaseTemplate);
-            hash.Add(item.Sources);
-            hash.Add(item.EXASs);
+            foreach (var subItem in item.Sources)
+            {
+                hash.Add(subItem);
+            }
+            if (item.EXASs is {} EXASsitem)
+            {
+                foreach (var subItem in EXASsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.EXBS);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1497,12 +1506,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.EXDC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ExternalBaseTemplate");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.ExternalBaseTemplate.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ExternalDataSourceComponent_FieldIndex.ExternalBaseTemplate;
                 }
                 case RecordTypeInts.EXDZ:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Sources");
                     item.Sources.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ExternalDataSource>.Instance.ParsePerItem(
                             reader: frame,
@@ -1511,10 +1523,12 @@ namespace Mutagen.Bethesda.Starfield
                             triggeringRecord: ExternalDataSource_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: ExternalDataSource.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ExternalDataSourceComponent_FieldIndex.Sources;
                 }
                 case RecordTypeInts.EXAC:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "EXASs");
                     item.EXASs = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<String>.Instance.ParsePerItem(
                             reader: frame,
@@ -1523,15 +1537,18 @@ namespace Mutagen.Bethesda.Starfield
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.EXAS),
                             transl: StringBinaryTranslation.Instance.Parse)
                         .CastExtendedList<String>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ExternalDataSourceComponent_FieldIndex.EXASs;
                 }
                 case RecordTypeInts.EXBS:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EXBS");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.EXBS = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ExternalDataSourceComponent_FieldIndex.EXBS;
                 }
                 default:

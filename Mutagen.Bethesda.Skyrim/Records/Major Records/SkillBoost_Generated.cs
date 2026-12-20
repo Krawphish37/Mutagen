@@ -1057,10 +1057,14 @@ namespace Mutagen.Bethesda.Skyrim
             ISkillBoost item,
             MutagenFrame frame)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Skill");
             SkillBoostBinaryCreateTranslation.FillBinarySkillCustom(
                 frame: frame,
                 item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Boost");
             item.Boost = frame.ReadInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
         public static partial void FillBinarySkillCustom(

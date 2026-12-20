@@ -142,6 +142,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FormKey,
                 TItem VersionControl,
                 TItem EditorID,
+                TItem UnknownSubrecords,
+                TItem UnknownSubrecordsSource,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -157,6 +159,8 @@ namespace Mutagen.Bethesda.Skyrim
                 FormKey: FormKey,
                 VersionControl: VersionControl,
                 EditorID: EditorID,
+                UnknownSubrecords: UnknownSubrecords,
+                UnknownSubrecordsSource: UnknownSubrecordsSource,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -978,16 +982,18 @@ namespace Mutagen.Bethesda.Skyrim
         FormKey = 1,
         VersionControl = 2,
         EditorID = 3,
-        FormVersion = 4,
-        Version2 = 5,
-        SkyrimMajorRecordFlags = 6,
-        TextureSet = 7,
-        MaterialType = 8,
-        HavokFriction = 9,
-        HavokRestitution = 10,
-        TextureSpecularExponent = 11,
-        Grasses = 12,
-        Flags = 13,
+        UnknownSubrecords = 4,
+        UnknownSubrecordsSource = 5,
+        FormVersion = 6,
+        Version2 = 7,
+        SkyrimMajorRecordFlags = 8,
+        TextureSet = 9,
+        MaterialType = 10,
+        HavokFriction = 11,
+        HavokRestitution = 12,
+        TextureSpecularExponent = 13,
+        Grasses = 14,
+        Flags = 15,
     }
     #endregion
 
@@ -1000,7 +1006,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 7;
 
-        public const ushort FieldCount = 14;
+        public const ushort FieldCount = 16;
 
         public static readonly Type MaskType = typeof(LandscapeTexture.Mask<>);
 
@@ -1289,6 +1295,10 @@ namespace Mutagen.Bethesda.Skyrim
                     return (LandscapeTexture_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.EditorID:
                     return (LandscapeTexture_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecords:
+                    return (LandscapeTexture_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (LandscapeTexture_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (LandscapeTexture_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1311,6 +1321,10 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.VersionControl:
                     return (LandscapeTexture_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
+                    return (LandscapeTexture_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecords:
+                    return (LandscapeTexture_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (LandscapeTexture_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1386,7 +1400,10 @@ namespace Mutagen.Bethesda.Skyrim
             hash.Add(item.HavokFriction);
             hash.Add(item.HavokRestitution);
             hash.Add(item.TextureSpecularExponent);
-            hash.Add(item.Grasses);
+            foreach (var subItem in item.Grasses)
+            {
+                hash.Add(subItem);
+            }
             if (item.Flags is {} Flagsitem)
             {
                 hash.Add(Flagsitem);
@@ -1862,14 +1879,18 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.TNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TextureSet");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TextureSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LandscapeTexture_FieldIndex.TextureSet;
                 }
                 case RecordTypeInts.MNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaterialType");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.MaterialType.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LandscapeTexture_FieldIndex.MaterialType;
                 }
                 case RecordTypeInts.HNAM:
@@ -1877,28 +1898,37 @@ namespace Mutagen.Bethesda.Skyrim
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HavokFriction");
                     item.HavokFriction = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HavokRestitution");
                     item.HavokRestitution = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)LandscapeTexture_FieldIndex.HavokRestitution;
                 }
                 case RecordTypeInts.SNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TextureSpecularExponent");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.TextureSpecularExponent = frame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LandscapeTexture_FieldIndex.TextureSpecularExponent;
                 }
                 case RecordTypeInts.GNAM:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Grasses");
                     item.Grasses.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IGrassGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.GNAM),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LandscapeTexture_FieldIndex.Grasses;
                 }
                 case RecordTypeInts.INAM:
                 {
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 43)) ValuePositionRecorder.Field(frame, "Flags");
                     if (frame.MetaData.FormVersion!.Value >= 43)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -1906,6 +1936,7 @@ namespace Mutagen.Bethesda.Skyrim
                             reader: frame,
                             length: contentLength);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 43)) ValuePositionRecorder.End(frame);
                     return (int)LandscapeTexture_FieldIndex.Flags;
                 }
                 default:
@@ -1978,12 +2009,12 @@ namespace Mutagen.Bethesda.Skyrim
         private RangeInt32? _HNAMLocation;
         #region HavokFriction
         private int _HavokFrictionLocation => _HNAMLocation!.Value.Min;
-        private bool _HavokFriction_IsSet => _HNAMLocation.HasValue;
+        private bool _HavokFriction_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HavokFrictionLocation + 1 >= 1;
         public Byte HavokFriction => _HavokFriction_IsSet ? _recordData.Span[_HavokFrictionLocation] : default(Byte);
         #endregion
         #region HavokRestitution
         private int _HavokRestitutionLocation => _HNAMLocation!.Value.Min + 0x1;
-        private bool _HavokRestitution_IsSet => _HNAMLocation.HasValue;
+        private bool _HavokRestitution_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HavokRestitutionLocation + 1 >= 1;
         public Byte HavokRestitution => _HavokRestitution_IsSet ? _recordData.Span[_HavokRestitutionLocation] : default(Byte);
         #endregion
         #region TextureSpecularExponent
