@@ -3009,27 +3009,27 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         /// <summary>
-        /// Scope a load order query to ParticleSystemDefineCollision
+        /// Scope a load order query to ParticleSystemDefineCollection
         /// </summary>
         /// <param name="listings">ModListings to query</param>
-        /// <returns>A typed object to do further queries on ParticleSystemDefineCollision</returns>
-        public static TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IParticleSystemDefineCollision, IParticleSystemDefineCollisionGetter> ParticleSystemDefineCollision(this IEnumerable<IModListingGetter<IStarfieldModGetter>> listings)
+        /// <returns>A typed object to do further queries on ParticleSystemDefineCollection</returns>
+        public static TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IParticleSystemDefineCollection, IParticleSystemDefineCollectionGetter> ParticleSystemDefineCollection(this IEnumerable<IModListingGetter<IStarfieldModGetter>> listings)
         {
-            return new TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IParticleSystemDefineCollision, IParticleSystemDefineCollisionGetter>(
-                (bool includeDeletedRecords) => listings.WinningOverrides<IParticleSystemDefineCollisionGetter>(includeDeletedRecords: includeDeletedRecords),
-                (ILinkCache linkCache, bool includeDeletedRecords) => listings.WinningContextOverrides<IStarfieldMod, IStarfieldModGetter, IParticleSystemDefineCollision, IParticleSystemDefineCollisionGetter>(linkCache, includeDeletedRecords: includeDeletedRecords));
+            return new TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IParticleSystemDefineCollection, IParticleSystemDefineCollectionGetter>(
+                (bool includeDeletedRecords) => listings.WinningOverrides<IParticleSystemDefineCollectionGetter>(includeDeletedRecords: includeDeletedRecords),
+                (ILinkCache linkCache, bool includeDeletedRecords) => listings.WinningContextOverrides<IStarfieldMod, IStarfieldModGetter, IParticleSystemDefineCollection, IParticleSystemDefineCollectionGetter>(linkCache, includeDeletedRecords: includeDeletedRecords));
         }
 
         /// <summary>
-        /// Scope a load order query to ParticleSystemDefineCollision
+        /// Scope a load order query to ParticleSystemDefineCollection
         /// </summary>
         /// <param name="mods">Mods to query</param>
-        /// <returns>A typed object to do further queries on ParticleSystemDefineCollision</returns>
-        public static TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IParticleSystemDefineCollision, IParticleSystemDefineCollisionGetter> ParticleSystemDefineCollision(this IEnumerable<IStarfieldModGetter> mods)
+        /// <returns>A typed object to do further queries on ParticleSystemDefineCollection</returns>
+        public static TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IParticleSystemDefineCollection, IParticleSystemDefineCollectionGetter> ParticleSystemDefineCollection(this IEnumerable<IStarfieldModGetter> mods)
         {
-            return new TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IParticleSystemDefineCollision, IParticleSystemDefineCollisionGetter>(
-                (bool includeDeletedRecords) => mods.WinningOverrides<IParticleSystemDefineCollisionGetter>(includeDeletedRecords: includeDeletedRecords),
-                (ILinkCache linkCache, bool includeDeletedRecords) => mods.WinningContextOverrides<IStarfieldMod, IStarfieldModGetter, IParticleSystemDefineCollision, IParticleSystemDefineCollisionGetter>(linkCache, includeDeletedRecords: includeDeletedRecords));
+            return new TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IParticleSystemDefineCollection, IParticleSystemDefineCollectionGetter>(
+                (bool includeDeletedRecords) => mods.WinningOverrides<IParticleSystemDefineCollectionGetter>(includeDeletedRecords: includeDeletedRecords),
+                (ILinkCache linkCache, bool includeDeletedRecords) => mods.WinningContextOverrides<IStarfieldMod, IStarfieldModGetter, IParticleSystemDefineCollection, IParticleSystemDefineCollectionGetter>(linkCache, includeDeletedRecords: includeDeletedRecords));
         }
 
         /// <summary>

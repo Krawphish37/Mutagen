@@ -41,12 +41,13 @@ partial class Light
         Pulse
     }
 
+    [Flags]
     public enum LightLayer
     {
         Default = 0x1,
         Helmet = 0x2,
         ShipInterior = 0x4,
         ShipExterior = 0x8,
-        All = 0x10,
+        All = 0xF,
     }
 }

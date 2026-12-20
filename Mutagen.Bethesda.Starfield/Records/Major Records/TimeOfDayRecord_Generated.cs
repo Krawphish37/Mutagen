@@ -71,16 +71,16 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region REFL
+        #region Reflection
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _REFL;
-        public MemorySlice<Byte>? REFL
+        protected MemorySlice<Byte>? _Reflection;
+        public MemorySlice<Byte>? Reflection
         {
-            get => this._REFL;
-            set => this._REFL = value;
+            get => this._Reflection;
+            set => this._Reflection = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ITimeOfDayRecordGetter.REFL => this.REFL;
+        ReadOnlyMemorySlice<Byte>? ITimeOfDayRecordGetter.Reflection => this.Reflection;
         #endregion
 
         #region To String
@@ -108,7 +108,7 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
-                this.REFL = initialValue;
+                this.Reflection = initialValue;
             }
 
             public Mask(
@@ -120,7 +120,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem Components,
-                TItem REFL)
+                TItem Reflection)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -131,7 +131,7 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
-                this.REFL = REFL;
+                this.Reflection = Reflection;
             }
 
             #pragma warning disable CS8618
@@ -144,7 +144,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
-            public TItem REFL;
+            public TItem Reflection;
             #endregion
 
             #region Equals
@@ -159,14 +159,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
-                if (!object.Equals(this.REFL, rhs.REFL)) return false;
+                if (!object.Equals(this.Reflection, rhs.Reflection)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Components);
-                hash.Add(this.REFL);
+                hash.Add(this.Reflection);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -189,7 +189,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.REFL)) return false;
+                if (!eval(this.Reflection)) return false;
                 return true;
             }
             #endregion
@@ -210,7 +210,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.REFL)) return true;
+                if (eval(this.Reflection)) return true;
                 return false;
             }
             #endregion
@@ -241,7 +241,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.REFL = eval(this.REFL);
+                obj.Reflection = eval(this.Reflection);
             }
             #endregion
 
@@ -279,9 +279,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.REFL ?? true)
+                    if (printMask?.Reflection ?? true)
                     {
-                        sb.AppendItem(REFL, "REFL");
+                        sb.AppendItem(Reflection, "Reflection");
                     }
                 }
             }
@@ -295,7 +295,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
-            public Exception? REFL;
+            public Exception? Reflection;
             #endregion
 
             #region IErrorMask
@@ -306,8 +306,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case TimeOfDayRecord_FieldIndex.Components:
                         return Components;
-                    case TimeOfDayRecord_FieldIndex.REFL:
-                        return REFL;
+                    case TimeOfDayRecord_FieldIndex.Reflection:
+                        return Reflection;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -321,8 +321,8 @@ namespace Mutagen.Bethesda.Starfield
                     case TimeOfDayRecord_FieldIndex.Components:
                         this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
                         break;
-                    case TimeOfDayRecord_FieldIndex.REFL:
-                        this.REFL = ex;
+                    case TimeOfDayRecord_FieldIndex.Reflection:
+                        this.Reflection = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -338,8 +338,8 @@ namespace Mutagen.Bethesda.Starfield
                     case TimeOfDayRecord_FieldIndex.Components:
                         this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
                         break;
-                    case TimeOfDayRecord_FieldIndex.REFL:
-                        this.REFL = (Exception?)obj;
+                    case TimeOfDayRecord_FieldIndex.Reflection:
+                        this.Reflection = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -351,7 +351,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Components != null) return true;
-                if (REFL != null) return true;
+                if (Reflection != null) return true;
                 return false;
             }
             #endregion
@@ -397,7 +397,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(REFL, "REFL");
+                    sb.AppendItem(Reflection, "Reflection");
                 }
             }
             #endregion
@@ -408,7 +408,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
-                ret.REFL = this.REFL.Combine(rhs.REFL);
+                ret.Reflection = this.Reflection.Combine(rhs.Reflection);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -432,7 +432,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public AComponent.TranslationMask? Components;
-            public bool REFL;
+            public bool Reflection;
             #endregion
 
             #region Ctors
@@ -441,7 +441,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.REFL = defaultOn;
+                this.Reflection = defaultOn;
             }
 
             #endregion
@@ -450,7 +450,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
-                ret.Add((REFL, null));
+                ret.Add((Reflection, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -604,7 +604,7 @@ namespace Mutagen.Bethesda.Starfield
         ITimeOfDayRecordGetter
     {
         new ExtendedList<AComponent> Components { get; }
-        new MemorySlice<Byte>? REFL { get; set; }
+        new MemorySlice<Byte>? Reflection { get; set; }
     }
 
     public partial interface ITimeOfDayRecordInternal :
@@ -625,7 +625,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => TimeOfDayRecord_Registration.Instance;
         IReadOnlyList<IAComponentGetter> Components { get; }
-        ReadOnlyMemorySlice<Byte>? REFL { get; }
+        ReadOnlyMemorySlice<Byte>? Reflection { get; }
 
     }
 
@@ -803,7 +803,7 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 5,
         StarfieldMajorRecordFlags = 6,
         Components = 7,
-        REFL = 8,
+        Reflection = 8,
     }
     #endregion
 
@@ -897,7 +897,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Components.Clear();
-            item.REFL = default;
+            item.Reflection = default;
             base.Clear(item);
         }
         
@@ -1011,7 +1011,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.REFL = MemorySliceExt.SequenceEqual(item.REFL, rhs.REFL);
+            ret.Reflection = MemorySliceExt.SequenceEqual(item.Reflection, rhs.Reflection);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1075,10 +1075,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.REFL ?? true)
-                && item.REFL is {} REFLItem)
+            if ((printMask?.Reflection ?? true)
+                && item.Reflection is {} ReflectionItem)
             {
-                sb.AppendLine($"REFL => {SpanExt.ToHexString(REFLItem)}");
+                sb.AppendLine($"Reflection => {SpanExt.ToHexString(ReflectionItem)}");
             }
         }
         
@@ -1134,9 +1134,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => ((AComponentCommon)((IAComponentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)TimeOfDayRecord_FieldIndex.Components)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TimeOfDayRecord_FieldIndex.REFL) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TimeOfDayRecord_FieldIndex.Reflection) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.REFL, rhs.REFL)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.Reflection, rhs.Reflection)) return false;
             }
             return true;
         }
@@ -1167,9 +1167,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Components);
-            if (item.REFL is {} REFLItem)
+            if (item.Reflection is {} ReflectionItem)
             {
-                hash.Add(REFLItem);
+                hash.Add(ReflectionItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1339,15 +1339,15 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)TimeOfDayRecord_FieldIndex.REFL) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TimeOfDayRecord_FieldIndex.Reflection) ?? true))
             {
-                if(rhs.REFL is {} REFLrhs)
+                if(rhs.Reflection is {} Reflectionrhs)
                 {
-                    item.REFL = REFLrhs.ToArray();
+                    item.Reflection = Reflectionrhs.ToArray();
                 }
                 else
                 {
-                    item.REFL = default;
+                    item.Reflection = default;
                 }
             }
             DeepCopyInCustom(
@@ -1552,7 +1552,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.REFL,
+                item: item.Reflection,
                 header: translationParams.ConvertToCustom(RecordTypes.REFL));
         }
 
@@ -1635,8 +1635,8 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.REFL:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.REFL = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    return (int)TimeOfDayRecord_FieldIndex.REFL;
+                    item.Reflection = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    return (int)TimeOfDayRecord_FieldIndex.Reflection;
                 }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1699,9 +1699,9 @@ namespace Mutagen.Bethesda.Starfield
 
 
         public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
-        #region REFL
-        private int? _REFLLocation;
-        public ReadOnlyMemorySlice<Byte>? REFL => _REFLLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _REFLLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region Reflection
+        private int? _ReflectionLocation;
+        public ReadOnlyMemorySlice<Byte>? Reflection => _ReflectionLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ReflectionLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1783,8 +1783,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.REFL:
                 {
-                    _REFLLocation = (stream.Position - offset);
-                    return (int)TimeOfDayRecord_FieldIndex.REFL;
+                    _ReflectionLocation = (stream.Position - offset);
+                    return (int)TimeOfDayRecord_FieldIndex.Reflection;
                 }
                 default:
                     return base.FillRecordType(

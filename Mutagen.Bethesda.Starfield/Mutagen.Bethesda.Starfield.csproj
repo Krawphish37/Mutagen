@@ -4615,9 +4615,6 @@
     <Compile Include="Records\Common Subrecords\Destructible_Generated.cs">
       <DependentUpon>Destructible.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Common Subrecords\DestructableData_Generated.cs">
-      <DependentUpon>Destructible.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Common Subrecords\ResistanceDestructible_Generated.cs">
       <DependentUpon>Destructible.xml</DependentUpon>
     </Compile>
@@ -5265,9 +5262,6 @@
     </Compile>
     <Compile Include="Records\Major Records\PackIn_Generated.cs">
       <DependentUpon>PackIn.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\ParticleSystemDefineCollision_Generated.cs">
-      <DependentUpon>ParticleSystemDefineCollision.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\Perk_Generated.cs">
       <DependentUpon>Perk.xml</DependentUpon>
@@ -6019,9 +6013,6 @@
     </Compile>
     <Compile Include="Records\Major Records\PlacedObjectLightColor_Generated.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
-    </Compile>
-    <Compile Include="Records\Major Records\CellXCLAItem_Generated.cs">
-      <DependentUpon>Cell.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\TemplateActors_Generated.cs">
       <DependentUpon>Npc.xml</DependentUpon>
@@ -6903,5 +6894,14 @@
       <DependentUpon>LegendaryItem.xml</DependentUpon>
     </Compile>
     <Compile Include="StarfieldGameModule_Generated.cs" />
+    <Compile Include="Records\Common Subrecords\DestructibleData_Generated.cs">
+      <DependentUpon>Destructible.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\CellLightLayer_Generated.cs">
+      <DependentUpon>Cell.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\ParticleSystemDefineCollection_Generated.cs">
+      <DependentUpon>ParticleSystemDefineCollection.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

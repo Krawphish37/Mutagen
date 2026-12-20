@@ -10,6 +10,7 @@ using Loqui.Interfaces;
 using Loqui.Internal;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Aspects;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -38,28 +39,41 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class CellXCLAItem :
-        ICellXCLAItem,
-        IEquatable<ICellXCLAItemGetter>,
-        ILoquiObjectSetter<CellXCLAItem>
+    public partial class CellLightLayer :
+        ICellLightLayer,
+        IEquatable<ICellLightLayerGetter>,
+        ILoquiObjectSetter<CellLightLayer>
     {
         #region Ctor
-        public CellXCLAItem()
+        public CellLightLayer()
         {
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
-        #region XCLA
-        public Int32? XCLA { get; set; }
+        #region Number
+        public Int32? Number { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? ICellXCLAItemGetter.XCLA => this.XCLA;
+        Int32? ICellLightLayerGetter.Number => this.Number;
         #endregion
-        #region XCLD
-        public String? XCLD { get; set; }
+        #region Name
+        /// <summary>
+        /// Aspects: INamed, INamedRequired
+        /// </summary>
+        public String? Name { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ICellXCLAItemGetter.XCLD => this.XCLD;
+        String? ICellLightLayerGetter.Name => this.Name;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string INamedRequiredGetter.Name => this.Name ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string INamedRequired.Name
+        {
+            get => this.Name ?? string.Empty;
+            set => this.Name = value;
+        }
+        #endregion
         #endregion
 
         #region To String
@@ -68,7 +82,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            CellXCLAItemMixIn.Print(
+            CellLightLayerMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -79,16 +93,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not ICellXCLAItemGetter rhs) return false;
-            return ((CellXCLAItemCommon)((ICellXCLAItemGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not ICellLightLayerGetter rhs) return false;
+            return ((CellLightLayerCommon)((ICellLightLayerGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(ICellXCLAItemGetter? obj)
+        public bool Equals(ICellLightLayerGetter? obj)
         {
-            return ((CellXCLAItemCommon)((ICellXCLAItemGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((CellLightLayerCommon)((ICellLightLayerGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((CellXCLAItemCommon)((ICellXCLAItemGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((CellLightLayerCommon)((ICellLightLayerGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -100,16 +114,16 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.XCLA = initialValue;
-                this.XCLD = initialValue;
+                this.Number = initialValue;
+                this.Name = initialValue;
             }
 
             public Mask(
-                TItem XCLA,
-                TItem XCLD)
+                TItem Number,
+                TItem Name)
             {
-                this.XCLA = XCLA;
-                this.XCLD = XCLD;
+                this.Number = Number;
+                this.Name = Name;
             }
 
             #pragma warning disable CS8618
@@ -121,8 +135,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem XCLA;
-            public TItem XCLD;
+            public TItem Number;
+            public TItem Name;
             #endregion
 
             #region Equals
@@ -135,15 +149,15 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.XCLA, rhs.XCLA)) return false;
-                if (!object.Equals(this.XCLD, rhs.XCLD)) return false;
+                if (!object.Equals(this.Number, rhs.Number)) return false;
+                if (!object.Equals(this.Name, rhs.Name)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.XCLA);
-                hash.Add(this.XCLD);
+                hash.Add(this.Number);
+                hash.Add(this.Name);
                 return hash.ToHashCode();
             }
 
@@ -152,8 +166,8 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.XCLA)) return false;
-                if (!eval(this.XCLD)) return false;
+                if (!eval(this.Number)) return false;
+                if (!eval(this.Name)) return false;
                 return true;
             }
             #endregion
@@ -161,8 +175,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.XCLA)) return true;
-                if (eval(this.XCLD)) return true;
+                if (eval(this.Number)) return true;
+                if (eval(this.Name)) return true;
                 return false;
             }
             #endregion
@@ -170,40 +184,40 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new CellXCLAItem.Mask<R>();
+                var ret = new CellLightLayer.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.XCLA = eval(this.XCLA);
-                obj.XCLD = eval(this.XCLD);
+                obj.Number = eval(this.Number);
+                obj.Name = eval(this.Name);
             }
             #endregion
 
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(CellXCLAItem.Mask<bool>? printMask = null)
+            public string Print(CellLightLayer.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, CellXCLAItem.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, CellLightLayer.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(CellXCLAItem.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(CellLightLayer.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.XCLA ?? true)
+                    if (printMask?.Number ?? true)
                     {
-                        sb.AppendItem(XCLA, "XCLA");
+                        sb.AppendItem(Number, "Number");
                     }
-                    if (printMask?.XCLD ?? true)
+                    if (printMask?.Name ?? true)
                     {
-                        sb.AppendItem(XCLD, "XCLD");
+                        sb.AppendItem(Name, "Name");
                     }
                 }
             }
@@ -229,20 +243,20 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? XCLA;
-            public Exception? XCLD;
+            public Exception? Number;
+            public Exception? Name;
             #endregion
 
             #region IErrorMask
             public object? GetNthMask(int index)
             {
-                CellXCLAItem_FieldIndex enu = (CellXCLAItem_FieldIndex)index;
+                CellLightLayer_FieldIndex enu = (CellLightLayer_FieldIndex)index;
                 switch (enu)
                 {
-                    case CellXCLAItem_FieldIndex.XCLA:
-                        return XCLA;
-                    case CellXCLAItem_FieldIndex.XCLD:
-                        return XCLD;
+                    case CellLightLayer_FieldIndex.Number:
+                        return Number;
+                    case CellLightLayer_FieldIndex.Name:
+                        return Name;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -250,14 +264,14 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthException(int index, Exception ex)
             {
-                CellXCLAItem_FieldIndex enu = (CellXCLAItem_FieldIndex)index;
+                CellLightLayer_FieldIndex enu = (CellLightLayer_FieldIndex)index;
                 switch (enu)
                 {
-                    case CellXCLAItem_FieldIndex.XCLA:
-                        this.XCLA = ex;
+                    case CellLightLayer_FieldIndex.Number:
+                        this.Number = ex;
                         break;
-                    case CellXCLAItem_FieldIndex.XCLD:
-                        this.XCLD = ex;
+                    case CellLightLayer_FieldIndex.Name:
+                        this.Name = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -266,14 +280,14 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthMask(int index, object obj)
             {
-                CellXCLAItem_FieldIndex enu = (CellXCLAItem_FieldIndex)index;
+                CellLightLayer_FieldIndex enu = (CellLightLayer_FieldIndex)index;
                 switch (enu)
                 {
-                    case CellXCLAItem_FieldIndex.XCLA:
-                        this.XCLA = (Exception?)obj;
+                    case CellLightLayer_FieldIndex.Number:
+                        this.Number = (Exception?)obj;
                         break;
-                    case CellXCLAItem_FieldIndex.XCLD:
-                        this.XCLD = (Exception?)obj;
+                    case CellLightLayer_FieldIndex.Name:
+                        this.Name = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -283,8 +297,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (XCLA != null) return true;
-                if (XCLD != null) return true;
+                if (Number != null) return true;
+                if (Name != null) return true;
                 return false;
             }
             #endregion
@@ -311,10 +325,10 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(XCLA, "XCLA");
+                    sb.AppendItem(Number, "Number");
                 }
                 {
-                    sb.AppendItem(XCLD, "XCLD");
+                    sb.AppendItem(Name, "Name");
                 }
             }
             #endregion
@@ -324,8 +338,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.XCLA = this.XCLA.Combine(rhs.XCLA);
-                ret.XCLD = this.XCLD.Combine(rhs.XCLD);
+                ret.Number = this.Number.Combine(rhs.Number);
+                ret.Name = this.Name.Combine(rhs.Name);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -349,8 +363,8 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool XCLA;
-            public bool XCLD;
+            public bool Number;
+            public bool Name;
             #endregion
 
             #region Ctors
@@ -360,8 +374,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.XCLA = defaultOn;
-                this.XCLD = defaultOn;
+                this.Number = defaultOn;
+                this.Name = defaultOn;
             }
 
             #endregion
@@ -377,8 +391,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((XCLA, null));
-                ret.Add((XCLD, null));
+                ret.Add((Number, null));
+                ret.Add((Name, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -391,25 +405,25 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => CellXCLAItemBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => CellLightLayerBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((CellXCLAItemBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((CellLightLayerBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public static CellXCLAItem CreateFromBinary(
+        public static CellLightLayer CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new CellXCLAItem();
-            ((CellXCLAItemSetterCommon)((ICellXCLAItemGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new CellLightLayer();
+            ((CellLightLayerSetterCommon)((ICellLightLayerGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -420,7 +434,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out CellXCLAItem item,
+            out CellLightLayer item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -435,30 +449,37 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((CellXCLAItemSetterCommon)((ICellXCLAItemGetter)this).CommonSetterInstance()!).Clear(this);
+            ((CellLightLayerSetterCommon)((ICellLightLayerGetter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static CellXCLAItem GetNew()
+        internal static CellLightLayer GetNew()
         {
-            return new CellXCLAItem();
+            return new CellLightLayer();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface ICellXCLAItem :
-        ICellXCLAItemGetter,
-        ILoquiObjectSetter<ICellXCLAItem>
+    public partial interface ICellLightLayer :
+        ICellLightLayerGetter,
+        ILoquiObjectSetter<ICellLightLayer>,
+        INamed,
+        INamedRequired
     {
-        new Int32? XCLA { get; set; }
-        new String? XCLD { get; set; }
+        new Int32? Number { get; set; }
+        /// <summary>
+        /// Aspects: INamed, INamedRequired
+        /// </summary>
+        new String? Name { get; set; }
     }
 
-    public partial interface ICellXCLAItemGetter :
+    public partial interface ICellLightLayerGetter :
         ILoquiObject,
         IBinaryItem,
-        ILoquiObject<ICellXCLAItemGetter>
+        ILoquiObject<ICellLightLayerGetter>,
+        INamedGetter,
+        INamedRequiredGetter
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -466,51 +487,56 @@ namespace Mutagen.Bethesda.Starfield
         object? CommonSetterInstance();
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
-        static ILoquiRegistration StaticRegistration => CellXCLAItem_Registration.Instance;
-        Int32? XCLA { get; }
-        String? XCLD { get; }
+        static ILoquiRegistration StaticRegistration => CellLightLayer_Registration.Instance;
+        Int32? Number { get; }
+        #region Name
+        /// <summary>
+        /// Aspects: INamedGetter, INamedRequiredGetter
+        /// </summary>
+        String? Name { get; }
+        #endregion
 
     }
 
     #endregion
 
     #region Common MixIn
-    public static partial class CellXCLAItemMixIn
+    public static partial class CellLightLayerMixIn
     {
-        public static void Clear(this ICellXCLAItem item)
+        public static void Clear(this ICellLightLayer item)
         {
-            ((CellXCLAItemSetterCommon)((ICellXCLAItemGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((CellLightLayerSetterCommon)((ICellLightLayerGetter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static CellXCLAItem.Mask<bool> GetEqualsMask(
-            this ICellXCLAItemGetter item,
-            ICellXCLAItemGetter rhs,
+        public static CellLightLayer.Mask<bool> GetEqualsMask(
+            this ICellLightLayerGetter item,
+            ICellLightLayerGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((CellXCLAItemCommon)((ICellXCLAItemGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((CellLightLayerCommon)((ICellLightLayerGetter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this ICellXCLAItemGetter item,
+            this ICellLightLayerGetter item,
             string? name = null,
-            CellXCLAItem.Mask<bool>? printMask = null)
+            CellLightLayer.Mask<bool>? printMask = null)
         {
-            return ((CellXCLAItemCommon)((ICellXCLAItemGetter)item).CommonInstance()!).Print(
+            return ((CellLightLayerCommon)((ICellLightLayerGetter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this ICellXCLAItemGetter item,
+            this ICellLightLayerGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            CellXCLAItem.Mask<bool>? printMask = null)
+            CellLightLayer.Mask<bool>? printMask = null)
         {
-            ((CellXCLAItemCommon)((ICellXCLAItemGetter)item).CommonInstance()!).Print(
+            ((CellLightLayerCommon)((ICellLightLayerGetter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -518,21 +544,21 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this ICellXCLAItemGetter item,
-            ICellXCLAItemGetter rhs,
-            CellXCLAItem.TranslationMask? equalsMask = null)
+            this ICellLightLayerGetter item,
+            ICellLightLayerGetter rhs,
+            CellLightLayer.TranslationMask? equalsMask = null)
         {
-            return ((CellXCLAItemCommon)((ICellXCLAItemGetter)item).CommonInstance()!).Equals(
+            return ((CellLightLayerCommon)((ICellLightLayerGetter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this ICellXCLAItem lhs,
-            ICellXCLAItemGetter rhs)
+            this ICellLightLayer lhs,
+            ICellLightLayerGetter rhs)
         {
-            ((CellXCLAItemSetterTranslationCommon)((ICellXCLAItemGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((CellLightLayerSetterTranslationCommon)((ICellLightLayerGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -541,11 +567,11 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this ICellXCLAItem lhs,
-            ICellXCLAItemGetter rhs,
-            CellXCLAItem.TranslationMask? copyMask = null)
+            this ICellLightLayer lhs,
+            ICellLightLayerGetter rhs,
+            CellLightLayer.TranslationMask? copyMask = null)
         {
-            ((CellXCLAItemSetterTranslationCommon)((ICellXCLAItemGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((CellLightLayerSetterTranslationCommon)((ICellLightLayerGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -554,28 +580,28 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this ICellXCLAItem lhs,
-            ICellXCLAItemGetter rhs,
-            out CellXCLAItem.ErrorMask errorMask,
-            CellXCLAItem.TranslationMask? copyMask = null)
+            this ICellLightLayer lhs,
+            ICellLightLayerGetter rhs,
+            out CellLightLayer.ErrorMask errorMask,
+            CellLightLayer.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((CellXCLAItemSetterTranslationCommon)((ICellXCLAItemGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((CellLightLayerSetterTranslationCommon)((ICellLightLayerGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = CellXCLAItem.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = CellLightLayer.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this ICellXCLAItem lhs,
-            ICellXCLAItemGetter rhs,
+            this ICellLightLayer lhs,
+            ICellLightLayerGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((CellXCLAItemSetterTranslationCommon)((ICellXCLAItemGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((CellLightLayerSetterTranslationCommon)((ICellLightLayerGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -583,32 +609,32 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static CellXCLAItem DeepCopy(
-            this ICellXCLAItemGetter item,
-            CellXCLAItem.TranslationMask? copyMask = null)
+        public static CellLightLayer DeepCopy(
+            this ICellLightLayerGetter item,
+            CellLightLayer.TranslationMask? copyMask = null)
         {
-            return ((CellXCLAItemSetterTranslationCommon)((ICellXCLAItemGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((CellLightLayerSetterTranslationCommon)((ICellLightLayerGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static CellXCLAItem DeepCopy(
-            this ICellXCLAItemGetter item,
-            out CellXCLAItem.ErrorMask errorMask,
-            CellXCLAItem.TranslationMask? copyMask = null)
+        public static CellLightLayer DeepCopy(
+            this ICellLightLayerGetter item,
+            out CellLightLayer.ErrorMask errorMask,
+            CellLightLayer.TranslationMask? copyMask = null)
         {
-            return ((CellXCLAItemSetterTranslationCommon)((ICellXCLAItemGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((CellLightLayerSetterTranslationCommon)((ICellLightLayerGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static CellXCLAItem DeepCopy(
-            this ICellXCLAItemGetter item,
+        public static CellLightLayer DeepCopy(
+            this ICellLightLayerGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((CellXCLAItemSetterTranslationCommon)((ICellXCLAItemGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((CellLightLayerSetterTranslationCommon)((ICellLightLayerGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
@@ -616,11 +642,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this ICellXCLAItem item,
+            this ICellLightLayer item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((CellXCLAItemSetterCommon)((ICellXCLAItemGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((CellLightLayerSetterCommon)((ICellLightLayerGetter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -636,17 +662,17 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum CellXCLAItem_FieldIndex
+    internal enum CellLightLayer_FieldIndex
     {
-        XCLA = 0,
-        XCLD = 1,
+        Number = 0,
+        Name = 1,
     }
     #endregion
 
     #region Registration
-    internal partial class CellXCLAItem_Registration : ILoquiRegistration
+    internal partial class CellLightLayer_Registration : ILoquiRegistration
     {
-        public static readonly CellXCLAItem_Registration Instance = new CellXCLAItem_Registration();
+        public static readonly CellLightLayer_Registration Instance = new CellLightLayer_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
@@ -654,23 +680,23 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort FieldCount = 2;
 
-        public static readonly Type MaskType = typeof(CellXCLAItem.Mask<>);
+        public static readonly Type MaskType = typeof(CellLightLayer.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(CellXCLAItem.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(CellLightLayer.ErrorMask);
 
-        public static readonly Type ClassType = typeof(CellXCLAItem);
+        public static readonly Type ClassType = typeof(CellLightLayer);
 
-        public static readonly Type GetterType = typeof(ICellXCLAItemGetter);
+        public static readonly Type GetterType = typeof(ICellLightLayerGetter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(ICellXCLAItem);
+        public static readonly Type SetterType = typeof(ICellLightLayer);
 
         public static readonly Type? InternalSetterType = null;
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.CellXCLAItem";
+        public const string FullName = "Mutagen.Bethesda.Starfield.CellLightLayer";
 
-        public const string Name = "CellXCLAItem";
+        public const string Name = "CellLightLayer";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -686,7 +712,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.XCLD);
             return new RecordTriggerSpecs(allRecordTypes: all);
         });
-        public static readonly Type BinaryWriteTranslation = typeof(CellXCLAItemBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(CellLightLayerBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -717,21 +743,21 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class CellXCLAItemSetterCommon
+    internal partial class CellLightLayerSetterCommon
     {
-        public static readonly CellXCLAItemSetterCommon Instance = new CellXCLAItemSetterCommon();
+        public static readonly CellLightLayerSetterCommon Instance = new CellLightLayerSetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(ICellXCLAItem item)
+        public void Clear(ICellLightLayer item)
         {
             ClearPartial();
-            item.XCLA = default;
-            item.XCLD = default;
+            item.Number = default;
+            item.Name = default;
         }
         
         #region Mutagen
-        public void RemapLinks(ICellXCLAItem obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(ICellLightLayer obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
         }
         
@@ -739,7 +765,7 @@ namespace Mutagen.Bethesda.Starfield
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            ICellXCLAItem item,
+            ICellLightLayer item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
@@ -747,23 +773,23 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillTyped: CellXCLAItemBinaryCreateTranslation.FillBinaryRecordTypes);
+                fillTyped: CellLightLayerBinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
         #endregion
         
     }
-    internal partial class CellXCLAItemCommon
+    internal partial class CellLightLayerCommon
     {
-        public static readonly CellXCLAItemCommon Instance = new CellXCLAItemCommon();
+        public static readonly CellLightLayerCommon Instance = new CellLightLayerCommon();
 
-        public CellXCLAItem.Mask<bool> GetEqualsMask(
-            ICellXCLAItemGetter item,
-            ICellXCLAItemGetter rhs,
+        public CellLightLayer.Mask<bool> GetEqualsMask(
+            ICellLightLayerGetter item,
+            ICellLightLayerGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new CellXCLAItem.Mask<bool>(false);
-            ((CellXCLAItemCommon)((ICellXCLAItemGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new CellLightLayer.Mask<bool>(false);
+            ((CellLightLayerCommon)((ICellLightLayerGetter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -772,19 +798,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            ICellXCLAItemGetter item,
-            ICellXCLAItemGetter rhs,
-            CellXCLAItem.Mask<bool> ret,
+            ICellLightLayerGetter item,
+            ICellLightLayerGetter rhs,
+            CellLightLayer.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.XCLA = item.XCLA == rhs.XCLA;
-            ret.XCLD = string.Equals(item.XCLD, rhs.XCLD);
+            ret.Number = item.Number == rhs.Number;
+            ret.Name = string.Equals(item.Name, rhs.Name);
         }
         
         public string Print(
-            ICellXCLAItemGetter item,
+            ICellLightLayerGetter item,
             string? name = null,
-            CellXCLAItem.Mask<bool>? printMask = null)
+            CellLightLayer.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -796,18 +822,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            ICellXCLAItemGetter item,
+            ICellLightLayerGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            CellXCLAItem.Mask<bool>? printMask = null)
+            CellLightLayer.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"CellXCLAItem =>");
+                sb.AppendLine($"CellLightLayer =>");
             }
             else
             {
-                sb.AppendLine($"{name} (CellXCLAItem) =>");
+                sb.AppendLine($"{name} (CellLightLayer) =>");
             }
             using (sb.Brace())
             {
@@ -819,50 +845,50 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            ICellXCLAItemGetter item,
+            ICellLightLayerGetter item,
             StructuredStringBuilder sb,
-            CellXCLAItem.Mask<bool>? printMask = null)
+            CellLightLayer.Mask<bool>? printMask = null)
         {
-            if ((printMask?.XCLA ?? true)
-                && item.XCLA is {} XCLAItem)
+            if ((printMask?.Number ?? true)
+                && item.Number is {} NumberItem)
             {
-                sb.AppendItem(XCLAItem, "XCLA");
+                sb.AppendItem(NumberItem, "Number");
             }
-            if ((printMask?.XCLD ?? true)
-                && item.XCLD is {} XCLDItem)
+            if ((printMask?.Name ?? true)
+                && item.Name is {} NameItem)
             {
-                sb.AppendItem(XCLDItem, "XCLD");
+                sb.AppendItem(NameItem, "Name");
             }
         }
         
         #region Equals and Hash
         public virtual bool Equals(
-            ICellXCLAItemGetter? lhs,
-            ICellXCLAItemGetter? rhs,
+            ICellLightLayerGetter? lhs,
+            ICellLightLayerGetter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)CellXCLAItem_FieldIndex.XCLA) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CellLightLayer_FieldIndex.Number) ?? true))
             {
-                if (lhs.XCLA != rhs.XCLA) return false;
+                if (lhs.Number != rhs.Number) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CellXCLAItem_FieldIndex.XCLD) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CellLightLayer_FieldIndex.Name) ?? true))
             {
-                if (!string.Equals(lhs.XCLD, rhs.XCLD)) return false;
+                if (!string.Equals(lhs.Name, rhs.Name)) return false;
             }
             return true;
         }
         
-        public virtual int GetHashCode(ICellXCLAItemGetter item)
+        public virtual int GetHashCode(ICellLightLayerGetter item)
         {
             var hash = new HashCode();
-            if (item.XCLA is {} XCLAitem)
+            if (item.Number is {} Numberitem)
             {
-                hash.Add(XCLAitem);
+                hash.Add(Numberitem);
             }
-            if (item.XCLD is {} XCLDitem)
+            if (item.Name is {} Nameitem)
             {
-                hash.Add(XCLDitem);
+                hash.Add(Nameitem);
             }
             return hash.ToHashCode();
         }
@@ -872,11 +898,11 @@ namespace Mutagen.Bethesda.Starfield
         
         public object GetNew()
         {
-            return CellXCLAItem.GetNew();
+            return CellLightLayer.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(ICellXCLAItemGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(ICellLightLayerGetter obj, bool iterateNestedRecords = true)
         {
             yield break;
         }
@@ -884,25 +910,25 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         
     }
-    internal partial class CellXCLAItemSetterTranslationCommon
+    internal partial class CellLightLayerSetterTranslationCommon
     {
-        public static readonly CellXCLAItemSetterTranslationCommon Instance = new CellXCLAItemSetterTranslationCommon();
+        public static readonly CellLightLayerSetterTranslationCommon Instance = new CellLightLayerSetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            ICellXCLAItem item,
-            ICellXCLAItemGetter rhs,
+            ICellLightLayer item,
+            ICellLightLayerGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)CellXCLAItem_FieldIndex.XCLA) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CellLightLayer_FieldIndex.Number) ?? true))
             {
-                item.XCLA = rhs.XCLA;
+                item.Number = rhs.Number;
             }
-            if ((copyMask?.GetShouldTranslate((int)CellXCLAItem_FieldIndex.XCLD) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CellLightLayer_FieldIndex.Name) ?? true))
             {
-                item.XCLD = rhs.XCLD;
+                item.Name = rhs.Name;
             }
             DeepCopyInCustom(
                 item: item,
@@ -913,19 +939,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            ICellXCLAItem item,
-            ICellXCLAItemGetter rhs,
+            ICellLightLayer item,
+            ICellLightLayerGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
         #endregion
         
-        public CellXCLAItem DeepCopy(
-            ICellXCLAItemGetter item,
-            CellXCLAItem.TranslationMask? copyMask = null)
+        public CellLightLayer DeepCopy(
+            ICellLightLayerGetter item,
+            CellLightLayer.TranslationMask? copyMask = null)
         {
-            CellXCLAItem ret = (CellXCLAItem)((CellXCLAItemCommon)((ICellXCLAItemGetter)item).CommonInstance()!).GetNew();
-            ((CellXCLAItemSetterTranslationCommon)((ICellXCLAItemGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            CellLightLayer ret = (CellLightLayer)((CellLightLayerCommon)((ICellLightLayerGetter)item).CommonInstance()!).GetNew();
+            ((CellLightLayerSetterTranslationCommon)((ICellLightLayerGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -934,30 +960,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public CellXCLAItem DeepCopy(
-            ICellXCLAItemGetter item,
-            out CellXCLAItem.ErrorMask errorMask,
-            CellXCLAItem.TranslationMask? copyMask = null)
+        public CellLightLayer DeepCopy(
+            ICellLightLayerGetter item,
+            out CellLightLayer.ErrorMask errorMask,
+            CellLightLayer.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            CellXCLAItem ret = (CellXCLAItem)((CellXCLAItemCommon)((ICellXCLAItemGetter)item).CommonInstance()!).GetNew();
-            ((CellXCLAItemSetterTranslationCommon)((ICellXCLAItemGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            CellLightLayer ret = (CellLightLayer)((CellLightLayerCommon)((ICellLightLayerGetter)item).CommonInstance()!).GetNew();
+            ((CellLightLayerSetterTranslationCommon)((ICellLightLayerGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = CellXCLAItem.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = CellLightLayer.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public CellXCLAItem DeepCopy(
-            ICellXCLAItemGetter item,
+        public CellLightLayer DeepCopy(
+            ICellLightLayerGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            CellXCLAItem ret = (CellXCLAItem)((CellXCLAItemCommon)((ICellXCLAItemGetter)item).CommonInstance()!).GetNew();
-            ((CellXCLAItemSetterTranslationCommon)((ICellXCLAItemGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            CellLightLayer ret = (CellLightLayer)((CellLightLayerCommon)((ICellLightLayerGetter)item).CommonInstance()!).GetNew();
+            ((CellLightLayerSetterTranslationCommon)((ICellLightLayerGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -973,27 +999,27 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class CellXCLAItem
+    public partial class CellLightLayer
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => CellXCLAItem_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => CellXCLAItem_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => CellLightLayer_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => CellLightLayer_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => CellXCLAItemCommon.Instance;
+        protected object CommonInstance() => CellLightLayerCommon.Instance;
         [DebuggerStepThrough]
         protected object CommonSetterInstance()
         {
-            return CellXCLAItemSetterCommon.Instance;
+            return CellLightLayerSetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => CellXCLAItemSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => CellLightLayerSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object ICellXCLAItemGetter.CommonInstance() => this.CommonInstance();
+        object ICellLightLayerGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object ICellXCLAItemGetter.CommonSetterInstance() => this.CommonSetterInstance();
+        object ICellLightLayerGetter.CommonSetterInstance() => this.CommonSetterInstance();
         [DebuggerStepThrough]
-        object ICellXCLAItemGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object ICellLightLayerGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
@@ -1004,12 +1030,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class CellXCLAItem_Registration :
-        IBinaryFactory<CellXCLAItem>,
-        IBinaryOverlayFactory<ICellXCLAItemGetter>
+    internal partial class CellLightLayer_Registration :
+        IBinaryFactory<CellLightLayer>,
+        IBinaryOverlayFactory<ICellLightLayerGetter>
     {
-        CellXCLAItem IBinaryFactory<CellXCLAItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellXCLAItem.CreateFromBinary(frame, translationParams);
-        ICellXCLAItemGetter IBinaryOverlayFactory<ICellXCLAItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellXCLAItemBinaryOverlay.CellXCLAItemFactory(stream, package, translationParams);
+        CellLightLayer IBinaryFactory<CellLightLayer>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellLightLayer.CreateFromBinary(frame, translationParams);
+        ICellLightLayerGetter IBinaryOverlayFactory<ICellLightLayerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellLightLayerBinaryOverlay.CellLightLayerFactory(stream, package, translationParams);
     }
 }
 
@@ -1018,29 +1044,29 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class CellXCLAItemBinaryWriteTranslation : IBinaryWriteTranslator
+    public partial class CellLightLayerBinaryWriteTranslation : IBinaryWriteTranslator
     {
-        public static readonly CellXCLAItemBinaryWriteTranslation Instance = new();
+        public static readonly CellLightLayerBinaryWriteTranslation Instance = new();
 
         public static void WriteRecordTypes(
-            ICellXCLAItemGetter item,
+            ICellLightLayerGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.XCLA,
+                item: item.Number,
                 header: translationParams.ConvertToCustom(RecordTypes.XCLA));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.XCLD,
+                item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.XCLD),
                 binaryType: StringBinaryType.NullTerminate);
         }
 
         public void Write(
             MutagenWriter writer,
-            ICellXCLAItemGetter item,
+            ICellLightLayerGetter item,
             TypedWriteParams translationParams)
         {
             WriteRecordTypes(
@@ -1055,19 +1081,19 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (ICellXCLAItemGetter)item,
+                item: (ICellLightLayerGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class CellXCLAItemBinaryCreateTranslation
+    internal partial class CellLightLayerBinaryCreateTranslation
     {
-        public static readonly CellXCLAItemBinaryCreateTranslation Instance = new CellXCLAItemBinaryCreateTranslation();
+        public static readonly CellLightLayerBinaryCreateTranslation Instance = new CellLightLayerBinaryCreateTranslation();
 
         public static ParseResult FillBinaryRecordTypes(
-            ICellXCLAItem item,
+            ICellLightLayer item,
             MutagenFrame frame,
             PreviousParse lastParsed,
             Dictionary<RecordType, int>? recordParseCount,
@@ -1080,20 +1106,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.XCLA:
                 {
-                    if (lastParsed.ShortCircuit((int)CellXCLAItem_FieldIndex.XCLA, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)CellLightLayer_FieldIndex.Number, translationParams)) return ParseResult.Stop;
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XCLA = frame.ReadInt32();
-                    return (int)CellXCLAItem_FieldIndex.XCLA;
+                    item.Number = frame.ReadInt32();
+                    return (int)CellLightLayer_FieldIndex.Number;
                 }
                 case RecordTypeInts.XCLD:
                 {
-                    if (lastParsed.ShortCircuit((int)CellXCLAItem_FieldIndex.XCLD, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)CellLightLayer_FieldIndex.Name, translationParams)) return ParseResult.Stop;
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XCLD = StringBinaryTranslation.Instance.Parse(
+                    item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
-                    return (int)CellXCLAItem_FieldIndex.XCLD;
+                    return (int)CellLightLayer_FieldIndex.Name;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1106,14 +1132,14 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class CellXCLAItemBinaryTranslationMixIn
+    public static class CellLightLayerBinaryTranslationMixIn
     {
         public static void WriteToBinary(
-            this ICellXCLAItemGetter item,
+            this ICellLightLayerGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((CellXCLAItemBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
+            ((CellLightLayerBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1126,50 +1152,54 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class CellXCLAItemBinaryOverlay :
+    internal partial class CellLightLayerBinaryOverlay :
         PluginBinaryOverlay,
-        ICellXCLAItemGetter
+        ICellLightLayerGetter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => CellXCLAItem_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => CellXCLAItem_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => CellLightLayer_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => CellLightLayer_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => CellXCLAItemCommon.Instance;
+        protected object CommonInstance() => CellLightLayerCommon.Instance;
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => CellXCLAItemSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => CellLightLayerSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object ICellXCLAItemGetter.CommonInstance() => this.CommonInstance();
+        object ICellLightLayerGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object? ICellXCLAItemGetter.CommonSetterInstance() => null;
+        object? ICellLightLayerGetter.CommonSetterInstance() => null;
         [DebuggerStepThrough]
-        object ICellXCLAItemGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object ICellLightLayerGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => CellXCLAItemBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => CellLightLayerBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((CellXCLAItemBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((CellLightLayerBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
 
-        #region XCLA
-        private int? _XCLALocation;
-        public Int32? XCLA => _XCLALocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _XCLALocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #region Number
+        private int? _NumberLocation;
+        public Int32? Number => _NumberLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NumberLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
-        #region XCLD
-        private int? _XCLDLocation;
-        public String? XCLD => _XCLDLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _XCLDLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region Name
+        private int? _NameLocation;
+        public String? Name => _NameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string INamedRequiredGetter.Name => this.Name ?? string.Empty;
+        #endregion
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1177,7 +1207,7 @@ namespace Mutagen.Bethesda.Starfield
             int offset);
 
         partial void CustomCtor();
-        protected CellXCLAItemBinaryOverlay(
+        protected CellLightLayerBinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1187,7 +1217,7 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static ICellXCLAItemGetter CellXCLAItemFactory(
+        public static ICellLightLayerGetter CellLightLayerFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
@@ -1199,7 +1229,7 @@ namespace Mutagen.Bethesda.Starfield
                 memoryPair: out var memoryPair,
                 offset: out var offset,
                 finalPos: out var finalPos);
-            var ret = new CellXCLAItemBinaryOverlay(
+            var ret = new CellLightLayerBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
             ret.FillTypelessSubrecordTypes(
@@ -1211,12 +1241,12 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
 
-        public static ICellXCLAItemGetter CellXCLAItemFactory(
+        public static ICellLightLayerGetter CellLightLayerFactory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return CellXCLAItemFactory(
+            return CellLightLayerFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1236,15 +1266,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.XCLA:
                 {
-                    if (lastParsed.ShortCircuit((int)CellXCLAItem_FieldIndex.XCLA, translationParams)) return ParseResult.Stop;
-                    _XCLALocation = (stream.Position - offset);
-                    return (int)CellXCLAItem_FieldIndex.XCLA;
+                    if (lastParsed.ShortCircuit((int)CellLightLayer_FieldIndex.Number, translationParams)) return ParseResult.Stop;
+                    _NumberLocation = (stream.Position - offset);
+                    return (int)CellLightLayer_FieldIndex.Number;
                 }
                 case RecordTypeInts.XCLD:
                 {
-                    if (lastParsed.ShortCircuit((int)CellXCLAItem_FieldIndex.XCLD, translationParams)) return ParseResult.Stop;
-                    _XCLDLocation = (stream.Position - offset);
-                    return (int)CellXCLAItem_FieldIndex.XCLD;
+                    if (lastParsed.ShortCircuit((int)CellLightLayer_FieldIndex.Name, translationParams)) return ParseResult.Stop;
+                    _NameLocation = (stream.Position - offset);
+                    return (int)CellLightLayer_FieldIndex.Name;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1256,7 +1286,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            CellXCLAItemMixIn.Print(
+            CellLightLayerMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1267,16 +1297,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not ICellXCLAItemGetter rhs) return false;
-            return ((CellXCLAItemCommon)((ICellXCLAItemGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not ICellLightLayerGetter rhs) return false;
+            return ((CellLightLayerCommon)((ICellLightLayerGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(ICellXCLAItemGetter? obj)
+        public bool Equals(ICellLightLayerGetter? obj)
         {
-            return ((CellXCLAItemCommon)((ICellXCLAItemGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((CellLightLayerCommon)((ICellLightLayerGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((CellXCLAItemCommon)((ICellXCLAItemGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((CellLightLayerCommon)((ICellLightLayerGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

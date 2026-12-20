@@ -54,16 +54,16 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region REFL
+        #region Reflection
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _REFL;
-        public MemorySlice<Byte>? REFL
+        protected MemorySlice<Byte>? _Reflection;
+        public MemorySlice<Byte>? Reflection
         {
-            get => this._REFL;
-            set => this._REFL = value;
+            get => this._Reflection;
+            set => this._Reflection = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ICurveTableGetter.REFL => this.REFL;
+        ReadOnlyMemorySlice<Byte>? ICurveTableGetter.Reflection => this.Reflection;
         #endregion
 
         #region To String
@@ -90,7 +90,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.REFL = initialValue;
+                this.Reflection = initialValue;
             }
 
             public Mask(
@@ -101,7 +101,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem REFL)
+                TItem Reflection)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -111,7 +111,7 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
-                this.REFL = REFL;
+                this.Reflection = Reflection;
             }
 
             #pragma warning disable CS8618
@@ -123,7 +123,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem REFL;
+            public TItem Reflection;
             #endregion
 
             #region Equals
@@ -137,13 +137,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.REFL, rhs.REFL)) return false;
+                if (!object.Equals(this.Reflection, rhs.Reflection)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.REFL);
+                hash.Add(this.Reflection);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -154,7 +154,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.REFL)) return false;
+                if (!eval(this.Reflection)) return false;
                 return true;
             }
             #endregion
@@ -163,7 +163,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.REFL)) return true;
+                if (eval(this.Reflection)) return true;
                 return false;
             }
             #endregion
@@ -179,7 +179,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.REFL = eval(this.REFL);
+                obj.Reflection = eval(this.Reflection);
             }
             #endregion
 
@@ -198,9 +198,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(CurveTable.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.REFL ?? true)
+                    if (printMask?.Reflection ?? true)
                     {
-                        sb.AppendItem(REFL, "REFL");
+                        sb.AppendItem(Reflection, "Reflection");
                     }
                 }
             }
@@ -213,7 +213,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? REFL;
+            public Exception? Reflection;
             #endregion
 
             #region IErrorMask
@@ -222,8 +222,8 @@ namespace Mutagen.Bethesda.Starfield
                 CurveTable_FieldIndex enu = (CurveTable_FieldIndex)index;
                 switch (enu)
                 {
-                    case CurveTable_FieldIndex.REFL:
-                        return REFL;
+                    case CurveTable_FieldIndex.Reflection:
+                        return Reflection;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -234,8 +234,8 @@ namespace Mutagen.Bethesda.Starfield
                 CurveTable_FieldIndex enu = (CurveTable_FieldIndex)index;
                 switch (enu)
                 {
-                    case CurveTable_FieldIndex.REFL:
-                        this.REFL = ex;
+                    case CurveTable_FieldIndex.Reflection:
+                        this.Reflection = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -248,8 +248,8 @@ namespace Mutagen.Bethesda.Starfield
                 CurveTable_FieldIndex enu = (CurveTable_FieldIndex)index;
                 switch (enu)
                 {
-                    case CurveTable_FieldIndex.REFL:
-                        this.REFL = (Exception?)obj;
+                    case CurveTable_FieldIndex.Reflection:
+                        this.Reflection = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -260,7 +260,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (REFL != null) return true;
+                if (Reflection != null) return true;
                 return false;
             }
             #endregion
@@ -288,7 +288,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(REFL, "REFL");
+                    sb.AppendItem(Reflection, "Reflection");
                 }
             }
             #endregion
@@ -298,7 +298,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.REFL = this.REFL.Combine(rhs.REFL);
+                ret.Reflection = this.Reflection.Combine(rhs.Reflection);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -321,7 +321,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool REFL;
+            public bool Reflection;
             #endregion
 
             #region Ctors
@@ -330,7 +330,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.REFL = defaultOn;
+                this.Reflection = defaultOn;
             }
 
             #endregion
@@ -338,7 +338,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((REFL, null));
+                ret.Add((Reflection, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -483,7 +483,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ICurveTableInternal>,
         IStarfieldMajorRecordInternal
     {
-        new MemorySlice<Byte>? REFL { get; set; }
+        new MemorySlice<Byte>? Reflection { get; set; }
     }
 
     public partial interface ICurveTableInternal :
@@ -501,7 +501,7 @@ namespace Mutagen.Bethesda.Starfield
         IMapsToGetter<ICurveTableGetter>
     {
         static new ILoquiRegistration StaticRegistration => CurveTable_Registration.Instance;
-        ReadOnlyMemorySlice<Byte>? REFL { get; }
+        ReadOnlyMemorySlice<Byte>? Reflection { get; }
 
     }
 
@@ -678,7 +678,7 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 4,
         Version2 = 5,
         StarfieldMajorRecordFlags = 6,
-        REFL = 7,
+        Reflection = 7,
     }
     #endregion
 
@@ -769,7 +769,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ICurveTableInternal item)
         {
             ClearPartial();
-            item.REFL = default;
+            item.Reflection = default;
             base.Clear(item);
         }
         
@@ -854,7 +854,7 @@ namespace Mutagen.Bethesda.Starfield
             CurveTable.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.REFL = MemorySliceExt.SequenceEqual(item.REFL, rhs.REFL);
+            ret.Reflection = MemorySliceExt.SequenceEqual(item.Reflection, rhs.Reflection);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -904,10 +904,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.REFL ?? true)
-                && item.REFL is {} REFLItem)
+            if ((printMask?.Reflection ?? true)
+                && item.Reflection is {} ReflectionItem)
             {
-                sb.AppendLine($"REFL => {SpanExt.ToHexString(REFLItem)}");
+                sb.AppendLine($"Reflection => {SpanExt.ToHexString(ReflectionItem)}");
             }
         }
         
@@ -959,9 +959,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)CurveTable_FieldIndex.REFL) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CurveTable_FieldIndex.Reflection) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.REFL, rhs.REFL)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.Reflection, rhs.Reflection)) return false;
             }
             return true;
         }
@@ -991,9 +991,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ICurveTableGetter item)
         {
             var hash = new HashCode();
-            if (item.REFL is {} REFLItem)
+            if (item.Reflection is {} ReflectionItem)
             {
-                hash.Add(REFLItem);
+                hash.Add(ReflectionItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1120,15 +1120,15 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)CurveTable_FieldIndex.REFL) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CurveTable_FieldIndex.Reflection) ?? true))
             {
-                if(rhs.REFL is {} REFLrhs)
+                if(rhs.Reflection is {} Reflectionrhs)
                 {
-                    item.REFL = REFLrhs.ToArray();
+                    item.Reflection = Reflectionrhs.ToArray();
                 }
                 else
                 {
-                    item.REFL = default;
+                    item.Reflection = default;
                 }
             }
             DeepCopyInCustom(
@@ -1322,7 +1322,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.REFL,
+                item: item.Reflection,
                 header: translationParams.ConvertToCustom(RecordTypes.REFL));
         }
 
@@ -1395,8 +1395,8 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.REFL:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.REFL = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    return (int)CurveTable_FieldIndex.REFL;
+                    item.Reflection = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    return (int)CurveTable_FieldIndex.Reflection;
                 }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1456,9 +1456,9 @@ namespace Mutagen.Bethesda.Starfield
         protected override Type LinkType => typeof(ICurveTableGetter);
 
 
-        #region REFL
-        private int? _REFLLocation;
-        public ReadOnlyMemorySlice<Byte>? REFL => _REFLLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _REFLLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region Reflection
+        private int? _ReflectionLocation;
+        public ReadOnlyMemorySlice<Byte>? Reflection => _ReflectionLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ReflectionLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1531,8 +1531,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.REFL:
                 {
-                    _REFLLocation = (stream.Position - offset);
-                    return (int)CurveTable_FieldIndex.REFL;
+                    _ReflectionLocation = (stream.Position - offset);
+                    return (int)CurveTable_FieldIndex.Reflection;
                 }
                 default:
                     return base.FillRecordType(

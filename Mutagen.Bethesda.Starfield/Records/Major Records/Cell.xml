@@ -29,7 +29,7 @@
       <FormLink name="LightingTemplate" refName="LightingTemplate" recordType="LTMP" />
       <Float name="WaterHeight" recordType="XCLW" />
       <Float name="XILS" recordType="XILS" unknown="true" />
-      <RefList name="XCLAs" refName="CellXCLAItem" />
+      <RefList name="LightLayers" refName="CellLightLayer" />
       <ByteArray name="WaterData" recordType="XWCN" />
       <FormLink name="CellSkyRegion" refName="Region" recordType="XCCM" />
       <RefDirect name="Ownership" refName="Ownership" />
@@ -122,10 +122,10 @@
       <Int32 name="LinkedNode" />
     </Fields>
   </Object>
-  <Object name="CellXCLAItem" objType="Subrecord">
+  <Object name="CellLightLayer" objType="Subrecord">
     <Fields>
-      <Int32 name="XCLA" recordType="XCLA" unknown="true" />
-      <String name="XCLD" recordType="XCLD" unknown="true" />
+      <Int32 name="Number" recordType="XCLA" />
+      <String name="Name" recordType="XCLD" />
     </Fields>
   </Object>
   <Object name="CellMaxHeightData" recordType="MHDT" objType="Subrecord">

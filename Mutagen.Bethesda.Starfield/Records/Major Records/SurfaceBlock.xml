@@ -4,7 +4,7 @@
     <Fields>
       <RefList name="Components" refName="AComponent" />
       <String name="ANAM" recordType="ANAM" />
-      <RefDirect name="DNAM" recordType="DNAM" refName="SurfaceBlockIntItem" nullable="False" />
+      <RefDirect name="Size" recordType="DNAM" refName="SurfaceBlockIntItem" nullable="False" />
       <RefDirect name="ENAM" recordType="ENAM" refName="SurfaceBlockFloatItem" nullable="False" />
       <ByteArray name="FNAM" recordType="FNAM" />
       <UInt8 name="GNAM" recordType="GNAM" />

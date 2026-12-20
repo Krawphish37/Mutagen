@@ -40,7 +40,7 @@
           <RefDirect refName="APackageData" />
         </Value>
       </Dict>
-      <Enum name="PackageGroup" enumName="Package.Group" recordType="XNAM" byteLength="1" nullable="false" />
+      <UInt8 name="NextDataInputIndex" recordType="XNAM" nullable="false" />
       <RefList name="ProcedureTree" refName="PackageBranch" recordType="ANAM" binary="Custom" nullable="false" />
       <RefDirect name="OnBegin" refName="PackageEvent" markerType="POBA" />
       <RefDirect name="OnEnd" refName="PackageEvent" markerType="POEA" />

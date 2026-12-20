@@ -76,10 +76,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ISurfaceBlockGetter.ANAM => this.ANAM;
         #endregion
-        #region DNAM
-        public SurfaceBlockIntItem DNAM { get; set; } = new SurfaceBlockIntItem();
+        #region Size
+        public SurfaceBlockIntItem Size { get; set; } = new SurfaceBlockIntItem();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISurfaceBlockIntItemGetter ISurfaceBlockGetter.DNAM => DNAM;
+        ISurfaceBlockIntItemGetter ISurfaceBlockGetter.Size => Size;
         #endregion
         #region ENAM
         public SurfaceBlockFloatItem ENAM { get; set; } = new SurfaceBlockFloatItem();
@@ -191,7 +191,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.ANAM = initialValue;
-                this.DNAM = new MaskItem<TItem, SurfaceBlockIntItem.Mask<TItem>?>(initialValue, new SurfaceBlockIntItem.Mask<TItem>(initialValue));
+                this.Size = new MaskItem<TItem, SurfaceBlockIntItem.Mask<TItem>?>(initialValue, new SurfaceBlockIntItem.Mask<TItem>(initialValue));
                 this.ENAM = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(initialValue, new SurfaceBlockFloatItem.Mask<TItem>(initialValue));
                 this.FNAM = initialValue;
                 this.GNAM = initialValue;
@@ -218,7 +218,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem StarfieldMajorRecordFlags,
                 TItem Components,
                 TItem ANAM,
-                TItem DNAM,
+                TItem Size,
                 TItem ENAM,
                 TItem FNAM,
                 TItem GNAM,
@@ -244,7 +244,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.ANAM = ANAM;
-                this.DNAM = new MaskItem<TItem, SurfaceBlockIntItem.Mask<TItem>?>(DNAM, new SurfaceBlockIntItem.Mask<TItem>(DNAM));
+                this.Size = new MaskItem<TItem, SurfaceBlockIntItem.Mask<TItem>?>(Size, new SurfaceBlockIntItem.Mask<TItem>(Size));
                 this.ENAM = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(ENAM, new SurfaceBlockFloatItem.Mask<TItem>(ENAM));
                 this.FNAM = FNAM;
                 this.GNAM = GNAM;
@@ -272,7 +272,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem ANAM;
-            public MaskItem<TItem, SurfaceBlockIntItem.Mask<TItem>?>? DNAM { get; set; }
+            public MaskItem<TItem, SurfaceBlockIntItem.Mask<TItem>?>? Size { get; set; }
             public MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>? ENAM { get; set; }
             public TItem FNAM;
             public TItem GNAM;
@@ -302,7 +302,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.ANAM, rhs.ANAM)) return false;
-                if (!object.Equals(this.DNAM, rhs.DNAM)) return false;
+                if (!object.Equals(this.Size, rhs.Size)) return false;
                 if (!object.Equals(this.ENAM, rhs.ENAM)) return false;
                 if (!object.Equals(this.FNAM, rhs.FNAM)) return false;
                 if (!object.Equals(this.GNAM, rhs.GNAM)) return false;
@@ -324,7 +324,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Components);
                 hash.Add(this.ANAM);
-                hash.Add(this.DNAM);
+                hash.Add(this.Size);
                 hash.Add(this.ENAM);
                 hash.Add(this.FNAM);
                 hash.Add(this.GNAM);
@@ -362,10 +362,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.ANAM)) return false;
-                if (DNAM != null)
+                if (Size != null)
                 {
-                    if (!eval(this.DNAM.Overall)) return false;
-                    if (this.DNAM.Specific != null && !this.DNAM.Specific.All(eval)) return false;
+                    if (!eval(this.Size.Overall)) return false;
+                    if (this.Size.Specific != null && !this.Size.Specific.All(eval)) return false;
                 }
                 if (ENAM != null)
                 {
@@ -414,10 +414,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.ANAM)) return true;
-                if (DNAM != null)
+                if (Size != null)
                 {
-                    if (eval(this.DNAM.Overall)) return true;
-                    if (this.DNAM.Specific != null && this.DNAM.Specific.Any(eval)) return true;
+                    if (eval(this.Size.Overall)) return true;
+                    if (this.Size.Specific != null && this.Size.Specific.Any(eval)) return true;
                 }
                 if (ENAM != null)
                 {
@@ -476,7 +476,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.ANAM = eval(this.ANAM);
-                obj.DNAM = this.DNAM == null ? null : new MaskItem<R, SurfaceBlockIntItem.Mask<R>?>(eval(this.DNAM.Overall), this.DNAM.Specific?.Translate(eval));
+                obj.Size = this.Size == null ? null : new MaskItem<R, SurfaceBlockIntItem.Mask<R>?>(eval(this.Size.Overall), this.Size.Specific?.Translate(eval));
                 obj.ENAM = this.ENAM == null ? null : new MaskItem<R, SurfaceBlockFloatItem.Mask<R>?>(eval(this.ENAM.Overall), this.ENAM.Specific?.Translate(eval));
                 obj.FNAM = eval(this.FNAM);
                 obj.GNAM = eval(this.GNAM);
@@ -532,9 +532,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ANAM, "ANAM");
                     }
-                    if (printMask?.DNAM?.Overall ?? true)
+                    if (printMask?.Size?.Overall ?? true)
                     {
-                        DNAM?.Print(sb);
+                        Size?.Print(sb);
                     }
                     if (printMask?.ENAM?.Overall ?? true)
                     {
@@ -605,7 +605,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? ANAM;
-            public MaskItem<Exception?, SurfaceBlockIntItem.ErrorMask?>? DNAM;
+            public MaskItem<Exception?, SurfaceBlockIntItem.ErrorMask?>? Size;
             public MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>? ENAM;
             public Exception? FNAM;
             public Exception? GNAM;
@@ -632,8 +632,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Components;
                     case SurfaceBlock_FieldIndex.ANAM:
                         return ANAM;
-                    case SurfaceBlock_FieldIndex.DNAM:
-                        return DNAM;
+                    case SurfaceBlock_FieldIndex.Size:
+                        return Size;
                     case SurfaceBlock_FieldIndex.ENAM:
                         return ENAM;
                     case SurfaceBlock_FieldIndex.FNAM:
@@ -678,8 +678,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SurfaceBlock_FieldIndex.ANAM:
                         this.ANAM = ex;
                         break;
-                    case SurfaceBlock_FieldIndex.DNAM:
-                        this.DNAM = new MaskItem<Exception?, SurfaceBlockIntItem.ErrorMask?>(ex, null);
+                    case SurfaceBlock_FieldIndex.Size:
+                        this.Size = new MaskItem<Exception?, SurfaceBlockIntItem.ErrorMask?>(ex, null);
                         break;
                     case SurfaceBlock_FieldIndex.ENAM:
                         this.ENAM = new MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>(ex, null);
@@ -740,8 +740,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SurfaceBlock_FieldIndex.ANAM:
                         this.ANAM = (Exception?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.DNAM:
-                        this.DNAM = (MaskItem<Exception?, SurfaceBlockIntItem.ErrorMask?>?)obj;
+                    case SurfaceBlock_FieldIndex.Size:
+                        this.Size = (MaskItem<Exception?, SurfaceBlockIntItem.ErrorMask?>?)obj;
                         break;
                     case SurfaceBlock_FieldIndex.ENAM:
                         this.ENAM = (MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>?)obj;
@@ -796,7 +796,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Components != null) return true;
                 if (ANAM != null) return true;
-                if (DNAM != null) return true;
+                if (Size != null) return true;
                 if (ENAM != null) return true;
                 if (FNAM != null) return true;
                 if (GNAM != null) return true;
@@ -858,7 +858,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(ANAM, "ANAM");
                 }
-                DNAM?.Print(sb);
+                Size?.Print(sb);
                 ENAM?.Print(sb);
                 {
                     sb.AppendItem(FNAM, "FNAM");
@@ -905,7 +905,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.ANAM = this.ANAM.Combine(rhs.ANAM);
-                ret.DNAM = this.DNAM.Combine(rhs.DNAM, (l, r) => l.Combine(r));
+                ret.Size = this.Size.Combine(rhs.Size, (l, r) => l.Combine(r));
                 ret.ENAM = this.ENAM.Combine(rhs.ENAM, (l, r) => l.Combine(r));
                 ret.FNAM = this.FNAM.Combine(rhs.FNAM);
                 ret.GNAM = this.GNAM.Combine(rhs.GNAM);
@@ -944,7 +944,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public AComponent.TranslationMask? Components;
             public bool ANAM;
-            public SurfaceBlockIntItem.TranslationMask? DNAM;
+            public SurfaceBlockIntItem.TranslationMask? Size;
             public SurfaceBlockFloatItem.TranslationMask? ENAM;
             public bool FNAM;
             public bool GNAM;
@@ -988,7 +988,7 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((ANAM, null));
-                ret.Add((DNAM != null ? DNAM.OnOverall : DefaultOn, DNAM?.GetCrystal()));
+                ret.Add((Size != null ? Size.OnOverall : DefaultOn, Size?.GetCrystal()));
                 ret.Add((ENAM != null ? ENAM.OnOverall : DefaultOn, ENAM?.GetCrystal()));
                 ret.Add((FNAM, null));
                 ret.Add((GNAM, null));
@@ -1157,7 +1157,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new ExtendedList<AComponent> Components { get; }
         new String? ANAM { get; set; }
-        new SurfaceBlockIntItem DNAM { get; set; }
+        new SurfaceBlockIntItem Size { get; set; }
         new SurfaceBlockFloatItem ENAM { get; set; }
         new MemorySlice<Byte>? FNAM { get; set; }
         new Byte? GNAM { get; set; }
@@ -1193,7 +1193,7 @@ namespace Mutagen.Bethesda.Starfield
         static new ILoquiRegistration StaticRegistration => SurfaceBlock_Registration.Instance;
         IReadOnlyList<IAComponentGetter> Components { get; }
         String? ANAM { get; }
-        ISurfaceBlockIntItemGetter DNAM { get; }
+        ISurfaceBlockIntItemGetter Size { get; }
         ISurfaceBlockFloatItemGetter ENAM { get; }
         ReadOnlyMemorySlice<Byte>? FNAM { get; }
         Byte? GNAM { get; }
@@ -1386,7 +1386,7 @@ namespace Mutagen.Bethesda.Starfield
         StarfieldMajorRecordFlags = 6,
         Components = 7,
         ANAM = 8,
-        DNAM = 9,
+        Size = 9,
         ENAM = 10,
         FNAM = 11,
         GNAM = 12,
@@ -1510,7 +1510,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Components.Clear();
             item.ANAM = default;
-            item.DNAM.Clear();
+            item.Size.Clear();
             item.ENAM.Clear();
             item.FNAM = default;
             item.GNAM = default;
@@ -1640,7 +1640,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.ANAM = string.Equals(item.ANAM, rhs.ANAM);
-            ret.DNAM = MaskItemExt.Factory(item.DNAM.GetEqualsMask(rhs.DNAM, include), include);
+            ret.Size = MaskItemExt.Factory(item.Size.GetEqualsMask(rhs.Size, include), include);
             ret.ENAM = MaskItemExt.Factory(item.ENAM.GetEqualsMask(rhs.ENAM, include), include);
             ret.FNAM = MemorySliceExt.SequenceEqual(item.FNAM, rhs.FNAM);
             ret.GNAM = item.GNAM == rhs.GNAM;
@@ -1731,9 +1731,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(ANAMItem, "ANAM");
             }
-            if (printMask?.DNAM?.Overall ?? true)
+            if (printMask?.Size?.Overall ?? true)
             {
-                item.DNAM?.Print(sb, "DNAM");
+                item.Size?.Print(sb, "Size");
             }
             if (printMask?.ENAM?.Overall ?? true)
             {
@@ -1856,13 +1856,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.ANAM, rhs.ANAM)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.DNAM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Size) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.DNAM, rhs.DNAM, out var lhsDNAM, out var rhsDNAM, out var isDNAMEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.Size, rhs.Size, out var lhsSize, out var rhsSize, out var isSizeEqual))
                 {
-                    if (!((SurfaceBlockIntItemCommon)((ISurfaceBlockIntItemGetter)lhsDNAM).CommonInstance()!).Equals(lhsDNAM, rhsDNAM, equalsMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.DNAM))) return false;
+                    if (!((SurfaceBlockIntItemCommon)((ISurfaceBlockIntItemGetter)lhsSize).CommonInstance()!).Equals(lhsSize, rhsSize, equalsMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.Size))) return false;
                 }
-                else if (!isDNAMEqual) return false;
+                else if (!isSizeEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.ENAM) ?? true))
             {
@@ -1965,7 +1965,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(ANAMitem);
             }
-            hash.Add(item.DNAM);
+            hash.Add(item.Size);
             hash.Add(item.ENAM);
             if (item.FNAM is {} FNAMItem)
             {
@@ -2177,15 +2177,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ANAM = rhs.ANAM;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.DNAM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Size) ?? true))
             {
-                errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.DNAM);
+                errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.Size);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.DNAM) ?? true))
+                    if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Size) ?? true))
                     {
-                        item.DNAM = rhs.DNAM.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.DNAM),
+                        item.Size = rhs.Size.DeepCopy(
+                            copyMask: copyMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.Size),
                             errorMask: errorMask);
                     }
                 }
@@ -2529,11 +2529,11 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.ANAM,
                 header: translationParams.ConvertToCustom(RecordTypes.ANAM),
                 binaryType: StringBinaryType.NullTerminate);
-            var DNAMItem = item.DNAM;
+            var SizeItem = item.Size;
             using (HeaderExport.Subrecord(writer, RecordTypes.DNAM))
             {
-                ((SurfaceBlockIntItemBinaryWriteTranslation)((IBinaryItem)DNAMItem).BinaryWriteTranslator).Write(
-                    item: DNAMItem,
+                ((SurfaceBlockIntItemBinaryWriteTranslation)((IBinaryItem)SizeItem).BinaryWriteTranslator).Write(
+                    item: SizeItem,
                     writer: writer,
                     translationParams: translationParams);
             }
@@ -2701,8 +2701,8 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DNAM:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.DNAM = Mutagen.Bethesda.Starfield.SurfaceBlockIntItem.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
-                    return (int)SurfaceBlock_FieldIndex.DNAM;
+                    item.Size = Mutagen.Bethesda.Starfield.SurfaceBlockIntItem.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    return (int)SurfaceBlock_FieldIndex.Size;
                 }
                 case RecordTypeInts.ENAM:
                 {
@@ -2859,9 +2859,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ANAMLocation;
         public String? ANAM => _ANAMLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ANAMLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region DNAM
-        private ISurfaceBlockIntItemGetter? _DNAM;
-        public ISurfaceBlockIntItemGetter DNAM => _DNAM ?? new SurfaceBlockIntItem();
+        #region Size
+        private ISurfaceBlockIntItemGetter? _Size;
+        public ISurfaceBlockIntItemGetter Size => _Size ?? new SurfaceBlockIntItem();
         #endregion
         #region ENAM
         private ISurfaceBlockFloatItemGetter? _ENAM;
@@ -2999,11 +2999,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DNAM:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this._DNAM = SurfaceBlockIntItemBinaryOverlay.SurfaceBlockIntItemFactory(
+                    this._Size = SurfaceBlockIntItemBinaryOverlay.SurfaceBlockIntItemFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
-                    return (int)SurfaceBlock_FieldIndex.DNAM;
+                    return (int)SurfaceBlock_FieldIndex.Size;
                 }
                 case RecordTypeInts.ENAM:
                 {

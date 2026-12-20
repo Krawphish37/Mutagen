@@ -57,14 +57,14 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Data
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private DestructableData? _Data;
-        public DestructableData? Data
+        private DestructibleData? _Data;
+        public DestructibleData? Data
         {
             get => _Data;
             set => _Data = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IDestructableDataGetter? IDestructibleGetter.Data => this.Data;
+        IDestructibleDataGetter? IDestructibleGetter.Data => this.Data;
         #endregion
         #region Resistances
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -144,7 +144,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Data = new MaskItem<TItem, DestructableData.Mask<TItem>?>(initialValue, new DestructableData.Mask<TItem>(initialValue));
+                this.Data = new MaskItem<TItem, DestructibleData.Mask<TItem>?>(initialValue, new DestructibleData.Mask<TItem>(initialValue));
                 this.Resistances = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ResistanceDestructible.Mask<TItem>?>>?>(initialValue, []);
                 this.DSDL = initialValue;
                 this.Stages = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DestructionStage.Mask<TItem>?>>?>(initialValue, []);
@@ -156,7 +156,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem DSDL,
                 TItem Stages)
             {
-                this.Data = new MaskItem<TItem, DestructableData.Mask<TItem>?>(Data, new DestructableData.Mask<TItem>(Data));
+                this.Data = new MaskItem<TItem, DestructibleData.Mask<TItem>?>(Data, new DestructibleData.Mask<TItem>(Data));
                 this.Resistances = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ResistanceDestructible.Mask<TItem>?>>?>(Resistances, []);
                 this.DSDL = DSDL;
                 this.Stages = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DestructionStage.Mask<TItem>?>>?>(Stages, []);
@@ -171,7 +171,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public MaskItem<TItem, DestructableData.Mask<TItem>?>? Data { get; set; }
+            public MaskItem<TItem, DestructibleData.Mask<TItem>?>? Data { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ResistanceDestructible.Mask<TItem>?>>?>? Resistances;
             public TItem DSDL;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DestructionStage.Mask<TItem>?>>?>? Stages;
@@ -289,7 +289,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Data = this.Data == null ? null : new MaskItem<R, DestructableData.Mask<R>?>(eval(this.Data.Overall), this.Data.Specific?.Translate(eval));
+                obj.Data = this.Data == null ? null : new MaskItem<R, DestructibleData.Mask<R>?>(eval(this.Data.Overall), this.Data.Specific?.Translate(eval));
                 if (Resistances != null)
                 {
                     obj.Resistances = new MaskItem<R, IEnumerable<MaskItemIndexed<R, ResistanceDestructible.Mask<R>?>>?>(eval(this.Resistances.Overall), []);
@@ -409,7 +409,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public MaskItem<Exception?, DestructableData.ErrorMask?>? Data;
+            public MaskItem<Exception?, DestructibleData.ErrorMask?>? Data;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ResistanceDestructible.ErrorMask?>>?>? Resistances;
             public Exception? DSDL;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DestructionStage.ErrorMask?>>?>? Stages;
@@ -440,7 +440,7 @@ namespace Mutagen.Bethesda.Starfield
                 switch (enu)
                 {
                     case Destructible_FieldIndex.Data:
-                        this.Data = new MaskItem<Exception?, DestructableData.ErrorMask?>(ex, null);
+                        this.Data = new MaskItem<Exception?, DestructibleData.ErrorMask?>(ex, null);
                         break;
                     case Destructible_FieldIndex.Resistances:
                         this.Resistances = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ResistanceDestructible.ErrorMask?>>?>(ex, null);
@@ -462,7 +462,7 @@ namespace Mutagen.Bethesda.Starfield
                 switch (enu)
                 {
                     case Destructible_FieldIndex.Data:
-                        this.Data = (MaskItem<Exception?, DestructableData.ErrorMask?>?)obj;
+                        this.Data = (MaskItem<Exception?, DestructibleData.ErrorMask?>?)obj;
                         break;
                     case Destructible_FieldIndex.Resistances:
                         this.Resistances = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ResistanceDestructible.ErrorMask?>>?>)obj;
@@ -585,7 +585,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public DestructableData.TranslationMask? Data;
+            public DestructibleData.TranslationMask? Data;
             public ResistanceDestructible.TranslationMask? Resistances;
             public bool DSDL;
             public DestructionStage.TranslationMask? Stages;
@@ -701,7 +701,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkContainer,
         ILoquiObjectSetter<IDestructible>
     {
-        new DestructableData? Data { get; set; }
+        new DestructibleData? Data { get; set; }
         new ExtendedList<ResistanceDestructible>? Resistances { get; set; }
         new MemorySlice<Byte>? DSDL { get; set; }
         new ExtendedList<DestructionStage> Stages { get; }
@@ -721,7 +721,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => Destructible_Registration.Instance;
-        IDestructableDataGetter? Data { get; }
+        IDestructibleDataGetter? Data { get; }
         IReadOnlyList<IResistanceDestructibleGetter>? Resistances { get; }
         ReadOnlyMemorySlice<Byte>? DSDL { get; }
         IReadOnlyList<IDestructionStageGetter> Stages { get; }
@@ -1186,7 +1186,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Data, rhs.Data, out var lhsData, out var rhsData, out var isDataEqual))
                 {
-                    if (!((DestructableDataCommon)((IDestructableDataGetter)lhsData).CommonInstance()!).Equals(lhsData, rhsData, equalsMask?.GetSubCrystal((int)Destructible_FieldIndex.Data))) return false;
+                    if (!((DestructibleDataCommon)((IDestructibleDataGetter)lhsData).CommonInstance()!).Equals(lhsData, rhsData, equalsMask?.GetSubCrystal((int)Destructible_FieldIndex.Data))) return false;
                 }
                 else if (!isDataEqual) return false;
             }
@@ -1488,7 +1488,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (item.Data is {} DataItem)
             {
-                ((DestructableDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
+                ((DestructibleDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
                     item: DataItem,
                     writer: writer,
                     translationParams: translationParams);
@@ -1565,7 +1565,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DEST:
                 {
                     if (lastParsed.ShortCircuit((int)Destructible_FieldIndex.Data, translationParams)) return ParseResult.Stop;
-                    item.Data = Mutagen.Bethesda.Starfield.DestructableData.CreateFromBinary(frame: frame);
+                    item.Data = Mutagen.Bethesda.Starfield.DestructibleData.CreateFromBinary(frame: frame);
                     return (int)Destructible_FieldIndex.Data;
                 }
                 case RecordTypeInts.DAMC:
@@ -1669,7 +1669,7 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Data
         private RangeInt32? _DataLocation;
-        public IDestructableDataGetter? Data => _DataLocation.HasValue ? DestructableDataBinaryOverlay.DestructableDataFactory(_recordData.Slice(_DataLocation!.Value.Min), _package) : default;
+        public IDestructibleDataGetter? Data => _DataLocation.HasValue ? DestructibleDataBinaryOverlay.DestructibleDataFactory(_recordData.Slice(_DataLocation!.Value.Min), _package) : default;
         #endregion
         public IReadOnlyList<IResistanceDestructibleGetter>? Resistances { get; private set; }
         #region DSDL

@@ -40,30 +40,30 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class ParticleSystemDefineCollision :
+    public partial class ParticleSystemDefineCollection :
         StarfieldMajorRecord,
-        IEquatable<IParticleSystemDefineCollisionGetter>,
-        ILoquiObjectSetter<ParticleSystemDefineCollision>,
-        IParticleSystemDefineCollisionInternal
+        IEquatable<IParticleSystemDefineCollectionGetter>,
+        ILoquiObjectSetter<ParticleSystemDefineCollection>,
+        IParticleSystemDefineCollectionInternal
     {
         #region Ctor
-        protected ParticleSystemDefineCollision()
+        protected ParticleSystemDefineCollection()
         {
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
-        #region REFL
+        #region Reflection
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _REFL;
-        public MemorySlice<Byte>? REFL
+        protected MemorySlice<Byte>? _Reflection;
+        public MemorySlice<Byte>? Reflection
         {
-            get => this._REFL;
-            set => this._REFL = value;
+            get => this._Reflection;
+            set => this._Reflection = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IParticleSystemDefineCollisionGetter.REFL => this.REFL;
+        ReadOnlyMemorySlice<Byte>? IParticleSystemDefineCollectionGetter.Reflection => this.Reflection;
         #endregion
 
         #region To String
@@ -72,7 +72,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            ParticleSystemDefineCollisionMixIn.Print(
+            ParticleSystemDefineCollectionMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -90,7 +90,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.REFL = initialValue;
+                this.Reflection = initialValue;
             }
 
             public Mask(
@@ -101,7 +101,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem REFL)
+                TItem Reflection)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -111,7 +111,7 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
-                this.REFL = REFL;
+                this.Reflection = Reflection;
             }
 
             #pragma warning disable CS8618
@@ -123,7 +123,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem REFL;
+            public TItem Reflection;
             #endregion
 
             #region Equals
@@ -137,13 +137,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.REFL, rhs.REFL)) return false;
+                if (!object.Equals(this.Reflection, rhs.Reflection)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.REFL);
+                hash.Add(this.Reflection);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -154,7 +154,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.REFL)) return false;
+                if (!eval(this.Reflection)) return false;
                 return true;
             }
             #endregion
@@ -163,7 +163,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.REFL)) return true;
+                if (eval(this.Reflection)) return true;
                 return false;
             }
             #endregion
@@ -171,7 +171,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public new Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new ParticleSystemDefineCollision.Mask<R>();
+                var ret = new ParticleSystemDefineCollection.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
@@ -179,28 +179,28 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.REFL = eval(this.REFL);
+                obj.Reflection = eval(this.Reflection);
             }
             #endregion
 
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(ParticleSystemDefineCollision.Mask<bool>? printMask = null)
+            public string Print(ParticleSystemDefineCollection.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, ParticleSystemDefineCollision.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, ParticleSystemDefineCollection.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(ParticleSystemDefineCollision.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(ParticleSystemDefineCollection.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.REFL ?? true)
+                    if (printMask?.Reflection ?? true)
                     {
-                        sb.AppendItem(REFL, "REFL");
+                        sb.AppendItem(Reflection, "Reflection");
                     }
                 }
             }
@@ -213,17 +213,17 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? REFL;
+            public Exception? Reflection;
             #endregion
 
             #region IErrorMask
             public override object? GetNthMask(int index)
             {
-                ParticleSystemDefineCollision_FieldIndex enu = (ParticleSystemDefineCollision_FieldIndex)index;
+                ParticleSystemDefineCollection_FieldIndex enu = (ParticleSystemDefineCollection_FieldIndex)index;
                 switch (enu)
                 {
-                    case ParticleSystemDefineCollision_FieldIndex.REFL:
-                        return REFL;
+                    case ParticleSystemDefineCollection_FieldIndex.Reflection:
+                        return Reflection;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -231,11 +231,11 @@ namespace Mutagen.Bethesda.Starfield
 
             public override void SetNthException(int index, Exception ex)
             {
-                ParticleSystemDefineCollision_FieldIndex enu = (ParticleSystemDefineCollision_FieldIndex)index;
+                ParticleSystemDefineCollection_FieldIndex enu = (ParticleSystemDefineCollection_FieldIndex)index;
                 switch (enu)
                 {
-                    case ParticleSystemDefineCollision_FieldIndex.REFL:
-                        this.REFL = ex;
+                    case ParticleSystemDefineCollection_FieldIndex.Reflection:
+                        this.Reflection = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -245,11 +245,11 @@ namespace Mutagen.Bethesda.Starfield
 
             public override void SetNthMask(int index, object obj)
             {
-                ParticleSystemDefineCollision_FieldIndex enu = (ParticleSystemDefineCollision_FieldIndex)index;
+                ParticleSystemDefineCollection_FieldIndex enu = (ParticleSystemDefineCollection_FieldIndex)index;
                 switch (enu)
                 {
-                    case ParticleSystemDefineCollision_FieldIndex.REFL:
-                        this.REFL = (Exception?)obj;
+                    case ParticleSystemDefineCollection_FieldIndex.Reflection:
+                        this.Reflection = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -260,7 +260,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (REFL != null) return true;
+                if (Reflection != null) return true;
                 return false;
             }
             #endregion
@@ -288,7 +288,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(REFL, "REFL");
+                    sb.AppendItem(Reflection, "Reflection");
                 }
             }
             #endregion
@@ -298,7 +298,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.REFL = this.REFL.Combine(rhs.REFL);
+                ret.Reflection = this.Reflection.Combine(rhs.Reflection);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -321,7 +321,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool REFL;
+            public bool Reflection;
             #endregion
 
             #region Ctors
@@ -330,7 +330,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.REFL = defaultOn;
+                this.Reflection = defaultOn;
             }
 
             #endregion
@@ -338,7 +338,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((REFL, null));
+                ret.Add((Reflection, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -350,8 +350,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Mutagen
-        public static readonly RecordType GrupRecordType = ParticleSystemDefineCollision_Registration.TriggeringRecordType;
-        public ParticleSystemDefineCollision(
+        public static readonly RecordType GrupRecordType = ParticleSystemDefineCollection_Registration.TriggeringRecordType;
+        public ParticleSystemDefineCollection(
             FormKey formKey,
             StarfieldRelease gameRelease)
         {
@@ -360,7 +360,7 @@ namespace Mutagen.Bethesda.Starfield
             CustomCtor();
         }
 
-        private ParticleSystemDefineCollision(
+        private ParticleSystemDefineCollection(
             FormKey formKey,
             GameRelease gameRelease)
         {
@@ -369,7 +369,7 @@ namespace Mutagen.Bethesda.Starfield
             CustomCtor();
         }
 
-        internal ParticleSystemDefineCollision(
+        internal ParticleSystemDefineCollection(
             FormKey formKey,
             ushort formVersion)
         {
@@ -378,14 +378,14 @@ namespace Mutagen.Bethesda.Starfield
             CustomCtor();
         }
 
-        public ParticleSystemDefineCollision(IStarfieldMod mod)
+        public ParticleSystemDefineCollection(IStarfieldMod mod)
             : this(
                 mod.GetNextFormKey(),
                 mod.StarfieldRelease)
         {
         }
 
-        public ParticleSystemDefineCollision(IStarfieldMod mod, string editorID)
+        public ParticleSystemDefineCollection(IStarfieldMod mod, string editorID)
             : this(
                 mod.GetNextFormKey(editorID),
                 mod.StarfieldRelease)
@@ -395,10 +395,10 @@ namespace Mutagen.Bethesda.Starfield
 
         public override string ToString()
         {
-            return MajorRecordPrinter<ParticleSystemDefineCollision>.ToString(this);
+            return MajorRecordPrinter<ParticleSystemDefineCollection>.ToString(this);
         }
 
-        protected override Type LinkType => typeof(IParticleSystemDefineCollision);
+        protected override Type LinkType => typeof(IParticleSystemDefineCollection);
 
         #region Equals and Hash
         public override bool Equals(object? obj)
@@ -407,16 +407,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 return formLink.Equals(this);
             }
-            if (obj is not IParticleSystemDefineCollisionGetter rhs) return false;
-            return ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IParticleSystemDefineCollectionGetter rhs) return false;
+            return ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IParticleSystemDefineCollisionGetter? obj)
+        public bool Equals(IParticleSystemDefineCollectionGetter? obj)
         {
-            return ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -424,23 +424,23 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected override object BinaryWriteTranslator => ParticleSystemDefineCollisionBinaryWriteTranslation.Instance;
+        protected override object BinaryWriteTranslator => ParticleSystemDefineCollectionBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((ParticleSystemDefineCollisionBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((ParticleSystemDefineCollectionBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public new static ParticleSystemDefineCollision CreateFromBinary(
+        public new static ParticleSystemDefineCollection CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new ParticleSystemDefineCollision();
-            ((ParticleSystemDefineCollisionSetterCommon)((IParticleSystemDefineCollisionGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new ParticleSystemDefineCollection();
+            ((ParticleSystemDefineCollectionSetterCommon)((IParticleSystemDefineCollectionGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -451,7 +451,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out ParticleSystemDefineCollision item,
+            out ParticleSystemDefineCollection item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -466,84 +466,84 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((ParticleSystemDefineCollisionSetterCommon)((IParticleSystemDefineCollisionGetter)this).CommonSetterInstance()!).Clear(this);
+            ((ParticleSystemDefineCollectionSetterCommon)((IParticleSystemDefineCollectionGetter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static new ParticleSystemDefineCollision GetNew()
+        internal static new ParticleSystemDefineCollection GetNew()
         {
-            return new ParticleSystemDefineCollision();
+            return new ParticleSystemDefineCollection();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface IParticleSystemDefineCollision :
-        ILoquiObjectSetter<IParticleSystemDefineCollisionInternal>,
-        IParticleSystemDefineCollisionGetter,
+    public partial interface IParticleSystemDefineCollection :
+        ILoquiObjectSetter<IParticleSystemDefineCollectionInternal>,
+        IParticleSystemDefineCollectionGetter,
         IStarfieldMajorRecordInternal
     {
-        new MemorySlice<Byte>? REFL { get; set; }
+        new MemorySlice<Byte>? Reflection { get; set; }
     }
 
-    public partial interface IParticleSystemDefineCollisionInternal :
+    public partial interface IParticleSystemDefineCollectionInternal :
         IStarfieldMajorRecordInternal,
-        IParticleSystemDefineCollision,
-        IParticleSystemDefineCollisionGetter
+        IParticleSystemDefineCollection,
+        IParticleSystemDefineCollectionGetter
     {
     }
 
     [AssociatedRecordTypesAttribute(Mutagen.Bethesda.Starfield.Internals.RecordTypeInts.PSDC)]
-    public partial interface IParticleSystemDefineCollisionGetter :
+    public partial interface IParticleSystemDefineCollectionGetter :
         IStarfieldMajorRecordGetter,
         IBinaryItem,
-        ILoquiObject<IParticleSystemDefineCollisionGetter>,
-        IMapsToGetter<IParticleSystemDefineCollisionGetter>
+        ILoquiObject<IParticleSystemDefineCollectionGetter>,
+        IMapsToGetter<IParticleSystemDefineCollectionGetter>
     {
-        static new ILoquiRegistration StaticRegistration => ParticleSystemDefineCollision_Registration.Instance;
-        ReadOnlyMemorySlice<Byte>? REFL { get; }
+        static new ILoquiRegistration StaticRegistration => ParticleSystemDefineCollection_Registration.Instance;
+        ReadOnlyMemorySlice<Byte>? Reflection { get; }
 
     }
 
     #endregion
 
     #region Common MixIn
-    public static partial class ParticleSystemDefineCollisionMixIn
+    public static partial class ParticleSystemDefineCollectionMixIn
     {
-        public static void Clear(this IParticleSystemDefineCollisionInternal item)
+        public static void Clear(this IParticleSystemDefineCollectionInternal item)
         {
-            ((ParticleSystemDefineCollisionSetterCommon)((IParticleSystemDefineCollisionGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((ParticleSystemDefineCollectionSetterCommon)((IParticleSystemDefineCollectionGetter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static ParticleSystemDefineCollision.Mask<bool> GetEqualsMask(
-            this IParticleSystemDefineCollisionGetter item,
-            IParticleSystemDefineCollisionGetter rhs,
+        public static ParticleSystemDefineCollection.Mask<bool> GetEqualsMask(
+            this IParticleSystemDefineCollectionGetter item,
+            IParticleSystemDefineCollectionGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this IParticleSystemDefineCollisionGetter item,
+            this IParticleSystemDefineCollectionGetter item,
             string? name = null,
-            ParticleSystemDefineCollision.Mask<bool>? printMask = null)
+            ParticleSystemDefineCollection.Mask<bool>? printMask = null)
         {
-            return ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)item).CommonInstance()!).Print(
+            return ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this IParticleSystemDefineCollisionGetter item,
+            this IParticleSystemDefineCollectionGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            ParticleSystemDefineCollision.Mask<bool>? printMask = null)
+            ParticleSystemDefineCollection.Mask<bool>? printMask = null)
         {
-            ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)item).CommonInstance()!).Print(
+            ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -551,39 +551,39 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this IParticleSystemDefineCollisionGetter item,
-            IParticleSystemDefineCollisionGetter rhs,
-            ParticleSystemDefineCollision.TranslationMask? equalsMask = null)
+            this IParticleSystemDefineCollectionGetter item,
+            IParticleSystemDefineCollectionGetter rhs,
+            ParticleSystemDefineCollection.TranslationMask? equalsMask = null)
         {
-            return ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)item).CommonInstance()!).Equals(
+            return ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this IParticleSystemDefineCollisionInternal lhs,
-            IParticleSystemDefineCollisionGetter rhs,
-            out ParticleSystemDefineCollision.ErrorMask errorMask,
-            ParticleSystemDefineCollision.TranslationMask? copyMask = null)
+            this IParticleSystemDefineCollectionInternal lhs,
+            IParticleSystemDefineCollectionGetter rhs,
+            out ParticleSystemDefineCollection.ErrorMask errorMask,
+            ParticleSystemDefineCollection.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((ParticleSystemDefineCollisionSetterTranslationCommon)((IParticleSystemDefineCollisionGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((ParticleSystemDefineCollectionSetterTranslationCommon)((IParticleSystemDefineCollectionGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = ParticleSystemDefineCollision.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = ParticleSystemDefineCollection.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this IParticleSystemDefineCollisionInternal lhs,
-            IParticleSystemDefineCollisionGetter rhs,
+            this IParticleSystemDefineCollectionInternal lhs,
+            IParticleSystemDefineCollectionGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((ParticleSystemDefineCollisionSetterTranslationCommon)((IParticleSystemDefineCollisionGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((ParticleSystemDefineCollectionSetterTranslationCommon)((IParticleSystemDefineCollectionGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -591,55 +591,55 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static ParticleSystemDefineCollision DeepCopy(
-            this IParticleSystemDefineCollisionGetter item,
-            ParticleSystemDefineCollision.TranslationMask? copyMask = null)
+        public static ParticleSystemDefineCollection DeepCopy(
+            this IParticleSystemDefineCollectionGetter item,
+            ParticleSystemDefineCollection.TranslationMask? copyMask = null)
         {
-            return ((ParticleSystemDefineCollisionSetterTranslationCommon)((IParticleSystemDefineCollisionGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((ParticleSystemDefineCollectionSetterTranslationCommon)((IParticleSystemDefineCollectionGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static ParticleSystemDefineCollision DeepCopy(
-            this IParticleSystemDefineCollisionGetter item,
-            out ParticleSystemDefineCollision.ErrorMask errorMask,
-            ParticleSystemDefineCollision.TranslationMask? copyMask = null)
+        public static ParticleSystemDefineCollection DeepCopy(
+            this IParticleSystemDefineCollectionGetter item,
+            out ParticleSystemDefineCollection.ErrorMask errorMask,
+            ParticleSystemDefineCollection.TranslationMask? copyMask = null)
         {
-            return ((ParticleSystemDefineCollisionSetterTranslationCommon)((IParticleSystemDefineCollisionGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((ParticleSystemDefineCollectionSetterTranslationCommon)((IParticleSystemDefineCollectionGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static ParticleSystemDefineCollision DeepCopy(
-            this IParticleSystemDefineCollisionGetter item,
+        public static ParticleSystemDefineCollection DeepCopy(
+            this IParticleSystemDefineCollectionGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((ParticleSystemDefineCollisionSetterTranslationCommon)((IParticleSystemDefineCollisionGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((ParticleSystemDefineCollectionSetterTranslationCommon)((IParticleSystemDefineCollectionGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
         }
 
         #region Mutagen
-        public static ParticleSystemDefineCollision Duplicate(
-            this IParticleSystemDefineCollisionGetter item,
+        public static ParticleSystemDefineCollection Duplicate(
+            this IParticleSystemDefineCollectionGetter item,
             FormKey formKey,
-            ParticleSystemDefineCollision.TranslationMask? copyMask = null)
+            ParticleSystemDefineCollection.TranslationMask? copyMask = null)
         {
-            return ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)item).CommonInstance()!).Duplicate(
+            return ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)item).CommonInstance()!).Duplicate(
                 item: item,
                 formKey: formKey,
                 copyMask: copyMask?.GetCrystal());
         }
 
-        public static ParticleSystemDefineCollision Duplicate(
-            this IParticleSystemDefineCollisionGetter item,
+        public static ParticleSystemDefineCollection Duplicate(
+            this IParticleSystemDefineCollectionGetter item,
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
-            return ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)item).CommonInstance()!).Duplicate(
+            return ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)item).CommonInstance()!).Duplicate(
                 item: item,
                 formKey: formKey,
                 copyMask: copyMask);
@@ -649,11 +649,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this IParticleSystemDefineCollisionInternal item,
+            this IParticleSystemDefineCollectionInternal item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((ParticleSystemDefineCollisionSetterCommon)((IParticleSystemDefineCollisionGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((ParticleSystemDefineCollectionSetterCommon)((IParticleSystemDefineCollectionGetter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -669,7 +669,7 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum ParticleSystemDefineCollision_FieldIndex
+    internal enum ParticleSystemDefineCollection_FieldIndex
     {
         MajorRecordFlagsRaw = 0,
         FormKey = 1,
@@ -678,14 +678,14 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 4,
         Version2 = 5,
         StarfieldMajorRecordFlags = 6,
-        REFL = 7,
+        Reflection = 7,
     }
     #endregion
 
     #region Registration
-    internal partial class ParticleSystemDefineCollision_Registration : ILoquiRegistration
+    internal partial class ParticleSystemDefineCollection_Registration : ILoquiRegistration
     {
-        public static readonly ParticleSystemDefineCollision_Registration Instance = new ParticleSystemDefineCollision_Registration();
+        public static readonly ParticleSystemDefineCollection_Registration Instance = new ParticleSystemDefineCollection_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
@@ -693,23 +693,23 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort FieldCount = 8;
 
-        public static readonly Type MaskType = typeof(ParticleSystemDefineCollision.Mask<>);
+        public static readonly Type MaskType = typeof(ParticleSystemDefineCollection.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(ParticleSystemDefineCollision.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(ParticleSystemDefineCollection.ErrorMask);
 
-        public static readonly Type ClassType = typeof(ParticleSystemDefineCollision);
+        public static readonly Type ClassType = typeof(ParticleSystemDefineCollection);
 
-        public static readonly Type GetterType = typeof(IParticleSystemDefineCollisionGetter);
+        public static readonly Type GetterType = typeof(IParticleSystemDefineCollectionGetter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(IParticleSystemDefineCollision);
+        public static readonly Type SetterType = typeof(IParticleSystemDefineCollection);
 
-        public static readonly Type? InternalSetterType = typeof(IParticleSystemDefineCollisionInternal);
+        public static readonly Type? InternalSetterType = typeof(IParticleSystemDefineCollectionInternal);
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.ParticleSystemDefineCollision";
+        public const string FullName = "Mutagen.Bethesda.Starfield.ParticleSystemDefineCollection";
 
-        public const string Name = "ParticleSystemDefineCollision";
+        public const string Name = "ParticleSystemDefineCollection";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -729,7 +729,7 @@ namespace Mutagen.Bethesda.Starfield
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
         });
-        public static readonly Type BinaryWriteTranslation = typeof(ParticleSystemDefineCollisionBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(ParticleSystemDefineCollectionBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -760,31 +760,31 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class ParticleSystemDefineCollisionSetterCommon : StarfieldMajorRecordSetterCommon
+    internal partial class ParticleSystemDefineCollectionSetterCommon : StarfieldMajorRecordSetterCommon
     {
-        public new static readonly ParticleSystemDefineCollisionSetterCommon Instance = new ParticleSystemDefineCollisionSetterCommon();
+        public new static readonly ParticleSystemDefineCollectionSetterCommon Instance = new ParticleSystemDefineCollectionSetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(IParticleSystemDefineCollisionInternal item)
+        public void Clear(IParticleSystemDefineCollectionInternal item)
         {
             ClearPartial();
-            item.REFL = default;
+            item.Reflection = default;
             base.Clear(item);
         }
         
         public override void Clear(IStarfieldMajorRecordInternal item)
         {
-            Clear(item: (IParticleSystemDefineCollisionInternal)item);
+            Clear(item: (IParticleSystemDefineCollectionInternal)item);
         }
         
         public override void Clear(IMajorRecordInternal item)
         {
-            Clear(item: (IParticleSystemDefineCollisionInternal)item);
+            Clear(item: (IParticleSystemDefineCollectionInternal)item);
         }
         
         #region Mutagen
-        public void RemapLinks(IParticleSystemDefineCollision obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(IParticleSystemDefineCollection obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
         }
@@ -793,16 +793,16 @@ namespace Mutagen.Bethesda.Starfield
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            IParticleSystemDefineCollisionInternal item,
+            IParticleSystemDefineCollectionInternal item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
-            PluginUtilityTranslation.MajorRecordParse<IParticleSystemDefineCollisionInternal>(
+            PluginUtilityTranslation.MajorRecordParse<IParticleSystemDefineCollectionInternal>(
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: ParticleSystemDefineCollisionBinaryCreateTranslation.FillBinaryStructs,
-                fillTyped: ParticleSystemDefineCollisionBinaryCreateTranslation.FillBinaryRecordTypes);
+                fillStructs: ParticleSystemDefineCollectionBinaryCreateTranslation.FillBinaryStructs,
+                fillTyped: ParticleSystemDefineCollectionBinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
         public override void CopyInFromBinary(
@@ -811,7 +811,7 @@ namespace Mutagen.Bethesda.Starfield
             TypedParseParams translationParams)
         {
             CopyInFromBinary(
-                item: (ParticleSystemDefineCollision)item,
+                item: (ParticleSystemDefineCollection)item,
                 frame: frame,
                 translationParams: translationParams);
         }
@@ -822,7 +822,7 @@ namespace Mutagen.Bethesda.Starfield
             TypedParseParams translationParams)
         {
             CopyInFromBinary(
-                item: (ParticleSystemDefineCollision)item,
+                item: (ParticleSystemDefineCollection)item,
                 frame: frame,
                 translationParams: translationParams);
         }
@@ -830,17 +830,17 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         
     }
-    internal partial class ParticleSystemDefineCollisionCommon : StarfieldMajorRecordCommon
+    internal partial class ParticleSystemDefineCollectionCommon : StarfieldMajorRecordCommon
     {
-        public new static readonly ParticleSystemDefineCollisionCommon Instance = new ParticleSystemDefineCollisionCommon();
+        public new static readonly ParticleSystemDefineCollectionCommon Instance = new ParticleSystemDefineCollectionCommon();
 
-        public ParticleSystemDefineCollision.Mask<bool> GetEqualsMask(
-            IParticleSystemDefineCollisionGetter item,
-            IParticleSystemDefineCollisionGetter rhs,
+        public ParticleSystemDefineCollection.Mask<bool> GetEqualsMask(
+            IParticleSystemDefineCollectionGetter item,
+            IParticleSystemDefineCollectionGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new ParticleSystemDefineCollision.Mask<bool>(false);
-            ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new ParticleSystemDefineCollection.Mask<bool>(false);
+            ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -849,19 +849,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            IParticleSystemDefineCollisionGetter item,
-            IParticleSystemDefineCollisionGetter rhs,
-            ParticleSystemDefineCollision.Mask<bool> ret,
+            IParticleSystemDefineCollectionGetter item,
+            IParticleSystemDefineCollectionGetter rhs,
+            ParticleSystemDefineCollection.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.REFL = MemorySliceExt.SequenceEqual(item.REFL, rhs.REFL);
+            ret.Reflection = MemorySliceExt.SequenceEqual(item.Reflection, rhs.Reflection);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
         public string Print(
-            IParticleSystemDefineCollisionGetter item,
+            IParticleSystemDefineCollectionGetter item,
             string? name = null,
-            ParticleSystemDefineCollision.Mask<bool>? printMask = null)
+            ParticleSystemDefineCollection.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -873,18 +873,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            IParticleSystemDefineCollisionGetter item,
+            IParticleSystemDefineCollectionGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            ParticleSystemDefineCollision.Mask<bool>? printMask = null)
+            ParticleSystemDefineCollection.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"ParticleSystemDefineCollision =>");
+                sb.AppendLine($"ParticleSystemDefineCollection =>");
             }
             else
             {
-                sb.AppendLine($"{name} (ParticleSystemDefineCollision) =>");
+                sb.AppendLine($"{name} (ParticleSystemDefineCollection) =>");
             }
             using (sb.Brace())
             {
@@ -896,56 +896,56 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            IParticleSystemDefineCollisionGetter item,
+            IParticleSystemDefineCollectionGetter item,
             StructuredStringBuilder sb,
-            ParticleSystemDefineCollision.Mask<bool>? printMask = null)
+            ParticleSystemDefineCollection.Mask<bool>? printMask = null)
         {
             StarfieldMajorRecordCommon.ToStringFields(
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.REFL ?? true)
-                && item.REFL is {} REFLItem)
+            if ((printMask?.Reflection ?? true)
+                && item.Reflection is {} ReflectionItem)
             {
-                sb.AppendLine($"REFL => {SpanExt.ToHexString(REFLItem)}");
+                sb.AppendLine($"Reflection => {SpanExt.ToHexString(ReflectionItem)}");
             }
         }
         
-        public static ParticleSystemDefineCollision_FieldIndex ConvertFieldIndex(StarfieldMajorRecord_FieldIndex index)
+        public static ParticleSystemDefineCollection_FieldIndex ConvertFieldIndex(StarfieldMajorRecord_FieldIndex index)
         {
             switch (index)
             {
                 case StarfieldMajorRecord_FieldIndex.MajorRecordFlagsRaw:
-                    return (ParticleSystemDefineCollision_FieldIndex)((int)index);
+                    return (ParticleSystemDefineCollection_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormKey:
-                    return (ParticleSystemDefineCollision_FieldIndex)((int)index);
+                    return (ParticleSystemDefineCollection_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.VersionControl:
-                    return (ParticleSystemDefineCollision_FieldIndex)((int)index);
+                    return (ParticleSystemDefineCollection_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.EditorID:
-                    return (ParticleSystemDefineCollision_FieldIndex)((int)index);
+                    return (ParticleSystemDefineCollection_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
-                    return (ParticleSystemDefineCollision_FieldIndex)((int)index);
+                    return (ParticleSystemDefineCollection_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
-                    return (ParticleSystemDefineCollision_FieldIndex)((int)index);
+                    return (ParticleSystemDefineCollection_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.StarfieldMajorRecordFlags:
-                    return (ParticleSystemDefineCollision_FieldIndex)((int)index);
+                    return (ParticleSystemDefineCollection_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
             }
         }
         
-        public static new ParticleSystemDefineCollision_FieldIndex ConvertFieldIndex(MajorRecord_FieldIndex index)
+        public static new ParticleSystemDefineCollection_FieldIndex ConvertFieldIndex(MajorRecord_FieldIndex index)
         {
             switch (index)
             {
                 case MajorRecord_FieldIndex.MajorRecordFlagsRaw:
-                    return (ParticleSystemDefineCollision_FieldIndex)((int)index);
+                    return (ParticleSystemDefineCollection_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.FormKey:
-                    return (ParticleSystemDefineCollision_FieldIndex)((int)index);
+                    return (ParticleSystemDefineCollection_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.VersionControl:
-                    return (ParticleSystemDefineCollision_FieldIndex)((int)index);
+                    return (ParticleSystemDefineCollection_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.EditorID:
-                    return (ParticleSystemDefineCollision_FieldIndex)((int)index);
+                    return (ParticleSystemDefineCollection_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
             }
@@ -953,15 +953,15 @@ namespace Mutagen.Bethesda.Starfield
         
         #region Equals and Hash
         public virtual bool Equals(
-            IParticleSystemDefineCollisionGetter? lhs,
-            IParticleSystemDefineCollisionGetter? rhs,
+            IParticleSystemDefineCollectionGetter? lhs,
+            IParticleSystemDefineCollectionGetter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)ParticleSystemDefineCollision_FieldIndex.REFL) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ParticleSystemDefineCollection_FieldIndex.Reflection) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.REFL, rhs.REFL)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.Reflection, rhs.Reflection)) return false;
             }
             return true;
         }
@@ -972,8 +972,8 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             return Equals(
-                lhs: (IParticleSystemDefineCollisionGetter?)lhs,
-                rhs: rhs as IParticleSystemDefineCollisionGetter,
+                lhs: (IParticleSystemDefineCollectionGetter?)lhs,
+                rhs: rhs as IParticleSystemDefineCollectionGetter,
                 equalsMask: equalsMask);
         }
         
@@ -983,17 +983,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             return Equals(
-                lhs: (IParticleSystemDefineCollisionGetter?)lhs,
-                rhs: rhs as IParticleSystemDefineCollisionGetter,
+                lhs: (IParticleSystemDefineCollectionGetter?)lhs,
+                rhs: rhs as IParticleSystemDefineCollectionGetter,
                 equalsMask: equalsMask);
         }
         
-        public virtual int GetHashCode(IParticleSystemDefineCollisionGetter item)
+        public virtual int GetHashCode(IParticleSystemDefineCollectionGetter item)
         {
             var hash = new HashCode();
-            if (item.REFL is {} REFLItem)
+            if (item.Reflection is {} ReflectionItem)
             {
-                hash.Add(REFLItem);
+                hash.Add(ReflectionItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1001,12 +1001,12 @@ namespace Mutagen.Bethesda.Starfield
         
         public override int GetHashCode(IStarfieldMajorRecordGetter item)
         {
-            return GetHashCode(item: (IParticleSystemDefineCollisionGetter)item);
+            return GetHashCode(item: (IParticleSystemDefineCollectionGetter)item);
         }
         
         public override int GetHashCode(IMajorRecordGetter item)
         {
-            return GetHashCode(item: (IParticleSystemDefineCollisionGetter)item);
+            return GetHashCode(item: (IParticleSystemDefineCollectionGetter)item);
         }
         
         #endregion
@@ -1014,11 +1014,11 @@ namespace Mutagen.Bethesda.Starfield
         
         public override object GetNew()
         {
-            return ParticleSystemDefineCollision.GetNew();
+            return ParticleSystemDefineCollection.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IParticleSystemDefineCollisionGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IParticleSystemDefineCollectionGetter obj, bool iterateNestedRecords = true)
         {
             foreach (var item in base.EnumerateFormLinks(obj, iterateNestedRecords))
             {
@@ -1028,12 +1028,12 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         #region Duplicate
-        public ParticleSystemDefineCollision Duplicate(
-            IParticleSystemDefineCollisionGetter item,
+        public ParticleSystemDefineCollection Duplicate(
+            IParticleSystemDefineCollectionGetter item,
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
-            var newRec = new ParticleSystemDefineCollision(formKey, item.FormVersion);
+            var newRec = new ParticleSystemDefineCollection(formKey, item.FormVersion);
             newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask);
             return newRec;
         }
@@ -1044,7 +1044,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask)
         {
             return this.Duplicate(
-                item: (IParticleSystemDefineCollisionGetter)item,
+                item: (IParticleSystemDefineCollectionGetter)item,
                 formKey: formKey,
                 copyMask: copyMask);
         }
@@ -1055,7 +1055,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask)
         {
             return this.Duplicate(
-                item: (IParticleSystemDefineCollisionGetter)item,
+                item: (IParticleSystemDefineCollectionGetter)item,
                 formKey: formKey,
                 copyMask: copyMask);
         }
@@ -1065,14 +1065,14 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         
     }
-    internal partial class ParticleSystemDefineCollisionSetterTranslationCommon : StarfieldMajorRecordSetterTranslationCommon
+    internal partial class ParticleSystemDefineCollectionSetterTranslationCommon : StarfieldMajorRecordSetterTranslationCommon
     {
-        public new static readonly ParticleSystemDefineCollisionSetterTranslationCommon Instance = new ParticleSystemDefineCollisionSetterTranslationCommon();
+        public new static readonly ParticleSystemDefineCollectionSetterTranslationCommon Instance = new ParticleSystemDefineCollectionSetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            IParticleSystemDefineCollisionInternal item,
-            IParticleSystemDefineCollisionGetter rhs,
+            IParticleSystemDefineCollectionInternal item,
+            IParticleSystemDefineCollectionGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
@@ -1086,8 +1086,8 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void DeepCopyIn(
-            IParticleSystemDefineCollision item,
-            IParticleSystemDefineCollisionGetter rhs,
+            IParticleSystemDefineCollection item,
+            IParticleSystemDefineCollectionGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
@@ -1108,8 +1108,8 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         private void DeepCopyInInternal(
-            IParticleSystemDefineCollision item,
-            IParticleSystemDefineCollisionGetter rhs,
+            IParticleSystemDefineCollection item,
+            IParticleSystemDefineCollectionGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
@@ -1120,15 +1120,15 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)ParticleSystemDefineCollision_FieldIndex.REFL) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ParticleSystemDefineCollection_FieldIndex.Reflection) ?? true))
             {
-                if(rhs.REFL is {} REFLrhs)
+                if(rhs.Reflection is {} Reflectionrhs)
                 {
-                    item.REFL = REFLrhs.ToArray();
+                    item.Reflection = Reflectionrhs.ToArray();
                 }
                 else
                 {
-                    item.REFL = default;
+                    item.Reflection = default;
                 }
             }
             DeepCopyInCustom(
@@ -1140,8 +1140,8 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            IParticleSystemDefineCollision item,
-            IParticleSystemDefineCollisionGetter rhs,
+            IParticleSystemDefineCollection item,
+            IParticleSystemDefineCollectionGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
@@ -1153,8 +1153,8 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
         {
             this.DeepCopyIn(
-                item: (IParticleSystemDefineCollisionInternal)item,
-                rhs: (IParticleSystemDefineCollisionGetter)rhs,
+                item: (IParticleSystemDefineCollectionInternal)item,
+                rhs: (IParticleSystemDefineCollectionGetter)rhs,
                 errorMask: errorMask,
                 copyMask: copyMask,
                 deepCopy: deepCopy);
@@ -1168,8 +1168,8 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
         {
             this.DeepCopyIn(
-                item: (IParticleSystemDefineCollision)item,
-                rhs: (IParticleSystemDefineCollisionGetter)rhs,
+                item: (IParticleSystemDefineCollection)item,
+                rhs: (IParticleSystemDefineCollectionGetter)rhs,
                 errorMask: errorMask,
                 copyMask: copyMask,
                 deepCopy: deepCopy);
@@ -1183,8 +1183,8 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
         {
             this.DeepCopyIn(
-                item: (IParticleSystemDefineCollisionInternal)item,
-                rhs: (IParticleSystemDefineCollisionGetter)rhs,
+                item: (IParticleSystemDefineCollectionInternal)item,
+                rhs: (IParticleSystemDefineCollectionGetter)rhs,
                 errorMask: errorMask,
                 copyMask: copyMask,
                 deepCopy: deepCopy);
@@ -1198,8 +1198,8 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
         {
             this.DeepCopyIn(
-                item: (IParticleSystemDefineCollision)item,
-                rhs: (IParticleSystemDefineCollisionGetter)rhs,
+                item: (IParticleSystemDefineCollection)item,
+                rhs: (IParticleSystemDefineCollectionGetter)rhs,
                 errorMask: errorMask,
                 copyMask: copyMask,
                 deepCopy: deepCopy);
@@ -1207,12 +1207,12 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
-        public ParticleSystemDefineCollision DeepCopy(
-            IParticleSystemDefineCollisionGetter item,
-            ParticleSystemDefineCollision.TranslationMask? copyMask = null)
+        public ParticleSystemDefineCollection DeepCopy(
+            IParticleSystemDefineCollectionGetter item,
+            ParticleSystemDefineCollection.TranslationMask? copyMask = null)
         {
-            ParticleSystemDefineCollision ret = (ParticleSystemDefineCollision)((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)item).CommonInstance()!).GetNew();
-            ((ParticleSystemDefineCollisionSetterTranslationCommon)((IParticleSystemDefineCollisionGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ParticleSystemDefineCollection ret = (ParticleSystemDefineCollection)((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)item).CommonInstance()!).GetNew();
+            ((ParticleSystemDefineCollectionSetterTranslationCommon)((IParticleSystemDefineCollectionGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -1221,30 +1221,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public ParticleSystemDefineCollision DeepCopy(
-            IParticleSystemDefineCollisionGetter item,
-            out ParticleSystemDefineCollision.ErrorMask errorMask,
-            ParticleSystemDefineCollision.TranslationMask? copyMask = null)
+        public ParticleSystemDefineCollection DeepCopy(
+            IParticleSystemDefineCollectionGetter item,
+            out ParticleSystemDefineCollection.ErrorMask errorMask,
+            ParticleSystemDefineCollection.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ParticleSystemDefineCollision ret = (ParticleSystemDefineCollision)((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)item).CommonInstance()!).GetNew();
-            ((ParticleSystemDefineCollisionSetterTranslationCommon)((IParticleSystemDefineCollisionGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ParticleSystemDefineCollection ret = (ParticleSystemDefineCollection)((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)item).CommonInstance()!).GetNew();
+            ((ParticleSystemDefineCollectionSetterTranslationCommon)((IParticleSystemDefineCollectionGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = ParticleSystemDefineCollision.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = ParticleSystemDefineCollection.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public ParticleSystemDefineCollision DeepCopy(
-            IParticleSystemDefineCollisionGetter item,
+        public ParticleSystemDefineCollection DeepCopy(
+            IParticleSystemDefineCollectionGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            ParticleSystemDefineCollision ret = (ParticleSystemDefineCollision)((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)item).CommonInstance()!).GetNew();
-            ((ParticleSystemDefineCollisionSetterTranslationCommon)((IParticleSystemDefineCollisionGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ParticleSystemDefineCollection ret = (ParticleSystemDefineCollection)((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)item).CommonInstance()!).GetNew();
+            ((ParticleSystemDefineCollectionSetterTranslationCommon)((IParticleSystemDefineCollectionGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -1260,21 +1260,21 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class ParticleSystemDefineCollision
+    public partial class ParticleSystemDefineCollection
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => ParticleSystemDefineCollision_Registration.Instance;
-        public new static ILoquiRegistration StaticRegistration => ParticleSystemDefineCollision_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => ParticleSystemDefineCollection_Registration.Instance;
+        public new static ILoquiRegistration StaticRegistration => ParticleSystemDefineCollection_Registration.Instance;
         [DebuggerStepThrough]
-        protected override object CommonInstance() => ParticleSystemDefineCollisionCommon.Instance;
+        protected override object CommonInstance() => ParticleSystemDefineCollectionCommon.Instance;
         [DebuggerStepThrough]
         protected override object CommonSetterInstance()
         {
-            return ParticleSystemDefineCollisionSetterCommon.Instance;
+            return ParticleSystemDefineCollectionSetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected override object CommonSetterTranslationInstance() => ParticleSystemDefineCollisionSetterTranslationCommon.Instance;
+        protected override object CommonSetterTranslationInstance() => ParticleSystemDefineCollectionSetterTranslationCommon.Instance;
 
         #endregion
 
@@ -1285,18 +1285,18 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class ParticleSystemDefineCollision_Registration :
-        IBinaryFactory<ParticleSystemDefineCollision>,
-        IBinaryOverlayFactory<IParticleSystemDefineCollisionGetter>,
+    internal partial class ParticleSystemDefineCollection_Registration :
+        IBinaryFactory<ParticleSystemDefineCollection>,
+        IBinaryOverlayFactory<IParticleSystemDefineCollectionGetter>,
         IGrupRecordRegistration,
         IMajorRecordInstantiator,
         ITriggeringRecordRegistration
     {
         RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
-        RecordType IGrupRecordRegistration.GrupRecordType => ParticleSystemDefineCollision.GrupRecordType;
-        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ParticleSystemDefineCollision(formKey, release.ToStarfieldRelease());
-        ParticleSystemDefineCollision IBinaryFactory<ParticleSystemDefineCollision>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ParticleSystemDefineCollision.CreateFromBinary(frame, translationParams);
-        IParticleSystemDefineCollisionGetter IBinaryOverlayFactory<IParticleSystemDefineCollisionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ParticleSystemDefineCollisionBinaryOverlay.ParticleSystemDefineCollisionFactory(stream, package, translationParams);
+        RecordType IGrupRecordRegistration.GrupRecordType => ParticleSystemDefineCollection.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ParticleSystemDefineCollection(formKey, release.ToStarfieldRelease());
+        ParticleSystemDefineCollection IBinaryFactory<ParticleSystemDefineCollection>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ParticleSystemDefineCollection.CreateFromBinary(frame, translationParams);
+        IParticleSystemDefineCollectionGetter IBinaryOverlayFactory<IParticleSystemDefineCollectionGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ParticleSystemDefineCollectionBinaryOverlay.ParticleSystemDefineCollectionFactory(stream, package, translationParams);
     }
 }
 
@@ -1305,14 +1305,14 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class ParticleSystemDefineCollisionBinaryWriteTranslation :
+    public partial class ParticleSystemDefineCollectionBinaryWriteTranslation :
         StarfieldMajorRecordBinaryWriteTranslation,
         IBinaryWriteTranslator
     {
-        public new static readonly ParticleSystemDefineCollisionBinaryWriteTranslation Instance = new();
+        public new static readonly ParticleSystemDefineCollectionBinaryWriteTranslation Instance = new();
 
         public static void WriteRecordTypes(
-            IParticleSystemDefineCollisionGetter item,
+            IParticleSystemDefineCollectionGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
@@ -1322,13 +1322,13 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.REFL,
+                item: item.Reflection,
                 header: translationParams.ConvertToCustom(RecordTypes.REFL));
         }
 
         public void Write(
             MutagenWriter writer,
-            IParticleSystemDefineCollisionGetter item,
+            IParticleSystemDefineCollectionGetter item,
             TypedWriteParams translationParams)
         {
             PluginUtilityTranslation.WriteMajorRecord(
@@ -1346,7 +1346,7 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (IParticleSystemDefineCollisionGetter)item,
+                item: (IParticleSystemDefineCollectionGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
@@ -1357,7 +1357,7 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams)
         {
             Write(
-                item: (IParticleSystemDefineCollisionGetter)item,
+                item: (IParticleSystemDefineCollectionGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
@@ -1368,20 +1368,20 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams)
         {
             Write(
-                item: (IParticleSystemDefineCollisionGetter)item,
+                item: (IParticleSystemDefineCollectionGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class ParticleSystemDefineCollisionBinaryCreateTranslation : StarfieldMajorRecordBinaryCreateTranslation
+    internal partial class ParticleSystemDefineCollectionBinaryCreateTranslation : StarfieldMajorRecordBinaryCreateTranslation
     {
-        public new static readonly ParticleSystemDefineCollisionBinaryCreateTranslation Instance = new ParticleSystemDefineCollisionBinaryCreateTranslation();
+        public new static readonly ParticleSystemDefineCollectionBinaryCreateTranslation Instance = new ParticleSystemDefineCollectionBinaryCreateTranslation();
 
         public override RecordType RecordType => RecordTypes.PSDC;
         public static ParseResult FillBinaryRecordTypes(
-            IParticleSystemDefineCollisionInternal item,
+            IParticleSystemDefineCollectionInternal item,
             MutagenFrame frame,
             PreviousParse lastParsed,
             Dictionary<RecordType, int>? recordParseCount,
@@ -1395,8 +1395,8 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.REFL:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.REFL = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    return (int)ParticleSystemDefineCollision_FieldIndex.REFL;
+                    item.Reflection = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    return (int)ParticleSystemDefineCollection_FieldIndex.Reflection;
                 }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1416,7 +1416,7 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class ParticleSystemDefineCollisionBinaryTranslationMixIn
+    public static class ParticleSystemDefineCollectionBinaryTranslationMixIn
     {
     }
     #endregion
@@ -1425,40 +1425,40 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class ParticleSystemDefineCollisionBinaryOverlay :
+    internal partial class ParticleSystemDefineCollectionBinaryOverlay :
         StarfieldMajorRecordBinaryOverlay,
-        IParticleSystemDefineCollisionGetter
+        IParticleSystemDefineCollectionGetter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => ParticleSystemDefineCollision_Registration.Instance;
-        public new static ILoquiRegistration StaticRegistration => ParticleSystemDefineCollision_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => ParticleSystemDefineCollection_Registration.Instance;
+        public new static ILoquiRegistration StaticRegistration => ParticleSystemDefineCollection_Registration.Instance;
         [DebuggerStepThrough]
-        protected override object CommonInstance() => ParticleSystemDefineCollisionCommon.Instance;
+        protected override object CommonInstance() => ParticleSystemDefineCollectionCommon.Instance;
         [DebuggerStepThrough]
-        protected override object CommonSetterTranslationInstance() => ParticleSystemDefineCollisionSetterTranslationCommon.Instance;
+        protected override object CommonSetterTranslationInstance() => ParticleSystemDefineCollectionSetterTranslationCommon.Instance;
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected override object BinaryWriteTranslator => ParticleSystemDefineCollisionBinaryWriteTranslation.Instance;
+        protected override object BinaryWriteTranslator => ParticleSystemDefineCollectionBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((ParticleSystemDefineCollisionBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((ParticleSystemDefineCollectionBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
-        protected override Type LinkType => typeof(IParticleSystemDefineCollisionGetter);
+        protected override Type LinkType => typeof(IParticleSystemDefineCollectionGetter);
 
 
-        #region REFL
-        private int? _REFLLocation;
-        public ReadOnlyMemorySlice<Byte>? REFL => _REFLLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _REFLLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region Reflection
+        private int? _ReflectionLocation;
+        public ReadOnlyMemorySlice<Byte>? Reflection => _ReflectionLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ReflectionLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1466,7 +1466,7 @@ namespace Mutagen.Bethesda.Starfield
             int offset);
 
         partial void CustomCtor();
-        protected ParticleSystemDefineCollisionBinaryOverlay(
+        protected ParticleSystemDefineCollectionBinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1476,7 +1476,7 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static IParticleSystemDefineCollisionGetter ParticleSystemDefineCollisionFactory(
+        public static IParticleSystemDefineCollectionGetter ParticleSystemDefineCollectionFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
@@ -1488,7 +1488,7 @@ namespace Mutagen.Bethesda.Starfield
                 memoryPair: out var memoryPair,
                 offset: out var offset,
                 finalPos: out var finalPos);
-            var ret = new ParticleSystemDefineCollisionBinaryOverlay(
+            var ret = new ParticleSystemDefineCollectionBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
             ret._package.FormVersion = ret;
@@ -1506,12 +1506,12 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
 
-        public static IParticleSystemDefineCollisionGetter ParticleSystemDefineCollisionFactory(
+        public static IParticleSystemDefineCollectionGetter ParticleSystemDefineCollectionFactory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return ParticleSystemDefineCollisionFactory(
+            return ParticleSystemDefineCollectionFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1531,8 +1531,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.REFL:
                 {
-                    _REFLLocation = (stream.Position - offset);
-                    return (int)ParticleSystemDefineCollision_FieldIndex.REFL;
+                    _ReflectionLocation = (stream.Position - offset);
+                    return (int)ParticleSystemDefineCollection_FieldIndex.Reflection;
                 }
                 default:
                     return base.FillRecordType(
@@ -1551,7 +1551,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            ParticleSystemDefineCollisionMixIn.Print(
+            ParticleSystemDefineCollectionMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1561,7 +1561,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public override string ToString()
         {
-            return MajorRecordPrinter<ParticleSystemDefineCollision>.ToString(this);
+            return MajorRecordPrinter<ParticleSystemDefineCollection>.ToString(this);
         }
 
         #region Equals and Hash
@@ -1571,16 +1571,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 return formLink.Equals(this);
             }
-            if (obj is not IParticleSystemDefineCollisionGetter rhs) return false;
-            return ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IParticleSystemDefineCollectionGetter rhs) return false;
+            return ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IParticleSystemDefineCollisionGetter? obj)
+        public bool Equals(IParticleSystemDefineCollectionGetter? obj)
         {
-            return ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((ParticleSystemDefineCollisionCommon)((IParticleSystemDefineCollisionGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((ParticleSystemDefineCollectionCommon)((IParticleSystemDefineCollectionGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

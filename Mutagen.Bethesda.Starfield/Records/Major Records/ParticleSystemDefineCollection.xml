@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
+  <Object name="ParticleSystemDefineCollection" recordType="PSDC" objType="Record" baseClass="StarfieldMajorRecord">
+    <Fields>
+      <ByteArray name="Reflection" recordType="REFL" />
+    </Fields>
+  </Object>
+</Loqui>

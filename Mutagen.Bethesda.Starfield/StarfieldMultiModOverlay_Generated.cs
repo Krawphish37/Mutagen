@@ -197,7 +197,7 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     private MergedGroup<IFogVolumeGetter>? _fogVolumes;
     private MergedGroup<IWWiseKeywordMappingGetter>? _wWiseKeywordMappings;
     private MergedGroup<ILegendaryItemGetter>? _legendaryItems;
-    private MergedGroup<IParticleSystemDefineCollisionGetter>? _particleSystemDefineCollisions;
+    private MergedGroup<IParticleSystemDefineCollectionGetter>? _particleSystemDefineCollections;
     private MergedGroup<ISunPresetGetter>? _sunPresets;
     private MergedGroup<IPhotoModeFeatureGetter>? _photoModeFeatures;
     private MergedGroup<IGameplayOptionGetter>? _gameplayOptions;
@@ -743,9 +743,9 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     public IStarfieldGroupGetter<ILegendaryItemGetter> LegendaryItems =>
         _legendaryItems ??= new MergedGroup<ILegendaryItemGetter>(
             _sourceMods.Select(m => m.LegendaryItems));
-    public IStarfieldGroupGetter<IParticleSystemDefineCollisionGetter> ParticleSystemDefineCollisions =>
-        _particleSystemDefineCollisions ??= new MergedGroup<IParticleSystemDefineCollisionGetter>(
-            _sourceMods.Select(m => m.ParticleSystemDefineCollisions));
+    public IStarfieldGroupGetter<IParticleSystemDefineCollectionGetter> ParticleSystemDefineCollections =>
+        _particleSystemDefineCollections ??= new MergedGroup<IParticleSystemDefineCollectionGetter>(
+            _sourceMods.Select(m => m.ParticleSystemDefineCollections));
     public IStarfieldGroupGetter<ISunPresetGetter> SunPresets =>
         _sunPresets ??= new MergedGroup<ISunPresetGetter>(
             _sourceMods.Select(m => m.SunPresets));
@@ -1835,7 +1835,7 @@ internal class MergedWorldspaceCell : ICellGetter
     public IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate => _primary.LightingTemplate;
     public Single? WaterHeight => _primary.WaterHeight;
     public Single? XILS => _primary.XILS;
-    public IReadOnlyList<ICellXCLAItemGetter> XCLAs => _primary.XCLAs;
+    public IReadOnlyList<ICellLightLayerGetter> LightLayers => _primary.LightLayers;
     public ReadOnlyMemorySlice<Byte>? WaterData => _primary.WaterData;
     public IFormLinkNullableGetter<IRegionGetter> CellSkyRegion => _primary.CellSkyRegion;
     public IOwnershipGetter? Ownership => _primary.Ownership;

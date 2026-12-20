@@ -30,5 +30,7 @@ partial class AQuestAlias
         CanApplyDataToNonAliasedRefs = 0x0040_0000,
         IsCompanion = 0x0080_0000,
         OptionalAllScenes = 0x0100_0000,
+        QuestObjectCargo = 0x0400_0000,
+        MatchingLocPlanetsAndSystemsOnly = 0x1000_0000,
     }
 }

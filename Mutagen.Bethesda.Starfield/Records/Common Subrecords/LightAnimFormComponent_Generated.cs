@@ -53,16 +53,16 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region PTCL
+        #region Reflection
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _PTCL;
-        public MemorySlice<Byte>? PTCL
+        protected MemorySlice<Byte>? _Reflection;
+        public MemorySlice<Byte>? Reflection
         {
-            get => this._PTCL;
-            set => this._PTCL = value;
+            get => this._Reflection;
+            set => this._Reflection = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ILightAnimFormComponentGetter.PTCL => this.PTCL;
+        ReadOnlyMemorySlice<Byte>? ILightAnimFormComponentGetter.Reflection => this.Reflection;
         #endregion
 
         #region To String
@@ -102,10 +102,10 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem PTCL)
+            public Mask(TItem Reflection)
             : base()
             {
-                this.PTCL = PTCL;
+                this.Reflection = Reflection;
             }
 
             #pragma warning disable CS8618
@@ -117,7 +117,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem PTCL;
+            public TItem Reflection;
             #endregion
 
             #region Equals
@@ -131,13 +131,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.PTCL, rhs.PTCL)) return false;
+                if (!object.Equals(this.Reflection, rhs.Reflection)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.PTCL);
+                hash.Add(this.Reflection);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -148,7 +148,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.PTCL)) return false;
+                if (!eval(this.Reflection)) return false;
                 return true;
             }
             #endregion
@@ -157,7 +157,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.PTCL)) return true;
+                if (eval(this.Reflection)) return true;
                 return false;
             }
             #endregion
@@ -173,7 +173,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.PTCL = eval(this.PTCL);
+                obj.Reflection = eval(this.Reflection);
             }
             #endregion
 
@@ -192,9 +192,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(LightAnimFormComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.PTCL ?? true)
+                    if (printMask?.Reflection ?? true)
                     {
-                        sb.AppendItem(PTCL, "PTCL");
+                        sb.AppendItem(Reflection, "Reflection");
                     }
                 }
             }
@@ -207,7 +207,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? PTCL;
+            public Exception? Reflection;
             #endregion
 
             #region IErrorMask
@@ -216,8 +216,8 @@ namespace Mutagen.Bethesda.Starfield
                 LightAnimFormComponent_FieldIndex enu = (LightAnimFormComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case LightAnimFormComponent_FieldIndex.PTCL:
-                        return PTCL;
+                    case LightAnimFormComponent_FieldIndex.Reflection:
+                        return Reflection;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -228,8 +228,8 @@ namespace Mutagen.Bethesda.Starfield
                 LightAnimFormComponent_FieldIndex enu = (LightAnimFormComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case LightAnimFormComponent_FieldIndex.PTCL:
-                        this.PTCL = ex;
+                    case LightAnimFormComponent_FieldIndex.Reflection:
+                        this.Reflection = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -242,8 +242,8 @@ namespace Mutagen.Bethesda.Starfield
                 LightAnimFormComponent_FieldIndex enu = (LightAnimFormComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case LightAnimFormComponent_FieldIndex.PTCL:
-                        this.PTCL = (Exception?)obj;
+                    case LightAnimFormComponent_FieldIndex.Reflection:
+                        this.Reflection = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -254,7 +254,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (PTCL != null) return true;
+                if (Reflection != null) return true;
                 return false;
             }
             #endregion
@@ -282,7 +282,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(PTCL, "PTCL");
+                    sb.AppendItem(Reflection, "Reflection");
                 }
             }
             #endregion
@@ -292,7 +292,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.PTCL = this.PTCL.Combine(rhs.PTCL);
+                ret.Reflection = this.Reflection.Combine(rhs.Reflection);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -315,7 +315,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool PTCL;
+            public bool Reflection;
             #endregion
 
             #region Ctors
@@ -324,7 +324,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.PTCL = defaultOn;
+                this.Reflection = defaultOn;
             }
 
             #endregion
@@ -332,7 +332,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((PTCL, null));
+                ret.Add((Reflection, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -404,7 +404,7 @@ namespace Mutagen.Bethesda.Starfield
         ILightAnimFormComponentGetter,
         ILoquiObjectSetter<ILightAnimFormComponent>
     {
-        new MemorySlice<Byte>? PTCL { get; set; }
+        new MemorySlice<Byte>? Reflection { get; set; }
     }
 
     public partial interface ILightAnimFormComponentGetter :
@@ -413,7 +413,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<ILightAnimFormComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => LightAnimFormComponent_Registration.Instance;
-        ReadOnlyMemorySlice<Byte>? PTCL { get; }
+        ReadOnlyMemorySlice<Byte>? Reflection { get; }
 
     }
 
@@ -558,7 +558,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum LightAnimFormComponent_FieldIndex
     {
-        PTCL = 0,
+        Reflection = 0,
     }
     #endregion
 
@@ -649,7 +649,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ILightAnimFormComponent item)
         {
             ClearPartial();
-            item.PTCL = default;
+            item.Reflection = default;
             base.Clear(item);
         }
         
@@ -717,7 +717,7 @@ namespace Mutagen.Bethesda.Starfield
             LightAnimFormComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.PTCL = MemorySliceExt.SequenceEqual(item.PTCL, rhs.PTCL);
+            ret.Reflection = MemorySliceExt.SequenceEqual(item.Reflection, rhs.Reflection);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -767,10 +767,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.PTCL ?? true)
-                && item.PTCL is {} PTCLItem)
+            if ((printMask?.Reflection ?? true)
+                && item.Reflection is {} ReflectionItem)
             {
-                sb.AppendLine($"PTCL => {SpanExt.ToHexString(PTCLItem)}");
+                sb.AppendLine($"Reflection => {SpanExt.ToHexString(ReflectionItem)}");
             }
         }
         
@@ -791,9 +791,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)LightAnimFormComponent_FieldIndex.PTCL) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LightAnimFormComponent_FieldIndex.Reflection) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.PTCL, rhs.PTCL)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.Reflection, rhs.Reflection)) return false;
             }
             return true;
         }
@@ -812,9 +812,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ILightAnimFormComponentGetter item)
         {
             var hash = new HashCode();
-            if (item.PTCL is {} PTCLItem)
+            if (item.Reflection is {} ReflectionItem)
             {
-                hash.Add(PTCLItem);
+                hash.Add(ReflectionItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -864,15 +864,15 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)LightAnimFormComponent_FieldIndex.PTCL) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LightAnimFormComponent_FieldIndex.Reflection) ?? true))
             {
-                if(rhs.PTCL is {} PTCLrhs)
+                if(rhs.Reflection is {} Reflectionrhs)
                 {
-                    item.PTCL = PTCLrhs.ToArray();
+                    item.Reflection = Reflectionrhs.ToArray();
                 }
                 else
                 {
-                    item.PTCL = default;
+                    item.Reflection = default;
                 }
             }
             DeepCopyInCustom(
@@ -1018,7 +1018,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.PTCL,
+                item: item.Reflection,
                 header: translationParams.ConvertToCustom(RecordTypes.PTCL));
         }
 
@@ -1077,8 +1077,8 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.PTCL:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.PTCL = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    return (int)LightAnimFormComponent_FieldIndex.PTCL;
+                    item.Reflection = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    return (int)LightAnimFormComponent_FieldIndex.Reflection;
                 }
                 default:
                     return AComponentBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1136,9 +1136,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region PTCL
-        private int? _PTCLLocation;
-        public ReadOnlyMemorySlice<Byte>? PTCL => _PTCLLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _PTCLLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region Reflection
+        private int? _ReflectionLocation;
+        public ReadOnlyMemorySlice<Byte>? Reflection => _ReflectionLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ReflectionLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1205,8 +1205,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.PTCL:
                 {
-                    _PTCLLocation = (stream.Position - offset);
-                    return (int)LightAnimFormComponent_FieldIndex.PTCL;
+                    _ReflectionLocation = (stream.Position - offset);
+                    return (int)LightAnimFormComponent_FieldIndex.Reflection;
                 }
                 default:
                     return base.FillRecordType(

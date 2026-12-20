@@ -55,10 +55,10 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region DATA
-        public UInt32? DATA { get; set; }
+        #region EntryCount
+        public UInt32? EntryCount { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPERSGetter.DATA => this.DATA;
+        UInt32? IPERSGetter.EntryCount => this.EntryCount;
         #endregion
         #region Items
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -99,7 +99,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.DATA = initialValue;
+                this.EntryCount = initialValue;
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PERSItems.Mask<TItem>?>>?>(initialValue, []);
             }
 
@@ -111,7 +111,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem DATA,
+                TItem EntryCount,
                 TItem Items)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -122,7 +122,7 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
-                this.DATA = DATA;
+                this.EntryCount = EntryCount;
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PERSItems.Mask<TItem>?>>?>(Items, []);
             }
 
@@ -135,7 +135,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem DATA;
+            public TItem EntryCount;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PERSItems.Mask<TItem>?>>?>? Items;
             #endregion
 
@@ -150,14 +150,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.DATA, rhs.DATA)) return false;
+                if (!object.Equals(this.EntryCount, rhs.EntryCount)) return false;
                 if (!object.Equals(this.Items, rhs.Items)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.DATA);
+                hash.Add(this.EntryCount);
                 hash.Add(this.Items);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -169,7 +169,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.DATA)) return false;
+                if (!eval(this.EntryCount)) return false;
                 if (this.Items != null)
                 {
                     if (!eval(this.Items.Overall)) return false;
@@ -190,7 +190,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.DATA)) return true;
+                if (eval(this.EntryCount)) return true;
                 if (this.Items != null)
                 {
                     if (eval(this.Items.Overall)) return true;
@@ -218,7 +218,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.DATA = eval(this.DATA);
+                obj.EntryCount = eval(this.EntryCount);
                 if (Items != null)
                 {
                     obj.Items = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PERSItems.Mask<R>?>>?>(eval(this.Items.Overall), []);
@@ -252,9 +252,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(PERS.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.DATA ?? true)
+                    if (printMask?.EntryCount ?? true)
                     {
-                        sb.AppendItem(DATA, "DATA");
+                        sb.AppendItem(EntryCount, "EntryCount");
                     }
                     if ((printMask?.Items?.Overall ?? true)
                         && Items is {} ItemsItem)
@@ -286,7 +286,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? DATA;
+            public Exception? EntryCount;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSItems.ErrorMask?>>?>? Items;
             #endregion
 
@@ -296,8 +296,8 @@ namespace Mutagen.Bethesda.Starfield
                 PERS_FieldIndex enu = (PERS_FieldIndex)index;
                 switch (enu)
                 {
-                    case PERS_FieldIndex.DATA:
-                        return DATA;
+                    case PERS_FieldIndex.EntryCount:
+                        return EntryCount;
                     case PERS_FieldIndex.Items:
                         return Items;
                     default:
@@ -310,8 +310,8 @@ namespace Mutagen.Bethesda.Starfield
                 PERS_FieldIndex enu = (PERS_FieldIndex)index;
                 switch (enu)
                 {
-                    case PERS_FieldIndex.DATA:
-                        this.DATA = ex;
+                    case PERS_FieldIndex.EntryCount:
+                        this.EntryCount = ex;
                         break;
                     case PERS_FieldIndex.Items:
                         this.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSItems.ErrorMask?>>?>(ex, null);
@@ -327,8 +327,8 @@ namespace Mutagen.Bethesda.Starfield
                 PERS_FieldIndex enu = (PERS_FieldIndex)index;
                 switch (enu)
                 {
-                    case PERS_FieldIndex.DATA:
-                        this.DATA = (Exception?)obj;
+                    case PERS_FieldIndex.EntryCount:
+                        this.EntryCount = (Exception?)obj;
                         break;
                     case PERS_FieldIndex.Items:
                         this.Items = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSItems.ErrorMask?>>?>)obj;
@@ -342,7 +342,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (DATA != null) return true;
+                if (EntryCount != null) return true;
                 if (Items != null) return true;
                 return false;
             }
@@ -371,7 +371,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(DATA, "DATA");
+                    sb.AppendItem(EntryCount, "EntryCount");
                 }
                 if (Items is {} ItemsItem)
                 {
@@ -399,7 +399,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.DATA = this.DATA.Combine(rhs.DATA);
+                ret.EntryCount = this.EntryCount.Combine(rhs.EntryCount);
                 ret.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PERSItems.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Items?.Overall, rhs.Items?.Overall), Noggog.ExceptionExt.Combine(this.Items?.Specific, rhs.Items?.Specific));
                 return ret;
             }
@@ -423,7 +423,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool DATA;
+            public bool EntryCount;
             public PERSItems.TranslationMask? Items;
             #endregion
 
@@ -433,7 +433,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.DATA = defaultOn;
+                this.EntryCount = defaultOn;
             }
 
             #endregion
@@ -441,7 +441,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((DATA, null));
+                ret.Add((EntryCount, null));
                 ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
             }
 
@@ -590,7 +590,7 @@ namespace Mutagen.Bethesda.Starfield
         IPERSGetter,
         IStarfieldMajorRecordInternal
     {
-        new UInt32? DATA { get; set; }
+        new UInt32? EntryCount { get; set; }
         new ExtendedList<PERSItems> Items { get; }
     }
 
@@ -610,7 +610,7 @@ namespace Mutagen.Bethesda.Starfield
         IMapsToGetter<IPERSGetter>
     {
         static new ILoquiRegistration StaticRegistration => PERS_Registration.Instance;
-        UInt32? DATA { get; }
+        UInt32? EntryCount { get; }
         IReadOnlyList<IPERSItemsGetter> Items { get; }
 
     }
@@ -788,7 +788,7 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 4,
         Version2 = 5,
         StarfieldMajorRecordFlags = 6,
-        DATA = 7,
+        EntryCount = 7,
         Items = 8,
     }
     #endregion
@@ -882,7 +882,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPERSInternal item)
         {
             ClearPartial();
-            item.DATA = default;
+            item.EntryCount = default;
             item.Items.Clear();
             base.Clear(item);
         }
@@ -969,7 +969,7 @@ namespace Mutagen.Bethesda.Starfield
             PERS.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.DATA = item.DATA == rhs.DATA;
+            ret.EntryCount = item.EntryCount == rhs.EntryCount;
             ret.Items = item.Items.CollectionEqualsHelper(
                 rhs.Items,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1023,10 +1023,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.DATA ?? true)
-                && item.DATA is {} DATAItem)
+            if ((printMask?.EntryCount ?? true)
+                && item.EntryCount is {} EntryCountItem)
             {
-                sb.AppendItem(DATAItem, "DATA");
+                sb.AppendItem(EntryCountItem, "EntryCount");
             }
             if (printMask?.Items?.Overall ?? true)
             {
@@ -1092,9 +1092,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)PERS_FieldIndex.DATA) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PERS_FieldIndex.EntryCount) ?? true))
             {
-                if (lhs.DATA != rhs.DATA) return false;
+                if (lhs.EntryCount != rhs.EntryCount) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PERS_FieldIndex.Items) ?? true))
             {
@@ -1128,9 +1128,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPERSGetter item)
         {
             var hash = new HashCode();
-            if (item.DATA is {} DATAitem)
+            if (item.EntryCount is {} EntryCountitem)
             {
-                hash.Add(DATAitem);
+                hash.Add(EntryCountitem);
             }
             hash.Add(item.Items);
             hash.Add(base.GetHashCode());
@@ -1262,9 +1262,9 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)PERS_FieldIndex.DATA) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PERS_FieldIndex.EntryCount) ?? true))
             {
-                item.DATA = rhs.DATA;
+                item.EntryCount = rhs.EntryCount;
             }
             if ((copyMask?.GetShouldTranslate((int)PERS_FieldIndex.Items) ?? true))
             {
@@ -1490,7 +1490,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.DATA,
+                item: item.EntryCount,
                 header: translationParams.ConvertToCustom(RecordTypes.DATA));
             PERSBinaryWriteTranslation.WriteBinaryItemsParse(
                 writer: writer,
@@ -1588,8 +1588,8 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DATA:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DATA = frame.ReadUInt32();
-                    return (int)PERS_FieldIndex.DATA;
+                    item.EntryCount = frame.ReadUInt32();
+                    return (int)PERS_FieldIndex.EntryCount;
                 }
                 case RecordTypeInts.XXXX:
                 case RecordTypeInts.DAT2:
@@ -1663,9 +1663,9 @@ namespace Mutagen.Bethesda.Starfield
         protected override Type LinkType => typeof(IPERSGetter);
 
 
-        #region DATA
-        private int? _DATALocation;
-        public UInt32? DATA => _DATALocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DATALocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region EntryCount
+        private int? _EntryCountLocation;
+        public UInt32? EntryCount => _EntryCountLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EntryCountLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         #region ItemsParse
         public partial ParseResult ItemsParseCustomParse(
@@ -1744,8 +1744,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.DATA:
                 {
-                    _DATALocation = (stream.Position - offset);
-                    return (int)PERS_FieldIndex.DATA;
+                    _EntryCountLocation = (stream.Position - offset);
+                    return (int)PERS_FieldIndex.EntryCount;
                 }
                 case RecordTypeInts.XXXX:
                 case RecordTypeInts.DAT2:

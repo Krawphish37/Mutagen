@@ -55,16 +55,16 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region REFL
+        #region Reflection
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _REFL;
-        public MemorySlice<Byte>? REFL
+        protected MemorySlice<Byte>? _Reflection;
+        public MemorySlice<Byte>? Reflection
         {
-            get => this._REFL;
-            set => this._REFL = value;
+            get => this._Reflection;
+            set => this._Reflection = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IAtmosphereGetter.REFL => this.REFL;
+        ReadOnlyMemorySlice<Byte>? IAtmosphereGetter.Reflection => this.Reflection;
         #endregion
         #region ReflectionParent
         private readonly IFormLinkNullable<IAtmosphereGetter> _ReflectionParent = new FormLinkNullable<IAtmosphereGetter>();
@@ -112,7 +112,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.REFL = initialValue;
+                this.Reflection = initialValue;
                 this.ReflectionParent = initialValue;
                 this.ReflectionDiff = initialValue;
             }
@@ -125,7 +125,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem REFL,
+                TItem Reflection,
                 TItem ReflectionParent,
                 TItem ReflectionDiff)
             : base(
@@ -137,7 +137,7 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
-                this.REFL = REFL;
+                this.Reflection = Reflection;
                 this.ReflectionParent = ReflectionParent;
                 this.ReflectionDiff = ReflectionDiff;
             }
@@ -151,7 +151,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem REFL;
+            public TItem Reflection;
             public TItem ReflectionParent;
             public TItem ReflectionDiff;
             #endregion
@@ -167,7 +167,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.REFL, rhs.REFL)) return false;
+                if (!object.Equals(this.Reflection, rhs.Reflection)) return false;
                 if (!object.Equals(this.ReflectionParent, rhs.ReflectionParent)) return false;
                 if (!object.Equals(this.ReflectionDiff, rhs.ReflectionDiff)) return false;
                 return true;
@@ -175,7 +175,7 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.REFL);
+                hash.Add(this.Reflection);
                 hash.Add(this.ReflectionParent);
                 hash.Add(this.ReflectionDiff);
                 hash.Add(base.GetHashCode());
@@ -188,7 +188,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.REFL)) return false;
+                if (!eval(this.Reflection)) return false;
                 if (!eval(this.ReflectionParent)) return false;
                 if (!eval(this.ReflectionDiff)) return false;
                 return true;
@@ -199,7 +199,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.REFL)) return true;
+                if (eval(this.Reflection)) return true;
                 if (eval(this.ReflectionParent)) return true;
                 if (eval(this.ReflectionDiff)) return true;
                 return false;
@@ -217,7 +217,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.REFL = eval(this.REFL);
+                obj.Reflection = eval(this.Reflection);
                 obj.ReflectionParent = eval(this.ReflectionParent);
                 obj.ReflectionDiff = eval(this.ReflectionDiff);
             }
@@ -238,9 +238,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(Atmosphere.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.REFL ?? true)
+                    if (printMask?.Reflection ?? true)
                     {
-                        sb.AppendItem(REFL, "REFL");
+                        sb.AppendItem(Reflection, "Reflection");
                     }
                     if (printMask?.ReflectionParent ?? true)
                     {
@@ -261,7 +261,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? REFL;
+            public Exception? Reflection;
             public Exception? ReflectionParent;
             public Exception? ReflectionDiff;
             #endregion
@@ -272,8 +272,8 @@ namespace Mutagen.Bethesda.Starfield
                 Atmosphere_FieldIndex enu = (Atmosphere_FieldIndex)index;
                 switch (enu)
                 {
-                    case Atmosphere_FieldIndex.REFL:
-                        return REFL;
+                    case Atmosphere_FieldIndex.Reflection:
+                        return Reflection;
                     case Atmosphere_FieldIndex.ReflectionParent:
                         return ReflectionParent;
                     case Atmosphere_FieldIndex.ReflectionDiff:
@@ -288,8 +288,8 @@ namespace Mutagen.Bethesda.Starfield
                 Atmosphere_FieldIndex enu = (Atmosphere_FieldIndex)index;
                 switch (enu)
                 {
-                    case Atmosphere_FieldIndex.REFL:
-                        this.REFL = ex;
+                    case Atmosphere_FieldIndex.Reflection:
+                        this.Reflection = ex;
                         break;
                     case Atmosphere_FieldIndex.ReflectionParent:
                         this.ReflectionParent = ex;
@@ -308,8 +308,8 @@ namespace Mutagen.Bethesda.Starfield
                 Atmosphere_FieldIndex enu = (Atmosphere_FieldIndex)index;
                 switch (enu)
                 {
-                    case Atmosphere_FieldIndex.REFL:
-                        this.REFL = (Exception?)obj;
+                    case Atmosphere_FieldIndex.Reflection:
+                        this.Reflection = (Exception?)obj;
                         break;
                     case Atmosphere_FieldIndex.ReflectionParent:
                         this.ReflectionParent = (Exception?)obj;
@@ -326,7 +326,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (REFL != null) return true;
+                if (Reflection != null) return true;
                 if (ReflectionParent != null) return true;
                 if (ReflectionDiff != null) return true;
                 return false;
@@ -356,7 +356,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(REFL, "REFL");
+                    sb.AppendItem(Reflection, "Reflection");
                 }
                 {
                     sb.AppendItem(ReflectionParent, "ReflectionParent");
@@ -372,7 +372,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.REFL = this.REFL.Combine(rhs.REFL);
+                ret.Reflection = this.Reflection.Combine(rhs.Reflection);
                 ret.ReflectionParent = this.ReflectionParent.Combine(rhs.ReflectionParent);
                 ret.ReflectionDiff = this.ReflectionDiff.Combine(rhs.ReflectionDiff);
                 return ret;
@@ -397,7 +397,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool REFL;
+            public bool Reflection;
             public bool ReflectionParent;
             public bool ReflectionDiff;
             #endregion
@@ -408,7 +408,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.REFL = defaultOn;
+                this.Reflection = defaultOn;
                 this.ReflectionParent = defaultOn;
                 this.ReflectionDiff = defaultOn;
             }
@@ -418,7 +418,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((REFL, null));
+                ret.Add((Reflection, null));
                 ret.Add((ReflectionParent, null));
                 ret.Add((ReflectionDiff, null));
             }
@@ -568,7 +568,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IAtmosphereInternal>,
         IStarfieldMajorRecordInternal
     {
-        new MemorySlice<Byte>? REFL { get; set; }
+        new MemorySlice<Byte>? Reflection { get; set; }
         new IFormLinkNullable<IAtmosphereGetter> ReflectionParent { get; set; }
         new MemorySlice<Byte>? ReflectionDiff { get; set; }
     }
@@ -589,7 +589,7 @@ namespace Mutagen.Bethesda.Starfield
         IMapsToGetter<IAtmosphereGetter>
     {
         static new ILoquiRegistration StaticRegistration => Atmosphere_Registration.Instance;
-        ReadOnlyMemorySlice<Byte>? REFL { get; }
+        ReadOnlyMemorySlice<Byte>? Reflection { get; }
         IFormLinkNullableGetter<IAtmosphereGetter> ReflectionParent { get; }
         ReadOnlyMemorySlice<Byte>? ReflectionDiff { get; }
 
@@ -768,7 +768,7 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 4,
         Version2 = 5,
         StarfieldMajorRecordFlags = 6,
-        REFL = 7,
+        Reflection = 7,
         ReflectionParent = 8,
         ReflectionDiff = 9,
     }
@@ -863,7 +863,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IAtmosphereInternal item)
         {
             ClearPartial();
-            item.REFL = default;
+            item.Reflection = default;
             item.ReflectionParent.Clear();
             item.ReflectionDiff = default;
             base.Clear(item);
@@ -951,7 +951,7 @@ namespace Mutagen.Bethesda.Starfield
             Atmosphere.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.REFL = MemorySliceExt.SequenceEqual(item.REFL, rhs.REFL);
+            ret.Reflection = MemorySliceExt.SequenceEqual(item.Reflection, rhs.Reflection);
             ret.ReflectionParent = item.ReflectionParent.Equals(rhs.ReflectionParent);
             ret.ReflectionDiff = MemorySliceExt.SequenceEqual(item.ReflectionDiff, rhs.ReflectionDiff);
             base.FillEqualsMask(item, rhs, ret, include);
@@ -1003,10 +1003,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.REFL ?? true)
-                && item.REFL is {} REFLItem)
+            if ((printMask?.Reflection ?? true)
+                && item.Reflection is {} ReflectionItem)
             {
-                sb.AppendLine($"REFL => {SpanExt.ToHexString(REFLItem)}");
+                sb.AppendLine($"Reflection => {SpanExt.ToHexString(ReflectionItem)}");
             }
             if (printMask?.ReflectionParent ?? true)
             {
@@ -1067,9 +1067,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)Atmosphere_FieldIndex.REFL) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Atmosphere_FieldIndex.Reflection) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.REFL, rhs.REFL)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.Reflection, rhs.Reflection)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Atmosphere_FieldIndex.ReflectionParent) ?? true))
             {
@@ -1107,9 +1107,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IAtmosphereGetter item)
         {
             var hash = new HashCode();
-            if (item.REFL is {} REFLItem)
+            if (item.Reflection is {} ReflectionItem)
             {
-                hash.Add(REFLItem);
+                hash.Add(ReflectionItem);
             }
             hash.Add(item.ReflectionParent);
             if (item.ReflectionDiff is {} ReflectionDiffItem)
@@ -1245,15 +1245,15 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)Atmosphere_FieldIndex.REFL) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Atmosphere_FieldIndex.Reflection) ?? true))
             {
-                if(rhs.REFL is {} REFLrhs)
+                if(rhs.Reflection is {} Reflectionrhs)
                 {
-                    item.REFL = REFLrhs.ToArray();
+                    item.Reflection = Reflectionrhs.ToArray();
                 }
                 else
                 {
-                    item.REFL = default;
+                    item.Reflection = default;
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)Atmosphere_FieldIndex.ReflectionParent) ?? true))
@@ -1462,7 +1462,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.REFL,
+                item: item.Reflection,
                 header: translationParams.ConvertToCustom(RecordTypes.REFL));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -1543,8 +1543,8 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.REFL:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.REFL = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    return (int)Atmosphere_FieldIndex.REFL;
+                    item.Reflection = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    return (int)Atmosphere_FieldIndex.Reflection;
                 }
                 case RecordTypeInts.RFDP:
                 {
@@ -1617,9 +1617,9 @@ namespace Mutagen.Bethesda.Starfield
         protected override Type LinkType => typeof(IAtmosphereGetter);
 
 
-        #region REFL
-        private int? _REFLLocation;
-        public ReadOnlyMemorySlice<Byte>? REFL => _REFLLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _REFLLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region Reflection
+        private int? _ReflectionLocation;
+        public ReadOnlyMemorySlice<Byte>? Reflection => _ReflectionLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ReflectionLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region ReflectionParent
         private int? _ReflectionParentLocation;
@@ -1700,8 +1700,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.REFL:
                 {
-                    _REFLLocation = (stream.Position - offset);
-                    return (int)Atmosphere_FieldIndex.REFL;
+                    _ReflectionLocation = (stream.Position - offset);
+                    return (int)Atmosphere_FieldIndex.Reflection;
                 }
                 case RecordTypeInts.RFDP:
                 {

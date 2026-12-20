@@ -2,7 +2,7 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="PERS" recordType="PERS" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
-      <UInt32 name="DATA" recordType="DATA" unknown="true" />
+      <UInt32 name="EntryCount" recordType="DATA" />
       <CustomLogic name="ItemsParse">
         <RecordType>XXXX</RecordType>
         <RecordType>DAT2</RecordType>

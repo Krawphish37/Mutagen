@@ -13,7 +13,7 @@
       <String name="Prompt" recordType="RNAM" translated="Normal" />
       <FormLink name="Speaker" recordType="ANAM" refName="Npc" />
       <FormLink name="StartScene" recordType="TSCE" refName="Scene" />
-      <ByteArray name="INTV" recordType="INTV" unknown="true" />
+      <UInt32 name="StartScenePhaseIndex" recordType="INTV" />
       <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
       <RefDirect name="SetParentQuestStage" refName="DialogSetParentQuestStage" />
       <String name="StartScenePhase" recordType="NAM0" nullable="false" />

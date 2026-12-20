@@ -186,16 +186,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ISceneGetter> IDialogResponsesGetter.StartScene => this.StartScene;
         #endregion
-        #region INTV
+        #region StartScenePhaseIndex
+        public UInt32? StartScenePhaseIndex { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _INTV;
-        public MemorySlice<Byte>? INTV
-        {
-            get => this._INTV;
-            set => this._INTV = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IDialogResponsesGetter.INTV => this.INTV;
+        UInt32? IDialogResponsesGetter.StartScenePhaseIndex => this.StartScenePhaseIndex;
         #endregion
         #region WED0
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -306,7 +300,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Prompt = initialValue;
                 this.Speaker = initialValue;
                 this.StartScene = initialValue;
-                this.INTV = initialValue;
+                this.StartScenePhaseIndex = initialValue;
                 this.WED0 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.SetParentQuestStage = new MaskItem<TItem, DialogSetParentQuestStage.Mask<TItem>?>(initialValue, new DialogSetParentQuestStage.Mask<TItem>(initialValue));
                 this.StartScenePhase = initialValue;
@@ -337,7 +331,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Prompt,
                 TItem Speaker,
                 TItem StartScene,
-                TItem INTV,
+                TItem StartScenePhaseIndex,
                 TItem WED0,
                 TItem SetParentQuestStage,
                 TItem StartScenePhase,
@@ -367,7 +361,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Prompt = Prompt;
                 this.Speaker = Speaker;
                 this.StartScene = StartScene;
-                this.INTV = INTV;
+                this.StartScenePhaseIndex = StartScenePhaseIndex;
                 this.WED0 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(WED0, new SoundReference.Mask<TItem>(WED0));
                 this.SetParentQuestStage = new MaskItem<TItem, DialogSetParentQuestStage.Mask<TItem>?>(SetParentQuestStage, new DialogSetParentQuestStage.Mask<TItem>(SetParentQuestStage));
                 this.StartScenePhase = StartScenePhase;
@@ -399,7 +393,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Prompt;
             public TItem Speaker;
             public TItem StartScene;
-            public TItem INTV;
+            public TItem StartScenePhaseIndex;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? WED0 { get; set; }
             public MaskItem<TItem, DialogSetParentQuestStage.Mask<TItem>?>? SetParentQuestStage { get; set; }
             public TItem StartScenePhase;
@@ -433,7 +427,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Prompt, rhs.Prompt)) return false;
                 if (!object.Equals(this.Speaker, rhs.Speaker)) return false;
                 if (!object.Equals(this.StartScene, rhs.StartScene)) return false;
-                if (!object.Equals(this.INTV, rhs.INTV)) return false;
+                if (!object.Equals(this.StartScenePhaseIndex, rhs.StartScenePhaseIndex)) return false;
                 if (!object.Equals(this.WED0, rhs.WED0)) return false;
                 if (!object.Equals(this.SetParentQuestStage, rhs.SetParentQuestStage)) return false;
                 if (!object.Equals(this.StartScenePhase, rhs.StartScenePhase)) return false;
@@ -459,7 +453,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Prompt);
                 hash.Add(this.Speaker);
                 hash.Add(this.StartScene);
-                hash.Add(this.INTV);
+                hash.Add(this.StartScenePhaseIndex);
                 hash.Add(this.WED0);
                 hash.Add(this.SetParentQuestStage);
                 hash.Add(this.StartScenePhase);
@@ -531,7 +525,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Prompt)) return false;
                 if (!eval(this.Speaker)) return false;
                 if (!eval(this.StartScene)) return false;
-                if (!eval(this.INTV)) return false;
+                if (!eval(this.StartScenePhaseIndex)) return false;
                 if (WED0 != null)
                 {
                     if (!eval(this.WED0.Overall)) return false;
@@ -609,7 +603,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Prompt)) return true;
                 if (eval(this.Speaker)) return true;
                 if (eval(this.StartScene)) return true;
-                if (eval(this.INTV)) return true;
+                if (eval(this.StartScenePhaseIndex)) return true;
                 if (WED0 != null)
                 {
                     if (eval(this.WED0.Overall)) return true;
@@ -695,7 +689,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Prompt = eval(this.Prompt);
                 obj.Speaker = eval(this.Speaker);
                 obj.StartScene = eval(this.StartScene);
-                obj.INTV = eval(this.INTV);
+                obj.StartScenePhaseIndex = eval(this.StartScenePhaseIndex);
                 obj.WED0 = this.WED0 == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.WED0.Overall), this.WED0.Specific?.Translate(eval));
                 obj.SetParentQuestStage = this.SetParentQuestStage == null ? null : new MaskItem<R, DialogSetParentQuestStage.Mask<R>?>(eval(this.SetParentQuestStage.Overall), this.SetParentQuestStage.Specific?.Translate(eval));
                 obj.StartScenePhase = eval(this.StartScenePhase);
@@ -812,9 +806,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(StartScene, "StartScene");
                     }
-                    if (printMask?.INTV ?? true)
+                    if (printMask?.StartScenePhaseIndex ?? true)
                     {
-                        sb.AppendItem(INTV, "INTV");
+                        sb.AppendItem(StartScenePhaseIndex, "StartScenePhaseIndex");
                     }
                     if (printMask?.WED0?.Overall ?? true)
                     {
@@ -874,7 +868,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Prompt;
             public Exception? Speaker;
             public Exception? StartScene;
-            public Exception? INTV;
+            public Exception? StartScenePhaseIndex;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? WED0;
             public MaskItem<Exception?, DialogSetParentQuestStage.ErrorMask?>? SetParentQuestStage;
             public Exception? StartScenePhase;
@@ -914,8 +908,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Speaker;
                     case DialogResponses_FieldIndex.StartScene:
                         return StartScene;
-                    case DialogResponses_FieldIndex.INTV:
-                        return INTV;
+                    case DialogResponses_FieldIndex.StartScenePhaseIndex:
+                        return StartScenePhaseIndex;
                     case DialogResponses_FieldIndex.WED0:
                         return WED0;
                     case DialogResponses_FieldIndex.SetParentQuestStage:
@@ -977,8 +971,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DialogResponses_FieldIndex.StartScene:
                         this.StartScene = ex;
                         break;
-                    case DialogResponses_FieldIndex.INTV:
-                        this.INTV = ex;
+                    case DialogResponses_FieldIndex.StartScenePhaseIndex:
+                        this.StartScenePhaseIndex = ex;
                         break;
                     case DialogResponses_FieldIndex.WED0:
                         this.WED0 = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
@@ -1051,8 +1045,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DialogResponses_FieldIndex.StartScene:
                         this.StartScene = (Exception?)obj;
                         break;
-                    case DialogResponses_FieldIndex.INTV:
-                        this.INTV = (Exception?)obj;
+                    case DialogResponses_FieldIndex.StartScenePhaseIndex:
+                        this.StartScenePhaseIndex = (Exception?)obj;
                         break;
                     case DialogResponses_FieldIndex.WED0:
                         this.WED0 = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
@@ -1101,7 +1095,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Prompt != null) return true;
                 if (Speaker != null) return true;
                 if (StartScene != null) return true;
-                if (INTV != null) return true;
+                if (StartScenePhaseIndex != null) return true;
                 if (WED0 != null) return true;
                 if (SetParentQuestStage != null) return true;
                 if (StartScenePhase != null) return true;
@@ -1212,7 +1206,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(StartScene, "StartScene");
                 }
                 {
-                    sb.AppendItem(INTV, "INTV");
+                    sb.AppendItem(StartScenePhaseIndex, "StartScenePhaseIndex");
                 }
                 WED0?.Print(sb);
                 SetParentQuestStage?.Print(sb);
@@ -1256,7 +1250,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Prompt = this.Prompt.Combine(rhs.Prompt);
                 ret.Speaker = this.Speaker.Combine(rhs.Speaker);
                 ret.StartScene = this.StartScene.Combine(rhs.StartScene);
-                ret.INTV = this.INTV.Combine(rhs.INTV);
+                ret.StartScenePhaseIndex = this.StartScenePhaseIndex.Combine(rhs.StartScenePhaseIndex);
                 ret.WED0 = this.WED0.Combine(rhs.WED0, (l, r) => l.Combine(r));
                 ret.SetParentQuestStage = this.SetParentQuestStage.Combine(rhs.SetParentQuestStage, (l, r) => l.Combine(r));
                 ret.StartScenePhase = this.StartScenePhase.Combine(rhs.StartScenePhase);
@@ -1299,7 +1293,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Prompt;
             public bool Speaker;
             public bool StartScene;
-            public bool INTV;
+            public bool StartScenePhaseIndex;
             public SoundReference.TranslationMask? WED0;
             public DialogSetParentQuestStage.TranslationMask? SetParentQuestStage;
             public bool StartScenePhase;
@@ -1323,7 +1317,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Prompt = defaultOn;
                 this.Speaker = defaultOn;
                 this.StartScene = defaultOn;
-                this.INTV = defaultOn;
+                this.StartScenePhaseIndex = defaultOn;
                 this.StartScenePhase = defaultOn;
                 this.ResetGlobal = defaultOn;
                 this.SubtitlePriority = defaultOn;
@@ -1349,7 +1343,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Prompt, null));
                 ret.Add((Speaker, null));
                 ret.Add((StartScene, null));
-                ret.Add((INTV, null));
+                ret.Add((StartScenePhaseIndex, null));
                 ret.Add((WED0 != null ? WED0.OnOverall : DefaultOn, WED0?.GetCrystal()));
                 ret.Add((SetParentQuestStage != null ? SetParentQuestStage.OnOverall : DefaultOn, SetParentQuestStage?.GetCrystal()));
                 ret.Add((StartScenePhase, null));
@@ -1531,7 +1525,7 @@ namespace Mutagen.Bethesda.Starfield
         new TranslatedString? Prompt { get; set; }
         new IFormLinkNullable<INpcGetter> Speaker { get; set; }
         new IFormLinkNullable<ISceneGetter> StartScene { get; set; }
-        new MemorySlice<Byte>? INTV { get; set; }
+        new UInt32? StartScenePhaseIndex { get; set; }
         new SoundReference? WED0 { get; set; }
         new DialogSetParentQuestStage? SetParentQuestStage { get; set; }
         new String StartScenePhase { get; set; }
@@ -1581,7 +1575,7 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter? Prompt { get; }
         IFormLinkNullableGetter<INpcGetter> Speaker { get; }
         IFormLinkNullableGetter<ISceneGetter> StartScene { get; }
-        ReadOnlyMemorySlice<Byte>? INTV { get; }
+        UInt32? StartScenePhaseIndex { get; }
         ISoundReferenceGetter? WED0 { get; }
         IDialogSetParentQuestStageGetter? SetParentQuestStage { get; }
         String StartScenePhase { get; }
@@ -1782,7 +1776,7 @@ namespace Mutagen.Bethesda.Starfield
         Prompt = 15,
         Speaker = 16,
         StartScene = 17,
-        INTV = 18,
+        StartScenePhaseIndex = 18,
         WED0 = 19,
         SetParentQuestStage = 20,
         StartScenePhase = 21,
@@ -1927,7 +1921,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Prompt = default;
             item.Speaker.Clear();
             item.StartScene.Clear();
-            item.INTV = default;
+            item.StartScenePhaseIndex = default;
             item.WED0 = null;
             item.SetParentQuestStage = null;
             item.StartScenePhase = string.Empty;
@@ -2086,7 +2080,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Prompt = object.Equals(item.Prompt, rhs.Prompt);
             ret.Speaker = item.Speaker.Equals(rhs.Speaker);
             ret.StartScene = item.StartScene.Equals(rhs.StartScene);
-            ret.INTV = MemorySliceExt.SequenceEqual(item.INTV, rhs.INTV);
+            ret.StartScenePhaseIndex = item.StartScenePhaseIndex == rhs.StartScenePhaseIndex;
             ret.WED0 = EqualsMaskHelper.EqualsHelper(
                 item.WED0,
                 rhs.WED0,
@@ -2231,10 +2225,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.StartScene.FormKeyNullable, "StartScene");
             }
-            if ((printMask?.INTV ?? true)
-                && item.INTV is {} INTVItem)
+            if ((printMask?.StartScenePhaseIndex ?? true)
+                && item.StartScenePhaseIndex is {} StartScenePhaseIndexItem)
             {
-                sb.AppendLine($"INTV => {SpanExt.ToHexString(INTVItem)}");
+                sb.AppendItem(StartScenePhaseIndexItem, "StartScenePhaseIndex");
             }
             if ((printMask?.WED0?.Overall ?? true)
                 && item.WED0 is {} WED0Item)
@@ -2377,9 +2371,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.StartScene.Equals(rhs.StartScene)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.INTV) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.StartScenePhaseIndex) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.INTV, rhs.INTV)) return false;
+                if (lhs.StartScenePhaseIndex != rhs.StartScenePhaseIndex) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.WED0) ?? true))
             {
@@ -2476,9 +2470,9 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.Speaker);
             hash.Add(item.StartScene);
-            if (item.INTV is {} INTVItem)
+            if (item.StartScenePhaseIndex is {} StartScenePhaseIndexitem)
             {
-                hash.Add(INTVItem);
+                hash.Add(StartScenePhaseIndexitem);
             }
             if (item.WED0 is {} WED0item)
             {
@@ -2851,16 +2845,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.StartScene.SetTo(rhs.StartScene.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.INTV) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.StartScenePhaseIndex) ?? true))
             {
-                if(rhs.INTV is {} INTVrhs)
-                {
-                    item.INTV = INTVrhs.ToArray();
-                }
-                else
-                {
-                    item.INTV = default;
-                }
+                item.StartScenePhaseIndex = rhs.StartScenePhaseIndex;
             }
             if ((copyMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.WED0) ?? true))
             {
@@ -3204,9 +3191,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.StartScene,
                 header: translationParams.ConvertToCustom(RecordTypes.TSCE));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.INTV,
+                item: item.StartScenePhaseIndex,
                 header: translationParams.ConvertToCustom(RecordTypes.INTV));
             if (item.WED0 is {} WED0Item)
             {
@@ -3409,8 +3396,8 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.INTV:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.INTV = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    return (int)DialogResponses_FieldIndex.INTV;
+                    item.StartScenePhaseIndex = frame.ReadUInt32();
+                    return (int)DialogResponses_FieldIndex.StartScenePhaseIndex;
                 }
                 case RecordTypeInts.WED0:
                 {
@@ -3572,9 +3559,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _StartSceneLocation;
         public IFormLinkNullableGetter<ISceneGetter> StartScene => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISceneGetter>(_package, _recordData, _StartSceneLocation);
         #endregion
-        #region INTV
-        private int? _INTVLocation;
-        public ReadOnlyMemorySlice<Byte>? INTV => _INTVLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _INTVLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region StartScenePhaseIndex
+        private int? _StartScenePhaseIndexLocation;
+        public UInt32? StartScenePhaseIndex => _StartScenePhaseIndexLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _StartScenePhaseIndexLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         public ISoundReferenceGetter? WED0 { get; private set; }
         #region SetParentQuestStage
@@ -3758,8 +3745,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.INTV:
                 {
-                    _INTVLocation = (stream.Position - offset);
-                    return (int)DialogResponses_FieldIndex.INTV;
+                    _StartScenePhaseIndexLocation = (stream.Position - offset);
+                    return (int)DialogResponses_FieldIndex.StartScenePhaseIndex;
                 }
                 case RecordTypeInts.WED0:
                 {

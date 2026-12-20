@@ -8,12 +8,13 @@ namespace Mutagen.Bethesda.Starfield;
 
 public partial class PlacedObject
 {
+    [Flags]
     public enum ActionFlag
     {
-        UseDefault,
-        Activate,
-        Open,
-        OpenByDefault,
+        UseDefault = 0x01,
+        Activate = 0x02,
+        Open = 0x04,
+        OpenByDefault = 0x08,
     }
 
     [Flags]

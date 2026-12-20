@@ -53,16 +53,16 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region PCCC
+        #region Reflection
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _PCCC;
-        public MemorySlice<Byte>? PCCC
+        protected MemorySlice<Byte>? _Reflection;
+        public MemorySlice<Byte>? Reflection
         {
-            get => this._PCCC;
-            set => this._PCCC = value;
+            get => this._Reflection;
+            set => this._Reflection = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IHoudiniDataComponentGetter.PCCC => this.PCCC;
+        ReadOnlyMemorySlice<Byte>? IHoudiniDataComponentGetter.Reflection => this.Reflection;
         #endregion
 
         #region To String
@@ -102,10 +102,10 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem PCCC)
+            public Mask(TItem Reflection)
             : base()
             {
-                this.PCCC = PCCC;
+                this.Reflection = Reflection;
             }
 
             #pragma warning disable CS8618
@@ -117,7 +117,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem PCCC;
+            public TItem Reflection;
             #endregion
 
             #region Equals
@@ -131,13 +131,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.PCCC, rhs.PCCC)) return false;
+                if (!object.Equals(this.Reflection, rhs.Reflection)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.PCCC);
+                hash.Add(this.Reflection);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -148,7 +148,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.PCCC)) return false;
+                if (!eval(this.Reflection)) return false;
                 return true;
             }
             #endregion
@@ -157,7 +157,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.PCCC)) return true;
+                if (eval(this.Reflection)) return true;
                 return false;
             }
             #endregion
@@ -173,7 +173,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.PCCC = eval(this.PCCC);
+                obj.Reflection = eval(this.Reflection);
             }
             #endregion
 
@@ -192,9 +192,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(HoudiniDataComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.PCCC ?? true)
+                    if (printMask?.Reflection ?? true)
                     {
-                        sb.AppendItem(PCCC, "PCCC");
+                        sb.AppendItem(Reflection, "Reflection");
                     }
                 }
             }
@@ -207,7 +207,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? PCCC;
+            public Exception? Reflection;
             #endregion
 
             #region IErrorMask
@@ -216,8 +216,8 @@ namespace Mutagen.Bethesda.Starfield
                 HoudiniDataComponent_FieldIndex enu = (HoudiniDataComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case HoudiniDataComponent_FieldIndex.PCCC:
-                        return PCCC;
+                    case HoudiniDataComponent_FieldIndex.Reflection:
+                        return Reflection;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -228,8 +228,8 @@ namespace Mutagen.Bethesda.Starfield
                 HoudiniDataComponent_FieldIndex enu = (HoudiniDataComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case HoudiniDataComponent_FieldIndex.PCCC:
-                        this.PCCC = ex;
+                    case HoudiniDataComponent_FieldIndex.Reflection:
+                        this.Reflection = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -242,8 +242,8 @@ namespace Mutagen.Bethesda.Starfield
                 HoudiniDataComponent_FieldIndex enu = (HoudiniDataComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case HoudiniDataComponent_FieldIndex.PCCC:
-                        this.PCCC = (Exception?)obj;
+                    case HoudiniDataComponent_FieldIndex.Reflection:
+                        this.Reflection = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -254,7 +254,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (PCCC != null) return true;
+                if (Reflection != null) return true;
                 return false;
             }
             #endregion
@@ -282,7 +282,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(PCCC, "PCCC");
+                    sb.AppendItem(Reflection, "Reflection");
                 }
             }
             #endregion
@@ -292,7 +292,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.PCCC = this.PCCC.Combine(rhs.PCCC);
+                ret.Reflection = this.Reflection.Combine(rhs.Reflection);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -315,7 +315,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool PCCC;
+            public bool Reflection;
             #endregion
 
             #region Ctors
@@ -324,7 +324,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.PCCC = defaultOn;
+                this.Reflection = defaultOn;
             }
 
             #endregion
@@ -332,7 +332,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((PCCC, null));
+                ret.Add((Reflection, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -404,7 +404,7 @@ namespace Mutagen.Bethesda.Starfield
         IHoudiniDataComponentGetter,
         ILoquiObjectSetter<IHoudiniDataComponent>
     {
-        new MemorySlice<Byte>? PCCC { get; set; }
+        new MemorySlice<Byte>? Reflection { get; set; }
     }
 
     public partial interface IHoudiniDataComponentGetter :
@@ -413,7 +413,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IHoudiniDataComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => HoudiniDataComponent_Registration.Instance;
-        ReadOnlyMemorySlice<Byte>? PCCC { get; }
+        ReadOnlyMemorySlice<Byte>? Reflection { get; }
 
     }
 
@@ -558,7 +558,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum HoudiniDataComponent_FieldIndex
     {
-        PCCC = 0,
+        Reflection = 0,
     }
     #endregion
 
@@ -650,7 +650,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IHoudiniDataComponent item)
         {
             ClearPartial();
-            item.PCCC = default;
+            item.Reflection = default;
             base.Clear(item);
         }
         
@@ -718,7 +718,7 @@ namespace Mutagen.Bethesda.Starfield
             HoudiniDataComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.PCCC = MemorySliceExt.SequenceEqual(item.PCCC, rhs.PCCC);
+            ret.Reflection = MemorySliceExt.SequenceEqual(item.Reflection, rhs.Reflection);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -768,10 +768,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.PCCC ?? true)
-                && item.PCCC is {} PCCCItem)
+            if ((printMask?.Reflection ?? true)
+                && item.Reflection is {} ReflectionItem)
             {
-                sb.AppendLine($"PCCC => {SpanExt.ToHexString(PCCCItem)}");
+                sb.AppendLine($"Reflection => {SpanExt.ToHexString(ReflectionItem)}");
             }
         }
         
@@ -792,9 +792,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)HoudiniDataComponent_FieldIndex.PCCC) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)HoudiniDataComponent_FieldIndex.Reflection) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.PCCC, rhs.PCCC)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.Reflection, rhs.Reflection)) return false;
             }
             return true;
         }
@@ -813,9 +813,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IHoudiniDataComponentGetter item)
         {
             var hash = new HashCode();
-            if (item.PCCC is {} PCCCItem)
+            if (item.Reflection is {} ReflectionItem)
             {
-                hash.Add(PCCCItem);
+                hash.Add(ReflectionItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -865,15 +865,15 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)HoudiniDataComponent_FieldIndex.PCCC) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)HoudiniDataComponent_FieldIndex.Reflection) ?? true))
             {
-                if(rhs.PCCC is {} PCCCrhs)
+                if(rhs.Reflection is {} Reflectionrhs)
                 {
-                    item.PCCC = PCCCrhs.ToArray();
+                    item.Reflection = Reflectionrhs.ToArray();
                 }
                 else
                 {
-                    item.PCCC = default;
+                    item.Reflection = default;
                 }
             }
             DeepCopyInCustom(
@@ -1019,7 +1019,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.PCCC,
+                item: item.Reflection,
                 header: translationParams.ConvertToCustom(RecordTypes.PCCC),
                 overflowRecord: RecordTypes.XXXX);
         }
@@ -1079,8 +1079,8 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.PCCC:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.PCCC = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    return (int)HoudiniDataComponent_FieldIndex.PCCC;
+                    item.Reflection = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    return (int)HoudiniDataComponent_FieldIndex.Reflection;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -1143,14 +1143,14 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region PCCC
-        private int? _PCCCLocation;
-        private int? _PCCCLengthOverride;
-        public ReadOnlyMemorySlice<Byte>? PCCC => PluginUtilityTranslation.ReadByteArrayWithOverflow(
+        #region Reflection
+        private int? _ReflectionLocation;
+        private int? _ReflectionLengthOverride;
+        public ReadOnlyMemorySlice<Byte>? Reflection => PluginUtilityTranslation.ReadByteArrayWithOverflow(
             _recordData,
             _package.MetaData.Constants,
-            _PCCCLocation,
-            _PCCCLengthOverride);
+            _ReflectionLocation,
+            _ReflectionLengthOverride);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1217,13 +1217,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.PCCC:
                 {
-                    _PCCCLocation = (stream.Position - offset);
-                    _PCCCLengthOverride = lastParsed.LengthOverride;
+                    _ReflectionLocation = (stream.Position - offset);
+                    _ReflectionLengthOverride = lastParsed.LengthOverride;
                     if (lastParsed.LengthOverride.HasValue)
                     {
                         stream.Position += lastParsed.LengthOverride.Value;
                     }
-                    return (int)HoudiniDataComponent_FieldIndex.PCCC;
+                    return (int)HoudiniDataComponent_FieldIndex.Reflection;
                 }
                 case RecordTypeInts.XXXX:
                 {
