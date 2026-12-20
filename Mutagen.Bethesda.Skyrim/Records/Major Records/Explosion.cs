@@ -37,7 +37,7 @@ public partial class Explosion
 /// Form version 30 (1 record: 000A036F, 48 bytes) is today's order without VerticalOffsetMult: its eleventh value
 /// is 0x141, a flags value and no decimal a person would enter.
 ///
-/// Both are read into the fields; a record is written in today's form.
+/// Both are read into the fields, by the full read and the overlay; a record is written in today's form.
 /// </summary>
 internal static class ExplosionStoredData
 {
@@ -52,6 +52,31 @@ internal static class ExplosionStoredData
         if (formVersion <= 28 && (length == 40 || length == 44)) return Form.Old;
         if (formVersion <= 30 && length == 48) return Form.NoVerticalOffset;
         return null;
+    }
+
+    /// <summary>
+    /// Whether VerticalOffsetMult, Flags and SoundLevel are written right after ISRadius, all three, whatever the
+    /// breaks say. A record read in an older form has a break set (the full read sets Break0; the overlay, from DATA's
+    /// length, sets Break1 and Break2 for 44 bytes and Break2 for 48) yet holds values in the fields after it, and a
+    /// copy of either keeps both. A record of form version 30 or before written short would be read back as an older
+    /// form, so it is written whole.
+    /// </summary>
+    internal static bool WritesTailWithISRadius(IExplosionGetter item)
+    {
+        var state = item.DATADataTypeState;
+        if (state == 0) return false;
+        if (item.FormVersion <= 30) return true;
+        if (state.HasFlag(Explosion.DATADataType.Break0)
+            && BitConverter.SingleToInt32Bits(item.VerticalOffsetMult) != 0)
+        {
+            return true;
+        }
+        if ((state.HasFlag(Explosion.DATADataType.Break0) || state.HasFlag(Explosion.DATADataType.Break1))
+            && item.Flags != default)
+        {
+            return true;
+        }
+        return item.SoundLevel != default;
     }
 }
 
@@ -196,26 +221,32 @@ partial class ExplosionBinaryWriteTranslation
     public static partial void WriteBinaryISRadiusCustom(MutagenWriter writer, IExplosionGetter item)
     {
         Float(writer, item.ISRadius);
-        // A record read in an older form (see ExplosionStoredData) holds values after its Break0 (the read sets Break0:
-        // the older DATA ends there in today's order). Break0 stops the generated code from writing the three fields
-        // after this one; while one of them holds a value, all three are written here, in today's form.
-        if (!item.DATADataTypeState.HasFlag(Explosion.DATADataType.Break0)) return;
-        if (BitConverter.SingleToInt32Bits(item.VerticalOffsetMult) == 0
-            && item.Flags == default
-            && item.SoundLevel == default)
-        {
-            return;
-        }
+        // A record read in an older form (see ExplosionStoredData) holds values after its break, which stops the
+        // generated code from writing them: all three are written here, in today's form, and the three writers
+        // below write nothing
+        if (!ExplosionStoredData.WritesTailWithISRadius(item)) return;
         Float(writer, item.VerticalOffsetMult);
         Flags(writer, item);
         SoundLevel(writer, item);
     }
 
-    public static partial void WriteBinaryVerticalOffsetMultCustom(MutagenWriter writer, IExplosionGetter item) => Float(writer, item.VerticalOffsetMult);
+    public static partial void WriteBinaryVerticalOffsetMultCustom(MutagenWriter writer, IExplosionGetter item)
+    {
+        if (ExplosionStoredData.WritesTailWithISRadius(item)) return;
+        Float(writer, item.VerticalOffsetMult);
+    }
 
-    public static partial void WriteBinaryFlagsCustom(MutagenWriter writer, IExplosionGetter item) => Flags(writer, item);
+    public static partial void WriteBinaryFlagsCustom(MutagenWriter writer, IExplosionGetter item)
+    {
+        if (ExplosionStoredData.WritesTailWithISRadius(item)) return;
+        Flags(writer, item);
+    }
 
-    public static partial void WriteBinarySoundLevelCustom(MutagenWriter writer, IExplosionGetter item) => SoundLevel(writer, item);
+    public static partial void WriteBinarySoundLevelCustom(MutagenWriter writer, IExplosionGetter item)
+    {
+        if (ExplosionStoredData.WritesTailWithISRadius(item)) return;
+        SoundLevel(writer, item);
+    }
 }
 
 partial class ExplosionBinaryOverlay
