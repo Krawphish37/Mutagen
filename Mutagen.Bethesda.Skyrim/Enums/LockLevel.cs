@@ -7,5 +7,5 @@ public enum LockLevel
     Adept = 50,
     Expert = 75,
     Master = 100,
-    RequiresKey = -1,
+    RequiresKey = 255,
 }
