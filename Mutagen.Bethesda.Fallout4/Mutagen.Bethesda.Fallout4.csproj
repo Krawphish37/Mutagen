@@ -1058,9 +1058,6 @@
     <Compile Include="Records\Common Subrecords\Destructible_Generated.cs">
       <DependentUpon>Destructible.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Common Subrecords\DestructableData_Generated.cs">
-      <DependentUpon>Destructible.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Common Subrecords\DestructionStage_Generated.cs">
       <DependentUpon>Destructible.xml</DependentUpon>
     </Compile>
@@ -2512,6 +2509,9 @@
       <DependentUpon>ExtraData.xml</DependentUpon>
     </Compile>
     <Compile Include="Fallout4GameModule_Generated.cs" />
+    <Compile Include="Records\Common Subrecords\DestructibleData_Generated.cs">
+      <DependentUpon>Destructible.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Loqui" />

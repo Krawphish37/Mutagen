@@ -2,12 +2,12 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="Destructible" objType="Subrecord">
     <Fields>
-      <RefDirect name="Data" refName="DestructableData" />
+      <RefDirect name="Data" refName="DestructibleData" />
       <RefList name="Resistances" refName="ResistanceDestructible" recordType="DAMC" />
       <RefList name="Stages" refName="DestructionStage" />
     </Fields>
   </Object>
-  <Object name="DestructableData" objType="Subrecord" recordType="DEST">
+  <Object name="DestructibleData" objType="Subrecord" recordType="DEST">
     <Fields>
       <Int32 name="Health" />
       <UInt8 name="DESTCount" />
