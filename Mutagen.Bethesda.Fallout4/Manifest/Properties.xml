@@ -3177,6 +3177,7 @@
     <Property name="Stages" type="ExtendedList&lt;QuestStage&gt;" field="List" nullable="false" binary="Normal" subrecords="INDX" />
     <Property name="Objectives" type="ExtendedList&lt;QuestObjective&gt;" field="List" nullable="false" binary="Normal" subrecords="QOBJ" />
     <Step name="AliasParse" subrecords="ANAM,ALST,ALLS,ALCS,ALMI" />
+    <Property name="NextAliasID" type="UInt32" field="UInt32" nullable="true" binary="NoGeneration" />
     <Property name="Aliases" type="ExtendedList&lt;AQuestAlias&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="ALCS" />
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="QuestGroup" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="GNAM" />
