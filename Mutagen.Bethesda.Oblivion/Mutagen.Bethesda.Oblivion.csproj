@@ -29,7 +29,9 @@
     <None Remove=".editorconfig" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Records\Major Records\RegionIcon.cs" />
+    <Compile Include="Records\Major Records\RegionIcon.cs">
+      <DependentUpon>Region.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\LeveledListChance.cs" />
     <Compile Include="Constants.cs" />
     <Compile Include="Enums\ActorValue.cs" />

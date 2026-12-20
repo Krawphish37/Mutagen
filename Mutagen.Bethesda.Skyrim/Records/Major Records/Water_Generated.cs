@@ -240,7 +240,7 @@ namespace Mutagen.Bethesda.Skyrim
         public Single DisplacementDampner { get; set; } = default(Single);
         #endregion
         #region Unknown4
-        public Int32 Unknown4 { get; set; } = default(Int32);
+        public Single Unknown4 { get; set; } = default(Single);
         #endregion
         #region NoiseFalloff
         public Single NoiseFalloff { get; set; } = default(Single);
@@ -278,7 +278,7 @@ namespace Mutagen.Bethesda.Skyrim
         public Single FogAboveWaterAmount { get; set; } = default(Single);
         #endregion
         #region Unknown6
-        public Int32 Unknown6 { get; set; } = default(Int32);
+        public Single Unknown6 { get; set; } = default(Single);
         #endregion
         #region FogUnderWaterAmount
         public Single FogUnderWaterAmount { get; set; } = default(Single);
@@ -296,7 +296,7 @@ namespace Mutagen.Bethesda.Skyrim
         public Single SpecularPower { get; set; } = default(Single);
         #endregion
         #region Unknown7
-        public Int32 Unknown7 { get; set; } = default(Int32);
+        public Single Unknown7 { get; set; } = default(Single);
         #endregion
         #region SpecularRadius
         public Single SpecularRadius { get; set; } = default(Single);
@@ -2944,7 +2944,7 @@ namespace Mutagen.Bethesda.Skyrim
         new Single DisplacementVelocity { get; set; }
         new Single DisplacementFalloff { get; set; }
         new Single DisplacementDampner { get; set; }
-        new Int32 Unknown4 { get; set; }
+        new Single Unknown4 { get; set; }
         new Single NoiseFalloff { get; set; }
         new Single NoiseLayerOneWindDirection { get; set; }
         new Single NoiseLayerTwoWindDirection { get; set; }
@@ -2954,13 +2954,13 @@ namespace Mutagen.Bethesda.Skyrim
         new Single NoiseLayerThreeWindSpeed { get; set; }
         new MemorySlice<Byte> Unknown5 { get; set; }
         new Single FogAboveWaterAmount { get; set; }
-        new Int32 Unknown6 { get; set; }
+        new Single Unknown6 { get; set; }
         new Single FogUnderWaterAmount { get; set; }
         new Single FogUnderWaterDistanceNearPlane { get; set; }
         new Single FogUnderWaterDistanceFarPlane { get; set; }
         new Single WaterRefractionMagnitude { get; set; }
         new Single SpecularPower { get; set; }
-        new Int32 Unknown7 { get; set; }
+        new Single Unknown7 { get; set; }
         new Single SpecularRadius { get; set; }
         new Single SpecularBrightness { get; set; }
         new Single NoiseLayerOneUvScale { get; set; }
@@ -3040,7 +3040,7 @@ namespace Mutagen.Bethesda.Skyrim
         Single DisplacementVelocity { get; }
         Single DisplacementFalloff { get; }
         Single DisplacementDampner { get; }
-        Int32 Unknown4 { get; }
+        Single Unknown4 { get; }
         Single NoiseFalloff { get; }
         Single NoiseLayerOneWindDirection { get; }
         Single NoiseLayerTwoWindDirection { get; }
@@ -3050,13 +3050,13 @@ namespace Mutagen.Bethesda.Skyrim
         Single NoiseLayerThreeWindSpeed { get; }
         ReadOnlyMemorySlice<Byte> Unknown5 { get; }
         Single FogAboveWaterAmount { get; }
-        Int32 Unknown6 { get; }
+        Single Unknown6 { get; }
         Single FogUnderWaterAmount { get; }
         Single FogUnderWaterDistanceNearPlane { get; }
         Single FogUnderWaterDistanceFarPlane { get; }
         Single WaterRefractionMagnitude { get; }
         Single SpecularPower { get; }
-        Int32 Unknown7 { get; }
+        Single Unknown7 { get; }
         Single SpecularRadius { get; }
         Single SpecularBrightness { get; }
         Single NoiseLayerOneUvScale { get; }
@@ -3459,7 +3459,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.DisplacementVelocity = default(Single);
             item.DisplacementFalloff = default(Single);
             item.DisplacementDampner = default(Single);
-            item.Unknown4 = default(Int32);
+            item.Unknown4 = default(Single);
             item.NoiseFalloff = default(Single);
             item.NoiseLayerOneWindDirection = default(Single);
             item.NoiseLayerTwoWindDirection = default(Single);
@@ -3469,13 +3469,13 @@ namespace Mutagen.Bethesda.Skyrim
             item.NoiseLayerThreeWindSpeed = default(Single);
             item.Unknown5 = new byte[8];
             item.FogAboveWaterAmount = default(Single);
-            item.Unknown6 = default(Int32);
+            item.Unknown6 = default(Single);
             item.FogUnderWaterAmount = default(Single);
             item.FogUnderWaterDistanceNearPlane = default(Single);
             item.FogUnderWaterDistanceFarPlane = default(Single);
             item.WaterRefractionMagnitude = default(Single);
             item.SpecularPower = default(Single);
-            item.Unknown7 = default(Int32);
+            item.Unknown7 = default(Single);
             item.SpecularRadius = default(Single);
             item.SpecularBrightness = default(Single);
             item.NoiseLayerOneUvScale = default(Single);
@@ -3659,7 +3659,7 @@ namespace Mutagen.Bethesda.Skyrim
             ret.DisplacementVelocity = item.DisplacementVelocity.EqualsWithin(rhs.DisplacementVelocity);
             ret.DisplacementFalloff = item.DisplacementFalloff.EqualsWithin(rhs.DisplacementFalloff);
             ret.DisplacementDampner = item.DisplacementDampner.EqualsWithin(rhs.DisplacementDampner);
-            ret.Unknown4 = item.Unknown4 == rhs.Unknown4;
+            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
             ret.NoiseFalloff = item.NoiseFalloff.EqualsWithin(rhs.NoiseFalloff);
             ret.NoiseLayerOneWindDirection = item.NoiseLayerOneWindDirection.EqualsWithin(rhs.NoiseLayerOneWindDirection);
             ret.NoiseLayerTwoWindDirection = item.NoiseLayerTwoWindDirection.EqualsWithin(rhs.NoiseLayerTwoWindDirection);
@@ -3669,13 +3669,13 @@ namespace Mutagen.Bethesda.Skyrim
             ret.NoiseLayerThreeWindSpeed = item.NoiseLayerThreeWindSpeed.EqualsWithin(rhs.NoiseLayerThreeWindSpeed);
             ret.Unknown5 = MemoryExtensions.SequenceEqual(item.Unknown5.Span, rhs.Unknown5.Span);
             ret.FogAboveWaterAmount = item.FogAboveWaterAmount.EqualsWithin(rhs.FogAboveWaterAmount);
-            ret.Unknown6 = item.Unknown6 == rhs.Unknown6;
+            ret.Unknown6 = item.Unknown6.EqualsWithin(rhs.Unknown6);
             ret.FogUnderWaterAmount = item.FogUnderWaterAmount.EqualsWithin(rhs.FogUnderWaterAmount);
             ret.FogUnderWaterDistanceNearPlane = item.FogUnderWaterDistanceNearPlane.EqualsWithin(rhs.FogUnderWaterDistanceNearPlane);
             ret.FogUnderWaterDistanceFarPlane = item.FogUnderWaterDistanceFarPlane.EqualsWithin(rhs.FogUnderWaterDistanceFarPlane);
             ret.WaterRefractionMagnitude = item.WaterRefractionMagnitude.EqualsWithin(rhs.WaterRefractionMagnitude);
             ret.SpecularPower = item.SpecularPower.EqualsWithin(rhs.SpecularPower);
-            ret.Unknown7 = item.Unknown7 == rhs.Unknown7;
+            ret.Unknown7 = item.Unknown7.EqualsWithin(rhs.Unknown7);
             ret.SpecularRadius = item.SpecularRadius.EqualsWithin(rhs.SpecularRadius);
             ret.SpecularBrightness = item.SpecularBrightness.EqualsWithin(rhs.SpecularBrightness);
             ret.NoiseLayerOneUvScale = item.NoiseLayerOneUvScale.EqualsWithin(rhs.NoiseLayerOneUvScale);
@@ -4199,7 +4199,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Unknown4) ?? true))
             {
-                if (lhs.Unknown4 != rhs.Unknown4) return false;
+                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseFalloff) ?? true))
             {
@@ -4239,7 +4239,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Unknown6) ?? true))
             {
-                if (lhs.Unknown6 != rhs.Unknown6) return false;
+                if (!lhs.Unknown6.EqualsWithin(rhs.Unknown6)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.FogUnderWaterAmount) ?? true))
             {
@@ -4263,7 +4263,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Unknown7) ?? true))
             {
-                if (lhs.Unknown7 != rhs.Unknown7) return false;
+                if (!lhs.Unknown7.EqualsWithin(rhs.Unknown7)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.SpecularRadius) ?? true))
             {
@@ -5240,7 +5240,9 @@ namespace Mutagen.Bethesda.Skyrim
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.DisplacementDampner);
-                writer.Write(item.Unknown4);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown4);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.NoiseFalloff);
@@ -5268,7 +5270,9 @@ namespace Mutagen.Bethesda.Skyrim
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.FogAboveWaterAmount);
-                writer.Write(item.Unknown6);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown6);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.FogUnderWaterAmount);
@@ -5284,7 +5288,9 @@ namespace Mutagen.Bethesda.Skyrim
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.SpecularPower);
-                writer.Write(item.Unknown7);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown7);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.SpecularRadius);
@@ -5554,7 +5560,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (dataFrame.Remaining < 4) return null;
                     item.DisplacementDampner = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    item.Unknown4 = dataFrame.ReadInt32();
+                    item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     item.NoiseFalloff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (dataFrame.Remaining < 4) return null;
@@ -5573,7 +5579,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (dataFrame.Remaining < 4) return null;
                     item.FogAboveWaterAmount = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    item.Unknown6 = dataFrame.ReadInt32();
+                    item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     item.FogUnderWaterAmount = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (dataFrame.Remaining < 4) return null;
@@ -5585,7 +5591,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (dataFrame.Remaining < 4) return null;
                     item.SpecularPower = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    item.Unknown7 = dataFrame.ReadInt32();
+                    item.Unknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     item.SpecularRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (dataFrame.Remaining < 4) return null;
@@ -5859,7 +5865,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region Unknown4
         private int _Unknown4Location => _DNAMLocation!.Value.Min + 0x5C;
         private bool _Unknown4_IsSet => _DNAMLocation.HasValue;
-        public Int32 Unknown4 => _Unknown4_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_Unknown4Location, 4)) : default(Int32);
+        public Single Unknown4 => _Unknown4_IsSet ? _recordData.Slice(_Unknown4Location, 4).Float() : default(Single);
         #endregion
         #region NoiseFalloff
         private int _NoiseFalloffLocation => _DNAMLocation!.Value.Min + 0x60;
@@ -5909,7 +5915,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region Unknown6
         private int _Unknown6Location => _DNAMLocation!.Value.Min + 0x88;
         private bool _Unknown6_IsSet => _DNAMLocation.HasValue;
-        public Int32 Unknown6 => _Unknown6_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_Unknown6Location, 4)) : default(Int32);
+        public Single Unknown6 => _Unknown6_IsSet ? _recordData.Slice(_Unknown6Location, 4).Float() : default(Single);
         #endregion
         #region FogUnderWaterAmount
         private int _FogUnderWaterAmountLocation => _DNAMLocation!.Value.Min + 0x8C;
@@ -5939,7 +5945,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region Unknown7
         private int _Unknown7Location => _DNAMLocation!.Value.Min + 0xA0;
         private bool _Unknown7_IsSet => _DNAMLocation.HasValue;
-        public Int32 Unknown7 => _Unknown7_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_Unknown7Location, 4)) : default(Int32);
+        public Single Unknown7 => _Unknown7_IsSet ? _recordData.Slice(_Unknown7Location, 4).Float() : default(Single);
         #endregion
         #region SpecularRadius
         private int _SpecularRadiusLocation => _DNAMLocation!.Value.Min + 0xA4;

@@ -109,7 +109,7 @@ namespace Mutagen.Bethesda.Skyrim
         public Single AnimationAttackMult { get; set; } = default(Single);
         #endregion
         #region Unknown2
-        public Int32 Unknown2 { get; set; } = default(Int32);
+        public Single Unknown2 { get; set; } = default(Single);
         #endregion
         #region RumbleLeftMotorStrength
         public Single RumbleLeftMotorStrength { get; set; } = default(Single);
@@ -1275,7 +1275,7 @@ namespace Mutagen.Bethesda.Skyrim
         new Single RangeMax { get; set; }
         new WeaponData.OnHitType OnHit { get; set; }
         new Single AnimationAttackMult { get; set; }
-        new Int32 Unknown2 { get; set; }
+        new Single Unknown2 { get; set; }
         new Single RumbleLeftMotorStrength { get; set; }
         new Single RumbleRightMotorStrength { get; set; }
         new Single RumbleDuration { get; set; }
@@ -1315,7 +1315,7 @@ namespace Mutagen.Bethesda.Skyrim
         Single RangeMax { get; }
         WeaponData.OnHitType OnHit { get; }
         Single AnimationAttackMult { get; }
-        Int32 Unknown2 { get; }
+        Single Unknown2 { get; }
         Single RumbleLeftMotorStrength { get; }
         Single RumbleRightMotorStrength { get; }
         Single RumbleDuration { get; }
@@ -1621,7 +1621,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.RangeMax = default(Single);
             item.OnHit = default(WeaponData.OnHitType);
             item.AnimationAttackMult = default(Single);
-            item.Unknown2 = default(Int32);
+            item.Unknown2 = default(Single);
             item.RumbleLeftMotorStrength = default(Single);
             item.RumbleRightMotorStrength = default(Single);
             item.RumbleDuration = default(Single);
@@ -1700,7 +1700,7 @@ namespace Mutagen.Bethesda.Skyrim
             ret.RangeMax = item.RangeMax.EqualsWithin(rhs.RangeMax);
             ret.OnHit = item.OnHit == rhs.OnHit;
             ret.AnimationAttackMult = item.AnimationAttackMult.EqualsWithin(rhs.AnimationAttackMult);
-            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
             ret.RumbleLeftMotorStrength = item.RumbleLeftMotorStrength.EqualsWithin(rhs.RumbleLeftMotorStrength);
             ret.RumbleRightMotorStrength = item.RumbleRightMotorStrength.EqualsWithin(rhs.RumbleRightMotorStrength);
             ret.RumbleDuration = item.RumbleDuration.EqualsWithin(rhs.RumbleDuration);
@@ -1934,7 +1934,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)WeaponData_FieldIndex.Unknown2) ?? true))
             {
-                if (lhs.Unknown2 != rhs.Unknown2) return false;
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)WeaponData_FieldIndex.RumbleLeftMotorStrength) ?? true))
             {
@@ -2311,7 +2311,9 @@ namespace Mutagen.Bethesda.Skyrim
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.AnimationAttackMult);
-            writer.Write(item.Unknown2);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown2);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.RumbleLeftMotorStrength);
@@ -2430,7 +2432,7 @@ namespace Mutagen.Bethesda.Skyrim
                 frame: frame,
                 item: item);
             item.AnimationAttackMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            item.Unknown2 = frame.ReadInt32();
+            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             item.RumbleLeftMotorStrength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             item.RumbleRightMotorStrength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             item.RumbleDuration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -2542,7 +2544,7 @@ namespace Mutagen.Bethesda.Skyrim
             int offset);
         #endregion
         public Single AnimationAttackMult => _structData.Slice(0x2C, 0x4).Float();
-        public Int32 Unknown2 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x30, 0x4));
+        public Single Unknown2 => _structData.Slice(0x30, 0x4).Float();
         public Single RumbleLeftMotorStrength => _structData.Slice(0x34, 0x4).Float();
         public Single RumbleRightMotorStrength => _structData.Slice(0x38, 0x4).Float();
         public Single RumbleDuration => _structData.Slice(0x3C, 0x4).Float();
