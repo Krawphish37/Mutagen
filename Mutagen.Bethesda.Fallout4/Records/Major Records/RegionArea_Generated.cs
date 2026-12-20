@@ -69,9 +69,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         #endregion
         #region Unknown
-        public UInt32? Unknown { get; set; }
+        public Single? Unknown { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IRegionAreaGetter.Unknown => this.Unknown;
+        Single? IRegionAreaGetter.Unknown => this.Unknown;
         #endregion
 
         #region To String
@@ -562,7 +562,7 @@ namespace Mutagen.Bethesda.Fallout4
     {
         new UInt32 EdgeFallOff { get; set; }
         new ExtendedList<P2Float>? RegionPointListData { get; set; }
-        new UInt32? Unknown { get; set; }
+        new Single? Unknown { get; set; }
     }
 
     public partial interface IRegionAreaGetter :
@@ -579,7 +579,7 @@ namespace Mutagen.Bethesda.Fallout4
         static ILoquiRegistration StaticRegistration => RegionArea_Registration.Instance;
         UInt32 EdgeFallOff { get; }
         IReadOnlyList<P2Float>? RegionPointListData { get; }
-        UInt32? Unknown { get; }
+        Single? Unknown { get; }
 
     }
 
@@ -900,7 +900,7 @@ namespace Mutagen.Bethesda.Fallout4
                 rhs.RegionPointListData,
                 (l, r) => l.Equals(r),
                 include);
-            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
         }
         
         public string Print(
@@ -988,7 +988,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)RegionArea_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (!lhs.Unknown.EqualsWithin(rhs.Unknown)) return false;
             }
             return true;
         }
@@ -1202,7 +1202,7 @@ namespace Mutagen.Bethesda.Fallout4
                 items: item.RegionPointListData,
                 recordType: translationParams.ConvertToCustom(RecordTypes.RPLD),
                 transl: P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.Unknown,
                 header: translationParams.ConvertToCustom(RecordTypes.ANAM));
@@ -1268,7 +1268,7 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.ANAM:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Unknown = frame.ReadUInt32();
+                    item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     return (int)RegionArea_FieldIndex.Unknown;
                 }
                 default:
@@ -1346,7 +1346,7 @@ namespace Mutagen.Bethesda.Fallout4
         public IReadOnlyList<P2Float>? RegionPointListData { get; private set; }
         #region Unknown
         private int? _UnknownLocation;
-        public UInt32? Unknown => _UnknownLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnknownLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        public Single? Unknown => _UnknownLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnknownLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
