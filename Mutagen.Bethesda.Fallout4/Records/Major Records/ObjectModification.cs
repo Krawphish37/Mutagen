@@ -346,7 +346,7 @@ partial class AObjectModificationBinaryOverlay
                     _package,
                     itemLength: 24,
                     count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<AObjectModification.NoneProperty>.ReadProperty(stream.MetaData.MasterReferences, s));
+                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<AObjectModification.NoneProperty>.ReadProperty(stream.MetaData, s));
                 break;
             default:
                 throw new NotImplementedException();
