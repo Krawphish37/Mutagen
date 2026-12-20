@@ -1028,7 +1028,8 @@ namespace Mutagen.Bethesda.Skyrim
                 item: item.Reference);
             P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Position);
+                item: item.Position,
+                swapCoords: true);
         }
 
         public void Write(
@@ -1063,7 +1064,9 @@ namespace Mutagen.Bethesda.Skyrim
             MutagenFrame frame)
         {
             item.Reference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-            item.Position = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            item.Position = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                swapCoords: true);
         }
 
     }
@@ -1131,7 +1134,7 @@ namespace Mutagen.Bethesda.Skyrim
         }
 
         public IFormLinkGetter<IPlacedObjectGetter> Reference => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedObjectGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public P2Int16 Position => P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x4, 0x4));
+        public P2Int16 Position => P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x4, 0x4), swapCoords: true);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

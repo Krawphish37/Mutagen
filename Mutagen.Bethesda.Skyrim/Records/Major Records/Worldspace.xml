@@ -73,14 +73,14 @@
   </Object>
   <Object name="WorldspaceGridReference" objType="Subrecord" recordType="RNAM">
     <Fields>
-      <P2Int16 name="GridPosition" />
+      <P2Int16 name="GridPosition" swapCoords="true" />
       <RefList name="References" refName="WorldspaceReference" counterLength="4" />
     </Fields>
   </Object>
   <Object name="WorldspaceReference" objType="Subrecord">
     <Fields>
       <FormLink name="Reference" refName="PlacedObject" />
-      <P2Int16 name="Position" />
+      <P2Int16 name="Position" swapCoords="true" />
     </Fields>
   </Object>
   <Object name="WorldspaceMaxHeight" objType="Subrecord" recordType="MHDT">
