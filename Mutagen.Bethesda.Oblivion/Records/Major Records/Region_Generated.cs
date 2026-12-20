@@ -123,6 +123,17 @@ namespace Mutagen.Bethesda.Oblivion
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IRegionMapGetter? IRegionGetter.MapName => this.MapName;
         #endregion
+        #region IconData
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private RegionIcon? _IconData;
+        public RegionIcon? IconData
+        {
+            get => _IconData;
+            set => _IconData = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IRegionIconGetter? IRegionGetter.IconData => this.IconData;
+        #endregion
         #region Grasses
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private RegionGrasses? _Grasses;
@@ -177,6 +188,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Objects = new MaskItem<TItem, RegionObjects.Mask<TItem>?>(initialValue, new RegionObjects.Mask<TItem>(initialValue));
                 this.Weather = new MaskItem<TItem, RegionWeather.Mask<TItem>?>(initialValue, new RegionWeather.Mask<TItem>(initialValue));
                 this.MapName = new MaskItem<TItem, RegionMap.Mask<TItem>?>(initialValue, new RegionMap.Mask<TItem>(initialValue));
+                this.IconData = new MaskItem<TItem, RegionIcon.Mask<TItem>?>(initialValue, new RegionIcon.Mask<TItem>(initialValue));
                 this.Grasses = new MaskItem<TItem, RegionGrasses.Mask<TItem>?>(initialValue, new RegionGrasses.Mask<TItem>(initialValue));
                 this.Sounds = new MaskItem<TItem, RegionSounds.Mask<TItem>?>(initialValue, new RegionSounds.Mask<TItem>(initialValue));
             }
@@ -194,6 +206,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem Objects,
                 TItem Weather,
                 TItem MapName,
+                TItem IconData,
                 TItem Grasses,
                 TItem Sounds)
             : base(
@@ -210,6 +223,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Objects = new MaskItem<TItem, RegionObjects.Mask<TItem>?>(Objects, new RegionObjects.Mask<TItem>(Objects));
                 this.Weather = new MaskItem<TItem, RegionWeather.Mask<TItem>?>(Weather, new RegionWeather.Mask<TItem>(Weather));
                 this.MapName = new MaskItem<TItem, RegionMap.Mask<TItem>?>(MapName, new RegionMap.Mask<TItem>(MapName));
+                this.IconData = new MaskItem<TItem, RegionIcon.Mask<TItem>?>(IconData, new RegionIcon.Mask<TItem>(IconData));
                 this.Grasses = new MaskItem<TItem, RegionGrasses.Mask<TItem>?>(Grasses, new RegionGrasses.Mask<TItem>(Grasses));
                 this.Sounds = new MaskItem<TItem, RegionSounds.Mask<TItem>?>(Sounds, new RegionSounds.Mask<TItem>(Sounds));
             }
@@ -230,6 +244,7 @@ namespace Mutagen.Bethesda.Oblivion
             public MaskItem<TItem, RegionObjects.Mask<TItem>?>? Objects { get; set; }
             public MaskItem<TItem, RegionWeather.Mask<TItem>?>? Weather { get; set; }
             public MaskItem<TItem, RegionMap.Mask<TItem>?>? MapName { get; set; }
+            public MaskItem<TItem, RegionIcon.Mask<TItem>?>? IconData { get; set; }
             public MaskItem<TItem, RegionGrasses.Mask<TItem>?>? Grasses { get; set; }
             public MaskItem<TItem, RegionSounds.Mask<TItem>?>? Sounds { get; set; }
             #endregion
@@ -252,6 +267,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.Objects, rhs.Objects)) return false;
                 if (!object.Equals(this.Weather, rhs.Weather)) return false;
                 if (!object.Equals(this.MapName, rhs.MapName)) return false;
+                if (!object.Equals(this.IconData, rhs.IconData)) return false;
                 if (!object.Equals(this.Grasses, rhs.Grasses)) return false;
                 if (!object.Equals(this.Sounds, rhs.Sounds)) return false;
                 return true;
@@ -266,6 +282,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.Objects);
                 hash.Add(this.Weather);
                 hash.Add(this.MapName);
+                hash.Add(this.IconData);
                 hash.Add(this.Grasses);
                 hash.Add(this.Sounds);
                 hash.Add(base.GetHashCode());
@@ -307,6 +324,11 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     if (!eval(this.MapName.Overall)) return false;
                     if (this.MapName.Specific != null && !this.MapName.Specific.All(eval)) return false;
+                }
+                if (IconData != null)
+                {
+                    if (!eval(this.IconData.Overall)) return false;
+                    if (this.IconData.Specific != null && !this.IconData.Specific.All(eval)) return false;
                 }
                 if (Grasses != null)
                 {
@@ -356,6 +378,11 @@ namespace Mutagen.Bethesda.Oblivion
                     if (eval(this.MapName.Overall)) return true;
                     if (this.MapName.Specific != null && this.MapName.Specific.Any(eval)) return true;
                 }
+                if (IconData != null)
+                {
+                    if (eval(this.IconData.Overall)) return true;
+                    if (this.IconData.Specific != null && this.IconData.Specific.Any(eval)) return true;
+                }
                 if (Grasses != null)
                 {
                     if (eval(this.Grasses.Overall)) return true;
@@ -402,6 +429,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.Objects = this.Objects == null ? null : new MaskItem<R, RegionObjects.Mask<R>?>(eval(this.Objects.Overall), this.Objects.Specific?.Translate(eval));
                 obj.Weather = this.Weather == null ? null : new MaskItem<R, RegionWeather.Mask<R>?>(eval(this.Weather.Overall), this.Weather.Specific?.Translate(eval));
                 obj.MapName = this.MapName == null ? null : new MaskItem<R, RegionMap.Mask<R>?>(eval(this.MapName.Overall), this.MapName.Specific?.Translate(eval));
+                obj.IconData = this.IconData == null ? null : new MaskItem<R, RegionIcon.Mask<R>?>(eval(this.IconData.Overall), this.IconData.Specific?.Translate(eval));
                 obj.Grasses = this.Grasses == null ? null : new MaskItem<R, RegionGrasses.Mask<R>?>(eval(this.Grasses.Overall), this.Grasses.Specific?.Translate(eval));
                 obj.Sounds = this.Sounds == null ? null : new MaskItem<R, RegionSounds.Mask<R>?>(eval(this.Sounds.Overall), this.Sounds.Specific?.Translate(eval));
             }
@@ -465,6 +493,10 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         MapName?.Print(sb);
                     }
+                    if (printMask?.IconData?.Overall ?? true)
+                    {
+                        IconData?.Print(sb);
+                    }
                     if (printMask?.Grasses?.Overall ?? true)
                     {
                         Grasses?.Print(sb);
@@ -491,6 +523,7 @@ namespace Mutagen.Bethesda.Oblivion
             public MaskItem<Exception?, RegionObjects.ErrorMask?>? Objects;
             public MaskItem<Exception?, RegionWeather.ErrorMask?>? Weather;
             public MaskItem<Exception?, RegionMap.ErrorMask?>? MapName;
+            public MaskItem<Exception?, RegionIcon.ErrorMask?>? IconData;
             public MaskItem<Exception?, RegionGrasses.ErrorMask?>? Grasses;
             public MaskItem<Exception?, RegionSounds.ErrorMask?>? Sounds;
             #endregion
@@ -515,6 +548,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return Weather;
                     case Region_FieldIndex.MapName:
                         return MapName;
+                    case Region_FieldIndex.IconData:
+                        return IconData;
                     case Region_FieldIndex.Grasses:
                         return Grasses;
                     case Region_FieldIndex.Sounds:
@@ -549,6 +584,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case Region_FieldIndex.MapName:
                         this.MapName = new MaskItem<Exception?, RegionMap.ErrorMask?>(ex, null);
+                        break;
+                    case Region_FieldIndex.IconData:
+                        this.IconData = new MaskItem<Exception?, RegionIcon.ErrorMask?>(ex, null);
                         break;
                     case Region_FieldIndex.Grasses:
                         this.Grasses = new MaskItem<Exception?, RegionGrasses.ErrorMask?>(ex, null);
@@ -588,6 +626,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case Region_FieldIndex.MapName:
                         this.MapName = (MaskItem<Exception?, RegionMap.ErrorMask?>?)obj;
                         break;
+                    case Region_FieldIndex.IconData:
+                        this.IconData = (MaskItem<Exception?, RegionIcon.ErrorMask?>?)obj;
+                        break;
                     case Region_FieldIndex.Grasses:
                         this.Grasses = (MaskItem<Exception?, RegionGrasses.ErrorMask?>?)obj;
                         break;
@@ -610,6 +651,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Objects != null) return true;
                 if (Weather != null) return true;
                 if (MapName != null) return true;
+                if (IconData != null) return true;
                 if (Grasses != null) return true;
                 if (Sounds != null) return true;
                 return false;
@@ -668,6 +710,7 @@ namespace Mutagen.Bethesda.Oblivion
                 Objects?.Print(sb);
                 Weather?.Print(sb);
                 MapName?.Print(sb);
+                IconData?.Print(sb);
                 Grasses?.Print(sb);
                 Sounds?.Print(sb);
             }
@@ -685,6 +728,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Objects = this.Objects.Combine(rhs.Objects, (l, r) => l.Combine(r));
                 ret.Weather = this.Weather.Combine(rhs.Weather, (l, r) => l.Combine(r));
                 ret.MapName = this.MapName.Combine(rhs.MapName, (l, r) => l.Combine(r));
+                ret.IconData = this.IconData.Combine(rhs.IconData, (l, r) => l.Combine(r));
                 ret.Grasses = this.Grasses.Combine(rhs.Grasses, (l, r) => l.Combine(r));
                 ret.Sounds = this.Sounds.Combine(rhs.Sounds, (l, r) => l.Combine(r));
                 return ret;
@@ -716,6 +760,7 @@ namespace Mutagen.Bethesda.Oblivion
             public RegionObjects.TranslationMask? Objects;
             public RegionWeather.TranslationMask? Weather;
             public RegionMap.TranslationMask? MapName;
+            public RegionIcon.TranslationMask? IconData;
             public RegionGrasses.TranslationMask? Grasses;
             public RegionSounds.TranslationMask? Sounds;
             #endregion
@@ -743,6 +788,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Objects != null ? Objects.OnOverall : DefaultOn, Objects?.GetCrystal()));
                 ret.Add((Weather != null ? Weather.OnOverall : DefaultOn, Weather?.GetCrystal()));
                 ret.Add((MapName != null ? MapName.OnOverall : DefaultOn, MapName?.GetCrystal()));
+                ret.Add((IconData != null ? IconData.OnOverall : DefaultOn, IconData?.GetCrystal()));
                 ret.Add((Grasses != null ? Grasses.OnOverall : DefaultOn, Grasses?.GetCrystal()));
                 ret.Add((Sounds != null ? Sounds.OnOverall : DefaultOn, Sounds?.GetCrystal()));
             }
@@ -888,6 +934,7 @@ namespace Mutagen.Bethesda.Oblivion
         new RegionObjects? Objects { get; set; }
         new RegionWeather? Weather { get; set; }
         new RegionMap? MapName { get; set; }
+        new RegionIcon? IconData { get; set; }
         new RegionGrasses? Grasses { get; set; }
         new RegionSounds? Sounds { get; set; }
     }
@@ -915,6 +962,7 @@ namespace Mutagen.Bethesda.Oblivion
         IRegionObjectsGetter? Objects { get; }
         IRegionWeatherGetter? Weather { get; }
         IRegionMapGetter? MapName { get; }
+        IRegionIconGetter? IconData { get; }
         IRegionGrassesGetter? Grasses { get; }
         IRegionSoundsGetter? Sounds { get; }
 
@@ -1098,8 +1146,9 @@ namespace Mutagen.Bethesda.Oblivion
         Objects = 9,
         Weather = 10,
         MapName = 11,
-        Grasses = 12,
-        Sounds = 13,
+        IconData = 12,
+        Grasses = 13,
+        Sounds = 14,
     }
     #endregion
 
@@ -1110,9 +1159,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 9;
+        public const ushort AdditionalFieldCount = 10;
 
-        public const ushort FieldCount = 14;
+        public const ushort FieldCount = 15;
 
         public static readonly Type MaskType = typeof(Region.Mask<>);
 
@@ -1202,6 +1251,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.Objects = null;
             item.Weather = null;
             item.MapName = null;
+            item.IconData = null;
             item.Grasses = null;
             item.Sounds = null;
             base.Clear(item);
@@ -1315,6 +1365,11 @@ namespace Mutagen.Bethesda.Oblivion
                 rhs.MapName,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
+            ret.IconData = EqualsMaskHelper.EqualsHelper(
+                item.IconData,
+                rhs.IconData,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
             ret.Grasses = EqualsMaskHelper.EqualsHelper(
                 item.Grasses,
                 rhs.Grasses,
@@ -1417,6 +1472,11 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 MapNameItem?.Print(sb, "MapName");
             }
+            if ((printMask?.IconData?.Overall ?? true)
+                && item.IconData is {} IconDataItem)
+            {
+                IconDataItem?.Print(sb, "IconData");
+            }
             if ((printMask?.Grasses?.Overall ?? true)
                 && item.Grasses is {} GrassesItem)
             {
@@ -1513,6 +1573,14 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 else if (!isMapNameEqual) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Region_FieldIndex.IconData) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.IconData, rhs.IconData, out var lhsIconData, out var rhsIconData, out var isIconDataEqual))
+                {
+                    if (!((RegionIconCommon)((IRegionIconGetter)lhsIconData).CommonInstance()!).Equals(lhsIconData, rhsIconData, equalsMask?.GetSubCrystal((int)Region_FieldIndex.IconData))) return false;
+                }
+                else if (!isIconDataEqual) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Region_FieldIndex.Grasses) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Grasses, rhs.Grasses, out var lhsGrasses, out var rhsGrasses, out var isGrassesEqual))
@@ -1578,6 +1646,10 @@ namespace Mutagen.Bethesda.Oblivion
             if (item.MapName is {} MapNameitem)
             {
                 hash.Add(MapNameitem);
+            }
+            if (item.IconData is {} IconDataitem)
+            {
+                hash.Add(IconDataitem);
             }
             if (item.Grasses is {} Grassesitem)
             {
@@ -1858,6 +1930,32 @@ namespace Mutagen.Bethesda.Oblivion
                     errorMask?.PopIndex();
                 }
             }
+            if ((copyMask?.GetShouldTranslate((int)Region_FieldIndex.IconData) ?? true))
+            {
+                errorMask?.PushIndex((int)Region_FieldIndex.IconData);
+                try
+                {
+                    if(rhs.IconData is {} rhsIconData)
+                    {
+                        item.IconData = rhsIconData.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)Region_FieldIndex.IconData));
+                    }
+                    else
+                    {
+                        item.IconData = default;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
             if ((copyMask?.GetShouldTranslate((int)Region_FieldIndex.Grasses) ?? true))
             {
                 errorMask?.PushIndex((int)Region_FieldIndex.Grasses);
@@ -2099,11 +2197,9 @@ namespace Mutagen.Bethesda.Oblivion
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            StringBinaryTranslation.Instance.WriteNullable(
+            RegionBinaryWriteTranslation.WriteBinaryIcon(
                 writer: writer,
-                item: item.Icon,
-                header: translationParams.ConvertToCustom(RecordTypes.ICON),
-                binaryType: StringBinaryType.NullTerminate);
+                item: item);
             ColorBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.MapColor,
@@ -2124,6 +2220,19 @@ namespace Mutagen.Bethesda.Oblivion
                         translationParams: conv);
                 });
             RegionBinaryWriteTranslation.WriteBinaryRegionAreaLogic(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryIconCustom(
+            MutagenWriter writer,
+            IRegionGetter item);
+
+        public static void WriteBinaryIcon(
+            MutagenWriter writer,
+            IRegionGetter item)
+        {
+            WriteBinaryIconCustom(
                 writer: writer,
                 item: item);
         }
@@ -2209,11 +2318,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.ICON:
                 {
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Icon = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
+                    RegionBinaryCreateTranslation.FillBinaryIconCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     return (int)Region_FieldIndex.Icon;
                 }
                 case RecordTypeInts.RCLR:
@@ -2257,6 +2365,11 @@ namespace Mutagen.Bethesda.Oblivion
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryIconCustom(
+            MutagenFrame frame,
+            IRegionInternal item,
+            PreviousParse lastParsed);
 
         public static partial ParseResult FillBinaryRegionAreaLogicCustom(
             MutagenFrame frame,

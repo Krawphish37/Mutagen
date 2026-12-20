@@ -29,6 +29,7 @@
     <None Remove=".editorconfig" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Records\Major Records\RegionIcon.cs" />
     <Compile Include="Records\Major Records\LeveledListChance.cs" />
     <Compile Include="Constants.cs" />
     <Compile Include="Enums\ActorValue.cs" />
@@ -935,6 +936,9 @@
     </Compile>
     <Compile Include="OblivionMultiModOverlay_Generated.cs" />
     <Compile Include="OblivionGameModule_Generated.cs" />
+    <Compile Include="Records\Major Records\RegionIcon_Generated.cs">
+      <DependentUpon>Region.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Loqui" />

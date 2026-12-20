@@ -2,7 +2,7 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="Region" objType="Record" recordType="REGN" baseClass="OblivionMajorRecord">
     <Fields>
-      <String name="Icon" recordType="ICON" binaryOverlay="Custom" />
+      <String name="Icon" recordType="ICON" binary="Custom" />
       <Color name="MapColor" recordType="RCLR" binaryType="Alpha" />
       <FormLink name="Worldspace" refName="Worldspace" recordType="WNAM" />
       <RefList name="Areas" refName="RegionArea" />
@@ -10,6 +10,7 @@
       <RefDirect name="Objects" refName="RegionObjects" binary="NoGeneration" nullable="True" />
       <RefDirect name="Weather" refName="RegionWeather" binary="NoGeneration" nullable="True" />
       <RefDirect name="MapName" refName="RegionMap" binary="NoGeneration" nullable="True" />
+      <RefDirect name="IconData" refName="RegionIcon" binary="NoGeneration" nullable="True" />
       <RefDirect name="Grasses" refName="RegionGrasses" binary="NoGeneration" nullable="True" />
       <RefDirect name="Sounds" refName="RegionSounds" binary="NoGeneration" nullable="True" />
     </Fields>
@@ -60,6 +61,7 @@
       <String name="Map" recordType="RDMP" />
     </Fields>
   </Object>
+  <Object name="RegionIcon" objType="Subrecord" baseClass="RegionData" />
   <Object name="RegionGrasses" objType="Subrecord" baseClass="RegionData">
     <Fields>
       <List name="Grasses" recordType="RDGS">

@@ -10,6 +10,12 @@ namespace Mutagen.Bethesda.Oblivion;
 
 partial class RegionBinaryCreateTranslation
 {
+    public static partial void FillBinaryIconCustom(MutagenFrame frame, IRegionInternal item, PreviousParse lastParsed)
+    {
+        var icon = frame.ReadSubrecord(RecordTypes.ICON);
+        item.Icon = BinaryStringUtility.ProcessWholeToZString(icon.Content, frame.MetaData.Encodings.NonLocalized);
+    }
+
     public static partial ParseResult FillBinaryRegionAreaLogicCustom(MutagenFrame frame, IRegionInternal item, PreviousParse lastParsed)
     {
         var rdat = HeaderTranslation.GetNextSubrecordType(frame.Reader, out var rdatType);
@@ -88,17 +94,13 @@ partial class RegionBinaryCreateTranslation
                 item.Weather = RegionWeather.CreateFromBinary(frame.SpawnWithLength(len, checkFraming: false));
                 break;
             case RegionData.RegionDataType.Icon:
-                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + rdatFrame.TotalLength;
-                len = len - frame.MetaData.Constants.SubConstants.HeaderLength - rdatFrame.TotalLength;
-                if (StringBinaryTranslation.Instance.Parse(
-                        frame.SpawnWithLength(len, checkFraming: false),
-                        out var iconVal))
+                // The data header (override, priority) is kept, so the icon is written back as a data entry
+                // (Oblivion.esm 03EAD0, the one region of the game that has an icon)
+                item.IconData = RegionIcon.CreateFromBinary(frame.SpawnWithLength(rdatFrame.TotalLength, checkFraming: false));
+                if (len > rdatFrame.TotalLength)
                 {
-                    item.Icon = iconVal;
-                }
-                else
-                {
-                    item.Icon = null;
+                    var icon = frame.ReadSubrecord(RecordTypes.ICON);
+                    item.Icon = BinaryStringUtility.ProcessWholeToZString(icon.Content, frame.MetaData.Encodings.NonLocalized);
                 }
                 break;
             default:
@@ -109,11 +111,32 @@ partial class RegionBinaryCreateTranslation
 
 partial class RegionBinaryWriteTranslation
 {
+    /// <summary>The icon stands at the top of the record unless the record has an icon data entry, which then holds it.</summary>
+    public static partial void WriteBinaryIconCustom(MutagenWriter writer, IRegionGetter item)
+    {
+        if (item.IconData != null) return;
+        WriteIcon(writer, item);
+    }
+
+    static void WriteIcon(MutagenWriter writer, IRegionGetter item)
+    {
+        StringBinaryTranslation.Instance.WriteNullable(
+            writer: writer,
+            item: item.Icon,
+            header: RecordTypes.ICON,
+            binaryType: StringBinaryType.NullTerminate);
+    }
+
     public static partial void WriteBinaryRegionAreaLogicCustom(MutagenWriter writer, IRegionGetter item)
     {
         item.Objects?.WriteToBinary(writer);
         item.Weather?.WriteToBinary(writer);
         item.MapName?.WriteToBinary(writer);
+        if (item.IconData != null)
+        {
+            item.IconData.WriteToBinary(writer);
+            WriteIcon(writer, item);
+        }
         item.Grasses?.WriteToBinary(writer);
         item.Sounds?.WriteToBinary(writer);
     }
@@ -149,6 +172,9 @@ partial class RegionBinaryOverlay : IRegionGetter
         
     private ReadOnlyMemorySlice<byte>? _grassesSpan;
     public IRegionGrassesGetter? Grasses => _grassesSpan.HasValue ? RegionGrassesBinaryOverlay.RegionGrassesFactory(new OverlayStream(_grassesSpan.Value, _package), _package) : default;
+
+    private ReadOnlyMemorySlice<byte>? _iconDataSpan;
+    public IRegionIconGetter? IconData => _iconDataSpan.HasValue ? RegionIconBinaryOverlay.RegionIconFactory(new OverlayStream(_iconDataSpan.Value, _package), _package) : default;
 
     private ReadOnlyMemorySlice<byte>? _soundsSpan;
     public IRegionSoundsGetter? Sounds => _soundsSpan.HasValue ? RegionSoundsBinaryOverlay.RegionSoundsFactory(new OverlayStream(_soundsSpan.Value, _package), _package) : default;
@@ -215,7 +241,8 @@ partial class RegionBinaryOverlay : IRegionGetter
                 _weatherSpan = _recordData.Slice(loc, len);
                 break;
             case RegionData.RegionDataType.Icon:
-                _secondaryIconLocation = loc + rdatFrame.TotalLength;
+                _iconDataSpan = _recordData.Slice(loc, rdatFrame.TotalLength);
+                if (len > rdatFrame.TotalLength) _secondaryIconLocation = loc + rdatFrame.TotalLength;
                 break;
             default:
                 throw new NotImplementedException();

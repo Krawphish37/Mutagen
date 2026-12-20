@@ -156,6 +156,7 @@ internal class ProtocolDefinition_Oblivion : IProtocolRegistration
             RegionArea_Registration.Instance,
             RegionData_Registration.Instance,
             RegionGrasses_Registration.Instance,
+            RegionIcon_Registration.Instance,
             RegionMap_Registration.Instance,
             RegionObject_Registration.Instance,
             RegionObjects_Registration.Instance,
