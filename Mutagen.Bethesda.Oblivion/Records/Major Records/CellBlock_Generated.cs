@@ -1250,6 +1250,13 @@ namespace Mutagen.Bethesda.Oblivion
                         subItem.Remove(keys, type, throwIfUnknown: false);
                     }
                     break;
+                case "IPlace":
+                case "IPlaceGetter":
+                    foreach (var subItem in obj.SubBlocks)
+                    {
+                        subItem.Remove(keys, type, throwIfUnknown: false);
+                    }
+                    break;
                 case "IPlaced":
                 case "IPlacedGetter":
                     foreach (var subItem in obj.SubBlocks)

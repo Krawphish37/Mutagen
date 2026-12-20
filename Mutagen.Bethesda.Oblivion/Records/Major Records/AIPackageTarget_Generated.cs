@@ -15,6 +15,7 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -56,6 +57,16 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
         #region Object
         public Int32 Object { get; set; } = default(Int32);
+        #endregion
+        #region ObjectRecord
+        private readonly IFormLink<IOblivionMajorRecordGetter> _ObjectRecord = new FormLink<IOblivionMajorRecordGetter>();
+        public IFormLink<IOblivionMajorRecordGetter> ObjectRecord
+        {
+            get => _ObjectRecord;
+            set => _ObjectRecord.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IOblivionMajorRecordGetter> IAIPackageTargetGetter.ObjectRecord => this.ObjectRecord;
         #endregion
         #region Count
         public Int32 Count { get; set; } = default(Int32);
@@ -101,16 +112,19 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 this.ObjectType = initialValue;
                 this.Object = initialValue;
+                this.ObjectRecord = initialValue;
                 this.Count = initialValue;
             }
 
             public Mask(
                 TItem ObjectType,
                 TItem Object,
+                TItem ObjectRecord,
                 TItem Count)
             {
                 this.ObjectType = ObjectType;
                 this.Object = Object;
+                this.ObjectRecord = ObjectRecord;
                 this.Count = Count;
             }
 
@@ -125,6 +139,7 @@ namespace Mutagen.Bethesda.Oblivion
             #region Members
             public TItem ObjectType;
             public TItem Object;
+            public TItem ObjectRecord;
             public TItem Count;
             #endregion
 
@@ -140,6 +155,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return false;
                 if (!object.Equals(this.ObjectType, rhs.ObjectType)) return false;
                 if (!object.Equals(this.Object, rhs.Object)) return false;
+                if (!object.Equals(this.ObjectRecord, rhs.ObjectRecord)) return false;
                 if (!object.Equals(this.Count, rhs.Count)) return false;
                 return true;
             }
@@ -148,6 +164,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var hash = new HashCode();
                 hash.Add(this.ObjectType);
                 hash.Add(this.Object);
+                hash.Add(this.ObjectRecord);
                 hash.Add(this.Count);
                 return hash.ToHashCode();
             }
@@ -159,6 +176,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!eval(this.ObjectType)) return false;
                 if (!eval(this.Object)) return false;
+                if (!eval(this.ObjectRecord)) return false;
                 if (!eval(this.Count)) return false;
                 return true;
             }
@@ -169,6 +187,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (eval(this.ObjectType)) return true;
                 if (eval(this.Object)) return true;
+                if (eval(this.ObjectRecord)) return true;
                 if (eval(this.Count)) return true;
                 return false;
             }
@@ -186,6 +205,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 obj.ObjectType = eval(this.ObjectType);
                 obj.Object = eval(this.Object);
+                obj.ObjectRecord = eval(this.ObjectRecord);
                 obj.Count = eval(this.Count);
             }
             #endregion
@@ -212,6 +232,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.Object ?? true)
                     {
                         sb.AppendItem(Object, "Object");
+                    }
+                    if (printMask?.ObjectRecord ?? true)
+                    {
+                        sb.AppendItem(ObjectRecord, "ObjectRecord");
                     }
                     if (printMask?.Count ?? true)
                     {
@@ -243,6 +267,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             public Exception? ObjectType;
             public Exception? Object;
+            public Exception? ObjectRecord;
             public Exception? Count;
             #endregion
 
@@ -256,6 +281,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return ObjectType;
                     case AIPackageTarget_FieldIndex.Object:
                         return Object;
+                    case AIPackageTarget_FieldIndex.ObjectRecord:
+                        return ObjectRecord;
                     case AIPackageTarget_FieldIndex.Count:
                         return Count;
                     default:
@@ -273,6 +300,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case AIPackageTarget_FieldIndex.Object:
                         this.Object = ex;
+                        break;
+                    case AIPackageTarget_FieldIndex.ObjectRecord:
+                        this.ObjectRecord = ex;
                         break;
                     case AIPackageTarget_FieldIndex.Count:
                         this.Count = ex;
@@ -293,6 +323,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case AIPackageTarget_FieldIndex.Object:
                         this.Object = (Exception?)obj;
                         break;
+                    case AIPackageTarget_FieldIndex.ObjectRecord:
+                        this.ObjectRecord = (Exception?)obj;
+                        break;
                     case AIPackageTarget_FieldIndex.Count:
                         this.Count = (Exception?)obj;
                         break;
@@ -306,6 +339,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Overall != null) return true;
                 if (ObjectType != null) return true;
                 if (Object != null) return true;
+                if (ObjectRecord != null) return true;
                 if (Count != null) return true;
                 return false;
             }
@@ -339,6 +373,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(Object, "Object");
                 }
                 {
+                    sb.AppendItem(ObjectRecord, "ObjectRecord");
+                }
+                {
                     sb.AppendItem(Count, "Count");
                 }
             }
@@ -351,6 +388,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var ret = new ErrorMask();
                 ret.ObjectType = this.ObjectType.Combine(rhs.ObjectType);
                 ret.Object = this.Object.Combine(rhs.Object);
+                ret.ObjectRecord = this.ObjectRecord.Combine(rhs.ObjectRecord);
                 ret.Count = this.Count.Combine(rhs.Count);
                 return ret;
             }
@@ -377,6 +415,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool OnOverall;
             public bool ObjectType;
             public bool Object;
+            public bool ObjectRecord;
             public bool Count;
             #endregion
 
@@ -389,6 +428,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.OnOverall = onOverall;
                 this.ObjectType = defaultOn;
                 this.Object = defaultOn;
+                this.ObjectRecord = defaultOn;
                 this.Count = defaultOn;
             }
 
@@ -407,6 +447,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 ret.Add((ObjectType, null));
                 ret.Add((Object, null));
+                ret.Add((ObjectRecord, null));
                 ret.Add((Count, null));
             }
 
@@ -416,6 +457,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
 
         }
+        #endregion
+
+        #region Mutagen
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => AIPackageTargetCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => AIPackageTargetSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
 
         #region Binary Translation
@@ -478,16 +524,19 @@ namespace Mutagen.Bethesda.Oblivion
     #region Interface
     public partial interface IAIPackageTarget :
         IAIPackageTargetGetter,
+        IFormLinkContainer,
         ILoquiObjectSetter<IAIPackageTarget>
     {
         new AIPackageTarget.ObjectTypes ObjectType { get; set; }
         new Int32 Object { get; set; }
+        new IFormLink<IOblivionMajorRecordGetter> ObjectRecord { get; set; }
         new Int32 Count { get; set; }
     }
 
     public partial interface IAIPackageTargetGetter :
         ILoquiObject,
         IBinaryItem,
+        IFormLinkContainerGetter,
         ILoquiObject<IAIPackageTargetGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -499,6 +548,7 @@ namespace Mutagen.Bethesda.Oblivion
         static ILoquiRegistration StaticRegistration => AIPackageTarget_Registration.Instance;
         AIPackageTarget.ObjectTypes ObjectType { get; }
         Int32 Object { get; }
+        IFormLinkGetter<IOblivionMajorRecordGetter> ObjectRecord { get; }
         Int32 Count { get; }
 
     }
@@ -671,7 +721,8 @@ namespace Mutagen.Bethesda.Oblivion
     {
         ObjectType = 0,
         Object = 1,
-        Count = 2,
+        ObjectRecord = 2,
+        Count = 3,
     }
     #endregion
 
@@ -682,9 +733,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 3;
+        public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 3;
+        public const ushort FieldCount = 4;
 
         public static readonly Type MaskType = typeof(AIPackageTarget.Mask<>);
 
@@ -759,12 +810,14 @@ namespace Mutagen.Bethesda.Oblivion
             ClearPartial();
             item.ObjectType = default(AIPackageTarget.ObjectTypes);
             item.Object = default(Int32);
+            item.ObjectRecord.Clear();
             item.Count = default(Int32);
         }
         
         #region Mutagen
         public void RemapLinks(IAIPackageTarget obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            obj.ObjectRecord.Relink(mapping);
         }
         
         #endregion
@@ -815,6 +868,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ret.ObjectType = item.ObjectType == rhs.ObjectType;
             ret.Object = item.Object == rhs.Object;
+            ret.ObjectRecord = item.ObjectRecord.Equals(rhs.ObjectRecord);
             ret.Count = item.Count == rhs.Count;
         }
         
@@ -868,6 +922,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Object, "Object");
             }
+            if (printMask?.ObjectRecord ?? true)
+            {
+                sb.AppendItem(item.ObjectRecord.FormKey, "ObjectRecord");
+            }
             if (printMask?.Count ?? true)
             {
                 sb.AppendItem(item.Count, "Count");
@@ -889,6 +947,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Object != rhs.Object) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)AIPackageTarget_FieldIndex.ObjectRecord) ?? true))
+            {
+                if (!lhs.ObjectRecord.Equals(rhs.ObjectRecord)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)AIPackageTarget_FieldIndex.Count) ?? true))
             {
                 if (lhs.Count != rhs.Count) return false;
@@ -901,6 +963,7 @@ namespace Mutagen.Bethesda.Oblivion
             var hash = new HashCode();
             hash.Add(item.ObjectType);
             hash.Add(item.Object);
+            hash.Add(item.ObjectRecord);
             hash.Add(item.Count);
             return hash.ToHashCode();
         }
@@ -916,6 +979,7 @@ namespace Mutagen.Bethesda.Oblivion
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IAIPackageTargetGetter obj, bool iterateNestedRecords = true)
         {
+            yield return FormLinkInformation.Factory(obj.ObjectRecord);
             yield break;
         }
         
@@ -941,6 +1005,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)AIPackageTarget_FieldIndex.Object) ?? true))
             {
                 item.Object = rhs.Object;
+            }
+            if ((copyMask?.GetShouldTranslate((int)AIPackageTarget_FieldIndex.ObjectRecord) ?? true))
+            {
+                item.ObjectRecord.SetTo(rhs.ObjectRecord.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)AIPackageTarget_FieldIndex.Count) ?? true))
             {
@@ -1074,8 +1142,23 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.ObjectType,
                 length: 4);
-            writer.Write(item.Object);
+            AIPackageTargetBinaryWriteTranslation.WriteBinaryObject(
+                writer: writer,
+                item: item);
             writer.Write(item.Count);
+        }
+
+        public static partial void WriteBinaryObjectCustom(
+            MutagenWriter writer,
+            IAIPackageTargetGetter item);
+
+        public static void WriteBinaryObject(
+            MutagenWriter writer,
+            IAIPackageTargetGetter item)
+        {
+            WriteBinaryObjectCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1119,9 +1202,15 @@ namespace Mutagen.Bethesda.Oblivion
             item.ObjectType = EnumBinaryTranslation<AIPackageTarget.ObjectTypes, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
-            item.Object = frame.ReadInt32();
+            AIPackageTargetBinaryCreateTranslation.FillBinaryObjectCustom(
+                frame: frame,
+                item: item);
             item.Count = frame.ReadInt32();
         }
+
+        public static partial void FillBinaryObjectCustom(
+            MutagenFrame frame,
+            IAIPackageTarget item);
 
     }
 
@@ -1172,6 +1261,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => AIPackageTargetCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected object BinaryWriteTranslator => AIPackageTargetBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1187,7 +1277,10 @@ namespace Mutagen.Bethesda.Oblivion
         }
 
         public AIPackageTarget.ObjectTypes ObjectType => (AIPackageTarget.ObjectTypes)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
-        public Int32 Object => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        #region Object
+        public partial Int32 GetObjectCustom(int location);
+        public Int32 Object => GetObjectCustom(location: 0x4);
+        #endregion
         public Int32 Count => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x8, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -88,7 +88,7 @@ namespace Mutagen.Bethesda.Fallout3
         ISkillBoostGetter IRaceDataGetter.SkillBoost6 => SkillBoost6;
         #endregion
         #region Unused
-        public Int32 Unused { get; set; } = default(Int32);
+        public Int16 Unused { get; set; } = default(Int16);
         #endregion
         #region Height
         public IGenderedItem<Single> Height { get; set; } = new GenderedItem<Single>(default(Single), default(Single));
@@ -805,7 +805,7 @@ namespace Mutagen.Bethesda.Fallout3
         new SkillBoost SkillBoost4 { get; set; }
         new SkillBoost SkillBoost5 { get; set; }
         new SkillBoost SkillBoost6 { get; set; }
-        new Int32 Unused { get; set; }
+        new Int16 Unused { get; set; }
         new IGenderedItem<Single> Height { get; set; }
         new IGenderedItem<Single> Weight { get; set; }
         new Race.Flag Flags { get; set; }
@@ -830,7 +830,7 @@ namespace Mutagen.Bethesda.Fallout3
         ISkillBoostGetter SkillBoost4 { get; }
         ISkillBoostGetter SkillBoost5 { get; }
         ISkillBoostGetter SkillBoost6 { get; }
-        Int32 Unused { get; }
+        Int16 Unused { get; }
         IGenderedItemGetter<Single> Height { get; }
         IGenderedItemGetter<Single> Weight { get; }
         Race.Flag Flags { get; }
@@ -1106,7 +1106,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.SkillBoost4.Clear();
             item.SkillBoost5.Clear();
             item.SkillBoost6.Clear();
-            item.Unused = default(Int32);
+            item.Unused = default(Int16);
             item.Height.Male = default(Single);
             item.Height.Female = default(Single);
             item.Weight.Male = default(Single);
@@ -1730,7 +1730,7 @@ namespace Mutagen.Bethesda.Fallout3
             EnumBinaryTranslation<Race.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flags,
-                length: 2);
+                length: 4);
         }
 
         public void Write(
@@ -1778,7 +1778,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.SkillBoost4 = Mutagen.Bethesda.Fallout3.SkillBoost.CreateFromBinary(frame: frame);
             item.SkillBoost5 = Mutagen.Bethesda.Fallout3.SkillBoost.CreateFromBinary(frame: frame);
             item.SkillBoost6 = Mutagen.Bethesda.Fallout3.SkillBoost.CreateFromBinary(frame: frame);
-            item.Unused = frame.ReadInt32();
+            item.Unused = frame.ReadInt16();
             item.Height = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<Single>(
                 frame: frame,
                 transl: FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
@@ -1787,7 +1787,7 @@ namespace Mutagen.Bethesda.Fallout3
                 transl: FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
             item.Flags = EnumBinaryTranslation<Race.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 2);
+                length: 4);
         }
 
     }
@@ -1860,13 +1860,13 @@ namespace Mutagen.Bethesda.Fallout3
         public ISkillBoostGetter SkillBoost4 => SkillBoostBinaryOverlay.SkillBoostFactory(_structData.Slice(0x8), _package, default(TypedParseParams));
         public ISkillBoostGetter SkillBoost5 => SkillBoostBinaryOverlay.SkillBoostFactory(_structData.Slice(0xA), _package, default(TypedParseParams));
         public ISkillBoostGetter SkillBoost6 => SkillBoostBinaryOverlay.SkillBoostFactory(_structData.Slice(0xC), _package, default(TypedParseParams));
-        public Int32 Unused => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xE, 0x4));
+        public Int16 Unused => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0xE, 0x2));
         #region Height
         public IGenderedItemGetter<Single> Height
         {
             get
             {
-                var data = _structData.Span.Slice(0x12, 8);
+                var data = _structData.Span.Slice(0x10, 8);
                 return new GenderedItem<Single>(
                     data.Float(),
                     data.Slice(4).Float());
@@ -1878,14 +1878,14 @@ namespace Mutagen.Bethesda.Fallout3
         {
             get
             {
-                var data = _structData.Span.Slice(0x1A, 8);
+                var data = _structData.Span.Slice(0x18, 8);
                 return new GenderedItem<Single>(
                     data.Float(),
                     data.Slice(4).Float());
             }
         }
         #endregion
-        public Race.Flag Flags => (Race.Flag)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x22, 0x2));
+        public Race.Flag Flags => (Race.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x20, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

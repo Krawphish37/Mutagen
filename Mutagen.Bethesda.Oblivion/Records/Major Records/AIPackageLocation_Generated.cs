@@ -56,17 +56,17 @@ namespace Mutagen.Bethesda.Oblivion
         public AIPackageLocation.LocationType Type { get; set; } = default(AIPackageLocation.LocationType);
         #endregion
         #region LocationReference
-        private readonly IFormLink<IPlacedGetter> _LocationReference = new FormLink<IPlacedGetter>();
-        public IFormLink<IPlacedGetter> LocationReference
+        private readonly IFormLink<IOblivionMajorRecordGetter> _LocationReference = new FormLink<IOblivionMajorRecordGetter>();
+        public IFormLink<IOblivionMajorRecordGetter> LocationReference
         {
             get => _LocationReference;
             set => _LocationReference.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IPlacedGetter> IAIPackageLocationGetter.LocationReference => this.LocationReference;
+        IFormLinkGetter<IOblivionMajorRecordGetter> IAIPackageLocationGetter.LocationReference => this.LocationReference;
         #endregion
         #region Radius
-        public Single Radius { get; set; } = default(Single);
+        public Int32 Radius { get; set; } = default(Int32);
         #endregion
 
         #region To String
@@ -495,8 +495,8 @@ namespace Mutagen.Bethesda.Oblivion
         ILoquiObjectSetter<IAIPackageLocation>
     {
         new AIPackageLocation.LocationType Type { get; set; }
-        new IFormLink<IPlacedGetter> LocationReference { get; set; }
-        new Single Radius { get; set; }
+        new IFormLink<IOblivionMajorRecordGetter> LocationReference { get; set; }
+        new Int32 Radius { get; set; }
     }
 
     public partial interface IAIPackageLocationGetter :
@@ -513,8 +513,8 @@ namespace Mutagen.Bethesda.Oblivion
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => AIPackageLocation_Registration.Instance;
         AIPackageLocation.LocationType Type { get; }
-        IFormLinkGetter<IPlacedGetter> LocationReference { get; }
-        Single Radius { get; }
+        IFormLinkGetter<IOblivionMajorRecordGetter> LocationReference { get; }
+        Int32 Radius { get; }
 
     }
 
@@ -774,7 +774,7 @@ namespace Mutagen.Bethesda.Oblivion
             ClearPartial();
             item.Type = default(AIPackageLocation.LocationType);
             item.LocationReference.Clear();
-            item.Radius = default(Single);
+            item.Radius = default(Int32);
         }
         
         #region Mutagen
@@ -831,7 +831,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ret.Type = item.Type == rhs.Type;
             ret.LocationReference = item.LocationReference.Equals(rhs.LocationReference);
-            ret.Radius = item.Radius.EqualsWithin(rhs.Radius);
+            ret.Radius = item.Radius == rhs.Radius;
         }
         
         public string Print(
@@ -907,7 +907,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)AIPackageLocation_FieldIndex.Radius) ?? true))
             {
-                if (!lhs.Radius.EqualsWithin(rhs.Radius)) return false;
+                if (lhs.Radius != rhs.Radius) return false;
             }
             return true;
         }
@@ -1094,9 +1094,7 @@ namespace Mutagen.Bethesda.Oblivion
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.LocationReference);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.Radius);
+            writer.Write(item.Radius);
         }
 
         public void Write(
@@ -1141,7 +1139,7 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 4);
             item.LocationReference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-            item.Radius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            item.Radius = frame.ReadInt32();
         }
 
     }
@@ -1209,8 +1207,8 @@ namespace Mutagen.Bethesda.Oblivion
         }
 
         public AIPackageLocation.LocationType Type => (AIPackageLocation.LocationType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
-        public IFormLinkGetter<IPlacedGetter> LocationReference => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x4, 0x4));
-        public Single Radius => _structData.Slice(0x8, 0x4).Float();
+        public IFormLinkGetter<IOblivionMajorRecordGetter> LocationReference => FormLinkBinaryTranslation.Instance.OverlayFactory<IOblivionMajorRecordGetter>(_package, _structData.Span.Slice(0x4, 0x4));
+        public Int32 Radius => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x8, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

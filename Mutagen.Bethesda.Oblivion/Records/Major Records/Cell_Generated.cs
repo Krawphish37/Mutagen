@@ -1657,7 +1657,8 @@ namespace Mutagen.Bethesda.Oblivion
         IMajorRecordEnumerable,
         INamed,
         INamedRequired,
-        IOblivionMajorRecordInternal
+        IOblivionMajorRecordInternal,
+        IPlace
     {
         /// <summary>
         /// Aspects: INamed, INamedRequired
@@ -1704,7 +1705,8 @@ namespace Mutagen.Bethesda.Oblivion
         IMajorRecordGetterEnumerable,
         IMapsToGetter<ICellGetter>,
         INamedGetter,
-        INamedRequiredGetter
+        INamedRequiredGetter,
+        IPlaceGetter
     {
         static new ILoquiRegistration StaticRegistration => Cell_Registration.Instance;
         #region Name

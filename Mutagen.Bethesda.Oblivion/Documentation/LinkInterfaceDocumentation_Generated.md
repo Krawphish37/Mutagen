@@ -31,6 +31,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Faction
 - Npc
 ### IPlace
+- Cell
 - Worldspace
 ### IPlaced
 - Landscape
@@ -53,6 +54,8 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IItem
 ### Book
 - IItem
+### Cell
+- IPlace
 ### Clothing
 - IItem
 ### Creature

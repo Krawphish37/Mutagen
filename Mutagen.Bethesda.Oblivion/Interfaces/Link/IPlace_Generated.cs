@@ -10,7 +10,7 @@ using Mutagen.Bethesda;
 namespace Mutagen.Bethesda.Oblivion
 {
     /// <summary>
-    /// Implemented by: [Worldspace]
+    /// Implemented by: [Cell, Worldspace]
     /// </summary>
     public partial interface IPlace :
         IOblivionMajorRecordInternal,
@@ -19,7 +19,7 @@ namespace Mutagen.Bethesda.Oblivion
     }
 
     /// <summary>
-    /// Implemented by: [Worldspace]
+    /// Implemented by: [Cell, Worldspace]
     /// </summary>
     public partial interface IPlaceGetter : IOblivionMajorRecordGetter
     {

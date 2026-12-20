@@ -60,7 +60,7 @@
       <RefDirect name="SkillBoost4" refName="SkillBoost" />
       <RefDirect name="SkillBoost5" refName="SkillBoost" />
       <RefDirect name="SkillBoost6" refName="SkillBoost" />
-      <Int32 name="Unused" />
+      <Int16 name="Unused" />
       <Gendered name="Height">
         <Fields>
           <Float />
@@ -71,7 +71,7 @@
           <Float />
         </Fields>
       </Gendered>
-      <Enum name="Flags" enumName="Race.Flag" byteLength="2" />
+      <Enum name="Flags" enumName="Race.Flag" byteLength="4" />
     </Fields>
   </Object>
   <Object name="RaceRelation" objType="Subrecord" recordType="XNAM">
