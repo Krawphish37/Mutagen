@@ -102,12 +102,18 @@ public static class GetterTypeMapping
         return new GetterTypeMapper(MetaInterfaceMapping.Instance);
     });
 
-    static GetterTypeMapping()
+    // No static constructor that calls Warmup.Init: Warmup.Init starts this class while it holds its lock, so a
+    // thread starting this class by itself would hold the class's start and wait for that lock, while the thread
+    // with the lock waits for the class's start. Two threads writing records at once stopped that way for good
+    // (PointLookout.esm after edits, one run in three). The call is made where the mapper is asked for instead.
+    public static IGetterTypeMapper Instance
     {
-        Mutagen.Bethesda.Plugins.Warmup.Init();
+        get
+        {
+            Mutagen.Bethesda.Plugins.Warmup.Init();
+            return _mapper.Value;
+        }
     }
-
-    public static IGetterTypeMapper Instance => _mapper.Value;
 
     internal static IGetterTypeMapper Warmup()
     {
