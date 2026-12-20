@@ -6,7 +6,7 @@
       <Enum name="Flags" enumName="Condition.Flag" binary="NoGeneration" />
       <CustomLogic name="InitialParser" byteLength="1" />
       <ByteArray name="Fluff" byteLength="3" nullable="False" />
-      <Float name="ComparisonValue" binary="Custom" />
+      <Float name="ComparisonValue" binary="Custom" byteLength="4" />
       <FormLink name="ComparisonGlobal" refName="Global" binary="NoGeneration" />
       <Enum name="Function" enumName="Function" byteLength="4" />
       <Int32 name="FirstParameter" binary="Custom" byteLength="4" />

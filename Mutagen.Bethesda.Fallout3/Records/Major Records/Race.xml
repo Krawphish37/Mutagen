@@ -41,7 +41,7 @@
         <FormLink refName="Hair" />
       </List>
       <List name="Eyes" recordType="ENAM">
-        <FormLink refName="Eye" />
+        <FormLink refName="Eyes" />
       </List>
       <Gendered name="FaceGenData" maleMarker="MNAM" femaleMarker="FNAM">
         <Fields>
