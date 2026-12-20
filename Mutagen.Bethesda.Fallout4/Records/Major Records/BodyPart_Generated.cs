@@ -3804,22 +3804,22 @@ namespace Mutagen.Bethesda.Fallout4
                 PercentBinaryTranslation.Write(
                     writer: writer,
                     item: item.HealthPercent,
-                    integerType: FloatIntegerType.Byte);
+                    integerType: FloatIntegerType.ByteHundred);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.ActorValue);
                 PercentBinaryTranslation.Write(
                     writer: writer,
                     item: item.ToHitChance,
-                    integerType: FloatIntegerType.Byte);
+                    integerType: FloatIntegerType.ByteHundred);
                 PercentBinaryTranslation.Write(
                     writer: writer,
                     item: item.ExplosionChance,
-                    integerType: FloatIntegerType.Byte);
+                    integerType: FloatIntegerType.ByteHundred);
                 PercentBinaryTranslation.Write(
                     writer: writer,
                     item: item.NonLethalDismembermentChance,
-                    integerType: FloatIntegerType.Byte);
+                    integerType: FloatIntegerType.ByteHundred);
                 writer.Write(item.SeverableDebrisCount);
                 writer.Write(item.ExplodableDebrisCount);
                 writer.Write(item.SeverableDecalCount);
@@ -4018,21 +4018,21 @@ namespace Mutagen.Bethesda.Fallout4
                     if (dataFrame.Remaining < 1) return null;
                     item.HealthPercent = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                        integerType: FloatIntegerType.ByteHundred);
                     if (dataFrame.Remaining < 4) return null;
                     item.ActorValue.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (dataFrame.Remaining < 1) return null;
                     item.ToHitChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                        integerType: FloatIntegerType.ByteHundred);
                     if (dataFrame.Remaining < 1) return null;
                     item.ExplosionChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                        integerType: FloatIntegerType.ByteHundred);
                     if (dataFrame.Remaining < 1) return null;
                     item.NonLethalDismembermentChance = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                        integerType: FloatIntegerType.ByteHundred);
                     if (dataFrame.Remaining < 1) return null;
                     item.SeverableDebrisCount = dataFrame.ReadUInt8();
                     if (dataFrame.Remaining < 1) return null;
@@ -4324,7 +4324,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region HealthPercent
         private int _HealthPercentLocation => _BPNDLocation!.Value.Min + 0x42;
         private bool _HealthPercent_IsSet => _BPNDLocation.HasValue;
-        public Percent HealthPercent => _HealthPercent_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_HealthPercentLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Percent HealthPercent => _HealthPercent_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_HealthPercentLocation, 1), FloatIntegerType.ByteHundred) : default(Percent);
         #endregion
         #region ActorValue
         private int _ActorValueLocation => _BPNDLocation!.Value.Min + 0x43;
@@ -4334,17 +4334,17 @@ namespace Mutagen.Bethesda.Fallout4
         #region ToHitChance
         private int _ToHitChanceLocation => _BPNDLocation!.Value.Min + 0x47;
         private bool _ToHitChance_IsSet => _BPNDLocation.HasValue;
-        public Percent ToHitChance => _ToHitChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ToHitChanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Percent ToHitChance => _ToHitChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ToHitChanceLocation, 1), FloatIntegerType.ByteHundred) : default(Percent);
         #endregion
         #region ExplosionChance
         private int _ExplosionChanceLocation => _BPNDLocation!.Value.Min + 0x48;
         private bool _ExplosionChance_IsSet => _BPNDLocation.HasValue;
-        public Percent ExplosionChance => _ExplosionChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ExplosionChanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Percent ExplosionChance => _ExplosionChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ExplosionChanceLocation, 1), FloatIntegerType.ByteHundred) : default(Percent);
         #endregion
         #region NonLethalDismembermentChance
         private int _NonLethalDismembermentChanceLocation => _BPNDLocation!.Value.Min + 0x49;
         private bool _NonLethalDismembermentChance_IsSet => _BPNDLocation.HasValue;
-        public Percent NonLethalDismembermentChance => _NonLethalDismembermentChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_NonLethalDismembermentChanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Percent NonLethalDismembermentChance => _NonLethalDismembermentChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_NonLethalDismembermentChanceLocation, 1), FloatIntegerType.ByteHundred) : default(Percent);
         #endregion
         #region SeverableDebrisCount
         private int _SeverableDebrisCountLocation => _BPNDLocation!.Value.Min + 0x4A;

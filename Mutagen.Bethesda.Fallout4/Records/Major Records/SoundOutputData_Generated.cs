@@ -1078,7 +1078,7 @@ namespace Mutagen.Bethesda.Fallout4
             PercentBinaryTranslation.Write(
                 writer: writer,
                 item: item.ReverbSendPercent,
-                integerType: FloatIntegerType.Byte);
+                integerType: FloatIntegerType.ByteHundred);
         }
 
         public void Write(
@@ -1125,7 +1125,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.Unknown = frame.ReadUInt16();
             item.ReverbSendPercent = PercentBinaryTranslation.Parse(
                 reader: frame,
-                integerType: FloatIntegerType.Byte);
+                integerType: FloatIntegerType.ByteHundred);
         }
 
     }
@@ -1193,7 +1193,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public SoundOutputModel.Flag Flags => (SoundOutputModel.Flag)_structData.Span.Slice(0x0, 0x1)[0];
         public UInt16 Unknown => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x1, 0x2));
-        public Percent ReverbSendPercent => PercentBinaryTranslation.GetPercent(_structData.Slice(0x3, 0x1), FloatIntegerType.Byte);
+        public Percent ReverbSendPercent => PercentBinaryTranslation.GetPercent(_structData.Slice(0x3, 0x1), FloatIntegerType.ByteHundred);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

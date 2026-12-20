@@ -3,7 +3,7 @@
   <Object name="FilterKeywordChance" objType="Subrecord">
     <Fields>
       <FormLink name="FilterKeyword" refName="Keyword" />
-      <Percent name="Chance" integerType="UInt" />
+      <UInt32 name="Chance" />
     </Fields>
   </Object>
 </Loqui>

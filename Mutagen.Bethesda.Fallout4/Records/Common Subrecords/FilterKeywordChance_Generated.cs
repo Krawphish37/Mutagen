@@ -63,7 +63,7 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkGetter<IKeywordGetter> IFilterKeywordChanceGetter.FilterKeyword => this.FilterKeyword;
         #endregion
         #region Chance
-        public Percent Chance { get; set; } = default(Percent);
+        public UInt32 Chance { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -462,7 +462,7 @@ namespace Mutagen.Bethesda.Fallout4
         ILoquiObjectSetter<IFilterKeywordChance>
     {
         new IFormLink<IKeywordGetter> FilterKeyword { get; set; }
-        new Percent Chance { get; set; }
+        new UInt32 Chance { get; set; }
     }
 
     public partial interface IFilterKeywordChanceGetter :
@@ -479,7 +479,7 @@ namespace Mutagen.Bethesda.Fallout4
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => FilterKeywordChance_Registration.Instance;
         IFormLinkGetter<IKeywordGetter> FilterKeyword { get; }
-        Percent Chance { get; }
+        UInt32 Chance { get; }
 
     }
 
@@ -730,7 +730,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ClearPartial();
             item.FilterKeyword.Clear();
-            item.Chance = default(Percent);
+            item.Chance = default(UInt32);
         }
         
         #region Mutagen
@@ -782,7 +782,7 @@ namespace Mutagen.Bethesda.Fallout4
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.FilterKeyword = item.FilterKeyword.Equals(rhs.FilterKeyword);
-            ret.Chance = item.Chance.Equals(rhs.Chance);
+            ret.Chance = item.Chance == rhs.Chance;
         }
         
         public string Print(
@@ -850,7 +850,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)FilterKeywordChance_FieldIndex.Chance) ?? true))
             {
-                if (!lhs.Chance.Equals(rhs.Chance)) return false;
+                if (lhs.Chance != rhs.Chance) return false;
             }
             return true;
         }
@@ -1026,10 +1026,7 @@ namespace Mutagen.Bethesda.Fallout4
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.FilterKeyword);
-            PercentBinaryTranslation.Write(
-                writer: writer,
-                item: item.Chance,
-                integerType: FloatIntegerType.UInt);
+            writer.Write(item.Chance);
         }
 
         public void Write(
@@ -1064,9 +1061,7 @@ namespace Mutagen.Bethesda.Fallout4
             MutagenFrame frame)
         {
             item.FilterKeyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-            item.Chance = PercentBinaryTranslation.Parse(
-                reader: frame,
-                integerType: FloatIntegerType.UInt);
+            item.Chance = frame.ReadUInt32();
         }
 
     }
@@ -1134,7 +1129,7 @@ namespace Mutagen.Bethesda.Fallout4
         }
 
         public IFormLinkGetter<IKeywordGetter> FilterKeyword => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public Percent Chance => PercentBinaryTranslation.GetPercent(_structData.Slice(0x4, 0x4), FloatIntegerType.UInt);
+        public UInt32 Chance => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

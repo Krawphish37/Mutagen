@@ -1933,11 +1933,11 @@ namespace Mutagen.Bethesda.Fallout4
                 PercentBinaryTranslation.Write(
                     writer: writer,
                     item: item.DiffusionPercent,
-                    integerType: FloatIntegerType.Byte);
+                    integerType: FloatIntegerType.ByteHundred);
                 PercentBinaryTranslation.Write(
                     writer: writer,
                     item: item.DensityPercent,
-                    integerType: FloatIntegerType.Byte);
+                    integerType: FloatIntegerType.ByteHundred);
                 writer.Write(item.Unknown);
             }
             EnumBinaryTranslation<ReverbClass, MutagenFrame, MutagenWriter>.Instance.Write(
@@ -2042,11 +2042,11 @@ namespace Mutagen.Bethesda.Fallout4
                     if (dataFrame.Remaining < 1) return null;
                     item.DiffusionPercent = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                        integerType: FloatIntegerType.ByteHundred);
                     if (dataFrame.Remaining < 1) return null;
                     item.DensityPercent = PercentBinaryTranslation.Parse(
                         reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                        integerType: FloatIntegerType.ByteHundred);
                     if (dataFrame.Remaining < 1) return null;
                     item.Unknown = dataFrame.ReadUInt8();
                     return (int)ReverbParameters_FieldIndex.Unknown;
@@ -2166,12 +2166,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region DiffusionPercent
         private int _DiffusionPercentLocation => _DATALocation!.Value.Min + 0xB;
         private bool _DiffusionPercent_IsSet => _DATALocation.HasValue;
-        public Percent DiffusionPercent => _DiffusionPercent_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_DiffusionPercentLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Percent DiffusionPercent => _DiffusionPercent_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_DiffusionPercentLocation, 1), FloatIntegerType.ByteHundred) : default(Percent);
         #endregion
         #region DensityPercent
         private int _DensityPercentLocation => _DATALocation!.Value.Min + 0xC;
         private bool _DensityPercent_IsSet => _DATALocation.HasValue;
-        public Percent DensityPercent => _DensityPercent_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_DensityPercentLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Percent DensityPercent => _DensityPercent_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_DensityPercentLocation, 1), FloatIntegerType.ByteHundred) : default(Percent);
         #endregion
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min + 0xD;
