@@ -41,8 +41,8 @@ public partial class Condition
     }
 
     /// <summary>True where the condition names a reference: RunOnType says Reference (IsFacingUp and IsLeftUp hold an
-    /// animation group in its place). Elsewhere the files hold leftovers there: Fallout3.esm has over 1,300 whose number
-    /// happens to be some other record's.</summary>
+    /// animation group in its place). Elsewhere those 4 bytes are ReferenceUnknown: Fallout3.esm has over 1,300 whose
+    /// number is also some other record's FormID, so they are not read as a link.</summary>
     public static bool ReferenceIsUsed(Condition.FunctionEnum f, Condition.RunOn runOn) =>
         runOn == RunOn.Reference && ((int)f & 0xFFFF) is not (106 or 285);
 }
