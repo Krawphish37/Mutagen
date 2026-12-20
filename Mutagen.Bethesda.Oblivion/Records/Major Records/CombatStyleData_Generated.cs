@@ -3461,7 +3461,7 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= CombatStyleData.VersioningBreaks.Break0;
+                item.Versioning |= CombatStyleData.VersioningBreaks.Break0 | CombatStyleData.VersioningBreaks.Break1 | CombatStyleData.VersioningBreaks.Break2 | CombatStyleData.VersioningBreaks.Break3 | CombatStyleData.VersioningBreaks.Break4;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RangeMultOptimal");
@@ -3472,7 +3472,7 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= CombatStyleData.VersioningBreaks.Break1;
+                item.Versioning |= CombatStyleData.VersioningBreaks.Break1 | CombatStyleData.VersioningBreaks.Break2 | CombatStyleData.VersioningBreaks.Break3 | CombatStyleData.VersioningBreaks.Break4;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SwitchDistanceMelee");
@@ -3486,7 +3486,7 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= CombatStyleData.VersioningBreaks.Break2;
+                item.Versioning |= CombatStyleData.VersioningBreaks.Break2 | CombatStyleData.VersioningBreaks.Break3 | CombatStyleData.VersioningBreaks.Break4;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RangedStandoffDistance");
@@ -3497,7 +3497,7 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= CombatStyleData.VersioningBreaks.Break3;
+                item.Versioning |= CombatStyleData.VersioningBreaks.Break3 | CombatStyleData.VersioningBreaks.Break4;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RushingAttackPercentChance");

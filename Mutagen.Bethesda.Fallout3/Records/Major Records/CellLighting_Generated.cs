@@ -1590,7 +1590,7 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= CellLighting.VersioningBreaks.Break0;
+                item.Versioning |= CellLighting.VersioningBreaks.Break0 | CellLighting.VersioningBreaks.Break1 | CellLighting.VersioningBreaks.Break2;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DirectionalFade");
@@ -1598,7 +1598,7 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= CellLighting.VersioningBreaks.Break1;
+                item.Versioning |= CellLighting.VersioningBreaks.Break1 | CellLighting.VersioningBreaks.Break2;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FogClipDistance");

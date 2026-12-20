@@ -5471,7 +5471,7 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= EffectShaderData.VersioningBreaks.Break0;
+                item.Versioning |= EffectShaderData.VersioningBreaks.Break0 | EffectShaderData.VersioningBreaks.Break1 | EffectShaderData.VersioningBreaks.Break2 | EffectShaderData.VersioningBreaks.Break3 | EffectShaderData.VersioningBreaks.Break4;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParticleShaderInitialSpeedAlongNormalVariance");
@@ -5491,7 +5491,7 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= EffectShaderData.VersioningBreaks.Break1;
+                item.Versioning |= EffectShaderData.VersioningBreaks.Break1 | EffectShaderData.VersioningBreaks.Break2 | EffectShaderData.VersioningBreaks.Break3 | EffectShaderData.VersioningBreaks.Break4;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AddonModels");
@@ -5499,7 +5499,7 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= EffectShaderData.VersioningBreaks.Break2;
+                item.Versioning |= EffectShaderData.VersioningBreaks.Break2 | EffectShaderData.VersioningBreaks.Break3 | EffectShaderData.VersioningBreaks.Break4;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HolesStartTime");
@@ -5531,7 +5531,7 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= EffectShaderData.VersioningBreaks.Break3;
+                item.Versioning |= EffectShaderData.VersioningBreaks.Break3 | EffectShaderData.VersioningBreaks.Break4;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AddonModelsFadeInTime");

@@ -1248,7 +1248,7 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= QuestData.VersioningBreaks.Break0;
+                item.Versioning |= QuestData.VersioningBreaks.Break0 | QuestData.VersioningBreaks.Break1;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");

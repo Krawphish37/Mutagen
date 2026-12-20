@@ -1472,7 +1472,7 @@ namespace Mutagen.Bethesda.Skyrim
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= CombatStyleFlight.VersioningBreaks.Break0;
+                item.Versioning |= CombatStyleFlight.VersioningBreaks.Break0 | CombatStyleFlight.VersioningBreaks.Break1 | CombatStyleFlight.VersioningBreaks.Break2 | CombatStyleFlight.VersioningBreaks.Break3;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DiveBombChance");
@@ -1483,7 +1483,7 @@ namespace Mutagen.Bethesda.Skyrim
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= CombatStyleFlight.VersioningBreaks.Break1;
+                item.Versioning |= CombatStyleFlight.VersioningBreaks.Break1 | CombatStyleFlight.VersioningBreaks.Break2 | CombatStyleFlight.VersioningBreaks.Break3;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HoverTime");
@@ -1494,7 +1494,7 @@ namespace Mutagen.Bethesda.Skyrim
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= CombatStyleFlight.VersioningBreaks.Break2;
+                item.Versioning |= CombatStyleFlight.VersioningBreaks.Break2 | CombatStyleFlight.VersioningBreaks.Break3;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PerchAttackChance");

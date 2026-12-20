@@ -1570,7 +1570,7 @@ namespace Mutagen.Bethesda.Skyrim
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= CrimeValues.VersioningBreaks.Break0;
+                item.Versioning |= CrimeValues.VersioningBreaks.Break0 | CrimeValues.VersioningBreaks.Break1;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StealMult");

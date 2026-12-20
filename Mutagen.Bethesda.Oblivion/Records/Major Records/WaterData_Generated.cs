@@ -2546,7 +2546,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             if (frame.Complete)
             {
-                item.Versioning |= WaterData.VersioningBreaks.Break0;
+                item.Versioning |= WaterData.VersioningBreaks.Break0 | WaterData.VersioningBreaks.Break1 | WaterData.VersioningBreaks.Break2 | WaterData.VersioningBreaks.Break3;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WindVelocity");
@@ -2586,7 +2586,7 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= WaterData.VersioningBreaks.Break1;
+                item.Versioning |= WaterData.VersioningBreaks.Break1 | WaterData.VersioningBreaks.Break2 | WaterData.VersioningBreaks.Break3;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FogDistanceFarPlane");
@@ -2614,7 +2614,7 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= WaterData.VersioningBreaks.Break2;
+                item.Versioning |= WaterData.VersioningBreaks.Break2 | WaterData.VersioningBreaks.Break3;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RainSimulatorForce");

@@ -1499,7 +1499,7 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= DialogResponseData.VersioningBreaks.Break0;
+                item.Versioning |= DialogResponseData.VersioningBreaks.Break0 | DialogResponseData.VersioningBreaks.Break1;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ResponseSound");

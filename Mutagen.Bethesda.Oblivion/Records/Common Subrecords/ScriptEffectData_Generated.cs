@@ -1331,7 +1331,7 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= ScriptEffectData.VersioningBreaks.Break0;
+                item.Versioning |= ScriptEffectData.VersioningBreaks.Break0 | ScriptEffectData.VersioningBreaks.Break1;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MagicSchool");

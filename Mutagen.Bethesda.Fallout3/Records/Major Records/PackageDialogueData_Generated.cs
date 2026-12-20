@@ -1379,7 +1379,7 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= PackageDialogueData.VersioningBreaks.Break0;
+                item.Versioning |= PackageDialogueData.VersioningBreaks.Break0 | PackageDialogueData.VersioningBreaks.Break1 | PackageDialogueData.VersioningBreaks.Break2;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
@@ -1387,7 +1387,7 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= PackageDialogueData.VersioningBreaks.Break1;
+                item.Versioning |= PackageDialogueData.VersioningBreaks.Break1 | PackageDialogueData.VersioningBreaks.Break2;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DialogueType");

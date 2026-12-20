@@ -1363,7 +1363,7 @@ namespace Mutagen.Bethesda.Fallout4
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
-                item.Versioning |= PlacedObjectLighting.VersioningBreaks.Break0;
+                item.Versioning |= PlacedObjectLighting.VersioningBreaks.Break0 | PlacedObjectLighting.VersioningBreaks.Break1;
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NearClip");
