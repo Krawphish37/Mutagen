@@ -413,7 +413,10 @@ public sealed record GameEnvironmentBuilder<TMod, TModGetter>
                                 new IniPathLookup(
                                     gameDirectoryLookup,
                                     GameLocatorLookupCache.Instance))),
-                        new ArchiveNameFromModKeyProvider(Release))),
+                        new ArchiveNameFromModKeyProvider(Release),
+                        fs,
+                        Release,
+                        dataDirectory)),
                 Release));
 
         return new GameEnvironmentState<TMod, TModGetter>(
@@ -806,7 +809,10 @@ public sealed record GameEnvironmentBuilder
                                 new IniPathLookup(
                                     gameDirectoryLookup,
                                     GameLocatorLookupCache.Instance))),
-                        new ArchiveNameFromModKeyProvider(Release))),
+                        new ArchiveNameFromModKeyProvider(Release),
+                        fs,
+                        Release,
+                        dataDirectory)),
                 Release));
         
         return new GameEnvironmentState(
