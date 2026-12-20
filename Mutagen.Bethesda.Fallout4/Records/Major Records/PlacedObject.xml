@@ -194,9 +194,11 @@
   </Object>
   <Object name="LockData" objType="Subrecord" recordType="XLOC">
     <Fields>
-      <Enum name="Level" enumName="LockLevel" byteLength="4" />
+      <Enum name="Level" enumName="LockLevel" byteLength="1" />
+      <Zero byteLength="3" />
       <FormLink name="Key" refName="Key" />
-      <Enum name="Flags" enumName="LockData.Flag" byteLength="4" />
+      <Enum name="Flags" enumName="LockData.Flag" byteLength="1" />
+      <Zero byteLength="3" />
       <Break />
       <Int32 name="Unused" />
     </Fields>

@@ -1198,14 +1198,16 @@ namespace Mutagen.Bethesda.Fallout4
             EnumBinaryTranslation<LockLevel, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Level,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Key);
             EnumBinaryTranslation<LockData.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flags,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
             if (!item.Versioning.HasFlag(LockData.VersioningBreaks.Break0))
             {
                 writer.Write(item.Unused);
@@ -1252,11 +1254,13 @@ namespace Mutagen.Bethesda.Fallout4
         {
             item.Level = EnumBinaryTranslation<LockLevel, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            frame.SetPosition(frame.Position + 3);
             item.Key.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             item.Flags = EnumBinaryTranslation<LockData.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            frame.SetPosition(frame.Position + 3);
             if (frame.Complete)
             {
                 item.Versioning |= LockData.VersioningBreaks.Break0;
@@ -1330,9 +1334,9 @@ namespace Mutagen.Bethesda.Fallout4
         }
 
         public LockData.VersioningBreaks Versioning { get; private set; }
-        public LockLevel Level => (LockLevel)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
+        public LockLevel Level => (LockLevel)_structData.Span.Slice(0x0, 0x1)[0];
         public IFormLinkGetter<IKeyGetter> Key => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeyGetter>(_package, _structData.Span.Slice(0x4, 0x4));
-        public LockData.Flag Flags => (LockData.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
+        public LockData.Flag Flags => (LockData.Flag)_structData.Span.Slice(0x8, 0x1)[0];
         public Int32 Unused => _structData.Length <= 0xC ? default(Int32) : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

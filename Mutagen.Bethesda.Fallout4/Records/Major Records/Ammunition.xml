@@ -22,7 +22,8 @@
       <Data recordType="DNAM">
         <Fields>
           <FormLink name="Projectile" refName="Projectile" />
-          <Enum name="Flags" enumName="Ammunition.Flag" byteLength="4" />
+          <Enum name="Flags" enumName="Ammunition.Flag" byteLength="1" />
+          <Zero byteLength="3" />
           <Float name="Damage" />
           <UInt32 name="Health" />
         </Fields>
