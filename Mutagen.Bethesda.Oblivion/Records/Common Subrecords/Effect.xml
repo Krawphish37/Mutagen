@@ -2,6 +2,7 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="Effect" objType="Subrecord">
     <Fields>
+      <ByteArray name="EFME" recordType="EFME" unknown="true" />
       <CustomLogic name="EffectInitial" recordType="EFID" />
       <RefDirect name="Data" refName="EffectData" nullable="False" />
       <RefDirect name="ScriptEffect" refName="ScriptEffect" />

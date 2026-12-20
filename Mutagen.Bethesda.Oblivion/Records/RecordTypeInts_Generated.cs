@@ -47,6 +47,7 @@ public partial class RecordTypeInts
     public const int EDID = 0x44494445;
     public const int EFID = 0x44494645;
     public const int EFIT = 0x54494645;
+    public const int EFME = 0x454D4645;
     public const int EFSH = 0x48534645;
     public const int ENAM = 0x4D414E45;
     public const int ENCH = 0x48434E45;
@@ -137,6 +138,7 @@ public partial class RecordTypeInts
     public const int QSDT = 0x54445351;
     public const int QSTA = 0x41545351;
     public const int QSTI = 0x49545351;
+    public const int QSTR = 0x52545351;
     public const int QUST = 0x54535551;
     public const int RACE = 0x45434152;
     public const int RCLR = 0x524C4352;

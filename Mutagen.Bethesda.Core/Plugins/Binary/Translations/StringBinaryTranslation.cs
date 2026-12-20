@@ -265,6 +265,43 @@ public sealed class StringBinaryTranslation
         }
     }
 
+    /// <summary>Writes a text in its own subrecord; when it is longer than a subrecord's length can say (64 KB), the
+    /// overflow subrecord (XXXX) goes in front with the real length, as the game's files have it.</summary>
+    public void Write(
+        MutagenWriter writer,
+        string item,
+        RecordType header,
+        StringBinaryType binaryType,
+        RecordType overflowRecord)
+    {
+        try
+        {
+            using (HeaderExport.Subrecord(writer, header, overflowRecord, out var writerToUse))
+            {
+                writerToUse.Write(
+                    item,
+                    encoding: writer.MetaData.Encodings.NonTranslated,
+                    binaryType: binaryType);
+            }
+        }
+        catch (Exception ex)
+        {
+            SubrecordException.EnrichAndThrow(ex, header);
+            throw;
+        }
+    }
+
+    public void WriteNullable(
+        MutagenWriter writer,
+        string? item,
+        RecordType header,
+        StringBinaryType binaryType,
+        RecordType overflowRecord)
+    {
+        if (item == null) return;
+        Write(writer, item, header, binaryType, overflowRecord);
+    }
+
     public void WriteNullable(
         MutagenWriter writer,
         string? item,

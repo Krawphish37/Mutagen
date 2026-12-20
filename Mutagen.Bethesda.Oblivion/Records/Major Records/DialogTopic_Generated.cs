@@ -70,6 +70,20 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #endregion
+        #region QSTR
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<IFormLinkGetter<IQuestGetter>> _QSTR = new ExtendedList<IFormLinkGetter<IQuestGetter>>();
+        public ExtendedList<IFormLinkGetter<IQuestGetter>> QSTR
+        {
+            get => this._QSTR;
+            init => this._QSTR = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IFormLinkGetter<IQuestGetter>> IDialogTopicGetter.QSTR => _QSTR;
+        #endregion
+
+        #endregion
         #region Name
         /// <summary>
         /// Aspects: INamed, INamedRequired
@@ -136,6 +150,7 @@ namespace Mutagen.Bethesda.Oblivion
             : base(initialValue)
             {
                 this.Quests = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.QSTR = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Name = initialValue;
                 this.DialogType = initialValue;
                 this.Timestamp = initialValue;
@@ -149,6 +164,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem OblivionMajorRecordFlags,
                 TItem Quests,
+                TItem QSTR,
                 TItem Name,
                 TItem DialogType,
                 TItem Timestamp,
@@ -161,6 +177,7 @@ namespace Mutagen.Bethesda.Oblivion
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Quests = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Quests, []);
+                this.QSTR = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(QSTR, []);
                 this.Name = Name;
                 this.DialogType = DialogType;
                 this.Timestamp = Timestamp;
@@ -177,6 +194,7 @@ namespace Mutagen.Bethesda.Oblivion
 
             #region Members
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Quests;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? QSTR;
             public TItem Name;
             public TItem DialogType;
             public TItem Timestamp;
@@ -195,6 +213,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Quests, rhs.Quests)) return false;
+                if (!object.Equals(this.QSTR, rhs.QSTR)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.DialogType, rhs.DialogType)) return false;
                 if (!object.Equals(this.Timestamp, rhs.Timestamp)) return false;
@@ -205,6 +224,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 var hash = new HashCode();
                 hash.Add(this.Quests);
+                hash.Add(this.QSTR);
                 hash.Add(this.Name);
                 hash.Add(this.DialogType);
                 hash.Add(this.Timestamp);
@@ -225,6 +245,17 @@ namespace Mutagen.Bethesda.Oblivion
                     if (this.Quests.Specific != null)
                     {
                         foreach (var item in this.Quests.Specific)
+                        {
+                            if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
+                if (this.QSTR != null)
+                {
+                    if (!eval(this.QSTR.Overall)) return false;
+                    if (this.QSTR.Specific != null)
+                    {
+                        foreach (var item in this.QSTR.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -259,6 +290,17 @@ namespace Mutagen.Bethesda.Oblivion
                     if (this.Quests.Specific != null)
                     {
                         foreach (var item in this.Quests.Specific)
+                        {
+                            if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
+                if (this.QSTR != null)
+                {
+                    if (eval(this.QSTR.Overall)) return true;
+                    if (this.QSTR.Specific != null)
+                    {
+                        foreach (var item in this.QSTR.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -302,6 +344,20 @@ namespace Mutagen.Bethesda.Oblivion
                         var l = new List<(int Index, R Item)>();
                         obj.Quests.Specific = l;
                         foreach (var item in Quests.Specific)
+                        {
+                            R mask = eval(item.Value);
+                            l.Add((item.Index, mask));
+                        }
+                    }
+                }
+                if (QSTR != null)
+                {
+                    obj.QSTR = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.QSTR.Overall), []);
+                    if (QSTR.Specific != null)
+                    {
+                        var l = new List<(int Index, R Item)>();
+                        obj.QSTR.Specific = l;
+                        foreach (var item in QSTR.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
@@ -365,6 +421,27 @@ namespace Mutagen.Bethesda.Oblivion
                             }
                         }
                     }
+                    if ((printMask?.QSTR?.Overall ?? true)
+                        && QSTR is {} QSTRItem)
+                    {
+                        sb.AppendLine("QSTR =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(QSTRItem.Overall);
+                            if (QSTRItem.Specific != null)
+                            {
+                                foreach (var subItem in QSTRItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        {
+                                            sb.AppendItem(subItem);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if (printMask?.Name ?? true)
                     {
                         sb.AppendItem(Name, "Name");
@@ -408,6 +485,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             #region Members
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Quests;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? QSTR;
             public Exception? Name;
             public Exception? DialogType;
             public Exception? Timestamp;
@@ -422,6 +500,8 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     case DialogTopic_FieldIndex.Quests:
                         return Quests;
+                    case DialogTopic_FieldIndex.QSTR:
+                        return QSTR;
                     case DialogTopic_FieldIndex.Name:
                         return Name;
                     case DialogTopic_FieldIndex.DialogType:
@@ -442,6 +522,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     case DialogTopic_FieldIndex.Quests:
                         this.Quests = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                        break;
+                    case DialogTopic_FieldIndex.QSTR:
+                        this.QSTR = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
                     case DialogTopic_FieldIndex.Name:
                         this.Name = ex;
@@ -469,6 +552,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case DialogTopic_FieldIndex.Quests:
                         this.Quests = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
+                    case DialogTopic_FieldIndex.QSTR:
+                        this.QSTR = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                        break;
                     case DialogTopic_FieldIndex.Name:
                         this.Name = (Exception?)obj;
                         break;
@@ -491,6 +577,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (Overall != null) return true;
                 if (Quests != null) return true;
+                if (QSTR != null) return true;
                 if (Name != null) return true;
                 if (DialogType != null) return true;
                 if (Timestamp != null) return true;
@@ -541,6 +628,26 @@ namespace Mutagen.Bethesda.Oblivion
                         }
                     }
                 }
+                if (QSTR is {} QSTRItem)
+                {
+                    sb.AppendLine("QSTR =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(QSTRItem.Overall);
+                        if (QSTRItem.Specific != null)
+                        {
+                            foreach (var subItem in QSTRItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    {
+                                        sb.AppendItem(subItem);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 {
                     sb.AppendItem(Name, "Name");
                 }
@@ -577,6 +684,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Quests = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Quests?.Overall, rhs.Quests?.Overall), Noggog.ExceptionExt.Combine(this.Quests?.Specific, rhs.Quests?.Specific));
+                ret.QSTR = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.QSTR?.Overall, rhs.QSTR?.Overall), Noggog.ExceptionExt.Combine(this.QSTR?.Specific, rhs.QSTR?.Specific));
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.DialogType = this.DialogType.Combine(rhs.DialogType);
                 ret.Timestamp = this.Timestamp.Combine(rhs.Timestamp);
@@ -604,6 +712,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             #region Members
             public bool Quests;
+            public bool QSTR;
             public bool Name;
             public bool DialogType;
             public bool Timestamp;
@@ -617,6 +726,7 @@ namespace Mutagen.Bethesda.Oblivion
                 : base(defaultOn, onOverall)
             {
                 this.Quests = defaultOn;
+                this.QSTR = defaultOn;
                 this.Name = defaultOn;
                 this.DialogType = defaultOn;
                 this.Timestamp = defaultOn;
@@ -628,6 +738,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 base.GetCrystal(ret);
                 ret.Add((Quests, null));
+                ret.Add((QSTR, null));
                 ret.Add((Name, null));
                 ret.Add((DialogType, null));
                 ret.Add((Timestamp, null));
@@ -810,6 +921,7 @@ namespace Mutagen.Bethesda.Oblivion
         IOblivionMajorRecordInternal
     {
         new ExtendedList<IFormLinkGetter<IQuestGetter>> Quests { get; }
+        new ExtendedList<IFormLinkGetter<IQuestGetter>> QSTR { get; }
         /// <summary>
         /// Aspects: INamed, INamedRequired
         /// </summary>
@@ -839,6 +951,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         static new ILoquiRegistration StaticRegistration => DialogTopic_Registration.Instance;
         IReadOnlyList<IFormLinkGetter<IQuestGetter>> Quests { get; }
+        IReadOnlyList<IFormLinkGetter<IQuestGetter>> QSTR { get; }
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter
@@ -1249,10 +1362,11 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         OblivionMajorRecordFlags = 4,
         Quests = 5,
-        Name = 6,
-        DialogType = 7,
-        Timestamp = 8,
-        Items = 9,
+        QSTR = 6,
+        Name = 7,
+        DialogType = 8,
+        Timestamp = 9,
+        Items = 10,
     }
     #endregion
 
@@ -1263,9 +1377,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 5;
+        public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 10;
+        public const ushort FieldCount = 11;
 
         public static readonly Type MaskType = typeof(DialogTopic.Mask<>);
 
@@ -1299,6 +1413,7 @@ namespace Mutagen.Bethesda.Oblivion
             var all = RecordCollection.Factory(
                 RecordTypes.DIAL,
                 RecordTypes.QSTI,
+                RecordTypes.QSTR,
                 RecordTypes.FULL,
                 RecordTypes.DATA,
                 RecordTypes.INFO,
@@ -1359,6 +1474,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ClearPartial();
             item.Quests.Clear();
+            item.QSTR.Clear();
             item.Name = default;
             item.DialogType = default;
             item.Timestamp = default(Int32);
@@ -1381,6 +1497,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             base.RemapLinks(obj, mapping);
             obj.Quests.RemapLinks(mapping);
+            obj.QSTR.RemapLinks(mapping);
             obj.Items.RemapLinks(mapping);
         }
         
@@ -1544,6 +1661,10 @@ namespace Mutagen.Bethesda.Oblivion
                 rhs.Quests,
                 (l, r) => object.Equals(l, r),
                 include);
+            ret.QSTR = item.QSTR.CollectionEqualsHelper(
+                rhs.QSTR,
+                (l, r) => object.Equals(l, r),
+                include);
             ret.Name = string.Equals(item.Name, rhs.Name);
             ret.DialogType = item.DialogType == rhs.DialogType;
             ret.Timestamp = item.Timestamp == rhs.Timestamp;
@@ -1606,6 +1727,20 @@ namespace Mutagen.Bethesda.Oblivion
                 using (sb.Brace())
                 {
                     foreach (var subItem in item.Quests)
+                    {
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(subItem.FormKey);
+                        }
+                    }
+                }
+            }
+            if (printMask?.QSTR?.Overall ?? true)
+            {
+                sb.AppendLine("QSTR =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.QSTR)
                     {
                         using (sb.Brace())
                         {
@@ -1692,6 +1827,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!lhs.Quests.SequenceEqual(rhs.Quests, (l, r) => object.Equals(l, r))) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.QSTR) ?? true))
+            {
+                if (!lhs.QSTR.SequenceEqual(rhs.QSTR, (l, r) => object.Equals(l, r))) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Name) ?? true))
             {
                 if (!string.Equals(lhs.Name, rhs.Name)) return false;
@@ -1737,6 +1876,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             var hash = new HashCode();
             hash.Add(item.Quests);
+            hash.Add(item.QSTR);
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
@@ -1777,6 +1917,10 @@ namespace Mutagen.Bethesda.Oblivion
                 yield return item;
             }
             foreach (var item in obj.Quests)
+            {
+                yield return FormLinkInformation.Factory(item);
+            }
+            foreach (var item in obj.QSTR)
             {
                 yield return FormLinkInformation.Factory(item);
             }
@@ -2140,6 +2284,25 @@ namespace Mutagen.Bethesda.Oblivion
                     errorMask?.PopIndex();
                 }
             }
+            if ((copyMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.QSTR) ?? true))
+            {
+                errorMask?.PushIndex((int)DialogTopic_FieldIndex.QSTR);
+                try
+                {
+                    item.QSTR.SetTo(
+                        rhs.QSTR
+                            .Select(b => (IFormLinkGetter<IQuestGetter>)new FormLink<IQuestGetter>(b.FormKey)));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
             if ((copyMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name;
@@ -2374,15 +2537,18 @@ namespace Mutagen.Bethesda.Oblivion
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
+            DialogTopicBinaryWriteTranslation.WriteBinaryQuests(
+                writer: writer,
+                item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IQuestGetter>>.Instance.Write(
                 writer: writer,
-                items: item.Quests,
+                items: item.QSTR,
                 transl: (MutagenWriter subWriter, IFormLinkGetter<IQuestGetter> subItem, TypedWriteParams conv) =>
                 {
                     FormLinkBinaryTranslation.Instance.Write(
                         writer: subWriter,
                         item: subItem,
-                        header: translationParams.ConvertToCustom(RecordTypes.QSTI));
+                        header: translationParams.ConvertToCustom(RecordTypes.QSTR));
                 });
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -2394,6 +2560,19 @@ namespace Mutagen.Bethesda.Oblivion
                 item.DialogType,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.DATA));
+        }
+
+        public static partial void WriteBinaryQuestsCustom(
+            MutagenWriter writer,
+            IDialogTopicGetter item);
+
+        public static void WriteBinaryQuests(
+            MutagenWriter writer,
+            IDialogTopicGetter item)
+        {
+            WriteBinaryQuestsCustom(
+                writer: writer,
+                item: item);
         }
 
         public static partial void CustomBinaryEndExport(
@@ -2487,12 +2666,20 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.QSTI:
                 {
-                    item.Quests.SetTo(
+                    DialogTopicBinaryCreateTranslation.FillBinaryQuestsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
+                    return (int)DialogTopic_FieldIndex.Quests;
+                }
+                case RecordTypeInts.QSTR:
+                {
+                    item.QSTR.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IQuestGetter>>.Instance.Parse(
                             reader: frame,
-                            triggeringRecord: translationParams.ConvertToCustom(RecordTypes.QSTI),
+                            triggeringRecord: translationParams.ConvertToCustom(RecordTypes.QSTR),
                             transl: FormLinkBinaryTranslation.Instance.Parse));
-                    return (int)DialogTopic_FieldIndex.Quests;
+                    return (int)DialogTopic_FieldIndex.QSTR;
                 }
                 case RecordTypeInts.FULL:
                 {
@@ -2522,6 +2709,11 @@ namespace Mutagen.Bethesda.Oblivion
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryQuestsCustom(
+            MutagenFrame frame,
+            IDialogTopicInternal item,
+            PreviousParse lastParsed);
 
         public static partial void CustomBinaryEndImport(
             MutagenFrame frame,
@@ -2587,7 +2779,15 @@ namespace Mutagen.Bethesda.Oblivion
         protected override Type LinkType => typeof(IDialogTopicGetter);
 
 
-        public IReadOnlyList<IFormLinkGetter<IQuestGetter>> Quests { get; private set; } = [];
+        #region Quests
+        partial void QuestsCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset,
+            RecordType type,
+            PreviousParse lastParsed);
+        #endregion
+        public IReadOnlyList<IFormLinkGetter<IQuestGetter>> QSTR { get; private set; } = [];
         #region Name
         private int? _NameLocation;
         public String? Name => _NameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
@@ -2680,17 +2880,27 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.QSTI:
                 {
-                    this.Quests = BinaryOverlayList.FactoryByArray<IFormLinkGetter<IQuestGetter>>(
+                    QuestsCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset,
+                        type: type,
+                        lastParsed: lastParsed);
+                    return (int)DialogTopic_FieldIndex.Quests;
+                }
+                case RecordTypeInts.QSTR:
+                {
+                    this.QSTR = BinaryOverlayList.FactoryByArray<IFormLinkGetter<IQuestGetter>>(
                         mem: stream.RemainingMemory,
                         package: _package,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IQuestGetter>(p, s),
                         locs: ParseRecordLocations(
                             stream: stream,
                             constants: _package.MetaData.Constants.SubConstants,
-                            trigger: RecordTypes.QSTI,
+                            trigger: RecordTypes.QSTR,
                             skipHeader: true,
                             translationParams: translationParams));
-                    return (int)DialogTopic_FieldIndex.Quests;
+                    return (int)DialogTopic_FieldIndex.QSTR;
                 }
                 case RecordTypeInts.FULL:
                 {

@@ -19,7 +19,8 @@
       <Int32 name="Unused" />
       <Enum name="MagicSchool" enumName="MagicSchool" byteLength="4" />
       <Enum name="Resistance" enumName="Resistance" byteLength="4" />
-      <UInt32 name="CounterEffectCount" />
+      <UInt16 name="CounterEffectCount" />
+      <UInt16 name="Unused2" />
       <FormLink name="Light" refName="Light" />
       <Float name="ProjectileSpeed" />
       <FormLink name="EffectShader" refName="EffectShader" />

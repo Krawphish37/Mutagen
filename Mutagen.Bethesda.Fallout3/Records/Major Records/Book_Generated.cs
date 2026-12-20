@@ -1345,6 +1345,7 @@ namespace Mutagen.Bethesda.Fallout3
                 RecordTypes.ICON,
                 RecordTypes.SCRI,
                 RecordTypes.DESC,
+                RecordTypes.XXXX,
                 RecordTypes.DEST,
                 RecordTypes.DSTD,
                 RecordTypes.YNAM,
@@ -2351,7 +2352,8 @@ namespace Mutagen.Bethesda.Fallout3
                 writer: writer,
                 item: item.Description,
                 header: translationParams.ConvertToCustom(RecordTypes.DESC),
-                binaryType: StringBinaryType.NullTerminate);
+                binaryType: StringBinaryType.NullTerminate,
+                overflowRecord: RecordTypes.XXXX);
             if (item.Destructible is {} DestructibleItem)
             {
                 ((DestructibleBinaryWriteTranslation)((IBinaryItem)DestructibleItem).BinaryWriteTranslator).Write(
@@ -2535,6 +2537,11 @@ namespace Mutagen.Bethesda.Fallout3
                     item.Weight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     return (int)Book_FieldIndex.Weight;
                 }
+                case RecordTypeInts.XXXX:
+                {
+                    var overflowHeader = frame.ReadSubrecord();
+                    return ParseResult.OverrideLength(lastParsed, BinaryPrimitives.ReadUInt32LittleEndian(overflowHeader.Content));
+                }
                 default:
                     return Fallout3MajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
                         item: item,
@@ -2616,7 +2623,8 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region Description
         private int? _DescriptionLocation;
-        public String Description => _DescriptionLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        private int? _DescriptionLengthOverride;
+        public String Description => _DescriptionLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(PluginUtilityTranslation.ReadByteArrayWithOverflow(_recordData, _package.MetaData.Constants, _DescriptionLocation, _DescriptionLengthOverride)!.Value, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
         #endregion
         public IDestructibleGetter? Destructible { get; private set; }
         #region PickUpSound
@@ -2763,6 +2771,11 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.DESC:
                 {
                     _DescriptionLocation = (stream.Position - offset);
+                    _DescriptionLengthOverride = lastParsed.LengthOverride;
+                    if (lastParsed.LengthOverride.HasValue)
+                    {
+                        stream.Position += lastParsed.LengthOverride.Value;
+                    }
                     return (int)Book_FieldIndex.Description;
                 }
                 case RecordTypeInts.DEST:
@@ -2788,6 +2801,11 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     _DATALocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
                     return (int)Book_FieldIndex.Weight;
+                }
+                case RecordTypeInts.XXXX:
+                {
+                    var overflowHeader = stream.ReadSubrecord();
+                    return ParseResult.OverrideLength(lastParsed, BinaryPrimitives.ReadUInt32LittleEndian(overflowHeader.Content));
                 }
                 default:
                     return base.FillRecordType(

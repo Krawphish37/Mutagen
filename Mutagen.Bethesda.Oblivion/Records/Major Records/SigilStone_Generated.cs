@@ -1048,6 +1048,7 @@ namespace Mutagen.Bethesda.Oblivion
                 RecordTypes.MODL,
                 RecordTypes.ICON,
                 RecordTypes.SCRI,
+                RecordTypes.EFME,
                 RecordTypes.EFID,
                 RecordTypes.EFIT,
                 RecordTypes.SCIT,
@@ -1964,6 +1965,7 @@ namespace Mutagen.Bethesda.Oblivion
                     item.Script.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     return (int)SigilStone_FieldIndex.Script;
                 }
+                case RecordTypeInts.EFME:
                 case RecordTypeInts.EFID:
                 case RecordTypeInts.EFIT:
                 {
@@ -2153,6 +2155,7 @@ namespace Mutagen.Bethesda.Oblivion
                     _ScriptLocation = (stream.Position - offset);
                     return (int)SigilStone_FieldIndex.Script;
                 }
+                case RecordTypeInts.EFME:
                 case RecordTypeInts.EFID:
                 case RecordTypeInts.EFIT:
                 {

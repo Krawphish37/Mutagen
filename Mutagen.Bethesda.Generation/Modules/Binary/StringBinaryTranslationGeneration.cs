@@ -94,6 +94,11 @@ public class StringBinaryTranslationGeneration : PrimitiveBinaryTranslationGener
             {
                 args.Add($"source: {nameof(StringsSource)}.{stringType.Translated.Value}");
             }
+            else if (data.RecordType.HasValue && data.OverflowRecordType.HasValue)
+            {
+                // A text over 64 KB is written behind its overflow subrecord (XXXX), as a byte array is
+                args.Add($"overflowRecord: {objGen.RecordTypeHeaderName(data.OverflowRecordType.Value)}");
+            }
         }
     }
   
@@ -212,6 +217,17 @@ public class StringBinaryTranslationGeneration : PrimitiveBinaryTranslationGener
     {  
         StringType str = typeGen as StringType;  
         var data = str.GetFieldData();  
+        if (data.HasTrigger && data.RecordType.HasValue && data.OverflowRecordType.HasValue
+            && !str.Translated.HasValue && data.BinaryOverlayFallback == BinaryGenerationType.Normal && dataType == null)
+        {
+            // A text with an overflow subrecord (XXXX): the content's real length comes from the overflow, not from
+            // the subrecord's own header (which says 0)
+            sb.AppendLine($"private int? _{typeGen.Name}Location;");
+            OverflowGenerationHelper.GenerateWrapperOverflowMember(sb, typeGen);
+            var overflowData = $"{nameof(PluginUtilityTranslation)}.{nameof(PluginUtilityTranslation.ReadByteArrayWithOverflow)}({recordDataAccessor}, _package.{nameof(BinaryOverlayFactoryPackage.MetaData)}.{nameof(ParsingMeta.Constants)}, _{typeGen.Name}Location, _{typeGen.Name}LengthOverride)!.Value";
+            sb.AppendLine($"public {typeGen.OverrideStr}{typeGen.TypeName(getter: true)}{typeGen.NullChar} {typeGen.Name} => _{typeGen.Name}Location.HasValue ? {GenerateForTypicalWrapper(objGen, typeGen, overflowData, "_package")} : {typeGen.ValueWhenAbsent()};");
+            return;
+        }
         if (data.HasTrigger)  
         {  
             await base.GenerateWrapperFields(sb, objGen, typeGen, structDataAccessor, recordDataAccessor, currentPosition, passedLengthAccessor, dataType);  
@@ -229,6 +245,22 @@ public class StringBinaryTranslationGeneration : PrimitiveBinaryTranslationGener
   
     }  
   
+    public override async Task GenerateWrapperRecordTypeParse(
+        StructuredStringBuilder sb,
+        ObjectGeneration objGen,
+        TypeGeneration typeGen,
+        Accessor locationAccessor,
+        Accessor packageAccessor,
+        Accessor converterAccessor)
+    {
+        await base.GenerateWrapperRecordTypeParse(sb, objGen, typeGen, locationAccessor, packageAccessor, converterAccessor);
+        var data = typeGen.GetFieldData();
+        if (data.RecordType.HasValue && !((StringType)typeGen).Translated.HasValue)
+        {
+            OverflowGenerationHelper.GenerateWrapperOverflowParse(sb, typeGen, data);
+        }
+    }
+
     public override string GenerateForTypicalWrapper(  
         ObjectGeneration objGen,   
         TypeGeneration typeGen,   
