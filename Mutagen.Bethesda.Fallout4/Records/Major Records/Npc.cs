@@ -95,6 +95,7 @@ public partial class Npc
         MaterialSwaps,
     }
 
+    [Flags]
     public enum TemplateActorType
     {
         Traits = 0x1,
