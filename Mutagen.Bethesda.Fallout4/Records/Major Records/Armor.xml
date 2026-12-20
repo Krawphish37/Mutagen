@@ -50,6 +50,7 @@
           <UInt16 name="ArmorRating" />
           <UInt16 name="BaseAddonIndex" />
           <UInt8 name="StaggerRating" />
+          <Break />
           <ByteArray name="Unused" byteLength="3" nullable="false" />
         </Fields>
       </Data>

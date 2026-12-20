@@ -379,6 +379,9 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #endregion
+        #region FNAMDataTypeState
+        public Armor.FNAMDataType FNAMDataTypeState { get; set; } = default(Armor.FNAMDataType);
+        #endregion
 
         #region To String
 
@@ -433,6 +436,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.TemplateArmor = initialValue;
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(initialValue, []);
+                this.FNAMDataTypeState = initialValue;
             }
 
             public Mask(
@@ -471,7 +475,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Resistances,
                 TItem TemplateArmor,
                 TItem AttachParentSlots,
-                TItem ObjectTemplates)
+                TItem ObjectTemplates,
+                TItem FNAMDataTypeState)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -510,6 +515,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.TemplateArmor = TemplateArmor;
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(ObjectTemplates, []);
+                this.FNAMDataTypeState = FNAMDataTypeState;
             }
 
             #pragma warning disable CS8618
@@ -550,6 +556,7 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem TemplateArmor;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>? ObjectTemplates;
+            public TItem FNAMDataTypeState;
             #endregion
 
             #region Equals
@@ -592,6 +599,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.TemplateArmor, rhs.TemplateArmor)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
                 if (!object.Equals(this.ObjectTemplates, rhs.ObjectTemplates)) return false;
+                if (!object.Equals(this.FNAMDataTypeState, rhs.FNAMDataTypeState)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -626,6 +634,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.TemplateArmor);
                 hash.Add(this.AttachParentSlots);
                 hash.Add(this.ObjectTemplates);
+                hash.Add(this.FNAMDataTypeState);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -736,6 +745,7 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
+                if (!eval(this.FNAMDataTypeState)) return false;
                 return true;
             }
             #endregion
@@ -844,6 +854,7 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
+                if (eval(this.FNAMDataTypeState)) return true;
                 return false;
             }
             #endregion
@@ -959,6 +970,7 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
+                obj.FNAMDataTypeState = eval(this.FNAMDataTypeState);
             }
             #endregion
 
@@ -1173,6 +1185,10 @@ namespace Mutagen.Bethesda.Fallout4
                             }
                         }
                     }
+                    if (printMask?.FNAMDataTypeState ?? true)
+                    {
+                        sb.AppendItem(FNAMDataTypeState, "FNAMDataTypeState");
+                    }
                 }
             }
             #endregion
@@ -1213,6 +1229,7 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? TemplateArmor;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>? ObjectTemplates;
+            public Exception? FNAMDataTypeState;
             #endregion
 
             #region IErrorMask
@@ -1279,6 +1296,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return AttachParentSlots;
                     case Armor_FieldIndex.ObjectTemplates:
                         return ObjectTemplates;
+                    case Armor_FieldIndex.FNAMDataTypeState:
+                        return FNAMDataTypeState;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -1375,6 +1394,9 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case Armor_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(ex, null);
+                        break;
+                    case Armor_FieldIndex.FNAMDataTypeState:
+                        this.FNAMDataTypeState = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -1474,6 +1496,9 @@ namespace Mutagen.Bethesda.Fallout4
                     case Armor_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>)obj;
                         break;
+                    case Armor_FieldIndex.FNAMDataTypeState:
+                        this.FNAMDataTypeState = (Exception?)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -1512,6 +1537,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (TemplateArmor != null) return true;
                 if (AttachParentSlots != null) return true;
                 if (ObjectTemplates != null) return true;
+                if (FNAMDataTypeState != null) return true;
                 return false;
             }
             #endregion
@@ -1697,6 +1723,9 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
+                {
+                    sb.AppendItem(FNAMDataTypeState, "FNAMDataTypeState");
+                }
             }
             #endregion
 
@@ -1734,6 +1763,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.TemplateArmor = this.TemplateArmor.Combine(rhs.TemplateArmor);
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
                 ret.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Overall, rhs.ObjectTemplates?.Overall), Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Specific, rhs.ObjectTemplates?.Specific));
+                ret.FNAMDataTypeState = this.FNAMDataTypeState.Combine(rhs.FNAMDataTypeState);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -1785,6 +1815,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool TemplateArmor;
             public bool AttachParentSlots;
             public ObjectTemplate.TranslationMask? ObjectTemplates;
+            public bool FNAMDataTypeState;
             #endregion
 
             #region Ctors
@@ -1814,6 +1845,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Unused = defaultOn;
                 this.TemplateArmor = defaultOn;
                 this.AttachParentSlots = defaultOn;
+                this.FNAMDataTypeState = defaultOn;
             }
 
             #endregion
@@ -1850,6 +1882,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((TemplateArmor, null));
                 ret.Add((AttachParentSlots, null));
                 ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal()));
+                ret.Add((FNAMDataTypeState, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1917,6 +1950,11 @@ namespace Mutagen.Bethesda.Fallout4
         {
             get => (MajorFlag)this.MajorRecordFlagsRaw;
             set => this.MajorRecordFlagsRaw = (int)value;
+        }
+        [Flags]
+        public enum FNAMDataType
+        {
+            Break0 = 1
         }
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => ArmorCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => ArmorSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
@@ -2071,6 +2109,7 @@ namespace Mutagen.Bethesda.Fallout4
         new IFormLinkNullable<IArmorGetter> TemplateArmor { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
         new ExtendedList<ObjectTemplate<Armor.Property>>? ObjectTemplates { get; set; }
+        new Armor.FNAMDataType FNAMDataTypeState { get; set; }
         #region Mutagen
         new Armor.MajorFlag MajorFlags { get; set; }
         #endregion
@@ -2169,6 +2208,7 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<IArmorGetter> TemplateArmor { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
         IReadOnlyList<IObjectTemplateGetter<Armor.Property>>? ObjectTemplates { get; }
+        Armor.FNAMDataType FNAMDataTypeState { get; }
 
         #region Mutagen
         Armor.MajorFlag MajorFlags { get; }
@@ -2378,6 +2418,7 @@ namespace Mutagen.Bethesda.Fallout4
         TemplateArmor = 33,
         AttachParentSlots = 34,
         ObjectTemplates = 35,
+        FNAMDataTypeState = 36,
     }
     #endregion
 
@@ -2388,9 +2429,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 29;
+        public const ushort AdditionalFieldCount = 30;
 
-        public const ushort FieldCount = 36;
+        public const ushort FieldCount = 37;
 
         public static readonly Type MaskType = typeof(Armor.Mask<>);
 
@@ -2564,6 +2605,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.TemplateArmor.Clear();
             item.AttachParentSlots = null;
             item.ObjectTemplates = null;
+            item.FNAMDataTypeState = default(Armor.FNAMDataType);
             base.Clear(item);
         }
         
@@ -2760,6 +2802,7 @@ namespace Mutagen.Bethesda.Fallout4
                 rhs.ObjectTemplates,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
+            ret.FNAMDataTypeState = item.FNAMDataTypeState == rhs.FNAMDataTypeState;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -2985,6 +3028,10 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
             }
+            if (printMask?.FNAMDataTypeState ?? true)
+            {
+                sb.AppendItem(item.FNAMDataTypeState, "FNAMDataTypeState");
+            }
         }
         
         public static Armor_FieldIndex ConvertFieldIndex(Fallout4MajorRecord_FieldIndex index)
@@ -3167,6 +3214,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.ObjectTemplates.SequenceEqualNullable(rhs.ObjectTemplates, (l, r) => ((ObjectTemplateCommon<Armor.Property>)((IObjectTemplateGetter<Armor.Property>)l).CommonInstance(typeof(Armor.Property))!).Equals(l, r, equalsMask?.GetSubCrystal((int)Armor_FieldIndex.ObjectTemplates)))) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.FNAMDataTypeState) ?? true))
+            {
+                if (lhs.FNAMDataTypeState != rhs.FNAMDataTypeState) return false;
+            }
             return true;
         }
         
@@ -3242,6 +3293,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.TemplateArmor);
             hash.Add(item.AttachParentSlots);
             hash.Add(item.ObjectTemplates);
+            hash.Add(item.FNAMDataTypeState);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -3815,6 +3867,10 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
+            if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.FNAMDataTypeState) ?? true))
+            {
+                item.FNAMDataTypeState = rhs.FNAMDataTypeState;
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,
@@ -3995,6 +4051,15 @@ namespace Mutagen.Bethesda.Fallout4
     {
         public new static readonly ArmorBinaryWriteTranslation Instance = new();
 
+        public static void WriteEmbedded(
+            IArmorGetter item,
+            MutagenWriter writer)
+        {
+            Fallout4MajorRecordBinaryWriteTranslation.WriteEmbedded(
+                item: item,
+                writer: writer);
+        }
+
         public static void WriteRecordTypes(
             IArmorGetter item,
             MutagenWriter writer,
@@ -4129,9 +4194,12 @@ namespace Mutagen.Bethesda.Fallout4
                 writer.Write(item.ArmorRating);
                 writer.Write(item.BaseAddonIndex);
                 writer.Write(item.StaggerRating);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.Unused);
+                if (!item.FNAMDataTypeState.HasFlag(Armor.FNAMDataType.Break0))
+                {
+                    ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.Unused);
+                }
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IArmorResistanceGetter>.Instance.Write(
                 writer: writer,
@@ -4229,6 +4297,15 @@ namespace Mutagen.Bethesda.Fallout4
         public new static readonly ArmorBinaryCreateTranslation Instance = new ArmorBinaryCreateTranslation();
 
         public override RecordType RecordType => RecordTypes.ARMO;
+        public static void FillBinaryStructs(
+            IArmorInternal item,
+            MutagenFrame frame)
+        {
+            Fallout4MajorRecordBinaryCreateTranslation.FillBinaryStructs(
+                item: item,
+                frame: frame);
+        }
+
         public static ParseResult FillBinaryRecordTypes(
             IArmorInternal item,
             MutagenFrame frame,
@@ -4409,6 +4486,11 @@ namespace Mutagen.Bethesda.Fallout4
                     item.BaseAddonIndex = dataFrame.ReadUInt16();
                     if (dataFrame.Remaining < 1) return null;
                     item.StaggerRating = dataFrame.ReadUInt8();
+                    if (dataFrame.Complete)
+                    {
+                        item.FNAMDataTypeState |= Armor.FNAMDataType.Break0;
+                        return (int)Armor_FieldIndex.StaggerRating;
+                    }
                     item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
                     return (int)Armor_FieldIndex.Unused;
                 }
@@ -4612,6 +4694,7 @@ namespace Mutagen.Bethesda.Fallout4
         public UInt32 Health => _Health_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_HealthLocation, 4)) : default(UInt32);
         #endregion
         private RangeInt32? _FNAMLocation;
+        public Armor.FNAMDataType FNAMDataTypeState { get; private set; }
         #region ArmorRating
         private int _ArmorRatingLocation => _FNAMLocation!.Value.Min;
         private bool _ArmorRating_IsSet => _FNAMLocation.HasValue;
@@ -4629,7 +4712,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region Unused
         private int _UnusedLocation => _FNAMLocation!.Value.Min + 0x5;
-        private bool _Unused_IsSet => _FNAMLocation.HasValue;
+        private bool _Unused_IsSet => _FNAMLocation.HasValue && !FNAMDataTypeState.HasFlag(Armor.FNAMDataType.Break0);
         public ReadOnlyMemorySlice<Byte> Unused => _Unused_IsSet ? _recordData.Span.Slice(_UnusedLocation, 3).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
         #endregion
         public IReadOnlyList<IArmorResistanceGetter>? Resistances { get; private set; }
@@ -4845,6 +4928,11 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.FNAM:
                 {
                     _FNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
+                    var subLen = _package.MetaData.Constants.SubrecordHeader(_recordData.Slice((stream.Position - offset))).ContentLength;
+                    if (subLen <= 0x5)
+                    {
+                        this.FNAMDataTypeState |= Armor.FNAMDataType.Break0;
+                    }
                     return (int)Armor_FieldIndex.Unused;
                 }
                 case RecordTypeInts.DAMA:
