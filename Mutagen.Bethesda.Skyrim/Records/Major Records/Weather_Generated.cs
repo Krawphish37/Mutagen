@@ -6072,9 +6072,13 @@ namespace Mutagen.Bethesda.Skyrim
                     writer: writer,
                     translationParams: translationParams);
             }
-            WeatherBinaryWriteTranslation.WriteBinaryVolumetricLighting(
-                writer: writer,
-                item: item);
+            if (item.VolumetricLighting is {} VolumetricLightingItem)
+            {
+                ((WeatherVolumetricLightingBinaryWriteTranslation)((IBinaryItem)VolumetricLightingItem).BinaryWriteTranslator).Write(
+                    item: VolumetricLightingItem,
+                    writer: writer,
+                    translationParams: translationParams);
+            }
             WeatherBinaryWriteTranslation.WriteBinaryDirectionalAmbientLightingColors(
                 writer: writer,
                 item: item);
@@ -6176,19 +6180,6 @@ namespace Mutagen.Bethesda.Skyrim
             IWeatherGetter item)
         {
             WriteBinaryDisabledCloudLayersCustom(
-                writer: writer,
-                item: item);
-        }
-
-        public static partial void WriteBinaryVolumetricLightingCustom(
-            MutagenWriter writer,
-            IWeatherGetter item);
-
-        public static void WriteBinaryVolumetricLighting(
-            MutagenWriter writer,
-            IWeatherGetter item)
-        {
-            WriteBinaryVolumetricLightingCustom(
                 writer: writer,
                 item: item);
         }
@@ -6649,11 +6640,8 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "VolumetricLighting");
-                    WeatherBinaryCreateTranslation.FillBinaryVolumetricLightingCustom(
-                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
-                        item: item,
-                        lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VolumetricLighting");
+                    item.VolumetricLighting = Mutagen.Bethesda.Skyrim.WeatherVolumetricLighting.CreateFromBinary(frame: frame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.VolumetricLighting;
                 }
@@ -6740,11 +6728,6 @@ namespace Mutagen.Bethesda.Skyrim
             PreviousParse lastParsed);
 
         public static partial ParseResult FillBinaryDisabledCloudLayersCustom(
-            MutagenFrame frame,
-            IWeatherInternal item,
-            PreviousParse lastParsed);
-
-        public static partial void FillBinaryVolumetricLightingCustom(
             MutagenFrame frame,
             IWeatherInternal item,
             PreviousParse lastParsed);
@@ -7105,12 +7088,8 @@ namespace Mutagen.Bethesda.Skyrim
         public IWeatherImageSpacesGetter? ImageSpaces => _ImageSpacesLocation.HasValue ? WeatherImageSpacesBinaryOverlay.WeatherImageSpacesFactory(_recordData.Slice(_ImageSpacesLocation!.Value.Min), _package) : default;
         #endregion
         #region VolumetricLighting
-        partial void VolumetricLightingCustomParse(
-            OverlayStream stream,
-            int finalPos,
-            int offset);
-        public partial IWeatherVolumetricLightingGetter? GetVolumetricLightingCustom();
-        public IWeatherVolumetricLightingGetter? VolumetricLighting => GetVolumetricLightingCustom();
+        private RangeInt32? _VolumetricLightingLocation;
+        public IWeatherVolumetricLightingGetter? VolumetricLighting => _VolumetricLightingLocation.HasValue ? WeatherVolumetricLightingBinaryOverlay.WeatherVolumetricLightingFactory(_recordData.Slice(_VolumetricLightingLocation!.Value.Min), _package) : default;
         #endregion
         #region DirectionalAmbientLightingColors
         partial void DirectionalAmbientLightingColorsCustomParse(
@@ -7340,10 +7319,7 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    VolumetricLightingCustomParse(
-                        stream,
-                        finalPos,
-                        offset);
+                    _VolumetricLightingLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
                     return (int)Weather_FieldIndex.VolumetricLighting;
                 }
                 case RecordTypeInts.DALC:

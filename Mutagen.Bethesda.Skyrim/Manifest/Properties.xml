@@ -6012,7 +6012,7 @@
     <Property name="Sounds" type="ExtendedList&lt;WeatherSound&gt;" field="List" nullable="false" binary="Normal" subrecords="SNAM" />
     <Property name="SkyStatics" type="ExtendedList&lt;IFormLinkGetter&lt;IStaticGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="TNAM" />
     <Property name="ImageSpaces" type="WeatherImageSpaces" field="Loqui" nullable="true" binary="Normal" subrecords="IMSP" />
-    <Property name="VolumetricLighting" type="WeatherVolumetricLighting" field="Loqui" nullable="true" binary="Custom" subrecords="HNAM" reader="VolumetricLighting" />
+    <Property name="VolumetricLighting" type="WeatherVolumetricLighting" field="Loqui" nullable="true" binary="Normal" subrecords="HNAM" />
     <Property name="DirectionalAmbientLightingColors" type="WeatherAmbientColorSet" field="Loqui" nullable="true" binary="Custom" subrecords="DALC" reader="DirectionalAmbientLightingColors" />
     <Property name="NAM2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="NAM2" />
     <Property name="NAM3" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="NAM3" />
