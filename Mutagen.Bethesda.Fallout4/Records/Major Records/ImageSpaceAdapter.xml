@@ -12,7 +12,7 @@
           <CustomLogic name="Counts2" byteLength="12" />
           <UInt8 name="Unknown3" />
           <Enum name="DepthOfFieldFlags" enumName="ImageSpaceAdapter.DepthOfFieldFlag" byteLength="1" />
-          <Zero byteLength="2" />
+          <ByteArray name="Unknown4" byteLength="2" nullable="False" />
           <CustomLogic name="Counts3" byteLength="16" />
           <Break />
           <UInt32 name="Unknown" />

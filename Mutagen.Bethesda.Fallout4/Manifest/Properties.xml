@@ -1550,7 +1550,7 @@
     <Step name="Counts2" data="DNAM" offset="212" length="12" />
     <Property name="Unknown3" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DNAM" offset="224" length="1" />
     <Property name="DepthOfFieldFlags" type="ImageSpaceAdapter.DepthOfFieldFlag" field="Enum" nullable="false" binary="Normal" data="DNAM" offset="225" length="1" />
-    <Padding offset="226" length="2" />
+    <Property name="Unknown4" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DNAM" offset="226" length="2" />
     <Step name="Counts3" data="DNAM" offset="228" length="16" />
     <Property name="Unknown" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DNAM" offset="244" length="4" />
     <Property name="Unknown2" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DNAM" offset="248" length="4" />
