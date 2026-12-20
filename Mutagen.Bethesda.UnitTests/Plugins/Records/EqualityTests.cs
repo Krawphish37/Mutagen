@@ -44,7 +44,7 @@ public class EqualityTests
             {
                 Damage = 5
             },
-            Unused = new byte[] {1, 2, 3},
+            Unused = "Test",
             AttackSound = TestConstants.Form2.ToNullableLink<ISoundDescriptorGetter>()
         };
     }

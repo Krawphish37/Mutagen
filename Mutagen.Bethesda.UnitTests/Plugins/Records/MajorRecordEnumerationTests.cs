@@ -222,10 +222,11 @@ public abstract class AMajorRecordEnumerationTests
     {
         classObj.Name = "Hello";
         var conv = ConvertMod(mod);
-        Assert.Empty(RunTest<INamed, INamed>(conv));
-        Assert.Empty(RunTest<INamed, INamedGetter>(conv));
-        Assert.Empty(RunTest<ITranslatedNamed, ITranslatedNamed>(conv));
-        Assert.Empty(RunTest<ITranslatedNamed, ITranslatedNamedGetter>(conv));
+        // A Skyrim class can have no name (f33ab7ef: ccVSVSSE003_CLASS_UndyingGhost has no FULL), so it is also INamed
+        Assert.Equal(Getter ? 0 : 1, RunTest<INamed, INamed>(conv).Count());
+        Assert.Single(RunTest<INamed, INamedGetter>(conv));
+        Assert.Equal(Getter ? 0 : 1, RunTest<ITranslatedNamed, ITranslatedNamed>(conv).Count());
+        Assert.Single(RunTest<ITranslatedNamed, ITranslatedNamedGetter>(conv));
         Assert.Equal(Getter ? 0 : 1, RunTest<INamedRequired, INamedRequired>(conv).Count());
         Assert.Single(RunTest<INamedRequired, INamedRequiredGetter>(conv));
         Assert.Equal(Getter ? 0 : 1, RunTest<ITranslatedNamedRequired, ITranslatedNamedRequired>(conv).Count());
