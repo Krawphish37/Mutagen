@@ -16,8 +16,8 @@ public partial class Spell
 
     public enum SpellLevel
     {
-        Apprentice = 0,
-        Novice = 1,
+        Novice = 0,
+        Apprentice = 1,
         Journeyman = 2,
         Expert = 3,
         Master = 4
