@@ -256,13 +256,17 @@ partial class AObjectModificationBinaryWriteTranslation
 partial class AObjectModificationBinaryOverlay
 {
     private ReadOnlyMemorySlice<byte> _dataBytes;
-    public ushort Unknown => BinaryPrimitives.ReadUInt16LittleEndian(_dataBytes.Slice(0x8, 2));
+    // False when the record has no DATA; the DATA fields then read as defaults
+    private bool HasData => _dataBytes.Length > 0;
+    public ushort Unknown => HasData ? BinaryPrimitives.ReadUInt16LittleEndian(_dataBytes.Slice(0x8, 2)) : default;
 
-    public byte MaxRank => _dataBytes[0xE];
+    public byte MaxRank => HasData ? _dataBytes[0xE] : default;
 
-    public byte LevelTierScaledOffset => _dataBytes[0xF];
+    public byte LevelTierScaledOffset => HasData ? _dataBytes[0xF] : default;
 
-    public IFormLinkGetter<IKeywordGetter> AttachPoint => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _dataBytes.Slice(0x10, 0x4));
+    public IFormLinkGetter<IKeywordGetter> AttachPoint => HasData
+        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _dataBytes.Slice(0x10, 0x4))
+        : FormLink<IKeywordGetter>.Null;
 
     public IReadOnlyList<IFormLinkGetter<IKeywordGetter>> AttachParentSlots { get; private set; } = Array.Empty<IFormLinkGetter<IKeywordGetter>>();
 
