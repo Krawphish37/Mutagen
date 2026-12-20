@@ -21,6 +21,7 @@ internal sealed class ModHeaderWriteLogic
 
     private readonly ModKey _modKey;
     private readonly Dictionary<ModKey, FormKey?> _modKeys = new();
+    private bool _usesOwnFormKeys;
     private uint _numRecords;
     private uint? _nextFormID;
     private readonly HashSet<FormKey> _formKeyUniqueness = new();
@@ -31,6 +32,10 @@ internal sealed class ModHeaderWriteLogic
     private readonly IModGetter _mod;
     private readonly HashSet<FormKey> _overriddenForms = new();
     private RangeUInt32? _recordRange;
+    // The size the mod is written with (HeaderSizeFlags); its own FormIDs are encoded for it
+    private MasterStyle _masterStyle;
+    // Whether HeaderSizeFlags picks the size, so the FormID compaction check waits until the size is known
+    private bool _sizeFromParams;
 
     private ModHeaderWriteLogic(
         BinaryWriteParameters param,
@@ -42,6 +47,8 @@ internal sealed class ModHeaderWriteLogic
         _category = mod.GameRelease.ToCategory();
         _constants = GameConstants.Get(mod.GameRelease);
         _higherFormIDRange = _constants.DefaultHighRangeFormID;
+        _masterStyle = mod.GetMasterStyle();
+        _sizeFromParams = HeaderSizeFlagsLogic.Decides(param.HeaderSizeFlags, mod);
     }
 
     public static void WriteHeader(
@@ -77,7 +84,27 @@ internal sealed class ModHeaderWriteLogic
         AddCompactionTracking(modHeader);
         AddDisallowedLowerFormIDs();
         RegisterOverriddenFormsFishing();
+        AddOwnIdTracking();
     }
+
+    // The highest own object ID in a record header or a link (separated master games)
+    private uint? _highestOwnId;
+
+    private void AddOwnIdTracking()
+    {
+        if (!_constants.SeparateMasterLoadOrders) return;
+        _recordIterationActions.Add(maj =>
+        {
+            var fk = maj.FormKey;
+            if (fk.ModKey == _modKey && (_highestOwnId is not { } h || fk.ID > h)) _highestOwnId = fk.ID;
+        });
+        _formLinkIterationActions.Add((_, link) =>
+        {
+            var fk = link.FormKey;
+            if (fk.ModKey == _modKey && (_highestOwnId is not { } h || fk.ID > h)) _highestOwnId = fk.ID;
+        });
+    }
+
 
     private void RunProcessors(IModGetter mod)
     {
@@ -143,12 +170,35 @@ internal sealed class ModHeaderWriteLogic
             modKeysList = _params.MastersContentCustomOverride(modKeysList).ToList();
             SortMasters(modKeysList);
         }
+        modKeysList = SpellMasters(mod, modKeysList);
         ret.SetTo(modKeysList.Select(m => new MasterReference()
         {
             Master = m,
             FileSize = mod.GameRelease.ToCategory().IncludesMasterReferenceDataSubrecords() ? 0 : null
         }));
         return ret;
+    }
+
+    /// <summary>
+    /// File names are compared without case, so the collected masters carry the spelling of whichever FormKey met
+    /// them first, which depends on the order records are visited in. Each master is written as the mod's own master
+    /// list spells it, else as the load order given for sorting does, else as collected.
+    /// </summary>
+    private List<ModKey> SpellMasters(IModGetter mod, List<ModKey> modKeysList)
+    {
+        var spelling = new Dictionary<ModKey, ModKey>();
+        if (_params.MastersListOrdering is MastersListOrderingByLoadOrder byLoadOrder)
+        {
+            foreach (var m in byLoadOrder.LoadOrder)
+            {
+                spelling[m] = m;
+            }
+        }
+        foreach (var m in mod.MasterReferences)
+        {
+            spelling[m.Master] = m.Master;
+        }
+        return modKeysList.Select(m => spelling.TryGetValue(m, out var spelled) ? spelled : m).ToList();
     }
 
     private void PostProcessAdjustments(
@@ -158,8 +208,10 @@ internal sealed class ModHeaderWriteLogic
         IReadOnlyCache<IModMasterStyledGetter, ModKey>? masterFlagLookup)
     {
         HandleDisallowedLowerFormIDs(); 
+        SetSizeFlags(mod, modHeader);
         SetOutgoingMasters(writer, mod, modHeader, masterFlagLookup);
         SetNumRecords(mod, modHeader);
+        SetInteriorCellCount(mod, modHeader);
         SetNextFormID(mod, modHeader);
         SetOverriddenForms(modHeader);
     }
@@ -171,10 +223,23 @@ internal sealed class ModHeaderWriteLogic
         writer.MetaData.SeparatedMasterPackage = SeparatedMasterPackage.Factory(
             mod.GameRelease,
             mod.ModKey,
-            mod.GetMasterStyle(),
+            _masterStyle,
             writer.MetaData.MasterReferences,
             masterFlagLookup);
-        
+
+        if (_usesOwnFormKeys
+            && writer.MetaData.SeparatedMasterPackage is SeparatedMasterPackage separated)
+        {
+            // Refuse up front if the mod's own FormIDs will not fit, rather than partway through the records
+            separated.CheckOwnIndexFits();
+            // An own object ID above what the size's form holds is written with the full index (never masked), which
+            // must fit too
+            if (_masterStyle != MasterStyle.Full && _highestOwnId > FormID.IdMask(_masterStyle))
+            {
+                separated.CheckOwnFullIndexFits();
+            }
+        }
+
         modHeader.MasterReferences.SetTo(writer.MetaData.MasterReferences!.Masters.Select(m => m.DeepCopy()));
     }
 
@@ -200,6 +265,13 @@ internal sealed class ModHeaderWriteLogic
         }
     }
 
+    private void SetInteriorCellCount(IModGetter mod, IModHeaderCommon modHeader)
+    {
+        if (_params.RecordCount == RecordCountOption.NoCheck) return;
+        if (modHeader is not IModHeaderInteriorCellCount interiorCellCount) return;
+        interiorCellCount.SyncInteriorCellCount(mod);
+    }
+
     #region Master Content Sync Logic
     private void AddMasterCollectionActions(IModGetter mod)
     {
@@ -212,13 +284,21 @@ internal sealed class ModHeaderWriteLogic
                 _recordIterationActions.Add(maj =>
                 {
                     var formKey = maj.FormKey;
-                    if (mod.ModKey == formKey.ModKey) return;
+                    if (mod.ModKey == formKey.ModKey)
+                    {
+                        _usesOwnFormKeys = true;
+                        return;
+                    }
                     if (_params.CleanNulls && formKey.IsNull) return;
                     _modKeys[formKey.ModKey] = formKey;
                 });
                 _formLinkIterationActions.Add((maj, formLink) =>
                 {
-                    if (mod.ModKey == formLink.FormKey.ModKey) return;
+                    if (mod.ModKey == formLink.FormKey.ModKey)
+                    {
+                        _usesOwnFormKeys = true;
+                        return;
+                    }
                     if (_params.CleanNulls && formLink.FormKey.IsNull) return;
                     _modKeys[formLink.FormKey.ModKey] = maj;
                 });
@@ -228,21 +308,6 @@ internal sealed class ModHeaderWriteLogic
         }
     }
 
-    #endregion
-
-    #region Size flags
-    /// <summary>
-    /// A header with both the Small and the Medium flag is read as Small, but not written: xEdit refuses to save one
-    /// too ("Small or medium flags are mutually exclusive").
-    /// </summary>
-    private void RefuseBothSizes(IModHeaderCommon modHeader)
-    {
-        if (_constants.SmallMasterFlag is not { } small || _constants.MediumMasterFlag is not { } medium) return;
-        if (!Enums.HasFlag(modHeader.RawFlags, small) || !Enums.HasFlag(modHeader.RawFlags, medium)) return;
-        throw new ModHeaderMalformedException(_modKey,
-            $"{_modKey}'s header has both the Small (Light) and the Medium flag; a plugin can be only one. It was read as a " +
-            "Small master. Clear one flag.");
-    }
     #endregion
 
     #region Record Count Logic
@@ -292,18 +357,68 @@ internal sealed class ModHeaderWriteLogic
                 break;
             case FormIDCompactionOption.Iterate:
             {
+                // The size is picked after the records are walked (SetSizeFlags), which checks them then
+                if (_sizeFromParams) break;
                 var formIdRange = _recordCompactionDetector.GetAllowedRange(_mod, potential: true);
                 if (formIdRange != null)
                 {
+                    // Only the top of the range is a matter of size: an ID has to fit the digits a Small or Medium
+                    // FormID has. IDs below the default first ID (0x800) are the lower range, which
+                    // LowerRangeDisallowedHandler looks after, as for a Full plugin. Files hold Small plugins with
+                    // such IDs (Fallout 4, LooksMirror.esp: 000735 to 000F9B, with masters).
+                    var fitRange = new RangeUInt32(0, formIdRange.Value.Max);
                     _recordIterationActions.Add(maj =>
                     {
-                        _recordCompactionDetector.ThrowIfIncompatible(_mod, formIdRange.Value, maj);
+                        _recordCompactionDetector.ThrowIfIncompatible(_mod, fitRange, maj);
                     });
                 }
                 break;
             }
             default:
                 throw new NotImplementedException();
+        }
+    }
+    #endregion
+
+    #region Size flags
+    /// <summary>
+    /// A header with both the Small and the Medium flag is read as Small, but not written: xEdit refuses to save one
+    /// too ("Small or medium flags are mutually exclusive"). HeaderSizeFlags Auto/Smallest/Small/Medium/Full set one size,
+    /// so only NoCheck (the default) or a game where Auto changes nothing can get here.
+    /// </summary>
+    private void RefuseBothSizes(IModHeaderCommon modHeader)
+    {
+        if (_constants.SmallMasterFlag is not { } small || _constants.MediumMasterFlag is not { } medium) return;
+        if (!Enums.HasFlag(modHeader.RawFlags, small) || !Enums.HasFlag(modHeader.RawFlags, medium)) return;
+        throw new ModHeaderMalformedException(_modKey,
+            $"{_modKey}'s header has both the Small (Light) and the Medium flag; a plugin can be only one. It was read as a " +
+            "Small master. Clear one flag, or write with HeaderSizeFlags Auto or an explicit size.");
+    }
+
+    /// <summary>
+    /// HeaderSizeFlags: picks the size the mod is written with from its own records' object IDs (walked by
+    /// AddCompactionTracking), sets the header's size and Master flags, and then runs the FormID compaction check for
+    /// that size
+    /// </summary>
+    private void SetSizeFlags(IModGetter mod, IModHeaderCommon modHeader)
+    {
+        if (!_sizeFromParams) return;
+        var maxOwnId = _recordRange?.Max;
+        _masterStyle = HeaderSizeFlagsLogic.Pick(_params.HeaderSizeFlags, mod, maxOwnId, out var setMaster);
+        modHeader.RawFlags = HeaderSizeFlagsLogic.Apply(modHeader.RawFlags, _constants, _masterStyle, setMaster);
+
+        if (_params.FormIDCompaction != FormIDCompactionOption.Iterate || _recordRange == null) return;
+        // The top of the range only: the lower range is LowerRangeDisallowedHandler's (see AddFormIDCompactionLogic)
+        var range = new RangeUInt32(0, HeaderSizeFlagsLogic.AllowedRange(mod, _masterStyle).Max);
+        if (range.IsInRange(_recordRange.Value.Min) && range.IsInRange(_recordRange.Value.Max)) return;
+        foreach (var maj in mod.EnumerateMajorRecords())
+        {
+            if (maj.FormKey.ModKey != _modKey || range.IsInRange(maj.FormKey.ID)) continue;
+            throw new FormIDCompactionOutOfBoundsException(
+                small: _masterStyle == MasterStyle.Small,
+                medium: _masterStyle == MasterStyle.Medium,
+                range: range,
+                outOfBounds: maj);
         }
     }
     #endregion
@@ -333,12 +448,26 @@ internal sealed class ModHeaderWriteLogic
     #endregion
 
     #region Master Order Sync Logic
+    private static readonly ModKey StarfieldEsm = ModKey.FromFileName("Starfield.esm");
+
+    private static readonly Comparer<ModKey> StarfieldMasterFirst = Comparer<ModKey>.Create((x, y) =>
+    {
+        var xFirst = x == StarfieldEsm;
+        var yFirst = y == StarfieldEsm;
+        if (xFirst != yFirst) return xFirst ? -1 : 1;
+        return ModKey.AlphabeticalAndMastersFirst.Compare(x, y);
+    });
+
     private void SortMasters(List<ModKey> modKeys)
     {
         switch (_params.MastersListOrdering)
         {
             case null:
-                modKeys.Sort(ModKey.AlphabeticalAndMastersFirst);
+                // Starfield: the game's own master first (by name it would come after its DLC, "SFBGS..." and
+                // "ShatteredSpace.esm"); the rest by name as before
+                modKeys.Sort(_category == GameCategory.Starfield
+                    ? StarfieldMasterFirst
+                    : ModKey.AlphabeticalAndMastersFirst);
                 return;
             case MastersListOrderingEnumOption e:
                 switch (e.Option)
@@ -399,6 +528,8 @@ internal sealed class ModHeaderWriteLogic
 
     private void AddDisallowedLowerFormIDs()
     {
+        // Base masters are allowed to own the lower range without any masters
+        if (Implicits.Get(_mod.GameRelease).BaseMasters.Contains(_modKey)) return;
         switch (_params.LowerRangeDisallowedHandler)
         {
             case NoCheckIfLowerRangeDisallowed:
@@ -418,8 +549,9 @@ internal sealed class ModHeaderWriteLogic
 
     private void HandleDisallowedLowerFormIDs()
     {
-        if (_numRecords == 0) return;
         if (_disallowedLowerFormKey == null) return;
+        // Lower range is only disallowed when there are no masters
+        if (HasOutgoingMasters()) return;
 
         switch (_params.LowerRangeDisallowedHandler)
         {
@@ -428,7 +560,6 @@ internal sealed class ModHeaderWriteLogic
             case ThrowIfLowerRangeDisallowed:
                 throw new LowerFormKeyRangeDisallowedException(_disallowedLowerFormKey.Value);
             case AddPlaceholderMasterIfLowerRangeDisallowed placeholder:
-                if (_modKeys.Count > 0) return;
                 if (placeholder.ModKey == null)
                 {
                     throw new LowerFormKeyRangeDisallowedException(_disallowedLowerFormKey.Value);
@@ -436,6 +567,17 @@ internal sealed class ModHeaderWriteLogic
                 _modKeys[placeholder.ModKey.Value] = null;
                 break;
         }
+    }
+
+    private bool HasOutgoingMasters()
+    {
+        // Mirrors ConstructWriteMasters, which drops the mod itself and the null ModKey
+        foreach (var modKey in _modKeys.Keys)
+        {
+            if (modKey == _modKey || modKey.IsNull) continue;
+            return true;
+        }
+        return false;
     }
 
     #endregion
@@ -451,20 +593,26 @@ internal sealed class ModHeaderWriteLogic
                 break;
             case OverriddenFormsOption.Iterate:
                 if (!_constants.AlwaysListsOverriddenForms && !IsMaster()) break;
-                _recordContextIterationActions.Add(context =>
-                {
-                    if (context.Record.FormKey.ModKey == _modKey) return;
-                    if (Enums.HasFlag(context.Record.MajorRecordFlagsRaw, Constants.Persistent)) return;
-                    if (context.Parent?.Record is IMajorRecordGetter parent
-                            ? IsOfType(parent, _constants.OverriddenFormsExcludedParentTypes)
-                            : !IsOfType(context.Record, _constants.TopLevelOverriddenFormTypes))
-                    {
-                        return;
-                    }
-                    _overriddenForms.Add(context.Record.FormKey);
-                });
+                CollectOverriddenForms();
                 break;
         }
+    }
+
+    // The game's rule (GameConstants)
+    private void CollectOverriddenForms()
+    {
+        _recordContextIterationActions.Add(context =>
+        {
+            if (context.Record.FormKey.ModKey == _modKey) return;
+            if (Enums.HasFlag(context.Record.MajorRecordFlagsRaw, Constants.Persistent)) return;
+            if (context.Parent?.Record is IMajorRecordGetter parent
+                    ? IsOfType(parent, _constants.OverriddenFormsExcludedParentTypes)
+                    : !IsOfType(context.Record, _constants.TopLevelOverriddenFormTypes))
+            {
+                return;
+            }
+            _overriddenForms.Add(context.Record.FormKey);
+        });
     }
 
     private static bool IsOfType(IMajorRecordGetter record, IReadOnlyCollection<RecordType> types)

@@ -33,6 +33,8 @@
         <PackageReference Include="GameFinder.StoreHandlers.Xbox" />
     </ItemGroup>
     <ItemGroup>
+        <Compile Include="Plugins\Binary\Translations\HeaderSizeFlagsLogic.cs" />
+        <Compile Include="Plugins\Binary\Parameters\HeaderSizeFlagsOption.cs" />
         <Compile Include="Extensions\ReadOnlyDictionaryExt.cs" />
         <Compile Include="Strings\StringsTableSource.cs" />
         <Compile Include="Strings\StringsSourcesResolver.cs" />

@@ -8,13 +8,15 @@ namespace Mutagen.Bethesda.Plugins.Binary.Translations;
 
 public readonly struct CompressionExport : IDisposable
 {
-    private readonly MemoryTributary _tributary = new();
-    
+    // One per compressed record written, and most records are small.
+    // MemoryStream grows with the content, where MemoryTributary allocates a 64 KB block on first write
+    private readonly MemoryStream _tributary = new();
+
     /// <summary>
     /// Writer being tracked
     /// </summary>
     public readonly MutagenWriter OriginalWriter;
-    
+
     /// <summary>
     /// Writer being used for compression
     /// </summary>
@@ -42,13 +44,13 @@ public readonly struct CompressionExport : IDisposable
         writerToUse = ret.CompressionWriter;
         return ret;
     }
-    
+
     public void Dispose()
     {
         Span<byte> b = stackalloc byte[4];
         BinaryPrimitives.WriteUInt32LittleEndian(b, (uint)_tributary.Length);
         OriginalWriter.BaseStream.Write(b);
-        using var stream = new ZLibStream(OriginalWriter.BaseStream, CompressionMode.Compress);
+        using var stream = new ZLibStream(OriginalWriter.BaseStream, CompressionMode.Compress, leaveOpen: true);
         _tributary.Position = 0;
         _tributary.CopyTo(stream);
     }

@@ -71,6 +71,12 @@ public sealed record BinaryWriteParameters
     public FormIDCompactionOption FormIDCompaction { get; init; } = FormIDCompactionOption.Iterate;
 
     /// <summary>
+    /// Logic to use to set a mod's size flags (Small/Light, Medium, Full) and Master flag in its header (default
+    /// NoCheck: written as the mod holds them)
+    /// </summary>
+    public HeaderSizeFlagsOption HeaderSizeFlags { get; init; } = HeaderSizeFlagsOption.NoCheck;
+
+    /// <summary>
     /// Optional StringsWriter override, for mods that are able to localize.
     /// </summary>
     public StringsWriter? StringsWriter { get; init; }
