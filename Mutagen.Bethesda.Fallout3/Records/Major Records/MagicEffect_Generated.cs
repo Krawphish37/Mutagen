@@ -115,7 +115,10 @@ namespace Mutagen.Bethesda.Fallout3
         public ActorValue Resistance { get; set; } = default(ActorValue);
         #endregion
         #region CounterEffectCount
-        public UInt32 CounterEffectCount { get; set; } = default(UInt32);
+        public UInt16 CounterEffectCount { get; set; } = default(UInt16);
+        #endregion
+        #region Unknown
+        public UInt16 Unknown { get; set; } = default(UInt16);
         #endregion
         #region Light
         private readonly IFormLink<ILightGetter> _Light = new FormLink<ILightGetter>();
@@ -249,6 +252,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Unused = initialValue;
                 this.Resistance = initialValue;
                 this.CounterEffectCount = initialValue;
+                this.Unknown = initialValue;
                 this.Light = initialValue;
                 this.ProjectileSpeed = initialValue;
                 this.EffectShader = initialValue;
@@ -280,6 +284,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem Unused,
                 TItem Resistance,
                 TItem CounterEffectCount,
+                TItem Unknown,
                 TItem Light,
                 TItem ProjectileSpeed,
                 TItem EffectShader,
@@ -310,6 +315,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Unused = Unused;
                 this.Resistance = Resistance;
                 this.CounterEffectCount = CounterEffectCount;
+                this.Unknown = Unknown;
                 this.Light = Light;
                 this.ProjectileSpeed = ProjectileSpeed;
                 this.EffectShader = EffectShader;
@@ -342,6 +348,7 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem Unused;
             public TItem Resistance;
             public TItem CounterEffectCount;
+            public TItem Unknown;
             public TItem Light;
             public TItem ProjectileSpeed;
             public TItem EffectShader;
@@ -376,6 +383,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.Resistance, rhs.Resistance)) return false;
                 if (!object.Equals(this.CounterEffectCount, rhs.CounterEffectCount)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Light, rhs.Light)) return false;
                 if (!object.Equals(this.ProjectileSpeed, rhs.ProjectileSpeed)) return false;
                 if (!object.Equals(this.EffectShader, rhs.EffectShader)) return false;
@@ -402,6 +410,7 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.Unused);
                 hash.Add(this.Resistance);
                 hash.Add(this.CounterEffectCount);
+                hash.Add(this.Unknown);
                 hash.Add(this.Light);
                 hash.Add(this.ProjectileSpeed);
                 hash.Add(this.EffectShader);
@@ -437,6 +446,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.Unused)) return false;
                 if (!eval(this.Resistance)) return false;
                 if (!eval(this.CounterEffectCount)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.Light)) return false;
                 if (!eval(this.ProjectileSpeed)) return false;
                 if (!eval(this.EffectShader)) return false;
@@ -484,6 +494,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.Unused)) return true;
                 if (eval(this.Resistance)) return true;
                 if (eval(this.CounterEffectCount)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.Light)) return true;
                 if (eval(this.ProjectileSpeed)) return true;
                 if (eval(this.EffectShader)) return true;
@@ -534,6 +545,7 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.Unused = eval(this.Unused);
                 obj.Resistance = eval(this.Resistance);
                 obj.CounterEffectCount = eval(this.CounterEffectCount);
+                obj.Unknown = eval(this.Unknown);
                 obj.Light = eval(this.Light);
                 obj.ProjectileSpeed = eval(this.ProjectileSpeed);
                 obj.EffectShader = eval(this.EffectShader);
@@ -612,6 +624,10 @@ namespace Mutagen.Bethesda.Fallout3
                     if (printMask?.CounterEffectCount ?? true)
                     {
                         sb.AppendItem(CounterEffectCount, "CounterEffectCount");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.Light ?? true)
                     {
@@ -698,6 +714,7 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? Unused;
             public Exception? Resistance;
             public Exception? CounterEffectCount;
+            public Exception? Unknown;
             public Exception? Light;
             public Exception? ProjectileSpeed;
             public Exception? EffectShader;
@@ -736,6 +753,8 @@ namespace Mutagen.Bethesda.Fallout3
                         return Resistance;
                     case MagicEffect_FieldIndex.CounterEffectCount:
                         return CounterEffectCount;
+                    case MagicEffect_FieldIndex.Unknown:
+                        return Unknown;
                     case MagicEffect_FieldIndex.Light:
                         return Light;
                     case MagicEffect_FieldIndex.ProjectileSpeed:
@@ -796,6 +815,9 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case MagicEffect_FieldIndex.CounterEffectCount:
                         this.CounterEffectCount = ex;
+                        break;
+                    case MagicEffect_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case MagicEffect_FieldIndex.Light:
                         this.Light = ex;
@@ -871,6 +893,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case MagicEffect_FieldIndex.CounterEffectCount:
                         this.CounterEffectCount = (Exception?)obj;
                         break;
+                    case MagicEffect_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case MagicEffect_FieldIndex.Light:
                         this.Light = (Exception?)obj;
                         break;
@@ -925,6 +950,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (Unused != null) return true;
                 if (Resistance != null) return true;
                 if (CounterEffectCount != null) return true;
+                if (Unknown != null) return true;
                 if (Light != null) return true;
                 if (ProjectileSpeed != null) return true;
                 if (EffectShader != null) return true;
@@ -987,6 +1013,9 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 {
                     sb.AppendItem(CounterEffectCount, "CounterEffectCount");
+                }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
                 }
                 {
                     sb.AppendItem(Light, "Light");
@@ -1056,6 +1085,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.Resistance = this.Resistance.Combine(rhs.Resistance);
                 ret.CounterEffectCount = this.CounterEffectCount.Combine(rhs.CounterEffectCount);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Light = this.Light.Combine(rhs.Light);
                 ret.ProjectileSpeed = this.ProjectileSpeed.Combine(rhs.ProjectileSpeed);
                 ret.EffectShader = this.EffectShader.Combine(rhs.EffectShader);
@@ -1099,6 +1129,7 @@ namespace Mutagen.Bethesda.Fallout3
             public bool Unused;
             public bool Resistance;
             public bool CounterEffectCount;
+            public bool Unknown;
             public bool Light;
             public bool ProjectileSpeed;
             public bool EffectShader;
@@ -1127,6 +1158,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Unused = defaultOn;
                 this.Resistance = defaultOn;
                 this.CounterEffectCount = defaultOn;
+                this.Unknown = defaultOn;
                 this.Light = defaultOn;
                 this.ProjectileSpeed = defaultOn;
                 this.EffectShader = defaultOn;
@@ -1154,6 +1186,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Unused, null));
                 ret.Add((Resistance, null));
                 ret.Add((CounterEffectCount, null));
+                ret.Add((Unknown, null));
                 ret.Add((Light, null));
                 ret.Add((ProjectileSpeed, null));
                 ret.Add((EffectShader, null));
@@ -1319,7 +1352,8 @@ namespace Mutagen.Bethesda.Fallout3
         new Single BaseCost { get; set; }
         new Int32 Unused { get; set; }
         new ActorValue Resistance { get; set; }
-        new UInt32 CounterEffectCount { get; set; }
+        new UInt16 CounterEffectCount { get; set; }
+        new UInt16 Unknown { get; set; }
         new IFormLink<ILightGetter> Light { get; set; }
         new Single ProjectileSpeed { get; set; }
         new IFormLink<IEffectShaderGetter> EffectShader { get; set; }
@@ -1371,7 +1405,8 @@ namespace Mutagen.Bethesda.Fallout3
         Single BaseCost { get; }
         Int32 Unused { get; }
         ActorValue Resistance { get; }
-        UInt32 CounterEffectCount { get; }
+        UInt16 CounterEffectCount { get; }
+        UInt16 Unknown { get; }
         IFormLinkGetter<ILightGetter> Light { get; }
         Single ProjectileSpeed { get; }
         IFormLinkGetter<IEffectShaderGetter> EffectShader { get; }
@@ -1569,18 +1604,19 @@ namespace Mutagen.Bethesda.Fallout3
         Unused = 13,
         Resistance = 14,
         CounterEffectCount = 15,
-        Light = 16,
-        ProjectileSpeed = 17,
-        EffectShader = 18,
-        ObjectDisplayShader = 19,
-        EffectSound = 20,
-        BoltSound = 21,
-        HitSound = 22,
-        AreaSound = 23,
-        ConstantEffectEnchantmentFactor = 24,
-        ConstantEffectBarterFactor = 25,
-        Archetype = 26,
-        CounterEffects = 27,
+        Unknown = 16,
+        Light = 17,
+        ProjectileSpeed = 18,
+        EffectShader = 19,
+        ObjectDisplayShader = 20,
+        EffectSound = 21,
+        BoltSound = 22,
+        HitSound = 23,
+        AreaSound = 24,
+        ConstantEffectEnchantmentFactor = 25,
+        ConstantEffectBarterFactor = 26,
+        Archetype = 27,
+        CounterEffects = 28,
     }
     #endregion
 
@@ -1591,9 +1627,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 21;
+        public const ushort AdditionalFieldCount = 22;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 29;
 
         public static readonly Type MaskType = typeof(MagicEffect.Mask<>);
 
@@ -1688,7 +1724,8 @@ namespace Mutagen.Bethesda.Fallout3
             item.BaseCost = default(Single);
             item.Unused = default(Int32);
             item.Resistance = default(ActorValue);
-            item.CounterEffectCount = default(UInt32);
+            item.CounterEffectCount = default(UInt16);
+            item.Unknown = default(UInt16);
             item.Light.Clear();
             item.ProjectileSpeed = default(Single);
             item.EffectShader.Clear();
@@ -1807,6 +1844,7 @@ namespace Mutagen.Bethesda.Fallout3
             ret.Unused = item.Unused == rhs.Unused;
             ret.Resistance = item.Resistance == rhs.Resistance;
             ret.CounterEffectCount = item.CounterEffectCount == rhs.CounterEffectCount;
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.Light = item.Light.Equals(rhs.Light);
             ret.ProjectileSpeed = item.ProjectileSpeed.EqualsWithin(rhs.ProjectileSpeed);
             ret.EffectShader = item.EffectShader.Equals(rhs.EffectShader);
@@ -1910,6 +1948,10 @@ namespace Mutagen.Bethesda.Fallout3
             if (printMask?.CounterEffectCount ?? true)
             {
                 sb.AppendItem(item.CounterEffectCount, "CounterEffectCount");
+            }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendItem(item.Unknown, "Unknown");
             }
             if (printMask?.Light ?? true)
             {
@@ -2060,6 +2102,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.CounterEffectCount != rhs.CounterEffectCount) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.Unknown) ?? true))
+            {
+                if (lhs.Unknown != rhs.Unknown) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.Light) ?? true))
             {
                 if (!lhs.Light.Equals(rhs.Light)) return false;
@@ -2161,6 +2207,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.Unused);
             hash.Add(item.Resistance);
             hash.Add(item.CounterEffectCount);
+            hash.Add(item.Unknown);
             hash.Add(item.Light);
             hash.Add(item.ProjectileSpeed);
             hash.Add(item.EffectShader);
@@ -2376,6 +2423,10 @@ namespace Mutagen.Bethesda.Fallout3
             if ((copyMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.CounterEffectCount) ?? true))
             {
                 item.CounterEffectCount = rhs.CounterEffectCount;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown;
             }
             if ((copyMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.Light) ?? true))
             {
@@ -2695,6 +2746,7 @@ namespace Mutagen.Bethesda.Fallout3
                     item.Resistance,
                     length: 4);
                 writer.Write(item.CounterEffectCount);
+                writer.Write(item.Unknown);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.Light);
@@ -2891,8 +2943,10 @@ namespace Mutagen.Bethesda.Fallout3
                     item.Resistance = EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 4);
-                    if (dataFrame.Remaining < 4) return null;
-                    item.CounterEffectCount = dataFrame.ReadUInt32();
+                    if (dataFrame.Remaining < 2) return null;
+                    item.CounterEffectCount = dataFrame.ReadUInt16();
+                    if (dataFrame.Remaining < 2) return null;
+                    item.Unknown = dataFrame.ReadUInt16();
                     if (dataFrame.Remaining < 4) return null;
                     item.Light.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (dataFrame.Remaining < 4) return null;
@@ -3043,7 +3097,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region CounterEffectCount
         private int _CounterEffectCountLocation => _DATALocation!.Value.Min + 0x14;
         private bool _CounterEffectCount_IsSet => _DATALocation.HasValue;
-        public UInt32 CounterEffectCount => _CounterEffectCount_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_CounterEffectCountLocation, 4)) : default(UInt32);
+        public UInt16 CounterEffectCount => _CounterEffectCount_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_CounterEffectCountLocation, 2)) : default(UInt16);
+        #endregion
+        #region Unknown
+        private int _UnknownLocation => _DATALocation!.Value.Min + 0x16;
+        private bool _Unknown_IsSet => _DATALocation.HasValue;
+        public UInt16 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_UnknownLocation, 2)) : default(UInt16);
         #endregion
         #region Light
         private int _LightLocation => _DATALocation!.Value.Min + 0x18;
