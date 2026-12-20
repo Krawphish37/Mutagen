@@ -16,6 +16,15 @@
     <WarningsAsErrors>nullable</WarningsAsErrors>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
+  <!-- The record definitions (Loqui XML) ship in the package under loqui\Mutagen.Bethesda.Fallout3\Records, the same
+       layout as the source, so a tool can describe the exact build it runs on (as the Starfield and Skyrim packages
+       do). Not copied into consuming projects (not contentFiles). Added in the outer build only, which is the one pack
+       collects files from. -->
+  <ItemGroup Condition="'$(TargetFramework)' == ''">
+    <None Include="Records\**\*.xml" Pack="true" PackagePath="loqui\Mutagen.Bethesda.Fallout3\Records\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- The generated manifest of every object's compiled properties, next to it -->
+    <None Include="Manifest\*.xml" Pack="true" PackagePath="loqui\Mutagen.Bethesda.Fallout3\Manifest\%(Filename)%(Extension)" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Loqui" />
     <PackageReference Include="Noggog.CSharpExt" />
