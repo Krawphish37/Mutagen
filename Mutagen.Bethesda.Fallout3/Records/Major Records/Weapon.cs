@@ -133,6 +133,7 @@ public partial class Weapon
         AttackThrow3 = 121,
         AttackThrow4 = 127,
         AttackThrow5 = 133,
+        // New Vegas: five power attacks came in at 97, so its mines and throws are stored 5 higher
         PlaceMineNV = 102,
         PlaceMine2NV = 108,
         AttackThrowNV = 114,

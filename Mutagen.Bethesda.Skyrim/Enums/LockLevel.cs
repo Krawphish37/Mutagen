@@ -7,5 +7,5 @@ public enum LockLevel
     Adept = 50,
     Expert = 75,
     Master = 100,
-    RequiresKey = 255,
+    RequiresKey = 255,   // the byte FF; a one-byte value is never -1
 }
