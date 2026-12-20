@@ -41,11 +41,9 @@ partial class LeveledItemBinaryOverlay
 {
     private bool _vestigialMarker;
 
-    private int? _FlagsLocation;
-    bool GetFlagsIsSetCustom() => _FlagsLocation.HasValue || _vestigialMarker;
     public partial LeveledFlag? GetFlagsCustom()
     {
-        var ret = _FlagsLocation.HasValue ? (LeveledFlag)HeaderTranslation.ExtractSubrecordMemory(_recordData, _FlagsLocation.Value, _package.MetaData.Constants)[0] : default(LeveledFlag?);
+        var ret = LeveledListChance.Flags(_chance, _flags);
         if (_vestigialMarker)
         {
             if (ret.HasValue)
@@ -59,11 +57,6 @@ partial class LeveledItemBinaryOverlay
         }
         return ret;
     }
-    partial void FlagsCustomParse(OverlayStream stream, int finalPos, int offset)
-    {
-        _FlagsLocation = (ushort)(stream.Position - offset);
-    }
-
     public partial ParseResult VestigialCustomParse(OverlayStream stream, int offset, PreviousParse lastParsed)
     {
         var subMeta = stream.ReadSubrecordHeader();

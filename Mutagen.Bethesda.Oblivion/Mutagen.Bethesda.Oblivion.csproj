@@ -29,6 +29,7 @@
     <None Remove=".editorconfig" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Records\Major Records\LeveledListChance.cs" />
     <Compile Include="Constants.cs" />
     <Compile Include="Enums\ActorValue.cs" />
     <Compile Include="Enums\ActorValueExtended.cs" />

@@ -184,6 +184,7 @@ namespace Mutagen.Bethesda.Oblivion
                     AlchemicalApparatusData_Registration.Instance,
                     AmmunitionData_Registration.Instance,
                     ArmorData_Registration.Instance,
+                    BookData_Registration.Instance,
                     ClothingData_Registration.Instance,
                     KeyData_Registration.Instance,
                     LightData_Registration.Instance,
