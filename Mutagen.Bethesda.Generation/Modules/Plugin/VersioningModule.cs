@@ -13,6 +13,19 @@ public class VersioningModule : GenerationModule
     public const string VersioningEnumName = "VersioningBreaks";
     public const string VersioningFieldName = "Versioning";
 
+    /// <summary>
+    /// The flags a reader sets when an object's data ends at break <paramref name="index"/>: that break and every
+    /// later one, since data that ends at a break reaches none of the later ones either. The overlay reader holds a
+    /// short object so (each of its length checks sets its own break); the import reader set only the break it stopped
+    /// at, so one record read both ways was not equal to itself (Fallout4.esm, CELL 017A52: a 92-byte XCLL gave
+    /// Break0, Break1, Break2 as an overlay and Break0 imported).
+    /// </summary>
+    public static string BreaksFrom(ObjectGeneration obj, string objName, int index)
+    {
+        int count = obj.Fields.Count(f => f is BreakType);
+        return string.Join(" | ", Enumerable.Range(index, Math.Max(1, count - index)).Select(i => $"{objName}.{VersioningEnumName}.Break{i}"));
+    }
+
     public override async Task LoadWrapup(ObjectGeneration obj)
     {
         await base.LoadWrapup(obj);

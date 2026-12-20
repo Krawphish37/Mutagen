@@ -851,7 +851,7 @@ public class PluginTranslationModule : BinaryTranslationModule
                             sb.AppendLine("if (frame.Complete)");
                             using (sb.CurlyBrace())
                             {
-                                sb.AppendLine($"item.{VersioningModule.VersioningFieldName} |= {obj.Name}.{VersioningModule.VersioningEnumName}.Break{breakIndex++};");
+                                sb.AppendLine($"item.{VersioningModule.VersioningFieldName} |= {VersioningModule.BreaksFrom(obj, obj.Name, breakIndex++)};");
                                 sb.AppendLine("return;");
                             }
                             continue;
