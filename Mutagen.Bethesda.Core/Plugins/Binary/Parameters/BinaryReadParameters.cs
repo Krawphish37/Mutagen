@@ -1,4 +1,5 @@
 ﻿using System.IO.Abstractions;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Masters;
@@ -39,6 +40,15 @@ public record BinaryReadParameters
     public IFileSystem? FileSystem { get; init; }
 
     /// <summary>
+    /// How a plugin file is shared while Mutagen holds it open (an overlay holds it until disposed). The default lets
+    /// other programs read it and delete, rename or replace it (a mod manager installing a new version): an overlay
+    /// that holds the old file keeps reading the old file's bytes. Adding <see cref="System.IO.FileShare.Write"/> also
+    /// lets them write into the file in place; an overlay reading it then reads whatever the bytes have become, so
+    /// only allow that when nothing will rewrite the file while it is open.
+    /// </summary>
+    public FileShare FileShare { get; init; } = PluginFileAccess.DefaultShare;
+
+    /// <summary>
     /// Optional LinkCache for cross-mod record type resolution.
     /// Required when reading records that reference records from other mods and need type information about those records.
     /// </summary>
@@ -55,4 +65,19 @@ public record BinaryReadParameters
     /// Used for split mod imports where split file ModKeys are remapped to the base ModKey.
     /// </summary>
     public IReadOnlyMasterReferenceCollection? MasterOverrides { get; init; }
+
+    /// <summary>
+    /// What reading does with a plugin whose records share a FormKey (C204). Refuse (default): it is refused when opened
+    /// with a DuplicateFormKeyException naming every clashing pair (Starfield: checked from the record headers, groups
+    /// and records alike; other games: within a group, as it is read). KeepLater: read as the game reads it, for tools that
+    /// look inside a broken plugin.
+    /// </summary>
+    public DuplicateFormKeyOption DuplicateFormKeys { get; init; } = DuplicateFormKeyOption.Refuse;
+
+    /// <summary>
+    /// Importing a load order (LoadOrder.Import, GameEnvironment): what happens to a plugin that can't be read (C204).
+    /// DropPlugin (default): it is left unloaded, with its error listed (LoadOrderErrors.GetLoadErrors), as are the plugins
+    /// that have it as a master; the rest loads. Throw: the import throws, as before.
+    /// </summary>
+    public PluginReadFailureOption LoadOrderReadFailures { get; init; } = PluginReadFailureOption.DropPlugin;
 }

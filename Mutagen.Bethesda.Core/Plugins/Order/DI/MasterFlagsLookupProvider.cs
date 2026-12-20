@@ -38,7 +38,16 @@ public class MasterFlagsLookupProvider : IMasterFlagsLookupProvider
             {
                 if (_fileSystem.File.Exists(x))
                 {
-                    return KeyedMasterStyle.FromPath(x, _gameReleaseContext.Release, _fileSystem);
+                    try
+                    {
+                        return KeyedMasterStyle.FromPath(x, _gameReleaseContext.Release, _fileSystem);
+                    }
+                    catch (Exception)
+                    {
+                        // A header that can't be read: the plugin fails when imported, and a load order import drops it
+                        // with its error (C204) or throws it (LoadOrderReadFailures = Throw)
+                        return null;
+                    }
                 }
 
                 return null;
@@ -48,7 +57,9 @@ public class MasterFlagsLookupProvider : IMasterFlagsLookupProvider
         var cache = new Cache<IModMasterStyledGetter, ModKey>(x => x.ModKey);
         foreach (var style in keyedMasterStyles)
         {
-            if (style == null) return null;
+            // Listed but missing on disk: the importer leaves these unloaded, so skip them here too.
+            // A present mod that does list one as a master still fails, with a MissingModException naming it.
+            if (style == null) continue;
             cache.Add(style);
         }
 

@@ -33,6 +33,14 @@
         <PackageReference Include="GameFinder.StoreHandlers.Xbox" />
     </ItemGroup>
     <ItemGroup>
+        <Compile Include="Plugins\Records\StoredFormIdForm.cs" />
+        <Compile Include="Plugins\Binary\Streams\PluginFileAccess.cs" />
+        <Compile Include="Plugins\Records\DuplicateFormKeyScan.cs" />
+        <Compile Include="Plugins\Records\DuplicateRecords.cs" />
+        <Compile Include="Plugins\Binary\Parameters\DuplicateFormKeyOption.cs" />
+        <Compile Include="Plugins\Exceptions\DuplicateFormKeyException.cs" />
+        <Compile Include="Plugins\Binary\Parameters\PluginReadFailureOption.cs" />
+        <Compile Include="Plugins\Order\LoadOrderErrors.cs" />
         <Compile Include="Plugins\Records\Mapping\AssignableTypeEnumerable.cs" />
         <Compile Include="Plugins\Cache\Internals\ModRecordIndex.cs" />
         <Compile Include="Archives\KeptOpenArchive.cs" />

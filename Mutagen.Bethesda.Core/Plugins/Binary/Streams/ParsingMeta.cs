@@ -64,6 +64,17 @@ public sealed class ParsingMeta
     public ushort? FormVersion { get; set; }
 
     /// <summary>
+    /// MajorRecordReader's ChildRecordRead.Headers (C58/W9): every major record after the first one read is read from
+    /// its header alone
+    /// </summary>
+    internal bool ChildRecordsHeadersOnly { get; set; }
+
+    /// <summary>
+    /// With <see cref="ChildRecordsHeadersOnly"/>: whether the first record (the parent) has been started
+    /// </summary>
+    internal bool HeadersOnlyParentRead { get; set; }
+
+    /// <summary>
     /// Mod header HEDR version
     /// </summary>
     public float? ModHeaderVersion { get; set; }
@@ -81,6 +92,16 @@ public sealed class ParsingMeta
 
     public IFileSystem FileSystem { get; set; } = IFileSystemExt.DefaultFilesystem;
 
+    /// <summary>
+    /// How plugin files opened for this read are shared (BinaryReadParameters.FileShare)
+    /// </summary>
+    public FileShare FileShare { get; set; } = PluginFileAccess.DefaultShare;
+
+    /// <summary>
+    /// Records sharing a FormKey already reported (DuplicateRecords.Found; shared by the parallel copies)
+    /// </summary>
+    internal Mutagen.Bethesda.Plugins.Records.DuplicateRecords.Set? Duplicates { get; set; }
+
     public ParsingMeta(
         GameConstants constants,
         ModKey modKey,
@@ -94,6 +115,17 @@ public sealed class ParsingMeta
     public static implicit operator GameConstants(ParsingMeta bundle)
     {
         return bundle.Constants;
+    }
+
+    /// <summary>
+    /// Creates a copy to hand to a parse that runs on another thread.<br/>
+    /// Shared services (masters, caches, strings lookup, link cache) are carried over by reference,
+    /// while per-record trackers such as <see cref="FormVersion"/> and <see cref="InWorldspace"/>
+    /// become independent, so one thread setting or clearing them cannot affect another.
+    /// </summary>
+    internal ParsingMeta CloneForParallelParse()
+    {
+        return (ParsingMeta)MemberwiseClone();
     }
 
     public void ReportIssue(RecordType? recordType, string note)
@@ -150,8 +182,38 @@ public sealed class ParsingMeta
         ThrowOnUnknown = readParameters.ThrowOnUnknownSubrecord;
         Parallel = readParameters.Parallel;
         FileSystem = readParameters.FileSystem.GetOrDefault();
+        FileShare = readParameters.FileShare;
         LinkCache = readParameters.LinkCache;
         MasterLinkCaches = readParameters.MasterLinkCaches;
+        DuplicateFormKeys = readParameters.DuplicateFormKeys;
+    }
+
+    /// <summary>
+    /// What reading does with records that share a FormKey (BinaryReadParameters.DuplicateFormKeys, C204)
+    /// </summary>
+    internal Mutagen.Bethesda.Plugins.Binary.Parameters.DuplicateFormKeyOption DuplicateFormKeys { get; set; }
+
+    /// <summary>
+    /// Starfield, DuplicateFormKeyOption.Refuse: refuses the plugin when it is opened if its records share a FormKey
+    /// </summary>
+    private static void CheckDuplicates(BinaryReadParameters param, GameRelease release, ModKey modKey,
+        IReadOnlySeparatedMasterPackage masters, Func<Stream> openFile, bool disposeStream)
+    {
+        var constants = GameConstants.Get(release);
+        if (param.DuplicateFormKeys != Mutagen.Bethesda.Plugins.Binary.Parameters.DuplicateFormKeyOption.Refuse
+            || !constants.SeparateMasterLoadOrders)
+        {
+            return;
+        }
+        var stream = openFile();
+        try
+        {
+            Mutagen.Bethesda.Plugins.Records.DuplicateFormKeyScan.ThrowIfAny(stream, constants, masters, modKey);
+        }
+        finally
+        {
+            if (disposeStream) stream.Dispose();
+        }
     }
 
     private void ReadModHeaderVersion(ModHeaderFrame header)
@@ -171,10 +233,17 @@ public sealed class ParsingMeta
         GameRelease release,
         ModPath modPath)
     {
-        var header = ModHeaderFrame.FromPath(modPath, release, fileSystem: param.FileSystem);
+        var header = ModHeaderFrame.FromPath(modPath, release, fileSystem: param.FileSystem, share: param.FileShare);
         var rawMasters = param.MasterOverrides
             ?? MasterReferenceCollection.FromModHeader(modPath.ModKey, header);
-        var masters = SeparatedMasterPackage.Factory(release, modPath, header.MasterStyle, rawMasters, param.MasterFlagsLookup);
+        var masters = SeparatedMasterPackage.Factory(release, modPath.ModKey, header.MasterStyle, rawMasters, param.MasterFlagsLookup);
+        if (param.DuplicateFormKeys == Mutagen.Bethesda.Plugins.Binary.Parameters.DuplicateFormKeyOption.Refuse
+            && GameConstants.Get(release).SeparateMasterLoadOrders)
+        {
+            Mutagen.Bethesda.Plugins.Records.DuplicateFormKeyScan.ThrowIfAny(modPath.Path, param.FileSystem.GetOrDefault(),
+                () => PluginFileAccess.OpenRead(param.FileSystem, modPath.Path, param.FileShare),
+                GameConstants.Get(release), masters, modPath.ModKey);
+        }
         var meta = new ParsingMeta(GameConstants.Get(release), modPath.ModKey, masters);
         meta.ReadModHeaderVersion(header);
         meta.Absorb(param);
@@ -191,6 +260,28 @@ public sealed class ParsingMeta
         var rawMasters = param.MasterOverrides
             ?? MasterReferenceCollection.FromModHeader(modKey, header);
         stream.Position = 0;
+        var masters = SeparatedMasterPackage.Factory(release, modKey, header.MasterStyle, rawMasters, param.MasterFlagsLookup);
+        CheckDuplicates(param, release, modKey, masters, () => stream, disposeStream: false);
+        var meta = new ParsingMeta(GameConstants.Get(release), modKey, masters);
+        meta.ReadModHeaderVersion(header);
+        meta.Absorb(param);
+        return meta;
+    }
+
+    /// <summary>
+    /// The reading state for a plugin's header (TES4) alone (C58/W17): its masters as <see cref="Factory(BinaryReadParameters, GameRelease, ModPath)"/>
+    /// takes them, without the checks that walk the rest of the file (how the mod stores its own FormIDs, duplicate
+    /// FormKeys), which the header doesn't need. A master whose size isn't known is an error, as when the plugin is
+    /// opened (C180).
+    /// </summary>
+    internal static ParsingMeta FactoryForModHeader(
+        BinaryReadParameters param,
+        GameRelease release,
+        ModKey modKey,
+        ModHeaderFrame header)
+    {
+        var rawMasters = param.MasterOverrides
+            ?? MasterReferenceCollection.FromModHeader(modKey, header);
         var masters = SeparatedMasterPackage.Factory(release, modKey, header.MasterStyle, rawMasters, param.MasterFlagsLookup);
         var meta = new ParsingMeta(GameConstants.Get(release), modKey, masters);
         meta.ReadModHeaderVersion(header);

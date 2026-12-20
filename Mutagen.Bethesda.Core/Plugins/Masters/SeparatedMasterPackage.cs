@@ -1,4 +1,5 @@
 using System.IO.Abstractions;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -26,6 +27,176 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
     public IReadOnlyList<ModKey> Small { get; private set; } = null!;
     public ModKey CurrentMod { get; private set; }
     public IReadOnlyMasterReferenceCollection Raw { get; private set; } = null!;
+
+    /// <summary>
+    /// The current mod's own size (its header flags): a Small or Medium mod can store its own FormIDs in two forms, its
+    /// full index (<see cref="OwnIndex"/> of Full) and the form of its size (FE + its small index, FD + its medium index)
+    /// </summary>
+    public MasterStyle OwnHeaderStyle { get; private set; }
+
+    /// <summary>
+    /// How a FormID is stored (C203): its form by its top byte (FE Small, FD Medium, else Full), or
+    /// past the list when its index is past both the masters of that size and the mod's own place in that form (the
+    /// mod's own place exists in the full form and in the form of its own size only: an FE form at the small index of
+    /// a Full or Medium mod is past the list). Public since C58 (W8): the rule SFSearch's FormID forms follow.
+    /// </summary>
+    /// <param name="raw">A FormID as the mod's file stores it</param>
+    /// <param name="own">Whether it reads as the mod's own record (its own place in a form, or past the list); false
+    /// for 0, the null FormID</param>
+    public Mutagen.Bethesda.Plugins.Records.StoredFormIdForm Classify(uint raw, out bool own)
+    {
+        ExtractFormIdInfo(new FormID(raw), out var style, out var index, out _, out _);
+        uint mastersOfStyle = style switch
+        {
+            MasterStyle.Small => _ownSmallIndex,
+            MasterStyle.Medium => _ownMediumIndex,
+            _ => _ownFullIndex,
+        };
+        own = index >= mastersOfStyle && raw != 0;
+        // The mod's own place exists in the full form and in the form of its own size only
+        var ownPlace = style == MasterStyle.Full || style == OwnHeaderStyle;
+        if (index > mastersOfStyle || (index == mastersOfStyle && !ownPlace))
+        {
+            return Mutagen.Bethesda.Plugins.Records.StoredFormIdForm.PastTheList;
+        }
+        return style switch
+        {
+            MasterStyle.Small => Mutagen.Bethesda.Plugins.Records.StoredFormIdForm.Small,
+            MasterStyle.Medium => Mutagen.Bethesda.Plugins.Records.StoredFormIdForm.Medium,
+            _ => Mutagen.Bethesda.Plugins.Records.StoredFormIdForm.Full,
+        };
+    }
+
+    /// <summary>
+    /// The FormKey a stored FormID reads as, as one number (DuplicateFormKeyScan, C204): a master's FormID as stored, and
+    /// any form of the mod's own (its place in any form, or an index past the list) as 1 &lt;&lt; 32 + its ID
+    /// </summary>
+    /// <summary>What DuplicateKey depends on (the counts of masters of each size), for caching a file's check</summary>
+    internal string DuplicateKeySignature => $"{_ownFullIndex}:{_ownMediumIndex}:{_ownSmallIndex}";
+
+    internal ulong DuplicateKey(uint raw)
+    {
+        ExtractFormIdInfo(new FormID(raw), out var style, out var index, out var id, out _);
+        uint mastersOfStyle = style switch
+        {
+            MasterStyle.Small => _ownSmallIndex,
+            MasterStyle.Medium => _ownMediumIndex,
+            _ => _ownFullIndex,
+        };
+        return index < mastersOfStyle ? raw : (1UL << 32) | id;
+    }
+
+    /// <summary>
+    /// The index the current mod's own FormIDs take in one numbering: the number of its masters of that size. Full: the
+    /// top byte (03xxxxxx for a mod with three Full masters); Medium: FD + this index + 4 hex digits; Small: FE + this
+    /// index (3 hex digits) + 3 hex digits. An index past it, in any numbering, reads as the mod too (past the list).
+    /// </summary>
+    /// <param name="style">The numbering</param>
+    public uint OwnIndex(MasterStyle style) => style switch
+    {
+        MasterStyle.Full => _ownFullIndex,
+        MasterStyle.Medium => _ownMediumIndex,
+        MasterStyle.Small => _ownSmallIndex,
+        _ => throw new ArgumentOutOfRangeException(nameof(style), style, null)
+    };
+
+    /// <summary>
+    /// Every FormID the mod's file can store that reads back as a FormKey (C58/W8), the form <see cref="GetFormID"/>
+    /// writes first:
+    /// <list type="bullet">
+    /// <item>the null FormKey: 0 alone;</item>
+    /// <item>a master's record: its one form, its master's index in the numbering of the master's size (none when the
+    /// ID doesn't fit that numbering);</item>
+    /// <item>the mod's own record: its full index (when the ID fits 6 hex digits), and for a Small or Medium mod the form
+    /// of its size (when the ID fits 3 or 4 hex digits); with <paramref name="includePastList"/>, also every index past
+    /// the list in each numbering the ID fits, which the game and Mutagen read as the mod too (decision 6.1).</item>
+    /// </list>
+    /// A FormKey of a mod that is neither a master nor the mod itself has none. The forms are the stored values for
+    /// which <see cref="GetFormKey"/> gives the FormKey (0 aside, the null FormID).
+    /// </summary>
+    /// <param name="formKey">The FormKey</param>
+    /// <param name="includePastList">Also the indices past the list (as <see cref="Classify"/> calls them)</param>
+    public IEnumerable<FormID> EnumerateStoredForms(FormKey formKey, bool includePastList = false)
+    {
+        if (formKey == FormKey.Null)
+        {
+            yield return FormID.Null;
+            yield break;
+        }
+        var id = formKey.ID;
+        if (formKey.ModKey != CurrentMod)
+        {
+            if (TryLookupModKey(formKey.ModKey, reference: true, out var masterStyle, out var masterIndex)
+                && id <= FormID.IdMask(masterStyle))
+            {
+                yield return FormID.Factory(masterStyle, masterIndex, id);
+            }
+            yield break;
+        }
+        var seen = new HashSet<uint>();
+        uint? written = null;
+        try
+        {
+            written = GetFormID(formKey).Raw;
+        }
+        catch (TooManyMastersException)
+        {
+            // Its index doesn't fit the form it would be written in: the other forms still read as it
+        }
+        if (written is { } w && seen.Add(w)) yield return new FormID(w);
+        foreach (var raw in OwnForms(id, includePastList))
+        {
+            if (raw != 0 && seen.Add(raw)) yield return new FormID(raw);
+        }
+    }
+
+    // The mod's own forms of an ID in each numbering: its own place (full index; the FE / FD index of its own size),
+    // then the indices past the list
+    private IEnumerable<uint> OwnForms(uint id, bool includePastList)
+    {
+        if (id <= FormID.FullIdMask && _ownFullIndex < IndexCapacity(MasterStyle.Full))
+        {
+            yield return FormID.Factory(MasterStyle.Full, _ownFullIndex, id).Raw;
+        }
+        if (OwnHeaderStyle == MasterStyle.Small && id <= FormID.SmallIdMask && _ownSmallIndex < IndexCapacity(MasterStyle.Small))
+        {
+            yield return FormID.Factory(MasterStyle.Small, _ownSmallIndex, id).Raw;
+        }
+        if (OwnHeaderStyle == MasterStyle.Medium && id <= FormID.MediumIdMask && _ownMediumIndex < IndexCapacity(MasterStyle.Medium))
+        {
+            yield return FormID.Factory(MasterStyle.Medium, _ownMediumIndex, id).Raw;
+        }
+        if (!includePastList) yield break;
+        if (id <= FormID.FullIdMask)
+        {
+            for (uint index = _ownFullIndex + 1; index < IndexCapacity(MasterStyle.Full); index++)
+            {
+                yield return FormID.Factory(MasterStyle.Full, index, id).Raw;
+            }
+        }
+        if (id <= FormID.MediumIdMask)
+        {
+            // The Medium numbering's own index is the mod's own place only for a Medium mod
+            var first = _ownMediumIndex + (OwnHeaderStyle == MasterStyle.Medium ? 1u : 0u);
+            for (uint index = first; index < IndexCapacity(MasterStyle.Medium); index++)
+            {
+                yield return FormID.Factory(MasterStyle.Medium, index, id).Raw;
+            }
+        }
+        if (id <= FormID.SmallIdMask)
+        {
+            var first = _ownSmallIndex + (OwnHeaderStyle == MasterStyle.Small ? 1u : 0u);
+            for (uint index = first; index < IndexCapacity(MasterStyle.Small); index++)
+            {
+                yield return FormID.Factory(MasterStyle.Small, index, id).Raw;
+            }
+        }
+    }
+
+    // The indices the mod's own FormIDs take in each form: the number of masters of that size
+    private uint _ownFullIndex;
+    private uint _ownMediumIndex;
+    private uint _ownSmallIndex;
 
     private IReadOnlyDictionary<ModKey, MasterStyleIndex> _lookup = null!;
 
@@ -78,6 +249,40 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
         var header = ModHeaderFrame.FromPath(modPath, release, fileSystem: fileSystem);
         var masters = MasterReferenceCollection.FromModHeader(modPath.ModKey, header);
         return Factory(release, modPath.ModKey, header.MasterStyle, masters, masterFlagLookup);
+    }
+
+    /// <summary>
+    /// The package of a mod of a game with separated master numbering (Starfield) from its masters alone (C58/W8): the
+    /// masters in the order its header lists them, each with its size, and the mod's own size. No load order, master
+    /// file or mod file is read. Every master's size is given, so none is missing (C180: a master whose size isn't
+    /// known stays an error where a plugin is opened).
+    /// </summary>
+    /// <param name="currentMod">The mod</param>
+    /// <param name="ownStyle">The mod's own size (its header flags)</param>
+    /// <param name="masters">Its masters in header order, with their sizes</param>
+    /// <exception cref="ArgumentException">A master is listed twice, or is the mod itself</exception>
+    /// <exception cref="TooManyMastersException">The masters of a size need more indices than a FormID holds</exception>
+    public static SeparatedMasterPackage FromMasterStyles(
+        ModKey currentMod,
+        MasterStyle ownStyle,
+        IReadOnlyList<KeyedMasterStyle> masters)
+    {
+        var lookup = new Cache<IModMasterStyledGetter, ModKey>(x => x.ModKey);
+        var listed = new HashSet<ModKey>();
+        foreach (var master in masters)
+        {
+            if (master.ModKey == currentMod)
+            {
+                throw new ArgumentException($"{currentMod} can't be its own master", nameof(masters));
+            }
+            if (!listed.Add(master.ModKey))
+            {
+                throw new ArgumentException($"{master.ModKey} is listed twice as a master of {currentMod}", nameof(masters));
+            }
+            lookup.Set(master);
+        }
+        var collection = new MasterReferenceCollection(currentMod, masters.Select(m => new MasterReference() { Master = m.ModKey }));
+        return (SeparatedMasterPackage)Separate(currentMod, ownStyle, collection, lookup);
     }
 
     internal class NotSeparatedMasterPackage : IReadOnlySeparatedMasterPackage
@@ -233,6 +438,13 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
             AddToList(mod, master);
         }
 
+        // Every master has to fit its FormID field.  Full indices end below 0xFD, as 0xFD and 0xFE in the
+        // top byte mark Medium and Small FormIDs.  The mod's own index is only checked once it is used
+        // (CheckOwnIndexFits on write, GetFormID), as a mod that only overrides records never needs one.
+        CheckMasterCount(currentModKey, MasterStyle.Full, normal);
+        CheckMasterCount(currentModKey, MasterStyle.Medium, medium);
+        CheckMasterCount(currentModKey, MasterStyle.Small, small);
+
         if (_starfieldMasters.Contains(currentModKey))
         {
             AddToListViaStyle(style, currentModKey);
@@ -249,6 +461,10 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
             Small = small,
             Raw = masters,
             CurrentMod = masters.CurrentMod,
+            OwnHeaderStyle = style,
+            _ownFullIndex = (uint)normal.Count(m => m != currentModKey),
+            _ownMediumIndex = (uint)medium.Count(m => m != currentModKey),
+            _ownSmallIndex = (uint)small.Count(m => m != currentModKey),
         };
         var lookup = new Dictionary<ModKey, MasterStyleIndex>();
         FillLookup(ret.Full, lookup, MasterStyle.Full);
@@ -256,6 +472,69 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
         FillLookup(ret.Medium, lookup, MasterStyle.Medium);
         ret._lookup = lookup;
         return ret;
+    }
+
+    /// <summary>
+    /// How many indices a FormID of the given style can address
+    /// </summary>
+    private static uint IndexCapacity(MasterStyle style) => style switch
+    {
+        // 0x00-0xFC
+        MasterStyle.Full => FormID.MediumMasterMarker,
+        // 0x00-0xFF
+        MasterStyle.Medium => (FormID.MediumMasterIndexMask >> FormID.MediumMasterIndexShift) + 1,
+        // 0x000-0xFFF
+        MasterStyle.Small => (FormID.LightMasterIndexMask >> FormID.LightMasterIndexShift) + 1,
+        _ => throw new ArgumentOutOfRangeException(nameof(style), style, null)
+    };
+
+    private static void CheckMasterCount(
+        ModKey currentModKey,
+        MasterStyle style,
+        IReadOnlyList<ModKey> masters)
+    {
+        var capacity = IndexCapacity(style);
+        if (masters.Count <= capacity) return;
+        throw new TooManyMastersException(
+            currentModKey,
+            masters.ToArray(),
+            $"{currentModKey} has too many {style} masters on masters list. {masters.Count} {style} masters need indices, but only {capacity} fit in a FormID.");
+    }
+
+    private IReadOnlyList<ModKey> ListForStyle(MasterStyle style) => style switch
+    {
+        MasterStyle.Full => Full,
+        MasterStyle.Medium => Medium,
+        MasterStyle.Small => Small,
+        _ => throw new ArgumentOutOfRangeException(nameof(style), style, null)
+    };
+
+    /// <summary>
+    /// Throws if the mod's own FormIDs would need an index past what their FormID field can hold.
+    /// Only relevant for a mod that has records of its own, or links to them.
+    /// </summary>
+    internal void CheckOwnIndexFits()
+    {
+        if (!TryLookupModKey(CurrentMod, reference: true, out var style, out var index)) return;
+        if (index < IndexCapacity(style)) return;
+        throw OwnIndexDoesNotFit(style, index);
+    }
+
+    /// <summary>
+    /// Throws if the mod's full index can't hold its own FormIDs (a Small/Medium mod writes an own object ID too big for
+    /// its FE / FD form with its full index)
+    /// </summary>
+    internal void CheckOwnFullIndexFits()
+    {
+        if (_ownFullIndex >= IndexCapacity(MasterStyle.Full)) throw OwnIndexDoesNotFit(MasterStyle.Full, _ownFullIndex);
+    }
+
+    private TooManyMastersException OwnIndexDoesNotFit(MasterStyle style, uint index)
+    {
+        return new TooManyMastersException(
+            CurrentMod,
+            ListForStyle(style).Where(x => x != CurrentMod).ToArray(),
+            $"{CurrentMod} has too many {style} masters on masters list to also hold its own records. They would need {style} index 0x{index:X}, but only {IndexCapacity(style)} {style} indices fit in a FormID.");
     }
 
     public static IReadOnlySeparatedMasterPackage FromConstants(GameConstants constants, ModPath path,
@@ -345,6 +624,21 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
                 this);
         }
 
+        if (index >= IndexCapacity(style))
+        {
+            // Separate already checked the masters, so only the mod's own index can get here
+            throw OwnIndexDoesNotFit(style, index);
+        }
+
+        if (style != MasterStyle.Full && formKey.ModKey == CurrentMod && formKey.ID > FormID.IdMask(style))
+        {
+            // The mod's own FormID in the form of its size has fewer ID bits, and masking would make it another record.
+            // Its full index holds the whole ID with the same meaning (such a FormID can't be one of the mod's records:
+            // the writer refuses new ones; it is a link stored that way, e.g. a master index past the list).
+            if (_ownFullIndex >= IndexCapacity(MasterStyle.Full)) throw OwnIndexDoesNotFit(MasterStyle.Full, _ownFullIndex);
+            return FormID.Factory(MasterStyle.Full, _ownFullIndex, formKey.ID);
+        }
+
         return FormID.Factory(style, index, formKey.ID);
     }
 
@@ -365,6 +659,8 @@ public class SeparatedMasterPackage : IReadOnlySeparatedMasterPackage
 
         if (index >= loadOrder.Count)
         {
+            // A master index past the list (or the plugin's own FormIDs in a style it isn't listed in) reads as the plugin
+            // itself, but is written back as the plugin's own FormID.
             return new FormKey(
                 CurrentMod,
                 id);
