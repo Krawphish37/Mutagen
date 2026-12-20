@@ -40,7 +40,8 @@
   <Object name="AIPackageData" objType="Subrecord" recordType="PKDT">
     <Fields>
       <Enum name="Flags" enumName="AIPackage.Flag" byteLength="4" binary="Custom" />
-      <Enum name="Type" enumName="AIPackage.Types" byteLength="4" binary="Custom" />
+      <Enum name="Type" enumName="AIPackage.Types" byteLength="1" binary="Custom" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" binary="Custom" />
     </Fields>
   </Object>
 </Loqui>

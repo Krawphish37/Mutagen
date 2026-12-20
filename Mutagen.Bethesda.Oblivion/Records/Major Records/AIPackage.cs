@@ -60,7 +60,9 @@ partial class AIPackageDataBinaryCreateTranslation
         {
             var span = frame.Reader.ReadSpan(8);
             item.Flags = Enums<AIPackage.Flag>.Convert(BinaryPrimitives.ReadUInt32LittleEndian(span));
-            item.Type = Enums<AIPackage.Types>.Convert(span[4]);   // one byte; the three after it are filler
+            item.Type = Enums<AIPackage.Types>.Convert(span[4]);
+            // The three bytes after the type hold values in the official files (05 CD CD CD in 139 packages)
+            item.Unknown = span.Slice(5, 3).ToArray();
         }
         else if (frame.Remaining == 4)
         {
@@ -77,6 +79,10 @@ partial class AIPackageDataBinaryCreateTranslation
     public static partial void FillBinaryTypeCustom(MutagenFrame frame, IAIPackageData item)
     {
     }
+
+    public static partial void FillBinaryUnknownCustom(MutagenFrame frame, IAIPackageData item)
+    {
+    }
 }
 
 partial class AIPackageDataBinaryWriteTranslation
@@ -91,10 +97,14 @@ partial class AIPackageDataBinaryWriteTranslation
             writer,
             item.Type,
             length: 1);
-        writer.WriteZeros(3);
+        writer.Write(item.Unknown.Span);
     }
 
     public static partial void WriteBinaryTypeCustom(MutagenWriter writer, IAIPackageDataGetter item)
+    {
+    }
+
+    public static partial void WriteBinaryUnknownCustom(MutagenWriter writer, IAIPackageDataGetter item)
     {
     }
 }
@@ -123,5 +133,10 @@ partial class AIPackageDataBinaryOverlay
         {
             return Enums<AIPackage.Types>.Convert(_structData[2]);
         }
+    }
+
+    public partial ReadOnlyMemorySlice<byte> GetUnknownCustom(int location)
+    {
+        return _structData.Length > 4 ? _structData.Slice(5, 3) : new byte[3];
     }
 }

@@ -57,6 +57,17 @@ namespace Mutagen.Bethesda.Oblivion
         #region Type
         public AIPackage.Types Type { get; set; } = default(AIPackage.Types);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IAIPackageDataGetter.Unknown => this.Unknown;
+        #endregion
 
         #region To String
 
@@ -98,14 +109,17 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 this.Flags = initialValue;
                 this.Type = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Flags,
-                TItem Type)
+                TItem Type,
+                TItem Unknown)
             {
                 this.Flags = Flags;
                 this.Type = Type;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -119,6 +133,7 @@ namespace Mutagen.Bethesda.Oblivion
             #region Members
             public TItem Flags;
             public TItem Type;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -133,6 +148,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Type, rhs.Type)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -140,6 +156,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var hash = new HashCode();
                 hash.Add(this.Flags);
                 hash.Add(this.Type);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -150,6 +167,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.Type)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -159,6 +177,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (eval(this.Flags)) return true;
                 if (eval(this.Type)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -175,6 +194,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 obj.Flags = eval(this.Flags);
                 obj.Type = eval(this.Type);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -200,6 +220,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.Type ?? true)
                     {
                         sb.AppendItem(Type, "Type");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -227,6 +251,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             public Exception? Flags;
             public Exception? Type;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -239,6 +264,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return Flags;
                     case AIPackageData_FieldIndex.Type:
                         return Type;
+                    case AIPackageData_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -254,6 +281,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case AIPackageData_FieldIndex.Type:
                         this.Type = ex;
+                        break;
+                    case AIPackageData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -271,6 +301,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case AIPackageData_FieldIndex.Type:
                         this.Type = (Exception?)obj;
                         break;
+                    case AIPackageData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -281,6 +314,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Overall != null) return true;
                 if (Flags != null) return true;
                 if (Type != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -312,6 +346,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     sb.AppendItem(Type, "Type");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -322,6 +359,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var ret = new ErrorMask();
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Type = this.Type.Combine(rhs.Type);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -347,6 +385,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool OnOverall;
             public bool Flags;
             public bool Type;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -358,6 +397,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.OnOverall = onOverall;
                 this.Flags = defaultOn;
                 this.Type = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -375,6 +415,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 ret.Add((Flags, null));
                 ret.Add((Type, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -449,6 +490,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         new AIPackage.Flag Flags { get; set; }
         new AIPackage.Types Type { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface IAIPackageDataGetter :
@@ -465,6 +507,7 @@ namespace Mutagen.Bethesda.Oblivion
         static ILoquiRegistration StaticRegistration => AIPackageData_Registration.Instance;
         AIPackage.Flag Flags { get; }
         AIPackage.Types Type { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -636,6 +679,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         Flags = 0,
         Type = 1,
+        Unknown = 2,
     }
     #endregion
 
@@ -646,9 +690,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(AIPackageData.Mask<>);
 
@@ -723,6 +767,7 @@ namespace Mutagen.Bethesda.Oblivion
             ClearPartial();
             item.Flags = default(AIPackage.Flag);
             item.Type = default(AIPackage.Types);
+            item.Unknown = new byte[3];
         }
         
         #region Mutagen
@@ -778,6 +823,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ret.Flags = item.Flags == rhs.Flags;
             ret.Type = item.Type == rhs.Type;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
         public string Print(
@@ -830,6 +876,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Type, "Type");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
         }
         
         #region Equals and Hash
@@ -847,6 +897,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Type != rhs.Type) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)AIPackageData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             return true;
         }
         
@@ -855,6 +909,7 @@ namespace Mutagen.Bethesda.Oblivion
             var hash = new HashCode();
             hash.Add(item.Flags);
             hash.Add(item.Type);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -894,6 +949,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)AIPackageData_FieldIndex.Type) ?? true))
             {
                 item.Type = rhs.Type;
+            }
+            if ((copyMask?.GetShouldTranslate((int)AIPackageData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1025,6 +1084,9 @@ namespace Mutagen.Bethesda.Oblivion
             AIPackageDataBinaryWriteTranslation.WriteBinaryType(
                 writer: writer,
                 item: item);
+            AIPackageDataBinaryWriteTranslation.WriteBinaryUnknown(
+                writer: writer,
+                item: item);
         }
 
         public static partial void WriteBinaryFlagsCustom(
@@ -1049,6 +1111,19 @@ namespace Mutagen.Bethesda.Oblivion
             IAIPackageDataGetter item)
         {
             WriteBinaryTypeCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryUnknownCustom(
+            MutagenWriter writer,
+            IAIPackageDataGetter item);
+
+        public static void WriteBinaryUnknown(
+            MutagenWriter writer,
+            IAIPackageDataGetter item)
+        {
+            WriteBinaryUnknownCustom(
                 writer: writer,
                 item: item);
         }
@@ -1101,6 +1176,11 @@ namespace Mutagen.Bethesda.Oblivion
                 frame: frame,
                 item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Unknown");
+            AIPackageDataBinaryCreateTranslation.FillBinaryUnknownCustom(
+                frame: frame,
+                item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
         public static partial void FillBinaryFlagsCustom(
@@ -1108,6 +1188,10 @@ namespace Mutagen.Bethesda.Oblivion
             IAIPackageData item);
 
         public static partial void FillBinaryTypeCustom(
+            MutagenFrame frame,
+            IAIPackageData item);
+
+        public static partial void FillBinaryUnknownCustom(
             MutagenFrame frame,
             IAIPackageData item);
 
@@ -1181,6 +1265,10 @@ namespace Mutagen.Bethesda.Oblivion
         #region Type
         public partial AIPackage.Types GetTypeCustom(int location);
         public AIPackage.Types Type => GetTypeCustom(location: 0x4);
+        #endregion
+        #region Unknown
+        public partial ReadOnlyMemorySlice<Byte> GetUnknownCustom(int location);
+        public ReadOnlyMemorySlice<Byte> Unknown => GetUnknownCustom(location: 0x5);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

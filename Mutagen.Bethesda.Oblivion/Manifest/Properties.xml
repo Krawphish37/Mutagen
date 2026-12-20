@@ -20,7 +20,8 @@
   </Object>
   <Object name="AIPackageData" objType="Subrecord" recordTypes="PKDT">
     <Property name="Flags" type="AIPackage.Flag" field="Enum" nullable="false" binary="Custom" offset="0" length="4" reader="Flags" />
-    <Property name="Type" type="AIPackage.Types" field="Enum" nullable="false" binary="Custom" offset="4" length="4" reader="Type" />
+    <Property name="Type" type="AIPackage.Types" field="Enum" nullable="false" binary="Custom" offset="4" length="1" reader="Type" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Custom" offset="5" length="3" reader="Unknown" />
   </Object>
   <Object name="AIPackageLocation" objType="Subrecord" recordTypes="PLDT">
     <Property name="Type" type="AIPackageLocation.LocationType" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
