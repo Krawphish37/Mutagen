@@ -1,4 +1,5 @@
-﻿using System.Collections.Immutable;
+﻿using System.Collections.Concurrent;
+using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using Loqui;
 using Mutagen.Bethesda.Plugins.Records;
@@ -18,7 +19,7 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
     private readonly Func<IMajorRecordGetter, TryGet<TKey>> _keyGetter;
     private readonly Func<TKey, bool> _shortCircuit;
     private readonly IEqualityComparer<TKey>? _equalityComparer;
-    private readonly Dictionary<Type, DepthCache<TKey, LinkCacheItem>> _winningRecords = new();
+    private readonly ConcurrentDictionary<Type, (DepthCache<TKey, LinkCacheItem> Cache, Type EnumerationType)> _winningRecords = new();
     private readonly Dictionary<Type, DepthCache<TKey, ImmutableList<LinkCacheItem>>> _allRecords = new();
 
     static ImmutableLoadOrderLinkCacheCategory()
@@ -46,32 +47,43 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
         _equalityComparer = equalityComparer;
     }
 
-    private DepthCache<TKey, LinkCacheItem> GetTypeCache(Type type)
+    private DepthCache<TKey, LinkCacheItem> GetTypeCache(Type type, out Type enumerationType)
     {
+        // Types queried before can be looked up without locking
+        if (_winningRecords.TryGetValue(type, out var entry))
+        {
+            enumerationType = entry.EnumerationType;
+            return entry.Cache;
+        }
+
         lock (_winningRecords)
         {
             // Get cache object by type
-            if (!_winningRecords.TryGetValue(type, out var cache))
+            if (!_winningRecords.TryGetValue(type, out entry))
             {
-                cache = new DepthCache<TKey, LinkCacheItem>(_equalityComparer);
+                var cache = new DepthCache<TKey, LinkCacheItem>(_equalityComparer);
                 if (type == typeof(IMajorRecord)
                     || type == typeof(IMajorRecordGetter))
                 {
-                    _winningRecords[typeof(IMajorRecord)] = cache;
-                    _winningRecords[typeof(IMajorRecordGetter)] = cache;
+                    // Shared by both forms, so fill with the getter form, which read-only records also implement
+                    entry = (cache, typeof(IMajorRecordGetter));
+                    _winningRecords[typeof(IMajorRecord)] = entry;
+                    _winningRecords[typeof(IMajorRecordGetter)] = entry;
                 }
                 else if (LoquiRegistration.TryGetRegister(type, out var registration))
                 {
-                    _winningRecords[registration.ClassType] = cache;
-                    _winningRecords[registration.GetterType] = cache;
-                    _winningRecords[registration.SetterType] = cache;
+                    // Shared by all forms, so fill with the getter form, which read-only records also implement
+                    entry = (cache, registration.GetterType);
+                    _winningRecords[registration.ClassType] = entry;
+                    _winningRecords[registration.GetterType] = entry;
+                    _winningRecords[registration.SetterType] = entry;
                     if (registration.InternalGetterType != null)
                     {
-                        _winningRecords[registration.InternalGetterType] = cache;
+                        _winningRecords[registration.InternalGetterType] = entry;
                     }
                     if (registration.InternalSetterType != null)
                     {
-                        _winningRecords[registration.InternalSetterType] = cache;
+                        _winningRecords[registration.InternalSetterType] = entry;
                     }
                 }
                 else
@@ -80,10 +92,12 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
                     {
                         throw new ArgumentException($"A lookup was queried for an unregistered type: {type.Name}");
                     }
-                    _winningRecords[type] = cache;
+                    entry = (cache, type);
+                    _winningRecords[type] = entry;
                 }
             }
-            return cache;
+            enumerationType = entry.EnumerationType;
+            return entry.Cache;
         }
     }
 
@@ -95,13 +109,14 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
         cache.Depth++;
         cache.PassedMods.Add(targetMod.ModKey);
 
-        void AddRecords(IModGetter mod, Type type, bool throwIfUnknown)
+        void AddRecords(IModGetter mod, Type type, bool throwIfUnknown, Type? filter = null)
         {
             foreach (var record in mod.EnumerateMajorRecords(type, throwIfUnknown: throwIfUnknown)
                          // ToDo
                          // Capture and expose errors optionally via TryResolve /w out param
                          .Catch((Exception ex) => { }))
             {
+                if (filter != null && !filter.IsInstanceOfType(record)) continue;
                 var key = _keyGetter(record);
                 if (key.Failed) continue;
                 cache.AddIfMissing(key.Value, LinkCacheItem.Factory(record, _simple));
@@ -113,12 +128,19 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
         {
             foreach (var regis in objs.Registrations)
             {
-                AddRecords(targetMod, regis.GetterType, throwIfUnknown: false);
+                AddRecords(targetMod, regis.GetterType, throwIfUnknown: false,
+                    filter: InterfaceEnumerationHelper.GetGetterTypeFilter(objs, regis));
             }
         }
         else
         {
             AddRecords(targetMod, type, throwIfUnknown: true);
+        }
+
+        // Every mod is processed, so later queries can skip the lock, even if this one ends with a hit
+        if (cache.Depth >= _listedOrder.Count)
+        {
+            cache.Done = true;
         }
     }
 
@@ -134,7 +156,16 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
             return false;
         }
 
-        DepthCache<TKey, LinkCacheItem> cache = GetTypeCache(type);
+        // An untyped FormKey lookup: when every plugin is an overlay, find the record's type from the record headers
+        // of the plugins and look up only that type, instead of caching every record of every plugin (C177)
+        if (key is FormKey formKey
+            && type == typeof(IMajorRecordGetter))
+        {
+            var found = TryResolveThroughRecordTypes(formKey, modKey, out var answered, out majorRec);
+            if (answered) return found;
+        }
+
+        DepthCache<TKey, LinkCacheItem> cache = GetTypeCache(type, out var enumerationType);
 
         // If we're done, we can just query without locking
         if (cache.Done)
@@ -158,7 +189,7 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
 
             while (!InternalImmutableLoadOrderLinkCache.ShouldStopQuery(modKey, _listedOrder.Count, cache))
             {
-                FillNextCacheDepth(cache, type);
+                FillNextCacheDepth(cache, enumerationType);
 
                 // Check again 
                 if (cache.TryGetValue(key, out majorRec))
@@ -170,6 +201,39 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
             majorRec = default;
             return false;
         }
+    }
+
+    /// <summary>
+    /// Untyped lookup through the plugins' record types: the record's type in the highest-priority plugin that holds
+    /// the FormKey, then the winning record of that type
+    /// </summary>
+    /// <param name="answered">False when a plugin has no record header index (not an overlay) or the type isn't
+    /// known; the caller then uses its cache of every record</param>
+    private bool TryResolveThroughRecordTypes(
+        FormKey formKey,
+        ModKey? modKey,
+        out bool answered,
+        [MaybeNullWhen(false)] out LinkCacheItem majorRec)
+    {
+        majorRec = default;
+        answered = false;
+        for (int i = _listedOrder.Count - 1; i >= 0; i--)
+        {
+            if (!ModRecordIndex.TryGet(_listedOrder[i], out var index)) return false;
+            if (!index.TryGetRecordType(formKey, out var recordType)) continue;
+            foreach (var getterType in ModRecordIndex.GetterTypesFor(_gameCategory, recordType))
+            {
+                if (TryResolve((TKey)(object)formKey, modKey, getterType, out majorRec))
+                {
+                    answered = true;
+                    return true;
+                }
+            }
+            return false;
+        }
+        // No plugin holds it
+        answered = true;
+        return false;
     }
 
     public IEnumerable<LinkCacheItem> ResolveAll(
@@ -209,10 +273,11 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
         bool more;
         lock (cache)
         {
+            // Don't add a placeholder for a missing key.  Another thread may have marked
+            // the cache Done while we waited on the lock, and Done caches are read without locking
             if (!cache.TryGetValue(key, out list))
             {
                 list = ImmutableList<LinkCacheItem>.Empty;
-                cache.Add(key, list);
             }
             consideredDepth = cache.Depth;
             iteratedCount = list.Count;
@@ -240,13 +305,14 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
                     cache.Depth++;
                     cache.PassedMods.Add(targetMod.ModKey);
 
-                    void AddRecords(IModGetter mod, Type type, bool throwIfUnknown)
+                    void AddRecords(IModGetter mod, Type type, bool throwIfUnknown, Type? filter = null)
                     {
                         foreach (var item in mod.EnumerateMajorRecords(type, throwIfUnknown: throwIfUnknown)
                                      // ToDo
                                      // Capture and expose errors optionally via TryResolve /w out param
                                      .Catch((Exception ex) => { }))
                         {
+                            if (filter != null && !filter.IsInstanceOfType(item)) continue;
                             var iterKey = _keyGetter(item);
                             if (iterKey.Failed) continue;
                             if (!cache.TryGetValue(iterKey.Value, out var targetList))
@@ -266,7 +332,8 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
                     {
                         foreach (var regis in objs.Registrations)
                         {
-                            AddRecords(targetMod, regis.GetterType, throwIfUnknown: false);
+                            AddRecords(targetMod, regis.GetterType, throwIfUnknown: false,
+                                filter: InterfaceEnumerationHelper.GetGetterTypeFilter(objs, regis));
                         }
                     }
                     else
@@ -301,7 +368,7 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
             return [];
         }
 
-        DepthCache<TKey, LinkCacheItem> cache = GetTypeCache(type);
+        DepthCache<TKey, LinkCacheItem> cache = GetTypeCache(type, out var enumerationType);
         if (cancel?.IsCancellationRequested ?? false)
         {
             return [];
@@ -320,7 +387,7 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
             while (!InternalImmutableLoadOrderLinkCache.ShouldStopQuery(modKey: null, _listedOrder.Count, cache))
             {
                 if (cancel?.IsCancellationRequested ?? false) return [];
-                FillNextCacheDepth(cache, type);
+                FillNextCacheDepth(cache, enumerationType);
             }
         }
 
@@ -331,14 +398,14 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
 
     public void Warmup(Type type)
     {
-        DepthCache<TKey, LinkCacheItem> cache = GetTypeCache(type);
+        DepthCache<TKey, LinkCacheItem> cache = GetTypeCache(type, out var enumerationType);
 
         lock (cache)
         {
             // Fill all
             while (!InternalImmutableLoadOrderLinkCache.ShouldStopQuery(modKey: null, _listedOrder.Count, cache))
             {
-                FillNextCacheDepth(cache, type);
+                FillNextCacheDepth(cache, enumerationType);
             }
         }
     }

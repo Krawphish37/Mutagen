@@ -1,4 +1,5 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
 using Loqui;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Records;
@@ -30,8 +31,9 @@ internal sealed class ImmutableModLinkCacheContextCategory<TMod, TModGetter, TKe
     private readonly IMetaInterfaceMapGetter _metaInterfaceMapGetter;
     private readonly Func<IMajorRecordGetter, TryGet<TKey>> _keyGetter;
     private readonly Func<TKey, bool> _shortCircuit;
+    private readonly IEqualityComparer<TKey>? _equalityComparer;
     private readonly Lazy<IReadOnlyCache<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>, TKey>> _untypedContexts;
-    private readonly Dictionary<Type, IReadOnlyCache<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>, TKey>> _contexts = new();
+    private readonly ConcurrentDictionary<Type, IReadOnlyCache<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>, TKey>> _contexts = new();
 
     static ImmutableModLinkCacheContextCategory()
     {
@@ -42,12 +44,14 @@ internal sealed class ImmutableModLinkCacheContextCategory<TMod, TModGetter, TKe
         ImmutableModLinkCache<TMod, TModGetter> parent,
         IMetaInterfaceMapGetter metaInterfaceMapGetter,
         Func<IMajorRecordGetter, TryGet<TKey>> keyGetter,
-        Func<TKey, bool> shortCircuit)
+        Func<TKey, bool> shortCircuit,
+        IEqualityComparer<TKey>? equalityComparer)
     {
         _parent = parent;
         _metaInterfaceMapGetter = metaInterfaceMapGetter;
         _keyGetter = keyGetter;
         _shortCircuit = shortCircuit;
+        _equalityComparer = equalityComparer;
         _untypedContexts = new Lazy<IReadOnlyCache<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>, TKey>>(
             isThreadSafe: true,
             valueFactory: () => ConstructUntypedContextCache());
@@ -55,7 +59,7 @@ internal sealed class ImmutableModLinkCacheContextCategory<TMod, TModGetter, TKe
 
     private IReadOnlyCache<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>, TKey> ConstructUntypedContextCache()
     {
-        var majorRecords = new Cache<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>, TKey>(x => _keyGetter(x.Record).Value);
+        var majorRecords = new Cache<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>, TKey>(x => _keyGetter(x.Record).Value, _equalityComparer);
         foreach (var majorRec in _parent._sourceMod.EnumerateMajorRecordContexts<IMajorRecord, IMajorRecordGetter>(_parent))
         {
             var key = _keyGetter(majorRec.Record);
@@ -141,6 +145,10 @@ internal sealed class ImmutableModLinkCacheContextCategory<TMod, TModGetter, TKe
 
     public bool TryResolveUntypedContext(TKey key, [MaybeNullWhen(false)] out IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter> majorRec)
     {
+        if (_parent._simple)
+        {
+            throw new ArgumentException("Queried for record on a simple cache");
+        }
         return _untypedContexts.Value.TryGetValue(key, out majorRec);
     }
 
@@ -155,20 +163,27 @@ internal sealed class ImmutableModLinkCacheContextCategory<TMod, TModGetter, TKe
         {
             throw new ArgumentException("Queried for record on a simple cache");
         }
+        // Types queried before can be looked up without locking
+        if (_contexts.TryGetValue(type, out var cache))
+        {
+            return cache;
+        }
         lock (_contexts)
         {
-            if (!_contexts.TryGetValue(type, out var cache))
+            if (!_contexts.TryGetValue(type, out cache))
             {
                 if (type.Equals(typeof(IMajorRecord))
                     || type.Equals(typeof(IMajorRecordGetter)))
                 {
-                    cache = ConstructContextCache(type);
+                    // Shared by both forms, so fill with the getter form, which read-only records also implement
+                    cache = ConstructContextCache(typeof(IMajorRecordGetter));
                     _contexts[typeof(IMajorRecord)] = cache;
                     _contexts[typeof(IMajorRecordGetter)] = cache;
                 }
                 else if (LoquiRegistration.TryGetRegister(type, out var registration))
                 {
-                    cache = ConstructContextCache(type);
+                    // Shared by all forms, so fill with the getter form, which read-only records also implement
+                    cache = ConstructContextCache(registration.GetterType);
                     _contexts[registration.ClassType] = cache;
                     _contexts[registration.GetterType] = cache;
                     _contexts[registration.SetterType] = cache;
@@ -187,7 +202,7 @@ internal sealed class ImmutableModLinkCacheContextCategory<TMod, TModGetter, TKe
                     {
                         throw new ArgumentException($"A lookup was queried for an unregistered type: {type.Name}");
                     }
-                    var majorRecords = new Cache<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>, TKey>(x => _keyGetter(x.Record).Value);
+                    var majorRecords = new Cache<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>, TKey>(x => _keyGetter(x.Record).Value, _equalityComparer);
                     foreach (var regis in objs.Registrations)
                     {
                         majorRecords.Set(
@@ -205,7 +220,7 @@ internal sealed class ImmutableModLinkCacheContextCategory<TMod, TModGetter, TKe
     {
         try
         {
-            var cache = new Cache<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>, TKey>(x => _keyGetter(x.Record).Value);
+            var cache = new Cache<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>, TKey>(x => _keyGetter(x.Record).Value, _equalityComparer);
             // ToDo
             // Upgrade to call EnumerateGroups(), which will perform much better
             foreach (var majorRec in _parent._sourceMod.EnumerateMajorRecordContexts(_parent, type, throwIfUnknown: false))

@@ -40,7 +40,8 @@ public sealed class ImmutableModLinkCache : ILinkCache
             metaInterfaceMapGetter: prefs?.MetaInterfaceMapGetterOverride ?? MetaInterfaceMapping.Instance,
             contextEnumerable: sourceMod,
             keyGetter: m => TryGet<FormKey>.Succeed(m.FormKey),
-            shortCircuit: f => f.IsNull);
+            shortCircuit: f => f.IsNull,
+            equalityComparer: null);
         _editorIdContexts = new ImmutableModLinkCacheSimpleContextCategory<string>(
             simple: simple,
             linkCache: this,
@@ -52,7 +53,8 @@ public sealed class ImmutableModLinkCache : ILinkCache
                 var edid = m.EditorID;
                 return TryGet<string>.Create(successful: !string.IsNullOrWhiteSpace(edid), edid!);
             },
-            shortCircuit: e => e.IsNullOrWhitespace());
+            shortCircuit: e => e.IsNullOrWhitespace(),
+            equalityComparer: StringComparer.OrdinalIgnoreCase);
     }
 
     public void Dispose()
@@ -812,7 +814,8 @@ public sealed class ImmutableModLinkCache<TMod, TModGetter> : ILinkCache<TMod, T
             parent: this,
             metaInterfaceMapGetter: prefs.MetaInterfaceMapGetterOverride ?? MetaInterfaceMapping.Instance,
             keyGetter: m => TryGet<FormKey>.Succeed(m.FormKey),
-            shortCircuit: f => f.IsNull);
+            shortCircuit: f => f.IsNull,
+            equalityComparer: null);
         _editorIdContexts = new ImmutableModLinkCacheContextCategory<TMod, TModGetter, string>(
             parent: this,
             metaInterfaceMapGetter: prefs.MetaInterfaceMapGetterOverride ?? MetaInterfaceMapping.Instance,
@@ -821,7 +824,8 @@ public sealed class ImmutableModLinkCache<TMod, TModGetter> : ILinkCache<TMod, T
                 var edid = m.EditorID;
                 return TryGet<string>.Create(successful: !string.IsNullOrWhiteSpace(edid), edid!);
             },
-            shortCircuit: e => e.IsNullOrWhitespace());
+            shortCircuit: e => e.IsNullOrWhitespace(),
+            equalityComparer: StringComparer.OrdinalIgnoreCase);
     }
 
     private void CheckDisposal()
@@ -1411,26 +1415,34 @@ public sealed class ImmutableModLinkCache<TMod, TModGetter> : ILinkCache<TMod, T
 
     public bool TryResolveSimpleContext(FormKey formKey, [MaybeNullWhen(false)] out IModContext<IMajorRecordGetter> majorRec, ResolveTarget target = ResolveTarget.Winner)
     {
-        if (TryResolveContext(formKey, out var context, target))
+        CheckDisposal();
+
+        if (formKey.IsNull)
         {
-            majorRec = context;
-            return true;
+            majorRec = default;
+            return false;
         }
 
-        majorRec = default;
-        return false;
+        if (target == ResolveTarget.Origin
+            && formKey.ModKey != _sourceMod.ModKey)
+        {
+            majorRec = default;
+            return false;
+        }
+
+        return _formKeyContexts.TryResolveUntypedSimpleContext(formKey, out majorRec);
     }
 
     public bool TryResolveSimpleContext(string editorId, [MaybeNullWhen(false)] out IModContext<IMajorRecordGetter> majorRec)
     {
-        if (TryResolveContext(editorId, out var context))
-        {
-            majorRec = context;
-            return true;
-        }
+        CheckDisposal();
 
-        majorRec = default;
-        return false;
+        if (editorId.IsNullOrWhitespace())
+        {
+            majorRec = default;
+            return false;
+        }
+        return _editorIdContexts.TryResolveUntypedSimpleContext(editorId, out majorRec);
     }
 
     public bool TryResolveSimpleContext<TMajor>(
@@ -1481,29 +1493,26 @@ public sealed class ImmutableModLinkCache<TMod, TModGetter> : ILinkCache<TMod, T
 
     public bool TryResolveSimpleContext(string editorId, Type type, [MaybeNullWhen(false)] out IModContext<IMajorRecordGetter> majorRec)
     {
-        if (TryResolveContext(editorId, type, out var context))
-        {
-            majorRec = context;
-            return true;
-        }
-
-        majorRec = default;
-        return false;
+        CheckDisposal();
+        return _editorIdContexts.TryResolveSimpleContext(editorId, type, out majorRec);
     }
 
     public IModContext<IMajorRecordGetter> ResolveSimpleContext(FormKey formKey, ResolveTarget target)
     {
-        return ResolveContext(formKey, target);
+        if (TryResolveSimpleContext(formKey, out var majorRec, target)) return majorRec;
+        throw new MissingRecordException(formKey, typeof(IMajorRecordGetter));
     }
 
     public IModContext<IMajorRecordGetter> ResolveSimpleContext(string editorId)
     {
-        return ResolveContext(editorId);
+        if (TryResolveSimpleContext(editorId, out var majorRec)) return majorRec;
+        throw new MissingRecordException(editorId, typeof(IMajorRecordGetter));
     }
 
     public IModContext<IMajorRecordGetter> ResolveSimpleContext(FormKey formKey, Type type, ResolveTarget target)
     {
-        return ResolveContext(formKey, type, target);
+        if (TryResolveSimpleContext(formKey, type, out var commonRec, target)) return commonRec;
+        throw new MissingRecordException(formKey, type);
     }
 
     public IModContext<IMajorRecordGetter> ResolveSimpleContext(IFormLinkIdentifier formLink, ResolveTarget target)
@@ -1519,7 +1528,8 @@ public sealed class ImmutableModLinkCache<TMod, TModGetter> : ILinkCache<TMod, T
 
     public IModContext<IMajorRecordGetter> ResolveSimpleContext(string editorId, Type type)
     {
-        return ResolveContext(editorId, type);
+        if (TryResolveSimpleContext(editorId, type, out var commonRec)) return commonRec;
+        throw new MissingRecordException(editorId, type);
     }
 
     public IModContext<TMajor> ResolveSimpleContext<TMajor>(FormKey formKey, ResolveTarget target = ResolveTarget.Winner) 
@@ -1547,7 +1557,10 @@ public sealed class ImmutableModLinkCache<TMod, TModGetter> : ILinkCache<TMod, T
 
     public IEnumerable<IModContext<IMajorRecordGetter>> ResolveAllSimpleContexts(FormKey formKey, Type type, ResolveTarget target)
     {
-        return ResolveAllContexts(formKey, type, target);
+        if (TryResolveSimpleContext(formKey, type, out var rec, target))
+        {
+            yield return rec;
+        }
     }
 
     public IEnumerable<IModContext<IMajorRecordGetter>> ResolveAllSimpleContexts(IFormLinkIdentifier formLink, ResolveTarget target)
@@ -1563,7 +1576,10 @@ public sealed class ImmutableModLinkCache<TMod, TModGetter> : ILinkCache<TMod, T
 
     public IEnumerable<IModContext<IMajorRecordGetter>> ResolveAllSimpleContexts(FormKey formKey, ResolveTarget target)
     {
-        return ResolveAllContexts(formKey, target);
+        if (TryResolveSimpleContext(formKey, out var rec, target))
+        {
+            yield return rec;
+        }
     }
 
     /// <inheritdoc />
@@ -1593,7 +1609,8 @@ public sealed class ImmutableModLinkCache<TMod, TModGetter> : ILinkCache<TMod, T
     public IModContext<TMajor> ResolveSimpleContext<TMajor>(IFormLinkGetter<TMajor> formLink, ResolveTarget target = ResolveTarget.Winner)
         where TMajor : class, IMajorRecordGetter
     {
-        return ResolveContext(formLink.FormKey, typeof(TMajor), target).AsType<IMajorRecordQueryableGetter, TMajor>();
+        if (TryResolveSimpleContext<TMajor>(formLink.FormKey, out var commonRec, target)) return commonRec;
+        throw new MissingRecordException(formLink.FormKey, typeof(TMajor));
     }
 
     /// <inheritdoc />

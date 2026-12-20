@@ -33,6 +33,8 @@
         <PackageReference Include="GameFinder.StoreHandlers.Xbox" />
     </ItemGroup>
     <ItemGroup>
+        <Compile Include="Plugins\Records\Mapping\AssignableTypeEnumerable.cs" />
+        <Compile Include="Plugins\Cache\Internals\ModRecordIndex.cs" />
         <Compile Include="Archives\KeptOpenArchive.cs" />
         <Compile Include="Archives\DecompressedEntryStream.cs" />
         <Compile Include="Archives\ArchiveFileStorage.cs" />

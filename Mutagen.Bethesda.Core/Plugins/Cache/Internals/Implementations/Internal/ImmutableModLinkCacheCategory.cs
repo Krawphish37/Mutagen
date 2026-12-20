@@ -1,4 +1,5 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
 using Loqui;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
@@ -15,7 +16,7 @@ internal sealed class ImmutableModLinkCacheCategory<TKey>
     private readonly Func<TKey, bool> _shortCircuit;
     private readonly IEqualityComparer<TKey>? _equalityComparer;
     internal readonly Lazy<IReadOnlyCache<LinkCacheItem, TKey>> _untypedMajorRecords;
-    private readonly Dictionary<Type, IReadOnlyCache<LinkCacheItem, TKey>> _majorRecords = new();
+    private readonly ConcurrentDictionary<Type, IReadOnlyCache<LinkCacheItem, TKey>> _majorRecords = new();
 
     static ImmutableModLinkCacheCategory()
     {
@@ -41,7 +42,7 @@ internal sealed class ImmutableModLinkCacheCategory<TKey>
 
     protected IReadOnlyCache<LinkCacheItem, TKey> ConstructUntypedCache()
     {
-        var majorRecords = new Cache<LinkCacheItem, TKey>(x => _keyGetter(x).Value);
+        var majorRecords = new Cache<LinkCacheItem, TKey>(x => _keyGetter(x).Value, _equalityComparer);
         foreach (var majorRec in _parent._sourceMod.EnumerateMajorRecords()
                      // ToDo
                      // Capture and expose errors optionally via TryResolve /w out param
@@ -78,20 +79,28 @@ internal sealed class ImmutableModLinkCacheCategory<TKey>
         GameCategory category,
         IModGetter sourceMod)
     {
+        // Types queried before can be looked up without locking
+        if (_majorRecords.TryGetValue(type, out var cache))
+        {
+            return cache;
+        }
+
         lock (_majorRecords)
         {
-            if (!_majorRecords.TryGetValue(type, out var cache))
+            if (!_majorRecords.TryGetValue(type, out cache))
             {
                 if (type == typeof(IMajorRecord)
                     || type == typeof(IMajorRecordGetter))
                 {
-                    cache = ConstructTypedCache(type, sourceMod);
+                    // Shared by both forms, so fill with the getter form, which read-only records also implement
+                    cache = ConstructTypedCache(typeof(IMajorRecordGetter), sourceMod);
                     _majorRecords[typeof(IMajorRecord)] = cache;
                     _majorRecords[typeof(IMajorRecordGetter)] = cache;
                 }
                 else if (LoquiRegistration.TryGetRegister(type, out var registration))
                 {
-                    cache = ConstructTypedCache(type, sourceMod);
+                    // Shared by all forms, so fill with the getter form, which read-only records also implement
+                    cache = ConstructTypedCache(registration.GetterType, sourceMod);
                     _majorRecords[registration.ClassType] = cache;
                     _majorRecords[registration.GetterType] = cache;
                     _majorRecords[registration.SetterType] = cache;
@@ -110,7 +119,7 @@ internal sealed class ImmutableModLinkCacheCategory<TKey>
                     {
                         throw new ArgumentException($"A lookup was queried for an unregistered type: {type.Name}");
                     }
-                    var majorRecords = new Cache<LinkCacheItem, TKey>(x => _keyGetter(x).Value);
+                    var majorRecords = new Cache<LinkCacheItem, TKey>(x => _keyGetter(x).Value, _equalityComparer);
                     foreach (var regis in objs.Registrations)
                     {
                         if (!regis.ClassType.InheritsFrom(typeof(MajorRecord))) continue;
@@ -135,6 +144,13 @@ internal sealed class ImmutableModLinkCacheCategory<TKey>
             majorRec = default;
             return false;
         }
+        if (key is FormKey formKey
+            && type == typeof(IMajorRecordGetter)
+            && TryResolveUntyped(formKey, out var answered, out majorRec) is var found
+            && answered)
+        {
+            return found;
+        }
         var cache = GetCache(type, _parent.Category, _parent._sourceMod);
         if (!cache.TryGetValue(key, out majorRec))
         {
@@ -142,6 +158,34 @@ internal sealed class ImmutableModLinkCacheCategory<TKey>
             return false;
         }
         return true;
+    }
+
+    /// <summary>
+    /// An untyped FormKey lookup on an overlay: the record's type from the plugin's record headers, then only that
+    /// type's cache, instead of a cache of every record of the plugin (C177)
+    /// </summary>
+    /// <param name="answered">False when the plugin isn't an overlay or its record type isn't known: use the cache of
+    /// every record</param>
+    internal bool TryResolveUntyped(FormKey formKey, out bool answered, [MaybeNullWhen(false)] out LinkCacheItem majorRec)
+    {
+        majorRec = default;
+        answered = false;
+        if (!ModRecordIndex.TryGet(_parent._sourceMod, out var index)) return false;
+        if (!index.TryGetRecordType(formKey, out var recordType))
+        {
+            answered = true;
+            return false;
+        }
+        foreach (var getterType in ModRecordIndex.GetterTypesFor(_parent.Category, recordType))
+        {
+            if (GetCache(getterType, _parent.Category, _parent._sourceMod).TryGetValue((TKey)(object)formKey, out majorRec))
+            {
+                answered = true;
+                return true;
+            }
+        }
+        majorRec = default;
+        return false;
     }
 
     public IEnumerable<LinkCacheItem> AllIdentifiers(Type type, CancellationToken? cancel)
