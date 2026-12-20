@@ -1,3 +1,4 @@
+using Mutagen.Bethesda.Plugins;
 using System.Collections;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
@@ -44,9 +45,97 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
 
     // Alternate way of populating a Translated String
     // Will cause it to act in a lazy lookup fashion
-    public uint? StringsKey { get; internal set; }
+    internal uint? _stringsKey;
     internal IStringsFolderLookup? StringsLookup;
     internal StringsSource StringsSource;
+    private ModKey? _resolvedFromMod;
+
+    /// <summary>
+    /// The ID of this text in its plugin's .strings tables (null for a text without one: a new text, or one read from
+    /// a plugin that isn't localized).<br/>
+    /// Writing a plugin gives its texts new IDs; this one is not kept. Setting it keeps <see cref="StringsKeySource"/> and <see cref="StringsKeyPlugin"/>; use
+    /// <see cref="SetStringsKey"/> to give a text built some other way (e.g. from JSON) the ID it had in its plugin.
+    /// </summary>
+    public uint? StringsKey
+    {
+        get => _stringsKey;
+        set
+        {
+            lock (_lock)
+            {
+                // A text still looked up from its tables is read in full first, so it keeps its text
+                ResolveAllStringSources();
+                _stringsKey = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Which of the plugin's .strings tables <see cref="StringsKey"/> belongs to
+    /// </summary>
+    public StringsSource StringsKeySource => StringsSource;
+
+    /// <summary>
+    /// The plugin whose .strings tables <see cref="StringsKey"/> belongs to (null: none)
+    /// </summary>
+    public ModKey? StringsKeyPlugin => StringsMod;
+
+    /// <summary>
+    /// Ties this text to entry <paramref name="key"/> of <paramref name="plugin"/>'s .strings tables of kind
+    /// <paramref name="source"/>, as if it had been read from that plugin.
+    /// The text itself is not changed. A null key removes the tie.
+    /// </summary>
+    public void SetStringsKey(uint? key, StringsSource source, ModKey plugin)
+    {
+        lock (_lock)
+        {
+            ResolveAllStringSources();
+            _stringsKey = key;
+            StringsSource = source;
+            _resolvedFromMod = key == null ? default(ModKey?) : plugin;
+        }
+    }
+
+    /// <summary>
+    /// A text of a plugin's .strings tables: entry <paramref name="key"/> of its tables of kind
+    /// <paramref name="source"/>, with its text in every language <paramref name="lookup"/> has, looked up now, as
+    /// reading a localized plugin does. The text keeps the ID (<see cref="StringsKey"/>, <see cref="StringsKeySource"/>,
+    /// <see cref="StringsKeyPlugin"/>). An <see cref="IStringsFolderLookup"/> of one's
+    /// own can return it from <see cref="IStringsFolderLookup.CreateString"/>.
+    /// </summary>
+    /// <param name="key">The ID in the plugin's .strings tables</param>
+    /// <param name="source">Which of the plugin's tables the ID belongs to</param>
+    /// <param name="targetLanguage">The language the text is read and set in by default</param>
+    /// <param name="lookup">Where the texts are looked up; null: the text has the ID but no text yet</param>
+    /// <param name="plugin">The plugin whose tables the ID belongs to; null: the lookup's plugin when it is a
+    /// <see cref="StringsFolderLookupOverlay"/></param>
+    public static TranslatedString FromStringsKey(
+        uint key,
+        StringsSource source,
+        Language targetLanguage,
+        IStringsFolderLookup? lookup = null,
+        ModKey? plugin = null)
+    {
+        var ret = new TranslatedString(targetLanguage)
+        {
+            StringsLookup = lookup,
+            _stringsKey = key,
+            StringsSource = source,
+            _resolvedFromMod = plugin,
+        };
+        ret.ResolveAllStringSources();
+        return ret;
+    }
+
+    /// <summary>
+    /// The plugin whose string tables StringsKey belongs to
+    /// </summary>
+    internal ModKey? StringsMod => StringsLookup switch
+    {
+        StringsFolderLookupOverlay overlay => overlay.ModKey,
+        StringsKeysOnlyLookup keysOnly => keysOnly.ModKey,
+        _ => _resolvedFromMod,
+    };
 
     internal bool UsingLocalizationDictionary => _localization != null || StringsLookup != null;
 
@@ -285,6 +374,7 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
                     _localization.Remove(lang);
                 }
             }
+            _resolvedFromMod = StringsMod;
             StringsLookup = null;
         }
     }

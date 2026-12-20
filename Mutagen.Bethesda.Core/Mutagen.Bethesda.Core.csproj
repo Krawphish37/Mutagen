@@ -33,6 +33,10 @@
         <PackageReference Include="GameFinder.StoreHandlers.Xbox" />
     </ItemGroup>
     <ItemGroup>
+        <Compile Include="Extensions\ReadOnlyDictionaryExt.cs" />
+        <Compile Include="Strings\StringsTableSource.cs" />
+        <Compile Include="Strings\StringsSourcesResolver.cs" />
+        <Compile Include="Strings\StringsKeysOnlyLookup.cs" />
         <Compile Include="Plugins\Records\StoredFormIdForm.cs" />
         <Compile Include="Plugins\Binary\Streams\PluginFileAccess.cs" />
         <Compile Include="Plugins\Records\DuplicateFormKeyScan.cs" />

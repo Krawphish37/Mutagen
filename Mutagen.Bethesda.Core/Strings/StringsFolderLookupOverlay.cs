@@ -41,20 +41,20 @@ public sealed class StringsFolderLookupOverlay : IStringsFolderLookup
     public DirectoryPath DataPath { get; }
     public ModKey ModKey { get; }
 
-    internal record LookupItem(IStringsLookup StringsLookup, string SourcePath);
-    
+    internal record LookupItem(StringsTableSource Source, Lazy<IStringsLookup> StringsLookup);
+
     internal class DictionaryBundle
     {
-        private readonly Dictionary<Language, Lazy<LookupItem>> _strings = new();
-        private readonly Dictionary<Language, Lazy<LookupItem>> _dlStrings = new();
-        private readonly Dictionary<Language, Lazy<LookupItem>> _ilStrings = new();
+        private readonly Dictionary<Language, LookupItem> _strings = new();
+        private readonly Dictionary<Language, LookupItem> _dlStrings = new();
+        private readonly Dictionary<Language, LookupItem> _ilStrings = new();
 
         public bool Empty =>
             _strings.Count == 0
             && _dlStrings.Count == 0
             && _ilStrings.Count == 0;
 
-        public Dictionary<Language, Lazy<LookupItem>> Get(StringsSource source)
+        public Dictionary<Language, LookupItem> Get(StringsSource source)
         {
             return source switch
             {
@@ -88,6 +88,53 @@ public sealed class StringsFolderLookupOverlay : IStringsFolderLookup
             .InternalFactory(modKey);
     }
 
+    /// <summary>
+    /// Where each of a plugin's strings tables (a source in a language) is read from, without making a lookup or opening
+    /// any table (C58/W10): the same rule, and the same list, as <see cref="EnumerateTables"/> of the lookup
+    /// <see cref="TypicalFactory"/> makes. Loose files of the Strings folder win; for a source and language no loose file
+    /// has, the first archive that holds it among those that apply to the plugin (named after it, or listed in the
+    /// game's ini), in Mutagen's archive order. Only the folder listing and the archives' file lists (a BA2's name table)
+    /// are read. Sources come in the order Normal, DL, IL.
+    /// </summary>
+    /// <param name="release">The game release</param>
+    /// <param name="modKey">The plugin</param>
+    /// <param name="dataPath">The data folder (its Strings folder and archives)</param>
+    /// <param name="instructions">Strings folder or archive folder overrides, as for <see cref="TypicalFactory"/></param>
+    /// <param name="fileSystem">The file system</param>
+    public static IReadOnlyList<StringsTableSource> ResolveSources(
+        GameRelease release,
+        ModKey modKey,
+        DirectoryPath dataPath,
+        StringsReadParameters? instructions = null,
+        IFileSystem? fileSystem = null)
+    {
+        return new StringsSourcesResolver(release, dataPath, instructions, fileSystem).ResolveSources(modKey);
+    }
+
+    /// <summary>
+    /// <see cref="ResolveSources(GameRelease, ModKey, DirectoryPath, StringsReadParameters?, IFileSystem?)"/> for many
+    /// plugins at once (C74): the Strings folder is listed once and each archive's strings listing is read once for all of
+    /// them, where a call per plugin reads the archives the ini lists again for every plugin. The same lists as a call per
+    /// plugin.
+    /// </summary>
+    /// <remarks>A host that resolves again and again keeps a <see cref="StringsSourcesResolver"/> instead: its archive
+    /// listings last between calls (C77)</remarks>
+    /// <param name="release">The game release</param>
+    /// <param name="modKeys">The plugins (a load order's, say); one listed twice is resolved once</param>
+    /// <param name="dataPath">The data folder (its Strings folder and archives)</param>
+    /// <param name="instructions">Strings folder or archive folder overrides, as for <see cref="TypicalFactory"/></param>
+    /// <param name="fileSystem">The file system</param>
+    /// <returns>Each plugin's tables</returns>
+    public static IReadOnlyDictionary<ModKey, IReadOnlyList<StringsTableSource>> ResolveSources(
+        GameRelease release,
+        IEnumerable<ModKey> modKeys,
+        DirectoryPath dataPath,
+        StringsReadParameters? instructions = null,
+        IFileSystem? fileSystem = null)
+    {
+        return new StringsSourcesResolver(release, dataPath, instructions, fileSystem).ResolveSources(modKeys);
+    }
+
     /// <inheritdoc />
     public bool TryLookup(StringsSource source, Language language, uint key, [MaybeNullWhen(false)] out string str)
     {
@@ -97,7 +144,7 @@ public sealed class StringsFolderLookupOverlay : IStringsFolderLookup
             str = default;
             return false;
         }
-        return lookup.Value.StringsLookup.TryLookup(key, out str);
+        return lookup.StringsLookup.Value.TryLookup(key, out str);
     }
 
     public bool TryLookup(
@@ -114,28 +161,89 @@ public sealed class StringsFolderLookupOverlay : IStringsFolderLookup
             sourcePath = default;
             return false;
         }
-        if (!lookup.Value.StringsLookup.TryLookup(key, out str))
+        if (!lookup.StringsLookup.Value.TryLookup(key, out str))
         {
             sourcePath = default;
             return false;
         }
 
-        sourcePath = lookup.Value.SourcePath;
+        sourcePath = lookup.Source.SourcePath;
         return true;
     }
 
-    internal Dictionary<Language, Lazy<LookupItem>> Get(StringsSource source) => _dictionaries.Value.Get(source);
+    internal Dictionary<Language, LookupItem> Get(StringsSource source) => _dictionaries.Value.Get(source);
+
+    /// <summary>
+    /// Lists every strings table the plugin has: one per source (.strings, .dlstrings, .ilstrings) and language,
+    /// with the file or archive it is read from. Sources come in the order Normal, DL, IL. Loose files win over
+    /// archives, as for lookups. No strings file is opened.
+    /// </summary>
+    public IEnumerable<StringsTableSource> EnumerateTables()
+    {
+        foreach (var source in new[] { StringsSource.Normal, StringsSource.DL, StringsSource.IL })
+        {
+            foreach (var item in Get(source).Values)
+            {
+                yield return item.Source;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Where one strings table (a source in a language) is read from: a loose file, or an entry inside an archive.
+    /// Loose files win over archives, as for lookups. No strings file is opened.
+    /// </summary>
+    /// <param name="source">Strings source (.strings, .dlstrings or .ilstrings)</param>
+    /// <param name="language">Language</param>
+    /// <param name="table">The table's source, when the plugin has the table</param>
+    /// <returns>False when the plugin has no such table</returns>
+    public bool TryGetTableSource(StringsSource source, Language language, [MaybeNullWhen(false)] out StringsTableSource table)
+    {
+        if (!Get(source).TryGetValue(language, out var lookup))
+        {
+            table = default;
+            return false;
+        }
+        table = lookup.Source;
+        return true;
+    }
+
+    /// <summary>
+    /// Every string of one table (a source in a language): each ID with its text, in the file's order. Read from the
+    /// same file with the same encoding as <see cref="TryLookup(StringsSource, Language, uint, out string)"/>, so every
+    /// listed ID gives the same text through a lookup. Empty when the plugin has no such table. The table is opened
+    /// on first use and shared with lookups.
+    /// </summary>
+    /// <param name="source">Strings source (.strings, .dlstrings or .ilstrings)</param>
+    /// <param name="language">Language</param>
+    public IEnumerable<KeyValuePair<uint, string>> EnumerateStrings(StringsSource source, Language language)
+    {
+        if (!Get(source).TryGetValue(language, out var lookup)) yield break;
+        foreach (var item in lookup.StringsLookup.Value)
+        {
+            yield return item;
+        }
+    }
+
+    /// <summary>
+    /// How many strings one table (a source in a language) holds. Opens the table, as a lookup would.
+    /// </summary>
+    /// <param name="source">Strings source (.strings, .dlstrings or .ilstrings)</param>
+    /// <param name="language">Language</param>
+    /// <returns>The count, or 0 when the plugin has no such table</returns>
+    public int GetStringsCount(StringsSource source, Language language)
+    {
+        if (!Get(source).TryGetValue(language, out var lookup)) return 0;
+        return lookup.StringsLookup.Value switch
+        {
+            StringsLookupOverlay overlay => overlay.Count,
+            var other => other.Count(),
+        };
+    }
 
     public TranslatedString CreateString(StringsSource source, uint key, Language defaultLanguage)
     {
-        var ret = new TranslatedString(defaultLanguage)
-        {
-            StringsLookup = this,
-            StringsKey = key,
-            StringsSource = source,
-        };
-        ret.ResolveAllStringSources();
-        return ret;
+        return TranslatedString.FromStringsKey(key, source, defaultLanguage, this);
     }
 
     public IReadOnlyCollection<Language> AvailableLanguages(StringsSource source)
