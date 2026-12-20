@@ -1224,16 +1224,27 @@ partial class FunctionConditionDataBinaryCreateTranslation
 {
     public static partial void FillBinaryParameterParsingCustom(MutagenFrame frame, IFunctionConditionData item)
     {
-        item.ParameterOneNumber = frame.ReadInt32();
-        item.ParameterTwoNumber = frame.ReadInt32();
-        item.ParameterOneRecord.FormKey = FormKey.Factory(
-            frame.MetaData.MasterReferences, 
-            new FormID((uint)item.ParameterOneNumber),
-            reference: true);
-        item.ParameterTwoRecord.FormKey = FormKey.Factory(
-            frame.MetaData.MasterReferences,
-            new FormID((uint)item.ParameterTwoNumber),
-            reference: true);
+        // Each parameter is a record or a number, by the function: only the one it is gets filled, so a quest stage
+        // (455) isn't also a link to record 0001C7, with a master of its own to list
+        var paramTypes = Condition.GetParameterTypes(item.Function);
+        var one = frame.ReadInt32();
+        var two = frame.ReadInt32();
+        if (paramTypes.First.GetCategory() == Condition.ParameterCategory.Form)
+        {
+            item.ParameterOneRecord.FormKey = FormKey.Factory(frame.MetaData.MasterReferences, new FormID((uint)one), reference: true);
+        }
+        else
+        {
+            item.ParameterOneNumber = one;
+        }
+        if (paramTypes.Second.GetCategory() == Condition.ParameterCategory.Form)
+        {
+            item.ParameterTwoRecord.FormKey = FormKey.Factory(frame.MetaData.MasterReferences, new FormID((uint)two), reference: true);
+        }
+        else
+        {
+            item.ParameterTwoNumber = two;
+        }
         GetEventDataBinaryCreateTranslation.FillEndingParams(frame, item);
     }
 }
@@ -1366,13 +1377,21 @@ partial class FunctionConditionDataBinaryOverlay
 {
     private ReadOnlyMemorySlice<byte> _data2;
 
-    public IFormLinkGetter<IFallout4MajorRecordGetter> ParameterOneRecord => FormLinkBinaryTranslation.Instance.OverlayFactory<IFallout4MajorRecordGetter>(_package, _data2);
+    // Each parameter is a record or a number, by the function: the other one is empty
+    private bool OneIsRecord => Condition.GetParameterTypes(Function).First.GetCategory() == Condition.ParameterCategory.Form;
+    private bool TwoIsRecord => Condition.GetParameterTypes(Function).Second.GetCategory() == Condition.ParameterCategory.Form;
 
-    public int ParameterOneNumber => BinaryPrimitives.ReadInt32LittleEndian(_data2);
+    public IFormLinkGetter<IFallout4MajorRecordGetter> ParameterOneRecord => OneIsRecord
+        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IFallout4MajorRecordGetter>(_package, _data2)
+        : FormLinkGetter<IFallout4MajorRecordGetter>.Null;
 
-    public IFormLinkGetter<IFallout4MajorRecordGetter> ParameterTwoRecord => FormLinkBinaryTranslation.Instance.OverlayFactory<IFallout4MajorRecordGetter>(_package, _data2.Slice(4));
+    public int ParameterOneNumber => OneIsRecord ? 0 : BinaryPrimitives.ReadInt32LittleEndian(_data2);
 
-    public int ParameterTwoNumber => BinaryPrimitives.ReadInt32LittleEndian(_data2.Slice(4));
+    public IFormLinkGetter<IFallout4MajorRecordGetter> ParameterTwoRecord => TwoIsRecord
+        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IFallout4MajorRecordGetter>(_package, _data2.Slice(4))
+        : FormLinkGetter<IFallout4MajorRecordGetter>.Null;
+
+    public int ParameterTwoNumber => TwoIsRecord ? 0 : BinaryPrimitives.ReadInt32LittleEndian(_data2.Slice(4));
 
     private ReadOnlyMemorySlice<byte> _stringParamData1;
     public bool ParameterOneStringIsSet { get; private set; }
