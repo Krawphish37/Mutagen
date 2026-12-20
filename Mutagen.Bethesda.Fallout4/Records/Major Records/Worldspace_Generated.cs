@@ -241,10 +241,14 @@ namespace Mutagen.Bethesda.Fallout4
         IWorldspaceMapGetter? IWorldspaceGetter.MapData => this.MapData;
         #endregion
         #region WorldMapOffsetScale
-        public Single WorldMapOffsetScale { get; set; } = default(Single);
+        public Single? WorldMapOffsetScale { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Single? IWorldspaceGetter.WorldMapOffsetScale => this.WorldMapOffsetScale;
         #endregion
         #region WorldMapCellOffset
-        public P3Float WorldMapCellOffset { get; set; } = default(P3Float);
+        public P3Float? WorldMapCellOffset { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        P3Float? IWorldspaceGetter.WorldMapCellOffset => this.WorldMapCellOffset;
         #endregion
         #region DistantLodMultiplier
         public Single? DistantLodMultiplier { get; set; }
@@ -252,13 +256,19 @@ namespace Mutagen.Bethesda.Fallout4
         Single? IWorldspaceGetter.DistantLodMultiplier => this.DistantLodMultiplier;
         #endregion
         #region Flags
-        public Worldspace.Flag Flags { get; set; } = default(Worldspace.Flag);
+        public Worldspace.Flag? Flags { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Worldspace.Flag? IWorldspaceGetter.Flags => this.Flags;
         #endregion
         #region ObjectBoundsMin
-        public P2Float ObjectBoundsMin { get; set; } = default(P2Float);
+        public P2Float? ObjectBoundsMin { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        P2Float? IWorldspaceGetter.ObjectBoundsMin => this.ObjectBoundsMin;
         #endregion
         #region ObjectBoundsMax
-        public P2Float ObjectBoundsMax { get; set; } = default(P2Float);
+        public P2Float? ObjectBoundsMax { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        P2Float? IWorldspaceGetter.ObjectBoundsMax => this.ObjectBoundsMax;
         #endregion
         #region Music
         private readonly IFormLinkNullable<IMusicTypeGetter> _Music = new FormLinkNullable<IMusicTypeGetter>();
@@ -2007,12 +2017,12 @@ namespace Mutagen.Bethesda.Fallout4
         new AssetLink<Fallout4TextureAssetType>? MapImage { get; set; }
         new Model? CloudModel { get; set; }
         new WorldspaceMap? MapData { get; set; }
-        new Single WorldMapOffsetScale { get; set; }
-        new P3Float WorldMapCellOffset { get; set; }
+        new Single? WorldMapOffsetScale { get; set; }
+        new P3Float? WorldMapCellOffset { get; set; }
         new Single? DistantLodMultiplier { get; set; }
-        new Worldspace.Flag Flags { get; set; }
-        new P2Float ObjectBoundsMin { get; set; }
-        new P2Float ObjectBoundsMax { get; set; }
+        new Worldspace.Flag? Flags { get; set; }
+        new P2Float? ObjectBoundsMin { get; set; }
+        new P2Float? ObjectBoundsMax { get; set; }
         new IFormLinkNullable<IMusicTypeGetter> Music { get; set; }
         new AssetLink<Fallout4TextureAssetType>? CanopyShadow { get; set; }
         new AssetLink<Fallout4TextureAssetType>? WaterEnvironmentMap { get; set; }
@@ -2075,12 +2085,12 @@ namespace Mutagen.Bethesda.Fallout4
         AssetLinkGetter<Fallout4TextureAssetType>? MapImage { get; }
         IModelGetter? CloudModel { get; }
         IWorldspaceMapGetter? MapData { get; }
-        Single WorldMapOffsetScale { get; }
-        P3Float WorldMapCellOffset { get; }
+        Single? WorldMapOffsetScale { get; }
+        P3Float? WorldMapCellOffset { get; }
         Single? DistantLodMultiplier { get; }
-        Worldspace.Flag Flags { get; }
-        P2Float ObjectBoundsMin { get; }
-        P2Float ObjectBoundsMax { get; }
+        Worldspace.Flag? Flags { get; }
+        P2Float? ObjectBoundsMin { get; }
+        P2Float? ObjectBoundsMax { get; }
         IFormLinkNullableGetter<IMusicTypeGetter> Music { get; }
         AssetLinkGetter<Fallout4TextureAssetType>? CanopyShadow { get; }
         AssetLinkGetter<Fallout4TextureAssetType>? WaterEnvironmentMap { get; }
@@ -2725,12 +2735,12 @@ namespace Mutagen.Bethesda.Fallout4
             item.MapImage = default;
             item.CloudModel = null;
             item.MapData = null;
-            item.WorldMapOffsetScale = default(Single);
-            item.WorldMapCellOffset = default(P3Float);
+            item.WorldMapOffsetScale = default;
+            item.WorldMapCellOffset = default;
             item.DistantLodMultiplier = default;
-            item.Flags = default(Worldspace.Flag);
-            item.ObjectBoundsMin = default(P2Float);
-            item.ObjectBoundsMax = default(P2Float);
+            item.Flags = default;
+            item.ObjectBoundsMin = default;
+            item.ObjectBoundsMax = default;
             item.Music.Clear();
             item.CanopyShadow = default;
             item.WaterEnvironmentMap = default;
@@ -3437,30 +3447,35 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 MapDataItem?.Print(sb, "MapData");
             }
-            if (printMask?.WorldMapOffsetScale ?? true)
+            if ((printMask?.WorldMapOffsetScale ?? true)
+                && item.WorldMapOffsetScale is {} WorldMapOffsetScaleItem)
             {
-                sb.AppendItem(item.WorldMapOffsetScale, "WorldMapOffsetScale");
+                sb.AppendItem(WorldMapOffsetScaleItem, "WorldMapOffsetScale");
             }
-            if (printMask?.WorldMapCellOffset ?? true)
+            if ((printMask?.WorldMapCellOffset ?? true)
+                && item.WorldMapCellOffset is {} WorldMapCellOffsetItem)
             {
-                sb.AppendItem(item.WorldMapCellOffset, "WorldMapCellOffset");
+                sb.AppendItem(WorldMapCellOffsetItem, "WorldMapCellOffset");
             }
             if ((printMask?.DistantLodMultiplier ?? true)
                 && item.DistantLodMultiplier is {} DistantLodMultiplierItem)
             {
                 sb.AppendItem(DistantLodMultiplierItem, "DistantLodMultiplier");
             }
-            if (printMask?.Flags ?? true)
+            if ((printMask?.Flags ?? true)
+                && item.Flags is {} FlagsItem)
             {
-                sb.AppendItem(item.Flags, "Flags");
+                sb.AppendItem(FlagsItem, "Flags");
             }
-            if (printMask?.ObjectBoundsMin ?? true)
+            if ((printMask?.ObjectBoundsMin ?? true)
+                && item.ObjectBoundsMin is {} ObjectBoundsMinItem)
             {
-                sb.AppendItem(item.ObjectBoundsMin, "ObjectBoundsMin");
+                sb.AppendItem(ObjectBoundsMinItem, "ObjectBoundsMin");
             }
-            if (printMask?.ObjectBoundsMax ?? true)
+            if ((printMask?.ObjectBoundsMax ?? true)
+                && item.ObjectBoundsMax is {} ObjectBoundsMaxItem)
             {
-                sb.AppendItem(item.ObjectBoundsMax, "ObjectBoundsMax");
+                sb.AppendItem(ObjectBoundsMaxItem, "ObjectBoundsMax");
             }
             if (printMask?.Music ?? true)
             {
@@ -3824,15 +3839,30 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 hash.Add(MapDataitem);
             }
-            hash.Add(item.WorldMapOffsetScale);
-            hash.Add(item.WorldMapCellOffset);
+            if (item.WorldMapOffsetScale is {} WorldMapOffsetScaleitem)
+            {
+                hash.Add(WorldMapOffsetScaleitem);
+            }
+            if (item.WorldMapCellOffset is {} WorldMapCellOffsetitem)
+            {
+                hash.Add(WorldMapCellOffsetitem);
+            }
             if (item.DistantLodMultiplier is {} DistantLodMultiplieritem)
             {
                 hash.Add(DistantLodMultiplieritem);
             }
-            hash.Add(item.Flags);
-            hash.Add(item.ObjectBoundsMin);
-            hash.Add(item.ObjectBoundsMax);
+            if (item.Flags is {} Flagsitem)
+            {
+                hash.Add(Flagsitem);
+            }
+            if (item.ObjectBoundsMin is {} ObjectBoundsMinitem)
+            {
+                hash.Add(ObjectBoundsMinitem);
+            }
+            if (item.ObjectBoundsMax is {} ObjectBoundsMaxitem)
+            {
+                hash.Add(ObjectBoundsMaxitem);
+            }
             hash.Add(item.Music);
             if (item.CanopyShadow is {} CanopyShadowitem)
             {
@@ -5439,36 +5469,24 @@ namespace Mutagen.Bethesda.Fallout4
                     writer: writer,
                     translationParams: translationParams);
             }
-            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.ONAM)))
-            {
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.WorldMapOffsetScale);
-                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.WorldMapCellOffset);
-            }
+            WorldspaceBinaryWriteTranslation.WriteBinaryWorldMapOffsetScale(
+                writer: writer,
+                item: item);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.DistantLodMultiplier,
                 header: translationParams.ConvertToCustom(RecordTypes.NAMA));
-            EnumBinaryTranslation<Worldspace.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
+            EnumBinaryTranslation<Worldspace.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
                 item.Flags,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.DATA));
-            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.NAM0)))
-            {
-                WorldspaceBinaryWriteTranslation.WriteBinaryObjectBoundsMin(
-                    writer: writer,
-                    item: item);
-            }
-            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.NAM9)))
-            {
-                WorldspaceBinaryWriteTranslation.WriteBinaryObjectBoundsMax(
-                    writer: writer,
-                    item: item);
-            }
+            WorldspaceBinaryWriteTranslation.WriteBinaryObjectBoundsMin(
+                writer: writer,
+                item: item);
+            WorldspaceBinaryWriteTranslation.WriteBinaryObjectBoundsMax(
+                writer: writer,
+                item: item);
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Music,
@@ -5510,6 +5528,19 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.CellSizeData,
                 header: translationParams.ConvertToCustom(RecordTypes.CLSZ),
                 overflowRecord: RecordTypes.XXXX);
+        }
+
+        public static partial void WriteBinaryWorldMapOffsetScaleCustom(
+            MutagenWriter writer,
+            IWorldspaceGetter item);
+
+        public static void WriteBinaryWorldMapOffsetScale(
+            MutagenWriter writer,
+            IWorldspaceGetter item)
+        {
+            WriteBinaryWorldMapOffsetScaleCustom(
+                writer: writer,
+                item: item);
         }
 
         public static partial void WriteBinaryObjectBoundsMinCustom(
@@ -5770,17 +5801,13 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.ONAM:
                 {
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WorldMapOffsetScale");
-                    item.WorldMapOffsetScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 12) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WorldMapCellOffset");
-                    item.WorldMapCellOffset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Worldspace_FieldIndex.WorldMapCellOffset;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "WorldMapOffsetScale");
+                    WorldspaceBinaryCreateTranslation.FillBinaryWorldMapOffsetScaleCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Worldspace_FieldIndex.WorldMapOffsetScale;
                 }
                 case RecordTypeInts.NAMA:
                 {
@@ -5802,24 +5829,22 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.NAM0:
                 {
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "ObjectBoundsMin");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ObjectBoundsMin");
                     WorldspaceBinaryCreateTranslation.FillBinaryObjectBoundsMinCustom(
-                        frame: dataFrame,
-                        item: item);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.ObjectBoundsMin;
                 }
                 case RecordTypeInts.NAM9:
                 {
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "ObjectBoundsMax");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ObjectBoundsMax");
                     WorldspaceBinaryCreateTranslation.FillBinaryObjectBoundsMaxCustom(
-                        frame: dataFrame,
-                        item: item);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.ObjectBoundsMax;
                 }
                 case RecordTypeInts.ZNAM:
@@ -5904,13 +5929,20 @@ namespace Mutagen.Bethesda.Fallout4
             }
         }
 
+        public static partial void FillBinaryWorldMapOffsetScaleCustom(
+            MutagenFrame frame,
+            IWorldspaceInternal item,
+            PreviousParse lastParsed);
+
         public static partial void FillBinaryObjectBoundsMinCustom(
             MutagenFrame frame,
-            IWorldspaceInternal item);
+            IWorldspaceInternal item,
+            PreviousParse lastParsed);
 
         public static partial void FillBinaryObjectBoundsMaxCustom(
             MutagenFrame frame,
-            IWorldspaceInternal item);
+            IWorldspaceInternal item,
+            PreviousParse lastParsed);
 
         public static partial void CustomBinaryEndImport(
             MutagenFrame frame,
@@ -6042,16 +6074,13 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _MapDataLocation;
         public IWorldspaceMapGetter? MapData => _MapDataLocation.HasValue ? WorldspaceMapBinaryOverlay.WorldspaceMapFactory(_recordData.Slice(_MapDataLocation!.Value.Min), _package) : default;
         #endregion
-        private RangeInt32? _ONAMLocation;
         #region WorldMapOffsetScale
-        private int _WorldMapOffsetScaleLocation => _ONAMLocation!.Value.Min;
-        private bool _WorldMapOffsetScale_IsSet => _ONAMLocation.HasValue && _ONAMLocation!.Value.Max - _WorldMapOffsetScaleLocation + 1 >= 4;
-        public Single WorldMapOffsetScale => _WorldMapOffsetScale_IsSet ? _recordData.Slice(_WorldMapOffsetScaleLocation, 4).Float() : default(Single);
-        #endregion
-        #region WorldMapCellOffset
-        private int _WorldMapCellOffsetLocation => _ONAMLocation!.Value.Min + 0x4;
-        private bool _WorldMapCellOffset_IsSet => _ONAMLocation.HasValue && _ONAMLocation!.Value.Max - _WorldMapCellOffsetLocation + 1 >= 12;
-        public P3Float WorldMapCellOffset => _WorldMapCellOffset_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_WorldMapCellOffsetLocation, 12)) : default(P3Float);
+        partial void WorldMapOffsetScaleCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial Single? GetWorldMapOffsetScaleCustom();
+        public Single? WorldMapOffsetScale => GetWorldMapOffsetScaleCustom();
         #endregion
         #region DistantLodMultiplier
         private int? _DistantLodMultiplierLocation;
@@ -6059,21 +6088,23 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region Flags
         private int? _FlagsLocation;
-        public Worldspace.Flag Flags => EnumBinaryTranslation<Worldspace.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_FlagsLocation, _recordData, _package, 1);
+        public Worldspace.Flag? Flags => EnumBinaryTranslation<Worldspace.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 1);
         #endregion
-        private RangeInt32? _NAM0Location;
         #region ObjectBoundsMin
-        private int _ObjectBoundsMinLocation => _NAM0Location!.Value.Min;
-        public partial P2Float GetObjectBoundsMinCustom();
-        public P2Float ObjectBoundsMin => GetObjectBoundsMinCustom();
-        partial void CustomObjectBoundsMinEndPos();
+        partial void ObjectBoundsMinCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial P2Float? GetObjectBoundsMinCustom();
+        public P2Float? ObjectBoundsMin => GetObjectBoundsMinCustom();
         #endregion
-        private RangeInt32? _NAM9Location;
         #region ObjectBoundsMax
-        private int _ObjectBoundsMaxLocation => _NAM9Location!.Value.Min;
-        public partial P2Float GetObjectBoundsMaxCustom();
-        public P2Float ObjectBoundsMax => GetObjectBoundsMaxCustom();
-        partial void CustomObjectBoundsMaxEndPos();
+        partial void ObjectBoundsMaxCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial P2Float? GetObjectBoundsMaxCustom();
+        public P2Float? ObjectBoundsMax => GetObjectBoundsMaxCustom();
         #endregion
         #region Music
         private int? _MusicLocation;
@@ -6298,8 +6329,11 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.ONAM:
                 {
-                    _ONAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Worldspace_FieldIndex.WorldMapCellOffset;
+                    WorldMapOffsetScaleCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
+                    return (int)Worldspace_FieldIndex.WorldMapOffsetScale;
                 }
                 case RecordTypeInts.NAMA:
                 {
@@ -6313,12 +6347,18 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.NAM0:
                 {
-                    _NAM0Location = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
+                    ObjectBoundsMinCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)Worldspace_FieldIndex.ObjectBoundsMin;
                 }
                 case RecordTypeInts.NAM9:
                 {
-                    _NAM9Location = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
+                    ObjectBoundsMaxCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)Worldspace_FieldIndex.ObjectBoundsMax;
                 }
                 case RecordTypeInts.ZNAM:

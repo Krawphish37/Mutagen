@@ -3018,8 +3018,8 @@ namespace Mutagen.Bethesda.Fallout4
                 RecordTypes.LCUN,
                 RecordTypes.RCUN,
                 RecordTypes.ACSR,
-                RecordTypes.LCSR,
                 RecordTypes.XXXX,
+                RecordTypes.LCSR,
                 RecordTypes.RCSR,
                 RecordTypes.ACEC,
                 RecordTypes.LCEC,
@@ -4976,6 +4976,7 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 items: item.LocationRefTypeReferencesAdded,
                 recordType: translationParams.ConvertToCustom(RecordTypes.ACSR),
+                overflowRecord: RecordTypes.XXXX,
                 transl: (MutagenWriter subWriter, ILocationRefTypeReferenceGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;

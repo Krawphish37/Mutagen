@@ -673,6 +673,13 @@ internal static class PluginUtilityTranslation
                         // Leaving the flag on would mark an empty body as compressed, which cannot be read back
                         ClearCompressedFlag(writer, headerPos, item.MajorRecordFlagsRaw);
                     }
+                    // The other games write a deleted record without its content, but its EditorID is kept: files hold
+                    // deleted records with one (New Vegas, Walking_Inertia.esm: a deleted SCPT holding only its EDID).
+                    StringBinaryTranslation.Instance.WriteNullable(
+                        writer: writer,
+                        item: item.EditorID,
+                        header: translationParams.ConvertToCustom(RecordTypes.EDID),
+                        binaryType: StringBinaryType.NullTerminate);
                     return;
                 }
 

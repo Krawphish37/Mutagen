@@ -1407,12 +1407,12 @@ internal class MergedWorldspace : IWorldspaceGetter
     public AssetLinkGetter<Fallout4TextureAssetType>? MapImage => _primary.MapImage;
     public IModelGetter? CloudModel => _primary.CloudModel;
     public IWorldspaceMapGetter? MapData => _primary.MapData;
-    public Single WorldMapOffsetScale => _primary.WorldMapOffsetScale;
-    public P3Float WorldMapCellOffset => _primary.WorldMapCellOffset;
+    public Single? WorldMapOffsetScale => _primary.WorldMapOffsetScale;
+    public P3Float? WorldMapCellOffset => _primary.WorldMapCellOffset;
     public Single? DistantLodMultiplier => _primary.DistantLodMultiplier;
-    public Worldspace.Flag Flags => _primary.Flags;
-    public P2Float ObjectBoundsMin => _primary.ObjectBoundsMin;
-    public P2Float ObjectBoundsMax => _primary.ObjectBoundsMax;
+    public Worldspace.Flag? Flags => _primary.Flags;
+    public P2Float? ObjectBoundsMin => _primary.ObjectBoundsMin;
+    public P2Float? ObjectBoundsMax => _primary.ObjectBoundsMax;
     public IFormLinkNullableGetter<IMusicTypeGetter> Music => _primary.Music;
     public AssetLinkGetter<Fallout4TextureAssetType>? CanopyShadow => _primary.CanopyShadow;
     public AssetLinkGetter<Fallout4TextureAssetType>? WaterEnvironmentMap => _primary.WaterEnvironmentMap;
@@ -1624,7 +1624,7 @@ internal class MergedWorldspaceCell : ICellGetter
     public bool Equals(IFormLinkGetter? other) => other != null && other.FormKey == FormKey && typeof(ICellGetter).IsAssignableFrom(other.Type);
 
     public ITranslatedStringGetter? Name => _primary.Name;
-    public Cell.Flag Flags => _primary.Flags;
+    public Cell.Flag? Flags => _primary.Flags;
     public UInt16? PreVisFilesTimestamp => _primary.PreVisFilesTimestamp;
     public IFormLinkNullableGetter<ICellGetter> InPreVisFileOf => _primary.InPreVisFileOf;
     public UInt16? PreCombinedFilesTimestamp => _primary.PreCombinedFilesTimestamp;
@@ -1634,7 +1634,7 @@ internal class MergedWorldspaceCell : ICellGetter
     public Byte? PrecombinedObjectLevelZ => _primary.PrecombinedObjectLevelZ;
     public ReadOnlyMemorySlice<Byte>? TVDT => _primary.TVDT;
     public ICellMaxHeightDataGetter? MaxHeightData => _primary.MaxHeightData;
-    public IFormLinkGetter<ILightingTemplateGetter> LightingTemplate => _primary.LightingTemplate;
+    public IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate => _primary.LightingTemplate;
     public Single? WaterHeight => _primary.WaterHeight;
     public IReadOnlyList<IFormLinkGetter<IRegionGetter>>? Regions => _primary.Regions;
     public IFormLinkNullableGetter<ILocationGetter> Location => _primary.Location;

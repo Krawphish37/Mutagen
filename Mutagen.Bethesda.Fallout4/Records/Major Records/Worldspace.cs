@@ -35,18 +35,40 @@ partial class Worldspace
 
 partial class WorldspaceBinaryCreateTranslation
 {
-    public static partial void FillBinaryObjectBoundsMinCustom(MutagenFrame frame, IWorldspaceInternal item)
+    // ONAM holds both world map offset fields. It is read and written by hand so that it can be absent: a partial form
+    // (record flag 0x4000) holds only what it changes (AmericaRising2.esm, WRLD 00003C and 000F94 have no ONAM).
+    public static partial void FillBinaryWorldMapOffsetScaleCustom(MutagenFrame frame, IWorldspaceInternal item, PreviousParse lastParsed)
     {
-        item.ObjectBoundsMin = new P2Float(
-            frame.ReadFloat() / 4096f,
-            frame.ReadFloat() / 4096f);
+        var content = frame.ReadSubrecord().Content;
+        if (content.Length >= 4)
+        {
+            item.WorldMapOffsetScale = BinaryPrimitives.ReadSingleLittleEndian(content);
+        }
+        if (content.Length >= 16)
+        {
+            item.WorldMapCellOffset = new P3Float(
+                BinaryPrimitives.ReadSingleLittleEndian(content.Slice(4)),
+                BinaryPrimitives.ReadSingleLittleEndian(content.Slice(8)),
+                BinaryPrimitives.ReadSingleLittleEndian(content.Slice(12)));
+        }
     }
 
-    public static partial void FillBinaryObjectBoundsMaxCustom(MutagenFrame frame, IWorldspaceInternal item)
+    public static partial void FillBinaryObjectBoundsMinCustom(MutagenFrame frame, IWorldspaceInternal item, PreviousParse lastParsed)
     {
+        var content = frame.ReadSubrecord().Content;
+        if (content.Length < 8) return;
+        item.ObjectBoundsMin = new P2Float(
+            BinaryPrimitives.ReadSingleLittleEndian(content) / 4096f,
+            BinaryPrimitives.ReadSingleLittleEndian(content.Slice(4)) / 4096f);
+    }
+
+    public static partial void FillBinaryObjectBoundsMaxCustom(MutagenFrame frame, IWorldspaceInternal item, PreviousParse lastParsed)
+    {
+        var content = frame.ReadSubrecord().Content;
+        if (content.Length < 8) return;
         item.ObjectBoundsMax = new P2Float(
-            frame.ReadFloat() / 4096f,
-            frame.ReadFloat() / 4096f);
+            BinaryPrimitives.ReadSingleLittleEndian(content) / 4096f,
+            BinaryPrimitives.ReadSingleLittleEndian(content.Slice(4)) / 4096f);
     }
 
     public static partial void CustomBinaryEndImport(MutagenFrame frame, IWorldspaceInternal obj)
@@ -116,18 +138,39 @@ partial class WorldspaceBinaryCreateTranslation
 
 partial class WorldspaceBinaryWriteTranslation
 {
+    public static partial void WriteBinaryWorldMapOffsetScaleCustom(MutagenWriter writer, IWorldspaceGetter item)
+    {
+        var scale = item.WorldMapOffsetScale;
+        var cellOffset = item.WorldMapCellOffset;
+        if (scale == null && cellOffset == null) return;
+        using (HeaderExport.Subrecord(writer, RecordTypes.ONAM))
+        {
+            writer.Write(scale ?? 0f);
+            var o = cellOffset ?? default(P3Float);
+            writer.Write(o.X);
+            writer.Write(o.Y);
+            writer.Write(o.Z);
+        }
+    }
+
     public static partial void WriteBinaryObjectBoundsMinCustom(MutagenWriter writer, IWorldspaceGetter item)
     {
-        var min = item.ObjectBoundsMin;
-        writer.Write(min.X * 4096f);
-        writer.Write(min.Y * 4096f);
+        if (item.ObjectBoundsMin is not { } min) return;
+        using (HeaderExport.Subrecord(writer, new RecordType("NAM0")))
+        {
+            writer.Write(min.X * 4096f);
+            writer.Write(min.Y * 4096f);
+        }
     }
 
     public static partial void WriteBinaryObjectBoundsMaxCustom(MutagenWriter writer, IWorldspaceGetter item)
     {
-        var max = item.ObjectBoundsMax;
-        writer.Write(max.X * 4096f);
-        writer.Write(max.Y * 4096f);
+        if (item.ObjectBoundsMax is not { } max) return;
+        using (HeaderExport.Subrecord(writer, new RecordType("NAM9")))
+        {
+            writer.Write(max.X * 4096f);
+            writer.Write(max.Y * 4096f);
+        }
     }
 
     public static partial void CustomBinaryEndExport(MutagenWriter writer, IWorldspaceGetter obj)
@@ -167,17 +210,55 @@ partial class WorldspaceBinaryWriteTranslation
 
 partial class WorldspaceBinaryOverlay
 {
-    public partial P2Float GetObjectBoundsMinCustom() => _NAM0Location.HasValue
-        ? new P2Float(
-            _recordData.Slice(_NAM0Location.Value.Min).Float() / 4096f,
-            _recordData.Slice(_NAM0Location.Value.Min + 4).Float() / 4096f)
-        : default;
+    private int? _onamLocation;
 
-    public partial P2Float GetObjectBoundsMaxCustom() => _NAM9Location.HasValue
+    private ReadOnlyMemorySlice<byte>? OnamContent => _onamLocation is { } loc
+        ? HeaderTranslation.ExtractSubrecordMemory(_recordData, loc, _package.MetaData.Constants)
+        : default(ReadOnlyMemorySlice<byte>?);
+
+    public partial Single? GetWorldMapOffsetScaleCustom() => OnamContent is { Length: >= 4 } c
+        ? BinaryPrimitives.ReadSingleLittleEndian(c)
+        : null;
+
+    public P3Float? WorldMapCellOffset => OnamContent is { Length: >= 16 } c
+        ? new P3Float(
+            BinaryPrimitives.ReadSingleLittleEndian(c.Slice(4)),
+            BinaryPrimitives.ReadSingleLittleEndian(c.Slice(8)),
+            BinaryPrimitives.ReadSingleLittleEndian(c.Slice(12)))
+        : null;
+
+    partial void WorldMapOffsetScaleCustomParse(OverlayStream stream, int finalPos, int offset)
+    {
+        _onamLocation = stream.Position - offset;
+    }
+
+    private int? _boundsMinLocation;
+
+    public partial P2Float? GetObjectBoundsMinCustom() => _boundsMinLocation is { } loc
+        && HeaderTranslation.ExtractSubrecordMemory(_recordData, loc, _package.MetaData.Constants) is { Length: >= 8 } c
         ? new P2Float(
-            _recordData.Slice(_NAM9Location.Value.Min).Float() / 4096f,
-            _recordData.Slice(_NAM9Location.Value.Min + 4).Float() / 4096f)
-        : default;
+            BinaryPrimitives.ReadSingleLittleEndian(c) / 4096f,
+            BinaryPrimitives.ReadSingleLittleEndian(c.Slice(4)) / 4096f)
+        : default(P2Float?);
+
+    partial void ObjectBoundsMinCustomParse(OverlayStream stream, int finalPos, int offset)
+    {
+        _boundsMinLocation = stream.Position - offset;
+    }
+
+    private int? _boundsMaxLocation;
+
+    public partial P2Float? GetObjectBoundsMaxCustom() => _boundsMaxLocation is { } loc
+        && HeaderTranslation.ExtractSubrecordMemory(_recordData, loc, _package.MetaData.Constants) is { Length: >= 8 } c
+        ? new P2Float(
+            BinaryPrimitives.ReadSingleLittleEndian(c) / 4096f,
+            BinaryPrimitives.ReadSingleLittleEndian(c.Slice(4)) / 4096f)
+        : default(P2Float?);
+
+    partial void ObjectBoundsMaxCustomParse(OverlayStream stream, int finalPos, int offset)
+    {
+        _boundsMaxLocation = stream.Position - offset;
+    }
     
     private ReadOnlyMemorySlice<byte>? _grupData;
 

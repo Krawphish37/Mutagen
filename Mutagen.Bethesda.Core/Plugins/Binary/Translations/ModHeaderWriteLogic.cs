@@ -362,9 +362,14 @@ internal sealed class ModHeaderWriteLogic
                 var formIdRange = _recordCompactionDetector.GetAllowedRange(_mod, potential: true);
                 if (formIdRange != null)
                 {
+                    // Only the top of the range is a matter of size: an ID has to fit the digits a Small or Medium
+                    // FormID has. IDs below the default first ID (0x800) are the lower range, which
+                    // LowerRangeDisallowedHandler looks after, as for a Full plugin. Files hold Small plugins with
+                    // such IDs (Fallout 4, LooksMirror.esp: 000735 to 000F9B, with masters).
+                    var fitRange = new RangeUInt32(0, formIdRange.Value.Max);
                     _recordIterationActions.Add(maj =>
                     {
-                        _recordCompactionDetector.ThrowIfIncompatible(_mod, formIdRange.Value, maj);
+                        _recordCompactionDetector.ThrowIfIncompatible(_mod, fitRange, maj);
                     });
                 }
                 break;
@@ -403,7 +408,8 @@ internal sealed class ModHeaderWriteLogic
         modHeader.RawFlags = HeaderSizeFlagsLogic.Apply(modHeader.RawFlags, _constants, _masterStyle, setMaster);
 
         if (_params.FormIDCompaction != FormIDCompactionOption.Iterate || _recordRange == null) return;
-        var range = HeaderSizeFlagsLogic.AllowedRange(mod, _masterStyle);
+        // The top of the range only: the lower range is LowerRangeDisallowedHandler's (see AddFormIDCompactionLogic)
+        var range = new RangeUInt32(0, HeaderSizeFlagsLogic.AllowedRange(mod, _masterStyle).Max);
         if (range.IsInRange(_recordRange.Value.Min) && range.IsInRange(_recordRange.Value.Max)) return;
         foreach (var maj in mod.EnumerateMajorRecords())
         {
