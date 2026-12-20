@@ -61,6 +61,7 @@ internal sealed class ModHeaderWriteLogic
             modHeaderWriter._constants.SeparateMasterLoadOrders
                 ? param.MasterFlagsLookup 
                 : null);
+        modHeaderWriter.RefuseBothSizes(modHeader);
         modHeader.WriteToBinary(writer);
     }
 
@@ -227,6 +228,21 @@ internal sealed class ModHeaderWriteLogic
         }
     }
 
+    #endregion
+
+    #region Size flags
+    /// <summary>
+    /// A header with both the Small and the Medium flag is read as Small, but not written: xEdit refuses to save one
+    /// too ("Small or medium flags are mutually exclusive").
+    /// </summary>
+    private void RefuseBothSizes(IModHeaderCommon modHeader)
+    {
+        if (_constants.SmallMasterFlag is not { } small || _constants.MediumMasterFlag is not { } medium) return;
+        if (!Enums.HasFlag(modHeader.RawFlags, small) || !Enums.HasFlag(modHeader.RawFlags, medium)) return;
+        throw new ModHeaderMalformedException(_modKey,
+            $"{_modKey}'s header has both the Small (Light) and the Medium flag; a plugin can be only one. It was read as a " +
+            "Small master. Clear one flag.");
+    }
     #endregion
 
     #region Record Count Logic
