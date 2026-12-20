@@ -271,6 +271,7 @@ partial class PerkBinaryCreateTranslation
                             }
                             entryPointEffect = new PerkEntryPointAddActivateChoice()
                             {
+                                // ButtonLabel (EPF2) and Flags (EPF3) are read below for every effect
                                 Spell = FormLinkBinaryTranslation.Instance.FactoryNullable<ISpellGetter>(stream.MetaData, payload.EPFD?.Content),
                             };
                             break;
@@ -339,7 +340,7 @@ partial class PerkBinaryCreateTranslation
         }
         if (payload.EPF3 != null)
         {
-            effect.Flags = (APerkEffect.Flag)payload.EPF3.Value.AsInt16();
+            effect.Flags = (APerkEffect.Flag)payload.EPF3.Value.AsUInt16();
         }
         if (payload.EPFB != null)
         {
