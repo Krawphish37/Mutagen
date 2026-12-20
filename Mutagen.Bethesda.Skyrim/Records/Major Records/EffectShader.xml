@@ -9,7 +9,8 @@
       <AssetLink name="ParticlePaletteTexture" recordType="NAM9" assetType="SkyrimTexture" />
       <Data>
         <Fields>
-          <Int32 name="Unknown" />
+          <UInt8 name="Unknown" />
+          <Zero byteLength="3" />
           <Enum name="MembraneSourceBlendMode" enumName="EffectShader.BlendMode" default="BlendMode.Zero" />
           <Enum name="MembraneBlendOperation" enumName="EffectShader.BlendOperation" default="BlendOperation.Add" />
           <Enum name="MembraneZTest" enumName="EffectShader.ZTest" default="ZTest.Normal" />

@@ -2721,10 +2721,9 @@ namespace Mutagen.Bethesda.Skyrim
                     item.Type,
                     length: 1);
                 writer.Write(item.HealthPercent);
-                EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.ActorValue,
-                    length: 1);
+                BodyPartBinaryWriteTranslation.WriteBinaryActorValue(
+                    writer: writer,
+                    item: item);
                 writer.Write(item.ToHitChance);
                 writer.Write(item.ExplodableExplosionChance);
                 writer.Write(item.ExplodableDebrisCount);
@@ -2783,6 +2782,19 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.TextureFilesHashes,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM5));
+        }
+
+        public static partial void WriteBinaryActorValueCustom(
+            MutagenWriter writer,
+            IBodyPartGetter item);
+
+        public static void WriteBinaryActorValue(
+            MutagenWriter writer,
+            IBodyPartGetter item)
+        {
+            WriteBinaryActorValueCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -2889,10 +2901,9 @@ namespace Mutagen.Bethesda.Skyrim
                         length: 1);
                     if (dataFrame.Remaining < 1) return null;
                     item.HealthPercent = dataFrame.ReadUInt8();
-                    if (dataFrame.Remaining < 1) return null;
-                    item.ActorValue = EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 1);
+                    BodyPartBinaryCreateTranslation.FillBinaryActorValueCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (dataFrame.Remaining < 1) return null;
                     item.ToHitChance = dataFrame.ReadUInt8();
                     if (dataFrame.Remaining < 1) return null;
@@ -2961,6 +2972,10 @@ namespace Mutagen.Bethesda.Skyrim
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryActorValueCustom(
+            MutagenFrame frame,
+            IBodyPart item);
 
     }
 
@@ -3073,8 +3088,8 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region ActorValue
         private int _ActorValueLocation => _BPNDLocation!.Value.Min + 0x7;
-        private bool _ActorValue_IsSet => _BPNDLocation.HasValue;
-        public ActorValue ActorValue => _ActorValue_IsSet ? (ActorValue)_recordData.Span.Slice(_ActorValueLocation, 0x1)[0] : default(ActorValue);
+        public partial ActorValue GetActorValueCustom();
+        public ActorValue ActorValue => GetActorValueCustom();
         #endregion
         #region ToHitChance
         private int _ToHitChanceLocation => _BPNDLocation!.Value.Min + 0x8;

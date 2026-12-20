@@ -262,3 +262,25 @@ partial class RaceBinaryWriteTranslation
         }
     }
 }
+
+// A skill boost's skill is one byte, and FF is "none" (ActorValue.None, -1): an empty slot.
+partial class SkillBoostBinaryCreateTranslation
+{
+    public static partial void FillBinarySkillCustom(MutagenFrame frame, ISkillBoost item)
+    {
+        item.Skill = BodyPartBinaryCreateTranslation.ReadActorValue(frame.ReadUInt8());
+    }
+}
+
+partial class SkillBoostBinaryWriteTranslation
+{
+    public static partial void WriteBinarySkillCustom(MutagenWriter writer, ISkillBoostGetter item)
+    {
+        writer.Write(BodyPartBinaryCreateTranslation.WriteActorValue(item.Skill));
+    }
+}
+
+partial class SkillBoostBinaryOverlay
+{
+    public partial ActorValue GetSkillCustom(int location) => BodyPartBinaryCreateTranslation.ReadActorValue(_structData.Span[location]);
+}

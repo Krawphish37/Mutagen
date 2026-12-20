@@ -57,7 +57,8 @@ partial class BodyTemplateBinaryCreateTranslation
         {
             item.Flags = EnumBinaryTranslation<BodyTemplate.Flag, IMutagenReadStream, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            frame.Position += 3;   // leftover bytes, not flags
             item.ArmorType = EnumBinaryTranslation<ArmorType, IMutagenReadStream, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
@@ -84,7 +85,8 @@ partial class BodyTemplateBinaryCreateTranslation
             {
                 item.Flags = EnumBinaryTranslation<BodyTemplate.Flag, IMutagenReadStream, MutagenWriter>.Instance.Parse(
                     reader: frame,
-                    length: 4);
+                    length: 1);
+            frame.Position += 3;   // leftover bytes, not flags
             }
             else
             {
@@ -97,7 +99,8 @@ partial class BodyTemplateBinaryCreateTranslation
         {
             item.Flags = EnumBinaryTranslation<BodyTemplate.Flag, IMutagenReadStream, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            frame.Position += 3;   // leftover bytes, not flags
             item.ArmorType = EnumBinaryTranslation<ArmorType, IMutagenReadStream, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);

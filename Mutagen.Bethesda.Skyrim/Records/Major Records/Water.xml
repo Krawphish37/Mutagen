@@ -40,7 +40,8 @@
           <Float name="NoiseLayerOneWindSpeed" />
           <Float name="NoiseLayerTwoWindSpeed" />
           <Float name="NoiseLayerThreeWindSpeed" />
-          <ByteArray name="Unknown5" byteLength="8" nullable="False" />
+          <Float name="Unknown5" />
+          <Float name="Unknown8" />
           <Float name="FogAboveWaterAmount" />
           <Float name="Unknown6" />
           <Float name="FogUnderWaterAmount" />

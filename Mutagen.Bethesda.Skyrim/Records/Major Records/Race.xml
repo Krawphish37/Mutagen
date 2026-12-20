@@ -169,7 +169,7 @@
   </Object>
   <Object name="SkillBoost" objType="Subrecord">
     <Fields>
-      <Enum name="Skill" enumName="ActorValue" byteLength="1" default="ActorValue.None" />
+      <Enum name="Skill" enumName="ActorValue" byteLength="1" default="ActorValue.None" binary="Custom" />
       <Int8 name="Boost" />
     </Fields>
   </Object>

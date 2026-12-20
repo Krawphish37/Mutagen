@@ -21,6 +21,7 @@
     <None Remove="Pex\**" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Records\Major Records\Class.cs" />
     <Compile Include="Assets\SkyrimBehaviorAssetType.cs" />
     <Compile Include="Assets\SkyrimBodyTextureAssetType.cs" />
     <Compile Include="Assets\SkyrimDeformedModelAssetType.cs" />

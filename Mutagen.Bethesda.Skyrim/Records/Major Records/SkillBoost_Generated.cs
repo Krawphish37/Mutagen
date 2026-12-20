@@ -1007,11 +1007,23 @@ namespace Mutagen.Bethesda.Skyrim
             ISkillBoostGetter item,
             MutagenWriter writer)
         {
-            EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.Skill,
-                length: 1);
+            SkillBoostBinaryWriteTranslation.WriteBinarySkill(
+                writer: writer,
+                item: item);
             writer.Write(item.Boost);
+        }
+
+        public static partial void WriteBinarySkillCustom(
+            MutagenWriter writer,
+            ISkillBoostGetter item);
+
+        public static void WriteBinarySkill(
+            MutagenWriter writer,
+            ISkillBoostGetter item)
+        {
+            WriteBinarySkillCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1045,11 +1057,15 @@ namespace Mutagen.Bethesda.Skyrim
             ISkillBoost item,
             MutagenFrame frame)
         {
-            item.Skill = EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 1);
+            SkillBoostBinaryCreateTranslation.FillBinarySkillCustom(
+                frame: frame,
+                item: item);
             item.Boost = frame.ReadInt8();
         }
+
+        public static partial void FillBinarySkillCustom(
+            MutagenFrame frame,
+            ISkillBoost item);
 
     }
 
@@ -1114,7 +1130,10 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
 
-        public ActorValue Skill => (ActorValue)_structData.Span.Slice(0x0, 0x1)[0];
+        #region Skill
+        public partial ActorValue GetSkillCustom(int location);
+        public ActorValue Skill => GetSkillCustom(location: 0x0);
+        #endregion
         public SByte Boost => (sbyte)_structData.Slice(0x1, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,

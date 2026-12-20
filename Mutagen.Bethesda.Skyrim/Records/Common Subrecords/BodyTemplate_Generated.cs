@@ -1142,7 +1142,11 @@ namespace Mutagen.Bethesda.Skyrim
                 EnumBinaryTranslation<BodyTemplate.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Flags,
-                    length: 4);
+                    length: 1);
+            }
+            if (writer.MetaData.FormVersion!.Value < 44)
+            {
+                writer.WriteZeros(3);
             }
             if (writer.MetaData.FormVersion!.Value >= 22)
             {
@@ -1198,7 +1202,11 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.Flags = EnumBinaryTranslation<BodyTemplate.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                     reader: frame,
-                    length: 4);
+                    length: 1);
+            }
+            if (frame.MetaData.FormVersion!.Value < 44)
+            {
+                frame.SetPosition(frame.Position + 3);
             }
             if (frame.MetaData.FormVersion!.Value >= 22)
             {
@@ -1274,13 +1282,14 @@ namespace Mutagen.Bethesda.Skyrim
         public BipedObjectFlag FirstPersonFlags => (BipedObjectFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         #region Flags
         private bool _Flags_IsSet => _package.FormVersion!.FormVersion!.Value < 44;
-        public BodyTemplate.Flag Flags => _Flags_IsSet ? (BodyTemplate.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4)) : default(BodyTemplate.Flag);
-        int FlagsVersioningOffset => _package.FormVersion!.FormVersion!.Value >= 44 ? -4 : 0;
+        public BodyTemplate.Flag Flags => _Flags_IsSet ? (BodyTemplate.Flag)_structData.Span.Slice(0x4, 0x1)[0] : default(BodyTemplate.Flag);
+        int FlagsVersioningOffset => _package.FormVersion!.FormVersion!.Value >= 44 ? -1 : 0;
         #endregion
+        int VersioningOffset => FlagsVersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 44 ? -3 : 0);
         #region ArmorType
         private bool _ArmorType_IsSet => _package.FormVersion!.FormVersion!.Value >= 22;
-        public ArmorType ArmorType => _ArmorType_IsSet ? (ArmorType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(FlagsVersioningOffset + 0x8, 0x4)) : default(ArmorType);
-        int ArmorTypeVersioningOffset => FlagsVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 22 ? -4 : 0);
+        public ArmorType ArmorType => _ArmorType_IsSet ? (ArmorType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(VersioningOffset + 0x8, 0x4)) : default(ArmorType);
+        int ArmorTypeVersioningOffset => VersioningOffset + (_package.FormVersion!.FormVersion!.Value < 22 ? -4 : 0);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
