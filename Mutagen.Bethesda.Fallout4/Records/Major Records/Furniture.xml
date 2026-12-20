@@ -63,12 +63,8 @@
       <Break />
       <FormLink name="Keyword" refName="Keyword" />
       <Break />
-      <Enum name="EntryTypes" byteLength="1" enumName="Furniture.EntryParameterType">
-        <Versioning formVersion="125" />
-      </Enum>
-      <ByteArray name="Unknown" byteLength="3" nullable="False">
-        <Versioning formVersion="125" />
-      </ByteArray>
+      <Enum name="EntryTypes" byteLength="1" enumName="Furniture.EntryParameterType" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="FurnitureMarkerEntryPoints" objType="Subrecord" recordType="FNPR">

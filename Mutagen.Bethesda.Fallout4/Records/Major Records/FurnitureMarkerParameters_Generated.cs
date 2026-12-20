@@ -1306,19 +1306,13 @@ namespace Mutagen.Bethesda.Fallout4
                     item: item.Keyword);
                 if (!item.Versioning.HasFlag(FurnitureMarkerParameters.VersioningBreaks.Break1))
                 {
-                    if (writer.MetaData.FormVersion!.Value >= 125)
-                    {
-                        EnumBinaryTranslation<Furniture.EntryParameterType, MutagenFrame, MutagenWriter>.Instance.Write(
-                            writer,
-                            item.EntryTypes,
-                            length: 1);
-                    }
-                    if (writer.MetaData.FormVersion!.Value >= 125)
-                    {
-                        ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                            writer: writer,
-                            item: item.Unknown);
-                    }
+                    EnumBinaryTranslation<Furniture.EntryParameterType, MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer,
+                        item.EntryTypes,
+                        length: 1);
+                    ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.Unknown);
                 }
             }
         }
@@ -1370,16 +1364,10 @@ namespace Mutagen.Bethesda.Fallout4
                 item.Versioning |= FurnitureMarkerParameters.VersioningBreaks.Break1;
                 return;
             }
-            if (frame.MetaData.FormVersion!.Value >= 125)
-            {
-                item.EntryTypes = EnumBinaryTranslation<Furniture.EntryParameterType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                    reader: frame,
-                    length: 1);
-            }
-            if (frame.MetaData.FormVersion!.Value >= 125)
-            {
-                item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
-            }
+            item.EntryTypes = EnumBinaryTranslation<Furniture.EntryParameterType, MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                length: 1);
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
         }
 
     }
@@ -1450,15 +1438,8 @@ namespace Mutagen.Bethesda.Fallout4
         public P3Float Offset => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
         public Single RotationZ => _structData.Slice(0xC, 0x4).Float() * 57.2958f;
         public IFormLinkGetter<IKeywordGetter> Keyword => _structData.Length <= 0x10 ? FormLink<IKeywordGetter>.Null : FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x10, 0x4));
-        #region EntryTypes
-        private bool _EntryTypes_IsSet => _package.FormVersion!.FormVersion!.Value >= 125;
-        public Furniture.EntryParameterType EntryTypes => _EntryTypes_IsSet ? (Furniture.EntryParameterType)_structData.Span.Slice(0x14, 0x1)[0] : default(Furniture.EntryParameterType);
-        int EntryTypesVersioningOffset => _package.FormVersion!.FormVersion!.Value < 125 ? -1 : 0;
-        #endregion
-        #region Unknown
-        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= EntryTypesVersioningOffset + 0x15 ? UtilityTranslation.Zeros.Slice(3) : _structData.Span.Slice(EntryTypesVersioningOffset + 0x15, 0x3).ToArray();
-        int UnknownVersioningOffset => EntryTypesVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 125 ? -3 : 0);
-        #endregion
+        public Furniture.EntryParameterType EntryTypes => _structData.Span.Length <= 0x14 ? default(Furniture.EntryParameterType) : (Furniture.EntryParameterType)_structData.Span.Slice(0x14, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x15 ? UtilityTranslation.Zeros.Slice(3) : _structData.Span.Slice(0x15, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

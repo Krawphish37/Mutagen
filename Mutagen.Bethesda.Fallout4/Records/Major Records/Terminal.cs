@@ -100,17 +100,8 @@ partial class TerminalBinaryCreateTranslation
         }
     }
 
-    public static void FillBinaryMarkers(MutagenFrame stream, Func<int, FurnitureMarkerParameters> getter)
-    {
-        var snam = stream.ReadSubrecordHeader(RecordTypes.SNAM);
-        stream = stream.SpawnWithLength(snam.ContentLength);
-        int i = 0;
-        while (stream.Remaining > 0)
-        {
-            var marker = getter(i++);
-            marker.CopyInFromBinary(stream, default);
-        }
-    }
+    public static void FillBinaryMarkers(MutagenFrame stream, Func<int, FurnitureMarkerParameters> getter, ushort? formVersion = null)
+        => FurnitureBinaryCreateTranslation.FillBinaryMarkers(stream, getter, formVersion);
 }
 
 partial class TerminalBinaryWriteTranslation
@@ -200,7 +191,7 @@ partial class TerminalBinaryOverlay
         }
         else
         {
-            TerminalBinaryCreateTranslation.FillBinaryMarkers(new MutagenFrame(stream), GetNthMarker);
+            TerminalBinaryCreateTranslation.FillBinaryMarkers(new MutagenFrame(stream), GetNthMarker, _package.FormVersion?.FormVersion);
         }
     }
 
