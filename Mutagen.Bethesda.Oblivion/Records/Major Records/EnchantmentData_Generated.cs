@@ -1130,7 +1130,8 @@ namespace Mutagen.Bethesda.Oblivion
             EnumBinaryTranslation<Enchantment.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flags,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
         }
 
         public void Write(
@@ -1178,7 +1179,8 @@ namespace Mutagen.Bethesda.Oblivion
             item.EnchantCost = frame.ReadUInt32();
             item.Flags = EnumBinaryTranslation<Enchantment.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            frame.SetPosition(frame.Position + 3);
         }
 
     }
@@ -1247,7 +1249,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Enchantment.EnchantmentType Type => (Enchantment.EnchantmentType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         public UInt32 ChargeAmount => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public UInt32 EnchantCost => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4));
-        public Enchantment.Flag Flags => (Enchantment.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
+        public Enchantment.Flag Flags => (Enchantment.Flag)_structData.Span.Slice(0xC, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

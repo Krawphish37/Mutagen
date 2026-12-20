@@ -1396,6 +1396,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.Teaches = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
+            if (item.Teaches is {} TeachesStored && ((int)TeachesStored) == 255) item.Teaches = null;
             item.MaximumTrainingLevel = frame.ReadUInt8();
             item.Unused = frame.ReadInt16();
         }
@@ -1474,7 +1475,7 @@ namespace Mutagen.Bethesda.Oblivion
             get
             {
                 var val = (Skill)_structData.Span.Slice(0x8, 0x1)[0];
-                if (((int)val) == -1) return null;
+                if (((int)val) == 255) return null;
                 return val;
             }
         }

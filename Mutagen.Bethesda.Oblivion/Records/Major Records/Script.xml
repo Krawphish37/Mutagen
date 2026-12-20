@@ -34,7 +34,8 @@
     <Fields>
       <Int32 name="Index" />
       <ByteArray name="Unknown" byteLength="12" nullable="False" />
-      <Enum name="Flags" enumName="Script.LocalVariableFlag" byteLength="4" />
+      <Enum name="Flags" enumName="Script.LocalVariableFlag" byteLength="1" />
+      <Zero byteLength="3" />
       <Int32 name="Unknown2" />
     </Fields>
   </Object>

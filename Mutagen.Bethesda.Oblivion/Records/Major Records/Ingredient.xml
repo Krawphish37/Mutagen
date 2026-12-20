@@ -15,7 +15,8 @@
   <Object name="IngredientData" recordType="ENIT" objType="Subrecord">
     <Fields>
       <UInt32 name="Value" />
-      <Enum name="Flags" enumName="IngredientFlag" byteLength="4" />
+      <Enum name="Flags" enumName="IngredientFlag" byteLength="1" />
+      <Zero byteLength="3" />
     </Fields>
   </Object>
 </Loqui>

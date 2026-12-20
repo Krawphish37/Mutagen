@@ -31,7 +31,8 @@
       <Enum name="MagicSchool" enumName="MagicSchool" byteLength="4" />
       <FormLink name="VisualEffect" type="EDIDChars" refName="MagicEffect" />
       <Break />
-      <Enum name="Flags" enumName="ScriptEffect.Flag" byteLength="4" />
+      <Enum name="Flags" enumName="ScriptEffect.Flag" byteLength="1" />
+      <Zero byteLength="3" />
     </Fields>
   </Object>
 </Loqui>

@@ -1026,7 +1026,8 @@ namespace Mutagen.Bethesda.Oblivion
             EnumBinaryTranslation<EquipmentFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.GeneralFlags,
-                length: 2);
+                length: 1);
+            writer.WriteZeros(1);
         }
 
         public void Write(
@@ -1072,7 +1073,8 @@ namespace Mutagen.Bethesda.Oblivion
                 length: 2);
             item.GeneralFlags = EnumBinaryTranslation<EquipmentFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 2);
+                length: 1);
+            frame.SetPosition(frame.Position + 1);
         }
 
     }
@@ -1139,7 +1141,7 @@ namespace Mutagen.Bethesda.Oblivion
         }
 
         public BipedFlag BipedFlags => (BipedFlag)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x0, 0x2));
-        public EquipmentFlag GeneralFlags => (EquipmentFlag)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x2, 0x2));
+        public EquipmentFlag GeneralFlags => (EquipmentFlag)_structData.Span.Slice(0x2, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

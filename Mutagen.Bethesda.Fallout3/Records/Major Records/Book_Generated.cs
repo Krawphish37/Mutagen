@@ -2531,6 +2531,7 @@ namespace Mutagen.Bethesda.Fallout3
                     item.Skill = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
+                    if (item.Skill is {} SkillStored && ((int)SkillStored) == 255) item.Skill = null;
                     if (dataFrame.Remaining < 4) return null;
                     item.Value = dataFrame.ReadInt32();
                     if (dataFrame.Remaining < 4) return null;
@@ -2649,7 +2650,7 @@ namespace Mutagen.Bethesda.Fallout3
             get
             {
                 var val = (Skill)_recordData.Span.Slice(_SkillLocation, 0x1)[0];
-                if (((int)val) == -1) return null;
+                if (((int)val) == 255) return null;
                 return val;
             }
         }

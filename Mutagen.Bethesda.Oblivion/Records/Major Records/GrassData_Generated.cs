@@ -1554,7 +1554,8 @@ namespace Mutagen.Bethesda.Oblivion
             EnumBinaryTranslation<Grass.GrassFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flags,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
         }
 
         public void Write(
@@ -1610,7 +1611,8 @@ namespace Mutagen.Bethesda.Oblivion
             item.WavePeriod = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             item.Flags = EnumBinaryTranslation<Grass.GrassFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            frame.SetPosition(frame.Position + 3);
         }
 
     }
@@ -1687,7 +1689,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Single HeightRange => _structData.Slice(0x10, 0x4).Float();
         public Single ColorRange => _structData.Slice(0x14, 0x4).Float();
         public Single WavePeriod => _structData.Slice(0x18, 0x4).Float();
-        public Grass.GrassFlag Flags => (Grass.GrassFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x1C, 0x4));
+        public Grass.GrassFlag Flags => (Grass.GrassFlag)_structData.Span.Slice(0x1C, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

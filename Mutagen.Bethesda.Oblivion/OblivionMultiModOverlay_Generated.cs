@@ -1300,7 +1300,7 @@ internal class MergedWorldspaceCell : ICellGetter
     public Single? WaterHeight => _primary.WaterHeight;
     public IFormLinkNullableGetter<IClimateGetter> Climate => _primary.Climate;
     public IFormLinkNullableGetter<IWaterGetter> Water => _primary.Water;
-    public IFormLinkNullableGetter<IFactionGetter> Owner => _primary.Owner;
+    public IFormLinkNullableGetter<IOwnerGetter> Owner => _primary.Owner;
     public Int32? FactionRank => _primary.FactionRank;
     public IFormLinkNullableGetter<IGlobalGetter> GlobalVariable => _primary.GlobalVariable;
     public ReadOnlyMemorySlice<Byte>? XTLI => _primary.XTLI;

@@ -3837,7 +3837,8 @@ namespace Mutagen.Bethesda.Oblivion
             EnumBinaryTranslation<EffectShader.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flags,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
             EnumBinaryTranslation<EffectShader.SourceBlendMode, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.MembraneShaderSourceBlendMode,
@@ -4056,7 +4057,8 @@ namespace Mutagen.Bethesda.Oblivion
         {
             item.Flags = EnumBinaryTranslation<EffectShader.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            frame.SetPosition(frame.Position + 3);
             item.MembraneShaderSourceBlendMode = EnumBinaryTranslation<EffectShader.SourceBlendMode, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
@@ -4199,7 +4201,7 @@ namespace Mutagen.Bethesda.Oblivion
         }
 
         public EffectShaderData.VersioningBreaks Versioning { get; private set; }
-        public EffectShader.Flag Flags => (EffectShader.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
+        public EffectShader.Flag Flags => (EffectShader.Flag)_structData.Span.Slice(0x0, 0x1)[0];
         public EffectShader.SourceBlendMode MembraneShaderSourceBlendMode => (EffectShader.SourceBlendMode)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
         public EffectShader.BlendOperation MembraneShaderBlendOperation => (EffectShader.BlendOperation)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
         public EffectShader.ZTestFunction MembraneShaderZTestFunction => (EffectShader.ZTestFunction)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));

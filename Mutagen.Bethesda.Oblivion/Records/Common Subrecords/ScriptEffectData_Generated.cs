@@ -1221,7 +1221,8 @@ namespace Mutagen.Bethesda.Oblivion
                     EnumBinaryTranslation<ScriptEffect.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                         writer,
                         item.Flags,
-                        length: 4);
+                        length: 1);
+                    writer.WriteZeros(3);
                 }
             }
         }
@@ -1281,7 +1282,8 @@ namespace Mutagen.Bethesda.Oblivion
             }
             item.Flags = EnumBinaryTranslation<ScriptEffect.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            frame.SetPosition(frame.Position + 3);
         }
 
     }
@@ -1352,7 +1354,7 @@ namespace Mutagen.Bethesda.Oblivion
         public IFormLinkGetter<IScriptGetter> Script => FormLinkBinaryTranslation.Instance.OverlayFactory<IScriptGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public MagicSchool MagicSchool => _structData.Span.Length <= 0x4 ? default(MagicSchool) : (MagicSchool)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
         public IEDIDLinkGetter<IMagicEffectGetter> VisualEffect => _structData.Length <= 0x8 ? EDIDLink<IMagicEffectGetter>.Null : new EDIDLink<IMagicEffectGetter>(new RecordType(BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4))));
-        public ScriptEffect.Flag Flags => _structData.Span.Length <= 0xC ? default(ScriptEffect.Flag) : (ScriptEffect.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
+        public ScriptEffect.Flag Flags => _structData.Span.Length <= 0xC ? default(ScriptEffect.Flag) : (ScriptEffect.Flag)_structData.Span.Slice(0xC, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
