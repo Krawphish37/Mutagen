@@ -94,6 +94,9 @@ partial class PathGridBinaryCreateTranslation
             reader.Slice(4).Float(),
             reader.Slice(8).Float());
         numConn = reader[12];
+        // The count the file stores is a field of the point (the overlay reads it): it stayed 0 here
+        // (DLCFrostcrag.esp PGRD 00F173: the first point's byte 12 is 4)
+        pt.NumConnections = numConn;
         pt.Unused = reader.Slice(13, 3).ToArray();
         return pt;
     }
