@@ -3766,9 +3766,9 @@
     <Property name="Unknown6" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="44" length="4" />
     <Property name="InitialRotation" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="48" length="4" />
     <Property name="Unknown7" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="52" length="4" />
-    <Property name="NumSubtexturesX" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="56" length="4" />
+    <Property name="NumSubtexturesX" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="56" length="4" />
     <Property name="Unknown8" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="60" length="4" />
-    <Property name="NumSubtexturesY" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="64" length="4" />
+    <Property name="NumSubtexturesY" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="64" length="4" />
     <Property name="Unknown9" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="68" length="4" />
     <Property name="Type" type="ShaderParticleGeometry.ShaderParticleType" field="Enum" nullable="false" binary="Normal" data="DATA" offset="72" length="4" />
     <Property name="Unknown10" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="76" length="4" />
