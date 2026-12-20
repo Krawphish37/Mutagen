@@ -1042,7 +1042,8 @@ namespace Mutagen.Bethesda.Fallout3
             EnumBinaryTranslation<EnableParent.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flags,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
         }
 
         public void Write(
@@ -1086,7 +1087,8 @@ namespace Mutagen.Bethesda.Fallout3
             item.Reference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             item.Flags = EnumBinaryTranslation<EnableParent.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            frame.SetPosition(frame.Position + 3);
         }
 
     }
@@ -1154,7 +1156,7 @@ namespace Mutagen.Bethesda.Fallout3
         }
 
         public IFormLinkGetter<IPlacedGetter> Reference => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public EnableParent.Flag Flags => (EnableParent.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
+        public EnableParent.Flag Flags => (EnableParent.Flag)_structData.Span.Slice(0x4, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

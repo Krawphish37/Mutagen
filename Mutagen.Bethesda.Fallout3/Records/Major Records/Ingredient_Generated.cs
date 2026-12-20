@@ -2223,7 +2223,8 @@ namespace Mutagen.Bethesda.Fallout3
                 EnumBinaryTranslation<Ingredient.IngredientFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Flags,
-                    length: 4);
+                    length: 1);
+                writer.WriteZeros(3);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IEffectGetter>.Instance.Write(
                 writer: writer,
@@ -2362,10 +2363,12 @@ namespace Mutagen.Bethesda.Fallout3
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
                     item.Value = dataFrame.ReadInt32();
-                    if (dataFrame.Remaining < 4) return null;
+                    if (dataFrame.Remaining < 1) return null;
                     item.Flags = EnumBinaryTranslation<Ingredient.IngredientFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
-                        length: 4);
+                        length: 1);
+                    if (dataFrame.Remaining < 3) return null;
+                    dataFrame.SetPosition(dataFrame.Position + 3);
                     return (int)Ingredient_FieldIndex.Flags;
                 }
                 case RecordTypeInts.EFID:
@@ -2474,7 +2477,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _ENITLocation!.Value.Min + 0x4;
         private bool _Flags_IsSet => _ENITLocation.HasValue;
-        public Ingredient.IngredientFlag Flags => _Flags_IsSet ? (Ingredient.IngredientFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Ingredient.IngredientFlag);
+        public Ingredient.IngredientFlag Flags => _Flags_IsSet ? (Ingredient.IngredientFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Ingredient.IngredientFlag);
         #endregion
         public IReadOnlyList<IEffectGetter> Effects { get; private set; } = [];
         partial void CustomFactoryEnd(

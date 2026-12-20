@@ -16,7 +16,8 @@
       <Data recordType="ENIT" nullable="False">
         <Fields>
           <Int32 name="Value" />
-          <Enum name="Flags" enumName="Ingestible.IngestibleFlag" byteLength="4" />
+          <Enum name="Flags" enumName="Ingestible.IngestibleFlag" byteLength="1" />
+          <Zero byteLength="3" />
           <FormLink name="WithdrawalEffect" refName="Spell" />
           <Float name="AddictionChance" />
           <FormLink name="ConsumeSound" refName="Sound" />

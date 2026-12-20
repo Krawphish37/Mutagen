@@ -1497,7 +1497,8 @@ namespace Mutagen.Bethesda.Fallout3
             EnumBinaryTranslation<Mood, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Mood,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
             EnumBinaryTranslation<ServiceFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.BuySellServices,
@@ -1563,7 +1564,8 @@ namespace Mutagen.Bethesda.Fallout3
             item.Responsibility = frame.ReadUInt8();
             item.Mood = EnumBinaryTranslation<Mood, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            frame.SetPosition(frame.Position + 3);
             item.BuySellServices = EnumBinaryTranslation<ServiceFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
@@ -1647,7 +1649,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Confidence Confidence => (Confidence)_structData.Span.Slice(0x1, 0x1)[0];
         public Byte EnergyLevel => _structData.Span[0x2];
         public Byte Responsibility => _structData.Span[0x3];
-        public Mood Mood => (Mood)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
+        public Mood Mood => (Mood)_structData.Span.Slice(0x4, 0x1)[0];
         public ServiceFlag BuySellServices => (ServiceFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
         #region Teaches
         public Skill? Teaches

@@ -71,7 +71,8 @@
       <Int32 name="GridX" nullable="False" />
       <Int32 name="GridY" nullable="False" />
       <Break />
-      <Enum name="LandFlags" enumName="Cell.LandFlag" byteLength="4" nullable="False" />
+      <Enum name="LandFlags" enumName="Cell.LandFlag" byteLength="1" nullable="False" />
+      <Zero byteLength="3" />
     </Fields>
   </Object>
   <Object name="FootstepMaterials" recordType="IMPF" objType="Subrecord">

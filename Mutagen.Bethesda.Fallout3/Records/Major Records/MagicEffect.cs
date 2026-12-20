@@ -6,6 +6,7 @@ namespace Mutagen.Bethesda.Fallout3;
 
 public partial class MagicEffect
 {
+    [Flags]
     public enum MagicFlag
     {
         Hostile = 0x00000001,

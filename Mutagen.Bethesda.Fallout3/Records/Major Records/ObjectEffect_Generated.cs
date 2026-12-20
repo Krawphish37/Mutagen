@@ -1720,7 +1720,8 @@ namespace Mutagen.Bethesda.Fallout3
                 EnumBinaryTranslation<ObjectEffect.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Flags,
-                    length: 4);
+                    length: 1);
+                writer.WriteZeros(3);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IEffectGetter>.Instance.Write(
                 writer: writer,
@@ -1822,10 +1823,12 @@ namespace Mutagen.Bethesda.Fallout3
                     item.Unused1 = dataFrame.ReadUInt32();
                     if (dataFrame.Remaining < 4) return null;
                     item.Unused2 = dataFrame.ReadUInt32();
-                    if (dataFrame.Remaining < 4) return null;
+                    if (dataFrame.Remaining < 1) return null;
                     item.Flags = EnumBinaryTranslation<ObjectEffect.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
-                        length: 4);
+                        length: 1);
+                    if (dataFrame.Remaining < 3) return null;
+                    dataFrame.SetPosition(dataFrame.Position + 3);
                     return (int)ObjectEffect_FieldIndex.Flags;
                 }
                 case RecordTypeInts.EFID:
@@ -1925,7 +1928,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _ENITLocation!.Value.Min + 0xC;
         private bool _Flags_IsSet => _ENITLocation.HasValue;
-        public ObjectEffect.Flag Flags => _Flags_IsSet ? (ObjectEffect.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(ObjectEffect.Flag);
+        public ObjectEffect.Flag Flags => _Flags_IsSet ? (ObjectEffect.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(ObjectEffect.Flag);
         #endregion
         public IReadOnlyList<IEffectGetter> Effects { get; private set; } = [];
         partial void CustomFactoryEnd(

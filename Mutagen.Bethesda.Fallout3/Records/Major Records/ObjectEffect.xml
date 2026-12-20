@@ -9,7 +9,8 @@
           <Enum name="Type" enumName="ObjectEffect.EnchantmentType" byteLength="4" />
           <UInt32 name="Unused1" />
           <UInt32 name="Unused2" />
-          <Enum name="Flags" enumName="ObjectEffect.Flag" byteLength="4" />
+          <Enum name="Flags" enumName="ObjectEffect.Flag" byteLength="1" />
+          <Zero byteLength="3" />
         </Fields>
       </Data>
       <RefList name="Effects" refName="Effect" nullable="False" />

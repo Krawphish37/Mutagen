@@ -1026,7 +1026,8 @@ namespace Mutagen.Bethesda.Fallout3
             EnumBinaryTranslation<BipedData.GeneralFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.GeneralFlags,
-                length: 4);
+                length: 1);
+            writer.WriteZeros(3);
         }
 
         public void Write(
@@ -1072,7 +1073,8 @@ namespace Mutagen.Bethesda.Fallout3
                 length: 4);
             item.GeneralFlags = EnumBinaryTranslation<BipedData.GeneralFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            frame.SetPosition(frame.Position + 3);
         }
 
     }
@@ -1139,7 +1141,7 @@ namespace Mutagen.Bethesda.Fallout3
         }
 
         public BipedData.BipedFlag BipedFlags => (BipedData.BipedFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
-        public BipedData.GeneralFlag GeneralFlags => (BipedData.GeneralFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
+        public BipedData.GeneralFlag GeneralFlags => (BipedData.GeneralFlag)_structData.Span.Slice(0x4, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
