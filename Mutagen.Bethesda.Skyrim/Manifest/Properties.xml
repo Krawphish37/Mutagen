@@ -1097,6 +1097,7 @@
     <Property name="VerticalOffsetMult" type="Single" field="Float" nullable="false" binary="Custom" data="DATA" offset="40" length="4" reader="VerticalOffsetMult" />
     <Property name="Flags" type="Explosion.Flag" field="Enum" nullable="false" binary="Custom" data="DATA" offset="44" length="4" reader="Flags" />
     <Property name="SoundLevel" type="SoundLevel" field="Enum" nullable="false" binary="Custom" data="DATA" offset="48" length="4" reader="SoundLevel" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="NoGeneration" />
     <Property name="DATADataTypeState" type="Explosion.DATADataType" field="Enum" nullable="false" derived="DataType" from="DATA" />
   </Object>
   <Object name="ExternalAliasReference" objType="Subrecord" recordTypes="ALEQ,ALEA">

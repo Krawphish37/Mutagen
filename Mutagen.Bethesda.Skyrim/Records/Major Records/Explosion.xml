@@ -30,6 +30,7 @@
           <Enum name="SoundLevel" binary="Custom" enumName="SoundLevel" byteLength="4" />
         </Fields>
       </Data>
+      <ByteArray name="Unknown" nullable="True" binary="NoGeneration" />
     </Fields>
     <LinkInterface>IExplodeSpawn</LinkInterface>
   </Object>

@@ -287,6 +287,17 @@ namespace Mutagen.Bethesda.Skyrim
             }
         }
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        protected MemorySlice<Byte>? _Unknown;
+        public MemorySlice<Byte>? Unknown
+        {
+            get => this._Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IExplosionGetter.Unknown => this.Unknown;
+        #endregion
         #region DATADataTypeState
         public Explosion.DATADataType DATADataTypeState { get; set; } = default(Explosion.DATADataType);
         #endregion
@@ -334,6 +345,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.VerticalOffsetMult = initialValue;
                 this.Flags = initialValue;
                 this.SoundLevel = initialValue;
+                this.Unknown = initialValue;
                 this.DATADataTypeState = initialValue;
             }
 
@@ -366,6 +378,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem VerticalOffsetMult,
                 TItem Flags,
                 TItem SoundLevel,
+                TItem Unknown,
                 TItem DATADataTypeState)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -397,6 +410,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.VerticalOffsetMult = VerticalOffsetMult;
                 this.Flags = Flags;
                 this.SoundLevel = SoundLevel;
+                this.Unknown = Unknown;
                 this.DATADataTypeState = DATADataTypeState;
             }
 
@@ -428,6 +442,7 @@ namespace Mutagen.Bethesda.Skyrim
             public TItem VerticalOffsetMult;
             public TItem Flags;
             public TItem SoundLevel;
+            public TItem Unknown;
             public TItem DATADataTypeState;
             #endregion
 
@@ -461,6 +476,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!object.Equals(this.VerticalOffsetMult, rhs.VerticalOffsetMult)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.SoundLevel, rhs.SoundLevel)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.DATADataTypeState, rhs.DATADataTypeState)) return false;
                 return true;
             }
@@ -486,6 +502,7 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(this.VerticalOffsetMult);
                 hash.Add(this.Flags);
                 hash.Add(this.SoundLevel);
+                hash.Add(this.Unknown);
                 hash.Add(this.DATADataTypeState);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -528,6 +545,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!eval(this.VerticalOffsetMult)) return false;
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.SoundLevel)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.DATADataTypeState)) return false;
                 return true;
             }
@@ -568,6 +586,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (eval(this.VerticalOffsetMult)) return true;
                 if (eval(this.Flags)) return true;
                 if (eval(this.SoundLevel)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.DATADataTypeState)) return true;
                 return false;
             }
@@ -603,6 +622,7 @@ namespace Mutagen.Bethesda.Skyrim
                 obj.VerticalOffsetMult = eval(this.VerticalOffsetMult);
                 obj.Flags = eval(this.Flags);
                 obj.SoundLevel = eval(this.SoundLevel);
+                obj.Unknown = eval(this.Unknown);
                 obj.DATADataTypeState = eval(this.DATADataTypeState);
             }
             #endregion
@@ -698,6 +718,10 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         sb.AppendItem(SoundLevel, "SoundLevel");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                     if (printMask?.DATADataTypeState ?? true)
                     {
                         sb.AppendItem(DATADataTypeState, "DATADataTypeState");
@@ -732,6 +756,7 @@ namespace Mutagen.Bethesda.Skyrim
             public Exception? VerticalOffsetMult;
             public Exception? Flags;
             public Exception? SoundLevel;
+            public Exception? Unknown;
             public Exception? DATADataTypeState;
             #endregion
 
@@ -779,6 +804,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return Flags;
                     case Explosion_FieldIndex.SoundLevel:
                         return SoundLevel;
+                    case Explosion_FieldIndex.Unknown:
+                        return Unknown;
                     case Explosion_FieldIndex.DATADataTypeState:
                         return DATADataTypeState;
                     default:
@@ -847,6 +874,9 @@ namespace Mutagen.Bethesda.Skyrim
                         break;
                     case Explosion_FieldIndex.SoundLevel:
                         this.SoundLevel = ex;
+                        break;
+                    case Explosion_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case Explosion_FieldIndex.DATADataTypeState:
                         this.DATADataTypeState = ex;
@@ -919,6 +949,9 @@ namespace Mutagen.Bethesda.Skyrim
                     case Explosion_FieldIndex.SoundLevel:
                         this.SoundLevel = (Exception?)obj;
                         break;
+                    case Explosion_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case Explosion_FieldIndex.DATADataTypeState:
                         this.DATADataTypeState = (Exception?)obj;
                         break;
@@ -950,6 +983,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (VerticalOffsetMult != null) return true;
                 if (Flags != null) return true;
                 if (SoundLevel != null) return true;
+                if (Unknown != null) return true;
                 if (DATADataTypeState != null) return true;
                 return false;
             }
@@ -1029,6 +1063,9 @@ namespace Mutagen.Bethesda.Skyrim
                     sb.AppendItem(SoundLevel, "SoundLevel");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(DATADataTypeState, "DATADataTypeState");
                 }
             }
@@ -1058,6 +1095,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.VerticalOffsetMult = this.VerticalOffsetMult.Combine(rhs.VerticalOffsetMult);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.SoundLevel = this.SoundLevel.Combine(rhs.SoundLevel);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.DATADataTypeState = this.DATADataTypeState.Combine(rhs.DATADataTypeState);
                 return ret;
             }
@@ -1100,6 +1138,7 @@ namespace Mutagen.Bethesda.Skyrim
             public bool VerticalOffsetMult;
             public bool Flags;
             public bool SoundLevel;
+            public bool Unknown;
             public bool DATADataTypeState;
             #endregion
 
@@ -1125,6 +1164,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.VerticalOffsetMult = defaultOn;
                 this.Flags = defaultOn;
                 this.SoundLevel = defaultOn;
+                this.Unknown = defaultOn;
                 this.DATADataTypeState = defaultOn;
             }
 
@@ -1152,6 +1192,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((VerticalOffsetMult, null));
                 ret.Add((Flags, null));
                 ret.Add((SoundLevel, null));
+                ret.Add((Unknown, null));
                 ret.Add((DATADataTypeState, null));
             }
 
@@ -1352,6 +1393,7 @@ namespace Mutagen.Bethesda.Skyrim
         new Single VerticalOffsetMult { get; set; }
         new Explosion.Flag Flags { get; set; }
         new SoundLevel SoundLevel { get; set; }
+        new MemorySlice<Byte>? Unknown { get; set; }
         new Explosion.DATADataType DATADataTypeState { get; set; }
     }
 
@@ -1420,6 +1462,7 @@ namespace Mutagen.Bethesda.Skyrim
         Single VerticalOffsetMult { get; }
         Explosion.Flag Flags { get; }
         SoundLevel SoundLevel { get; }
+        ReadOnlyMemorySlice<Byte>? Unknown { get; }
         Explosion.DATADataType DATADataTypeState { get; }
 
     }
@@ -1618,7 +1661,8 @@ namespace Mutagen.Bethesda.Skyrim
         VerticalOffsetMult = 25,
         Flags = 26,
         SoundLevel = 27,
-        DATADataTypeState = 28,
+        Unknown = 28,
+        DATADataTypeState = 29,
     }
     #endregion
 
@@ -1629,9 +1673,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 20;
+        public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 29;
+        public const ushort FieldCount = 30;
 
         public static readonly Type MaskType = typeof(Explosion.Mask<>);
 
@@ -1735,6 +1779,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.VerticalOffsetMult = default(Single);
             item.Flags = default(Explosion.Flag);
             item.SoundLevel = default(SoundLevel);
+            item.Unknown = default;
             item.DATADataTypeState = default(Explosion.DATADataType);
             base.Clear(item);
         }
@@ -1891,6 +1936,7 @@ namespace Mutagen.Bethesda.Skyrim
             ret.VerticalOffsetMult = item.VerticalOffsetMult.EqualsWithin(rhs.VerticalOffsetMult);
             ret.Flags = item.Flags == rhs.Flags;
             ret.SoundLevel = item.SoundLevel == rhs.SoundLevel;
+            ret.Unknown = MemorySliceExt.SequenceEqual(item.Unknown, rhs.Unknown);
             ret.DATADataTypeState = item.DATADataTypeState == rhs.DATADataTypeState;
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -2019,6 +2065,11 @@ namespace Mutagen.Bethesda.Skyrim
             if (printMask?.SoundLevel ?? true)
             {
                 sb.AppendItem(item.SoundLevel, "SoundLevel");
+            }
+            if ((printMask?.Unknown ?? true)
+                && item.Unknown is {} UnknownItem)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(UnknownItem)}");
             }
             if (printMask?.DATADataTypeState ?? true)
             {
@@ -2170,6 +2221,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (lhs.SoundLevel != rhs.SoundLevel) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Explosion_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemorySliceExt.SequenceEqual(lhs.Unknown, rhs.Unknown)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Explosion_FieldIndex.DATADataTypeState) ?? true))
             {
                 if (lhs.DATADataTypeState != rhs.DATADataTypeState) return false;
@@ -2230,6 +2285,10 @@ namespace Mutagen.Bethesda.Skyrim
             hash.Add(item.VerticalOffsetMult);
             hash.Add(item.Flags);
             hash.Add(item.SoundLevel);
+            if (item.Unknown is {} UnknownItem)
+            {
+                hash.AddBytes(UnknownItem);
+            }
             hash.Add(item.DATADataTypeState);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -2544,6 +2603,17 @@ namespace Mutagen.Bethesda.Skyrim
             if ((copyMask?.GetShouldTranslate((int)Explosion_FieldIndex.SoundLevel) ?? true))
             {
                 item.SoundLevel = rhs.SoundLevel;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Explosion_FieldIndex.Unknown) ?? true))
+            {
+                if(rhs.Unknown is {} Unknownrhs)
+                {
+                    item.Unknown = Unknownrhs.ToArray();
+                }
+                else
+                {
+                    item.Unknown = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Explosion_FieldIndex.DATADataTypeState) ?? true))
             {

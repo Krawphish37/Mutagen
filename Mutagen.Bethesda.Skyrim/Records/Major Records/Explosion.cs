@@ -32,12 +32,13 @@ public partial class Explosion
 /// is in Fallout 3's order: Force, Damage, Radius, Light, Sound1, Flags, ISRadius, ImpactDataSet, Sound2, then one
 /// or two more values. Read in today's order, Force's decimal became Light's link. The links prove the order
 /// (000877F9's eighth value is the impact data set 00026113, 0002298C's fifth is the sound 0001C23C). The one or two
-/// values at the end have no proven meaning (0, 1 or 2, then 0) and no field.
+/// values at the end have no proven meaning (0, 1 or 2, then 0): they are Unknown (4 or 8 bytes).
 ///
 /// Form version 30 (1 record: 000A036F, 48 bytes) is today's order without VerticalOffsetMult: its eleventh value
 /// is 0x141, a flags value and no decimal a person would enter.
 ///
-/// Both are read into the fields, by the full read and the overlay; a record is written in today's form.
+/// Both are read into the fields, by the full read and the overlay. A record is written in today's form, except one
+/// that holds an old form's Unknown (see WritesOldForm).
 /// </summary>
 internal static class ExplosionStoredData
 {
@@ -55,6 +56,22 @@ internal static class ExplosionStoredData
     }
 
     /// <summary>
+    /// Whether DATA is written in the old form: the record holds an old form's Unknown (4 or 8 bytes), its form version
+    /// is 28 or before (where a DATA of 40 or 44 bytes is read as the old form), and none of the fields the old form has
+    /// no place for is set (PlacedObject, SpawnProjectile, VerticalOffsetMult, SoundLevel). Today's form has no place
+    /// for Unknown, so it is written only this way.
+    /// </summary>
+    internal static bool WritesOldForm(IExplosionGetter item)
+    {
+        return item.Unknown is { Length: 4 or 8 }
+            && item.FormVersion <= 28
+            && item.PlacedObject.IsNull
+            && item.SpawnProjectile.IsNull
+            && BitConverter.SingleToInt32Bits(item.VerticalOffsetMult) == 0
+            && item.SoundLevel == default;
+    }
+
+    /// <summary>
     /// Whether VerticalOffsetMult, Flags and SoundLevel are written right after ISRadius, all three, whatever the
     /// breaks say. A record read in an older form has a break set (the full read sets Break0; the overlay, from DATA's
     /// length, sets Break1 and Break2 for 44 bytes and Break2 for 48) yet holds values in the fields after it, and a
@@ -63,6 +80,7 @@ internal static class ExplosionStoredData
     /// </summary>
     internal static bool WritesTailWithISRadius(IExplosionGetter item)
     {
+        if (WritesOldForm(item)) return false;
         var state = item.DATADataTypeState;
         if (state == 0) return false;
         if (item.FormVersion <= 30) return true;
@@ -103,8 +121,8 @@ partial class ExplosionBinaryCreateTranslation
                 item.ISRadius = Float(frame);
                 item.ImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                 item.Sound2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                // The one or two values after these have no field
-                frame.SetToFinalPosition();
+                // The one or two values after these: Unknown
+                item.Unknown = frame.ReadBytes(checked((int)frame.Remaining));
                 return;
             case ExplosionStoredData.Form.NoVerticalOffset:
                 item.Light.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -200,26 +218,77 @@ partial class ExplosionBinaryWriteTranslation
     private static void SoundLevel(MutagenWriter writer, IExplosionGetter item)
         => EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Write(writer, item.SoundLevel, length: 4);
 
-    public static partial void WriteBinaryLightCustom(MutagenWriter writer, IExplosionGetter item) => Link(writer, item.Light);
+    public static partial void WriteBinaryLightCustom(MutagenWriter writer, IExplosionGetter item)
+    {
+        if (!ExplosionStoredData.WritesOldForm(item))
+        {
+            Link(writer, item.Light);
+            return;
+        }
+        // The whole old form here; the writers of the fields after Light write nothing
+        Float(writer, item.Force);
+        Float(writer, item.Damage);
+        Float(writer, item.Radius);
+        Link(writer, item.Light);
+        Link(writer, item.Sound1);
+        Flags(writer, item);
+        Float(writer, item.ISRadius);
+        Link(writer, item.ImpactDataSet);
+        Link(writer, item.Sound2);
+        writer.Write(item.Unknown!.Value.Span);
+    }
 
-    public static partial void WriteBinarySound1Custom(MutagenWriter writer, IExplosionGetter item) => Link(writer, item.Sound1);
+    public static partial void WriteBinarySound1Custom(MutagenWriter writer, IExplosionGetter item)
+    {
+        if (ExplosionStoredData.WritesOldForm(item)) return;
+        Link(writer, item.Sound1);
+    }
 
-    public static partial void WriteBinarySound2Custom(MutagenWriter writer, IExplosionGetter item) => Link(writer, item.Sound2);
+    public static partial void WriteBinarySound2Custom(MutagenWriter writer, IExplosionGetter item)
+    {
+        if (ExplosionStoredData.WritesOldForm(item)) return;
+        Link(writer, item.Sound2);
+    }
 
-    public static partial void WriteBinaryImpactDataSetCustom(MutagenWriter writer, IExplosionGetter item) => Link(writer, item.ImpactDataSet);
+    public static partial void WriteBinaryImpactDataSetCustom(MutagenWriter writer, IExplosionGetter item)
+    {
+        if (ExplosionStoredData.WritesOldForm(item)) return;
+        Link(writer, item.ImpactDataSet);
+    }
 
-    public static partial void WriteBinaryPlacedObjectCustom(MutagenWriter writer, IExplosionGetter item) => Link(writer, item.PlacedObject);
+    public static partial void WriteBinaryPlacedObjectCustom(MutagenWriter writer, IExplosionGetter item)
+    {
+        if (ExplosionStoredData.WritesOldForm(item)) return;
+        Link(writer, item.PlacedObject);
+    }
 
-    public static partial void WriteBinarySpawnProjectileCustom(MutagenWriter writer, IExplosionGetter item) => Link(writer, item.SpawnProjectile);
+    public static partial void WriteBinarySpawnProjectileCustom(MutagenWriter writer, IExplosionGetter item)
+    {
+        if (ExplosionStoredData.WritesOldForm(item)) return;
+        Link(writer, item.SpawnProjectile);
+    }
 
-    public static partial void WriteBinaryForceCustom(MutagenWriter writer, IExplosionGetter item) => Float(writer, item.Force);
+    public static partial void WriteBinaryForceCustom(MutagenWriter writer, IExplosionGetter item)
+    {
+        if (ExplosionStoredData.WritesOldForm(item)) return;
+        Float(writer, item.Force);
+    }
 
-    public static partial void WriteBinaryDamageCustom(MutagenWriter writer, IExplosionGetter item) => Float(writer, item.Damage);
+    public static partial void WriteBinaryDamageCustom(MutagenWriter writer, IExplosionGetter item)
+    {
+        if (ExplosionStoredData.WritesOldForm(item)) return;
+        Float(writer, item.Damage);
+    }
 
-    public static partial void WriteBinaryRadiusCustom(MutagenWriter writer, IExplosionGetter item) => Float(writer, item.Radius);
+    public static partial void WriteBinaryRadiusCustom(MutagenWriter writer, IExplosionGetter item)
+    {
+        if (ExplosionStoredData.WritesOldForm(item)) return;
+        Float(writer, item.Radius);
+    }
 
     public static partial void WriteBinaryISRadiusCustom(MutagenWriter writer, IExplosionGetter item)
     {
+        if (ExplosionStoredData.WritesOldForm(item)) return;
         Float(writer, item.ISRadius);
         // A record read in an older form (see ExplosionStoredData) holds values after its break, which stops the
         // generated code from writing them: all three are written here, in today's form, and the three writers
@@ -232,19 +301,19 @@ partial class ExplosionBinaryWriteTranslation
 
     public static partial void WriteBinaryVerticalOffsetMultCustom(MutagenWriter writer, IExplosionGetter item)
     {
-        if (ExplosionStoredData.WritesTailWithISRadius(item)) return;
+        if (ExplosionStoredData.WritesOldForm(item) || ExplosionStoredData.WritesTailWithISRadius(item)) return;
         Float(writer, item.VerticalOffsetMult);
     }
 
     public static partial void WriteBinaryFlagsCustom(MutagenWriter writer, IExplosionGetter item)
     {
-        if (ExplosionStoredData.WritesTailWithISRadius(item)) return;
+        if (ExplosionStoredData.WritesOldForm(item) || ExplosionStoredData.WritesTailWithISRadius(item)) return;
         Flags(writer, item);
     }
 
     public static partial void WriteBinarySoundLevelCustom(MutagenWriter writer, IExplosionGetter item)
     {
-        if (ExplosionStoredData.WritesTailWithISRadius(item)) return;
+        if (ExplosionStoredData.WritesOldForm(item) || ExplosionStoredData.WritesTailWithISRadius(item)) return;
         SoundLevel(writer, item);
     }
 }
@@ -320,6 +389,18 @@ partial class ExplosionBinaryOverlay
     public partial Single GetDamageCustom() => FloatAt(0x1C, 0x4);
     public partial Single GetRadiusCustom() => FloatAt(0x20, 0x8);
     public partial Single GetISRadiusCustom() => FloatAt(0x24, 0x18);
+
+    // The old form's one or two values after Sound2 (from byte 36)
+    public ReadOnlyMemorySlice<byte>? Unknown
+    {
+        get
+        {
+            if (DataForm != ExplosionStoredData.Form.Old || !_DATALocation.HasValue) return null;
+            var start = _DATALocation.Value.Min + 36;
+            var length = _DATALocation.Value.Max - start + 1;
+            return length > 0 ? _recordData.Slice(start, length) : (ReadOnlyMemorySlice<byte>?)null;
+        }
+    }
 
     public partial Single GetVerticalOffsetMultCustom()
     {
