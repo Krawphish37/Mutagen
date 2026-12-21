@@ -27,6 +27,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             {
                 Faction_Registration.Instance,
                 FormList_Registration.Instance,
+                Npc_Registration.Instance,
                 VoiceType_Registration.Instance,
             },
             new InterfaceMappingTypes(
@@ -395,6 +396,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 Light_Registration.Instance,
                 MiscItem_Registration.Instance,
                 MoveableStatic_Registration.Instance,
+                Npc_Registration.Instance,
                 PackIn_Registration.Instance,
                 ProjectedDecal_Registration.Instance,
                 Resource_Registration.Instance,

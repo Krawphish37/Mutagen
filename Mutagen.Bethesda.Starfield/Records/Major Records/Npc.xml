@@ -140,6 +140,8 @@
     <LinkInterface>INpcTemplateTarget</LinkInterface>
     <LinkInterface>IBaseObject</LinkInterface>
     <LinkInterface>ILocationOwner</LinkInterface>
+    <LinkInterface>IPlaceableObject</LinkInterface>
+    <LinkInterface>IAliasVoiceType</LinkInterface>
   </Object>
   <Object name="TemplateActors" objType="Subrecord" recordType="TPTA">
     <Fields>

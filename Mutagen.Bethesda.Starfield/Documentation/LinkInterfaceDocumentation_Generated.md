@@ -8,6 +8,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### IAliasVoiceType
 - Faction
 - FormList
+- Npc
 - VoiceType
 ### IBaseObject
 - AcousticSpace
@@ -184,6 +185,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Light
 - MiscItem
 - MoveableStatic
+- Npc
 - PackIn
 - ProjectedDecal
 - Resource
@@ -441,12 +443,14 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IPlaceableObject
 - IStaticTarget
 ### Npc
+- IAliasVoiceType
 - IBaseObject
 - IConstructibleObjectTarget
 - ILocationOwner
 - INpcSpawn
 - INpcTemplateTarget
 - IOwner
+- IPlaceableObject
 ### ObjectEffect
 - IBaseObject
 - IEffectRecord
