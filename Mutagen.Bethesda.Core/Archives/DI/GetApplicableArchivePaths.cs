@@ -72,15 +72,14 @@ public sealed class GetApplicableArchivePaths : IGetApplicableArchivePaths
     }
         
     /// <summary>
-    /// What applies to each plugin, the data folder listed once for all of them (C74): the same rule and order as
-    /// <see cref="Get(ModKey)"/>
+    /// What applies to each plugin, the data folder listed once for all of them (C74): each plugin's answer is the one
+    /// <see cref="Get(ModKey)"/> gives, through the same ICheckArchiveApplicability
     /// </summary>
     public IReadOnlyDictionary<ModKey, IReadOnlyList<FilePath>> Get(IEnumerable<ModKey> modKeys)
     {
         var ret = new Dictionary<ModKey, IReadOnlyList<FilePath>>();
         var exists = _fileSystem.Directory.Exists(_dataDirectoryProvider.Path);
-        FilePath[]? ini = null;
-        Dictionary<string, List<FilePath>>? byName = null;
+        FilePath[]? archives = null;
         foreach (var modKey in modKeys)
         {
             if (ret.ContainsKey(modKey)) continue;
@@ -89,33 +88,8 @@ public sealed class GetApplicableArchivePaths : IGetApplicableArchivePaths
                 ret[modKey] = [];
                 continue;
             }
-            if (ini == null || byName == null)
-            {
-                var archives = ListArchives().ToArray();
-                // The ini's archives apply to every plugin and come first, in the ini's order, whatever the plugin (the
-                // order puts every ini archive before the others and compares two of them by the ini alone)
-                ini = archives.Where(x => _archiveListingDetailsProvider.IsIni(x.Name))
-                    .OrderBy(x => x.Name, _archiveListingDetailsProvider.GetComparerFor(modKey))
-                    .ToArray();
-                // The others by the plugin names they can apply to: the name, and the name before its last " - "
-                byName = new Dictionary<string, List<FilePath>>(StringComparer.OrdinalIgnoreCase);
-                foreach (var archive in archives)
-                {
-                    if (_archiveListingDetailsProvider.IsIni(archive.Name)) continue;
-                    var bare = archive.Name.NameWithoutExtension;
-                    var delim = bare.LastIndexOf(" - ", StringComparison.Ordinal);
-                    foreach (var name in delim < 0 ? new[] { bare } : new[] { bare, bare[..delim] })
-                    {
-                        if (!byName.TryGetValue(name, out var list)) byName[name] = list = new List<FilePath>();
-                        if (!list.Contains(archive)) list.Add(archive);
-                    }
-                }
-            }
-            var own = byName.TryGetValue(modKey.Name, out var named)
-                ? named.Where(x => _applicability.IsApplicable(modKey, x.Name))
-                    .OrderBy(x => x.Name, _archiveListingDetailsProvider.GetComparerFor(modKey))
-                : Enumerable.Empty<FilePath>();
-            ret[modKey] = ini.Concat(own).ToArray();
+            archives ??= ListArchives().ToArray();
+            ret[modKey] = Select(archives, modKey).ToArray();
         }
         return ret;
     }
