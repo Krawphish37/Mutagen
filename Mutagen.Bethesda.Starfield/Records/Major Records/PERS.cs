@@ -17,6 +17,7 @@ partial class PERSBinaryCreateTranslation
     {
         frame = frame.SpawnAll();
         item.Items.Clear();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Items));
         int? contentLen = null;
         while (frame.TryGetSubrecord(Targets, out var subRec))
         {
@@ -33,9 +34,19 @@ partial class PERSBinaryCreateTranslation
                 }
                 frame.Position += subRec.HeaderLength;
 
+                if (ValuePositionRecorder.On)
+                {
+                    ValuePositionRecorder.Item(frame, item.Items.Count);
+                    ValuePositionRecorder.List(frame, "Items");
+                }
                 var items = Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PERSItem>.Instance.Parse(
                     reader: frame.SpawnWithLength(contentLen.Value),
                     transl: PERSItem.TryCreateFromBinary);
+                if (ValuePositionRecorder.On)
+                {
+                    ValuePositionRecorder.End(frame);
+                    ValuePositionRecorder.End(frame);
+                }
                 item.Items.Add(new PERSItems()
                 {
                     Items = items
@@ -43,6 +54,7 @@ partial class PERSBinaryCreateTranslation
             }
         }
         
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return (int)PERS_FieldIndex.Items;
     }
 }
