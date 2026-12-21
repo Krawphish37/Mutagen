@@ -10792,6 +10792,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.ActorValueModulations.RemapLinks(mapping);
             obj.Challenges.RemapLinks(mapping);
             obj.PERS.RemapLinks(mapping);
+            obj.GravityWielderEffectDatas.RemapLinks(mapping);
         }
         
         public IEnumerable<IMajorRecord> EnumerateMajorRecords(IStarfieldMod obj)
@@ -18551,6 +18552,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             foreach (var item in obj.PERS.EnumerateFormLinks(iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.GravityWielderEffectDatas.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }

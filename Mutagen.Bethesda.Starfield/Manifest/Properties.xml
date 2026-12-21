@@ -4180,7 +4180,7 @@
     <Property name="DirtinessMax" type="Percent" field="Percent" nullable="false" binary="Normal" data="DNAM" offset="37" length="1" />
   </Object>
   <Object name="GravityWielderEffectData" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="GWED">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="GroundCover" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="GCVR">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
