@@ -6469,6 +6469,7 @@
     <Property name="File" type="AssetLink&lt;StarfieldModelAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="MODL" />
     <Property name="TextureFileHashes" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="MODT" />
     <Property name="MaterialSwaps" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="MOLM" />
+    <Property name="MaterialSwaps2" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="MOLM" />
     <Property name="LightLayer" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="FLLD" />
     <Property name="Flags" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="XFLG" />
     <Property name="ColorRemappingIndex" type="Single" field="Float" nullable="true" binary="Normal" subrecords="MODC" />
