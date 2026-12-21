@@ -2121,7 +2121,7 @@
     <Property name="Properties" type="ExtendedList&lt;AObjectModProperty&lt;Flora.Property&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="FogVolume" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="FOGV">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="Footstep" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="FSTP">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
