@@ -68,8 +68,9 @@ public record BinaryReadParameters
 
     /// <summary>
     /// What reading does with a plugin whose records share a FormKey (C204). Refuse (default): it is refused when opened
-    /// with a DuplicateFormKeyException naming every clashing pair (Starfield: checked from the record headers, groups
-    /// and records alike; other games: within a group, as it is read). KeepLater: read as the game reads it, for tools that
+    /// with a DuplicateFormKeyException naming every clashing pair, where official Mutagen refuses one too: two records
+    /// of one type in a top-level group (Starfield: checked from the record headers when opened; other games: as the
+    /// group is read). Records of different types, or in nested groups, are read as official reads them. KeepLater: read as the game reads it, for tools that
     /// look inside a broken plugin.
     /// </summary>
     public DuplicateFormKeyOption DuplicateFormKeys { get; init; } = DuplicateFormKeyOption.Refuse;

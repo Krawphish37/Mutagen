@@ -3,6 +3,7 @@ using System.Buffers.Binary;
 using System.Collections.Concurrent;
 using System.IO.Abstractions;
 using System.IO.Compression;
+using System.Security.Cryptography;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Masters;
@@ -12,29 +13,34 @@ using Mutagen.Bethesda.Plugins.Records.Internals;
 namespace Mutagen.Bethesda.Plugins.Records;
 
 /// <summary>
-/// Finds records of one plugin that read as the same FormKey, from the record headers only, when a plugin is opened
-/// (C204; DuplicateFormKeyOption.Refuse). Two stored FormIDs read as one FormKey when they are equal, or when both read as
-/// the plugin itself in different forms (a full index and its FE/FD form, or a master index past the list). Clashes
-/// across groups are found too (MissionsGalore.esm: GLOB 03000869 and TMLM 02000869).<br/>
-/// Cost: the record headers are read in large blocks (a record's content is only skipped), a big file in parallel by
-/// groups; the plugin's own object IDs go in one bit set, its masters' FormIDs in a set, so nothing is kept per record.
-/// A file checked once in a process isn't read again while its path, size and write time stay the same.
+/// Finds records of one plugin that official Mutagen would refuse to read because they share a FormKey, from the
+/// record headers only, when a plugin is opened (C204; DuplicateFormKeyOption.Refuse). Official refuses two records of
+/// one type, both directly in a top-level group of that type (its group cache; two top-level groups of one type are
+/// merged), with a RecordCollisionException where the group is read. This finds the same clashes, every one of them, up
+/// front, and names both records. Records of different types, and records in nested groups (a cell's references, a
+/// topic's responses, a world's cells), are read by official and are not refused here either (e.g. MissionsGalore.esm:
+/// GLOB 03000869 and TMLM 02000869 are both read). Two stored FormIDs read as one FormKey when they are equal, or when
+/// both read as the plugin itself in different forms (a full index and its FE/FD form, or a master index past the list).
+/// Cost: only the headers of the top-level groups' own records are read; nested groups are skipped by their size.
+/// A file checked once in a process isn't read again while its path, size, write time and the bytes at its start
+/// and end stay the same.
 /// </summary>
 internal static class DuplicateFormKeyScan
 {
     private const int BlockSize = 1 << 20;
-    private const int OwnWords = 1 << 18; // 2^24 bits: every own object ID
-    private const long SplitAbove = 1 << 25; // a group bigger than this is scanned by its child groups, in parallel
+    private const int FingerprintLength = 1 << 16;
+    // A group header's type (0 for a top-level group) follows its signature, size and label, in every game
+    private const int GroupTypeOffset = 12;
 
-    // Plugins already checked in this process, by file (full path, size, last write time) and the master counts the
-    // check depends on: null when clean, else the pairs
+    // Plugins already checked in this process, by file (full path, size, last write time, a hash of its first and last
+    // 64 KB) and the master counts the check depends on: null when clean, else the pairs
     private static readonly ConcurrentDictionary<string, IReadOnlyList<DuplicateFormKeyPair>?> Checked = new();
 
     /// <summary>
     /// Throws DuplicateFormKeyException naming every clashing pair, if the plugin file has any. A file checked before in
-    /// this process (same path, size and write time, same master counts) isn't read again.
+    /// this process (same path, size, write time and end bytes, same master counts) isn't read again.
     /// </summary>
-    /// <param name="open">Opens the file; called once per thread scanning it</param>
+    /// <param name="open">Opens the file</param>
     public static void ThrowIfAny(string path, IFileSystem fileSystem, Func<Stream> open, GameConstants constants,
         IReadOnlySeparatedMasterPackage package, ModKey modKey)
     {
@@ -42,7 +48,8 @@ internal static class DuplicateFormKeyScan
         try
         {
             var info = fileSystem.FileInfo.New(path);
-            key = $"{info.FullName}|{info.Length}|{info.LastWriteTimeUtc.Ticks}|{constants.Release}|{Signature(package)}";
+            using var stream = open();
+            key = $"{info.FullName}|{info.Length}|{info.LastWriteTimeUtc.Ticks}|{Fingerprint(stream)}|{constants.Release}|{Signature(package)}";
         }
         catch (Exception)
         {
@@ -50,7 +57,8 @@ internal static class DuplicateFormKeyScan
         }
         if (key == null || !Checked.TryGetValue(key, out var pairs))
         {
-            pairs = Find(open, parallel: true, constants, package);
+            using var stream = open();
+            pairs = Find(stream, constants, package);
             if (key != null) Checked[key] = pairs;
         }
         if (pairs != null) throw new DuplicateFormKeyException(modKey, pairs);
@@ -65,7 +73,7 @@ internal static class DuplicateFormKeyScan
         var start = stream.Position;
         try
         {
-            if (Find(() => stream, parallel: false, constants, package) is { } pairs)
+            if (Find(stream, constants, package) is { } pairs)
             {
                 throw new DuplicateFormKeyException(modKey, pairs);
             }
@@ -79,6 +87,20 @@ internal static class DuplicateFormKeyScan
     private static string Signature(IReadOnlySeparatedMasterPackage package) =>
         package is SeparatedMasterPackage separated ? separated.DuplicateKeySignature : $"N{package.Raw.Masters.Count}";
 
+    // A file replaced with one of the same size and write time (a copy that keeps the time) is told apart by its bytes
+    private static string Fingerprint(Stream stream)
+    {
+        var length = stream.Length;
+        var head = (int)Math.Min(FingerprintLength, length);
+        var tail = (int)Math.Min(FingerprintLength, length - head);
+        var buffer = new byte[head + tail];
+        stream.Position = 0;
+        stream.ReadExactly(buffer, 0, head);
+        stream.Position = length - tail;
+        stream.ReadExactly(buffer, head, tail);
+        return Convert.ToHexString(SHA256.HashData(buffer));
+    }
+
     // The FormKey a stored FormID reads as, as a number: a master's FormID as stored, the plugin's own as 1 << 32 + its ID
     private static ulong Key(IReadOnlySeparatedMasterPackage package, uint raw)
     {
@@ -90,270 +112,27 @@ internal static class DuplicateFormKeyScan
     /// <summary>
     /// The clashing pairs, or null
     /// </summary>
-    private static IReadOnlyList<DuplicateFormKeyPair>? Find(Func<Stream> open, bool parallel, GameConstants constants,
+    private static IReadOnlyList<DuplicateFormKeyPair>? Find(Stream stream, GameConstants constants,
         IReadOnlySeparatedMasterPackage package)
     {
-        List<(long Start, long End)> ranges;
-        var first = open();
-        try
+        var seen = new Dictionary<int, HashSet<ulong>>();
+        HashSet<(int Type, ulong Key)>? clashing = null;
+        TopLevelRecords(stream, constants, (type, raw, _) =>
         {
-            ranges = Ranges(first, constants, parallel);
-        }
-        finally
-        {
-            if (parallel) first.Dispose();
-        }
+            var key = Key(package, raw);
+            if (!seen.TryGetValue(type, out var set)) seen[type] = set = new HashSet<ulong>();
+            if (!set.Add(key)) (clashing ??= new()).Add((type, key));
+        });
+        if (clashing == null) return null;
 
-        var own = ArrayPool<long>.Shared.Rent(OwnWords);
-        Array.Clear(own, 0, OwnWords);
-        var mastersPerRange = new HashSet<uint>?[ranges.Count];
-        var clashing = new ConcurrentDictionary<ulong, byte>();
-        try
+        var found = new List<(int Type, ulong Key, long Position, uint Raw)>();
+        TopLevelRecords(stream, constants, (type, raw, position) =>
         {
-            if (parallel && ranges.Count > 1)
-            {
-                // One stream and one block per worker thread
-                Parallel.For(0, ranges.Count,
-                    () => (Stream: open(), Block: ArrayPool<byte>.Shared.Rent(BlockSize)),
-                    (i, _, local) =>
-                    {
-                        mastersPerRange[i] = ScanRange(local.Stream, local.Block, ranges[i], constants, package, own, clashing);
-                        return local;
-                    },
-                    local =>
-                    {
-                        local.Stream.Dispose();
-                        ArrayPool<byte>.Shared.Return(local.Block);
-                    });
-            }
-            else
-            {
-                var stream = parallel ? open() : first;
-                var block = ArrayPool<byte>.Shared.Rent(BlockSize);
-                try
-                {
-                    for (int i = 0; i < ranges.Count; i++)
-                    {
-                        mastersPerRange[i] = ScanRange(stream, block, ranges[i], constants, package, own, clashing);
-                    }
-                }
-                finally
-                {
-                    ArrayPool<byte>.Shared.Return(block);
-                    if (parallel) stream.Dispose();
-                }
-            }
-        }
-        finally
-        {
-            ArrayPool<long>.Shared.Return(own);
-        }
-
-        // Masters' FormIDs: one set; an override found in two ranges is a clash
-        HashSet<uint>? masters = null;
-        foreach (var set in mastersPerRange)
-        {
-            if (set == null) continue;
-            if (masters == null)
-            {
-                masters = set;
-                continue;
-            }
-            foreach (var raw in set)
-            {
-                if (!masters.Add(raw)) clashing.TryAdd(raw, 0);
-            }
-        }
-        if (clashing.IsEmpty) return null;
-        var detailStream = parallel ? open() : first;
-        try
-        {
-            return Pairs(detailStream, constants, package, clashing);
-        }
-        finally
-        {
-            if (parallel) detailStream.Dispose();
-        }
-    }
-
-    /// <summary>
-    /// Splits the file (after its mod header) into runs of whole records and groups: each top group, and a big group by
-    /// its child groups (and the records between them), so a big file can be scanned by several threads
-    /// </summary>
-    private static List<(long Start, long End)> Ranges(Stream stream, GameConstants constants, bool split)
-    {
-        var ret = new List<(long, long)>();
-        var headerLength = constants.MajorConstants.HeaderLength;
-        var header = new byte[headerLength];
-        var length = stream.Length;
-        stream.Position = 0;
-        if (length < headerLength || stream.Read(header, 0, headerLength) != headerLength) return ret;
-        var pos = headerLength + (long)BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(4));
-        if (!split)
-        {
-            if (pos < length) ret.Add((pos, length));
-            return ret;
-        }
-        var bodyStart = pos;
-        while (pos + headerLength <= length)
-        {
-            stream.Position = pos;
-            if (stream.Read(header, 0, headerLength) != headerLength) break;
-            var end = BinaryPrimitives.ReadInt32LittleEndian(header) == RecordTypes.GRUP.TypeInt
-                ? pos + BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(4))
-                : pos + headerLength + BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(4));
-            if (end <= pos) break;
-            Split(stream, constants, pos, Math.Min(end, length), ret, depth: 0);
-            pos = end;
-        }
-        // Adjacent runs merged into about four per processor of similar size (what lies between two runs is a group
-        // header, which a scan steps into)
-        var target = Math.Max(SplitAbove, (length - bodyStart) / (Environment.ProcessorCount * 4));
-        var chunks = new List<(long, long)>();
-        var chunkStart = bodyStart;
-        foreach (var (_, end) in ret)
-        {
-            if (end - chunkStart >= target)
-            {
-                chunks.Add((chunkStart, end));
-                chunkStart = end;
-            }
-        }
-        if (ret.Count > 0 && ret[^1].Item2 > chunkStart) chunks.Add((chunkStart, ret[^1].Item2));
-        return chunks;
-    }
-
-    private static void Split(Stream stream, GameConstants constants, long start, long end, List<(long, long)> ranges, int depth)
-    {
-        var groupHeaderLength = constants.GroupConstants.HeaderLength;
-        var headerLength = constants.MajorConstants.HeaderLength;
-        if (end - start <= SplitAbove || depth >= 3)
-        {
-            ranges.Add((start, end));
-            return;
-        }
-        var header = new byte[headerLength];
-        // Past the group's own header: its records and child groups
-        var pos = start + groupHeaderLength;
-        var segmentStart = pos;
-        while (pos + headerLength <= end)
-        {
-            stream.Position = pos;
-            if (stream.Read(header, 0, headerLength) != headerLength) break;
-            if (BinaryPrimitives.ReadInt32LittleEndian(header) == RecordTypes.GRUP.TypeInt)
-            {
-                var groupEnd = pos + BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(4));
-                if (groupEnd <= pos) break;
-                if (pos > segmentStart) ranges.Add((segmentStart, pos));
-                Split(stream, constants, pos, Math.Min(groupEnd, end), ranges, depth + 1);
-                pos = groupEnd;
-                segmentStart = pos;
-            }
-            else
-            {
-                pos += headerLength + BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(4));
-            }
-        }
-        if (end > segmentStart) ranges.Add((segmentStart, end));
-    }
-
-    /// <summary>
-    /// Scans one run of whole records and groups: own object IDs into the shared bit set, masters' FormIDs into the run's
-    /// own set (returned), clashes into <paramref name="clashing"/>
-    /// </summary>
-    private static HashSet<uint>? ScanRange(Stream stream, byte[] block, (long Start, long End) range, GameConstants constants,
-        IReadOnlySeparatedMasterPackage package, long[] own, ConcurrentDictionary<ulong, byte> clashing)
-    {
-        var headerLength = constants.MajorConstants.HeaderLength;
-        var groupHeaderLength = constants.GroupConstants.HeaderLength;
-        var formIdOffset = constants.MajorConstants.FormIDLocationOffset;
-        HashSet<uint>? masters = null;
-        {
-            long blockStart = 0;
-            int blockLength = 0;
-            var pos = range.Start;
-            while (pos + headerLength <= range.End)
-            {
-                if (pos < blockStart || pos + headerLength > blockStart + blockLength)
-                {
-                    stream.Position = pos;
-                    blockStart = pos;
-                    var want = (int)Math.Min(BlockSize, range.End - pos);
-                    blockLength = stream.ReadAtLeast(block.AsSpan(0, want), Math.Min(want, headerLength), throwOnEndOfStream: false);
-                    if (blockLength < headerLength) break;
-                }
-                var header = block.AsSpan(checked((int)(pos - blockStart)), headerLength);
-                if (BinaryPrimitives.ReadInt32LittleEndian(header) == RecordTypes.GRUP.TypeInt)
-                {
-                    pos += groupHeaderLength;
-                    continue;
-                }
-                var next = pos + headerLength + BinaryPrimitives.ReadUInt32LittleEndian(header.Slice(4));
-                var key = Key(package, BinaryPrimitives.ReadUInt32LittleEndian(header.Slice(formIdOffset)));
-                if ((key >> 32) != 0)
-                {
-                    var id = (int)(key & FormID.FullIdMask);
-                    var bit = 1L << (id & 63);
-                    if ((Interlocked.Or(ref own[id >> 6], bit) & bit) != 0) clashing.TryAdd(key, 0);
-                }
-                else if (!(masters ??= new()).Add((uint)key))
-                {
-                    clashing.TryAdd(key, 0);
-                }
-                pos = next;
-            }
-        }
-        return masters;
-    }
-
-    /// <summary>
-    /// Only for a file with a clash: every clashing record's type, stored FormID and EditorID, paired in file order
-    /// </summary>
-    private static IReadOnlyList<DuplicateFormKeyPair> Pairs(Stream stream, GameConstants constants,
-        IReadOnlySeparatedMasterPackage package, ConcurrentDictionary<ulong, byte> clashing)
-    {
-        var headerLength = constants.MajorConstants.HeaderLength;
-        var groupHeaderLength = constants.GroupConstants.HeaderLength;
-        var formIdOffset = constants.MajorConstants.FormIDLocationOffset;
-        var found = new List<(ulong Key, long Position, RecordType Type, uint Raw)>();
-        var header = new byte[headerLength];
-        var length = stream.Length;
-        stream.Position = 0;
-        if (stream.Read(header, 0, headerLength) != headerLength) return Array.Empty<DuplicateFormKeyPair>();
-        var pos = headerLength + (long)BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(4));
-        var block = ArrayPool<byte>.Shared.Rent(BlockSize);
-        try
-        {
-            long blockStart = 0;
-            int blockLength = 0;
-            while (pos + headerLength <= length)
-            {
-                if (pos < blockStart || pos + headerLength > blockStart + blockLength)
-                {
-                    stream.Position = pos;
-                    blockStart = pos;
-                    blockLength = stream.ReadAtLeast(block.AsSpan(0, BlockSize), headerLength, throwOnEndOfStream: false);
-                    if (blockLength < headerLength) break;
-                }
-                var h = block.AsSpan(checked((int)(pos - blockStart)), headerLength);
-                var type = BinaryPrimitives.ReadInt32LittleEndian(h);
-                if (type == RecordTypes.GRUP.TypeInt)
-                {
-                    pos += groupHeaderLength;
-                    continue;
-                }
-                var raw = BinaryPrimitives.ReadUInt32LittleEndian(h.Slice(formIdOffset));
-                var key = Key(package, raw);
-                if (clashing.ContainsKey(key)) found.Add((key, pos, new RecordType(type), raw));
-                pos += headerLength + BinaryPrimitives.ReadUInt32LittleEndian(h.Slice(4));
-            }
-        }
-        finally
-        {
-            ArrayPool<byte>.Shared.Return(block);
-        }
+            var key = Key(package, raw);
+            if (clashing.Contains((type, key))) found.Add((type, key, position, raw));
+        });
         var pairs = new List<DuplicateFormKeyPair>();
-        foreach (var group in found.GroupBy(f => f.Key))
+        foreach (var group in found.GroupBy(f => (f.Type, f.Key)))
         {
             var items = group.ToList();
             for (int i = 1; i < items.Count; i++)
@@ -362,11 +141,81 @@ internal static class DuplicateFormKeyScan
                 var b = items[i];
                 pairs.Add(new DuplicateFormKeyPair(
                     package.GetFormKey(new FormID(b.Raw), reference: false),
-                    a.Type, EditorId(stream, constants, a.Position), a.Raw,
-                    b.Type, EditorId(stream, constants, b.Position), b.Raw));
+                    new RecordType(a.Type), EditorId(stream, constants, a.Position), a.Raw,
+                    new RecordType(b.Type), EditorId(stream, constants, b.Position), b.Raw));
             }
         }
         return pairs;
+    }
+
+    /// <summary>
+    /// Calls <paramref name="onRecord"/> (type, stored FormID, position) for each record that sits directly in a
+    /// top-level group; nested groups are skipped by their size, unread
+    /// </summary>
+    private static void TopLevelRecords(Stream stream, GameConstants constants, Action<int, uint, long> onRecord)
+    {
+        var headerLength = constants.MajorConstants.HeaderLength;
+        var groupHeaderLength = constants.GroupConstants.HeaderLength;
+        var formIdOffset = constants.MajorConstants.FormIDLocationOffset;
+        var length = stream.Length;
+        var block = ArrayPool<byte>.Shared.Rent(BlockSize);
+        long blockStart = 0;
+        int blockLength = 0;
+        // The header at pos, from the block (read again from pos when pos is outside it)
+        Span<byte> Header(long pos, int count)
+        {
+            if (pos < blockStart || pos + count > blockStart + blockLength)
+            {
+                stream.Position = pos;
+                blockStart = pos;
+                var want = (int)Math.Min(BlockSize, length - pos);
+                blockLength = stream.ReadAtLeast(block.AsSpan(0, want), Math.Min(want, count), throwOnEndOfStream: false);
+                if (blockLength < count) return Span<byte>.Empty;
+            }
+            return block.AsSpan(checked((int)(pos - blockStart)), count);
+        }
+        try
+        {
+            var first = Header(0, headerLength);
+            if (first.IsEmpty) return;
+            var pos = headerLength + (long)BinaryPrimitives.ReadUInt32LittleEndian(first.Slice(4));
+            while (pos + groupHeaderLength <= length)
+            {
+                var group = Header(pos, groupHeaderLength);
+                if (group.IsEmpty) return;
+                var size = BinaryPrimitives.ReadUInt32LittleEndian(group.Slice(4));
+                if (BinaryPrimitives.ReadInt32LittleEndian(group) != RecordTypes.GRUP.TypeInt)
+                {
+                    // A record outside any group: not in a group cache
+                    pos += headerLength + size;
+                    continue;
+                }
+                var groupEnd = Math.Min(pos + size, length);
+                if (groupEnd <= pos) return;
+                var topLevel = BinaryPrimitives.ReadInt32LittleEndian(group.Slice(GroupTypeOffset)) == 0;
+                var at = pos + groupHeaderLength;
+                while (topLevel && at + headerLength <= groupEnd)
+                {
+                    var h = Header(at, headerLength);
+                    if (h.IsEmpty) return;
+                    var type = BinaryPrimitives.ReadInt32LittleEndian(h);
+                    var recordSize = BinaryPrimitives.ReadUInt32LittleEndian(h.Slice(4));
+                    if (type == RecordTypes.GRUP.TypeInt)
+                    {
+                        if (recordSize == 0) break;
+                        at += recordSize;
+                        continue;
+                    }
+                    onRecord(type, BinaryPrimitives.ReadUInt32LittleEndian(h.Slice(formIdOffset)), at);
+                    at += headerLength + recordSize;
+                }
+                pos = groupEnd;
+            }
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(block);
+        }
     }
 
     private static string? EditorId(Stream stream, GameConstants constants, long recordStart)

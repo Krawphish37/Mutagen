@@ -2,7 +2,8 @@ namespace Mutagen.Bethesda.Plugins.Binary.Parameters;
 
 /// <summary>
 /// What reading does with a plugin whose records share a FormKey (two records whose stored FormIDs read as the same
-/// FormKey, e.g. MissionsGalore.esm's GLOB 02000867 and GLOB 03000867, or GLOB 03000869 and TMLM 02000869)
+/// FormKey in one top-level group, e.g. MissionsGalore.esm's GLOB 02000867 and GLOB 03000867; records of different
+/// types, such as its GLOB 03000869 and TMLM 02000869, are read, as official reads them)
 /// </summary>
 public enum DuplicateFormKeyOption
 {
