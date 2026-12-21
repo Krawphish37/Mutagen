@@ -8332,18 +8332,18 @@
   <Object name="Region" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="REGN">
     <Property name="MapColor" type="Color" field="Color" nullable="false" binary="Normal" subrecords="RCLR" />
     <Property name="RegionAreas" type="ExtendedList&lt;RegionArea&gt;" field="List" nullable="false" binary="Normal" subrecords="RPLI" />
-    <Step name="RegionAreaLogic" subrecords="RDAT" />
-    <Property name="Weather" type="RegionWeather" field="Loqui" nullable="true" binary="NoGeneration" subrecords="RDAT" />
-    <Property name="Sounds" type="RegionSounds" field="Loqui" nullable="true" binary="NoGeneration" subrecords="RDAT" />
+    <Step name="RegionAreaLogic" fills="Weather,Map,Sounds" subrecords="RDAT" />
+    <Property name="Weather" type="RegionWeather" field="Loqui" nullable="true" binary="NoGeneration" subrecords="RDAT" filledBy="RegionAreaLogic" />
+    <Property name="Sounds" type="RegionSounds" field="Loqui" nullable="true" binary="NoGeneration" subrecords="RDAT" filledBy="RegionAreaLogic" />
   </Object>
   <Object name="RegionArea" objType="Subrecord" recordTypes="RPLI">
     <Property name="EdgeFallOff" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="RPLI" />
     <Property name="RegionPointListData" type="ExtendedList&lt;P2Float&gt;" field="List" nullable="true" binary="Normal" subrecords="RPLD" />
   </Object>
   <Object name="RegionData" objType="Subrecord" abstract="true" recordTypes="RDAT">
-    <Step name="HeaderLogic" subrecords="RDAT" />
-    <Property name="Flags" type="RegionData.RegionDataFlag" field="Enum" nullable="false" binary="NoGeneration" />
-    <Property name="Priority" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" />
+    <Step name="HeaderLogic" fills="Flags,Priority" subrecords="RDAT" />
+    <Property name="Flags" type="RegionData.RegionDataFlag" field="Enum" nullable="false" binary="NoGeneration" filledBy="HeaderLogic" />
+    <Property name="Priority" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="HeaderLogic" />
   </Object>
   <Object name="RegionSounds" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT" />
   <Object name="RegionWeather" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT">
