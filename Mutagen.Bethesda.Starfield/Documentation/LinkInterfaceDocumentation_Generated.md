@@ -168,6 +168,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Flora
 - Furniture
 - IdleMarker
+- Ingestible
 - Key
 - LeveledItem
 - LeveledPackIn
@@ -360,6 +361,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IBaseObject
 - IConstructibleObjectTarget
 - IItem
+- IPlaceableObject
 - IResearchResourceTarget
 - IStaticTarget
 ### Key
