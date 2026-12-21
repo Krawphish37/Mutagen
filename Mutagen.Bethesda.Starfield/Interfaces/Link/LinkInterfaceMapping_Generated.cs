@@ -367,6 +367,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             true,
             new ILoquiRegistration[]
             {
+                AcousticSpace_Registration.Instance,
                 Activator_Registration.Instance,
                 Ammunition_Registration.Instance,
                 Container_Registration.Instance,

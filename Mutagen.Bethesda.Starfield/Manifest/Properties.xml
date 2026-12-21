@@ -126,7 +126,7 @@
     <Property name="IsInterior" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="XTRI" />
     <Property name="AllowExterior" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="BOLV" />
     <Property name="SoundDetectionLevel" type="SoundLevel" field="Enum" nullable="true" binary="Normal" subrecords="DEVT" />
-    <Property name="DisableFlags" type="SoundLevel" field="Enum" nullable="true" binary="Normal" subrecords="ASDF" />
+    <Property name="DisableFlags" type="AcousticSpace.DisableFlag" field="Enum" nullable="true" binary="Normal" subrecords="ASDF" />
   </Object>
   <Object name="ActionRecord" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="AACT">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />

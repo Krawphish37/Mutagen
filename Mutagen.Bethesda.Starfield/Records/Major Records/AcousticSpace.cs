@@ -3,7 +3,7 @@
 public partial class AcousticSpace
 {
     [Flags]
-    public enum DisableFlag
+    public enum DisableFlag : ulong
     {
         EnvironmentType = 0x00001,
         MusicType = 0x00002,
