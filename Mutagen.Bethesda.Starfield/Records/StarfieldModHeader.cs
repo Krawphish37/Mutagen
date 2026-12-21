@@ -64,6 +64,21 @@ public partial class StarfieldModHeader
     }
 }
 
+public partial class StarfieldModHeader : IModHeaderInteriorCellCount
+{
+    void IModHeaderInteriorCellCount.SyncInteriorCellCount(IModGetter mod)
+    {
+        if (mod is not IStarfieldModGetter starfieldMod) return;
+        // Every cell in the top CELL group counts, overrides included
+        var count = starfieldMod.Cells.Records
+            .SelectMany(block => block.SubBlocks)
+            .Sum(subBlock => subBlock.Cells.Count);
+        // Leave INCC out when there are no interior cells and it was not there to begin with
+        if (count == 0 && this.InteriorCellCount == null) return;
+        this.InteriorCellCount = count;
+    }
+}
+
 public partial interface IStarfieldModHeader : IModHeaderCommon
 {
 }
