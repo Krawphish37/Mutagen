@@ -9,6 +9,7 @@
           <Mapping From="REFL" To="RDIF" />
         </RecordTypeOverrides>
       </RefDirect>
+      <RefList name="Conditions" refName="Condition" />
     </Fields>
   </Object>
 </Loqui>

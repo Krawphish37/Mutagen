@@ -87,6 +87,20 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IReflectionGetter? IWeatherSettingGetter.ReflectionDiff => this.ReflectionDiff;
         #endregion
+        #region Conditions
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<Condition> _Conditions = new ExtendedList<Condition>();
+        public ExtendedList<Condition> Conditions
+        {
+            get => this._Conditions;
+            init => this._Conditions = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IConditionGetter> IWeatherSettingGetter.Conditions => _Conditions;
+        #endregion
+
+        #endregion
 
         #region To String
 
@@ -115,6 +129,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Reflection = new MaskItem<TItem, Reflection.Mask<TItem>?>(initialValue, new Reflection.Mask<TItem>(initialValue));
                 this.ReflectionParent = initialValue;
                 this.ReflectionDiff = new MaskItem<TItem, Reflection.Mask<TItem>?>(initialValue, new Reflection.Mask<TItem>(initialValue));
+                this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
@@ -129,7 +144,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem StarfieldMajorRecordFlags,
                 TItem Reflection,
                 TItem ReflectionParent,
-                TItem ReflectionDiff)
+                TItem ReflectionDiff,
+                TItem Conditions)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -144,6 +160,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Reflection = new MaskItem<TItem, Reflection.Mask<TItem>?>(Reflection, new Reflection.Mask<TItem>(Reflection));
                 this.ReflectionParent = ReflectionParent;
                 this.ReflectionDiff = new MaskItem<TItem, Reflection.Mask<TItem>?>(ReflectionDiff, new Reflection.Mask<TItem>(ReflectionDiff));
+                this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
             }
 
             #pragma warning disable CS8618
@@ -158,6 +175,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, Reflection.Mask<TItem>?>? Reflection { get; set; }
             public TItem ReflectionParent;
             public MaskItem<TItem, Reflection.Mask<TItem>?>? ReflectionDiff { get; set; }
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             #endregion
 
             #region Equals
@@ -174,6 +192,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Reflection, rhs.Reflection)) return false;
                 if (!object.Equals(this.ReflectionParent, rhs.ReflectionParent)) return false;
                 if (!object.Equals(this.ReflectionDiff, rhs.ReflectionDiff)) return false;
+                if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -182,6 +201,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Reflection);
                 hash.Add(this.ReflectionParent);
                 hash.Add(this.ReflectionDiff);
+                hash.Add(this.Conditions);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -203,6 +223,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.ReflectionDiff.Overall)) return false;
                     if (this.ReflectionDiff.Specific != null && !this.ReflectionDiff.Specific.All(eval)) return false;
                 }
+                if (this.Conditions != null)
+                {
+                    if (!eval(this.Conditions.Overall)) return false;
+                    if (this.Conditions.Specific != null)
+                    {
+                        foreach (var item in this.Conditions.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 return true;
             }
             #endregion
@@ -222,6 +254,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.ReflectionDiff.Overall)) return true;
                     if (this.ReflectionDiff.Specific != null && this.ReflectionDiff.Specific.Any(eval)) return true;
                 }
+                if (this.Conditions != null)
+                {
+                    if (eval(this.Conditions.Overall)) return true;
+                    if (this.Conditions.Specific != null)
+                    {
+                        foreach (var item in this.Conditions.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 return false;
             }
             #endregion
@@ -240,6 +284,21 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Reflection = this.Reflection == null ? null : new MaskItem<R, Reflection.Mask<R>?>(eval(this.Reflection.Overall), this.Reflection.Specific?.Translate(eval));
                 obj.ReflectionParent = eval(this.ReflectionParent);
                 obj.ReflectionDiff = this.ReflectionDiff == null ? null : new MaskItem<R, Reflection.Mask<R>?>(eval(this.ReflectionDiff.Overall), this.ReflectionDiff.Specific?.Translate(eval));
+                if (Conditions != null)
+                {
+                    obj.Conditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.Conditions.Overall), []);
+                    if (Conditions.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, Condition.Mask<R>?>>();
+                        obj.Conditions.Specific = l;
+                        foreach (var item in Conditions.Specific)
+                        {
+                            MaskItemIndexed<R, Condition.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, Condition.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -270,6 +329,25 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         ReflectionDiff?.Print(sb);
                     }
+                    if ((printMask?.Conditions?.Overall ?? true)
+                        && Conditions is {} ConditionsItem)
+                    {
+                        sb.AppendLine("Conditions =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(ConditionsItem.Overall);
+                            if (ConditionsItem.Specific != null)
+                            {
+                                foreach (var subItem in ConditionsItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
             #endregion
@@ -284,6 +362,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, Reflection.ErrorMask?>? Reflection;
             public Exception? ReflectionParent;
             public MaskItem<Exception?, Reflection.ErrorMask?>? ReflectionDiff;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             #endregion
 
             #region IErrorMask
@@ -298,6 +377,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ReflectionParent;
                     case WeatherSetting_FieldIndex.ReflectionDiff:
                         return ReflectionDiff;
+                    case WeatherSetting_FieldIndex.Conditions:
+                        return Conditions;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -316,6 +397,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case WeatherSetting_FieldIndex.ReflectionDiff:
                         this.ReflectionDiff = new MaskItem<Exception?, Reflection.ErrorMask?>(ex, null);
+                        break;
+                    case WeatherSetting_FieldIndex.Conditions:
+                        this.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -337,6 +421,9 @@ namespace Mutagen.Bethesda.Starfield
                     case WeatherSetting_FieldIndex.ReflectionDiff:
                         this.ReflectionDiff = (MaskItem<Exception?, Reflection.ErrorMask?>?)obj;
                         break;
+                    case WeatherSetting_FieldIndex.Conditions:
+                        this.Conditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -349,6 +436,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Reflection != null) return true;
                 if (ReflectionParent != null) return true;
                 if (ReflectionDiff != null) return true;
+                if (Conditions != null) return true;
                 return false;
             }
             #endregion
@@ -380,6 +468,24 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ReflectionParent, "ReflectionParent");
                 }
                 ReflectionDiff?.Print(sb);
+                if (Conditions is {} ConditionsItem)
+                {
+                    sb.AppendLine("Conditions =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(ConditionsItem.Overall);
+                        if (ConditionsItem.Specific != null)
+                        {
+                            foreach (var subItem in ConditionsItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -391,6 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Reflection = this.Reflection.Combine(rhs.Reflection, (l, r) => l.Combine(r));
                 ret.ReflectionParent = this.ReflectionParent.Combine(rhs.ReflectionParent);
                 ret.ReflectionDiff = this.ReflectionDiff.Combine(rhs.ReflectionDiff, (l, r) => l.Combine(r));
+                ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -416,6 +523,7 @@ namespace Mutagen.Bethesda.Starfield
             public Reflection.TranslationMask? Reflection;
             public bool ReflectionParent;
             public Reflection.TranslationMask? ReflectionDiff;
+            public Condition.TranslationMask? Conditions;
             #endregion
 
             #region Ctors
@@ -435,6 +543,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Reflection != null ? Reflection.OnOverall : DefaultOn, Reflection?.GetCrystal()));
                 ret.Add((ReflectionParent, null));
                 ret.Add((ReflectionDiff != null ? ReflectionDiff.OnOverall : DefaultOn, ReflectionDiff?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -585,6 +694,7 @@ namespace Mutagen.Bethesda.Starfield
         new Reflection? Reflection { get; set; }
         new IFormLinkNullable<IWeatherSettingGetter> ReflectionParent { get; set; }
         new Reflection? ReflectionDiff { get; set; }
+        new ExtendedList<Condition> Conditions { get; }
     }
 
     public partial interface IWeatherSettingInternal :
@@ -606,6 +716,7 @@ namespace Mutagen.Bethesda.Starfield
         IReflectionGetter? Reflection { get; }
         IFormLinkNullableGetter<IWeatherSettingGetter> ReflectionParent { get; }
         IReflectionGetter? ReflectionDiff { get; }
+        IReadOnlyList<IConditionGetter> Conditions { get; }
 
     }
 
@@ -787,6 +898,7 @@ namespace Mutagen.Bethesda.Starfield
         Reflection = 9,
         ReflectionParent = 10,
         ReflectionDiff = 11,
+        Conditions = 12,
     }
     #endregion
 
@@ -797,9 +909,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 3;
+        public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 12;
+        public const ushort FieldCount = 13;
 
         public static readonly Type MaskType = typeof(WeatherSetting.Mask<>);
 
@@ -835,7 +947,11 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.REFL,
                 RecordTypes.XXXX,
                 RecordTypes.RFDP,
-                RecordTypes.RDIF);
+                RecordTypes.RDIF,
+                RecordTypes.CTDA,
+                RecordTypes.CITC,
+                RecordTypes.CIS1,
+                RecordTypes.CIS2);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -887,6 +1003,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Reflection = null;
             item.ReflectionParent.Clear();
             item.ReflectionDiff = null;
+            item.Conditions.Clear();
             base.Clear(item);
         }
         
@@ -907,6 +1024,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Reflection?.RemapLinks(mapping);
             obj.ReflectionParent.Relink(mapping);
             obj.ReflectionDiff?.RemapLinks(mapping);
+            obj.Conditions.RemapLinks(mapping);
         }
         
         #endregion
@@ -985,6 +1103,10 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.ReflectionDiff,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
+            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+                rhs.Conditions,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1047,6 +1169,20 @@ namespace Mutagen.Bethesda.Starfield
                 && item.ReflectionDiff is {} ReflectionDiffItem)
             {
                 ReflectionDiffItem?.Print(sb, "ReflectionDiff");
+            }
+            if (printMask?.Conditions?.Overall ?? true)
+            {
+                sb.AppendLine("Conditions =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.Conditions)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
         }
         
@@ -1126,6 +1262,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isReflectionDiffEqual) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)WeatherSetting_FieldIndex.Conditions) ?? true))
+            {
+                if (!lhs.Conditions.SequenceEqual(rhs.Conditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)WeatherSetting_FieldIndex.Conditions)))) return false;
+            }
             return true;
         }
         
@@ -1162,6 +1302,10 @@ namespace Mutagen.Bethesda.Starfield
             if (item.ReflectionDiff is {} ReflectionDiffitem)
             {
                 hash.Add(ReflectionDiffitem);
+            }
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1209,6 +1353,10 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     yield return item;
                 }
+            }
+            foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
             }
             yield break;
         }
@@ -1351,6 +1499,30 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         item.ReflectionDiff = default;
                     }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)WeatherSetting_FieldIndex.Conditions) ?? true))
+            {
+                errorMask?.PushIndex((int)WeatherSetting_FieldIndex.Conditions);
+                try
+                {
+                    item.Conditions.SetTo(
+                        rhs.Conditions
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -1569,6 +1741,17 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams.With(WeatherSetting_Registration.ReflectionDiffConverter, RecordTypes.XXXX));
             }
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
+                writer: writer,
+                items: item.Conditions,
+                transl: (MutagenWriter subWriter, IConditionGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((ConditionBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
         }
 
         public void Write(
@@ -1698,6 +1881,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)WeatherSetting_FieldIndex.ReflectionDiff;
                 }
+                case RecordTypeInts.CTDA:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
+                    item.Conditions.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
+                            reader: frame,
+                            triggeringRecord: Condition_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)WeatherSetting_FieldIndex.Conditions;
+                }
                 case RecordTypeInts.XXXX:
                 {
                     var overflowHeader = frame.ReadSubrecord();
@@ -1776,6 +1971,7 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _ReflectionDiffLocation;
         public IReflectionGetter? ReflectionDiff => _ReflectionDiffLocation.HasValue ? ReflectionBinaryOverlay.ReflectionFactory(_recordData.Slice(_ReflectionDiffLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_ReflectionDiffLengthOverride).With(WeatherSetting_Registration.ReflectionDiffConverter)) : default;
         #endregion
+        public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1911,6 +2107,21 @@ namespace Mutagen.Bethesda.Starfield
                         stream.Position += lastParsed.LengthOverride.Value;
                     }
                     return (int)WeatherSetting_FieldIndex.ReflectionDiff;
+                }
+                case RecordTypeInts.CTDA:
+                {
+                    this.Conditions = BinaryOverlayList.FactoryByArray<IConditionGetter>(
+                        mem: stream.RemainingMemory,
+                        package: _package,
+                        translationParams: translationParams,
+                        getter: (s, p, recConv) => ConditionBinaryOverlay.ConditionFactory(new OverlayStream(s, p), p, recConv),
+                        locs: ParseRecordLocations(
+                            stream: stream,
+                            trigger: Condition_Registration.TriggerSpecs,
+                            triggersAlwaysAreNewRecords: true,
+                            constants: _package.MetaData.Constants.SubConstants,
+                            skipHeader: false));
+                    return (int)WeatherSetting_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.XXXX:
                 {
