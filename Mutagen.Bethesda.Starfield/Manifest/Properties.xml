@@ -1549,7 +1549,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="Curve3D" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CUR3">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="CurveTable" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CURV">
     <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />

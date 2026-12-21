@@ -10656,6 +10656,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Spells.RemapLinks(mapping);
             obj.Activators.RemapLinks(mapping);
             obj.TalkingActivators.RemapLinks(mapping);
+            obj.Curve3Ds.RemapLinks(mapping);
             obj.Armors.RemapLinks(mapping);
             obj.Books.RemapLinks(mapping);
             obj.Containers.RemapLinks(mapping);
@@ -17929,6 +17930,10 @@ namespace Mutagen.Bethesda.Starfield
                 yield return item;
             }
             foreach (var item in obj.TalkingActivators.EnumerateFormLinks(iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.Curve3Ds.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }
