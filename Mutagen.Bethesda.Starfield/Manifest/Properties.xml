@@ -907,7 +907,7 @@
     <Property name="Parts" type="ExtendedList&lt;BodyPart&gt;" field="List" nullable="false" binary="Normal" subrecords="BPTN,BPNN" />
   </Object>
   <Object name="BodyPartInfoComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="GNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="GNAM" />
+    <Property name="GNAM" type="IFormLinkNullable&lt;IBodyPartDataGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="GNAM" />
   </Object>
   <Object name="BoneModifier" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="BMOD">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />

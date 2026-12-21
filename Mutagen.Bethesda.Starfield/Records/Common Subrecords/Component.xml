@@ -104,7 +104,7 @@
   <Object name="SkinFormComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSSkinForm_Component" />
   <Object name="BodyPartInfoComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSBodyPartInfo_Component">
     <Fields>
-      <ByteArray name="GNAM" recordType="GNAM" unknown="true" />
+      <FormLink name="GNAM" recordType="GNAM" refName="BodyPartData" unknown="true" />
     </Fields>
   </Object>
   <Object name="EffectSequenceComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSEffectSequenceComponent" engineClass="BGSEffectSequenceFormComponent" ckName="Effect Sequence Component">

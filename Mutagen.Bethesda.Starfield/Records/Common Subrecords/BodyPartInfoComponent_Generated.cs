@@ -14,6 +14,7 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -54,15 +55,14 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region GNAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _GNAM;
-        public MemorySlice<Byte>? GNAM
+        private readonly IFormLinkNullable<IBodyPartDataGetter> _GNAM = new FormLinkNullable<IBodyPartDataGetter>();
+        public IFormLinkNullable<IBodyPartDataGetter> GNAM
         {
-            get => this._GNAM;
-            set => this._GNAM = value;
+            get => _GNAM;
+            set => _GNAM.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IBodyPartInfoComponentGetter.GNAM => this.GNAM;
+        IFormLinkNullableGetter<IBodyPartDataGetter> IBodyPartInfoComponentGetter.GNAM => this.GNAM;
         #endregion
 
         #region To String
@@ -343,6 +343,11 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
 
+        #region Mutagen
+        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => BodyPartInfoComponentCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => BodyPartInfoComponentSetterCommon.Instance.RemapLinks(this, mapping);
+        #endregion
+
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected override object BinaryWriteTranslator => BodyPartInfoComponentBinaryWriteTranslation.Instance;
@@ -402,18 +407,20 @@ namespace Mutagen.Bethesda.Starfield
     public partial interface IBodyPartInfoComponent :
         IAComponent,
         IBodyPartInfoComponentGetter,
+        IFormLinkContainer,
         ILoquiObjectSetter<IBodyPartInfoComponent>
     {
-        new MemorySlice<Byte>? GNAM { get; set; }
+        new IFormLinkNullable<IBodyPartDataGetter> GNAM { get; set; }
     }
 
     public partial interface IBodyPartInfoComponentGetter :
         IAComponentGetter,
         IBinaryItem,
+        IFormLinkContainerGetter,
         ILoquiObject<IBodyPartInfoComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => BodyPartInfoComponent_Registration.Instance;
-        ReadOnlyMemorySlice<Byte>? GNAM { get; }
+        IFormLinkNullableGetter<IBodyPartDataGetter> GNAM { get; }
 
     }
 
@@ -649,7 +656,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IBodyPartInfoComponent item)
         {
             ClearPartial();
-            item.GNAM = default;
+            item.GNAM.Clear();
             base.Clear(item);
         }
         
@@ -662,6 +669,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IBodyPartInfoComponent obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
+            obj.GNAM.Relink(mapping);
         }
         
         #endregion
@@ -717,7 +725,7 @@ namespace Mutagen.Bethesda.Starfield
             BodyPartInfoComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.GNAM = MemorySliceExt.SequenceEqual(item.GNAM, rhs.GNAM);
+            ret.GNAM = item.GNAM.Equals(rhs.GNAM);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -767,10 +775,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.GNAM ?? true)
-                && item.GNAM is {} GNAMItem)
+            if (printMask?.GNAM ?? true)
             {
-                sb.AppendLine($"GNAM => {SpanExt.ToHexString(GNAMItem)}");
+                sb.AppendItem(item.GNAM.FormKeyNullable, "GNAM");
             }
         }
         
@@ -793,7 +800,7 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)BodyPartInfoComponent_FieldIndex.GNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.GNAM, rhs.GNAM)) return false;
+                if (!lhs.GNAM.Equals(rhs.GNAM)) return false;
             }
             return true;
         }
@@ -812,10 +819,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IBodyPartInfoComponentGetter item)
         {
             var hash = new HashCode();
-            if (item.GNAM is {} GNAMItem)
-            {
-                hash.AddBytes(GNAMItem);
-            }
+            hash.Add(item.GNAM);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -839,6 +843,10 @@ namespace Mutagen.Bethesda.Starfield
             foreach (var item in base.EnumerateFormLinks(obj, iterateNestedRecords))
             {
                 yield return item;
+            }
+            if (FormLinkInformation.TryFactory(obj.GNAM, out var GNAMInfo))
+            {
+                yield return GNAMInfo;
             }
             yield break;
         }
@@ -866,14 +874,7 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: deepCopy);
             if ((copyMask?.GetShouldTranslate((int)BodyPartInfoComponent_FieldIndex.GNAM) ?? true))
             {
-                if(rhs.GNAM is {} GNAMrhs)
-                {
-                    item.GNAM = GNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.GNAM = default;
-                }
+                item.GNAM.SetTo(rhs.GNAM.FormKeyNullable);
             }
             DeepCopyInCustom(
                 item: item,
@@ -1016,7 +1017,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.GNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.GNAM));
@@ -1078,7 +1079,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.GNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.GNAM.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)BodyPartInfoComponent_FieldIndex.GNAM;
                 }
@@ -1126,6 +1127,7 @@ namespace Mutagen.Bethesda.Starfield
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
+        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => BodyPartInfoComponentCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected override object BinaryWriteTranslator => BodyPartInfoComponentBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
@@ -1140,7 +1142,7 @@ namespace Mutagen.Bethesda.Starfield
 
         #region GNAM
         private int? _GNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? GNAM => _GNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _GNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public IFormLinkNullableGetter<IBodyPartDataGetter> GNAM => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IBodyPartDataGetter>(_package, _recordData, _GNAMLocation);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
