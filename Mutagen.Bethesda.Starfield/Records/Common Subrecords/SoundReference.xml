@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="SoundReference" objType="Subrecord" >
+  <Object name="SoundReference" objType="Subrecord" engineClass="BGSAudio::WwiseSoundHook" >
     <Fields>
-      <Guid name="Start" />
-      <Guid name="Stop" />
-      <FormLink name="Condition" refName="ConditionRecord" />
-      <FormLink name="EventMapping" refName="WWiseEventData" />
+      <Guid name="Start" ckName="StartEvent" engineField="StartEvent" />
+      <Guid name="Stop" ckName="StopEvent" engineField="StopEvent" />
+      <FormLink name="Condition" refName="ConditionRecord" ckName="Condition Form" engineField="pConditionForm" />
+      <FormLink name="EventMapping" refName="WWiseEventData" ckName="Event Form" engineField="pEventForm" />
     </Fields>
   </Object>
 </Loqui>
