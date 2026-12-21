@@ -1408,6 +1408,7 @@
     <Property name="RunOnType" type="Condition.RunOnType" field="Enum" nullable="false" binary="NoGeneration" />
     <Property name="Reference" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
     <Property name="Unknown3" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
+    <Property name="LinkedReferenceKeyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
     <Property name="UseAliases" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" />
     <Property name="UsePackageData" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" />
   </Object>

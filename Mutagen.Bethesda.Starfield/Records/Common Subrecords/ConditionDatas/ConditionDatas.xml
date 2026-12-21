@@ -5,6 +5,8 @@
       <Enum name="RunOnType" enumName="Condition.RunOnType" byteLength="4" binary="NoGeneration"/>
       <FormLink name="Reference" refName="StarfieldMajorRecord" binary="NoGeneration"/>
       <Int32 name="Unknown3" default="-1" binary="NoGeneration"/>
+      <!-- Parameter #3 holds a keyword when Run On is Linked Reference (115 of 115 in the official plugins resolve to a KYWD) -->
+      <FormLink name="LinkedReferenceKeyword" refName="Keyword" binary="NoGeneration"/>
       <Bool name="UseAliases" binary="NoGeneration"/>
       <Bool name="UsePackageData" binary="NoGeneration"/>
     </Fields>
