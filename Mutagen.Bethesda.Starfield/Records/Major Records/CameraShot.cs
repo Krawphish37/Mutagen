@@ -31,5 +31,7 @@ partial class CameraShot
         DoNotResetTargetSpring = 0x80,
         SelectableSceneCamera = 0x100,
         FreeCamera = 0x200,
+        // On one shot in the official plugins: PlayerShipDeathCam (168AF6:Starfield.esm), flags 0x424
+        Unknown10 = 0x400,
     }
 }
