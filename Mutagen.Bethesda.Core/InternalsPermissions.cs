@@ -11,3 +11,4 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("Mutagen.Bethesda.Starfield")]
 [assembly: InternalsVisibleTo("Mutagen.Bethesda.Fallout3")]
 [assembly: InternalsVisibleTo("Mutagen.Bethesda.WPF")]
+[assembly: InternalsVisibleTo("Mutagen.Bethesda.Sqlite")]

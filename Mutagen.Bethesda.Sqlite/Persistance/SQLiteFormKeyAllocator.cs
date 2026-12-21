@@ -93,7 +93,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
                 // TODO maybe track ranges of allocated formIDs to make this go faster?
 
                 // should be $"select 1 from FormIDs where FormID = {candidateFormID}"
-                while (_connection._formIDs.Any(r => r.FormID == candidateFormID))
+                while (IsHeld(candidateFormID) || _connection._formIDs.Any(r => r.FormID == candidateFormID))
                 {
                     candidateFormID++;
                     if (candidateFormID > 0xFFFFFF)
@@ -119,7 +119,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
                 if (_manyPatchers)
                     if (rec.PatcherID != _patcherID)
                         throw new ConstraintException($"Attempted to allocate a unique FormKey for {editorID} when it was previously allocated by {GetPatcherName(rec.PatcherID)}");
-                return Mod.ModKey.MakeFormKey(rec.FormID);
+                return ConfirmSaved(editorID, Mod.ModKey.MakeFormKey(rec.FormID));
             }
 
             var formKey = GetNextFormKey();
