@@ -791,6 +791,17 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
+        public static RecordTriggerSpecs TriggerSpecs => _recordSpecs.Value;
+        private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
+        {
+            var triggers = RecordCollection.Factory();
+            var all = RecordCollection.Factory(
+                RecordTypes.CIS1,
+                RecordTypes.CIS2);
+            return new RecordTriggerSpecs(
+                allRecordTypes: all,
+                triggeringRecordTypes: triggers);
+        });
         public static readonly Type BinaryWriteTranslation = typeof(UnknownConditionDataBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
@@ -862,7 +873,8 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: UnknownConditionDataBinaryCreateTranslation.FillBinaryStructs);
+                fillStructs: UnknownConditionDataBinaryCreateTranslation.FillBinaryStructs,
+                fillTyped: UnknownConditionDataBinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
         public override void CopyInFromBinary(
@@ -1264,6 +1276,13 @@ namespace Mutagen.Bethesda.Starfield
             writer.Write(item.ParameterTwo);
         }
 
+        public static void WriteRecordTypes(
+            IUnknownConditionDataGetter item,
+            MutagenWriter writer,
+            TypedWriteParams translationParams)
+        {
+        }
+
         public void Write(
             MutagenWriter writer,
             IUnknownConditionDataGetter item,
@@ -1272,6 +1291,10 @@ namespace Mutagen.Bethesda.Starfield
             WriteEmbedded(
                 item: item,
                 writer: writer);
+            WriteRecordTypes(
+                item: item,
+                writer: writer,
+                translationParams: translationParams);
         }
 
         public override void Write(
@@ -1315,6 +1338,23 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParameterTwo");
             item.ParameterTwo = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        }
+
+        public static ParseResult FillBinaryRecordTypes(
+            IUnknownConditionData item,
+            MutagenFrame frame,
+            PreviousParse lastParsed,
+            Dictionary<RecordType, int>? recordParseCount,
+            RecordType nextRecordType,
+            int contentLength,
+            TypedParseParams translationParams = default)
+        {
+            nextRecordType = translationParams.ConvertToStandard(nextRecordType);
+            switch (nextRecordType.TypeInt)
+            {
+                default:
+                    return ParseResult.Stop;
+            }
         }
 
     }

@@ -460,16 +460,19 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         object? IConditionParameters.Parameter1
         {
-            get => FirstParameter;
-            set => FirstParameter = value is null or string ? (string?)value : throw new ArgumentException("Parameter1 is a string");
+            get => null;
+            set
+            {
+
+            }
         }
         object? IConditionParametersGetter.Parameter1
         {
-            get => FirstParameter;
+            get => null;
         }
         Type? IConditionParametersGetter.Parameter1Type
         {
-            get => typeof(string);
+            get => null;
         }
         object? IConditionParameters.Parameter2
         {
@@ -755,6 +758,15 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
+        public static RecordTriggerSpecs TriggerSpecs => _recordSpecs.Value;
+        private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
+        {
+            var triggers = RecordCollection.Factory();
+            var all = RecordCollection.Factory(RecordTypes.CIS2);
+            return new RecordTriggerSpecs(
+                allRecordTypes: all,
+                triggeringRecordTypes: triggers);
+        });
         public static readonly Type BinaryWriteTranslation = typeof(GetGraphVariableFloatConditionDataBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
@@ -825,7 +837,8 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: GetGraphVariableFloatConditionDataBinaryCreateTranslation.FillBinaryStructs);
+                fillStructs: GetGraphVariableFloatConditionDataBinaryCreateTranslation.FillBinaryStructs,
+                fillTyped: GetGraphVariableFloatConditionDataBinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
         public override void CopyInFromBinary(
@@ -1213,6 +1226,13 @@ namespace Mutagen.Bethesda.Starfield
             writer.Write(item.SecondParameter);
         }
 
+        public static void WriteRecordTypes(
+            IGetGraphVariableFloatConditionDataGetter item,
+            MutagenWriter writer,
+            TypedWriteParams translationParams)
+        {
+        }
+
         public void Write(
             MutagenWriter writer,
             IGetGraphVariableFloatConditionDataGetter item,
@@ -1221,6 +1241,10 @@ namespace Mutagen.Bethesda.Starfield
             WriteEmbedded(
                 item: item,
                 writer: writer);
+            WriteRecordTypes(
+                item: item,
+                writer: writer,
+                translationParams: translationParams);
         }
 
         public override void Write(
@@ -1264,6 +1288,23 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SecondParameter");
             item.SecondParameter = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        }
+
+        public static ParseResult FillBinaryRecordTypes(
+            IGetGraphVariableFloatConditionData item,
+            MutagenFrame frame,
+            PreviousParse lastParsed,
+            Dictionary<RecordType, int>? recordParseCount,
+            RecordType nextRecordType,
+            int contentLength,
+            TypedParseParams translationParams = default)
+        {
+            nextRecordType = translationParams.ConvertToStandard(nextRecordType);
+            switch (nextRecordType.TypeInt)
+            {
+                default:
+                    return ParseResult.Stop;
+            }
         }
 
     }
