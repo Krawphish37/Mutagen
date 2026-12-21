@@ -16,18 +16,18 @@ partial class FootstepSetBinaryCreateTranslation
         var counts = GetListCounts(frame, frame.Length, out var dataEnd);
 
         // The list's last footstep comes first in the file (see below)
-        IFormLinkGetter<Footstep>[] ReadIn(int count, string name, int countIndex)
+        IFormLinkGetter<IFootstepGetter>[] ReadIn(int count, string name, int countIndex)
         {
             if (ValuePositionRecorder.On)
             {
                 ValuePositionRecorder.List(frame, name);
                 if (countsAt >= 0) ValuePositionRecorder.CountAt(countsAt + 4 * countIndex, 4);
             }
-            var ret = new IFormLinkGetter<Footstep>[count];
+            var ret = new IFormLinkGetter<IFootstepGetter>[count];
             for (int i = count - 1; i >= 0; i--)
             {
                 var at = ValuePositionRecorder.Here(frame);
-                ret[i] = new FormLink<Footstep>(FormKeyBinaryTranslation.Instance.Parse(frame));
+                ret[i] = new FormLink<IFootstepGetter>(FormKeyBinaryTranslation.Instance.Parse(frame));
                 ValuePositionRecorder.ItemValue(frame, i, at);
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
