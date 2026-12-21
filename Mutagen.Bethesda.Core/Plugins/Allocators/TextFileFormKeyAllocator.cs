@@ -89,20 +89,7 @@ public sealed class TextFileFormKeyAllocator : BasePersistentFormKeyAllocator
         {
             lock (Mod)
             {
-                var candidateFormID = Mod.NextFormID;
-                if (candidateFormID > 0xFFFFFF)
-                    throw new OverflowException();
-
-                while (_state.Value.FormIDSet.Contains(candidateFormID) || IsHeld(candidateFormID))
-                {
-                    candidateFormID++;
-                    if (candidateFormID > 0xFFFFFF)
-                        throw new OverflowException();
-                }
-
-                Mod.NextFormID = candidateFormID + 1;
-
-                return new FormKey(Mod.ModKey, candidateFormID);
+                return NextFormKey(_state.Value.FormIDSet.Contains);
             }
         }
     }
@@ -157,6 +144,7 @@ public sealed class TextFileFormKeyAllocator : BasePersistentFormKeyAllocator
             lock (Mod)
             {
                 Mod.NextFormID = _initialNextFormID;
+                ForgetGiven();
             }
             _state = GetLazyInternalState();
         }

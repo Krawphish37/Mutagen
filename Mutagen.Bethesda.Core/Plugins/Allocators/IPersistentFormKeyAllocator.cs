@@ -35,6 +35,60 @@ public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPe
         return true;
     }
 
+    // The highest object ID given without a restart from the save; -1 before the first
+    private long _highestGiven = -1;
+
+    /// <summary>
+    /// The next FormKey from the mod's header on that is neither saved nor held by a record in the mod, within the mod's
+    /// size (a Small master's object IDs end at 0xFFF, a Medium master's at 0xFFFF). The header is moved past it.
+    /// The Creation Kit stores the next ID with the load-order byte (03000800): the byte is kept in the header and left
+    /// out of the ID, as SimpleFormKeyAllocator does.
+    /// Called with the mod locked.
+    /// </summary>
+    /// <exception cref="OverflowException">All 0xFFFFFF object IDs are used up</exception>
+    /// <exception cref="InvalidOperationException">A Small or Medium master whose object-ID range is used up</exception>
+    private protected FormKey NextFormKey(Func<uint, bool> isSaved)
+    {
+        var next = Mod.NextFormID;
+        long id = next & FormID.FullIdMask;
+        var limit = Mod.GetMasterStyle() switch
+        {
+            MasterStyle.Small => FormID.SmallIdMask,
+            MasterStyle.Medium => FormID.MediumIdMask,
+            _ => FormID.FullIdMask,
+        };
+        // Counting past 0xFFFFFF leaves object ID 0 under the next load-order byte
+        if (id == 0 && next != 0) id = FormID.FullIdMask + 1L;
+        if (id > limit && limit != FormID.FullIdMask)
+        {
+            // A stored value past the size's range (a Small plugin storing the CK's FF001000): start after the highest
+            // ID in use, or at 0x800 when there is none
+            long highest = _highestGiven;
+            foreach (var rec in Mod.EnumerateMajorRecords())
+            {
+                if (rec.FormKey.ModKey == Mod.ModKey) highest = Math.Max(highest, rec.FormKey.ID);
+            }
+            id = highest >= 0 ? highest + 1 : 0x800;
+        }
+        while (id <= limit && (IsHeld((uint)id) || isSaved((uint)id))) id++;
+        if (id > limit)
+        {
+            var message = $"{Mod.ModKey} is a {Mod.GetMasterStyle()} master and its object IDs are used up to 0x{limit:X}: " +
+                "no new FormKey fits its range.";
+            if (limit == FormID.FullIdMask) throw new OverflowException(message);
+            throw new InvalidOperationException($"{message} Write it as a larger master to add more records.");
+        }
+        // The last ID of a Full master moves the header to the next byte's 0, which the check above knows as used up
+        Mod.NextFormID = checked(((next & ~FormID.FullIdMask) | (uint)id) + 1);
+        _highestGiven = Math.Max(_highestGiven, id);
+        return new FormKey(Mod.ModKey, (uint)id);
+    }
+
+    /// <summary>
+    /// The last committed state is back: IDs given since then may be given again
+    /// </summary>
+    private protected void ForgetGiven() => _highestGiven = -1;
+
     /// <summary>
     /// Returns the FormKey saved for an EditorID, unless another record in the mod already holds it: two records would
     /// share it, or one would replace the other. It is refused, as a saved ID must stay the same between runs. A record

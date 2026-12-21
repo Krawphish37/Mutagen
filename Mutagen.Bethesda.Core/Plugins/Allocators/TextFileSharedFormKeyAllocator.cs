@@ -99,21 +99,7 @@ public sealed class TextFileSharedFormKeyAllocator : BaseSharedFormKeyAllocator
         {
             lock (Mod)
             {
-                var candidateFormID = Mod.NextFormID;
-                if (candidateFormID > 0xFFFFFF)
-                    throw new OverflowException();
-
-                var set = _state.Value.FormIDSet;
-                while (set.Contains(candidateFormID) || IsHeld(candidateFormID))
-                {
-                    candidateFormID++;
-                    if (candidateFormID > 0xFFFFFF)
-                        throw new OverflowException();
-                }
-
-                Mod.NextFormID = candidateFormID + 1;
-
-                return new FormKey(Mod.ModKey, candidateFormID);
+                return NextFormKey(_state.Value.FormIDSet.Contains);
             }
         }
     }
@@ -157,6 +143,7 @@ public sealed class TextFileSharedFormKeyAllocator : BaseSharedFormKeyAllocator
             lock (Mod)
             {
                 Mod.NextFormID = _initialNextFormID;
+                ForgetGiven();
             }
             _state = GetLazyInternalState();
         }

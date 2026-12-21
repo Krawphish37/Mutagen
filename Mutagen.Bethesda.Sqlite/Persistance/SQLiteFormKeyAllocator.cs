@@ -86,23 +86,10 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
         {
             lock (Mod)
             {
-                var candidateFormID = Mod.NextFormID;
-                if (candidateFormID > 0xFFFFFF)
-                    throw new OverflowException();
-
                 // TODO maybe track ranges of allocated formIDs to make this go faster?
 
-                // should be $"select 1 from FormIDs where FormID = {candidateFormID}"
-                while (IsHeld(candidateFormID) || _connection._formIDs.Any(r => r.FormID == candidateFormID))
-                {
-                    candidateFormID++;
-                    if (candidateFormID > 0xFFFFFF)
-                        throw new OverflowException();
-                }
-
-                Mod.NextFormID = candidateFormID + 1;
-
-                return new FormKey(Mod.ModKey, candidateFormID);
+                // should be $"select 1 from FormIDs where FormID = {id}"
+                return NextFormKey(id => _connection._formIDs.Any(r => r.FormID == id));
             }
         }
     }
@@ -202,6 +189,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
             lock (this.Mod)
             {
                 this.Mod.NextFormID = _initialNextFormID;
+                ForgetGiven();
             }
             _connection?.Dispose();
             _connection = new SQLiteFormKeyAllocatorDbContext(_saveLocation);
