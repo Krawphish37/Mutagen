@@ -28,7 +28,7 @@
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DESC" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
-    <Step name="DataParse" fills="Unknown,MaxRank,LevelTierScaledOffset,AttachPoint,AttachParentSlots,Unknown3,Includes,Properties,ObjectModificationTargetName" subrecords="DATA" />
+    <Step name="DataParse" fills="Unknown,AttachPoint,AttachParentSlots,Unknown3,Includes,Properties,ObjectModificationTargetName" subrecords="DATA" />
     <Property name="Unknown" type="UInt16" field="UInt16" nullable="false" binary="NoGeneration" filledBy="DataParse" />
     <Property name="Unknown2" type="UInt16" field="UInt16" nullable="false" binary="NoGeneration" />
     <Property name="AttachPoint" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="DataParse" />
