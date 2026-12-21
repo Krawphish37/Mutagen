@@ -1,5 +1,6 @@
 ﻿using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Noggog;
 
 namespace Mutagen.Bethesda.Starfield;
@@ -29,35 +30,51 @@ partial class NpcRaceOverrideBinaryCreateTranslation
         var flags = (OverrideFlags)frame.ReadInt32();
         if (flags.HasFlag(OverrideFlags.Size))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Size));
             item.Size = NpcRaceOverrideSize.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         if (flags.HasFlag(OverrideFlags.Unknown1))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Unknown1));
             item.Unknown1 = NpcRaceOverrideUnknown1.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         if (flags.HasFlag(OverrideFlags.Unknown2))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Unknown2));
             item.Unknown2 = NpcRaceOverrideUnknown2.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         if (flags.HasFlag(OverrideFlags.UnarmedWeapon))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.UnarmedWeapon));
             item.UnarmedWeapon = NpcRaceOverrideUnarmedWeapon.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         if (flags.HasFlag(OverrideFlags.Flag))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Flag));
             item.Flag = NpcRaceOverrideFlag.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         if (flags.HasFlag(OverrideFlags.Unknown5))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Unknown5));
             item.Unknown5 = NpcRaceOverrideUnknown5.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         if (flags.HasFlag(OverrideFlags.General))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.General));
             item.General = NpcRaceOverrideGeneral.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         if (flags.HasFlag(OverrideFlags.Unknown7))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Unknown7));
             item.Unknown7 = NpcRaceOverrideUnknown7.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
     }
 
