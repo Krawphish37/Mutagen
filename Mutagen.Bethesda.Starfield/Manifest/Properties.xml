@@ -1224,18 +1224,18 @@
     <Property name="Index" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
   </Object>
   <Object name="CombatStyle" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CSTY">
-    <Property name="OffensiveMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSGD" offset="0" length="4" />
-    <Property name="DefensiveMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSGD" offset="4" length="4" />
-    <Property name="GroupOffensiveMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSGD" offset="8" length="4" />
+    <Property name="OffensiveMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="0" length="4" />
+    <Property name="DefensiveMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="4" length="4" />
+    <Property name="GroupOffensiveMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="8" length="4" />
     <Property name="EquipmentScoreMultMelee" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="12" length="4" />
     <Property name="EquipmentScoreMultMagic" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="16" length="4" />
     <Property name="EquipmentScoreMultRanged" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="20" length="4" />
     <Property name="EquipmentScoreMultShout" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="24" length="4" />
     <Property name="EquipmentScoreMultUnarmed" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="28" length="4" />
     <Property name="EquipmentScoreMultStaff" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="32" length="4" />
-    <Property name="AvoidThreatChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSGD" offset="36" length="4" />
-    <Property name="DodgeThreadChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSGD" offset="40" length="4" />
-    <Property name="EvadeThreatChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSGD" offset="44" length="4" />
+    <Property name="AvoidThreatChance" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="36" length="4" />
+    <Property name="DodgeThreadChance" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="40" length="4" />
+    <Property name="EvadeThreatChance" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="44" length="4" />
     <Property name="HealAllyDistance" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="48" length="4" />
     <Property name="JumpCostMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="52" length="4" />
     <Property name="TauntDelayMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="56" length="4" />
@@ -1249,70 +1249,70 @@
     <Property name="MeleeSpecialAttackMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSME" offset="28" length="4" />
     <Property name="MeleeBlockWhenStaggeredMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSME" offset="32" length="4" />
     <Property name="MeleeAttackWhenStaggeredMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSME" offset="36" length="4" />
-    <Property name="RangedAccuracyMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSRA" offset="0" length="4" />
-    <Property name="RangedThrowMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSRA" offset="4" length="4" />
-    <Property name="RangedGrenadeAdvancedThrowingMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSRA" offset="8" length="4" />
-    <Property name="RangedGrenadeFlashTargetMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSRA" offset="12" length="4" />
-    <Property name="RangedGrenadeThrowAtGroupMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSRA" offset="16" length="4" />
-    <Property name="RangedGrenadeCloseRangeAttackChanceMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSRA" offset="20" length="4" />
-    <Property name="CloseRangeDuelingCircleMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCR" offset="0" length="4" />
-    <Property name="CloseRangeDuelingFallbackMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCR" offset="4" length="4" />
-    <Property name="CloseRangeFlankDistance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCR" offset="8" length="4" />
-    <Property name="CloseRangeFlankingStalkTime" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCR" offset="12" length="4" />
-    <Property name="CloseRangeChargeDistance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCR" offset="16" length="4" />
-    <Property name="CloseRangeChargingThrowProbability" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCR" offset="20" length="4" />
-    <Property name="CloseRangeChargingSprintFastProbability" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCR" offset="24" length="4" />
-    <Property name="CloseRangeChargingSideswipeProbability" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCR" offset="28" length="4" />
-    <Property name="CloseRangeChargingDisengageProbability" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCR" offset="32" length="4" />
+    <Property name="RangedAccuracyMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSRA" offset="0" length="4" />
+    <Property name="RangedThrowMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSRA" offset="4" length="4" />
+    <Property name="RangedGrenadeAdvancedThrowingMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSRA" offset="8" length="4" />
+    <Property name="RangedGrenadeFlashTargetMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSRA" offset="12" length="4" />
+    <Property name="RangedGrenadeThrowAtGroupMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSRA" offset="16" length="4" />
+    <Property name="RangedGrenadeCloseRangeAttackChanceMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSRA" offset="20" length="4" />
+    <Property name="CloseRangeDuelingCircleMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSCR" offset="0" length="4" />
+    <Property name="CloseRangeDuelingFallbackMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSCR" offset="4" length="4" />
+    <Property name="CloseRangeFlankDistance" type="Single" field="Float" nullable="false" binary="Normal" data="CSCR" offset="8" length="4" />
+    <Property name="CloseRangeFlankingStalkTime" type="Single" field="Float" nullable="false" binary="Normal" data="CSCR" offset="12" length="4" />
+    <Property name="CloseRangeChargeDistance" type="Single" field="Float" nullable="false" binary="Normal" data="CSCR" offset="16" length="4" />
+    <Property name="CloseRangeChargingThrowProbability" type="Single" field="Float" nullable="false" binary="Normal" data="CSCR" offset="20" length="4" />
+    <Property name="CloseRangeChargingSprintFastProbability" type="Single" field="Float" nullable="false" binary="Normal" data="CSCR" offset="24" length="4" />
+    <Property name="CloseRangeChargingSideswipeProbability" type="Single" field="Float" nullable="false" binary="Normal" data="CSCR" offset="28" length="4" />
+    <Property name="CloseRangeChargingDisengageProbability" type="Single" field="Float" nullable="false" binary="Normal" data="CSCR" offset="32" length="4" />
     <Property name="CloseRangeChargingThrowMaxTargets" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="CSCR" offset="36" length="4" />
-    <Property name="CloseRangeFlankingVariance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCR" offset="40" length="4" />
-    <Property name="CloseRangeRetreatChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCR" offset="44" length="4" />
-    <Property name="CloseRangeRetreatDistanceMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCR" offset="48" length="4" />
-    <Property name="LongRangeStrafeMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSLR" offset="0" length="4" />
-    <Property name="LongRangeAdjustRangeMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSLR" offset="4" length="4" />
-    <Property name="LongRangeCrouchMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSLR" offset="8" length="4" />
-    <Property name="LongRangeWaitMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSLR" offset="12" length="4" />
-    <Property name="LongRangeRangeMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSLR" offset="16" length="4" />
-    <Property name="LongRangeProvideSuppressiveFireMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSLR" offset="20" length="4" />
-    <Property name="LongRangeRetreatChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSLR" offset="24" length="4" />
-    <Property name="LongRangeRetreatHideTimeMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSLR" offset="28" length="4" />
-    <Property name="LongRangeRetreatDistanceMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSLR" offset="32" length="4" />
-    <Property name="CoverSearchDistanceMult" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCV" offset="0" length="4" />
-    <Property name="CoverSearchSuppressionSensitivity" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSCV" offset="4" length="4" />
-    <Property name="FlightHoverChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSFL" offset="0" length="4" />
-    <Property name="FlightDiveBombChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSFL" offset="4" length="4" />
-    <Property name="FlightGroundAttackChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSFL" offset="8" length="4" />
-    <Property name="FlightHoverTime" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSFL" offset="12" length="4" />
-    <Property name="FlightGroundAttackTime" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSFL" offset="16" length="4" />
-    <Property name="FlightPerchAttackChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSFL" offset="20" length="4" />
-    <Property name="FlightPerchAttackTime" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSFL" offset="24" length="4" />
-    <Property name="FlightFlyingAttackChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSFL" offset="28" length="4" />
+    <Property name="CloseRangeFlankingVariance" type="Single" field="Float" nullable="false" binary="Normal" data="CSCR" offset="40" length="4" />
+    <Property name="CloseRangeRetreatChance" type="Single" field="Float" nullable="false" binary="Normal" data="CSCR" offset="44" length="4" />
+    <Property name="CloseRangeRetreatDistanceMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSCR" offset="48" length="4" />
+    <Property name="LongRangeStrafeMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSLR" offset="0" length="4" />
+    <Property name="LongRangeAdjustRangeMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSLR" offset="4" length="4" />
+    <Property name="LongRangeCrouchMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSLR" offset="8" length="4" />
+    <Property name="LongRangeWaitMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSLR" offset="12" length="4" />
+    <Property name="LongRangeRangeMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSLR" offset="16" length="4" />
+    <Property name="LongRangeProvideSuppressiveFireMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSLR" offset="20" length="4" />
+    <Property name="LongRangeRetreatChance" type="Single" field="Float" nullable="false" binary="Normal" data="CSLR" offset="24" length="4" />
+    <Property name="LongRangeRetreatHideTimeMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSLR" offset="28" length="4" />
+    <Property name="LongRangeRetreatDistanceMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSLR" offset="32" length="4" />
+    <Property name="CoverSearchDistanceMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSCV" offset="0" length="4" />
+    <Property name="CoverSearchSuppressionSensitivity" type="Single" field="Float" nullable="false" binary="Normal" data="CSCV" offset="4" length="4" />
+    <Property name="FlightHoverChance" type="Single" field="Float" nullable="false" binary="Normal" data="CSFL" offset="0" length="4" />
+    <Property name="FlightDiveBombChance" type="Single" field="Float" nullable="false" binary="Normal" data="CSFL" offset="4" length="4" />
+    <Property name="FlightGroundAttackChance" type="Single" field="Float" nullable="false" binary="Normal" data="CSFL" offset="8" length="4" />
+    <Property name="FlightHoverTime" type="Single" field="Float" nullable="false" binary="Normal" data="CSFL" offset="12" length="4" />
+    <Property name="FlightGroundAttackTime" type="Single" field="Float" nullable="false" binary="Normal" data="CSFL" offset="16" length="4" />
+    <Property name="FlightPerchAttackChance" type="Single" field="Float" nullable="false" binary="Normal" data="CSFL" offset="20" length="4" />
+    <Property name="FlightPerchAttackTime" type="Single" field="Float" nullable="false" binary="Normal" data="CSFL" offset="24" length="4" />
+    <Property name="FlightFlyingAttackChance" type="Single" field="Float" nullable="false" binary="Normal" data="CSFL" offset="28" length="4" />
     <Property name="TunnelCostMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSTN" offset="0" length="4" />
-    <Property name="TunnelChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSTN" offset="4" length="4" />
+    <Property name="TunnelChance" type="Single" field="Float" nullable="false" binary="Normal" data="CSTN" offset="4" length="4" />
     <Property name="TunnelMaxDistance" type="Single" field="Float" nullable="false" binary="Normal" data="CSTN" offset="8" length="4" />
     <Property name="TunnelSpeedMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSTN" offset="12" length="4" />
     <Property name="TunnelMinTime" type="Single" field="Float" nullable="false" binary="Normal" data="CSTN" offset="16" length="4" />
     <Property name="TunnelMaxTime" type="Single" field="Float" nullable="false" binary="Normal" data="CSTN" offset="20" length="4" />
     <Property name="TunnelMaximumTime" type="Single" field="Float" nullable="false" binary="Normal" data="CSTN" offset="24" length="4" />
     <Property name="TunnelCooldown" type="Single" field="Float" nullable="false" binary="Normal" data="CSTN" offset="28" length="4" />
-    <Property name="SpaceGeneralPilotSkill" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="0" length="4" />
-    <Property name="SpaceGeneralAccuracy" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="4" length="4" />
-    <Property name="SpaceGeneralTargetShield" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="8" length="4" />
+    <Property name="SpaceGeneralPilotSkill" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="0" length="4" />
+    <Property name="SpaceGeneralAccuracy" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="4" length="4" />
+    <Property name="SpaceGeneralTargetShield" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="8" length="4" />
     <Property name="SpaceGeneralAdjustment" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="12" length="4" />
-    <Property name="SpaceGeneralEngageManeuverChanceDirectAttack" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="16" length="4" />
-    <Property name="SpaceGeneralEngageManeuverChancePass" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="20" length="4" />
-    <Property name="SpaceGeneralEngageManeuverChanceLeadTurn" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="24" length="4" />
-    <Property name="SpaceGeneralEngageManeuverChanceSlideTurn" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="28" length="4" />
-    <Property name="SpaceGeneralEngageManeuverChanceBarrelRoll" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="32" length="4" />
-    <Property name="SpaceGeneralEvadeManeuverChanceBreak" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="36" length="4" />
-    <Property name="SpaceGeneralEvadeManeuverChanceScissors" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="40" length="4" />
-    <Property name="SpaceGeneralEvadeManeuverChanceCut" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="44" length="4" />
-    <Property name="SpaceGeneralEvadeManeuverChanceBoost" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="48" length="4" />
-    <Property name="SpaceGeneralAcquireManeuverChanceSliceback" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="52" length="4" />
-    <Property name="SpaceGeneralAcquireManeuverChanceStrafeTurn" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="56" length="4" />
-    <Property name="SpaceGeneralAcquireManeuverChanceAcquire" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="60" length="4" />
-    <Property name="SpaceGeneralAcquireManeuverChanceTurn" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="64" length="4" />
-    <Property name="SpaceGeneralDisengageManeuverChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSG" offset="68" length="4" />
+    <Property name="SpaceGeneralEngageManeuverChanceDirectAttack" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="16" length="4" />
+    <Property name="SpaceGeneralEngageManeuverChancePass" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="20" length="4" />
+    <Property name="SpaceGeneralEngageManeuverChanceLeadTurn" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="24" length="4" />
+    <Property name="SpaceGeneralEngageManeuverChanceSlideTurn" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="28" length="4" />
+    <Property name="SpaceGeneralEngageManeuverChanceBarrelRoll" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="32" length="4" />
+    <Property name="SpaceGeneralEvadeManeuverChanceBreak" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="36" length="4" />
+    <Property name="SpaceGeneralEvadeManeuverChanceScissors" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="40" length="4" />
+    <Property name="SpaceGeneralEvadeManeuverChanceCut" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="44" length="4" />
+    <Property name="SpaceGeneralEvadeManeuverChanceBoost" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="48" length="4" />
+    <Property name="SpaceGeneralAcquireManeuverChanceSliceback" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="52" length="4" />
+    <Property name="SpaceGeneralAcquireManeuverChanceStrafeTurn" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="56" length="4" />
+    <Property name="SpaceGeneralAcquireManeuverChanceAcquire" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="60" length="4" />
+    <Property name="SpaceGeneralAcquireManeuverChanceTurn" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="64" length="4" />
+    <Property name="SpaceGeneralDisengageManeuverChance" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="68" length="4" />
     <Property name="SpaceGeneralMissileSeekingStrength" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="72" length="4" />
     <Property name="SpaceGeneralMinTimeBetweenBoosts" type="Single" field="Float" nullable="false" binary="Normal" data="CSSG" offset="76" length="4" />
     <Property name="SpaceGeneralCombatStrafing" type="Boolean" field="Bool" nullable="false" binary="Normal" data="CSSG" offset="80" length="1" />
@@ -1321,12 +1321,12 @@
     <Property name="SpaceGeneralPowerWeighting" type="CombatStylePowerWeighting" field="Loqui" nullable="false" binary="Normal" data="CSSG" offset="84" length="36" />
     <Property name="SpaceManeuverTypesMaxTime" type="CombatStyleManeuverTiming" field="Loqui" nullable="false" binary="Normal" data="CSSM" offset="0" length="32" />
     <Property name="SpaceManeuverTypesReentryDelays" type="CombatStyleManeuverTiming" field="Loqui" nullable="false" binary="Normal" data="CSSM" offset="32" length="32" />
-    <Property name="SpaceRepairDamageThreshold" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSR" offset="0" length="4" />
-    <Property name="SpaceRepairFarawayDistance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSR" offset="4" length="4" />
-    <Property name="SpaceRepairPowerToUse" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSR" offset="8" length="4" />
+    <Property name="SpaceRepairDamageThreshold" type="Single" field="Float" nullable="false" binary="Normal" data="CSSR" offset="0" length="4" />
+    <Property name="SpaceRepairFarawayDistance" type="Single" field="Float" nullable="false" binary="Normal" data="CSSR" offset="4" length="4" />
+    <Property name="SpaceRepairPowerToUse" type="Single" field="Float" nullable="false" binary="Normal" data="CSSR" offset="8" length="4" />
     <Property name="SpaceRepairInClosePowerWeightingTables" type="CombatStylePowerWeighting" field="Loqui" nullable="false" binary="Normal" data="CSSR" offset="12" length="36" />
     <Property name="SpaceRepairFarawayPowerWeightingTables" type="CombatStylePowerWeighting" field="Loqui" nullable="false" binary="Normal" data="CSSR" offset="48" length="36" />
-    <Property name="SpaceApproachingMinDistance" type="Percent" field="Percent" nullable="false" binary="Normal" data="CSSA" offset="0" length="4" />
+    <Property name="SpaceApproachingMinDistance" type="Single" field="Float" nullable="false" binary="Normal" data="CSSA" offset="0" length="4" />
     <Property name="SpaceApproachingWeighting" type="CombatStylePowerWeighting" field="Loqui" nullable="false" binary="Normal" data="CSSA" offset="4" length="36" />
     <Property name="SpaceDetectionRating1" type="Single" field="Float" nullable="false" binary="Normal" data="CSSD" offset="0" length="4" />
     <Property name="SpaceDetectionRating2" type="Single" field="Float" nullable="false" binary="Normal" data="CSSD" offset="4" length="4" />
@@ -8885,9 +8885,9 @@
     <Property name="Perspective" type="Perspective" field="Enum" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="SunPreset" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="SUNP">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
     <Property name="ReflectionParent" type="IFormLinkNullable&lt;ISunPresetGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RFDP" />
-    <Property name="ReflectionDiff" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="RDIF" />
+    <Property name="ReflectionDiff" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="RDIF,REFL" />
   </Object>
   <Object name="SurfaceBlock" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="SFBK">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
