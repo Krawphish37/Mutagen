@@ -589,6 +589,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -650,6 +651,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -3269,60 +3271,61 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        RCLR = 9,
-        Base = 10,
-        EncounterZone = 11,
-        RagdollData = 12,
-        RagdollBipedRotation = 13,
-        Primitive = 14,
-        CollisionLayer = 15,
-        IsMultiBoundPrimitive = 16,
-        BoundHalfExtents = 17,
-        TeleportDestination = 18,
-        MapMarker = 19,
-        AudioData = 20,
-        SpecialRenderingFlags = 21,
-        SpecialRenderingData = 22,
-        Target = 23,
-        LevelModifier = 24,
-        Patrol = 25,
-        RadioData = 26,
-        Ownership = 27,
-        Lock = 28,
-        Count = 29,
-        Radius = 30,
-        Health = 31,
-        Radiation = 32,
-        Charge = 33,
-        AmmoType = 34,
-        AmmoCount = 35,
-        Reflections = 36,
-        LitWater = 37,
-        LinkedDecals = 38,
-        LinkedReference = 39,
-        LinkedReferenceColor = 40,
-        ActivateParents = 41,
-        ActivationPrompt = 42,
-        EnableParent = 43,
-        Emittance = 44,
-        MultiBoundReference = 45,
-        ActionFlag = 46,
-        IsOpenByDefault = 47,
-        IsIgnoredBySandbox = 48,
-        NavigationDoorLink = 49,
-        Portals = 50,
-        PortalRoom = 51,
-        SpeedTreeSeed = 52,
-        Unknown = 53,
-        LinkedRooms = 54,
-        OcclusionPlane = 55,
-        LinkedOcclusionPlanes = 56,
-        DistantLodData = 57,
-        Scale = 58,
-        Placement = 59,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        RCLR = 10,
+        Base = 11,
+        EncounterZone = 12,
+        RagdollData = 13,
+        RagdollBipedRotation = 14,
+        Primitive = 15,
+        CollisionLayer = 16,
+        IsMultiBoundPrimitive = 17,
+        BoundHalfExtents = 18,
+        TeleportDestination = 19,
+        MapMarker = 20,
+        AudioData = 21,
+        SpecialRenderingFlags = 22,
+        SpecialRenderingData = 23,
+        Target = 24,
+        LevelModifier = 25,
+        Patrol = 26,
+        RadioData = 27,
+        Ownership = 28,
+        Lock = 29,
+        Count = 30,
+        Radius = 31,
+        Health = 32,
+        Radiation = 33,
+        Charge = 34,
+        AmmoType = 35,
+        AmmoCount = 36,
+        Reflections = 37,
+        LitWater = 38,
+        LinkedDecals = 39,
+        LinkedReference = 40,
+        LinkedReferenceColor = 41,
+        ActivateParents = 42,
+        ActivationPrompt = 43,
+        EnableParent = 44,
+        Emittance = 45,
+        MultiBoundReference = 46,
+        ActionFlag = 47,
+        IsOpenByDefault = 48,
+        IsIgnoredBySandbox = 49,
+        NavigationDoorLink = 50,
+        Portals = 51,
+        PortalRoom = 52,
+        SpeedTreeSeed = 53,
+        Unknown = 54,
+        LinkedRooms = 55,
+        OcclusionPlane = 56,
+        LinkedOcclusionPlanes = 57,
+        DistantLodData = 58,
+        Scale = 59,
+        Placement = 60,
     }
     #endregion
 
@@ -3335,7 +3338,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 51;
 
-        public const ushort FieldCount = 60;
+        public const ushort FieldCount = 61;
 
         public static readonly Type MaskType = typeof(PlacedObject.Mask<>);
 
@@ -4140,6 +4143,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (PlacedObject_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedObject_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedObject_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (PlacedObject_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -4166,6 +4171,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (PlacedObject_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedObject_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (PlacedObject_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

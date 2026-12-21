@@ -401,6 +401,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -443,6 +444,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -2100,41 +2102,42 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        ObjectBounds = 9,
-        Name = 10,
-        Script = 11,
-        ObjectEffect = 12,
-        BipedData = 13,
-        MaleBipedModel = 14,
-        MaleWorldModel = 15,
-        MaleIcon = 16,
-        MaleMessageIcon = 17,
-        FemaleBipedModel = 18,
-        FemaleWorldModel = 19,
-        FemaleIcon = 20,
-        FemaleMessageIcon = 21,
-        RagdollConstraintTemplate = 22,
-        Destructible = 23,
-        RepairList = 24,
-        BipedModelList = 25,
-        EquipmentType = 26,
-        PickUpSound = 27,
-        DropSound = 28,
-        Value = 29,
-        Health = 30,
-        Weight = 31,
-        DamageResistance = 32,
-        DnamSlot1 = 33,
-        DamageThreshold = 34,
-        DnamSlot2 = 35,
-        DnamUnused = 36,
-        OverridesAnimationSounds = 37,
-        AnimationSounds = 38,
-        AnimationSoundsTemplate = 39,
-        DNAMDataTypeState = 40,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        ObjectBounds = 10,
+        Name = 11,
+        Script = 12,
+        ObjectEffect = 13,
+        BipedData = 14,
+        MaleBipedModel = 15,
+        MaleWorldModel = 16,
+        MaleIcon = 17,
+        MaleMessageIcon = 18,
+        FemaleBipedModel = 19,
+        FemaleWorldModel = 20,
+        FemaleIcon = 21,
+        FemaleMessageIcon = 22,
+        RagdollConstraintTemplate = 23,
+        Destructible = 24,
+        RepairList = 25,
+        BipedModelList = 26,
+        EquipmentType = 27,
+        PickUpSound = 28,
+        DropSound = 29,
+        Value = 30,
+        Health = 31,
+        Weight = 32,
+        DamageResistance = 33,
+        DnamSlot1 = 34,
+        DamageThreshold = 35,
+        DnamSlot2 = 36,
+        DnamUnused = 37,
+        OverridesAnimationSounds = 38,
+        AnimationSounds = 39,
+        AnimationSoundsTemplate = 40,
+        DNAMDataTypeState = 41,
     }
     #endregion
 
@@ -2147,7 +2150,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 32;
 
-        public const ushort FieldCount = 41;
+        public const ushort FieldCount = 42;
 
         public static readonly Type MaskType = typeof(Armor.Mask<>);
 
@@ -2695,6 +2698,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Armor_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Armor_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Armor_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Armor_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2721,6 +2726,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Armor_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Armor_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Armor_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

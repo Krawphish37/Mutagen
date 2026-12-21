@@ -396,6 +396,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -433,6 +434,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2047,36 +2049,37 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        Transforms = 12,
-        DefaultLayer = 13,
-        XALG = 14,
-        Components = 15,
-        Name = 16,
-        Model = 17,
-        Text = 18,
-        Destructible = 19,
-        PickupSound = 20,
-        DropdownSound = 21,
-        Keywords = 22,
-        FeaturedItemMessage = 23,
-        Value = 24,
-        Weight = 25,
-        Flags = 26,
-        Teaches = 27,
-        TextOffsetX = 28,
-        TextOffsetY = 29,
-        DataSlateType = 30,
-        Description = 31,
-        DataSlateHeaderLeft = 32,
-        DataSlateHeaderRight = 33,
-        InventoryArt = 34,
-        Scene = 35,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        Transforms = 13,
+        DefaultLayer = 14,
+        XALG = 15,
+        Components = 16,
+        Name = 17,
+        Model = 18,
+        Text = 19,
+        Destructible = 20,
+        PickupSound = 21,
+        DropdownSound = 22,
+        Keywords = 23,
+        FeaturedItemMessage = 24,
+        Value = 25,
+        Weight = 26,
+        Flags = 27,
+        Teaches = 28,
+        TextOffsetX = 29,
+        TextOffsetY = 30,
+        DataSlateType = 31,
+        Description = 32,
+        DataSlateHeaderLeft = 33,
+        DataSlateHeaderRight = 34,
+        InventoryArt = 35,
+        Scene = 36,
     }
     #endregion
 
@@ -2089,7 +2092,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 27;
 
-        public const ushort FieldCount = 36;
+        public const ushort FieldCount = 37;
 
         public static readonly Type MaskType = typeof(Book.Mask<>);
 
@@ -2633,6 +2636,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Book_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Book_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Book_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Book_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2659,6 +2664,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Book_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Book_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Book_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

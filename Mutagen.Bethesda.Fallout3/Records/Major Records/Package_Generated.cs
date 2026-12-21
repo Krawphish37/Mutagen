@@ -316,6 +316,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -355,6 +356,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1883,38 +1885,39 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        GeneralFlags = 9,
-        Unused = 10,
-        BehaviorFlags = 11,
-        Flags = 12,
-        Unused2 = 13,
-        Location = 14,
-        Location2 = 15,
-        ScheduleMonth = 16,
-        ScheduleDayOfWeek = 17,
-        ScheduleDate = 18,
-        ScheduleTime = 19,
-        Duration = 20,
-        Target = 21,
-        Conditions = 22,
-        IdleAnimations = 23,
-        CombatStyle = 24,
-        IsEatMarker = 25,
-        EscortDistance = 26,
-        FollowStartLocationTriggerRadius = 27,
-        IsRepeatable = 28,
-        WeaponData = 29,
-        Target2 = 30,
-        IsUseItem = 31,
-        IsAmbush = 32,
-        DialogueData = 33,
-        DialogueLocation = 34,
-        OnBegin = 35,
-        OnEnd = 36,
-        OnChange = 37,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        GeneralFlags = 10,
+        Unused = 11,
+        BehaviorFlags = 12,
+        Flags = 13,
+        Unused2 = 14,
+        Location = 15,
+        Location2 = 16,
+        ScheduleMonth = 17,
+        ScheduleDayOfWeek = 18,
+        ScheduleDate = 19,
+        ScheduleTime = 20,
+        Duration = 21,
+        Target = 22,
+        Conditions = 23,
+        IdleAnimations = 24,
+        CombatStyle = 25,
+        IsEatMarker = 26,
+        EscortDistance = 27,
+        FollowStartLocationTriggerRadius = 28,
+        IsRepeatable = 29,
+        WeaponData = 30,
+        Target2 = 31,
+        IsUseItem = 32,
+        IsAmbush = 33,
+        DialogueData = 34,
+        DialogueLocation = 35,
+        OnBegin = 36,
+        OnEnd = 37,
+        OnChange = 38,
     }
     #endregion
 
@@ -1927,7 +1930,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 29;
 
-        public const ushort FieldCount = 38;
+        public const ushort FieldCount = 39;
 
         public static readonly Type MaskType = typeof(Package.Mask<>);
 
@@ -2438,6 +2441,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Package_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Package_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Package_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Package_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2464,6 +2469,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Package_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Package_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Package_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

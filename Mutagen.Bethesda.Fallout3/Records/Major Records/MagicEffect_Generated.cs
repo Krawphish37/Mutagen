@@ -274,6 +274,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -306,6 +307,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1598,31 +1600,32 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Name = 9,
-        Description = 10,
-        Icon = 11,
-        Model = 12,
-        Flags = 13,
-        BaseCost = 14,
-        Unused = 15,
-        Resistance = 16,
-        CounterEffectCount = 17,
-        Unknown = 18,
-        Light = 19,
-        ProjectileSpeed = 20,
-        EffectShader = 21,
-        ObjectDisplayShader = 22,
-        EffectSound = 23,
-        BoltSound = 24,
-        HitSound = 25,
-        AreaSound = 26,
-        ConstantEffectEnchantmentFactor = 27,
-        ConstantEffectBarterFactor = 28,
-        Archetype = 29,
-        CounterEffects = 30,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Name = 10,
+        Description = 11,
+        Icon = 12,
+        Model = 13,
+        Flags = 14,
+        BaseCost = 15,
+        Unused = 16,
+        Resistance = 17,
+        CounterEffectCount = 18,
+        Unknown = 19,
+        Light = 20,
+        ProjectileSpeed = 21,
+        EffectShader = 22,
+        ObjectDisplayShader = 23,
+        EffectSound = 24,
+        BoltSound = 25,
+        HitSound = 26,
+        AreaSound = 27,
+        ConstantEffectEnchantmentFactor = 28,
+        ConstantEffectBarterFactor = 29,
+        Archetype = 30,
+        CounterEffects = 31,
     }
     #endregion
 
@@ -1635,7 +1638,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 22;
 
-        public const ushort FieldCount = 31;
+        public const ushort FieldCount = 32;
 
         public static readonly Type MaskType = typeof(MagicEffect.Mask<>);
 
@@ -2036,6 +2039,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (MagicEffect_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MagicEffect_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (MagicEffect_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (MagicEffect_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2062,6 +2067,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (MagicEffect_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MagicEffect_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (MagicEffect_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

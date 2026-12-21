@@ -190,6 +190,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -208,6 +209,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1152,17 +1154,18 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        Components = 9,
-        Keywords = 10,
-        Name = 11,
-        BNAM = 12,
-        ONAM = 13,
-        ID = 14,
-        Color = 15,
-        SunPreset = 16,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        Components = 10,
+        Keywords = 11,
+        Name = 12,
+        BNAM = 13,
+        ONAM = 14,
+        ID = 15,
+        Color = 16,
+        SunPreset = 17,
     }
     #endregion
 
@@ -1175,7 +1178,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 17;
+        public const ushort FieldCount = 18;
 
         public static readonly Type MaskType = typeof(Star.Mask<>);
 
@@ -1520,6 +1523,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Star_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Star_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Star_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Star_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1546,6 +1551,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Star_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Star_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Star_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

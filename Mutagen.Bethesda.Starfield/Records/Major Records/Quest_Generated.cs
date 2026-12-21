@@ -490,6 +490,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -532,6 +533,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -3218,41 +3220,42 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Name = 10,
-        Components = 11,
-        Data = 12,
-        QuestType = 13,
-        QuestFaction = 14,
-        Event = 15,
-        Location = 16,
-        QuestTimeLimit = 17,
-        SourceQuest = 18,
-        QDUPs = 19,
-        TextDisplayGlobals = 20,
-        Filter = 21,
-        Summary = 22,
-        DialogConditions = 23,
-        UnusedConditions = 24,
-        Stages = 25,
-        Objectives = 26,
-        NextAliasID = 27,
-        Aliases = 28,
-        QuestGroup = 29,
-        SwfFile = 30,
-        MissionTypeKeyword = 31,
-        MissionBoardDescription = 32,
-        MissionBoardInfoPanels = 33,
-        Keywords = 34,
-        ScriptComment = 35,
-        Timestamp = 36,
-        Unknown = 37,
-        DialogBranches = 38,
-        DialogTopics = 39,
-        Scenes = 40,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Name = 11,
+        Components = 12,
+        Data = 13,
+        QuestType = 14,
+        QuestFaction = 15,
+        Event = 16,
+        Location = 17,
+        QuestTimeLimit = 18,
+        SourceQuest = 19,
+        QDUPs = 20,
+        TextDisplayGlobals = 21,
+        Filter = 22,
+        Summary = 23,
+        DialogConditions = 24,
+        UnusedConditions = 25,
+        Stages = 26,
+        Objectives = 27,
+        NextAliasID = 28,
+        Aliases = 29,
+        QuestGroup = 30,
+        SwfFile = 31,
+        MissionTypeKeyword = 32,
+        MissionBoardDescription = 33,
+        MissionBoardInfoPanels = 34,
+        Keywords = 35,
+        ScriptComment = 36,
+        Timestamp = 37,
+        Unknown = 38,
+        DialogBranches = 39,
+        DialogTopics = 40,
+        Scenes = 41,
     }
     #endregion
 
@@ -3265,7 +3268,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 32;
 
-        public const ushort FieldCount = 41;
+        public const ushort FieldCount = 42;
 
         public static readonly Type MaskType = typeof(Quest.Mask<>);
 
@@ -4578,6 +4581,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Quest_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Quest_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Quest_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Quest_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -4604,6 +4609,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Quest_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Quest_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Quest_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -159,6 +159,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -174,6 +175,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -992,14 +994,15 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        ObjectBounds = 9,
-        Flags = 10,
-        IdleTimer = 11,
-        Animations = 12,
-        Model = 13,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        ObjectBounds = 10,
+        Flags = 11,
+        IdleTimer = 12,
+        Animations = 13,
+        Model = 14,
     }
     #endregion
 
@@ -1012,7 +1015,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 14;
+        public const ushort FieldCount = 15;
 
         public static readonly Type MaskType = typeof(IdleMarker.Mask<>);
 
@@ -1325,6 +1328,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (IdleMarker_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (IdleMarker_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (IdleMarker_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (IdleMarker_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1351,6 +1356,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (IdleMarker_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (IdleMarker_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (IdleMarker_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

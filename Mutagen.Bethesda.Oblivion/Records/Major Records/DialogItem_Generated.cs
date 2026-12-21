@@ -217,6 +217,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem Data,
                 TItem Quest,
@@ -235,6 +236,7 @@ namespace Mutagen.Bethesda.Oblivion
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Data = new MaskItem<TItem, DialogItemData.Mask<TItem>?>(Data, new DialogItemData.Mask<TItem>(Data));
@@ -1408,17 +1410,18 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        OblivionMajorRecordFlags = 6,
-        Data = 7,
-        Quest = 8,
-        Topic = 9,
-        PreviousItem = 10,
-        Topics = 11,
-        Responses = 12,
-        Conditions = 13,
-        Choices = 14,
-        LinkFrom = 15,
-        Script = 16,
+        UnknownSubrecordsPlace = 6,
+        OblivionMajorRecordFlags = 7,
+        Data = 8,
+        Quest = 9,
+        Topic = 10,
+        PreviousItem = 11,
+        Topics = 12,
+        Responses = 13,
+        Conditions = 14,
+        Choices = 15,
+        LinkFrom = 16,
+        Script = 17,
     }
     #endregion
 
@@ -1431,7 +1434,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 10;
 
-        public const ushort FieldCount = 17;
+        public const ushort FieldCount = 18;
 
         public static readonly Type MaskType = typeof(DialogItem.Mask<>);
 
@@ -1810,6 +1813,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (DialogItem_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (DialogItem_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (DialogItem_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (DialogItem_FieldIndex)((int)index);
                 default:
@@ -1832,6 +1837,8 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (DialogItem_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (DialogItem_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (DialogItem_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

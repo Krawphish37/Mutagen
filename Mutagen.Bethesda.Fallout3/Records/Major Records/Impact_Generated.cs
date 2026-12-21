@@ -178,6 +178,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -199,6 +200,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1082,20 +1084,21 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Model = 9,
-        Duration = 10,
-        Orientation = 11,
-        AngleThreshold = 12,
-        PlacementRadius = 13,
-        SoundLevel = 14,
-        NoDecalData = 15,
-        Decal = 16,
-        TextureSet = 17,
-        Sound1 = 18,
-        Sound2 = 19,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Model = 10,
+        Duration = 11,
+        Orientation = 12,
+        AngleThreshold = 13,
+        PlacementRadius = 14,
+        SoundLevel = 15,
+        NoDecalData = 16,
+        Decal = 17,
+        TextureSet = 18,
+        Sound1 = 19,
+        Sound2 = 20,
     }
     #endregion
 
@@ -1108,7 +1111,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 11;
 
-        public const ushort FieldCount = 20;
+        public const ushort FieldCount = 21;
 
         public static readonly Type MaskType = typeof(Impact.Mask<>);
 
@@ -1426,6 +1429,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Impact_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Impact_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Impact_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Impact_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1452,6 +1457,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Impact_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Impact_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Impact_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

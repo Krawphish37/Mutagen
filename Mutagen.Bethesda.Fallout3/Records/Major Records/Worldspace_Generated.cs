@@ -348,6 +348,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -386,6 +387,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -2280,37 +2282,38 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Name = 9,
-        EncounterZone = 10,
-        Parent = 11,
-        Climate = 12,
-        Water = 13,
-        LodWater = 14,
-        LodWaterHeight = 15,
-        LandData = 16,
-        MapImage = 17,
-        SmallMapImage = 18,
-        MapData = 19,
-        WorldMapScale = 20,
-        CellXOffset = 21,
-        CellYOffset = 22,
-        ImageSpace = 23,
-        Flags = 24,
-        ObjectBoundsMin = 25,
-        ObjectBoundsMax = 26,
-        Music = 27,
-        CanopyShadow = 28,
-        WaterNoiseTexture = 29,
-        ImpactSwapData = 30,
-        FootstepMaterials = 31,
-        OffsetData = 32,
-        TopCell = 33,
-        SubCellsTimestamp = 34,
-        SubCellsUnknownGroupData = 35,
-        SubCells = 36,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Name = 10,
+        EncounterZone = 11,
+        Parent = 12,
+        Climate = 13,
+        Water = 14,
+        LodWater = 15,
+        LodWaterHeight = 16,
+        LandData = 17,
+        MapImage = 18,
+        SmallMapImage = 19,
+        MapData = 20,
+        WorldMapScale = 21,
+        CellXOffset = 22,
+        CellYOffset = 23,
+        ImageSpace = 24,
+        Flags = 25,
+        ObjectBoundsMin = 26,
+        ObjectBoundsMax = 27,
+        Music = 28,
+        CanopyShadow = 29,
+        WaterNoiseTexture = 30,
+        ImpactSwapData = 31,
+        FootstepMaterials = 32,
+        OffsetData = 33,
+        TopCell = 34,
+        SubCellsTimestamp = 35,
+        SubCellsUnknownGroupData = 36,
+        SubCells = 37,
     }
     #endregion
 
@@ -2323,7 +2326,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 28;
 
-        public const ushort FieldCount = 37;
+        public const ushort FieldCount = 38;
 
         public static readonly Type MaskType = typeof(Worldspace.Mask<>);
 
@@ -3168,6 +3171,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Worldspace_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Worldspace_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Worldspace_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Worldspace_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -3194,6 +3199,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Worldspace_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Worldspace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Worldspace_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

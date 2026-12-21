@@ -436,6 +436,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -498,6 +499,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2648,61 +2650,62 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        Name = 9,
-        Opacity = 10,
-        Flags = 11,
-        Material = 12,
-        OpenSound = 13,
-        ConsumeSpell = 14,
-        ContactSpell = 15,
-        ImageSpace = 16,
-        DATA = 17,
-        FogDepthAmount = 18,
-        FogShallowColor = 19,
-        FogDeepColor = 20,
-        FogColorShallowRange = 21,
-        FogColorDeepRange = 22,
-        FogShallowAlpha = 23,
-        FogDeepAlpha = 24,
-        FogAlphaShallowRange = 25,
-        FogAlphaDeepRange = 26,
-        FogUnderwaterColor = 27,
-        FogUnderwaterAmount = 28,
-        FogUnderwaterNear = 29,
-        FogUnderwaterFar = 30,
-        PhysicalNormalMagnitude = 31,
-        PhysicalShallowNormalFalloff = 32,
-        PhysicalDeepNormalFalloff = 33,
-        PhysicalReflectivityAmount = 34,
-        PhysicalFresnelAmount = 35,
-        PhysicalSurfaceEffectFalloff = 36,
-        PhysicalDisplacementSimulatorForce = 37,
-        PhysicalDisplacementSimulatorVelocity = 38,
-        PhysicalDisplacementSimulatorFalloff = 39,
-        PhysicalDisplacementSimulatorDampener = 40,
-        PhysicalDisplacementSimulatorStartingSize = 41,
-        PhysicalReflectionColor = 42,
-        SpecularSunSpecularPower = 43,
-        SpecularSunSpecularMagnitude = 44,
-        SpecularSunSparklePower = 45,
-        SpecularSunSparkleMagnitude = 46,
-        SpecularInteriorSpecularRadius = 47,
-        SpecularInteriorSpecularBrightness = 48,
-        SpecularInteriorSpecularPower = 49,
-        SiltAmount = 50,
-        SiltLightColor = 51,
-        SiltDarkColor = 52,
-        ScreenSpaceReflections = 53,
-        NoiseLayerOne = 54,
-        NoiseLayerTwo = 55,
-        NoiseLayerThree = 56,
-        GNAM = 57,
-        LinearVelocity = 58,
-        AngularVelocity = 59,
-        DNAMDataTypeState = 60,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        Name = 10,
+        Opacity = 11,
+        Flags = 12,
+        Material = 13,
+        OpenSound = 14,
+        ConsumeSpell = 15,
+        ContactSpell = 16,
+        ImageSpace = 17,
+        DATA = 18,
+        FogDepthAmount = 19,
+        FogShallowColor = 20,
+        FogDeepColor = 21,
+        FogColorShallowRange = 22,
+        FogColorDeepRange = 23,
+        FogShallowAlpha = 24,
+        FogDeepAlpha = 25,
+        FogAlphaShallowRange = 26,
+        FogAlphaDeepRange = 27,
+        FogUnderwaterColor = 28,
+        FogUnderwaterAmount = 29,
+        FogUnderwaterNear = 30,
+        FogUnderwaterFar = 31,
+        PhysicalNormalMagnitude = 32,
+        PhysicalShallowNormalFalloff = 33,
+        PhysicalDeepNormalFalloff = 34,
+        PhysicalReflectivityAmount = 35,
+        PhysicalFresnelAmount = 36,
+        PhysicalSurfaceEffectFalloff = 37,
+        PhysicalDisplacementSimulatorForce = 38,
+        PhysicalDisplacementSimulatorVelocity = 39,
+        PhysicalDisplacementSimulatorFalloff = 40,
+        PhysicalDisplacementSimulatorDampener = 41,
+        PhysicalDisplacementSimulatorStartingSize = 42,
+        PhysicalReflectionColor = 43,
+        SpecularSunSpecularPower = 44,
+        SpecularSunSpecularMagnitude = 45,
+        SpecularSunSparklePower = 46,
+        SpecularSunSparkleMagnitude = 47,
+        SpecularInteriorSpecularRadius = 48,
+        SpecularInteriorSpecularBrightness = 49,
+        SpecularInteriorSpecularPower = 50,
+        SiltAmount = 51,
+        SiltLightColor = 52,
+        SiltDarkColor = 53,
+        ScreenSpaceReflections = 54,
+        NoiseLayerOne = 55,
+        NoiseLayerTwo = 56,
+        NoiseLayerThree = 57,
+        GNAM = 58,
+        LinearVelocity = 59,
+        AngularVelocity = 60,
+        DNAMDataTypeState = 61,
     }
     #endregion
 
@@ -2715,7 +2718,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 52;
 
-        public const ushort FieldCount = 61;
+        public const ushort FieldCount = 62;
 
         public static readonly Type MaskType = typeof(Water.Mask<>);
 
@@ -3320,6 +3323,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Water_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Water_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Water_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Water_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -3346,6 +3351,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Water_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Water_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Water_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

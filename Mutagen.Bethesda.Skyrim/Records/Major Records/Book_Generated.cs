@@ -327,6 +327,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -355,6 +356,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1636,27 +1638,28 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        Name = 11,
-        Model = 12,
-        Icons = 13,
-        BookText = 14,
-        Destructible = 15,
-        PickUpSound = 16,
-        PutDownSound = 17,
-        Keywords = 18,
-        Flags = 19,
-        Type = 20,
-        Unused = 21,
-        Teaches = 22,
-        Value = 23,
-        Weight = 24,
-        InventoryArt = 25,
-        Description = 26,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        Name = 12,
+        Model = 13,
+        Icons = 14,
+        BookText = 15,
+        Destructible = 16,
+        PickUpSound = 17,
+        PutDownSound = 18,
+        Keywords = 19,
+        Flags = 20,
+        Type = 21,
+        Unused = 22,
+        Teaches = 23,
+        Value = 24,
+        Weight = 25,
+        InventoryArt = 26,
+        Description = 27,
     }
     #endregion
 
@@ -1669,7 +1672,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 18;
 
-        public const ushort FieldCount = 27;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(Book.Mask<>);
 
@@ -2127,6 +2130,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Book_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Book_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Book_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Book_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -2153,6 +2158,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Book_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Book_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Book_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

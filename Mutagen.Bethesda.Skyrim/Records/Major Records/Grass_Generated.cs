@@ -192,6 +192,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -217,6 +218,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1249,24 +1251,25 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        ObjectBounds = 9,
-        Model = 10,
-        Density = 11,
-        MinSlope = 12,
-        MaxSlope = 13,
-        Unknown = 14,
-        UnitsFromWater = 15,
-        Unknown2 = 16,
-        UnitsFromWaterType = 17,
-        PositionRange = 18,
-        HeightRange = 19,
-        ColorRange = 20,
-        WavePeriod = 21,
-        Flags = 22,
-        Unknown3 = 23,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        ObjectBounds = 10,
+        Model = 11,
+        Density = 12,
+        MinSlope = 13,
+        MaxSlope = 14,
+        Unknown = 15,
+        UnitsFromWater = 16,
+        Unknown2 = 17,
+        UnitsFromWaterType = 18,
+        PositionRange = 19,
+        HeightRange = 20,
+        ColorRange = 21,
+        WavePeriod = 22,
+        Flags = 23,
+        Unknown3 = 24,
     }
     #endregion
 
@@ -1279,7 +1282,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 15;
 
-        public const ushort FieldCount = 24;
+        public const ushort FieldCount = 25;
 
         public static readonly Type MaskType = typeof(Grass.Mask<>);
 
@@ -1632,6 +1635,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Grass_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Grass_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Grass_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Grass_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1658,6 +1663,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Grass_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Grass_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Grass_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

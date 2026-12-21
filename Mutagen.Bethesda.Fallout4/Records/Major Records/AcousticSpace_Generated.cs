@@ -156,6 +156,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -172,6 +173,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -917,15 +919,16 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        ObjectBounds = 9,
-        LoopingSound = 10,
-        UseSoundFromRegion = 11,
-        EnvironmentType = 12,
-        IsInterior = 13,
-        WeatherAttenuationDb = 14,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        ObjectBounds = 10,
+        LoopingSound = 11,
+        UseSoundFromRegion = 12,
+        EnvironmentType = 13,
+        IsInterior = 14,
+        WeatherAttenuationDb = 15,
     }
     #endregion
 
@@ -938,7 +941,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 16;
 
         public static readonly Type MaskType = typeof(AcousticSpace.Mask<>);
 
@@ -1213,6 +1216,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (AcousticSpace_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AcousticSpace_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (AcousticSpace_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (AcousticSpace_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1239,6 +1244,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (AcousticSpace_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AcousticSpace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (AcousticSpace_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

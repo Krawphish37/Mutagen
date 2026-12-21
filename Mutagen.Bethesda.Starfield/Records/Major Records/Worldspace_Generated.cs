@@ -480,6 +480,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -525,6 +526,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2979,44 +2981,45 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        Components = 9,
-        LargeReferences = 10,
-        Name = 11,
-        EncounterLocation = 12,
-        Location = 13,
-        Biome = 14,
-        Parent = 15,
-        Climate = 16,
-        Water = 17,
-        NAM7 = 18,
-        LodWater = 19,
-        LodWaterHeight = 20,
-        LandDefaults = 21,
-        MapData = 22,
-        WorldMapOffset = 23,
-        DistantLodMultiplier = 24,
-        Flags = 25,
-        FNAM = 26,
-        ObjectBoundsMin = 27,
-        ObjectBoundsMax = 28,
-        Music = 29,
-        AmbienceSet = 30,
-        EnvironmentMap = 31,
-        WaterEnvironmentMap = 32,
-        GNAM = 33,
-        LandscapeTextures = 34,
-        CellWaterHeightLocations = 35,
-        WaterHeights = 36,
-        HNAM = 37,
-        OffsetData = 38,
-        CellSizeData = 39,
-        TopCell = 40,
-        SubCellsTimestamp = 41,
-        SubCellsUnknown = 42,
-        SubCells = 43,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        Components = 10,
+        LargeReferences = 11,
+        Name = 12,
+        EncounterLocation = 13,
+        Location = 14,
+        Biome = 15,
+        Parent = 16,
+        Climate = 17,
+        Water = 18,
+        NAM7 = 19,
+        LodWater = 20,
+        LodWaterHeight = 21,
+        LandDefaults = 22,
+        MapData = 23,
+        WorldMapOffset = 24,
+        DistantLodMultiplier = 25,
+        Flags = 26,
+        FNAM = 27,
+        ObjectBoundsMin = 28,
+        ObjectBoundsMax = 29,
+        Music = 30,
+        AmbienceSet = 31,
+        EnvironmentMap = 32,
+        WaterEnvironmentMap = 33,
+        GNAM = 34,
+        LandscapeTextures = 35,
+        CellWaterHeightLocations = 36,
+        WaterHeights = 37,
+        HNAM = 38,
+        OffsetData = 39,
+        CellSizeData = 40,
+        TopCell = 41,
+        SubCellsTimestamp = 42,
+        SubCellsUnknown = 43,
+        SubCells = 44,
     }
     #endregion
 
@@ -3029,7 +3032,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 35;
 
-        public const ushort FieldCount = 44;
+        public const ushort FieldCount = 45;
 
         public static readonly Type MaskType = typeof(Worldspace.Mask<>);
 
@@ -4306,6 +4309,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Worldspace_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Worldspace_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Worldspace_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Worldspace_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -4332,6 +4337,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Worldspace_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Worldspace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Worldspace_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

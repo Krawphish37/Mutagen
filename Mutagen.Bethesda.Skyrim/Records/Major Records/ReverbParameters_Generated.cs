@@ -136,6 +136,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -158,6 +159,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1058,21 +1060,22 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        DecayMilliseconds = 9,
-        HfReferenceHertz = 10,
-        RoomFilter = 11,
-        RoomHfFilter = 12,
-        Reflections = 13,
-        ReverbAmp = 14,
-        DecayHfRatio = 15,
-        ReflectDelayMS = 16,
-        ReverbDelayMS = 17,
-        DiffusionPercent = 18,
-        DensityPercent = 19,
-        Unknown = 20,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        DecayMilliseconds = 10,
+        HfReferenceHertz = 11,
+        RoomFilter = 12,
+        RoomHfFilter = 13,
+        Reflections = 14,
+        ReverbAmp = 15,
+        DecayHfRatio = 16,
+        ReflectDelayMS = 17,
+        ReverbDelayMS = 18,
+        DiffusionPercent = 19,
+        DensityPercent = 20,
+        Unknown = 21,
     }
     #endregion
 
@@ -1085,7 +1088,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 12;
 
-        public const ushort FieldCount = 21;
+        public const ushort FieldCount = 22;
 
         public static readonly Type MaskType = typeof(ReverbParameters.Mask<>);
 
@@ -1386,6 +1389,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (ReverbParameters_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ReverbParameters_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (ReverbParameters_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (ReverbParameters_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1412,6 +1417,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (ReverbParameters_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ReverbParameters_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (ReverbParameters_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

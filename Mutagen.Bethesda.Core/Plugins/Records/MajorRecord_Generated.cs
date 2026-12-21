@@ -88,6 +88,11 @@ namespace Mutagen.Bethesda.Plugins.Records
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IMajorRecordGetter.UnknownSubrecordsSource => this.UnknownSubrecordsSource;
         #endregion
+        #region UnknownSubrecordsPlace
+        public String? UnknownSubrecordsPlace { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? IMajorRecordGetter.UnknownSubrecordsPlace => this.UnknownSubrecordsPlace;
+        #endregion
 
         #region To String
 
@@ -117,6 +122,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                 this.EditorID = initialValue;
                 this.UnknownSubrecords = initialValue;
                 this.UnknownSubrecordsSource = initialValue;
+                this.UnknownSubrecordsPlace = initialValue;
             }
 
             public Mask(
@@ -125,7 +131,8 @@ namespace Mutagen.Bethesda.Plugins.Records
                 TItem VersionControl,
                 TItem EditorID,
                 TItem UnknownSubrecords,
-                TItem UnknownSubrecordsSource)
+                TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace)
             {
                 this.MajorRecordFlagsRaw = MajorRecordFlagsRaw;
                 this.FormKey = FormKey;
@@ -133,6 +140,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                 this.EditorID = EditorID;
                 this.UnknownSubrecords = UnknownSubrecords;
                 this.UnknownSubrecordsSource = UnknownSubrecordsSource;
+                this.UnknownSubrecordsPlace = UnknownSubrecordsPlace;
             }
 
             #pragma warning disable CS8618
@@ -150,6 +158,7 @@ namespace Mutagen.Bethesda.Plugins.Records
             public TItem EditorID;
             public TItem UnknownSubrecords;
             public TItem UnknownSubrecordsSource;
+            public TItem UnknownSubrecordsPlace;
             #endregion
 
             #region Equals
@@ -168,6 +177,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                 if (!object.Equals(this.EditorID, rhs.EditorID)) return false;
                 if (!object.Equals(this.UnknownSubrecords, rhs.UnknownSubrecords)) return false;
                 if (!object.Equals(this.UnknownSubrecordsSource, rhs.UnknownSubrecordsSource)) return false;
+                if (!object.Equals(this.UnknownSubrecordsPlace, rhs.UnknownSubrecordsPlace)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -179,6 +189,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                 hash.Add(this.EditorID);
                 hash.Add(this.UnknownSubrecords);
                 hash.Add(this.UnknownSubrecordsSource);
+                hash.Add(this.UnknownSubrecordsPlace);
                 return hash.ToHashCode();
             }
 
@@ -193,6 +204,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                 if (!eval(this.EditorID)) return false;
                 if (!eval(this.UnknownSubrecords)) return false;
                 if (!eval(this.UnknownSubrecordsSource)) return false;
+                if (!eval(this.UnknownSubrecordsPlace)) return false;
                 return true;
             }
             #endregion
@@ -206,6 +218,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                 if (eval(this.EditorID)) return true;
                 if (eval(this.UnknownSubrecords)) return true;
                 if (eval(this.UnknownSubrecordsSource)) return true;
+                if (eval(this.UnknownSubrecordsPlace)) return true;
                 return false;
             }
             #endregion
@@ -226,6 +239,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                 obj.EditorID = eval(this.EditorID);
                 obj.UnknownSubrecords = eval(this.UnknownSubrecords);
                 obj.UnknownSubrecordsSource = eval(this.UnknownSubrecordsSource);
+                obj.UnknownSubrecordsPlace = eval(this.UnknownSubrecordsPlace);
             }
             #endregion
 
@@ -268,6 +282,10 @@ namespace Mutagen.Bethesda.Plugins.Records
                     {
                         sb.AppendItem(UnknownSubrecordsSource, "UnknownSubrecordsSource");
                     }
+                    if (printMask?.UnknownSubrecordsPlace ?? true)
+                    {
+                        sb.AppendItem(UnknownSubrecordsPlace, "UnknownSubrecordsPlace");
+                    }
                 }
             }
             #endregion
@@ -298,6 +316,7 @@ namespace Mutagen.Bethesda.Plugins.Records
             public Exception? EditorID;
             public Exception? UnknownSubrecords;
             public Exception? UnknownSubrecordsSource;
+            public Exception? UnknownSubrecordsPlace;
             #endregion
 
             #region IErrorMask
@@ -318,6 +337,8 @@ namespace Mutagen.Bethesda.Plugins.Records
                         return UnknownSubrecords;
                     case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                         return UnknownSubrecordsSource;
+                    case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                        return UnknownSubrecordsPlace;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -345,6 +366,9 @@ namespace Mutagen.Bethesda.Plugins.Records
                         break;
                     case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                         this.UnknownSubrecordsSource = ex;
+                        break;
+                    case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                        this.UnknownSubrecordsPlace = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -374,6 +398,9 @@ namespace Mutagen.Bethesda.Plugins.Records
                     case MajorRecord_FieldIndex.UnknownSubrecordsSource:
                         this.UnknownSubrecordsSource = (Exception?)obj;
                         break;
+                    case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                        this.UnknownSubrecordsPlace = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -388,6 +415,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                 if (EditorID != null) return true;
                 if (UnknownSubrecords != null) return true;
                 if (UnknownSubrecordsSource != null) return true;
+                if (UnknownSubrecordsPlace != null) return true;
                 return false;
             }
             #endregion
@@ -431,6 +459,9 @@ namespace Mutagen.Bethesda.Plugins.Records
                 {
                     sb.AppendItem(UnknownSubrecordsSource, "UnknownSubrecordsSource");
                 }
+                {
+                    sb.AppendItem(UnknownSubrecordsPlace, "UnknownSubrecordsPlace");
+                }
             }
             #endregion
 
@@ -445,6 +476,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                 ret.EditorID = this.EditorID.Combine(rhs.EditorID);
                 ret.UnknownSubrecords = this.UnknownSubrecords.Combine(rhs.UnknownSubrecords);
                 ret.UnknownSubrecordsSource = this.UnknownSubrecordsSource.Combine(rhs.UnknownSubrecordsSource);
+                ret.UnknownSubrecordsPlace = this.UnknownSubrecordsPlace.Combine(rhs.UnknownSubrecordsPlace);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -474,6 +506,7 @@ namespace Mutagen.Bethesda.Plugins.Records
             public bool EditorID;
             public bool UnknownSubrecords;
             public bool UnknownSubrecordsSource;
+            public bool UnknownSubrecordsPlace;
             #endregion
 
             #region Ctors
@@ -489,6 +522,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                 this.EditorID = defaultOn;
                 this.UnknownSubrecords = defaultOn;
                 this.UnknownSubrecordsSource = defaultOn;
+                this.UnknownSubrecordsPlace = defaultOn;
             }
 
             #endregion
@@ -510,6 +544,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                 ret.Add((EditorID, null));
                 ret.Add((UnknownSubrecords, null));
                 ret.Add((UnknownSubrecordsSource, null));
+                ret.Add((UnknownSubrecordsPlace, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -664,6 +699,7 @@ namespace Mutagen.Bethesda.Plugins.Records
         new String? EditorID { get; set; }
         new MemorySlice<Byte>? UnknownSubrecords { get; set; }
         new String? UnknownSubrecordsSource { get; set; }
+        new String? UnknownSubrecordsPlace { get; set; }
     }
 
     public partial interface IMajorRecordInternal :
@@ -695,6 +731,7 @@ namespace Mutagen.Bethesda.Plugins.Records
         String? EditorID { get; }
         ReadOnlyMemorySlice<Byte>? UnknownSubrecords { get; }
         String? UnknownSubrecordsSource { get; }
+        String? UnknownSubrecordsPlace { get; }
 
     }
 
@@ -1121,6 +1158,7 @@ namespace Mutagen.Bethesda.Plugins.Records
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
+        UnknownSubrecordsPlace = 6,
     }
     #endregion
 
@@ -1131,9 +1169,9 @@ namespace Mutagen.Bethesda.Plugins.Records
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Bethesda.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 6;
+        public const ushort AdditionalFieldCount = 7;
 
-        public const ushort FieldCount = 6;
+        public const ushort FieldCount = 7;
 
         public static readonly Type MaskType = typeof(MajorRecord.Mask<>);
 
@@ -1204,11 +1242,13 @@ namespace Mutagen.Bethesda.Plugins.Records
             item.EditorID = default;
             item.UnknownSubrecords = default;
             item.UnknownSubrecordsSource = default;
+            item.UnknownSubrecordsPlace = default;
         }
         
         #region Mutagen
         public void RemapLinks(IMajorRecord obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            Mutagen.Bethesda.Plugins.Records.UnknownSubrecordsWriting.NoteRemap(obj, mapping);
         }
         
         public virtual IEnumerable<IMajorRecord> EnumerateMajorRecords(IMajorRecordInternal obj)
@@ -1351,6 +1391,7 @@ namespace Mutagen.Bethesda.Plugins.Records
             ret.EditorID = string.Equals(item.EditorID, rhs.EditorID);
             ret.UnknownSubrecords = MemorySliceExt.SequenceEqual(item.UnknownSubrecords, rhs.UnknownSubrecords);
             ret.UnknownSubrecordsSource = string.Equals(item.UnknownSubrecordsSource, rhs.UnknownSubrecordsSource);
+            ret.UnknownSubrecordsPlace = string.Equals(item.UnknownSubrecordsPlace, rhs.UnknownSubrecordsPlace);
         }
         
         public string Print(
@@ -1422,6 +1463,11 @@ namespace Mutagen.Bethesda.Plugins.Records
             {
                 sb.AppendItem(UnknownSubrecordsSourceItem, "UnknownSubrecordsSource");
             }
+            if ((printMask?.UnknownSubrecordsPlace ?? true)
+                && item.UnknownSubrecordsPlace is {} UnknownSubrecordsPlaceItem)
+            {
+                sb.AppendItem(UnknownSubrecordsPlaceItem, "UnknownSubrecordsPlace");
+            }
         }
         
         #region Equals and Hash
@@ -1455,6 +1501,10 @@ namespace Mutagen.Bethesda.Plugins.Records
             {
                 if (!string.Equals(lhs.UnknownSubrecordsSource, rhs.UnknownSubrecordsSource)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)MajorRecord_FieldIndex.UnknownSubrecordsPlace) ?? true))
+            {
+                if (!string.Equals(lhs.UnknownSubrecordsPlace, rhs.UnknownSubrecordsPlace)) return false;
+            }
             return true;
         }
         
@@ -1475,6 +1525,10 @@ namespace Mutagen.Bethesda.Plugins.Records
             if (item.UnknownSubrecordsSource is {} UnknownSubrecordsSourceitem)
             {
                 hash.Add(UnknownSubrecordsSourceitem);
+            }
+            if (item.UnknownSubrecordsPlace is {} UnknownSubrecordsPlaceitem)
+            {
+                hash.Add(UnknownSubrecordsPlaceitem);
             }
             return hash.ToHashCode();
         }
@@ -1654,6 +1708,10 @@ namespace Mutagen.Bethesda.Plugins.Records
             if ((copyMask?.GetShouldTranslate((int)MajorRecord_FieldIndex.UnknownSubrecordsSource) ?? true))
             {
                 item.UnknownSubrecordsSource = rhs.UnknownSubrecordsSource;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MajorRecord_FieldIndex.UnknownSubrecordsPlace) ?? true))
+            {
+                item.UnknownSubrecordsPlace = rhs.UnknownSubrecordsPlace;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1850,6 +1908,11 @@ namespace Mutagen.Bethesda.Plugins.Records
                     return (int)MajorRecord_FieldIndex.EditorID;
                 }
                 default:
+                    if (nextRecordType == RecordTypes.XXXX)
+                    {
+                        var overflowHeader = frame.ReadSubrecord();
+                        return ParseResult.OverrideLength(lastParsed, BinaryPrimitives.ReadUInt32LittleEndian(overflowHeader.Content));
+                    }
                     if (frame.MetaData.ThrowOnUnknown)
                     {
                         throw new SubrecordException(
@@ -1979,6 +2042,11 @@ namespace Mutagen.Bethesda.Plugins.Records
                     return (int)MajorRecord_FieldIndex.EditorID;
                 }
                 default:
+                    if (type == RecordTypes.XXXX)
+                    {
+                        var overflowHeader = stream.ReadSubrecord();
+                        return ParseResult.OverrideLength(lastParsed, BinaryPrimitives.ReadUInt32LittleEndian(overflowHeader.Content));
+                    }
                     if (_package.MetaData.ThrowOnUnknown)
                     {
                         throw new SubrecordException(
@@ -1989,7 +2057,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                             edid: EditorID,
                             message: "Unexpected subrecord");
                     }
-                    KeepUnknownSubrecord(stream, lastParsed.LengthOverride);
+                    KeepUnknownSubrecord(stream, offset, lastParsed.LengthOverride);
                     return default(int?);
             }
         }

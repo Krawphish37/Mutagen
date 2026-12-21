@@ -116,6 +116,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem Icon,
                 TItem Description,
@@ -127,6 +128,7 @@ namespace Mutagen.Bethesda.Oblivion
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Icon = Icon;
@@ -813,10 +815,11 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        OblivionMajorRecordFlags = 6,
-        Icon = 7,
-        Description = 8,
-        Locations = 9,
+        UnknownSubrecordsPlace = 6,
+        OblivionMajorRecordFlags = 7,
+        Icon = 8,
+        Description = 9,
+        Locations = 10,
     }
     #endregion
 
@@ -829,7 +832,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 10;
+        public const ushort FieldCount = 11;
 
         public static readonly Type MaskType = typeof(LoadScreen.Mask<>);
 
@@ -1094,6 +1097,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (LoadScreen_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (LoadScreen_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (LoadScreen_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (LoadScreen_FieldIndex)((int)index);
                 default:
@@ -1116,6 +1121,8 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (LoadScreen_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (LoadScreen_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (LoadScreen_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

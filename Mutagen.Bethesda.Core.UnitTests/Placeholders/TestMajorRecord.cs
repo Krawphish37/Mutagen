@@ -61,6 +61,7 @@ public class TestMajorRecord : ITestMajorRecord
     public uint VersionControl { get; set; }
     public Noggog.MemorySlice<byte>? UnknownSubrecords { get; set; }
     public string? UnknownSubrecordsSource { get; set; }
+    public string? UnknownSubrecordsPlace { get; set; }
     Noggog.ReadOnlyMemorySlice<byte>? Mutagen.Bethesda.Plugins.Records.IMajorRecordGetter.UnknownSubrecords => UnknownSubrecords;
     public string? EditorID { get; set; }
 

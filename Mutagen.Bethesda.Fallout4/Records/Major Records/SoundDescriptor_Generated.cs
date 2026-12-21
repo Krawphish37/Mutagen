@@ -215,6 +215,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -235,6 +236,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1361,19 +1363,20 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        Notes = 9,
-        Data = 10,
-        Category = 11,
-        AlternateSoundFor = 12,
-        SoundFiles = 13,
-        OutputModel = 14,
-        Conditions = 15,
-        LoopAndRumble = 16,
-        Descriptors = 17,
-        RatesOfFire = 18,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        Notes = 10,
+        Data = 11,
+        Category = 12,
+        AlternateSoundFor = 13,
+        SoundFiles = 14,
+        OutputModel = 15,
+        Conditions = 16,
+        LoopAndRumble = 17,
+        Descriptors = 18,
+        RatesOfFire = 19,
     }
     #endregion
 
@@ -1386,7 +1389,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 10;
 
-        public const ushort FieldCount = 19;
+        public const ushort FieldCount = 20;
 
         public static readonly Type MaskType = typeof(SoundDescriptor.Mask<>);
 
@@ -1795,6 +1798,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (SoundDescriptor_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (SoundDescriptor_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (SoundDescriptor_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (SoundDescriptor_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1821,6 +1826,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (SoundDescriptor_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (SoundDescriptor_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (SoundDescriptor_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

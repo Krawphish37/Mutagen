@@ -183,6 +183,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem Script,
                 TItem Name,
@@ -198,6 +199,7 @@ namespace Mutagen.Bethesda.Oblivion
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Script = Script;
@@ -1151,14 +1153,15 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        OblivionMajorRecordFlags = 6,
-        Script = 7,
-        Name = 8,
-        Icon = 9,
-        Data = 10,
-        Conditions = 11,
-        Stages = 12,
-        Targets = 13,
+        UnknownSubrecordsPlace = 6,
+        OblivionMajorRecordFlags = 7,
+        Script = 8,
+        Name = 9,
+        Icon = 10,
+        Data = 11,
+        Conditions = 12,
+        Stages = 13,
+        Targets = 14,
     }
     #endregion
 
@@ -1171,7 +1174,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 7;
 
-        public const ushort FieldCount = 14;
+        public const ushort FieldCount = 15;
 
         public static readonly Type MaskType = typeof(Quest.Mask<>);
 
@@ -1503,6 +1506,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (Quest_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Quest_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Quest_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (Quest_FieldIndex)((int)index);
                 default:
@@ -1525,6 +1530,8 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Quest_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Quest_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Quest_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

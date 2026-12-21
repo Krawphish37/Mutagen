@@ -452,6 +452,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -490,6 +491,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2347,37 +2349,38 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        ObjectPaletteDefaults = 12,
-        Transforms = 13,
-        SnapTemplate = 14,
-        SnapBehavior = 15,
-        DefaultLayer = 16,
-        XALG = 17,
-        Components = 18,
-        Name = 19,
-        Model = 20,
-        Destructible = 21,
-        Keywords = 22,
-        Properties = 23,
-        ForcedLocations = 24,
-        NativeTerminal = 25,
-        MarkerColor = 26,
-        WaterMaterial = 27,
-        LoopingSound = 28,
-        ActivateSound = 29,
-        ActivateTextOverride = 30,
-        Water = 31,
-        Flags = 32,
-        ActivationAngle = 33,
-        InvertFacing = 34,
-        Conditions = 35,
-        NavmeshGeometry = 36,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        ObjectPaletteDefaults = 13,
+        Transforms = 14,
+        SnapTemplate = 15,
+        SnapBehavior = 16,
+        DefaultLayer = 17,
+        XALG = 18,
+        Components = 19,
+        Name = 20,
+        Model = 21,
+        Destructible = 22,
+        Keywords = 23,
+        Properties = 24,
+        ForcedLocations = 25,
+        NativeTerminal = 26,
+        MarkerColor = 27,
+        WaterMaterial = 28,
+        LoopingSound = 29,
+        ActivateSound = 30,
+        ActivateTextOverride = 31,
+        Water = 32,
+        Flags = 33,
+        ActivationAngle = 34,
+        InvertFacing = 35,
+        Conditions = 36,
+        NavmeshGeometry = 37,
     }
     #endregion
 
@@ -2390,7 +2393,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 28;
 
-        public const ushort FieldCount = 37;
+        public const ushort FieldCount = 38;
 
         public static readonly Type MaskType = typeof(Activator.Mask<>);
 
@@ -3002,6 +3005,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Activator_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Activator_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Activator_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Activator_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3028,6 +3033,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Activator_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Activator_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Activator_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

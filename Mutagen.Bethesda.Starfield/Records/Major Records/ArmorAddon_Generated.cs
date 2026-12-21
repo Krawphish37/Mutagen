@@ -284,6 +284,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -319,6 +320,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1894,34 +1896,35 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Components = 10,
-        FirstPersonFlags = 11,
-        Race = 12,
-        WeaponAdjust = 13,
-        MalePriority = 14,
-        FemalePriority = 15,
-        Unknown = 16,
-        DetectionSoundValue = 17,
-        HealthBarOffset = 18,
-        WorldModel = 19,
-        FirstPersonModel = 20,
-        AltSkeleton = 21,
-        ExtraLightLayers = 22,
-        SkinTexture = 23,
-        Morphs = 24,
-        AdditionalRaces = 25,
-        FootstepSound = 26,
-        ArtObject = 27,
-        BodyPartData = 28,
-        ActorValueModulationGroupType = 29,
-        ActorValueModulationEntryType = 30,
-        ActorValueModulationSubType = 31,
-        ActorValueModulationEntryValue = 32,
-        BoneDataModifiers = 33,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Components = 11,
+        FirstPersonFlags = 12,
+        Race = 13,
+        WeaponAdjust = 14,
+        MalePriority = 15,
+        FemalePriority = 16,
+        Unknown = 17,
+        DetectionSoundValue = 18,
+        HealthBarOffset = 19,
+        WorldModel = 20,
+        FirstPersonModel = 21,
+        AltSkeleton = 22,
+        ExtraLightLayers = 23,
+        SkinTexture = 24,
+        Morphs = 25,
+        AdditionalRaces = 26,
+        FootstepSound = 27,
+        ArtObject = 28,
+        BodyPartData = 29,
+        ActorValueModulationGroupType = 30,
+        ActorValueModulationEntryType = 31,
+        ActorValueModulationSubType = 32,
+        ActorValueModulationEntryValue = 33,
+        BoneDataModifiers = 34,
     }
     #endregion
 
@@ -1934,7 +1937,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 25;
 
-        public const ushort FieldCount = 34;
+        public const ushort FieldCount = 35;
 
         public static readonly Type MaskType = typeof(ArmorAddon.Mask<>);
 
@@ -2567,6 +2570,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (ArmorAddon_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ArmorAddon_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (ArmorAddon_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (ArmorAddon_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2593,6 +2598,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (ArmorAddon_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ArmorAddon_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (ArmorAddon_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

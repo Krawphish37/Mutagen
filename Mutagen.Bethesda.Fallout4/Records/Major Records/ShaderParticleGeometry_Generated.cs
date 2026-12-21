@@ -194,6 +194,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -229,6 +230,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1525,34 +1527,35 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        GravityVelocity = 9,
-        Unknown1 = 10,
-        RotationVelocity = 11,
-        Unknown2 = 12,
-        ParticleSizeX = 13,
-        Unknown3 = 14,
-        ParticleSizeY = 15,
-        Unknown4 = 16,
-        CenterOffsetMin = 17,
-        Unknown5 = 18,
-        CenterOffsetMax = 19,
-        Unknown6 = 20,
-        InitialRotation = 21,
-        Unknown7 = 22,
-        NumSubtexturesX = 23,
-        Unknown8 = 24,
-        NumSubtexturesY = 25,
-        Unknown9 = 26,
-        Type = 27,
-        Unknown10 = 28,
-        BoxSize = 29,
-        Unknown11 = 30,
-        ParticleDensity = 31,
-        Unknown12 = 32,
-        ParticleTexture = 33,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        GravityVelocity = 10,
+        Unknown1 = 11,
+        RotationVelocity = 12,
+        Unknown2 = 13,
+        ParticleSizeX = 14,
+        Unknown3 = 15,
+        ParticleSizeY = 16,
+        Unknown4 = 17,
+        CenterOffsetMin = 18,
+        Unknown5 = 19,
+        CenterOffsetMax = 20,
+        Unknown6 = 21,
+        InitialRotation = 22,
+        Unknown7 = 23,
+        NumSubtexturesX = 24,
+        Unknown8 = 25,
+        NumSubtexturesY = 26,
+        Unknown9 = 27,
+        Type = 28,
+        Unknown10 = 29,
+        BoxSize = 30,
+        Unknown11 = 31,
+        ParticleDensity = 32,
+        Unknown12 = 33,
+        ParticleTexture = 34,
     }
     #endregion
 
@@ -1565,7 +1568,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 25;
 
-        public const ushort FieldCount = 34;
+        public const ushort FieldCount = 35;
 
         public static readonly Type MaskType = typeof(ShaderParticleGeometry.Mask<>);
 
@@ -1972,6 +1975,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1998,6 +2003,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ShaderParticleGeometry_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

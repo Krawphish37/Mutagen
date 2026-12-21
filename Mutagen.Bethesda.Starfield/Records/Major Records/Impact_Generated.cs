@@ -259,6 +259,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -288,6 +289,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1642,28 +1644,29 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        Components = 9,
-        Model = 10,
-        Duration = 11,
-        Orientation = 12,
-        AngleThreshold = 13,
-        PlacementRadius = 14,
-        SoundLevel = 15,
-        NoDecalData = 16,
-        Result = 17,
-        Unknown = 18,
-        ProjectedDecals = 19,
-        ScatterProjectedDecals = 20,
-        Decal = 21,
-        ImpactSoundDefault = 22,
-        ImpactSoundPlayerFirstShooter = 23,
-        ImpactSoundPlayerThirdTarget = 24,
-        NAM3 = 25,
-        FootstepParticleMaxDist = 26,
-        DecalLifetime = 27,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        Components = 10,
+        Model = 11,
+        Duration = 12,
+        Orientation = 13,
+        AngleThreshold = 14,
+        PlacementRadius = 15,
+        SoundLevel = 16,
+        NoDecalData = 17,
+        Result = 18,
+        Unknown = 19,
+        ProjectedDecals = 20,
+        ScatterProjectedDecals = 21,
+        Decal = 22,
+        ImpactSoundDefault = 23,
+        ImpactSoundPlayerFirstShooter = 24,
+        ImpactSoundPlayerThirdTarget = 25,
+        NAM3 = 26,
+        FootstepParticleMaxDist = 27,
+        DecalLifetime = 28,
     }
     #endregion
 
@@ -1676,7 +1679,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 19;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 29;
 
         public static readonly Type MaskType = typeof(Impact.Mask<>);
 
@@ -2145,6 +2148,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Impact_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Impact_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Impact_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Impact_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2171,6 +2176,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Impact_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Impact_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Impact_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

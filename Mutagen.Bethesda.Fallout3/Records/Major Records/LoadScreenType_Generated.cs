@@ -168,6 +168,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -196,6 +197,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1265,27 +1267,28 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Type = 9,
-        X = 10,
-        Y = 11,
-        Width = 12,
-        Height = 13,
-        Orientation = 14,
-        Font = 15,
-        FontColorR = 16,
-        FontColorG = 17,
-        FontColorB = 18,
-        Alignment = 19,
-        Unknown1 = 20,
-        Font2 = 21,
-        Font2ColorR = 22,
-        Font2ColorG = 23,
-        Font2ColorB = 24,
-        Unknown2 = 25,
-        Stats = 26,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Type = 10,
+        X = 11,
+        Y = 12,
+        Width = 13,
+        Height = 14,
+        Orientation = 15,
+        Font = 16,
+        FontColorR = 17,
+        FontColorG = 18,
+        FontColorB = 19,
+        Alignment = 20,
+        Unknown1 = 21,
+        Font2 = 22,
+        Font2ColorR = 23,
+        Font2ColorG = 24,
+        Font2ColorB = 25,
+        Unknown2 = 26,
+        Stats = 27,
     }
     #endregion
 
@@ -1298,7 +1301,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 18;
 
-        public const ushort FieldCount = 27;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(LoadScreenType.Mask<>);
 
@@ -1635,6 +1638,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (LoadScreenType_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (LoadScreenType_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (LoadScreenType_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (LoadScreenType_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1661,6 +1666,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (LoadScreenType_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (LoadScreenType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (LoadScreenType_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

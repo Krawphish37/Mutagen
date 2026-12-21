@@ -290,6 +290,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -319,6 +320,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1527,28 +1529,29 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        ImageSpaceSunrise = 9,
-        ImageSpaceDay = 10,
-        ImageSpaceSunset = 11,
-        ImageSpaceNight = 12,
-        ImageSpaceHighNoon = 13,
-        ImageSpaceMidnight = 14,
-        CloudTextureLayer0 = 15,
-        CloudTextureLayer1 = 16,
-        CloudTextureLayer2 = 17,
-        CloudTextureLayer3 = 18,
-        Model = 19,
-        LNAM = 20,
-        CloudSpeeds = 21,
-        CloudLayerColors = 22,
-        Colors = 23,
-        FogDistance = 24,
-        INAM = 25,
-        Data = 26,
-        Sounds = 27,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        ImageSpaceSunrise = 10,
+        ImageSpaceDay = 11,
+        ImageSpaceSunset = 12,
+        ImageSpaceNight = 13,
+        ImageSpaceHighNoon = 14,
+        ImageSpaceMidnight = 15,
+        CloudTextureLayer0 = 16,
+        CloudTextureLayer1 = 17,
+        CloudTextureLayer2 = 18,
+        CloudTextureLayer3 = 19,
+        Model = 20,
+        LNAM = 21,
+        CloudSpeeds = 22,
+        CloudLayerColors = 23,
+        Colors = 24,
+        FogDistance = 25,
+        INAM = 26,
+        Data = 27,
+        Sounds = 28,
     }
     #endregion
 
@@ -1561,7 +1564,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 19;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 29;
 
         public static readonly Type MaskType = typeof(Weather.Mask<>);
 
@@ -1982,6 +1985,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Weather_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Weather_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Weather_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Weather_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2008,6 +2013,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Weather_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Weather_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Weather_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

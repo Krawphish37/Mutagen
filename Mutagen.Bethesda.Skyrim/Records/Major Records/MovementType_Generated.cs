@@ -178,6 +178,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -202,6 +203,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1184,23 +1186,24 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        Name = 9,
-        LeftWalk = 10,
-        LeftRun = 11,
-        RightWalk = 12,
-        RightRun = 13,
-        ForwardWalk = 14,
-        ForwardRun = 15,
-        BackWalk = 16,
-        BackRun = 17,
-        RotateInPlaceWalk = 18,
-        RotateInPlaceRun = 19,
-        RotateWhileMovingRun = 20,
-        AnimationChangeThresholds = 21,
-        SPEDDataTypeState = 22,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        Name = 10,
+        LeftWalk = 11,
+        LeftRun = 12,
+        RightWalk = 13,
+        RightRun = 14,
+        ForwardWalk = 15,
+        ForwardRun = 16,
+        BackWalk = 17,
+        BackRun = 18,
+        RotateInPlaceWalk = 19,
+        RotateInPlaceRun = 20,
+        RotateWhileMovingRun = 21,
+        AnimationChangeThresholds = 22,
+        SPEDDataTypeState = 23,
     }
     #endregion
 
@@ -1213,7 +1216,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 14;
 
-        public const ushort FieldCount = 23;
+        public const ushort FieldCount = 24;
 
         public static readonly Type MaskType = typeof(MovementType.Mask<>);
 
@@ -1534,6 +1537,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (MovementType_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MovementType_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (MovementType_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (MovementType_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1560,6 +1565,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (MovementType_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MovementType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (MovementType_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -378,6 +378,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -420,6 +421,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2125,41 +2127,42 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        ObjectBounds = 9,
-        DirtinessScale = 10,
-        ObjectPaletteDefaults = 11,
-        XALG = 12,
-        DefaultLayer = 13,
-        Components = 14,
-        Name = 15,
-        Model = 16,
-        ObjectEffect = 17,
-        ImageSpaceModifier = 18,
-        Light = 19,
-        Sound1 = 20,
-        Sound2 = 21,
-        ImpactDataSet = 22,
-        PlacedObject = 23,
-        SpawnProjectile = 24,
-        Condition = 25,
-        Force = 26,
-        Damage = 27,
-        InnerRadius = 28,
-        OuterRadius = 29,
-        ISRadius = 30,
-        VerticalOffsetMult = 31,
-        Flags = 32,
-        SoundLevel = 33,
-        PlacedObjectAutofadeDelay = 34,
-        Stagger = 35,
-        SpawnPoint = 36,
-        SpawnSpreadDegrees = 37,
-        Count = 38,
-        Duration = 39,
-        DamageType = 40,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        ObjectBounds = 10,
+        DirtinessScale = 11,
+        ObjectPaletteDefaults = 12,
+        XALG = 13,
+        DefaultLayer = 14,
+        Components = 15,
+        Name = 16,
+        Model = 17,
+        ObjectEffect = 18,
+        ImageSpaceModifier = 19,
+        Light = 20,
+        Sound1 = 21,
+        Sound2 = 22,
+        ImpactDataSet = 23,
+        PlacedObject = 24,
+        SpawnProjectile = 25,
+        Condition = 26,
+        Force = 27,
+        Damage = 28,
+        InnerRadius = 29,
+        OuterRadius = 30,
+        ISRadius = 31,
+        VerticalOffsetMult = 32,
+        Flags = 33,
+        SoundLevel = 34,
+        PlacedObjectAutofadeDelay = 35,
+        Stagger = 36,
+        SpawnPoint = 37,
+        SpawnSpreadDegrees = 38,
+        Count = 39,
+        Duration = 40,
+        DamageType = 41,
     }
     #endregion
 
@@ -2172,7 +2175,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 32;
 
-        public const ushort FieldCount = 41;
+        public const ushort FieldCount = 42;
 
         public static readonly Type MaskType = typeof(Explosion.Mask<>);
 
@@ -2695,6 +2698,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Explosion_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Explosion_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Explosion_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Explosion_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2721,6 +2726,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Explosion_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Explosion_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Explosion_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

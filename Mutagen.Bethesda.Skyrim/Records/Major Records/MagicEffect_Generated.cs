@@ -489,6 +489,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -543,6 +544,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -2727,53 +2729,54 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Name = 10,
-        MenuDisplayObject = 11,
-        Keywords = 12,
-        Flags = 13,
-        BaseCost = 14,
-        MagicSkill = 15,
-        ResistValue = 16,
-        Unknown1 = 17,
-        CastingLight = 18,
-        TaperWeight = 19,
-        HitShader = 20,
-        EnchantShader = 21,
-        MinimumSkillLevel = 22,
-        SpellmakingArea = 23,
-        SpellmakingCastingTime = 24,
-        TaperCurve = 25,
-        TaperDuration = 26,
-        SecondActorValueWeight = 27,
-        Archetype = 28,
-        Projectile = 29,
-        Explosion = 30,
-        CastType = 31,
-        TargetType = 32,
-        SecondActorValue = 33,
-        CastingArt = 34,
-        HitEffectArt = 35,
-        ImpactData = 36,
-        SkillUsageMultiplier = 37,
-        DualCastArt = 38,
-        DualCastScale = 39,
-        EnchantArt = 40,
-        HitVisuals = 41,
-        EnchantVisuals = 42,
-        EquipAbility = 43,
-        ImageSpaceModifier = 44,
-        PerkToApply = 45,
-        CastingSoundLevel = 46,
-        ScriptEffectAIScore = 47,
-        ScriptEffectAIDelayTime = 48,
-        CounterEffects = 49,
-        Sounds = 50,
-        Description = 51,
-        Conditions = 52,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Name = 11,
+        MenuDisplayObject = 12,
+        Keywords = 13,
+        Flags = 14,
+        BaseCost = 15,
+        MagicSkill = 16,
+        ResistValue = 17,
+        Unknown1 = 18,
+        CastingLight = 19,
+        TaperWeight = 20,
+        HitShader = 21,
+        EnchantShader = 22,
+        MinimumSkillLevel = 23,
+        SpellmakingArea = 24,
+        SpellmakingCastingTime = 25,
+        TaperCurve = 26,
+        TaperDuration = 27,
+        SecondActorValueWeight = 28,
+        Archetype = 29,
+        Projectile = 30,
+        Explosion = 31,
+        CastType = 32,
+        TargetType = 33,
+        SecondActorValue = 34,
+        CastingArt = 35,
+        HitEffectArt = 36,
+        ImpactData = 37,
+        SkillUsageMultiplier = 38,
+        DualCastArt = 39,
+        DualCastScale = 40,
+        EnchantArt = 41,
+        HitVisuals = 42,
+        EnchantVisuals = 43,
+        EquipAbility = 44,
+        ImageSpaceModifier = 45,
+        PerkToApply = 46,
+        CastingSoundLevel = 47,
+        ScriptEffectAIScore = 48,
+        ScriptEffectAIDelayTime = 49,
+        CounterEffects = 50,
+        Sounds = 51,
+        Description = 52,
+        Conditions = 53,
     }
     #endregion
 
@@ -2786,7 +2789,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 44;
 
-        public const ushort FieldCount = 53;
+        public const ushort FieldCount = 54;
 
         public static readonly Type MaskType = typeof(MagicEffect.Mask<>);
 
@@ -3400,6 +3403,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (MagicEffect_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MagicEffect_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (MagicEffect_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (MagicEffect_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -3426,6 +3431,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (MagicEffect_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MagicEffect_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (MagicEffect_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

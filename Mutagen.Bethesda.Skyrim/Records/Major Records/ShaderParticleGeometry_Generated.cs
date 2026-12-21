@@ -170,6 +170,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -194,6 +195,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1165,23 +1167,24 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        GravityVelocity = 9,
-        RotationVelocity = 10,
-        ParticleSizeX = 11,
-        ParticleSizeY = 12,
-        CenterOffsetMin = 13,
-        CenterOffsetMax = 14,
-        InitialRotationRange = 15,
-        NumSubtexturesX = 16,
-        NumSubtexturesY = 17,
-        Type = 18,
-        BoxSize = 19,
-        ParticleDensity = 20,
-        ParticleTexture = 21,
-        DATADataTypeState = 22,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        GravityVelocity = 10,
+        RotationVelocity = 11,
+        ParticleSizeX = 12,
+        ParticleSizeY = 13,
+        CenterOffsetMin = 14,
+        CenterOffsetMax = 15,
+        InitialRotationRange = 16,
+        NumSubtexturesX = 17,
+        NumSubtexturesY = 18,
+        Type = 19,
+        BoxSize = 20,
+        ParticleDensity = 21,
+        ParticleTexture = 22,
+        DATADataTypeState = 23,
     }
     #endregion
 
@@ -1194,7 +1197,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 14;
 
-        public const ushort FieldCount = 23;
+        public const ushort FieldCount = 24;
 
         public static readonly Type MaskType = typeof(ShaderParticleGeometry.Mask<>);
 
@@ -1535,6 +1538,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1561,6 +1566,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ShaderParticleGeometry_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

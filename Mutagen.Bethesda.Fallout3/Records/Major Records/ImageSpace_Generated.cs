@@ -285,6 +285,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -334,6 +335,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -2039,48 +2041,49 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        HdrEyeAdaptSpeed = 9,
-        HdrBlurRadius = 10,
-        HdrBlurPasses = 11,
-        HdrEmissiveMult = 12,
-        HdrTargetLum = 13,
-        HdrUpperLumClamp = 14,
-        HdrBrightScale = 15,
-        HdrBrightClamp = 16,
-        HdrLumRampNoTex = 17,
-        HdrLumRampMin = 18,
-        HdrLumRampMax = 19,
-        HdrSunlightDimmer = 20,
-        HdrGrassDimmer = 21,
-        HdrTreeDimmer = 22,
-        HdrSkinDimmer = 23,
-        BloomBlurRadius = 24,
-        BloomAlphaMultInterior = 25,
-        BloomAlphaMultExterior = 26,
-        GetHitBlurRadius = 27,
-        GetHitBlurDampingConstant = 28,
-        GetHitDampingConstant = 29,
-        NightEyeTintRed = 30,
-        NightEyeTintGreen = 31,
-        NightEyeTintBlue = 32,
-        NightEyeBrightness = 33,
-        CinematicSaturation = 34,
-        CinematicContrastAvgLumValue = 35,
-        CinematicContrastValue = 36,
-        CinematicBrightnessValue = 37,
-        CinematicTintRed = 38,
-        CinematicTintGreen = 39,
-        CinematicTintBlue = 40,
-        CinematicTintValue = 41,
-        Unknown = 42,
-        Unused1 = 43,
-        Unused2 = 44,
-        Unused3 = 45,
-        Flags = 46,
-        DNAMDataTypeState = 47,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        HdrEyeAdaptSpeed = 10,
+        HdrBlurRadius = 11,
+        HdrBlurPasses = 12,
+        HdrEmissiveMult = 13,
+        HdrTargetLum = 14,
+        HdrUpperLumClamp = 15,
+        HdrBrightScale = 16,
+        HdrBrightClamp = 17,
+        HdrLumRampNoTex = 18,
+        HdrLumRampMin = 19,
+        HdrLumRampMax = 20,
+        HdrSunlightDimmer = 21,
+        HdrGrassDimmer = 22,
+        HdrTreeDimmer = 23,
+        HdrSkinDimmer = 24,
+        BloomBlurRadius = 25,
+        BloomAlphaMultInterior = 26,
+        BloomAlphaMultExterior = 27,
+        GetHitBlurRadius = 28,
+        GetHitBlurDampingConstant = 29,
+        GetHitDampingConstant = 30,
+        NightEyeTintRed = 31,
+        NightEyeTintGreen = 32,
+        NightEyeTintBlue = 33,
+        NightEyeBrightness = 34,
+        CinematicSaturation = 35,
+        CinematicContrastAvgLumValue = 36,
+        CinematicContrastValue = 37,
+        CinematicBrightnessValue = 38,
+        CinematicTintRed = 39,
+        CinematicTintGreen = 40,
+        CinematicTintBlue = 41,
+        CinematicTintValue = 42,
+        Unknown = 43,
+        Unused1 = 44,
+        Unused2 = 45,
+        Unused3 = 46,
+        Flags = 47,
+        DNAMDataTypeState = 48,
     }
     #endregion
 
@@ -2093,7 +2096,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 39;
 
-        public const ushort FieldCount = 48;
+        public const ushort FieldCount = 49;
 
         public static readonly Type MaskType = typeof(ImageSpace.Mask<>);
 
@@ -2556,6 +2559,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (ImageSpace_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ImageSpace_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (ImageSpace_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (ImageSpace_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2582,6 +2587,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (ImageSpace_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ImageSpace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (ImageSpace_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

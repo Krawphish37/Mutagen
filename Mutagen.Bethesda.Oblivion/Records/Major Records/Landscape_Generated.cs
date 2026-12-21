@@ -167,6 +167,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem DATA,
                 TItem VertexNormals,
@@ -181,6 +182,7 @@ namespace Mutagen.Bethesda.Oblivion
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.DATA = DATA;
@@ -1026,13 +1028,14 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        OblivionMajorRecordFlags = 6,
-        DATA = 7,
-        VertexNormals = 8,
-        VertexHeightMap = 9,
-        VertexColors = 10,
-        Layers = 11,
-        Textures = 12,
+        UnknownSubrecordsPlace = 6,
+        OblivionMajorRecordFlags = 7,
+        DATA = 8,
+        VertexNormals = 9,
+        VertexHeightMap = 10,
+        VertexColors = 11,
+        Layers = 12,
+        Textures = 13,
     }
     #endregion
 
@@ -1045,7 +1048,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 13;
+        public const ushort FieldCount = 14;
 
         public static readonly Type MaskType = typeof(Landscape.Mask<>);
 
@@ -1349,6 +1352,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (Landscape_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Landscape_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Landscape_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (Landscape_FieldIndex)((int)index);
                 default:
@@ -1371,6 +1376,8 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Landscape_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Landscape_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Landscape_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

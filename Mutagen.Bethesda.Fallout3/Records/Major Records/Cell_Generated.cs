@@ -406,6 +406,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -449,6 +450,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -2624,42 +2626,43 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Name = 9,
-        Flags = 10,
-        Grid = 11,
-        Lighting = 12,
-        FootstepMaterials = 13,
-        LightTemplate = 14,
-        LightInheritFlags = 15,
-        WaterHeight = 16,
-        WaterNoiseTexture = 17,
-        Regions = 18,
-        ImageSpace = 19,
-        XCET = 20,
-        EncounterZone = 21,
-        Climate = 22,
-        Water = 23,
-        Owner = 24,
-        FactionRank = 25,
-        AcousticSpace = 26,
-        XCMT = 27,
-        MusicType = 28,
-        Landscape = 29,
-        NavigationMeshes = 30,
-        Timestamp = 31,
-        UnknownGroupData = 32,
-        PersistentTimestamp = 33,
-        PersistentUnknownGroupData = 34,
-        Persistent = 35,
-        TemporaryTimestamp = 36,
-        TemporaryUnknownGroupData = 37,
-        Temporary = 38,
-        VisibleWhenDistantTimestamp = 39,
-        VisibleWhenDistantUnknownGroupData = 40,
-        VisibleWhenDistant = 41,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Name = 10,
+        Flags = 11,
+        Grid = 12,
+        Lighting = 13,
+        FootstepMaterials = 14,
+        LightTemplate = 15,
+        LightInheritFlags = 16,
+        WaterHeight = 17,
+        WaterNoiseTexture = 18,
+        Regions = 19,
+        ImageSpace = 20,
+        XCET = 21,
+        EncounterZone = 22,
+        Climate = 23,
+        Water = 24,
+        Owner = 25,
+        FactionRank = 26,
+        AcousticSpace = 27,
+        XCMT = 28,
+        MusicType = 29,
+        Landscape = 30,
+        NavigationMeshes = 31,
+        Timestamp = 32,
+        UnknownGroupData = 33,
+        PersistentTimestamp = 34,
+        PersistentUnknownGroupData = 35,
+        Persistent = 36,
+        TemporaryTimestamp = 37,
+        TemporaryUnknownGroupData = 38,
+        Temporary = 39,
+        VisibleWhenDistantTimestamp = 40,
+        VisibleWhenDistantUnknownGroupData = 41,
+        VisibleWhenDistant = 42,
     }
     #endregion
 
@@ -2672,7 +2675,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 33;
 
-        public const ushort FieldCount = 42;
+        public const ushort FieldCount = 43;
 
         public static readonly Type MaskType = typeof(Cell.Mask<>);
 
@@ -3458,6 +3461,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Cell_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Cell_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Cell_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Cell_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -3484,6 +3489,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Cell_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Cell_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Cell_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

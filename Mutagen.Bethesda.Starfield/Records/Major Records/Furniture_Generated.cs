@@ -502,6 +502,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -545,6 +546,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2733,42 +2735,43 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        ObjectPaletteDefaults = 12,
-        Transforms = 13,
-        SnapTemplate = 14,
-        SnapBehavior = 15,
-        XALG = 16,
-        Components = 17,
-        Name = 18,
-        Model = 19,
-        Destructible = 20,
-        Keywords = 21,
-        Properties = 22,
-        ForcedLocations = 23,
-        NativeTerminal = 24,
-        MarkerColor = 25,
-        LoopingSound = 26,
-        Water = 27,
-        ActivateTextOverride = 28,
-        Flags = 29,
-        ActivationAngleForPlayer = 30,
-        ActivationAngleInvertFacing = 31,
-        ContainerItems = 32,
-        MarkerFlags = 33,
-        ActivationAngleForSittingActor = 34,
-        BenchType = 35,
-        AssociatedForm = 36,
-        FurnitureTemplate = 37,
-        MarkerEntryPoints = 38,
-        MarkerModel = 39,
-        MarkerParameters = 40,
-        MarkerFiles = 41,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        ObjectPaletteDefaults = 13,
+        Transforms = 14,
+        SnapTemplate = 15,
+        SnapBehavior = 16,
+        XALG = 17,
+        Components = 18,
+        Name = 19,
+        Model = 20,
+        Destructible = 21,
+        Keywords = 22,
+        Properties = 23,
+        ForcedLocations = 24,
+        NativeTerminal = 25,
+        MarkerColor = 26,
+        LoopingSound = 27,
+        Water = 28,
+        ActivateTextOverride = 29,
+        Flags = 30,
+        ActivationAngleForPlayer = 31,
+        ActivationAngleInvertFacing = 32,
+        ContainerItems = 33,
+        MarkerFlags = 34,
+        ActivationAngleForSittingActor = 35,
+        BenchType = 36,
+        AssociatedForm = 37,
+        FurnitureTemplate = 38,
+        MarkerEntryPoints = 39,
+        MarkerModel = 40,
+        MarkerParameters = 41,
+        MarkerFiles = 42,
     }
     #endregion
 
@@ -2781,7 +2784,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 33;
 
-        public const ushort FieldCount = 42;
+        public const ushort FieldCount = 43;
 
         public static readonly Type MaskType = typeof(Furniture.Mask<>);
 
@@ -3464,6 +3467,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Furniture_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Furniture_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Furniture_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Furniture_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3490,6 +3495,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Furniture_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Furniture_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Furniture_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -101,6 +101,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -133,6 +134,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags,
@@ -734,31 +736,32 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Components = 10,
-        Emittance = 11,
-        RagdollData = 12,
-        ReferenceGroup = 13,
-        SourcePackIn = 14,
-        IgnoredBySandbox = 15,
-        OwnerFactionRank = 16,
-        LinkedReferences = 17,
-        IsLinkedRefTransient = 18,
-        Ownership = 19,
-        EncounterLocation = 20,
-        Layer = 21,
-        HeadTrackingWeight = 22,
-        LocationRefTypes = 23,
-        EnableParent = 24,
-        ActivationPoint = 25,
-        Scale = 26,
-        Position = 27,
-        Rotation = 28,
-        Comments = 29,
-        Projectile = 30,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Components = 11,
+        Emittance = 12,
+        RagdollData = 13,
+        ReferenceGroup = 14,
+        SourcePackIn = 15,
+        IgnoredBySandbox = 16,
+        OwnerFactionRank = 17,
+        LinkedReferences = 18,
+        IsLinkedRefTransient = 19,
+        Ownership = 20,
+        EncounterLocation = 21,
+        Layer = 22,
+        HeadTrackingWeight = 23,
+        LocationRefTypes = 24,
+        EnableParent = 25,
+        ActivationPoint = 26,
+        Scale = 27,
+        Position = 28,
+        Rotation = 29,
+        Comments = 30,
+        Projectile = 31,
     }
     #endregion
 
@@ -771,7 +774,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 31;
+        public const ushort FieldCount = 32;
 
         public static readonly Type MaskType = typeof(PlacedBarrier.Mask<>);
 
@@ -1018,6 +1021,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (PlacedBarrier_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedBarrier_FieldIndex)((int)index);
+                case APlacedTrap_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedBarrier_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.FormVersion:
                     return (PlacedBarrier_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.Version2:
@@ -1087,6 +1092,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (PlacedBarrier_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedBarrier_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedBarrier_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (PlacedBarrier_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1113,6 +1120,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (PlacedBarrier_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedBarrier_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (PlacedBarrier_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

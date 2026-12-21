@@ -262,6 +262,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -291,6 +292,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1436,28 +1438,29 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        ObjectBounds = 9,
-        Name = 10,
-        Model = 11,
-        ObjectEffect = 12,
-        ImageSpaceModifier = 13,
-        Force = 14,
-        Damage = 15,
-        Radius = 16,
-        Light = 17,
-        Sound1 = 18,
-        Flags = 19,
-        ISRadius = 20,
-        ImpactDataSet = 21,
-        Sound2 = 22,
-        RadiationLevel = 23,
-        RadiationDissipationTime = 24,
-        RadiationRadius = 25,
-        SoundLevel = 26,
-        PlacedImpactObject = 27,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        ObjectBounds = 10,
+        Name = 11,
+        Model = 12,
+        ObjectEffect = 13,
+        ImageSpaceModifier = 14,
+        Force = 15,
+        Damage = 16,
+        Radius = 17,
+        Light = 18,
+        Sound1 = 19,
+        Flags = 20,
+        ISRadius = 21,
+        ImpactDataSet = 22,
+        Sound2 = 23,
+        RadiationLevel = 24,
+        RadiationDissipationTime = 25,
+        RadiationRadius = 26,
+        SoundLevel = 27,
+        PlacedImpactObject = 28,
     }
     #endregion
 
@@ -1470,7 +1473,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 19;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 29;
 
         public static readonly Type MaskType = typeof(Explosion.Mask<>);
 
@@ -1837,6 +1840,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Explosion_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Explosion_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Explosion_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Explosion_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1863,6 +1868,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Explosion_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Explosion_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Explosion_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -166,6 +166,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -183,6 +184,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -979,16 +981,17 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        ObjectBounds = 9,
-        Model = 10,
-        NodeIndex = 11,
-        Sound = 12,
-        Light = 13,
-        MasterParticleSystemCap = 14,
-        Flags = 15,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        ObjectBounds = 10,
+        Model = 11,
+        NodeIndex = 12,
+        Sound = 13,
+        Light = 14,
+        MasterParticleSystemCap = 15,
+        Flags = 16,
     }
     #endregion
 
@@ -1001,7 +1004,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 7;
 
-        public const ushort FieldCount = 16;
+        public const ushort FieldCount = 17;
 
         public static readonly Type MaskType = typeof(AddonNode.Mask<>);
 
@@ -1314,6 +1317,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (AddonNode_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AddonNode_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (AddonNode_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (AddonNode_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1340,6 +1345,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (AddonNode_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AddonNode_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (AddonNode_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

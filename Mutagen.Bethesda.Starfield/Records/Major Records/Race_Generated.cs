@@ -666,6 +666,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -734,6 +735,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -3886,67 +3888,68 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        XALG = 10,
-        Components = 11,
-        Name = 12,
-        Description = 13,
-        ActorEffect = 14,
-        Skin = 15,
-        FirstPersonFlags = 16,
-        Keywords = 17,
-        Properties = 18,
-        BodyPartData = 19,
-        Height = 20,
-        DefaultWeight = 21,
-        Flags = 22,
-        AccelerationRate = 23,
-        DecelerationRate = 24,
-        Size = 25,
-        DAT2Unknown1 = 26,
-        ShieldBipedObject = 27,
-        BeardBipedObject = 28,
-        BodyBipedObject = 29,
-        DAT2Unknown2 = 30,
-        Explosion = 31,
-        Debris = 32,
-        ImpactDataSet = 33,
-        OrientationLimitsPitch = 34,
-        OrientationLimitsRoll = 35,
-        DAT2Unknown3 = 36,
-        SkeletalModel = 37,
-        MovementTypeNames = 38,
-        Voices = 39,
-        FacegenMainClamp = 40,
-        FacegenFaceClamp = 41,
-        Attacks = 42,
-        BodyData = 43,
-        AimAssistPose = 44,
-        ImpactMaterialType = 45,
-        WED0 = 46,
-        WED1 = 47,
-        BipedObjects = 48,
-        MovementDataOverrides = 49,
-        EquipmentFlags = 50,
-        EquipmentSlots = 51,
-        UnarmedWeapon = 52,
-        BaseMovementDefault = 53,
-        BaseMovementSwimDefault = 54,
-        BaseMovementFlyDefault = 55,
-        ChargenAndSkintones = 56,
-        NAM8 = 57,
-        ArmorRace = 58,
-        SubgraphTemplateRace = 59,
-        Subgraphs = 60,
-        IdleChatterTimeMin = 61,
-        IdleChatterTimeMax = 62,
-        DialogueQuest = 63,
-        HeadPartsAndBoneModifiers = 64,
-        MannequinSkinSwaps = 65,
-        PluralName = 66,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        XALG = 11,
+        Components = 12,
+        Name = 13,
+        Description = 14,
+        ActorEffect = 15,
+        Skin = 16,
+        FirstPersonFlags = 17,
+        Keywords = 18,
+        Properties = 19,
+        BodyPartData = 20,
+        Height = 21,
+        DefaultWeight = 22,
+        Flags = 23,
+        AccelerationRate = 24,
+        DecelerationRate = 25,
+        Size = 26,
+        DAT2Unknown1 = 27,
+        ShieldBipedObject = 28,
+        BeardBipedObject = 29,
+        BodyBipedObject = 30,
+        DAT2Unknown2 = 31,
+        Explosion = 32,
+        Debris = 33,
+        ImpactDataSet = 34,
+        OrientationLimitsPitch = 35,
+        OrientationLimitsRoll = 36,
+        DAT2Unknown3 = 37,
+        SkeletalModel = 38,
+        MovementTypeNames = 39,
+        Voices = 40,
+        FacegenMainClamp = 41,
+        FacegenFaceClamp = 42,
+        Attacks = 43,
+        BodyData = 44,
+        AimAssistPose = 45,
+        ImpactMaterialType = 46,
+        WED0 = 47,
+        WED1 = 48,
+        BipedObjects = 49,
+        MovementDataOverrides = 50,
+        EquipmentFlags = 51,
+        EquipmentSlots = 52,
+        UnarmedWeapon = 53,
+        BaseMovementDefault = 54,
+        BaseMovementSwimDefault = 55,
+        BaseMovementFlyDefault = 56,
+        ChargenAndSkintones = 57,
+        NAM8 = 58,
+        ArmorRace = 59,
+        SubgraphTemplateRace = 60,
+        Subgraphs = 61,
+        IdleChatterTimeMin = 62,
+        IdleChatterTimeMax = 63,
+        DialogueQuest = 64,
+        HeadPartsAndBoneModifiers = 65,
+        MannequinSkinSwaps = 66,
+        PluralName = 67,
     }
     #endregion
 
@@ -3959,7 +3962,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 58;
 
-        public const ushort FieldCount = 67;
+        public const ushort FieldCount = 68;
 
         public static readonly Type MaskType = typeof(Race.Mask<>);
 
@@ -4883,6 +4886,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Race_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Race_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Race_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Race_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -4909,6 +4914,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Race_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Race_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Race_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

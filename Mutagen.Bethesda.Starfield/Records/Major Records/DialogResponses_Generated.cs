@@ -319,6 +319,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -350,6 +351,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1768,30 +1770,31 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Components = 10,
-        Flags = 11,
-        TPIC = 12,
-        SharedDialog = 13,
-        DialogGroup = 14,
-        Responses = 15,
-        Conditions = 16,
-        Prompt = 17,
-        Speaker = 18,
-        StartScene = 19,
-        StartScenePhaseIndex = 20,
-        WED0 = 21,
-        SetParentQuestStage = 22,
-        StartScenePhase = 23,
-        ResetGlobal = 24,
-        SubtitlePriority = 25,
-        COCT = 26,
-        AffinityEvent = 27,
-        SpeechChallenge = 28,
-        Perk = 29,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Components = 11,
+        Flags = 12,
+        TPIC = 13,
+        SharedDialog = 14,
+        DialogGroup = 15,
+        Responses = 16,
+        Conditions = 17,
+        Prompt = 18,
+        Speaker = 19,
+        StartScene = 20,
+        StartScenePhaseIndex = 21,
+        WED0 = 22,
+        SetParentQuestStage = 23,
+        StartScenePhase = 24,
+        ResetGlobal = 25,
+        SubtitlePriority = 26,
+        COCT = 27,
+        AffinityEvent = 28,
+        SpeechChallenge = 29,
+        Perk = 30,
     }
     #endregion
 
@@ -1804,7 +1807,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(DialogResponses.Mask<>);
 
@@ -2294,6 +2297,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (DialogResponses_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (DialogResponses_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (DialogResponses_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (DialogResponses_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2320,6 +2325,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (DialogResponses_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (DialogResponses_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (DialogResponses_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

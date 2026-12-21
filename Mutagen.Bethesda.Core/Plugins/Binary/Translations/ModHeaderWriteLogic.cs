@@ -21,6 +21,8 @@ internal sealed class ModHeaderWriteLogic
 
     private readonly ModKey _modKey;
     private readonly Dictionary<ModKey, FormKey?> _modKeys = new();
+    // M1: the source notes of records with unread subrecords
+    private readonly HashSet<string> _unknownSources = new();
     private bool _usesOwnFormKeys;
     private uint _numRecords;
     private uint? _nextFormID;
@@ -62,6 +64,8 @@ internal sealed class ModHeaderWriteLogic
         var modHeaderWriter = new ModHeaderWriteLogic(
             param: param,
             mod: mod);
+        // M1: what the records' writes need to put unread subrecords back, or list them
+        writer.MetaData.UnknownSubrecords = new UnknownSubrecordsWriteContext(mod, param);
         modHeaderWriter.AddProcessors(mod, modHeader);
         modHeaderWriter.RunProcessors(mod);
         modHeaderWriter.PostProcessAdjustments(writer, mod, modHeader, 
@@ -162,20 +166,54 @@ internal sealed class ModHeaderWriteLogic
         MasterReferenceCollection ret = new MasterReferenceCollection(mod.ModKey);
         _modKeys.Remove(mod.ModKey);
         _modKeys.Remove(ModKey.Null);
-        var modKeysList = _modKeys.Keys.ToList();
-        SortMasters(modKeysList);
-        if (_params.MastersContentCustomOverride != null)
+        var modKeysList = BuildMasterList(mod, _modKeys.Keys);
+        // M1: a record with unread subrecords counts the masters they were read under as used, where those bytes would
+        // be written: its source note is this plugin's, and its old list is where the new one starts. Counting some
+        // can push another's old list out of place, so the notes are tried until those counted all hold.
+        var counted = _unknownSources
+            .Select(s => UnknownSubrecordsWriting.MastersToCount(s, mod.ModKey))
+            .WhereNotNull()
+            .Where(m => m.Count > 0)
+            .ToList();
+        while (counted.Count > 0)
         {
-            modKeysList = _params.MastersContentCustomOverride(modKeysList).ToList();
-            SortMasters(modKeysList);
+            List<ModKey> withOld;
+            try
+            {
+                withOld = BuildMasterList(mod, _modKeys.Keys.Concat(counted.SelectMany(m => m)).Distinct());
+            }
+            catch (Exception)
+            {
+                // The old masters can't be put in order (one missing from the load order given): none is counted,
+                // and the bytes go as the write decides without them
+                break;
+            }
+            var holding = counted.Where(old => old.Count <= withOld.Count && old.Select((m, i) => m == withOld[i]).All(x => x)).ToList();
+            if (holding.Count == counted.Count)
+            {
+                modKeysList = withOld;
+                break;
+            }
+            counted = holding;
         }
-        modKeysList = SpellMasters(mod, modKeysList);
         ret.SetTo(modKeysList.Select(m => new MasterReference()
         {
             Master = m,
             FileSize = mod.GameRelease.ToCategory().IncludesMasterReferenceDataSubrecords() ? 0 : null
         }));
         return ret;
+    }
+
+    private List<ModKey> BuildMasterList(IModGetter mod, IEnumerable<ModKey> keys)
+    {
+        var modKeysList = keys.Where(k => k != mod.ModKey && !k.IsNull).ToList();
+        SortMasters(modKeysList);
+        if (_params.MastersContentCustomOverride != null)
+        {
+            modKeysList = _params.MastersContentCustomOverride(modKeysList).ToList();
+            SortMasters(modKeysList);
+        }
+        return SpellMasters(mod, modKeysList);
     }
 
     /// <summary>
@@ -290,6 +328,14 @@ internal sealed class ModHeaderWriteLogic
                     }
                     if (_params.CleanNulls && formKey.IsNull) return;
                     _modKeys[formKey.ModKey] = formKey;
+                });
+                // M1: the plugins and masters records' unread subrecords were read under
+                _recordIterationActions.Add(maj =>
+                {
+                    if (maj.UnknownSubrecords != null && maj.UnknownSubrecordsSource is { } source)
+                    {
+                        _unknownSources.Add(source);
+                    }
                 });
                 _formLinkIterationActions.Add((maj, formLink) =>
                 {

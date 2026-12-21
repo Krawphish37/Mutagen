@@ -527,6 +527,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -583,6 +584,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2908,55 +2910,56 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Components = 10,
-        Name = 11,
-        MenuDisplayObject = 12,
-        Keywords = 13,
-        MagicSkill = 14,
-        CastingArt = 15,
-        MovementType = 16,
-        HitShader = 17,
-        EnchantShader = 18,
-        EnchantArt = 19,
-        EquipAbility = 20,
-        Explosion = 21,
-        HitEffectArt = 22,
-        ImageSpaceModifier = 23,
-        ImpactData = 24,
-        CastingLight = 25,
-        PerkToApply = 26,
-        SecondActorValue = 27,
-        Projectile = 28,
-        ResistValue = 29,
-        ThirdActorValue = 30,
-        ScriptEffectAIDelayTime = 31,
-        ScriptEffectAIScore = 32,
-        Archetype = 33,
-        SpellmakingArea = 34,
-        SpellmakingCastingTime = 35,
-        BaseCost = 36,
-        CastingSoundLevel = 37,
-        CastType = 38,
-        TargetType = 39,
-        DualCastingScale = 40,
-        Flags = 41,
-        MinimumSkillLevel = 42,
-        UnknownCounterEffectCount = 43,
-        SecondActorValueWeight = 44,
-        SkillUsageMultiplier = 45,
-        TaperCurve = 46,
-        TaperDuration = 47,
-        TaperWeight = 48,
-        Unknown2 = 49,
-        CounterEffects = 50,
-        Sounds = 51,
-        Description = 52,
-        Conditions = 53,
-        DATADataTypeState = 54,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Components = 11,
+        Name = 12,
+        MenuDisplayObject = 13,
+        Keywords = 14,
+        MagicSkill = 15,
+        CastingArt = 16,
+        MovementType = 17,
+        HitShader = 18,
+        EnchantShader = 19,
+        EnchantArt = 20,
+        EquipAbility = 21,
+        Explosion = 22,
+        HitEffectArt = 23,
+        ImageSpaceModifier = 24,
+        ImpactData = 25,
+        CastingLight = 26,
+        PerkToApply = 27,
+        SecondActorValue = 28,
+        Projectile = 29,
+        ResistValue = 30,
+        ThirdActorValue = 31,
+        ScriptEffectAIDelayTime = 32,
+        ScriptEffectAIScore = 33,
+        Archetype = 34,
+        SpellmakingArea = 35,
+        SpellmakingCastingTime = 36,
+        BaseCost = 37,
+        CastingSoundLevel = 38,
+        CastType = 39,
+        TargetType = 40,
+        DualCastingScale = 41,
+        Flags = 42,
+        MinimumSkillLevel = 43,
+        UnknownCounterEffectCount = 44,
+        SecondActorValueWeight = 45,
+        SkillUsageMultiplier = 46,
+        TaperCurve = 47,
+        TaperDuration = 48,
+        TaperWeight = 49,
+        Unknown2 = 50,
+        CounterEffects = 51,
+        Sounds = 52,
+        Description = 53,
+        Conditions = 54,
+        DATADataTypeState = 55,
     }
     #endregion
 
@@ -2969,7 +2972,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 46;
 
-        public const ushort FieldCount = 55;
+        public const ushort FieldCount = 56;
 
         public static readonly Type MaskType = typeof(MagicEffect.Mask<>);
 
@@ -3611,6 +3614,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (MagicEffect_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MagicEffect_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (MagicEffect_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (MagicEffect_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3637,6 +3642,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (MagicEffect_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MagicEffect_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (MagicEffect_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

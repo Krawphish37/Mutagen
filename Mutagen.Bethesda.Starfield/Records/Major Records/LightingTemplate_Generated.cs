@@ -217,6 +217,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -255,6 +256,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1640,37 +1642,38 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        AmbientColor = 9,
-        DirectionalColor = 10,
-        FogNearColor = 11,
-        FogNear = 12,
-        FogFar = 13,
-        DirectionalRotationXY = 14,
-        DirectionalRotationZ = 15,
-        DirectionalFade = 16,
-        FogClipDistance = 17,
-        FogPower = 18,
-        FogFarColor = 19,
-        FogMax = 20,
-        LightFadeStartDistance = 21,
-        LightFadeEndDistance = 22,
-        Unknown = 23,
-        NearHeightMid = 24,
-        NearHeightRange = 25,
-        FogColorHighNear = 26,
-        FogColorHighFar = 27,
-        Unknown1 = 28,
-        Unknown2 = 29,
-        Unknown3 = 30,
-        Unknown4 = 31,
-        Unknown5 = 32,
-        Unknown6 = 33,
-        Unknown7 = 34,
-        Unknown8 = 35,
-        DirectionalAmbientColors = 36,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        AmbientColor = 10,
+        DirectionalColor = 11,
+        FogNearColor = 12,
+        FogNear = 13,
+        FogFar = 14,
+        DirectionalRotationXY = 15,
+        DirectionalRotationZ = 16,
+        DirectionalFade = 17,
+        FogClipDistance = 18,
+        FogPower = 19,
+        FogFarColor = 20,
+        FogMax = 21,
+        LightFadeStartDistance = 22,
+        LightFadeEndDistance = 23,
+        Unknown = 24,
+        NearHeightMid = 25,
+        NearHeightRange = 26,
+        FogColorHighNear = 27,
+        FogColorHighFar = 28,
+        Unknown1 = 29,
+        Unknown2 = 30,
+        Unknown3 = 31,
+        Unknown4 = 32,
+        Unknown5 = 33,
+        Unknown6 = 34,
+        Unknown7 = 35,
+        Unknown8 = 36,
+        DirectionalAmbientColors = 37,
     }
     #endregion
 
@@ -1683,7 +1686,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 28;
 
-        public const ushort FieldCount = 37;
+        public const ushort FieldCount = 38;
 
         public static readonly Type MaskType = typeof(LightingTemplate.Mask<>);
 
@@ -2086,6 +2089,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (LightingTemplate_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (LightingTemplate_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (LightingTemplate_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (LightingTemplate_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2112,6 +2117,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (LightingTemplate_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (LightingTemplate_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (LightingTemplate_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

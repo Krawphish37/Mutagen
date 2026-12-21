@@ -152,6 +152,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -178,6 +179,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1198,25 +1200,26 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        ConeOfFireMinAngle = 9,
-        ConeOfFireMaxAngle = 10,
-        ConeOfFireIncreasePerShot = 11,
-        ConeOfFireIncreasePerSec = 12,
-        ConeOfFireDecreaseDelayMilliseconds = 13,
-        ConeOfFireSneakMult = 14,
-        RecoilDiminishSpringForce = 15,
-        RecoilDiminishSightsMult = 16,
-        RecoilMaxPerShot = 17,
-        RecoilMinPerShot = 18,
-        RecoilHipMult = 19,
-        RunawayRecoilShots = 20,
-        RecoilArc = 21,
-        RecoilArcRotate = 22,
-        ConeOfFireIronSightsMult = 23,
-        BaseStability = 24,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        ConeOfFireMinAngle = 10,
+        ConeOfFireMaxAngle = 11,
+        ConeOfFireIncreasePerShot = 12,
+        ConeOfFireIncreasePerSec = 13,
+        ConeOfFireDecreaseDelayMilliseconds = 14,
+        ConeOfFireSneakMult = 15,
+        RecoilDiminishSpringForce = 16,
+        RecoilDiminishSightsMult = 17,
+        RecoilMaxPerShot = 18,
+        RecoilMinPerShot = 19,
+        RecoilHipMult = 20,
+        RunawayRecoilShots = 21,
+        RecoilArc = 22,
+        RecoilArcRotate = 23,
+        ConeOfFireIronSightsMult = 24,
+        BaseStability = 25,
     }
     #endregion
 
@@ -1229,7 +1232,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 16;
 
-        public const ushort FieldCount = 25;
+        public const ushort FieldCount = 26;
 
         public static readonly Type MaskType = typeof(AimModel.Mask<>);
 
@@ -1554,6 +1557,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (AimModel_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AimModel_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (AimModel_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (AimModel_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1580,6 +1585,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (AimModel_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AimModel_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (AimModel_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

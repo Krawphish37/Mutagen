@@ -284,6 +284,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -311,6 +312,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1794,26 +1796,27 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Name = 10,
-        Flags = 11,
-        Priority = 12,
-        QuestFormVersion = 13,
-        Unknown = 14,
-        Type = 15,
-        Event = 16,
-        TextDisplayGlobals = 17,
-        Filter = 18,
-        DialogConditions = 19,
-        EventConditions = 20,
-        Stages = 21,
-        Objectives = 22,
-        NextAliasID = 23,
-        Aliases = 24,
-        Description = 25,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Name = 11,
+        Flags = 12,
+        Priority = 13,
+        QuestFormVersion = 14,
+        Unknown = 15,
+        Type = 16,
+        Event = 17,
+        TextDisplayGlobals = 18,
+        Filter = 19,
+        DialogConditions = 20,
+        EventConditions = 21,
+        Stages = 22,
+        Objectives = 23,
+        NextAliasID = 24,
+        Aliases = 25,
+        Description = 26,
     }
     #endregion
 
@@ -1826,7 +1829,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 17;
 
-        public const ushort FieldCount = 26;
+        public const ushort FieldCount = 27;
 
         public static readonly Type MaskType = typeof(Quest.Mask<>);
 
@@ -2338,6 +2341,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Quest_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Quest_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Quest_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Quest_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -2364,6 +2369,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Quest_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Quest_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Quest_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

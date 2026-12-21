@@ -228,6 +228,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -256,6 +257,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1432,27 +1434,28 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        Model = 9,
-        Conditions = 10,
-        Action = 11,
-        Location = 12,
-        Target = 13,
-        Flags = 14,
-        TimeMultiplierPlayer = 15,
-        TimeMultiplierTarget = 16,
-        TimeMultiplierGlobal = 17,
-        MaxTime = 18,
-        MinTime = 19,
-        TargetPercentBetweenActors = 20,
-        NearTargetDistance = 21,
-        LocationSpring = 22,
-        TargetSpring = 23,
-        RotationOffset = 24,
-        ImageSpaceModifier = 25,
-        DATADataTypeState = 26,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        Model = 10,
+        Conditions = 11,
+        Action = 12,
+        Location = 13,
+        Target = 14,
+        Flags = 15,
+        TimeMultiplierPlayer = 16,
+        TimeMultiplierTarget = 17,
+        TimeMultiplierGlobal = 18,
+        MaxTime = 19,
+        MinTime = 20,
+        TargetPercentBetweenActors = 21,
+        NearTargetDistance = 22,
+        LocationSpring = 23,
+        TargetSpring = 24,
+        RotationOffset = 25,
+        ImageSpaceModifier = 26,
+        DATADataTypeState = 27,
     }
     #endregion
 
@@ -1465,7 +1468,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 18;
 
-        public const ushort FieldCount = 27;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(CameraShot.Mask<>);
 
@@ -1857,6 +1860,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (CameraShot_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (CameraShot_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (CameraShot_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (CameraShot_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1883,6 +1888,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (CameraShot_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (CameraShot_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (CameraShot_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

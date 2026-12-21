@@ -455,6 +455,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -492,6 +493,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2501,36 +2503,37 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        PreviewTransform = 11,
-        Name = 12,
-        Model = 13,
-        Destructible = 14,
-        Keywords = 15,
-        Properties = 16,
-        NativeTerminal = 17,
-        ForcedLocRefType = 18,
-        PNAM = 19,
-        DrinkingWater = 20,
-        ActivateTextOverride = 21,
-        Flags = 22,
-        Conditions = 23,
-        Items = 24,
-        BenchType = 25,
-        UsesSkill = 26,
-        AssociatedForm = 27,
-        EnabledEntryPoints = 28,
-        MarkerEntryPoints = 29,
-        MarkerModel = 30,
-        MarkerParameters = 31,
-        AttachParentSlots = 32,
-        ObjectTemplates = 33,
-        NavmeshGeometry = 34,
-        WBDTDataTypeState = 35,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        PreviewTransform = 12,
+        Name = 13,
+        Model = 14,
+        Destructible = 15,
+        Keywords = 16,
+        Properties = 17,
+        NativeTerminal = 18,
+        ForcedLocRefType = 19,
+        PNAM = 20,
+        DrinkingWater = 21,
+        ActivateTextOverride = 22,
+        Flags = 23,
+        Conditions = 24,
+        Items = 25,
+        BenchType = 26,
+        UsesSkill = 27,
+        AssociatedForm = 28,
+        EnabledEntryPoints = 29,
+        MarkerEntryPoints = 30,
+        MarkerModel = 31,
+        MarkerParameters = 32,
+        AttachParentSlots = 33,
+        ObjectTemplates = 34,
+        NavmeshGeometry = 35,
+        WBDTDataTypeState = 36,
     }
     #endregion
 
@@ -2543,7 +2546,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 27;
 
-        public const ushort FieldCount = 36;
+        public const ushort FieldCount = 37;
 
         public static readonly Type MaskType = typeof(Furniture.Mask<>);
 
@@ -3170,6 +3173,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Furniture_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Furniture_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Furniture_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Furniture_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -3196,6 +3201,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Furniture_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Furniture_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Furniture_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

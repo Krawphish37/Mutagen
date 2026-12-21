@@ -356,6 +356,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -387,6 +388,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1639,30 +1641,31 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        Name = 11,
-        Model = 12,
-        ObjectEffect = 13,
-        ImageSpaceModifier = 14,
-        Light = 15,
-        Sound1 = 16,
-        Sound2 = 17,
-        ImpactDataSet = 18,
-        PlacedObject = 19,
-        SpawnProjectile = 20,
-        Force = 21,
-        Damage = 22,
-        Radius = 23,
-        ISRadius = 24,
-        VerticalOffsetMult = 25,
-        Flags = 26,
-        SoundLevel = 27,
-        Unknown = 28,
-        DATADataTypeState = 29,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        Name = 12,
+        Model = 13,
+        ObjectEffect = 14,
+        ImageSpaceModifier = 15,
+        Light = 16,
+        Sound1 = 17,
+        Sound2 = 18,
+        ImpactDataSet = 19,
+        PlacedObject = 20,
+        SpawnProjectile = 21,
+        Force = 22,
+        Damage = 23,
+        Radius = 24,
+        ISRadius = 25,
+        VerticalOffsetMult = 26,
+        Flags = 27,
+        SoundLevel = 28,
+        Unknown = 29,
+        DATADataTypeState = 30,
     }
     #endregion
 
@@ -1675,7 +1678,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(Explosion.Mask<>);
 
@@ -2093,6 +2096,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Explosion_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Explosion_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Explosion_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Explosion_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -2119,6 +2124,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Explosion_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Explosion_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Explosion_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

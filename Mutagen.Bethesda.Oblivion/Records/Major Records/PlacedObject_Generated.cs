@@ -340,6 +340,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem Base,
                 TItem XPCIFluff,
@@ -375,6 +376,7 @@ namespace Mutagen.Bethesda.Oblivion
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Base = Base;
@@ -1748,34 +1750,35 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        OblivionMajorRecordFlags = 6,
-        Base = 7,
-        XPCIFluff = 8,
-        FULLFluff = 9,
-        TeleportDestination = 10,
-        Lock = 11,
-        Owner = 12,
-        FactionRank = 13,
-        GlobalVariable = 14,
-        EnableParent = 15,
-        Target = 16,
-        SpeedTreeSeed = 17,
-        Unknown = 18,
-        DistantLODData = 19,
-        Charge = 20,
-        Health = 21,
-        LevelModifier = 22,
-        XRTM = 23,
-        ActionFlags = 24,
-        Count = 25,
-        MapMarker = 26,
-        OpenByDefault = 27,
-        RagdollData = 28,
-        Scale = 29,
-        ContainedSoul = 30,
-        Location = 31,
-        XAAG = 32,
-        XACN = 33,
+        UnknownSubrecordsPlace = 6,
+        OblivionMajorRecordFlags = 7,
+        Base = 8,
+        XPCIFluff = 9,
+        FULLFluff = 10,
+        TeleportDestination = 11,
+        Lock = 12,
+        Owner = 13,
+        FactionRank = 14,
+        GlobalVariable = 15,
+        EnableParent = 16,
+        Target = 17,
+        SpeedTreeSeed = 18,
+        Unknown = 19,
+        DistantLODData = 20,
+        Charge = 21,
+        Health = 22,
+        LevelModifier = 23,
+        XRTM = 24,
+        ActionFlags = 25,
+        Count = 26,
+        MapMarker = 27,
+        OpenByDefault = 28,
+        RagdollData = 29,
+        Scale = 30,
+        ContainedSoul = 31,
+        Location = 32,
+        XAAG = 33,
+        XACN = 34,
     }
     #endregion
 
@@ -1788,7 +1791,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 27;
 
-        public const ushort FieldCount = 34;
+        public const ushort FieldCount = 35;
 
         public static readonly Type MaskType = typeof(PlacedObject.Mask<>);
 
@@ -2257,6 +2260,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (PlacedObject_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedObject_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedObject_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (PlacedObject_FieldIndex)((int)index);
                 default:
@@ -2279,6 +2284,8 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (PlacedObject_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedObject_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (PlacedObject_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

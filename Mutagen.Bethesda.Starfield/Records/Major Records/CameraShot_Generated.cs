@@ -248,6 +248,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -279,6 +280,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1633,30 +1635,31 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Model = 10,
-        Keywords = 11,
-        ContextNotes = 12,
-        Conditions = 13,
-        Action = 14,
-        Location = 15,
-        Target = 16,
-        Flags = 17,
-        TimeMultiplierPlayer = 18,
-        TimeMultiplierTarget = 19,
-        TimeMultiplierGlobal = 20,
-        MaxTime = 21,
-        MinTime = 22,
-        TargetPercentBetweenActors = 23,
-        NearTargetDistance = 24,
-        LocationSpring = 25,
-        TargetSpring = 26,
-        RotationOffset = 27,
-        ImageSpaceModifier = 28,
-        Animation = 29,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Model = 11,
+        Keywords = 12,
+        ContextNotes = 13,
+        Conditions = 14,
+        Action = 15,
+        Location = 16,
+        Target = 17,
+        Flags = 18,
+        TimeMultiplierPlayer = 19,
+        TimeMultiplierTarget = 20,
+        TimeMultiplierGlobal = 21,
+        MaxTime = 22,
+        MinTime = 23,
+        TargetPercentBetweenActors = 24,
+        NearTargetDistance = 25,
+        LocationSpring = 26,
+        TargetSpring = 27,
+        RotationOffset = 28,
+        ImageSpaceModifier = 29,
+        Animation = 30,
     }
     #endregion
 
@@ -1669,7 +1672,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(CameraShot.Mask<>);
 
@@ -2112,6 +2115,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (CameraShot_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (CameraShot_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (CameraShot_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (CameraShot_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2138,6 +2143,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (CameraShot_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (CameraShot_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (CameraShot_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

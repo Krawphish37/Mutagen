@@ -368,6 +368,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -400,6 +401,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2512,31 +2514,32 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Name = 10,
-        Data = 11,
-        Event = 12,
-        Location = 13,
-        QuestCompletionXp = 14,
-        TextDisplayGlobals = 15,
-        Filter = 16,
-        DialogConditions = 17,
-        UnusedConditions = 18,
-        Stages = 19,
-        Objectives = 20,
-        NextAliasID = 21,
-        Aliases = 22,
-        Description = 23,
-        QuestGroup = 24,
-        SwfFile = 25,
-        Timestamp = 26,
-        Unknown = 27,
-        DialogBranches = 28,
-        DialogTopics = 29,
-        Scenes = 30,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Name = 11,
+        Data = 12,
+        Event = 13,
+        Location = 14,
+        QuestCompletionXp = 15,
+        TextDisplayGlobals = 16,
+        Filter = 17,
+        DialogConditions = 18,
+        UnusedConditions = 19,
+        Stages = 20,
+        Objectives = 21,
+        NextAliasID = 22,
+        Aliases = 23,
+        Description = 24,
+        QuestGroup = 25,
+        SwfFile = 26,
+        Timestamp = 27,
+        Unknown = 28,
+        DialogBranches = 29,
+        DialogTopics = 30,
+        Scenes = 31,
     }
     #endregion
 
@@ -2549,7 +2552,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 22;
 
-        public const ushort FieldCount = 31;
+        public const ushort FieldCount = 32;
 
         public static readonly Type MaskType = typeof(Quest.Mask<>);
 
@@ -3339,6 +3342,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Quest_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Quest_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Quest_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Quest_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -3365,6 +3370,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Quest_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Quest_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Quest_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

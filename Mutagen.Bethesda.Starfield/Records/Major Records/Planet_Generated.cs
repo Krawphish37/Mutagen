@@ -294,6 +294,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -325,6 +326,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1810,30 +1812,31 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        Components = 9,
-        MasterWorldspaces = 10,
-        AddedWorldspaces = 11,
-        Biomes = 12,
-        SurfaceTree = 13,
-        ScanWorldspaceMultiplier = 14,
-        Name = 15,
-        EnvironmentMap = 16,
-        BodyType = 17,
-        SpaceCell = 18,
-        OrbitalData = 19,
-        OrbitedData = 20,
-        GalaxyData = 21,
-        Details = 22,
-        AtmosphereData = 23,
-        BiomeNoise = 24,
-        PlayerKnowledge = 25,
-        Temperature = 26,
-        Density = 27,
-        PerihelionAngleDegrees = 28,
-        ResourceCreationSeed = 29,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        Components = 10,
+        MasterWorldspaces = 11,
+        AddedWorldspaces = 12,
+        Biomes = 13,
+        SurfaceTree = 14,
+        ScanWorldspaceMultiplier = 15,
+        Name = 16,
+        EnvironmentMap = 17,
+        BodyType = 18,
+        SpaceCell = 19,
+        OrbitalData = 20,
+        OrbitedData = 21,
+        GalaxyData = 22,
+        Details = 23,
+        AtmosphereData = 24,
+        BiomeNoise = 25,
+        PlayerKnowledge = 26,
+        Temperature = 27,
+        Density = 28,
+        PerihelionAngleDegrees = 29,
+        ResourceCreationSeed = 30,
     }
     #endregion
 
@@ -1846,7 +1849,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(Planet.Mask<>);
 
@@ -2342,6 +2345,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Planet_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Planet_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Planet_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Planet_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2368,6 +2373,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Planet_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Planet_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Planet_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

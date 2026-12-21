@@ -460,6 +460,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -498,6 +499,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2338,37 +2340,38 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        ObjectPaletteDefaults = 12,
-        Transforms = 13,
-        Components = 14,
-        Name = 15,
-        Model = 16,
-        Destructible = 17,
-        Keywords = 18,
-        Properties = 19,
-        MarkerColor = 20,
-        ActivateTextOverride = 21,
-        FNAM = 22,
-        JNAM = 23,
-        Ingredient = 24,
-        HarvestSound = 25,
-        Production = 26,
-        AttachParentSlots = 27,
-        ObjectTemplates = 28,
-        ActionKeyword = 29,
-        DamageRequiredToHarvest = 30,
-        MaxHarvestCount = 31,
-        MinHarvestCount = 32,
-        MaxGlobal = 33,
-        MinGlobal = 34,
-        Explosion = 35,
-        HarvestLoopingSound = 36,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        ObjectPaletteDefaults = 13,
+        Transforms = 14,
+        Components = 15,
+        Name = 16,
+        Model = 17,
+        Destructible = 18,
+        Keywords = 19,
+        Properties = 20,
+        MarkerColor = 21,
+        ActivateTextOverride = 22,
+        FNAM = 23,
+        JNAM = 24,
+        Ingredient = 25,
+        HarvestSound = 26,
+        Production = 27,
+        AttachParentSlots = 28,
+        ObjectTemplates = 29,
+        ActionKeyword = 30,
+        DamageRequiredToHarvest = 31,
+        MaxHarvestCount = 32,
+        MinHarvestCount = 33,
+        MaxGlobal = 34,
+        MinGlobal = 35,
+        Explosion = 36,
+        HarvestLoopingSound = 37,
     }
     #endregion
 
@@ -2381,7 +2384,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 28;
 
-        public const ushort FieldCount = 37;
+        public const ushort FieldCount = 38;
 
         public static readonly Type MaskType = typeof(Flora.Mask<>);
 
@@ -2990,6 +2993,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Flora_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Flora_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Flora_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Flora_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3016,6 +3021,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Flora_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Flora_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Flora_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

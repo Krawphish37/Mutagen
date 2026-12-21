@@ -349,6 +349,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -379,6 +380,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1724,29 +1726,30 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        PreviewTransform = 11,
-        Name = 12,
-        Model = 13,
-        Icons = 14,
-        BookText = 15,
-        Destructible = 16,
-        PickUpSound = 17,
-        PutDownSound = 18,
-        Keywords = 19,
-        FeaturedItemMessage = 20,
-        Value = 21,
-        Weight = 22,
-        Flags = 23,
-        Teaches = 24,
-        TextOffsetX = 25,
-        TextOffsetY = 26,
-        Description = 27,
-        InventoryArt = 28,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        PreviewTransform = 12,
+        Name = 13,
+        Model = 14,
+        Icons = 15,
+        BookText = 16,
+        Destructible = 17,
+        PickUpSound = 18,
+        PutDownSound = 19,
+        Keywords = 20,
+        FeaturedItemMessage = 21,
+        Value = 22,
+        Weight = 23,
+        Flags = 24,
+        Teaches = 25,
+        TextOffsetX = 26,
+        TextOffsetY = 27,
+        Description = 28,
+        InventoryArt = 29,
     }
     #endregion
 
@@ -1759,7 +1762,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 20;
 
-        public const ushort FieldCount = 29;
+        public const ushort FieldCount = 30;
 
         public static readonly Type MaskType = typeof(Book.Mask<>);
 
@@ -2224,6 +2227,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Book_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Book_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Book_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Book_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -2250,6 +2255,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Book_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Book_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Book_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

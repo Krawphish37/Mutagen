@@ -219,6 +219,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -240,6 +241,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1398,20 +1400,21 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        Components = 9,
-        NodeType = 10,
-        ChildSelection = 11,
-        CountCurve = 12,
-        DistributionCurve = 13,
-        ConsumeRequestEvenOnFailure = 14,
-        Nodes = 15,
-        Conditions = 16,
-        Keywords = 17,
-        ParentNode = 18,
-        PreviousNode = 19,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        Components = 10,
+        NodeType = 11,
+        ChildSelection = 12,
+        CountCurve = 13,
+        DistributionCurve = 14,
+        ConsumeRequestEvenOnFailure = 15,
+        Nodes = 16,
+        Conditions = 17,
+        Keywords = 18,
+        ParentNode = 19,
+        PreviousNode = 20,
     }
     #endregion
 
@@ -1424,7 +1427,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 11;
 
-        public const ushort FieldCount = 20;
+        public const ushort FieldCount = 21;
 
         public static readonly Type MaskType = typeof(PlanetContentManagerBranchNode.Mask<>);
 
@@ -1821,6 +1824,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (PlanetContentManagerBranchNode_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlanetContentManagerBranchNode_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlanetContentManagerBranchNode_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (PlanetContentManagerBranchNode_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1847,6 +1852,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (PlanetContentManagerBranchNode_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlanetContentManagerBranchNode_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (PlanetContentManagerBranchNode_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

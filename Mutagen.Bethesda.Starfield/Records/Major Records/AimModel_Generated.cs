@@ -170,6 +170,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -198,6 +199,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1283,27 +1285,28 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        ConeOfFireDegreesX = 9,
-        ConeOfFireDegreesY = 10,
-        ConeOfFireIncreasePerShot = 11,
-        ConeOfFireIncreasePerSec = 12,
-        ConeOfFireDecreaseDelaySeconds = 13,
-        ConeOfFireSneakMult = 14,
-        RecoilDiminishSpringForce = 15,
-        RecoilDiminishSightsMult = 16,
-        RecoilDegreesPerShotX = 17,
-        RecoilDegreesPerShotY = 18,
-        RecoilHipMult = 19,
-        RecoilShotsForRunaway = 20,
-        RecoilArc = 21,
-        RecoilArcRotate = 22,
-        ConeOfFireIronSightsMult = 23,
-        RecoilBaseStability = 24,
-        ConeOfFireIgnoresMovement = 25,
-        ANAMDataTypeState = 26,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        ConeOfFireDegreesX = 10,
+        ConeOfFireDegreesY = 11,
+        ConeOfFireIncreasePerShot = 12,
+        ConeOfFireIncreasePerSec = 13,
+        ConeOfFireDecreaseDelaySeconds = 14,
+        ConeOfFireSneakMult = 15,
+        RecoilDiminishSpringForce = 16,
+        RecoilDiminishSightsMult = 17,
+        RecoilDegreesPerShotX = 18,
+        RecoilDegreesPerShotY = 19,
+        RecoilHipMult = 20,
+        RecoilShotsForRunaway = 21,
+        RecoilArc = 22,
+        RecoilArcRotate = 23,
+        ConeOfFireIronSightsMult = 24,
+        RecoilBaseStability = 25,
+        ConeOfFireIgnoresMovement = 26,
+        ANAMDataTypeState = 27,
     }
     #endregion
 
@@ -1316,7 +1319,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 18;
 
-        public const ushort FieldCount = 27;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(AimModel.Mask<>);
 
@@ -1653,6 +1656,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (AimModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AimModel_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (AimModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (AimModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1679,6 +1684,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (AimModel_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AimModel_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (AimModel_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

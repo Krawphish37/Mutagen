@@ -446,6 +446,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -486,6 +487,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2392,39 +2394,40 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        PreviewTransform = 11,
-        Name = 12,
-        ObjectEffect = 13,
-        WorldModel = 14,
-        BipedBodyTemplate = 15,
-        Destructible = 16,
-        PickUpSound = 17,
-        PutDownSound = 18,
-        EquipmentType = 19,
-        BlockBashImpactDataSet = 20,
-        AlternateBlockMaterial = 21,
-        Race = 22,
-        Keywords = 23,
-        Description = 24,
-        InstanceNaming = 25,
-        Armatures = 26,
-        Value = 27,
-        Weight = 28,
-        Health = 29,
-        ArmorRating = 30,
-        BaseAddonIndex = 31,
-        StaggerRating = 32,
-        Unused = 33,
-        Resistances = 34,
-        TemplateArmor = 35,
-        AttachParentSlots = 36,
-        ObjectTemplates = 37,
-        FNAMDataTypeState = 38,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        PreviewTransform = 12,
+        Name = 13,
+        ObjectEffect = 14,
+        WorldModel = 15,
+        BipedBodyTemplate = 16,
+        Destructible = 17,
+        PickUpSound = 18,
+        PutDownSound = 19,
+        EquipmentType = 20,
+        BlockBashImpactDataSet = 21,
+        AlternateBlockMaterial = 22,
+        Race = 23,
+        Keywords = 24,
+        Description = 25,
+        InstanceNaming = 26,
+        Armatures = 27,
+        Value = 28,
+        Weight = 29,
+        Health = 30,
+        ArmorRating = 31,
+        BaseAddonIndex = 32,
+        StaggerRating = 33,
+        Unused = 34,
+        Resistances = 35,
+        TemplateArmor = 36,
+        AttachParentSlots = 37,
+        ObjectTemplates = 38,
+        FNAMDataTypeState = 39,
     }
     #endregion
 
@@ -2437,7 +2440,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 30;
 
-        public const ushort FieldCount = 39;
+        public const ushort FieldCount = 40;
 
         public static readonly Type MaskType = typeof(Armor.Mask<>);
 
@@ -3056,6 +3059,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Armor_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Armor_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Armor_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Armor_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -3082,6 +3087,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Armor_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Armor_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Armor_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

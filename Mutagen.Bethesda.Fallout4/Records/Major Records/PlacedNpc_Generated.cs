@@ -402,6 +402,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -446,6 +447,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2330,43 +2332,44 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Base = 10,
-        EncounterZone = 11,
-        RagdollData = 12,
-        RagdollBipedRotation = 13,
-        Patrol = 14,
-        LevelModifier = 15,
-        Count = 16,
-        Radius = 17,
-        Health = 18,
-        LinkedReferences = 19,
-        ActivateParents = 20,
-        IsActivationPoint = 21,
-        IsLinkedRefTransient = 22,
-        ReferenceGroup = 23,
-        Layer = 24,
-        MaterialSwap = 25,
-        PersistentLocation = 26,
-        LocationReference = 27,
-        LocationRefTypes = 28,
-        IsIgnoredBySandbox = 29,
-        SplineConnections = 30,
-        HeadTrackingWeight = 31,
-        FavorCost = 32,
-        EnableParent = 33,
-        Ownership = 34,
-        FactionRank = 35,
-        Emittance = 36,
-        MultiBoundReference = 37,
-        IsIgnoredBySandbox2 = 38,
-        Scale = 39,
-        Position = 40,
-        Rotation = 41,
-        Comments = 42,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Base = 11,
+        EncounterZone = 12,
+        RagdollData = 13,
+        RagdollBipedRotation = 14,
+        Patrol = 15,
+        LevelModifier = 16,
+        Count = 17,
+        Radius = 18,
+        Health = 19,
+        LinkedReferences = 20,
+        ActivateParents = 21,
+        IsActivationPoint = 22,
+        IsLinkedRefTransient = 23,
+        ReferenceGroup = 24,
+        Layer = 25,
+        MaterialSwap = 26,
+        PersistentLocation = 27,
+        LocationReference = 28,
+        LocationRefTypes = 29,
+        IsIgnoredBySandbox = 30,
+        SplineConnections = 31,
+        HeadTrackingWeight = 32,
+        FavorCost = 33,
+        EnableParent = 34,
+        Ownership = 35,
+        FactionRank = 36,
+        Emittance = 37,
+        MultiBoundReference = 38,
+        IsIgnoredBySandbox2 = 39,
+        Scale = 40,
+        Position = 41,
+        Rotation = 42,
+        Comments = 43,
     }
     #endregion
 
@@ -2379,7 +2382,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 34;
 
-        public const ushort FieldCount = 43;
+        public const ushort FieldCount = 44;
 
         public static readonly Type MaskType = typeof(PlacedNpc.Mask<>);
 
@@ -2951,6 +2954,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (PlacedNpc_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedNpc_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedNpc_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (PlacedNpc_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -2977,6 +2982,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (PlacedNpc_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedNpc_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (PlacedNpc_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

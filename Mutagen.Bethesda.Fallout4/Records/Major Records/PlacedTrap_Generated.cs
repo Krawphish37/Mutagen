@@ -101,6 +101,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -140,6 +141,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags,
@@ -748,38 +750,39 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        EncounterZone = 10,
-        HeadTrackingWeight = 11,
-        FavorCost = 12,
-        Reflections = 13,
-        LinkedReferences = 14,
-        ActivateParents = 15,
-        UnknownReference = 16,
-        XATP = 17,
-        AmmoCount = 18,
-        IsLinkedRefTransient = 19,
-        Layer = 20,
-        MaterialSwap = 21,
-        ReferenceGroup = 22,
-        XCVR = 23,
-        EnableParent = 24,
-        Ownership = 25,
-        FactionRank = 26,
-        Emittance = 27,
-        MultiBoundReference = 28,
-        IsIgnoredBySandbox = 29,
-        LocationRefTypes = 30,
-        LocationReference = 31,
-        Scale = 32,
-        DistantLodData = 33,
-        Position = 34,
-        Rotation = 35,
-        Comments = 36,
-        Projectile = 37,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        EncounterZone = 11,
+        HeadTrackingWeight = 12,
+        FavorCost = 13,
+        Reflections = 14,
+        LinkedReferences = 15,
+        ActivateParents = 16,
+        UnknownReference = 17,
+        XATP = 18,
+        AmmoCount = 19,
+        IsLinkedRefTransient = 20,
+        Layer = 21,
+        MaterialSwap = 22,
+        ReferenceGroup = 23,
+        XCVR = 24,
+        EnableParent = 25,
+        Ownership = 26,
+        FactionRank = 27,
+        Emittance = 28,
+        MultiBoundReference = 29,
+        IsIgnoredBySandbox = 30,
+        LocationRefTypes = 31,
+        LocationReference = 32,
+        Scale = 33,
+        DistantLodData = 34,
+        Position = 35,
+        Rotation = 36,
+        Comments = 37,
+        Projectile = 38,
     }
     #endregion
 
@@ -792,7 +795,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 38;
+        public const ushort FieldCount = 39;
 
         public static readonly Type MaskType = typeof(PlacedTrap.Mask<>);
 
@@ -1039,6 +1042,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (PlacedTrap_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedTrap_FieldIndex)((int)index);
+                case APlacedTrap_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedTrap_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.FormVersion:
                     return (PlacedTrap_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.Version2:
@@ -1122,6 +1127,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (PlacedTrap_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedTrap_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedTrap_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (PlacedTrap_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1148,6 +1155,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (PlacedTrap_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedTrap_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (PlacedTrap_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

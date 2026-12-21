@@ -200,6 +200,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem Base,
                 TItem XPCIFluff,
@@ -218,6 +219,7 @@ namespace Mutagen.Bethesda.Oblivion
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Base = Base;
@@ -1066,17 +1068,18 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        OblivionMajorRecordFlags = 6,
-        Base = 7,
-        XPCIFluff = 8,
-        FULLFluff = 9,
-        DistantLODData = 10,
-        EnableParent = 11,
-        MerchantContainer = 12,
-        Horse = 13,
-        RagdollData = 14,
-        Scale = 15,
-        Location = 16,
+        UnknownSubrecordsPlace = 6,
+        OblivionMajorRecordFlags = 7,
+        Base = 8,
+        XPCIFluff = 9,
+        FULLFluff = 10,
+        DistantLODData = 11,
+        EnableParent = 12,
+        MerchantContainer = 13,
+        Horse = 14,
+        RagdollData = 15,
+        Scale = 16,
+        Location = 17,
     }
     #endregion
 
@@ -1089,7 +1092,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 10;
 
-        public const ushort FieldCount = 17;
+        public const ushort FieldCount = 18;
 
         public static readonly Type MaskType = typeof(PlacedNpc.Mask<>);
 
@@ -1410,6 +1413,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (PlacedNpc_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedNpc_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedNpc_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (PlacedNpc_FieldIndex)((int)index);
                 default:
@@ -1432,6 +1437,8 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (PlacedNpc_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedNpc_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (PlacedNpc_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

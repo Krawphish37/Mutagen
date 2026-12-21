@@ -247,6 +247,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -273,6 +274,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1353,25 +1355,26 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        ObjectPaletteDefaults = 12,
-        LoopingSound = 13,
-        InteriorSound = 14,
-        ExteriorSound = 15,
-        AmbientSet = 16,
-        MusicType = 17,
-        EnvironmentType = 18,
-        ExteriorWeatherAttenuation = 19,
-        InteriorExteriorRatio = 20,
-        IsInterior = 21,
-        AllowExterior = 22,
-        SoundDetectionLevel = 23,
-        DisableFlags = 24,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        ObjectPaletteDefaults = 13,
+        LoopingSound = 14,
+        InteriorSound = 15,
+        ExteriorSound = 16,
+        AmbientSet = 17,
+        MusicType = 18,
+        EnvironmentType = 19,
+        ExteriorWeatherAttenuation = 20,
+        InteriorExteriorRatio = 21,
+        IsInterior = 22,
+        AllowExterior = 23,
+        SoundDetectionLevel = 24,
+        DisableFlags = 25,
     }
     #endregion
 
@@ -1384,7 +1387,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 16;
 
-        public const ushort FieldCount = 25;
+        public const ushort FieldCount = 26;
 
         public static readonly Type MaskType = typeof(AcousticSpace.Mask<>);
 
@@ -1760,6 +1763,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (AcousticSpace_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AcousticSpace_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (AcousticSpace_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (AcousticSpace_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1786,6 +1791,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (AcousticSpace_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AcousticSpace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (AcousticSpace_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

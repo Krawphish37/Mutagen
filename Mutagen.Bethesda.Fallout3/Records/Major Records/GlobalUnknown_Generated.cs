@@ -98,6 +98,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -110,6 +111,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -699,11 +701,12 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        TypeChar = 9,
-        Data = 10,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        TypeChar = 10,
+        Data = 11,
     }
     #endregion
 
@@ -716,7 +719,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 2;
 
-        public const ushort FieldCount = 11;
+        public const ushort FieldCount = 12;
 
         public static readonly Type MaskType = typeof(GlobalUnknown.Mask<>);
 
@@ -975,6 +978,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (GlobalUnknown_FieldIndex)((int)index);
                 case Global_FieldIndex.UnknownSubrecordsSource:
                     return (GlobalUnknown_FieldIndex)((int)index);
+                case Global_FieldIndex.UnknownSubrecordsPlace:
+                    return (GlobalUnknown_FieldIndex)((int)index);
                 case Global_FieldIndex.FormVersion:
                     return (GlobalUnknown_FieldIndex)((int)index);
                 case Global_FieldIndex.Version2:
@@ -1002,6 +1007,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (GlobalUnknown_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (GlobalUnknown_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (GlobalUnknown_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (GlobalUnknown_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1028,6 +1035,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (GlobalUnknown_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (GlobalUnknown_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (GlobalUnknown_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

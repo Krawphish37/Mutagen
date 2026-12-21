@@ -274,6 +274,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -301,6 +302,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1385,26 +1387,27 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        OffensiveMult = 9,
-        DefensiveMult = 10,
-        GroupOffensiveMult = 11,
-        EquipmentScoreMultMelee = 12,
-        EquipmentScoreMultMagic = 13,
-        EquipmentScoreMultRanged = 14,
-        EquipmentScoreMultShout = 15,
-        EquipmentScoreMultUnarmed = 16,
-        EquipmentScoreMultStaff = 17,
-        AvoidThreatChance = 18,
-        CSMD = 19,
-        Melee = 20,
-        CloseRange = 21,
-        LongRangeStrafeMult = 22,
-        Flight = 23,
-        Flags = 24,
-        CSGDDataTypeState = 25,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        OffensiveMult = 10,
+        DefensiveMult = 11,
+        GroupOffensiveMult = 12,
+        EquipmentScoreMultMelee = 13,
+        EquipmentScoreMultMagic = 14,
+        EquipmentScoreMultRanged = 15,
+        EquipmentScoreMultShout = 16,
+        EquipmentScoreMultUnarmed = 17,
+        EquipmentScoreMultStaff = 18,
+        AvoidThreatChance = 19,
+        CSMD = 20,
+        Melee = 21,
+        CloseRange = 22,
+        LongRangeStrafeMult = 23,
+        Flight = 24,
+        Flags = 25,
+        CSGDDataTypeState = 26,
     }
     #endregion
 
@@ -1417,7 +1420,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 17;
 
-        public const ushort FieldCount = 26;
+        public const ushort FieldCount = 27;
 
         public static readonly Type MaskType = typeof(CombatStyle.Mask<>);
 
@@ -1772,6 +1775,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (CombatStyle_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (CombatStyle_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (CombatStyle_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (CombatStyle_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1798,6 +1803,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (CombatStyle_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (CombatStyle_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (CombatStyle_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

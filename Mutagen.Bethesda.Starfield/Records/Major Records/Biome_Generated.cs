@@ -435,6 +435,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -477,6 +478,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2552,41 +2554,42 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        Name = 9,
-        Keywords = 10,
-        FilterString = 11,
-        Flora = 12,
-        ResourceGeneration = 13,
-        ProceduralObjectGeneration = 14,
-        ObjectSwaps = 15,
-        MaterialSwaps = 16,
-        Climate = 17,
-        Water = 18,
-        BlockDensityMult = 19,
-        CellDensityMult = 20,
-        ScanWorldspaceMult = 21,
-        Child = 22,
-        AmbienceSet = 23,
-        MusicType = 24,
-        TimeOfDay = 25,
-        PatternStyle = 26,
-        Color = 27,
-        SurfaceColor1 = 28,
-        SurfaceColor2 = 29,
-        RockTint = 30,
-        Type = 31,
-        MarkerObjectKeywords = 32,
-        Terrain = 33,
-        GroundLayerNormal = 34,
-        BTPS = 35,
-        DistantView = 36,
-        GlobalLayerMaterial = 37,
-        BlockDensityMultGlobal = 38,
-        CellDensityMultGlobal = 39,
-        ScanWorldspaceMultGlobal = 40,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        Name = 10,
+        Keywords = 11,
+        FilterString = 12,
+        Flora = 13,
+        ResourceGeneration = 14,
+        ProceduralObjectGeneration = 15,
+        ObjectSwaps = 16,
+        MaterialSwaps = 17,
+        Climate = 18,
+        Water = 19,
+        BlockDensityMult = 20,
+        CellDensityMult = 21,
+        ScanWorldspaceMult = 22,
+        Child = 23,
+        AmbienceSet = 24,
+        MusicType = 25,
+        TimeOfDay = 26,
+        PatternStyle = 27,
+        Color = 28,
+        SurfaceColor1 = 29,
+        SurfaceColor2 = 30,
+        RockTint = 31,
+        Type = 32,
+        MarkerObjectKeywords = 33,
+        Terrain = 34,
+        GroundLayerNormal = 35,
+        BTPS = 36,
+        DistantView = 37,
+        GlobalLayerMaterial = 38,
+        BlockDensityMultGlobal = 39,
+        CellDensityMultGlobal = 40,
+        ScanWorldspaceMultGlobal = 41,
     }
     #endregion
 
@@ -2599,7 +2602,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 32;
 
-        public const ushort FieldCount = 41;
+        public const ushort FieldCount = 42;
 
         public static readonly Type MaskType = typeof(Biome.Mask<>);
 
@@ -3200,6 +3203,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Biome_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Biome_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Biome_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Biome_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3226,6 +3231,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Biome_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Biome_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Biome_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

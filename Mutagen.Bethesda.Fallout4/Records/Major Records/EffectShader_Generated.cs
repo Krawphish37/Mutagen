@@ -370,6 +370,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -432,6 +433,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2557,61 +2559,62 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        FillTexture = 9,
-        ParticleShaderTexture = 10,
-        HolesTexture = 11,
-        MembranePaletteTexture = 12,
-        ParticlePaletteTexture = 13,
-        DATA = 14,
-        Unknown = 15,
-        MembraneSourceBlendMode = 16,
-        MembraneBlendOperation = 17,
-        MembraneZTest = 18,
-        FillColorKey1 = 19,
-        FillAlphaFadeInTime = 20,
-        FillFullAlphaTime = 21,
-        FillFadeOutTime = 22,
-        FillPersistentAlphaRatio = 23,
-        FillAlphaPulseAmplitude = 24,
-        FillAlphaPulseFrequency = 25,
-        FillTextureAnimationSpeedU = 26,
-        FillTextureAnimationSpeedV = 27,
-        EdgeEffectFallOff = 28,
-        EdgeEffectColor = 29,
-        EdgeEffectAlphaFadeInTime = 30,
-        EdgeEffectFullAlphaTime = 31,
-        EdgeEffectAlphaFadeOutTime = 32,
-        EdgeEffectPersistentAlphaRatio = 33,
-        EdgeEffectAlphaPulseAmplitude = 34,
-        EdgeEffectAlphaPulseFrequency = 35,
-        FillFullAlphaRatio = 36,
-        EdgeEffectFullAlphaRatio = 37,
-        MembraneDestBlendMode = 38,
-        Unknown2 = 39,
-        HolesAnimationStartTime = 40,
-        HolesAnimationEndTime = 41,
-        HolesAnimationStartValue = 42,
-        HolesAnimationEndValue = 43,
-        Unknown3 = 44,
-        AmbientSound = 45,
-        FillColorKey2 = 46,
-        FillColorKey3 = 47,
-        Unknown4 = 48,
-        FillColorKey1Scale = 49,
-        FillColorKey2Scale = 50,
-        FillColorKey3Scale = 51,
-        FillColorKey1Time = 52,
-        FillColorKey2Time = 53,
-        FillColorKey3Time = 54,
-        Unknown5 = 55,
-        Flags = 56,
-        FillTextureScaleU = 57,
-        FillTextureScaleV = 58,
-        Unknown6 = 59,
-        Model = 60,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        FillTexture = 10,
+        ParticleShaderTexture = 11,
+        HolesTexture = 12,
+        MembranePaletteTexture = 13,
+        ParticlePaletteTexture = 14,
+        DATA = 15,
+        Unknown = 16,
+        MembraneSourceBlendMode = 17,
+        MembraneBlendOperation = 18,
+        MembraneZTest = 19,
+        FillColorKey1 = 20,
+        FillAlphaFadeInTime = 21,
+        FillFullAlphaTime = 22,
+        FillFadeOutTime = 23,
+        FillPersistentAlphaRatio = 24,
+        FillAlphaPulseAmplitude = 25,
+        FillAlphaPulseFrequency = 26,
+        FillTextureAnimationSpeedU = 27,
+        FillTextureAnimationSpeedV = 28,
+        EdgeEffectFallOff = 29,
+        EdgeEffectColor = 30,
+        EdgeEffectAlphaFadeInTime = 31,
+        EdgeEffectFullAlphaTime = 32,
+        EdgeEffectAlphaFadeOutTime = 33,
+        EdgeEffectPersistentAlphaRatio = 34,
+        EdgeEffectAlphaPulseAmplitude = 35,
+        EdgeEffectAlphaPulseFrequency = 36,
+        FillFullAlphaRatio = 37,
+        EdgeEffectFullAlphaRatio = 38,
+        MembraneDestBlendMode = 39,
+        Unknown2 = 40,
+        HolesAnimationStartTime = 41,
+        HolesAnimationEndTime = 42,
+        HolesAnimationStartValue = 43,
+        HolesAnimationEndValue = 44,
+        Unknown3 = 45,
+        AmbientSound = 46,
+        FillColorKey2 = 47,
+        FillColorKey3 = 48,
+        Unknown4 = 49,
+        FillColorKey1Scale = 50,
+        FillColorKey2Scale = 51,
+        FillColorKey3Scale = 52,
+        FillColorKey1Time = 53,
+        FillColorKey2Time = 54,
+        FillColorKey3Time = 55,
+        Unknown5 = 56,
+        Flags = 57,
+        FillTextureScaleU = 58,
+        FillTextureScaleV = 59,
+        Unknown6 = 60,
+        Model = 61,
     }
     #endregion
 
@@ -2624,7 +2627,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 52;
 
-        public const ushort FieldCount = 61;
+        public const ushort FieldCount = 62;
 
         public static readonly Type MaskType = typeof(EffectShader.Mask<>);
 
@@ -3242,6 +3245,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (EffectShader_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (EffectShader_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (EffectShader_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (EffectShader_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -3268,6 +3273,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (EffectShader_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (EffectShader_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (EffectShader_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

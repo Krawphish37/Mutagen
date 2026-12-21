@@ -333,6 +333,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -367,6 +368,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1844,33 +1846,34 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        ObjectPaletteDefaults = 12,
-        XALG = 13,
-        Components = 14,
-        Name = 15,
-        Model = 16,
-        ImageSpaceModifier = 17,
-        Sound = 18,
-        Effect = 19,
-        Light = 20,
-        ImpactDataSet = 21,
-        Radius = 22,
-        Lifetime = 23,
-        ImageSpaceRadius = 24,
-        TargetInterval = 25,
-        TaperFullEffectRadius = 26,
-        TaperWeight = 27,
-        TaperCurse = 28,
-        Gravity = 29,
-        Limit = 30,
-        Flags = 31,
-        Conditions = 32,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        ObjectPaletteDefaults = 13,
+        XALG = 14,
+        Components = 15,
+        Name = 16,
+        Model = 17,
+        ImageSpaceModifier = 18,
+        Sound = 19,
+        Effect = 20,
+        Light = 21,
+        ImpactDataSet = 22,
+        Radius = 23,
+        Lifetime = 24,
+        ImageSpaceRadius = 25,
+        TargetInterval = 26,
+        TaperFullEffectRadius = 27,
+        TaperWeight = 28,
+        TaperCurse = 29,
+        Gravity = 30,
+        Limit = 31,
+        Flags = 32,
+        Conditions = 33,
     }
     #endregion
 
@@ -1883,7 +1886,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 24;
 
-        public const ushort FieldCount = 33;
+        public const ushort FieldCount = 34;
 
         public static readonly Type MaskType = typeof(Hazard.Mask<>);
 
@@ -2361,6 +2364,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Hazard_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Hazard_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Hazard_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Hazard_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2387,6 +2392,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Hazard_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Hazard_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Hazard_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -460,6 +460,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -505,6 +506,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -2693,44 +2695,45 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        Name = 9,
-        Flags = 10,
-        Grid = 11,
-        Lighting = 12,
-        OcclusionData = 13,
-        MaxHeightData = 14,
-        LightingTemplate = 15,
-        LNAM = 16,
-        WaterHeight = 17,
-        WaterNoiseTexture = 18,
-        Regions = 19,
-        Location = 20,
-        XWCN = 21,
-        XWCS = 22,
-        WaterVelocity = 23,
-        Water = 24,
-        Owner = 25,
-        FactionRank = 26,
-        LockList = 27,
-        WaterEnvironmentMap = 28,
-        SkyAndWeatherFromRegion = 29,
-        AcousticSpace = 30,
-        EncounterZone = 31,
-        Music = 32,
-        ImageSpace = 33,
-        Landscape = 34,
-        NavigationMeshes = 35,
-        Timestamp = 36,
-        UnknownGroupData = 37,
-        PersistentTimestamp = 38,
-        PersistentUnknownGroupData = 39,
-        Persistent = 40,
-        TemporaryTimestamp = 41,
-        TemporaryUnknownGroupData = 42,
-        Temporary = 43,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        Name = 10,
+        Flags = 11,
+        Grid = 12,
+        Lighting = 13,
+        OcclusionData = 14,
+        MaxHeightData = 15,
+        LightingTemplate = 16,
+        LNAM = 17,
+        WaterHeight = 18,
+        WaterNoiseTexture = 19,
+        Regions = 20,
+        Location = 21,
+        XWCN = 22,
+        XWCS = 23,
+        WaterVelocity = 24,
+        Water = 25,
+        Owner = 26,
+        FactionRank = 27,
+        LockList = 28,
+        WaterEnvironmentMap = 29,
+        SkyAndWeatherFromRegion = 30,
+        AcousticSpace = 31,
+        EncounterZone = 32,
+        Music = 33,
+        ImageSpace = 34,
+        Landscape = 35,
+        NavigationMeshes = 36,
+        Timestamp = 37,
+        UnknownGroupData = 38,
+        PersistentTimestamp = 39,
+        PersistentUnknownGroupData = 40,
+        Persistent = 41,
+        TemporaryTimestamp = 42,
+        TemporaryUnknownGroupData = 43,
+        Temporary = 44,
     }
     #endregion
 
@@ -2743,7 +2746,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 35;
 
-        public const ushort FieldCount = 44;
+        public const ushort FieldCount = 45;
 
         public static readonly Type MaskType = typeof(Cell.Mask<>);
 
@@ -3566,6 +3569,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Cell_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Cell_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Cell_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Cell_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -3592,6 +3597,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Cell_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Cell_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Cell_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

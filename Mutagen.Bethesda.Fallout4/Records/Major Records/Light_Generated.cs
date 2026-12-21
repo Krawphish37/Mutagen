@@ -431,6 +431,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -472,6 +473,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2226,40 +2228,41 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        PreviewTransform = 11,
-        Model = 12,
-        Keywords = 13,
-        Destructible = 14,
-        Properties = 15,
-        Name = 16,
-        Icons = 17,
-        Time = 18,
-        Radius = 19,
-        Color = 20,
-        Flags = 21,
-        FalloffExponent = 22,
-        FOV = 23,
-        NearClip = 24,
-        FlickerPeriod = 25,
-        FlickerIntensityAmplitude = 26,
-        FlickerMovementAmplitude = 27,
-        Constant = 28,
-        Scalar = 29,
-        Exponent = 30,
-        GodRaysNearClip = 31,
-        Value = 32,
-        Weight = 33,
-        FadeValue = 34,
-        Gobo = 35,
-        Lens = 36,
-        GodRays = 37,
-        Sound = 38,
-        DATADataTypeState = 39,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        PreviewTransform = 12,
+        Model = 13,
+        Keywords = 14,
+        Destructible = 15,
+        Properties = 16,
+        Name = 17,
+        Icons = 18,
+        Time = 19,
+        Radius = 20,
+        Color = 21,
+        Flags = 22,
+        FalloffExponent = 23,
+        FOV = 24,
+        NearClip = 25,
+        FlickerPeriod = 26,
+        FlickerIntensityAmplitude = 27,
+        FlickerMovementAmplitude = 28,
+        Constant = 29,
+        Scalar = 30,
+        Exponent = 31,
+        GodRaysNearClip = 32,
+        Value = 33,
+        Weight = 34,
+        FadeValue = 35,
+        Gobo = 36,
+        Lens = 37,
+        GodRays = 38,
+        Sound = 39,
+        DATADataTypeState = 40,
     }
     #endregion
 
@@ -2272,7 +2275,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 31;
 
-        public const ushort FieldCount = 40;
+        public const ushort FieldCount = 41;
 
         public static readonly Type MaskType = typeof(Light.Mask<>);
 
@@ -2818,6 +2821,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Light_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Light_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Light_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Light_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -2844,6 +2849,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Light_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Light_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Light_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

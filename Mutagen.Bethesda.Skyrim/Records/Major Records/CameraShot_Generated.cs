@@ -180,6 +180,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -204,6 +205,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1194,23 +1196,24 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        Model = 9,
-        Action = 10,
-        Location = 11,
-        Target = 12,
-        Flags = 13,
-        TimeMultiplierPlayer = 14,
-        TimeMultiplierTarget = 15,
-        TimeMultiplierGlobal = 16,
-        MaxTime = 17,
-        MinTime = 18,
-        TargetPercentBetweenActors = 19,
-        NearTargetDistance = 20,
-        ImageSpaceModifier = 21,
-        DATADataTypeState = 22,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        Model = 10,
+        Action = 11,
+        Location = 12,
+        Target = 13,
+        Flags = 14,
+        TimeMultiplierPlayer = 15,
+        TimeMultiplierTarget = 16,
+        TimeMultiplierGlobal = 17,
+        MaxTime = 18,
+        MinTime = 19,
+        TargetPercentBetweenActors = 20,
+        NearTargetDistance = 21,
+        ImageSpaceModifier = 22,
+        DATADataTypeState = 23,
     }
     #endregion
 
@@ -1223,7 +1226,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 14;
 
-        public const ushort FieldCount = 23;
+        public const ushort FieldCount = 24;
 
         public static readonly Type MaskType = typeof(CameraShot.Mask<>);
 
@@ -1571,6 +1574,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (CameraShot_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (CameraShot_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (CameraShot_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (CameraShot_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1597,6 +1602,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (CameraShot_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (CameraShot_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (CameraShot_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -212,6 +212,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -246,6 +247,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1517,33 +1519,34 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        HdrEyeAdaptSpeed = 9,
-        HdrTonemapE = 10,
-        HdrBloomThreshold = 11,
-        HdrBloomScale = 12,
-        HdrAutoExposureMax = 13,
-        HdrAutoExposureMin = 14,
-        HdrSunlightScale = 15,
-        HdrSkyScale = 16,
-        HdrMiddleGray = 17,
-        CinematicSaturation = 18,
-        CinematicBrightness = 19,
-        CinematicContrast = 20,
-        TintAmount = 21,
-        TintColor = 22,
-        DepthOfFieldStrength = 23,
-        DepthOfFieldDistance = 24,
-        DepthOfFieldRange = 25,
-        DepthOfFieldUnused = 26,
-        DepthOfFieldBlurRadius = 27,
-        DepthOfFieldSky = 28,
-        DepthOfFieldVignetteRadius = 29,
-        DepthOfFieldVignetteStrength = 30,
-        Lut = 31,
-        DNAMDataTypeState = 32,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        HdrEyeAdaptSpeed = 10,
+        HdrTonemapE = 11,
+        HdrBloomThreshold = 12,
+        HdrBloomScale = 13,
+        HdrAutoExposureMax = 14,
+        HdrAutoExposureMin = 15,
+        HdrSunlightScale = 16,
+        HdrSkyScale = 17,
+        HdrMiddleGray = 18,
+        CinematicSaturation = 19,
+        CinematicBrightness = 20,
+        CinematicContrast = 21,
+        TintAmount = 22,
+        TintColor = 23,
+        DepthOfFieldStrength = 24,
+        DepthOfFieldDistance = 25,
+        DepthOfFieldRange = 26,
+        DepthOfFieldUnused = 27,
+        DepthOfFieldBlurRadius = 28,
+        DepthOfFieldSky = 29,
+        DepthOfFieldVignetteRadius = 30,
+        DepthOfFieldVignetteStrength = 31,
+        Lut = 32,
+        DNAMDataTypeState = 33,
     }
     #endregion
 
@@ -1556,7 +1559,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 24;
 
-        public const ushort FieldCount = 33;
+        public const ushort FieldCount = 34;
 
         public static readonly Type MaskType = typeof(ImageSpace.Mask<>);
 
@@ -1961,6 +1964,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (ImageSpace_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ImageSpace_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (ImageSpace_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (ImageSpace_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1987,6 +1992,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (ImageSpace_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ImageSpace_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (ImageSpace_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -221,6 +221,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -249,6 +250,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1344,27 +1346,28 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        AmbientColor = 9,
-        DirectionalColor = 10,
-        FogNearColor = 11,
-        FogNear = 12,
-        FogFar = 13,
-        DirectionalRotationXY = 14,
-        DirectionalRotationZ = 15,
-        DirectionalFade = 16,
-        FogClipDistance = 17,
-        FogPower = 18,
-        AmbientColors = 19,
-        FogFarColor = 20,
-        FogMax = 21,
-        LightFadeStartDistance = 22,
-        LightFadeEndDistance = 23,
-        Unknown = 24,
-        DirectionalAmbientColors = 25,
-        DATADataTypeState = 26,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        AmbientColor = 10,
+        DirectionalColor = 11,
+        FogNearColor = 12,
+        FogNear = 13,
+        FogFar = 14,
+        DirectionalRotationXY = 15,
+        DirectionalRotationZ = 16,
+        DirectionalFade = 17,
+        FogClipDistance = 18,
+        FogPower = 19,
+        AmbientColors = 20,
+        FogFarColor = 21,
+        FogMax = 22,
+        LightFadeStartDistance = 23,
+        LightFadeEndDistance = 24,
+        Unknown = 25,
+        DirectionalAmbientColors = 26,
+        DATADataTypeState = 27,
     }
     #endregion
 
@@ -1377,7 +1380,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 18;
 
-        public const ushort FieldCount = 27;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(LightingTemplate.Mask<>);
 
@@ -1720,6 +1723,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (LightingTemplate_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (LightingTemplate_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (LightingTemplate_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (LightingTemplate_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1746,6 +1751,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (LightingTemplate_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (LightingTemplate_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (LightingTemplate_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

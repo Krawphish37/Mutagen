@@ -417,6 +417,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -453,6 +454,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2259,35 +2261,36 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        ObjectPaletteDefaults = 12,
-        Transforms = 13,
-        Components = 14,
-        XALG = 15,
-        Name = 16,
-        Keywords = 17,
-        Model = 18,
-        Destructible = 19,
-        PickupSound = 20,
-        DropdownSound = 21,
-        EquipmentType = 22,
-        CraftingSound = 23,
-        Description = 24,
-        Resources = 25,
-        ComponentDisplayIndices = 26,
-        Weight = 27,
-        Value = 28,
-        Flags = 29,
-        Addiction = 30,
-        AddictionChance = 31,
-        ConsumeSound = 32,
-        AddictionName = 33,
-        Effects = 34,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        ObjectPaletteDefaults = 13,
+        Transforms = 14,
+        Components = 15,
+        XALG = 16,
+        Name = 17,
+        Keywords = 18,
+        Model = 19,
+        Destructible = 20,
+        PickupSound = 21,
+        DropdownSound = 22,
+        EquipmentType = 23,
+        CraftingSound = 24,
+        Description = 25,
+        Resources = 26,
+        ComponentDisplayIndices = 27,
+        Weight = 28,
+        Value = 29,
+        Flags = 30,
+        Addiction = 31,
+        AddictionChance = 32,
+        ConsumeSound = 33,
+        AddictionName = 34,
+        Effects = 35,
     }
     #endregion
 
@@ -2300,7 +2303,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 26;
 
-        public const ushort FieldCount = 35;
+        public const ushort FieldCount = 36;
 
         public static readonly Type MaskType = typeof(Ingestible.Mask<>);
 
@@ -2894,6 +2897,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Ingestible_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Ingestible_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Ingestible_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Ingestible_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2920,6 +2925,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Ingestible_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Ingestible_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Ingestible_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

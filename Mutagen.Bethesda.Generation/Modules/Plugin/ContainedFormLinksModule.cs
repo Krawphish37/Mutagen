@@ -310,6 +310,11 @@ public class ContainedFormLinksModule : AContainedLinksModule<FormLinkType>
                     }
                 }
                 var startCount = sb.Count;
+                if (obj.Name == "MajorRecord")
+                {
+                    // M1: a renumbering that covers an ID in the unread subrecords keeps them from being written
+                    sb.AppendLine("Mutagen.Bethesda.Plugins.Records.UnknownSubrecordsWriting.NoteRemap(obj, mapping);");
+                }
                 foreach (var field in obj.IterateFields(nonIntegrated: true))
                 {
                     if (field is FormLinkType formLink

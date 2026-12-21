@@ -346,6 +346,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -380,6 +381,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1684,33 +1686,34 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Name = 10,
-        Opacity = 11,
-        Flags = 12,
-        WASH = 13,
-        ConsumeSpell = 14,
-        ContactSpell = 15,
-        DATA = 16,
-        DNAM = 17,
-        GNAM = 18,
-        LinearVelocity = 19,
-        AngularVelocity = 20,
-        NAM2 = 21,
-        NAM3 = 22,
-        NAM4 = 23,
-        NAM5 = 24,
-        NAM6 = 25,
-        RiverAbsorptionCurve = 26,
-        OceanAbsorptionCurve = 27,
-        RiverScatteringCurve = 28,
-        OceanScatteringCurve = 29,
-        PhytoplanktonCurve = 30,
-        SedimentCurve = 31,
-        YelowMatterCurve = 32,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Name = 11,
+        Opacity = 12,
+        Flags = 13,
+        WASH = 14,
+        ConsumeSpell = 15,
+        ContactSpell = 16,
+        DATA = 17,
+        DNAM = 18,
+        GNAM = 19,
+        LinearVelocity = 20,
+        AngularVelocity = 21,
+        NAM2 = 22,
+        NAM3 = 23,
+        NAM4 = 24,
+        NAM5 = 25,
+        NAM6 = 26,
+        RiverAbsorptionCurve = 27,
+        OceanAbsorptionCurve = 28,
+        RiverScatteringCurve = 29,
+        OceanScatteringCurve = 30,
+        PhytoplanktonCurve = 31,
+        SedimentCurve = 32,
+        YelowMatterCurve = 33,
     }
     #endregion
 
@@ -1723,7 +1726,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 24;
 
-        public const ushort FieldCount = 33;
+        public const ushort FieldCount = 34;
 
         public static readonly Type MaskType = typeof(Water.Mask<>);
 
@@ -2152,6 +2155,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Water_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Water_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Water_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Water_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2178,6 +2183,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Water_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Water_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Water_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

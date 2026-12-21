@@ -306,6 +306,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -344,6 +345,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1733,37 +1735,38 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Name = 9,
-        Type = 10,
-        LoopBattleDayOuter = 11,
-        ExploreDayMiddle = 12,
-        SuspenseDayInner = 13,
-        NightOuter = 14,
-        NightMiddle = 15,
-        NightInner = 16,
-        LoopBattleDayOuterDb = 17,
-        ExploreDayMiddleDb = 18,
-        SuspenseDayInnerDb = 19,
-        NightOuterDb = 20,
-        NightMiddleDb = 21,
-        NightInnerDb = 22,
-        DayOuterBoundaryPercent = 23,
-        DayMiddleBoundaryPercent = 24,
-        DayInnerBoundaryPercent = 25,
-        NightOuterBoundaryPercent = 26,
-        NightMiddleBoundaryPercent = 27,
-        NightInnerBoundaryPercent = 28,
-        EnableFlags = 29,
-        WaitTimeMinTimeOnDaytimeMin = 30,
-        LoopFadeOutCrossfadeOverlapNighttimeMin = 31,
-        RecoveryTimeCrossfadeTimeDaytimeMax = 32,
-        NighttimeMax = 33,
-        IntroDaytime = 34,
-        OutroNighttime = 35,
-        DATA = 36,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Name = 10,
+        Type = 11,
+        LoopBattleDayOuter = 12,
+        ExploreDayMiddle = 13,
+        SuspenseDayInner = 14,
+        NightOuter = 15,
+        NightMiddle = 16,
+        NightInner = 17,
+        LoopBattleDayOuterDb = 18,
+        ExploreDayMiddleDb = 19,
+        SuspenseDayInnerDb = 20,
+        NightOuterDb = 21,
+        NightMiddleDb = 22,
+        NightInnerDb = 23,
+        DayOuterBoundaryPercent = 24,
+        DayMiddleBoundaryPercent = 25,
+        DayInnerBoundaryPercent = 26,
+        NightOuterBoundaryPercent = 27,
+        NightMiddleBoundaryPercent = 28,
+        NightInnerBoundaryPercent = 29,
+        EnableFlags = 30,
+        WaitTimeMinTimeOnDaytimeMin = 31,
+        LoopFadeOutCrossfadeOverlapNighttimeMin = 32,
+        RecoveryTimeCrossfadeTimeDaytimeMax = 33,
+        NighttimeMax = 34,
+        IntroDaytime = 35,
+        OutroNighttime = 36,
+        DATA = 37,
     }
     #endregion
 
@@ -1776,7 +1779,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 28;
 
-        public const ushort FieldCount = 37;
+        public const ushort FieldCount = 38;
 
         public static readonly Type MaskType = typeof(MediaSet.Mask<>);
 
@@ -2228,6 +2231,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (MediaSet_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MediaSet_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (MediaSet_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (MediaSet_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2254,6 +2259,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (MediaSet_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MediaSet_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (MediaSet_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

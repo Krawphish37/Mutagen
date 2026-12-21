@@ -306,6 +306,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -337,6 +338,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1679,30 +1681,31 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Flags = 10,
-        Topic = 11,
-        PreviousDialog = 12,
-        SharedDialog = 13,
-        DialogGroup = 14,
-        OverrideFileName = 15,
-        Responses = 16,
-        Conditions = 17,
-        Prompt = 18,
-        Speaker = 19,
-        StartScene = 20,
-        INTV = 21,
-        ForcedAlias = 22,
-        AudioOutputOverride = 23,
-        GreetDistance = 24,
-        SetParentQuestStage = 25,
-        StartScenePhase = 26,
-        Challenge = 27,
-        ResetGlobal = 28,
-        SubtitlePriority = 29,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Flags = 11,
+        Topic = 12,
+        PreviousDialog = 13,
+        SharedDialog = 14,
+        DialogGroup = 15,
+        OverrideFileName = 16,
+        Responses = 17,
+        Conditions = 18,
+        Prompt = 19,
+        Speaker = 20,
+        StartScene = 21,
+        INTV = 22,
+        ForcedAlias = 23,
+        AudioOutputOverride = 24,
+        GreetDistance = 25,
+        SetParentQuestStage = 26,
+        StartScenePhase = 27,
+        Challenge = 28,
+        ResetGlobal = 29,
+        SubtitlePriority = 30,
     }
     #endregion
 
@@ -1715,7 +1718,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(DialogResponses.Mask<>);
 
@@ -2163,6 +2166,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (DialogResponses_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (DialogResponses_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (DialogResponses_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (DialogResponses_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -2189,6 +2194,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (DialogResponses_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (DialogResponses_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (DialogResponses_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

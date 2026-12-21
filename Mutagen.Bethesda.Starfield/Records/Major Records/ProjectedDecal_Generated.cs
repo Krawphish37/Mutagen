@@ -266,6 +266,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -294,6 +295,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1507,27 +1509,28 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        ObjectPaletteDefaults = 12,
-        DefaultLayer = 13,
-        XALG = 14,
-        Components = 15,
-        Transforms = 16,
-        PTTA = 17,
-        SnapBehavior = 18,
-        Material = 19,
-        UnknownData1 = 20,
-        UnknownData2 = 21,
-        UnknownData3 = 22,
-        UnknownData4 = 23,
-        UnknownData5 = 24,
-        UnknownData6 = 25,
-        DATADataTypeState = 26,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        ObjectPaletteDefaults = 13,
+        DefaultLayer = 14,
+        XALG = 15,
+        Components = 16,
+        Transforms = 17,
+        PTTA = 18,
+        SnapBehavior = 19,
+        Material = 20,
+        UnknownData1 = 21,
+        UnknownData2 = 22,
+        UnknownData3 = 23,
+        UnknownData4 = 24,
+        UnknownData5 = 25,
+        UnknownData6 = 26,
+        DATADataTypeState = 27,
     }
     #endregion
 
@@ -1540,7 +1543,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 18;
 
-        public const ushort FieldCount = 27;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(ProjectedDecal.Mask<>);
 
@@ -1955,6 +1958,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (ProjectedDecal_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ProjectedDecal_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (ProjectedDecal_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (ProjectedDecal_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1981,6 +1986,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (ProjectedDecal_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ProjectedDecal_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (ProjectedDecal_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

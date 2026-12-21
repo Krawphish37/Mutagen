@@ -256,6 +256,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -283,6 +284,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1593,26 +1595,27 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Name = 9,
-        Description = 10,
-        Relations = 11,
-        Data = 12,
-        Older = 13,
-        Younger = 14,
-        Voices = 15,
-        DefaultHairStyles = 16,
-        DefaultHairColors = 17,
-        FacegenMainClamp = 18,
-        FacegenFaceClamp = 19,
-        UnusedATTR = 20,
-        HeadData = 21,
-        BodyData = 22,
-        Hairs = 23,
-        Eyes = 24,
-        FaceGenData = 25,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Name = 10,
+        Description = 11,
+        Relations = 12,
+        Data = 13,
+        Older = 14,
+        Younger = 15,
+        Voices = 16,
+        DefaultHairStyles = 17,
+        DefaultHairColors = 18,
+        FacegenMainClamp = 19,
+        FacegenFaceClamp = 20,
+        UnusedATTR = 21,
+        HeadData = 22,
+        BodyData = 23,
+        Hairs = 24,
+        Eyes = 25,
+        FaceGenData = 26,
     }
     #endregion
 
@@ -1625,7 +1628,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 17;
 
-        public const ushort FieldCount = 26;
+        public const ushort FieldCount = 27;
 
         public static readonly Type MaskType = typeof(Race.Mask<>);
 
@@ -2090,6 +2093,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Race_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Race_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Race_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Race_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2116,6 +2121,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Race_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Race_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Race_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

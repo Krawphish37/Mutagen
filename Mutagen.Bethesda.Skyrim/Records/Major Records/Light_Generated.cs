@@ -304,6 +304,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -335,6 +336,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1639,30 +1641,31 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        Model = 11,
-        Destructible = 12,
-        Name = 13,
-        Icons = 14,
-        Time = 15,
-        Radius = 16,
-        Color = 17,
-        Flags = 18,
-        FalloffExponent = 19,
-        FOV = 20,
-        NearClip = 21,
-        FlickerPeriod = 22,
-        FlickerIntensityAmplitude = 23,
-        FlickerMovementAmplitude = 24,
-        Value = 25,
-        Weight = 26,
-        FadeValue = 27,
-        Sound = 28,
-        Lens = 29,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        Model = 12,
+        Destructible = 13,
+        Name = 14,
+        Icons = 15,
+        Time = 16,
+        Radius = 17,
+        Color = 18,
+        Flags = 19,
+        FalloffExponent = 20,
+        FOV = 21,
+        NearClip = 22,
+        FlickerPeriod = 23,
+        FlickerIntensityAmplitude = 24,
+        FlickerMovementAmplitude = 25,
+        Value = 26,
+        Weight = 27,
+        FadeValue = 28,
+        Sound = 29,
+        Lens = 30,
     }
     #endregion
 
@@ -1675,7 +1678,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(Light.Mask<>);
 
@@ -2118,6 +2121,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Light_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Light_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Light_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Light_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -2144,6 +2149,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Light_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Light_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Light_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -350,6 +350,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -380,6 +381,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1783,29 +1785,30 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        ObjectBounds = 9,
-        PreviewTransform = 10,
-        Name = 11,
-        Keywords = 12,
-        Model = 13,
-        Icons = 14,
-        PickUpSound = 15,
-        PutDownSound = 16,
-        EquipmentType = 17,
-        CraftingSound = 18,
-        Destructible = 19,
-        Description = 20,
-        Weight = 21,
-        Value = 22,
-        Flags = 23,
-        Addiction = 24,
-        AddictionChance = 25,
-        ConsumeSound = 26,
-        AddictionName = 27,
-        Effects = 28,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        ObjectBounds = 10,
+        PreviewTransform = 11,
+        Name = 12,
+        Keywords = 13,
+        Model = 14,
+        Icons = 15,
+        PickUpSound = 16,
+        PutDownSound = 17,
+        EquipmentType = 18,
+        CraftingSound = 19,
+        Destructible = 20,
+        Description = 21,
+        Weight = 22,
+        Value = 23,
+        Flags = 24,
+        Addiction = 25,
+        AddictionChance = 26,
+        ConsumeSound = 27,
+        AddictionName = 28,
+        Effects = 29,
     }
     #endregion
 
@@ -1818,7 +1821,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 20;
 
-        public const ushort FieldCount = 29;
+        public const ushort FieldCount = 30;
 
         public static readonly Type MaskType = typeof(Ingestible.Mask<>);
 
@@ -2291,6 +2294,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Ingestible_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Ingestible_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Ingestible_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Ingestible_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -2317,6 +2322,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Ingestible_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Ingestible_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Ingestible_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -187,6 +187,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem TextureLowerLayer,
                 TItem TextureUpperLayer,
@@ -203,6 +204,7 @@ namespace Mutagen.Bethesda.Oblivion
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.TextureLowerLayer = TextureLowerLayer;
@@ -1134,15 +1136,16 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        OblivionMajorRecordFlags = 6,
-        TextureLowerLayer = 7,
-        TextureUpperLayer = 8,
-        Model = 9,
-        Colors = 10,
-        FogDistance = 11,
-        HDRData = 12,
-        Data = 13,
-        Sounds = 14,
+        UnknownSubrecordsPlace = 6,
+        OblivionMajorRecordFlags = 7,
+        TextureLowerLayer = 8,
+        TextureUpperLayer = 9,
+        Model = 10,
+        Colors = 11,
+        FogDistance = 12,
+        HDRData = 13,
+        Data = 14,
+        Sounds = 15,
     }
     #endregion
 
@@ -1155,7 +1158,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 16;
 
         public static readonly Type MaskType = typeof(Weather.Mask<>);
 
@@ -1489,6 +1492,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (Weather_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Weather_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Weather_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (Weather_FieldIndex)((int)index);
                 default:
@@ -1511,6 +1516,8 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Weather_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Weather_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Weather_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -145,14 +145,12 @@ public static class IMajorRecordGetterExt
     
 /// <summary>
 /// Subrecords a record holds but no field claims. They're kept as raw bytes (UnknownSubrecords), with the plugin and
-/// master list they were read under (UnknownSubrecordsSource). They are not written.
+/// master list they were read under (UnknownSubrecordsSource) and where each stood (UnknownSubrecordsPlace). A write
+/// puts them back where it can (<see cref="UnknownSubrecordsWriting"/>, M1).
 /// </summary>
 public static class MajorRecordUnknownSubrecords
 {
-    internal static string SourceKey(IReadOnlyMasterReferenceCollection masters)
-    {
-        return masters.CurrentMod + "|" + string.Join("|", masters.Masters.Select(x => x.Master.ToString()));
-    }
+    internal static string SourceKey(IReadOnlySeparatedMasterPackage masters) => UnknownSubrecordsWriting.SourceKey(masters);
 
     internal static byte[] Append(byte[]? existing, ReadOnlySpan<byte> subrecord)
     {
@@ -164,15 +162,53 @@ public static class MajorRecordUnknownSubrecords
 
     internal static void Keep(IMajorRecordInternal item, MutagenFrame frame, int contentLength)
     {
-        var total = frame.MetaData.Constants.SubConstants.HeaderLength + contentLength;
+        var constants = frame.MetaData.Constants;
+        var total = constants.SubConstants.HeaderLength + contentLength;
         // A length that runs past the record's end is no whole subrecord (the bytes before it were read wrong, or the
         // file is damaged): nothing is kept, and the read goes on as official's did, past the end
         if (total > frame.Remaining) return;
         var pos = frame.Position;
-        var memory = frame.ReadMemory(total);
+        // After an XXXX the real length was handed over: the XXXX is kept with its subrecord
+        var overflow = frame.GetSubrecordHeader().ContentLength != contentLength
+            ? constants.SubConstants.HeaderLength + 4
+            : 0;
+        // Where the record's content starts in this frame: a decompressed record's frame holds the content alone; else
+        // the frame starts after the record's type and length
+        var contentStart = item.IsCompressed
+            ? frame.InitialPosition
+            : frame.InitialPosition + constants.MajorConstants.HeaderLength - constants.MajorConstants.TypeAndLengthLength;
+        var unitStart = pos - overflow;
+        if (unitStart < contentStart) overflow = 0;
+        frame.Position = pos - overflow;
+        // Bytes, not memory: a file stream's memory read gives no more than its buffer holds
+        var memory = frame.ReadBytes(total + overflow);
         frame.Position = pos;
         item.UnknownSubrecords = Append(item.UnknownSubrecords?.ToArray(), memory);
-        item.UnknownSubrecordsSource = SourceKey(frame.MetaData.MasterReferences.Raw);
+        item.UnknownSubrecordsSource = SourceKey(frame.MetaData.MasterReferences);
+        if (pos - overflow >= contentStart && frame.FinalLocation > contentStart)
+        {
+            var content = ContentOf(item, frame, contentStart);
+            item.UnknownSubrecordsPlace = UnknownSubrecordsWriting.NotePlace(item, content.Span,
+                checked((int)(pos - overflow - contentStart)), checked((int)(pos + total - contentStart)),
+                constants, item.UnknownSubrecordsPlace);
+        }
+    }
+
+    // The record's content, read once per record (a record with many unread subrecords reads it for each)
+    [ThreadStatic] private static object? _contentOf;
+    [ThreadStatic] private static byte[]? _content;
+
+    private static ReadOnlyMemorySlice<byte> ContentOf(object item, MutagenFrame frame, long contentStart)
+    {
+        if (!ReferenceEquals(_contentOf, item) || _content == null)
+        {
+            var pos = frame.Position;
+            frame.Position = contentStart;
+            _content = frame.ReadBytes(checked((int)(frame.FinalLocation - contentStart)));
+            frame.Position = pos;
+            _contentOf = item;
+        }
+        return _content;
     }
 }
 
@@ -185,19 +221,28 @@ internal abstract partial class MajorRecordBinaryOverlay : IMajorRecordGetter
     public ReadOnlyMemorySlice<byte>? UnknownSubrecords => _unknownSubrecords;
     private byte[]? _unknownSubrecords;
     public string? UnknownSubrecordsSource { get; private set; }
+    public string? UnknownSubrecordsPlace { get; private set; }
 
     /// <summary>
-    /// Keeps a subrecord no field claimed, with its header. The stream stays where it is. After an XXXX the real length
-    /// is the one the XXXX gave (lengthOverride), as in the full read.
+    /// Keeps a subrecord no field claimed, with its header, and notes where it stood. The stream stays where it is.
+    /// After an XXXX the real length is the one the XXXX gave (lengthOverride), as in the full read, and the XXXX is
+    /// kept with it. offset: where the record's content starts in the stream.
     /// </summary>
-    protected void KeepUnknownSubrecord(OverlayStream stream, int? lengthOverride = null)
+    protected void KeepUnknownSubrecord(OverlayStream stream, int offset, int? lengthOverride = null)
     {
         var header = stream.GetSubrecordHeader();
         var total = lengthOverride is { } length ? header.HeaderLength + length : header.TotalLength;
         // As the full read: a length past the record's end is no whole subrecord, and nothing is kept
         if (total > stream.Remaining) return;
-        _unknownSubrecords = MajorRecordUnknownSubrecords.Append(_unknownSubrecords, stream.RemainingMemory.Slice(0, total));
-        UnknownSubrecordsSource = MajorRecordUnknownSubrecords.SourceKey(_package.MetaData.MasterReferences.Raw);
+        var start = stream.Position - offset;
+        var overflow = lengthOverride != null && start >= header.HeaderLength + 4 ? header.HeaderLength + 4 : 0;
+        var unitStart = start - overflow;
+        if (unitStart < 0 || unitStart + overflow + total > _recordData.Length) return;
+        _unknownSubrecords = MajorRecordUnknownSubrecords.Append(_unknownSubrecords,
+            _recordData.Span.Slice(unitStart, overflow + total));
+        UnknownSubrecordsSource = MajorRecordUnknownSubrecords.SourceKey(_package.MetaData.MasterReferences);
+        UnknownSubrecordsPlace = UnknownSubrecordsWriting.NotePlace(this, _recordData.Span, unitStart,
+            unitStart + overflow + total, _package.MetaData.Constants, UnknownSubrecordsPlace);
     }
 
     protected abstract ushort? FormVersionAbstract { get; }

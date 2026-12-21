@@ -336,6 +336,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -384,6 +385,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -2073,47 +2075,48 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Name = 9,
-        DecksPercentBeforeShuffle = 10,
-        BlackJackPayoutRatio = 11,
-        SlotReelSymbol1 = 12,
-        SlotReelSymbol2 = 13,
-        SlotReelSymbol3 = 14,
-        SlotReelSymbol4 = 15,
-        SlotReelSymbol5 = 16,
-        SlotReelSymbol6 = 17,
-        SlotReelSymbolW = 18,
-        NumberOfDecks = 19,
-        MaxWinnings = 20,
-        Currency = 21,
-        CasinoWinningsQuest = 22,
-        DealerStayOnSoft17 = 23,
-        ChipModelOneDollar = 24,
-        ChipModelFiveDollar = 25,
-        ChipModelTenDollar = 26,
-        ChipModelTwentyFiveDollar = 27,
-        ChipModelOneHundredDollar = 28,
-        ChipModelFiveHundredDollar = 29,
-        ChipModelRoulette = 30,
-        SlotMachineModel = 31,
-        SlotMachineModel2 = 32,
-        BlackJackTableModel = 33,
-        BlackJackTableModelRelated = 34,
-        RouletteTableModel = 35,
-        SlotReelTextureSymbol1 = 36,
-        SlotReelTextureSymbol2 = 37,
-        SlotReelTextureSymbol3 = 38,
-        SlotReelTextureSymbol4 = 39,
-        SlotReelTextureSymbol5 = 40,
-        SlotReelTextureSymbol6 = 41,
-        SlotReelTextureSymbolW = 42,
-        BlackJackDeckTexture1 = 43,
-        BlackJackDeckTexture2 = 44,
-        BlackJackDeckTexture3 = 45,
-        BlackJackDeckTexture4 = 46,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Name = 10,
+        DecksPercentBeforeShuffle = 11,
+        BlackJackPayoutRatio = 12,
+        SlotReelSymbol1 = 13,
+        SlotReelSymbol2 = 14,
+        SlotReelSymbol3 = 15,
+        SlotReelSymbol4 = 16,
+        SlotReelSymbol5 = 17,
+        SlotReelSymbol6 = 18,
+        SlotReelSymbolW = 19,
+        NumberOfDecks = 20,
+        MaxWinnings = 21,
+        Currency = 22,
+        CasinoWinningsQuest = 23,
+        DealerStayOnSoft17 = 24,
+        ChipModelOneDollar = 25,
+        ChipModelFiveDollar = 26,
+        ChipModelTenDollar = 27,
+        ChipModelTwentyFiveDollar = 28,
+        ChipModelOneHundredDollar = 29,
+        ChipModelFiveHundredDollar = 30,
+        ChipModelRoulette = 31,
+        SlotMachineModel = 32,
+        SlotMachineModel2 = 33,
+        BlackJackTableModel = 34,
+        BlackJackTableModelRelated = 35,
+        RouletteTableModel = 36,
+        SlotReelTextureSymbol1 = 37,
+        SlotReelTextureSymbol2 = 38,
+        SlotReelTextureSymbol3 = 39,
+        SlotReelTextureSymbol4 = 40,
+        SlotReelTextureSymbol5 = 41,
+        SlotReelTextureSymbol6 = 42,
+        SlotReelTextureSymbolW = 43,
+        BlackJackDeckTexture1 = 44,
+        BlackJackDeckTexture2 = 45,
+        BlackJackDeckTexture3 = 46,
+        BlackJackDeckTexture4 = 47,
     }
     #endregion
 
@@ -2126,7 +2129,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 38;
 
-        public const ushort FieldCount = 47;
+        public const ushort FieldCount = 48;
 
         public static readonly Type MaskType = typeof(Casino.Mask<>);
 
@@ -2617,6 +2620,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Casino_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Casino_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Casino_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Casino_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2643,6 +2648,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Casino_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Casino_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Casino_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

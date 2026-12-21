@@ -327,6 +327,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -359,6 +360,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1792,31 +1794,32 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        ObjectBounds = 9,
-        Name = 10,
-        Keywords = 11,
-        MenuDisplayObject = 12,
-        EquipmentType = 13,
-        Description = 14,
-        Model = 15,
-        Destructible = 16,
-        PickUpSound = 17,
-        PutDownSound = 18,
-        Value = 19,
-        Weight = 20,
-        BaseCost = 21,
-        Flags = 22,
-        Type = 23,
-        ChargeTime = 24,
-        CastType = 25,
-        TargetType = 26,
-        CastDuration = 27,
-        Range = 28,
-        HalfCostPerk = 29,
-        Effects = 30,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        ObjectBounds = 10,
+        Name = 11,
+        Keywords = 12,
+        MenuDisplayObject = 13,
+        EquipmentType = 14,
+        Description = 15,
+        Model = 16,
+        Destructible = 17,
+        PickUpSound = 18,
+        PutDownSound = 19,
+        Value = 20,
+        Weight = 21,
+        BaseCost = 22,
+        Flags = 23,
+        Type = 24,
+        ChargeTime = 25,
+        CastType = 26,
+        TargetType = 27,
+        CastDuration = 28,
+        Range = 29,
+        HalfCostPerk = 30,
+        Effects = 31,
     }
     #endregion
 
@@ -1829,7 +1832,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 22;
 
-        public const ushort FieldCount = 31;
+        public const ushort FieldCount = 32;
 
         public static readonly Type MaskType = typeof(Scroll.Mask<>);
 
@@ -2291,6 +2294,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Scroll_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Scroll_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Scroll_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Scroll_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -2317,6 +2322,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Scroll_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Scroll_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Scroll_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

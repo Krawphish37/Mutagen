@@ -453,6 +453,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -488,6 +489,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2938,34 +2940,35 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        PersistentActorReferencesAdded = 9,
-        PersistentActorReferencesStatic = 10,
-        PersistentActorReferencesRemoved = 11,
-        UniqueActorReferencesAdded = 12,
-        UniqueActorReferencesStatic = 13,
-        UniqueActorReferencesRemoved = 14,
-        LocationRefTypeReferencesAdded = 15,
-        LocationRefTypeReferencesStatic = 16,
-        LocationRefTypeReferencesRemoved = 17,
-        WorldspaceCellsAdded = 18,
-        WorldspaceCellsStatic = 19,
-        WorldspaceCellsRemoved = 20,
-        InitiallyDisabledReferencesAdded = 21,
-        InitiallyDisabledReferencesStatic = 22,
-        EnableParentReferencesAdded = 23,
-        EnableParentReferencesStatic = 24,
-        Name = 25,
-        Keywords = 26,
-        ParentLocation = 27,
-        Music = 28,
-        UnreportedCrimeFaction = 29,
-        WorldLocationMarkerRef = 30,
-        WorldLocationRadius = 31,
-        ActorFadeMult = 32,
-        Color = 33,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        PersistentActorReferencesAdded = 10,
+        PersistentActorReferencesStatic = 11,
+        PersistentActorReferencesRemoved = 12,
+        UniqueActorReferencesAdded = 13,
+        UniqueActorReferencesStatic = 14,
+        UniqueActorReferencesRemoved = 15,
+        LocationRefTypeReferencesAdded = 16,
+        LocationRefTypeReferencesStatic = 17,
+        LocationRefTypeReferencesRemoved = 18,
+        WorldspaceCellsAdded = 19,
+        WorldspaceCellsStatic = 20,
+        WorldspaceCellsRemoved = 21,
+        InitiallyDisabledReferencesAdded = 22,
+        InitiallyDisabledReferencesStatic = 23,
+        EnableParentReferencesAdded = 24,
+        EnableParentReferencesStatic = 25,
+        Name = 26,
+        Keywords = 27,
+        ParentLocation = 28,
+        Music = 29,
+        UnreportedCrimeFaction = 30,
+        WorldLocationMarkerRef = 31,
+        WorldLocationRadius = 32,
+        ActorFadeMult = 33,
+        Color = 34,
     }
     #endregion
 
@@ -2978,7 +2981,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 25;
 
-        public const ushort FieldCount = 34;
+        public const ushort FieldCount = 35;
 
         public static readonly Type MaskType = typeof(Location.Mask<>);
 
@@ -3644,6 +3647,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Location_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Location_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Location_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Location_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -3670,6 +3675,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Location_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Location_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Location_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -506,6 +506,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -565,6 +566,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2750,58 +2752,59 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        ObjectPaletteDefaults = 12,
-        XALG = 13,
-        Components = 14,
-        Name = 15,
-        Model = 16,
-        Destructible = 17,
-        Unused = 18,
-        Flags = 19,
-        Type = 20,
-        Gravity = 21,
-        Speed = 22,
-        Range = 23,
-        Light = 24,
-        MuzzleFlash = 25,
-        ExplosionAltTriggerProximity = 26,
-        ExplosionAltTriggerTimer = 27,
-        Explosion = 28,
-        MuzzleFlashDuration = 29,
-        FadeDuration = 30,
-        ImpactForce = 31,
-        DefaultWeaponSource = 32,
-        ConeSpread = 33,
-        CollisionRadius = 34,
-        Lifetime = 35,
-        RelaunchInterval = 36,
-        DecalData = 37,
-        CollisionLayer = 38,
-        TracerFrequency = 39,
-        UnknownPROD1 = 40,
-        UnknownPRODString1 = 41,
-        UnknownPROD2 = 42,
-        UnknownPROD3 = 43,
-        UnknownPROD4 = 44,
-        UnknownPRODString2 = 45,
-        UnknownPROD5 = 46,
-        UnknownPROD6 = 47,
-        UnknownPROD7 = 48,
-        UnknownPROD8 = 49,
-        MuzzleFlashModel = 50,
-        TextureFilesHashes = 51,
-        FLLD = 52,
-        ActiveSound = 53,
-        CountdownEndSound = 54,
-        DisableSound = 55,
-        SoundLevel = 56,
-        CurveTable = 57,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        ObjectPaletteDefaults = 13,
+        XALG = 14,
+        Components = 15,
+        Name = 16,
+        Model = 17,
+        Destructible = 18,
+        Unused = 19,
+        Flags = 20,
+        Type = 21,
+        Gravity = 22,
+        Speed = 23,
+        Range = 24,
+        Light = 25,
+        MuzzleFlash = 26,
+        ExplosionAltTriggerProximity = 27,
+        ExplosionAltTriggerTimer = 28,
+        Explosion = 29,
+        MuzzleFlashDuration = 30,
+        FadeDuration = 31,
+        ImpactForce = 32,
+        DefaultWeaponSource = 33,
+        ConeSpread = 34,
+        CollisionRadius = 35,
+        Lifetime = 36,
+        RelaunchInterval = 37,
+        DecalData = 38,
+        CollisionLayer = 39,
+        TracerFrequency = 40,
+        UnknownPROD1 = 41,
+        UnknownPRODString1 = 42,
+        UnknownPROD2 = 43,
+        UnknownPROD3 = 44,
+        UnknownPROD4 = 45,
+        UnknownPRODString2 = 46,
+        UnknownPROD5 = 47,
+        UnknownPROD6 = 48,
+        UnknownPROD7 = 49,
+        UnknownPROD8 = 50,
+        MuzzleFlashModel = 51,
+        TextureFilesHashes = 52,
+        FLLD = 53,
+        ActiveSound = 54,
+        CountdownEndSound = 55,
+        DisableSound = 56,
+        SoundLevel = 57,
+        CurveTable = 58,
     }
     #endregion
 
@@ -2814,7 +2817,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 49;
 
-        public const ushort FieldCount = 58;
+        public const ushort FieldCount = 59;
 
         public static readonly Type MaskType = typeof(Projectile.Mask<>);
 
@@ -3473,6 +3476,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Projectile_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Projectile_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Projectile_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Projectile_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3499,6 +3504,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Projectile_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Projectile_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Projectile_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -492,6 +492,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -541,6 +542,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -3171,48 +3173,49 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        Components = 9,
-        Name = 10,
-        Flags = 11,
-        Grid = 12,
-        Lighting = 13,
-        MaxHeightData = 14,
-        LightingTemplate = 15,
-        WaterHeight = 16,
-        XILS = 17,
-        LightLayers = 18,
-        CellSkyRegion = 19,
-        Ownership = 20,
-        Location = 21,
-        Water = 22,
-        WaterType = 23,
-        ShipBlueprintSnapLinks = 24,
-        AcousticSpace = 25,
-        ImageSpace = 26,
-        WaterEnvironmentMap = 27,
-        LockList = 28,
-        Music = 29,
-        GlobalDirtLayerMaterial = 30,
-        GlobalDirtLayerInheritBiomeLayer = 31,
-        TimeOfDay = 32,
-        LinkedReferences = 33,
-        IsLinkedRefTransient = 34,
-        EnvironmentMap = 35,
-        WaterVelocities = 36,
-        Traversals = 37,
-        NumTraversalFluffBytes = 38,
-        NavigationMeshes = 39,
-        Timestamp = 40,
-        UnknownGroupData = 41,
-        PersistentTimestamp = 42,
-        PersistentUnknownGroupData = 43,
-        Persistent = 44,
-        TemporaryTimestamp = 45,
-        TemporaryUnknownGroupData = 46,
-        Temporary = 47,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        Components = 10,
+        Name = 11,
+        Flags = 12,
+        Grid = 13,
+        Lighting = 14,
+        MaxHeightData = 15,
+        LightingTemplate = 16,
+        WaterHeight = 17,
+        XILS = 18,
+        LightLayers = 19,
+        CellSkyRegion = 20,
+        Ownership = 21,
+        Location = 22,
+        Water = 23,
+        WaterType = 24,
+        ShipBlueprintSnapLinks = 25,
+        AcousticSpace = 26,
+        ImageSpace = 27,
+        WaterEnvironmentMap = 28,
+        LockList = 29,
+        Music = 30,
+        GlobalDirtLayerMaterial = 31,
+        GlobalDirtLayerInheritBiomeLayer = 32,
+        TimeOfDay = 33,
+        LinkedReferences = 34,
+        IsLinkedRefTransient = 35,
+        EnvironmentMap = 36,
+        WaterVelocities = 37,
+        Traversals = 38,
+        NumTraversalFluffBytes = 39,
+        NavigationMeshes = 40,
+        Timestamp = 41,
+        UnknownGroupData = 42,
+        PersistentTimestamp = 43,
+        PersistentUnknownGroupData = 44,
+        Persistent = 45,
+        TemporaryTimestamp = 46,
+        TemporaryUnknownGroupData = 47,
+        Temporary = 48,
     }
     #endregion
 
@@ -3225,7 +3228,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 39;
 
-        public const ushort FieldCount = 48;
+        public const ushort FieldCount = 49;
 
         public static readonly Type MaskType = typeof(Cell.Mask<>);
 
@@ -4372,6 +4375,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Cell_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Cell_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Cell_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Cell_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -4398,6 +4403,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Cell_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Cell_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Cell_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

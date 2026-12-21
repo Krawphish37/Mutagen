@@ -412,6 +412,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -444,6 +445,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2381,31 +2383,32 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        FLLD = 12,
-        Name = 13,
-        ObjectPaletteDefaults = 14,
-        Transforms = 15,
-        XALG = 16,
-        Components = 17,
-        Model = 18,
-        BaseObjectList = 19,
-        RankTemplate = 20,
-        MNAM = 21,
-        LegendaryMods = 22,
-        LnamEntries = 23,
-        IncludeFilters = 24,
-        ExcludeFilters = 25,
-        FNAM = 26,
-        KNAM = 27,
-        GNAM = 28,
-        HNAM = 29,
-        JNAM = 30,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        FLLD = 13,
+        Name = 14,
+        ObjectPaletteDefaults = 15,
+        Transforms = 16,
+        XALG = 17,
+        Components = 18,
+        Model = 19,
+        BaseObjectList = 20,
+        RankTemplate = 21,
+        MNAM = 22,
+        LegendaryMods = 23,
+        LnamEntries = 24,
+        IncludeFilters = 25,
+        ExcludeFilters = 26,
+        FNAM = 27,
+        KNAM = 28,
+        GNAM = 29,
+        HNAM = 30,
+        JNAM = 31,
     }
     #endregion
 
@@ -2418,7 +2421,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 22;
 
-        public const ushort FieldCount = 31;
+        public const ushort FieldCount = 32;
 
         public static readonly Type MaskType = typeof(LegendaryItem.Mask<>);
 
@@ -3027,6 +3030,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (LegendaryItem_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (LegendaryItem_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (LegendaryItem_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (LegendaryItem_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3053,6 +3058,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (LegendaryItem_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (LegendaryItem_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (LegendaryItem_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -305,6 +305,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -339,6 +340,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1746,33 +1748,34 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Base = 9,
-        EncounterZone = 10,
-        RagdollData = 11,
-        RagdollBipedRotation = 12,
-        Patrol = 13,
-        LevelModifier = 14,
-        Owner = 15,
-        FactionRank = 16,
-        MerchantContainer = 17,
-        Count = 18,
-        Radius = 19,
-        Health = 20,
-        LinkedDecals = 21,
-        LinkedReference = 22,
-        LinkedReferenceColor = 23,
-        ActivateParents = 24,
-        EnableParent = 25,
-        EmittanceLight = 26,
-        MultiboundReference = 27,
-        ActivationPrompt = 28,
-        IsIgnoredBySandbox = 29,
-        Scale = 30,
-        Position = 31,
-        Rotation = 32,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Base = 10,
+        EncounterZone = 11,
+        RagdollData = 12,
+        RagdollBipedRotation = 13,
+        Patrol = 14,
+        LevelModifier = 15,
+        Owner = 16,
+        FactionRank = 17,
+        MerchantContainer = 18,
+        Count = 19,
+        Radius = 20,
+        Health = 21,
+        LinkedDecals = 22,
+        LinkedReference = 23,
+        LinkedReferenceColor = 24,
+        ActivateParents = 25,
+        EnableParent = 26,
+        EmittanceLight = 27,
+        MultiboundReference = 28,
+        ActivationPrompt = 29,
+        IsIgnoredBySandbox = 30,
+        Scale = 31,
+        Position = 32,
+        Rotation = 33,
     }
     #endregion
 
@@ -1785,7 +1788,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 24;
 
-        public const ushort FieldCount = 33;
+        public const ushort FieldCount = 34;
 
         public static readonly Type MaskType = typeof(PlacedCreature.Mask<>);
 
@@ -2250,6 +2253,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (PlacedCreature_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedCreature_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedCreature_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (PlacedCreature_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2276,6 +2281,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (PlacedCreature_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedCreature_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (PlacedCreature_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

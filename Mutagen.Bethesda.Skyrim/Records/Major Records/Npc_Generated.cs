@@ -643,6 +643,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -698,6 +699,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -3325,54 +3327,55 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        Configuration = 11,
-        Factions = 12,
-        DeathItem = 13,
-        Voice = 14,
-        Template = 15,
-        Race = 16,
-        ActorEffect = 17,
-        Destructible = 18,
-        WornArmor = 19,
-        FarAwayModel = 20,
-        AttackRace = 21,
-        Attacks = 22,
-        SpectatorOverridePackageList = 23,
-        ObserveDeadBodyOverridePackageList = 24,
-        GuardWarnOverridePackageList = 25,
-        CombatOverridePackageList = 26,
-        Perks = 27,
-        Items = 28,
-        AIData = 29,
-        Packages = 30,
-        Keywords = 31,
-        Class = 32,
-        Name = 33,
-        ShortName = 34,
-        PlayerSkills = 35,
-        HeadParts = 36,
-        HairColor = 37,
-        CombatStyle = 38,
-        GiftFilter = 39,
-        NAM5 = 40,
-        Height = 41,
-        Weight = 42,
-        SoundLevel = 43,
-        Sound = 44,
-        DefaultOutfit = 45,
-        SleepingOutfit = 46,
-        DefaultPackageList = 47,
-        CrimeFaction = 48,
-        HeadTexture = 49,
-        TextureLighting = 50,
-        FaceMorph = 51,
-        FaceParts = 52,
-        TintLayers = 53,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        Configuration = 12,
+        Factions = 13,
+        DeathItem = 14,
+        Voice = 15,
+        Template = 16,
+        Race = 17,
+        ActorEffect = 18,
+        Destructible = 19,
+        WornArmor = 20,
+        FarAwayModel = 21,
+        AttackRace = 22,
+        Attacks = 23,
+        SpectatorOverridePackageList = 24,
+        ObserveDeadBodyOverridePackageList = 25,
+        GuardWarnOverridePackageList = 26,
+        CombatOverridePackageList = 27,
+        Perks = 28,
+        Items = 29,
+        AIData = 30,
+        Packages = 31,
+        Keywords = 32,
+        Class = 33,
+        Name = 34,
+        ShortName = 35,
+        PlayerSkills = 36,
+        HeadParts = 37,
+        HairColor = 38,
+        CombatStyle = 39,
+        GiftFilter = 40,
+        NAM5 = 41,
+        Height = 42,
+        Weight = 43,
+        SoundLevel = 44,
+        Sound = 45,
+        DefaultOutfit = 46,
+        SleepingOutfit = 47,
+        DefaultPackageList = 48,
+        CrimeFaction = 49,
+        HeadTexture = 50,
+        TextureLighting = 51,
+        FaceMorph = 52,
+        FaceParts = 53,
+        TintLayers = 54,
     }
     #endregion
 
@@ -3385,7 +3388,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 45;
 
-        public const ushort FieldCount = 54;
+        public const ushort FieldCount = 55;
 
         public static readonly Type MaskType = typeof(Npc.Mask<>);
 
@@ -4170,6 +4173,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Npc_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Npc_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Npc_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Npc_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -4196,6 +4201,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Npc_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Npc_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Npc_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

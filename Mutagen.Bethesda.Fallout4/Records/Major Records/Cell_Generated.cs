@@ -537,6 +537,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -589,6 +590,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -3196,51 +3198,52 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        Name = 9,
-        Flags = 10,
-        PreVisFilesTimestamp = 11,
-        InPreVisFileOf = 12,
-        PreCombinedFilesTimestamp = 13,
-        Grid = 14,
-        Lighting = 15,
-        PrecombinedObjectLevelXY = 16,
-        PrecombinedObjectLevelZ = 17,
-        TVDT = 18,
-        MaxHeightData = 19,
-        LightingTemplate = 20,
-        WaterHeight = 21,
-        Regions = 22,
-        Location = 23,
-        XWCN = 24,
-        WaterVelocity = 25,
-        Water = 26,
-        Ownership = 27,
-        FactionRank = 28,
-        LockList = 29,
-        ExteriorLod = 30,
-        WaterEnvironmentMap = 31,
-        SkyAndWeatherFromRegion = 32,
-        AcousticSpace = 33,
-        EncounterZone = 34,
-        Music = 35,
-        ImageSpace = 36,
-        GodRays = 37,
-        PhysicsReferences = 38,
-        CombinedMeshes = 39,
-        CombinedMeshReferences = 40,
-        Landscape = 41,
-        NavigationMeshes = 42,
-        Timestamp = 43,
-        UnknownGroupData = 44,
-        PersistentTimestamp = 45,
-        PersistentUnknownGroupData = 46,
-        Persistent = 47,
-        TemporaryTimestamp = 48,
-        TemporaryUnknownGroupData = 49,
-        Temporary = 50,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        Name = 10,
+        Flags = 11,
+        PreVisFilesTimestamp = 12,
+        InPreVisFileOf = 13,
+        PreCombinedFilesTimestamp = 14,
+        Grid = 15,
+        Lighting = 16,
+        PrecombinedObjectLevelXY = 17,
+        PrecombinedObjectLevelZ = 18,
+        TVDT = 19,
+        MaxHeightData = 20,
+        LightingTemplate = 21,
+        WaterHeight = 22,
+        Regions = 23,
+        Location = 24,
+        XWCN = 25,
+        WaterVelocity = 26,
+        Water = 27,
+        Ownership = 28,
+        FactionRank = 29,
+        LockList = 30,
+        ExteriorLod = 31,
+        WaterEnvironmentMap = 32,
+        SkyAndWeatherFromRegion = 33,
+        AcousticSpace = 34,
+        EncounterZone = 35,
+        Music = 36,
+        ImageSpace = 37,
+        GodRays = 38,
+        PhysicsReferences = 39,
+        CombinedMeshes = 40,
+        CombinedMeshReferences = 41,
+        Landscape = 42,
+        NavigationMeshes = 43,
+        Timestamp = 44,
+        UnknownGroupData = 45,
+        PersistentTimestamp = 46,
+        PersistentUnknownGroupData = 47,
+        Persistent = 48,
+        TemporaryTimestamp = 49,
+        TemporaryUnknownGroupData = 50,
+        Temporary = 51,
     }
     #endregion
 
@@ -3253,7 +3256,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 42;
 
-        public const ushort FieldCount = 51;
+        public const ushort FieldCount = 52;
 
         public static readonly Type MaskType = typeof(Cell.Mask<>);
 
@@ -4216,6 +4219,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Cell_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Cell_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Cell_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Cell_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -4242,6 +4247,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Cell_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Cell_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Cell_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

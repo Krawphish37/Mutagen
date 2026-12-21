@@ -471,6 +471,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -513,6 +514,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2551,41 +2553,42 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        Transforms = 12,
-        Components = 13,
-        Name = 14,
-        ObjectEffect = 15,
-        WorldModel = 16,
-        FirstPersonFlags = 17,
-        Destructible = 18,
-        PickupSound = 19,
-        DropdownSound = 20,
-        EquipmentType = 21,
-        BlockBashImpactDataSet = 22,
-        AlternateBlockMaterial = 23,
-        Race = 24,
-        Keywords = 25,
-        Description = 26,
-        InstanceNaming = 27,
-        Armatures = 28,
-        Value = 29,
-        Weight = 30,
-        Health = 31,
-        ArmorRating = 32,
-        BaseAddonIndex = 33,
-        StaggerRating = 34,
-        Unused = 35,
-        Resistances = 36,
-        AttachParentSlots = 37,
-        ObjectTemplates = 38,
-        Voice = 39,
-        Foley = 40,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        Transforms = 13,
+        Components = 14,
+        Name = 15,
+        ObjectEffect = 16,
+        WorldModel = 17,
+        FirstPersonFlags = 18,
+        Destructible = 19,
+        PickupSound = 20,
+        DropdownSound = 21,
+        EquipmentType = 22,
+        BlockBashImpactDataSet = 23,
+        AlternateBlockMaterial = 24,
+        Race = 25,
+        Keywords = 26,
+        Description = 27,
+        InstanceNaming = 28,
+        Armatures = 29,
+        Value = 30,
+        Weight = 31,
+        Health = 32,
+        ArmorRating = 33,
+        BaseAddonIndex = 34,
+        StaggerRating = 35,
+        Unused = 36,
+        Resistances = 37,
+        AttachParentSlots = 38,
+        ObjectTemplates = 39,
+        Voice = 40,
+        Foley = 41,
     }
     #endregion
 
@@ -2598,7 +2601,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 32;
 
-        public const ushort FieldCount = 41;
+        public const ushort FieldCount = 42;
 
         public static readonly Type MaskType = typeof(Armor.Mask<>);
 
@@ -3281,6 +3284,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Armor_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Armor_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Armor_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Armor_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3307,6 +3312,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Armor_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Armor_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Armor_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

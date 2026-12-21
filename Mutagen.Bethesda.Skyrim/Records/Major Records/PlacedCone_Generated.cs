@@ -101,6 +101,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -130,6 +131,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags,
@@ -726,28 +728,29 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        EncounterZone = 10,
-        Owner = 11,
-        FactionRank = 12,
-        HeadTrackingWeight = 13,
-        FavorCost = 14,
-        Reflections = 15,
-        LinkedReferences = 16,
-        ActivateParents = 17,
-        EnableParent = 18,
-        Emittance = 19,
-        MultiBoundReference = 20,
-        IgnoredBySandbox = 21,
-        LocationRefTypes = 22,
-        LocationReference = 23,
-        DistantLodData = 24,
-        Scale = 25,
-        Placement = 26,
-        Projectile = 27,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        EncounterZone = 11,
+        Owner = 12,
+        FactionRank = 13,
+        HeadTrackingWeight = 14,
+        FavorCost = 15,
+        Reflections = 16,
+        LinkedReferences = 17,
+        ActivateParents = 18,
+        EnableParent = 19,
+        Emittance = 20,
+        MultiBoundReference = 21,
+        IgnoredBySandbox = 22,
+        LocationRefTypes = 23,
+        LocationReference = 24,
+        DistantLodData = 25,
+        Scale = 26,
+        Placement = 27,
+        Projectile = 28,
     }
     #endregion
 
@@ -760,7 +763,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 29;
 
         public static readonly Type MaskType = typeof(PlacedCone.Mask<>);
 
@@ -1007,6 +1010,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (PlacedCone_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedCone_FieldIndex)((int)index);
+                case APlacedTrap_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedCone_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.FormVersion:
                     return (PlacedCone_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.Version2:
@@ -1070,6 +1075,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (PlacedCone_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedCone_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedCone_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (PlacedCone_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1096,6 +1103,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (PlacedCone_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedCone_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (PlacedCone_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

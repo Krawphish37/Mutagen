@@ -226,6 +226,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -249,6 +250,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1786,22 +1788,23 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        AssociatedQuests = 9,
-        RemovedQuests = 10,
-        Name = 11,
-        Priority = 12,
-        DumbResponse = 13,
-        Type = 14,
-        Flags = 15,
-        InfoOrderMastersOnly = 16,
-        InfoOrderAllPreviousModules = 17,
-        Timestamp = 18,
-        Unknown = 19,
-        Responses = 20,
-        DATADataTypeState = 21,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        AssociatedQuests = 10,
+        RemovedQuests = 11,
+        Name = 12,
+        Priority = 13,
+        DumbResponse = 14,
+        Type = 15,
+        Flags = 16,
+        InfoOrderMastersOnly = 17,
+        InfoOrderAllPreviousModules = 18,
+        Timestamp = 19,
+        Unknown = 20,
+        Responses = 21,
+        DATADataTypeState = 22,
     }
     #endregion
 
@@ -1814,7 +1817,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 13;
 
-        public const ushort FieldCount = 22;
+        public const ushort FieldCount = 23;
 
         public static readonly Type MaskType = typeof(DialogTopic.Mask<>);
 
@@ -2326,6 +2329,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (DialogTopic_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (DialogTopic_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (DialogTopic_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (DialogTopic_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2352,6 +2357,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (DialogTopic_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (DialogTopic_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (DialogTopic_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

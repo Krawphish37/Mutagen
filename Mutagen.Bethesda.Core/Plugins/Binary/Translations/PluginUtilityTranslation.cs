@@ -666,9 +666,30 @@ internal static class PluginUtilityTranslation
                 // Skyrim's Update.esm (placed references with their base object) and Fallout 4's DLCCoast.esm
                 // (REFR 1DFB9E:Fallout4.esm, flags 0x20000020, NAME 8D0E06). Official wrote the header only.
                 writer.MetaData.FormVersion = item.FormVersion;
+                // Unread subrecords (M1): checked before anything of the record's content is written, since the write
+                // may be refused
+                var unknown = item.UnknownSubrecords;
+                if (unknown != null && !UnknownSubrecordsWriting.ShouldWrite(item, unknown.Value.Span, writer.MetaData))
+                {
+                    unknown = null;
+                }
                 using (CompressionExport.Compression(item.IsCompressed, writer, out var writerToUse))
                 {
-                    writeRecordTypes(item, writerToUse, translationParams);
+                    if (unknown == null)
+                    {
+                        writeRecordTypes(item, writerToUse, translationParams);
+                    }
+                    else
+                    {
+                        // The record's subrecords go to a buffer, then out with the unread ones put back in their places
+                        using var buffer = new MemoryStream();
+                        using (var bufferWriter = new MutagenWriter(buffer, writerToUse.MetaData, dispose: false))
+                        {
+                            writeRecordTypes(item, bufferWriter, translationParams);
+                        }
+                        UnknownSubrecordsWriting.Splice(writerToUse, buffer.GetBuffer().AsSpan(0, checked((int)buffer.Length)),
+                            unknown.Value.Span, item.UnknownSubrecordsPlace, writerToUse.MetaData.Constants);
+                    }
                     if (endMarker != null)
                     {
                         using (HeaderExport.Subrecord(writerToUse, endMarker.Value)) {}

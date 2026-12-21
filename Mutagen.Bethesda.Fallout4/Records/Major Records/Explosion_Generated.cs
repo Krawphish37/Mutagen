@@ -310,6 +310,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -344,6 +345,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1666,33 +1668,34 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        ObjectBounds = 9,
-        Name = 10,
-        Model = 11,
-        ObjectEffect = 12,
-        ImageSpaceModifier = 13,
-        Light = 14,
-        Sound1 = 15,
-        Sound2 = 16,
-        ImpactDataSet = 17,
-        PlacedObject = 18,
-        SpawnProjectile = 19,
-        Force = 20,
-        Damage = 21,
-        InnerRadius = 22,
-        OuterRadius = 23,
-        ISRadius = 24,
-        VerticalOffsetMult = 25,
-        Flags = 26,
-        SoundLevel = 27,
-        PlacedObjectAutoFadeDelay = 28,
-        Stagger = 29,
-        SpawnPosition = 30,
-        SpawnSpreadDegrees = 31,
-        SpawnCount = 32,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        ObjectBounds = 10,
+        Name = 11,
+        Model = 12,
+        ObjectEffect = 13,
+        ImageSpaceModifier = 14,
+        Light = 15,
+        Sound1 = 16,
+        Sound2 = 17,
+        ImpactDataSet = 18,
+        PlacedObject = 19,
+        SpawnProjectile = 20,
+        Force = 21,
+        Damage = 22,
+        InnerRadius = 23,
+        OuterRadius = 24,
+        ISRadius = 25,
+        VerticalOffsetMult = 26,
+        Flags = 27,
+        SoundLevel = 28,
+        PlacedObjectAutoFadeDelay = 29,
+        Stagger = 30,
+        SpawnPosition = 31,
+        SpawnSpreadDegrees = 32,
+        SpawnCount = 33,
     }
     #endregion
 
@@ -1705,7 +1708,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 24;
 
-        public const ushort FieldCount = 33;
+        public const ushort FieldCount = 34;
 
         public static readonly Type MaskType = typeof(Explosion.Mask<>);
 
@@ -2127,6 +2130,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Explosion_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Explosion_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Explosion_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Explosion_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -2153,6 +2158,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Explosion_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Explosion_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Explosion_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

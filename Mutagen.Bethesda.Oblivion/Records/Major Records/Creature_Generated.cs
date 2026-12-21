@@ -361,6 +361,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem Name,
                 TItem Model,
@@ -392,6 +393,7 @@ namespace Mutagen.Bethesda.Oblivion
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Name = Name;
@@ -2122,30 +2124,31 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        OblivionMajorRecordFlags = 6,
-        Name = 7,
-        Model = 8,
-        Items = 9,
-        Spells = 10,
-        Models = 11,
-        NIFT = 12,
-        Configuration = 13,
-        Factions = 14,
-        DeathItem = 15,
-        Script = 16,
-        AIData = 17,
-        AIPackages = 18,
-        Animations = 19,
-        Data = 20,
-        AttackReach = 21,
-        CombatStyle = 22,
-        TurningSpeed = 23,
-        BaseScale = 24,
-        FootWeight = 25,
-        BloodSpray = 26,
-        BloodDecal = 27,
-        InheritsSoundFrom = 28,
-        Sounds = 29,
+        UnknownSubrecordsPlace = 6,
+        OblivionMajorRecordFlags = 7,
+        Name = 8,
+        Model = 9,
+        Items = 10,
+        Spells = 11,
+        Models = 12,
+        NIFT = 13,
+        Configuration = 14,
+        Factions = 15,
+        DeathItem = 16,
+        Script = 17,
+        AIData = 18,
+        AIPackages = 19,
+        Animations = 20,
+        Data = 21,
+        AttackReach = 22,
+        CombatStyle = 23,
+        TurningSpeed = 24,
+        BaseScale = 25,
+        FootWeight = 26,
+        BloodSpray = 27,
+        BloodDecal = 28,
+        InheritsSoundFrom = 29,
+        Sounds = 30,
     }
     #endregion
 
@@ -2158,7 +2161,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 23;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(Creature.Mask<>);
 
@@ -2679,6 +2682,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (Creature_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Creature_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Creature_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (Creature_FieldIndex)((int)index);
                 default:
@@ -2701,6 +2706,8 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Creature_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Creature_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Creature_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

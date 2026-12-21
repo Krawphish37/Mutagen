@@ -130,6 +130,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -149,6 +150,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags,
@@ -941,18 +943,19 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        Parent = 9,
-        PreviousSibling = 10,
-        Conditions = 11,
-        Flags = 12,
-        QuestFlags = 13,
-        MaxConcurrentQuests = 14,
-        MaxNumQuestsToRun = 15,
-        HoursUntilReset = 16,
-        Quests = 17,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        Parent = 10,
+        PreviousSibling = 11,
+        Conditions = 12,
+        Flags = 13,
+        QuestFlags = 14,
+        MaxConcurrentQuests = 15,
+        MaxNumQuestsToRun = 16,
+        HoursUntilReset = 17,
+        Quests = 18,
     }
     #endregion
 
@@ -965,7 +968,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 18;
+        public const ushort FieldCount = 19;
 
         public static readonly Type MaskType = typeof(StoryManagerQuestNode.Mask<>);
 
@@ -1270,6 +1273,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case AStoryManagerNode_FieldIndex.UnknownSubrecordsSource:
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
+                case AStoryManagerNode_FieldIndex.UnknownSubrecordsPlace:
+                    return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case AStoryManagerNode_FieldIndex.FormVersion:
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case AStoryManagerNode_FieldIndex.Version2:
@@ -1303,6 +1308,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1329,6 +1336,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (StoryManagerQuestNode_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (StoryManagerQuestNode_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

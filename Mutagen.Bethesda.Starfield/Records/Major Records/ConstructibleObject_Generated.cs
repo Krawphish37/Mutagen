@@ -362,6 +362,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -397,6 +398,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2140,34 +2142,35 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Components = 10,
-        Description = 11,
-        WorkbenchKeyword = 12,
-        Conditions = 13,
-        ConstructableComponents = 14,
-        RequiredPerks = 15,
-        CreatedObject = 16,
-        AmountProduced = 17,
-        MenuSortOrder = 18,
-        Tier = 19,
-        CraftingSound = 20,
-        PickupSound = 21,
-        DropdownSound = 22,
-        RepairComponents = 23,
-        LearnMethod = 24,
-        Value = 25,
-        MenuArtObject = 26,
-        LearnedFrom = 27,
-        BaseReturnScaleTable = 28,
-        LearnChance = 29,
-        MaxBuildCountGlobal = 30,
-        RecipeFilters = 31,
-        InstantiationFilterKeyword = 32,
-        Flags = 33,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Components = 11,
+        Description = 12,
+        WorkbenchKeyword = 13,
+        Conditions = 14,
+        ConstructableComponents = 15,
+        RequiredPerks = 16,
+        CreatedObject = 17,
+        AmountProduced = 18,
+        MenuSortOrder = 19,
+        Tier = 20,
+        CraftingSound = 21,
+        PickupSound = 22,
+        DropdownSound = 23,
+        RepairComponents = 24,
+        LearnMethod = 25,
+        Value = 26,
+        MenuArtObject = 27,
+        LearnedFrom = 28,
+        BaseReturnScaleTable = 29,
+        LearnChance = 30,
+        MaxBuildCountGlobal = 31,
+        RecipeFilters = 32,
+        InstantiationFilterKeyword = 33,
+        Flags = 34,
     }
     #endregion
 
@@ -2180,7 +2183,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 25;
 
-        public const ushort FieldCount = 34;
+        public const ushort FieldCount = 35;
 
         public static readonly Type MaskType = typeof(ConstructibleObject.Mask<>);
 
@@ -2735,6 +2738,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (ConstructibleObject_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ConstructibleObject_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (ConstructibleObject_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (ConstructibleObject_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2761,6 +2766,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (ConstructibleObject_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ConstructibleObject_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (ConstructibleObject_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

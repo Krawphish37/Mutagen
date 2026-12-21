@@ -98,6 +98,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem TypeChar,
                 TItem Data)
@@ -108,6 +109,7 @@ namespace Mutagen.Bethesda.Oblivion
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.TypeChar = TypeChar;
@@ -695,9 +697,10 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        OblivionMajorRecordFlags = 6,
-        TypeChar = 7,
-        Data = 8,
+        UnknownSubrecordsPlace = 6,
+        OblivionMajorRecordFlags = 7,
+        TypeChar = 8,
+        Data = 9,
     }
     #endregion
 
@@ -710,7 +713,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 2;
 
-        public const ushort FieldCount = 9;
+        public const ushort FieldCount = 10;
 
         public static readonly Type MaskType = typeof(GlobalUnknown.Mask<>);
 
@@ -969,6 +972,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (GlobalUnknown_FieldIndex)((int)index);
                 case Global_FieldIndex.UnknownSubrecordsSource:
                     return (GlobalUnknown_FieldIndex)((int)index);
+                case Global_FieldIndex.UnknownSubrecordsPlace:
+                    return (GlobalUnknown_FieldIndex)((int)index);
                 case Global_FieldIndex.OblivionMajorRecordFlags:
                     return (GlobalUnknown_FieldIndex)((int)index);
                 default:
@@ -992,6 +997,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (GlobalUnknown_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (GlobalUnknown_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (GlobalUnknown_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (GlobalUnknown_FieldIndex)((int)index);
                 default:
@@ -1014,6 +1021,8 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (GlobalUnknown_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (GlobalUnknown_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (GlobalUnknown_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

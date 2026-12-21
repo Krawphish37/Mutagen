@@ -363,6 +363,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -395,6 +396,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1861,31 +1863,32 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        Name = 11,
-        ObjectEffect = 12,
-        EnchantmentAmount = 13,
-        WorldModel = 14,
-        BodyTemplate = 15,
-        Destructible = 16,
-        PickUpSound = 17,
-        PutDownSound = 18,
-        RagdollConstraintTemplate = 19,
-        EquipmentType = 20,
-        BashImpactDataSet = 21,
-        AlternateBlockMaterial = 22,
-        Race = 23,
-        Keywords = 24,
-        Description = 25,
-        Armature = 26,
-        Value = 27,
-        Weight = 28,
-        ArmorRating = 29,
-        TemplateArmor = 30,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        Name = 12,
+        ObjectEffect = 13,
+        EnchantmentAmount = 14,
+        WorldModel = 15,
+        BodyTemplate = 16,
+        Destructible = 17,
+        PickUpSound = 18,
+        PutDownSound = 19,
+        RagdollConstraintTemplate = 20,
+        EquipmentType = 21,
+        BashImpactDataSet = 22,
+        AlternateBlockMaterial = 23,
+        Race = 24,
+        Keywords = 25,
+        Description = 26,
+        Armature = 27,
+        Value = 28,
+        Weight = 29,
+        ArmorRating = 30,
+        TemplateArmor = 31,
     }
     #endregion
 
@@ -1898,7 +1901,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 22;
 
-        public const ushort FieldCount = 31;
+        public const ushort FieldCount = 32;
 
         public static readonly Type MaskType = typeof(Armor.Mask<>);
 
@@ -2424,6 +2427,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Armor_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Armor_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Armor_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Armor_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -2450,6 +2455,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Armor_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Armor_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Armor_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

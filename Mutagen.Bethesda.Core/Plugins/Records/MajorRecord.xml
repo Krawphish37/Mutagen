@@ -8,6 +8,7 @@
       <String name="EditorID" recordType="EDID" generateClassMembers="false" />
       <ByteArray name="UnknownSubrecords" nullable="True" binary="NoGeneration" />
       <String name="UnknownSubrecordsSource" nullable="True" binary="NoGeneration" />
+      <String name="UnknownSubrecordsPlace" nullable="True" binary="NoGeneration" />
     </Fields>
   </Object>
 </Loqui>

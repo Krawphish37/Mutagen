@@ -310,6 +310,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -347,6 +348,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1972,36 +1974,37 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Flags = 10,
-        Type = 11,
-        InterruptOverride = 12,
-        PreferredSpeed = 13,
-        Unknown = 14,
-        InterruptFlags = 15,
-        Unknown2 = 16,
-        ScheduleMonth = 17,
-        ScheduleDayOfWeek = 18,
-        ScheduleDate = 19,
-        ScheduleHour = 20,
-        ScheduleMinute = 21,
-        Unknown3 = 22,
-        ScheduleDurationInMinutes = 23,
-        Conditions = 24,
-        IdleAnimations = 25,
-        CombatStyle = 26,
-        OwnerQuest = 27,
-        PackageTemplate = 28,
-        DataInputVersion = 29,
-        Data = 30,
-        XnamMarker = 31,
-        ProcedureTree = 32,
-        OnBegin = 33,
-        OnEnd = 34,
-        OnChange = 35,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Flags = 11,
+        Type = 12,
+        InterruptOverride = 13,
+        PreferredSpeed = 14,
+        Unknown = 15,
+        InterruptFlags = 16,
+        Unknown2 = 17,
+        ScheduleMonth = 18,
+        ScheduleDayOfWeek = 19,
+        ScheduleDate = 20,
+        ScheduleHour = 21,
+        ScheduleMinute = 22,
+        Unknown3 = 23,
+        ScheduleDurationInMinutes = 24,
+        Conditions = 25,
+        IdleAnimations = 26,
+        CombatStyle = 27,
+        OwnerQuest = 28,
+        PackageTemplate = 29,
+        DataInputVersion = 30,
+        Data = 31,
+        XnamMarker = 32,
+        ProcedureTree = 33,
+        OnBegin = 34,
+        OnEnd = 35,
+        OnChange = 36,
     }
     #endregion
 
@@ -2014,7 +2017,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 27;
 
-        public const ushort FieldCount = 36;
+        public const ushort FieldCount = 37;
 
         public static readonly Type MaskType = typeof(Package.Mask<>);
 
@@ -2506,6 +2509,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Package_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Package_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Package_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Package_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -2532,6 +2537,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Package_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Package_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Package_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

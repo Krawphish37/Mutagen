@@ -218,6 +218,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -245,6 +246,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1457,26 +1459,27 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        Components = 9,
-        ANAM = 10,
-        Size = 11,
-        ENAM = 12,
-        FNAM = 13,
-        GNAM = 14,
-        HNAM = 15,
-        INAM = 16,
-        JNAM = 17,
-        KNAM = 18,
-        WHGT = 19,
-        NAM0 = 20,
-        NAM1 = 21,
-        NAM2 = 22,
-        NAM3 = 23,
-        NAM4 = 24,
-        NAM5 = 25,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        Components = 10,
+        ANAM = 11,
+        Size = 12,
+        ENAM = 13,
+        FNAM = 14,
+        GNAM = 15,
+        HNAM = 16,
+        INAM = 17,
+        JNAM = 18,
+        KNAM = 19,
+        WHGT = 20,
+        NAM0 = 21,
+        NAM1 = 22,
+        NAM2 = 23,
+        NAM3 = 24,
+        NAM4 = 25,
+        NAM5 = 26,
     }
     #endregion
 
@@ -1489,7 +1492,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 17;
 
-        public const ushort FieldCount = 26;
+        public const ushort FieldCount = 27;
 
         public static readonly Type MaskType = typeof(SurfaceBlock.Mask<>);
 
@@ -1905,6 +1908,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (SurfaceBlock_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (SurfaceBlock_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (SurfaceBlock_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (SurfaceBlock_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1931,6 +1936,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (SurfaceBlock_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (SurfaceBlock_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (SurfaceBlock_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

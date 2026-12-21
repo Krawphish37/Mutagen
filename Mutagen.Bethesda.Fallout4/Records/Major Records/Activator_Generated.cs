@@ -393,6 +393,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -424,6 +425,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1924,30 +1926,31 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        PreviewTransform = 11,
-        AnimationSound = 12,
-        Name = 13,
-        Model = 14,
-        Destructible = 15,
-        Keywords = 16,
-        Properties = 17,
-        NativeTerminal = 18,
-        ForcedLocRefType = 19,
-        MarkerColor = 20,
-        LoopingSound = 21,
-        ActivationSound = 22,
-        WaterType = 23,
-        ActivateTextOverride = 24,
-        Flags = 25,
-        InteractionKeyword = 26,
-        RadioReceiver = 27,
-        Conditions = 28,
-        NavmeshGeometry = 29,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        PreviewTransform = 12,
+        AnimationSound = 13,
+        Name = 14,
+        Model = 15,
+        Destructible = 16,
+        Keywords = 17,
+        Properties = 18,
+        NativeTerminal = 19,
+        ForcedLocRefType = 20,
+        MarkerColor = 21,
+        LoopingSound = 22,
+        ActivationSound = 23,
+        WaterType = 24,
+        ActivateTextOverride = 25,
+        Flags = 26,
+        InteractionKeyword = 27,
+        RadioReceiver = 28,
+        Conditions = 29,
+        NavmeshGeometry = 30,
     }
     #endregion
 
@@ -1960,7 +1963,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(Activator.Mask<>);
 
@@ -2466,6 +2469,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Activator_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Activator_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Activator_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Activator_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -2492,6 +2497,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Activator_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Activator_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Activator_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -413,6 +413,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -456,6 +457,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2605,42 +2607,43 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Flags = 10,
-        Phases = 11,
-        Actors = 12,
-        Actions = 13,
-        Quest = 14,
-        LastActionIndex = 15,
-        VNAM1 = 16,
-        VNAM2 = 17,
-        VNAM3 = 18,
-        VNAM4 = 19,
-        VNAM5 = 20,
-        Conditions = 21,
-        SetParentQuestStage = 22,
-        Notes = 23,
-        Template = 24,
-        BOLV = 25,
-        Index = 26,
-        SCPI = 27,
-        JNAM = 28,
-        SCPP = 29,
-        SCSP = 30,
-        SPMA = 31,
-        SPEX = 32,
-        SPRK = 33,
-        SPRW = 34,
-        SPRP = 35,
-        SPDF = 36,
-        SPPQ = 37,
-        SPKW = 38,
-        SPPK = 39,
-        SPKY = 40,
-        DEVT = 41,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Flags = 11,
+        Phases = 12,
+        Actors = 13,
+        Actions = 14,
+        Quest = 15,
+        LastActionIndex = 16,
+        VNAM1 = 17,
+        VNAM2 = 18,
+        VNAM3 = 19,
+        VNAM4 = 20,
+        VNAM5 = 21,
+        Conditions = 22,
+        SetParentQuestStage = 23,
+        Notes = 24,
+        Template = 25,
+        BOLV = 26,
+        Index = 27,
+        SCPI = 28,
+        JNAM = 29,
+        SCPP = 30,
+        SCSP = 31,
+        SPMA = 32,
+        SPEX = 33,
+        SPRK = 34,
+        SPRW = 35,
+        SPRP = 36,
+        SPDF = 37,
+        SPPQ = 38,
+        SPKW = 39,
+        SPPK = 40,
+        SPKY = 41,
+        DEVT = 42,
     }
     #endregion
 
@@ -2653,7 +2656,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 33;
 
-        public const ushort FieldCount = 42;
+        public const ushort FieldCount = 43;
 
         public static readonly Type MaskType = typeof(Scene.Mask<>);
 
@@ -3275,6 +3278,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Scene_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Scene_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Scene_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Scene_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3301,6 +3306,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Scene_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Scene_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Scene_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

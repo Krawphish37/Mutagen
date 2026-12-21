@@ -341,6 +341,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -403,6 +404,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2527,61 +2529,62 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        OffensiveMult = 9,
-        DefensiveMult = 10,
-        GroupOffensiveMult = 11,
-        EquipmentScoreMultMelee = 12,
-        EquipmentScoreMultMagic = 13,
-        EquipmentScoreMultRanged = 14,
-        EquipmentScoreMultShout = 15,
-        EquipmentScoreMultUnarmed = 16,
-        EquipmentScoreMultStaff = 17,
-        AvoidThreatChance = 18,
-        DodgeThreadChance = 19,
-        EvadeThreatChance = 20,
-        CSMD = 21,
-        MeleeAttackStaggeredMult = 22,
-        MeleePowerAttackStaggeredMult = 23,
-        MeleePowerAttackBlockingMult = 24,
-        MeleeBashMult = 25,
-        MeleeBashRecoilMult = 26,
-        MeleeBashAttackMult = 27,
-        MeleeBashPowerAttackMult = 28,
-        MeleeSpecialAttackMult = 29,
-        MeleeBlockWhenStaggeredMult = 30,
-        MeleeAttackWhenStaggeredMult = 31,
-        RangedAccuracyMult = 32,
-        CloseRangeDuelingCircleMult = 33,
-        CloseRangeDuelingFallbackMult = 34,
-        CloseRangeFlankDistance = 35,
-        CloseRangeFlankingStalkTime = 36,
-        CloseRangeChargeDistance = 37,
-        CloseRangeChargingThrowProbability = 38,
-        CloseRangeChargingSprintFastProbability = 39,
-        CloseRangeChargingSideswipeProbability = 40,
-        CloseRangeChargingDisengageProbability = 41,
-        CloseRangeChargingThrowMaxTargets = 42,
-        CloseRangeFlankingVariance = 43,
-        LongRangeStrafeMult = 44,
-        LongRangeAdjustRangeMult = 45,
-        LongRangeCrouchMult = 46,
-        LongRangeWaitMult = 47,
-        LongRangeRangeMult = 48,
-        CoverSearchDistanceMult = 49,
-        HoverChance = 50,
-        DiveBombChance = 51,
-        GroundAttackChance = 52,
-        HoverTime = 53,
-        GroundAttackTime = 54,
-        PerchAttackChance = 55,
-        PerchAttackTime = 56,
-        FlyingAttackChance = 57,
-        Flags = 58,
-        CSMEDataTypeState = 59,
-        CSLRDataTypeState = 60,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        OffensiveMult = 10,
+        DefensiveMult = 11,
+        GroupOffensiveMult = 12,
+        EquipmentScoreMultMelee = 13,
+        EquipmentScoreMultMagic = 14,
+        EquipmentScoreMultRanged = 15,
+        EquipmentScoreMultShout = 16,
+        EquipmentScoreMultUnarmed = 17,
+        EquipmentScoreMultStaff = 18,
+        AvoidThreatChance = 19,
+        DodgeThreadChance = 20,
+        EvadeThreatChance = 21,
+        CSMD = 22,
+        MeleeAttackStaggeredMult = 23,
+        MeleePowerAttackStaggeredMult = 24,
+        MeleePowerAttackBlockingMult = 25,
+        MeleeBashMult = 26,
+        MeleeBashRecoilMult = 27,
+        MeleeBashAttackMult = 28,
+        MeleeBashPowerAttackMult = 29,
+        MeleeSpecialAttackMult = 30,
+        MeleeBlockWhenStaggeredMult = 31,
+        MeleeAttackWhenStaggeredMult = 32,
+        RangedAccuracyMult = 33,
+        CloseRangeDuelingCircleMult = 34,
+        CloseRangeDuelingFallbackMult = 35,
+        CloseRangeFlankDistance = 36,
+        CloseRangeFlankingStalkTime = 37,
+        CloseRangeChargeDistance = 38,
+        CloseRangeChargingThrowProbability = 39,
+        CloseRangeChargingSprintFastProbability = 40,
+        CloseRangeChargingSideswipeProbability = 41,
+        CloseRangeChargingDisengageProbability = 42,
+        CloseRangeChargingThrowMaxTargets = 43,
+        CloseRangeFlankingVariance = 44,
+        LongRangeStrafeMult = 45,
+        LongRangeAdjustRangeMult = 46,
+        LongRangeCrouchMult = 47,
+        LongRangeWaitMult = 48,
+        LongRangeRangeMult = 49,
+        CoverSearchDistanceMult = 50,
+        HoverChance = 51,
+        DiveBombChance = 52,
+        GroundAttackChance = 53,
+        HoverTime = 54,
+        GroundAttackTime = 55,
+        PerchAttackChance = 56,
+        PerchAttackTime = 57,
+        FlyingAttackChance = 58,
+        Flags = 59,
+        CSMEDataTypeState = 60,
+        CSLRDataTypeState = 61,
     }
     #endregion
 
@@ -2594,7 +2597,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 52;
 
-        public const ushort FieldCount = 61;
+        public const ushort FieldCount = 62;
 
         public static readonly Type MaskType = typeof(CombatStyle.Mask<>);
 
@@ -3147,6 +3150,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (CombatStyle_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (CombatStyle_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (CombatStyle_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (CombatStyle_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -3173,6 +3178,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (CombatStyle_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (CombatStyle_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (CombatStyle_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

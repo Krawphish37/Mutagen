@@ -105,6 +105,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -132,6 +133,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags,
@@ -801,26 +803,27 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Components = 10,
-        Name = 11,
-        Description = 12,
-        Model = 13,
-        Unknown = 14,
-        Unknown2 = 15,
-        AttachPoint = 16,
-        AttachParentSlots = 17,
-        Unknown3 = 18,
-        Includes = 19,
-        TargetOmodKeywords = 20,
-        FilterKeywords = 21,
-        LooseMod = 22,
-        Priority = 23,
-        Filter = 24,
-        Properties = 25,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Components = 11,
+        Name = 12,
+        Description = 13,
+        Model = 14,
+        Unknown = 15,
+        Unknown2 = 16,
+        AttachPoint = 17,
+        AttachParentSlots = 18,
+        Unknown3 = 19,
+        Includes = 20,
+        TargetOmodKeywords = 21,
+        FilterKeywords = 22,
+        LooseMod = 23,
+        Priority = 24,
+        Filter = 25,
+        Properties = 26,
     }
     #endregion
 
@@ -833,7 +836,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 26;
+        public const ushort FieldCount = 27;
 
         public static readonly Type MaskType = typeof(ArmorModification.Mask<>);
 
@@ -1093,6 +1096,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (ArmorModification_FieldIndex)((int)index);
                 case AObjectModification_FieldIndex.UnknownSubrecordsSource:
                     return (ArmorModification_FieldIndex)((int)index);
+                case AObjectModification_FieldIndex.UnknownSubrecordsPlace:
+                    return (ArmorModification_FieldIndex)((int)index);
                 case AObjectModification_FieldIndex.FormVersion:
                     return (ArmorModification_FieldIndex)((int)index);
                 case AObjectModification_FieldIndex.Version2:
@@ -1152,6 +1157,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (ArmorModification_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ArmorModification_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (ArmorModification_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (ArmorModification_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1178,6 +1185,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (ArmorModification_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ArmorModification_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (ArmorModification_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

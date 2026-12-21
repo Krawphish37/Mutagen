@@ -258,6 +258,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem Name,
                 TItem Description,
@@ -283,6 +284,7 @@ namespace Mutagen.Bethesda.Oblivion
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Name = Name;
@@ -1713,24 +1715,25 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        OblivionMajorRecordFlags = 6,
-        Name = 7,
-        Description = 8,
-        Spells = 9,
-        Relations = 10,
-        Data = 11,
-        Voices = 12,
-        DefaultHair = 13,
-        DefaultHairColor = 14,
-        FaceGenMainClamp = 15,
-        FaceGenFaceClamp = 16,
-        RaceStats = 17,
-        FaceData = 18,
-        BodyData = 19,
-        Hairs = 20,
-        Eyes = 21,
-        FaceGenData = 22,
-        SNAM = 23,
+        UnknownSubrecordsPlace = 6,
+        OblivionMajorRecordFlags = 7,
+        Name = 8,
+        Description = 9,
+        Spells = 10,
+        Relations = 11,
+        Data = 12,
+        Voices = 13,
+        DefaultHair = 14,
+        DefaultHairColor = 15,
+        FaceGenMainClamp = 16,
+        FaceGenFaceClamp = 17,
+        RaceStats = 18,
+        FaceData = 19,
+        BodyData = 20,
+        Hairs = 21,
+        Eyes = 22,
+        FaceGenData = 23,
+        SNAM = 24,
     }
     #endregion
 
@@ -1743,7 +1746,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 17;
 
-        public const ushort FieldCount = 24;
+        public const ushort FieldCount = 25;
 
         public static readonly Type MaskType = typeof(Race.Mask<>);
 
@@ -2206,6 +2209,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (Race_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Race_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Race_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (Race_FieldIndex)((int)index);
                 default:
@@ -2228,6 +2233,8 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Race_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Race_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Race_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

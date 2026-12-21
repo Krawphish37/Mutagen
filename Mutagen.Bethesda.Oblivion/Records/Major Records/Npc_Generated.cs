@@ -381,6 +381,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem Name,
                 TItem Model,
@@ -412,6 +413,7 @@ namespace Mutagen.Bethesda.Oblivion
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Name = Name;
@@ -2079,30 +2081,31 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        OblivionMajorRecordFlags = 6,
-        Name = 7,
-        Model = 8,
-        Configuration = 9,
-        Factions = 10,
-        DeathItem = 11,
-        Race = 12,
-        Spells = 13,
-        Script = 14,
-        Items = 15,
-        AIData = 16,
-        AIPackages = 17,
-        Animations = 18,
-        Class = 19,
-        Stats = 20,
-        Hair = 21,
-        HairLength = 22,
-        Eyes = 23,
-        HairColor = 24,
-        CombatStyle = 25,
-        FaceGenGeometrySymmetric = 26,
-        FaceGenGeometryAsymmetric = 27,
-        FaceGenTextureSymmetric = 28,
-        FNAM = 29,
+        UnknownSubrecordsPlace = 6,
+        OblivionMajorRecordFlags = 7,
+        Name = 8,
+        Model = 9,
+        Configuration = 10,
+        Factions = 11,
+        DeathItem = 12,
+        Race = 13,
+        Spells = 14,
+        Script = 15,
+        Items = 16,
+        AIData = 17,
+        AIPackages = 18,
+        Animations = 19,
+        Class = 20,
+        Stats = 21,
+        Hair = 22,
+        HairLength = 23,
+        Eyes = 24,
+        HairColor = 25,
+        CombatStyle = 26,
+        FaceGenGeometrySymmetric = 27,
+        FaceGenGeometryAsymmetric = 28,
+        FaceGenTextureSymmetric = 29,
+        FNAM = 30,
     }
     #endregion
 
@@ -2115,7 +2118,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 23;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(Npc.Mask<>);
 
@@ -2622,6 +2625,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (Npc_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Npc_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Npc_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (Npc_FieldIndex)((int)index);
                 default:
@@ -2644,6 +2649,8 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Npc_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Npc_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Npc_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

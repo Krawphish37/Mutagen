@@ -1274,6 +1274,14 @@ public class PluginTranslationModule : BinaryTranslationModule
                             {
                                 if (await obj.IsMajorRecord())
                                 {
+                                    // M1: an XXXX no field claims gives the length of the subrecord after it, which is
+                                    // read (or kept) with that length
+                                    sb.AppendLine($"if (nextRecordType == RecordTypes.XXXX)");
+                                    using (sb.CurlyBrace())
+                                    {
+                                        sb.AppendLine($"var overflowHeader = {ReaderMemberName}.ReadSubrecord();");
+                                        sb.AppendLine($"return {nameof(ParseResult)}.{nameof(ParseResult.OverrideLength)}(lastParsed, BinaryPrimitives.ReadUInt32LittleEndian(overflowHeader.Content));");
+                                    }
                                     sb.AppendLine($"if ({ReaderMemberName}.MetaData.ThrowOnUnknown)");
                                     using (sb.CurlyBrace())
                                     {
@@ -2130,6 +2138,13 @@ public class PluginTranslationModule : BinaryTranslationModule
                         {
                             if (await obj.IsMajorRecord())
                             {
+                                // M1: an XXXX no field claims, as in the full read
+                                sb.AppendLine($"if (type == RecordTypes.XXXX)");
+                                using (sb.CurlyBrace())
+                                {
+                                    sb.AppendLine($"var overflowHeader = stream.ReadSubrecord();");
+                                    sb.AppendLine($"return {nameof(ParseResult)}.{nameof(ParseResult.OverrideLength)}(lastParsed, BinaryPrimitives.ReadUInt32LittleEndian(overflowHeader.Content));");
+                                }
                                 sb.AppendLine($"if (_package.MetaData.ThrowOnUnknown)");
                                 using (sb.CurlyBrace())
                                 {
@@ -2143,7 +2158,7 @@ public class PluginTranslationModule : BinaryTranslationModule
                                         c.Add("message: \"Unexpected subrecord\"");
                                     }
                                 }
-                                sb.AppendLine("KeepUnknownSubrecord(stream, lastParsed.LengthOverride);");
+                                sb.AppendLine("KeepUnknownSubrecord(stream, offset, lastParsed.LengthOverride);");
                             }
                             if (obj.GetObjectType() == ObjectType.Subrecord)
                             {

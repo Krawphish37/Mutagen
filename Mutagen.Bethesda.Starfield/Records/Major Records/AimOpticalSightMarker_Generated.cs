@@ -183,6 +183,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -208,6 +209,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1273,24 +1275,25 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        Components = 9,
-        ActivateSightOnSightedMode = 10,
-        OpticalSightAttachNode = 11,
-        DelayBeforeSightActivation = 12,
-        DelayBeforeSightDeactivation = 13,
-        OpticalSightLight = 14,
-        FocalPointDistance = 15,
-        FocalPointDistanceDuringAiming = 16,
-        DelayBetweenShots = 17,
-        LaserArtObject = 18,
-        LaserDotArtObject = 19,
-        MaxLaserPointerDistance = 20,
-        SightControlsFiringDirection = 21,
-        ActivateSightOnNonSightedMode = 22,
-        ActivateSightOnScopedMode = 23,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        Components = 10,
+        ActivateSightOnSightedMode = 11,
+        OpticalSightAttachNode = 12,
+        DelayBeforeSightActivation = 13,
+        DelayBeforeSightDeactivation = 14,
+        OpticalSightLight = 15,
+        FocalPointDistance = 16,
+        FocalPointDistanceDuringAiming = 17,
+        DelayBetweenShots = 18,
+        LaserArtObject = 19,
+        LaserDotArtObject = 20,
+        MaxLaserPointerDistance = 21,
+        SightControlsFiringDirection = 22,
+        ActivateSightOnNonSightedMode = 23,
+        ActivateSightOnScopedMode = 24,
     }
     #endregion
 
@@ -1303,7 +1306,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 15;
 
-        public const ushort FieldCount = 24;
+        public const ushort FieldCount = 25;
 
         public static readonly Type MaskType = typeof(AimOpticalSightMarker.Mask<>);
 
@@ -1665,6 +1668,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (AimOpticalSightMarker_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AimOpticalSightMarker_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (AimOpticalSightMarker_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (AimOpticalSightMarker_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1691,6 +1696,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (AimOpticalSightMarker_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AimOpticalSightMarker_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (AimOpticalSightMarker_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -287,6 +287,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -314,6 +315,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1770,26 +1772,27 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Data = 9,
-        Quest = 10,
-        PreviousTopic = 11,
-        PreviousInfo = 12,
-        AddTopics = 13,
-        Responses = 14,
-        Conditions = 15,
-        Choices = 16,
-        LinkFrom = 17,
-        FollowUp = 18,
-        BeginScript = 19,
-        EndScript = 20,
-        UnusedSound = 21,
-        Prompt = 22,
-        Speaker = 23,
-        ActorValuePerk = 24,
-        SpeechChallenge = 25,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Data = 10,
+        Quest = 11,
+        PreviousTopic = 12,
+        PreviousInfo = 13,
+        AddTopics = 14,
+        Responses = 15,
+        Conditions = 16,
+        Choices = 17,
+        LinkFrom = 18,
+        FollowUp = 19,
+        BeginScript = 20,
+        EndScript = 21,
+        UnusedSound = 22,
+        Prompt = 23,
+        Speaker = 24,
+        ActorValuePerk = 25,
+        SpeechChallenge = 26,
     }
     #endregion
 
@@ -1802,7 +1805,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 17;
 
-        public const ushort FieldCount = 26;
+        public const ushort FieldCount = 27;
 
         public static readonly Type MaskType = typeof(DialogResponses.Mask<>);
 
@@ -2258,6 +2261,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (DialogResponses_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (DialogResponses_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (DialogResponses_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (DialogResponses_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2284,6 +2289,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (DialogResponses_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (DialogResponses_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (DialogResponses_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

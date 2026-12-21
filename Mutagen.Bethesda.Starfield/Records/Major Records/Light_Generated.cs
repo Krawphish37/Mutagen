@@ -461,6 +461,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -515,6 +516,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2726,53 +2728,54 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        ObjectPaletteDefaults = 12,
-        Transforms = 13,
-        DefaultLayer = 14,
-        XALG = 15,
-        Components = 16,
-        Model = 17,
-        Destructible = 18,
-        Keywords = 19,
-        Properties = 20,
-        Name = 21,
-        Time = 22,
-        Radius = 23,
-        Color = 24,
-        Flags = 25,
-        FalloffExponent = 26,
-        FOV = 27,
-        NearClip = 28,
-        FlickerPeriod = 29,
-        FlickerIntensityAmplitude = 30,
-        FlickerMovementAmplitude = 31,
-        ShadowOffset = 32,
-        InnerFOV = 33,
-        PbrLightTemperatureK = 34,
-        PbrLuminousPowerLm = 35,
-        Type = 36,
-        FlickerEffect = 37,
-        UseAdaptiveLighting = 38,
-        Unknown = 39,
-        AdaptiveLightEc = 40,
-        AdaptiveLightEv100Min = 41,
-        AdaptiveLightEv100Max = 42,
-        RadiusFalloutExponent = 43,
-        Gobo = 44,
-        SoundReference = 45,
-        Lens = 46,
-        Barndoors = 47,
-        Roundness = 48,
-        GoboData = 49,
-        Layer = 50,
-        AreaLight = 51,
-        VolumetricLightIntensityScale = 52,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        ObjectPaletteDefaults = 13,
+        Transforms = 14,
+        DefaultLayer = 15,
+        XALG = 16,
+        Components = 17,
+        Model = 18,
+        Destructible = 19,
+        Keywords = 20,
+        Properties = 21,
+        Name = 22,
+        Time = 23,
+        Radius = 24,
+        Color = 25,
+        Flags = 26,
+        FalloffExponent = 27,
+        FOV = 28,
+        NearClip = 29,
+        FlickerPeriod = 30,
+        FlickerIntensityAmplitude = 31,
+        FlickerMovementAmplitude = 32,
+        ShadowOffset = 33,
+        InnerFOV = 34,
+        PbrLightTemperatureK = 35,
+        PbrLuminousPowerLm = 36,
+        Type = 37,
+        FlickerEffect = 38,
+        UseAdaptiveLighting = 39,
+        Unknown = 40,
+        AdaptiveLightEc = 41,
+        AdaptiveLightEv100Min = 42,
+        AdaptiveLightEv100Max = 43,
+        RadiusFalloutExponent = 44,
+        Gobo = 45,
+        SoundReference = 46,
+        Lens = 47,
+        Barndoors = 48,
+        Roundness = 49,
+        GoboData = 50,
+        Layer = 51,
+        AreaLight = 52,
+        VolumetricLightIntensityScale = 53,
     }
     #endregion
 
@@ -2785,7 +2788,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 44;
 
-        public const ushort FieldCount = 53;
+        public const ushort FieldCount = 54;
 
         public static readonly Type MaskType = typeof(Light.Mask<>);
 
@@ -3437,6 +3440,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Light_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Light_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Light_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Light_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3463,6 +3468,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Light_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Light_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Light_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

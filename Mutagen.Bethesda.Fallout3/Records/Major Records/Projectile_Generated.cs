@@ -361,6 +361,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -399,6 +400,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1839,37 +1841,38 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        ObjectBounds = 9,
-        Name = 10,
-        Model = 11,
-        Destructible = 12,
-        Flags = 13,
-        Type = 14,
-        Gravity = 15,
-        Speed = 16,
-        Range = 17,
-        Light = 18,
-        MuzzleFlashLight = 19,
-        TracerChance = 20,
-        ExplosionAltTriggerProximity = 21,
-        ExplosionAltTriggerTimer = 22,
-        Explosion = 23,
-        Sound = 24,
-        MuzzleFlashDuration = 25,
-        FadeDuration = 26,
-        ImpactForce = 27,
-        CountdownSound = 28,
-        DisableSound = 29,
-        DefaultWeaponSource = 30,
-        Rotation = 31,
-        BouncyMult = 32,
-        MuzzleFlashModel = 33,
-        MuzzleFlashModelTextureHashes = 34,
-        SoundLevel = 35,
-        DATADataTypeState = 36,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        ObjectBounds = 10,
+        Name = 11,
+        Model = 12,
+        Destructible = 13,
+        Flags = 14,
+        Type = 15,
+        Gravity = 16,
+        Speed = 17,
+        Range = 18,
+        Light = 19,
+        MuzzleFlashLight = 20,
+        TracerChance = 21,
+        ExplosionAltTriggerProximity = 22,
+        ExplosionAltTriggerTimer = 23,
+        Explosion = 24,
+        Sound = 25,
+        MuzzleFlashDuration = 26,
+        FadeDuration = 27,
+        ImpactForce = 28,
+        CountdownSound = 29,
+        DisableSound = 30,
+        DefaultWeaponSource = 31,
+        Rotation = 32,
+        BouncyMult = 33,
+        MuzzleFlashModel = 34,
+        MuzzleFlashModelTextureHashes = 35,
+        SoundLevel = 36,
+        DATADataTypeState = 37,
     }
     #endregion
 
@@ -1882,7 +1885,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 28;
 
-        public const ushort FieldCount = 37;
+        public const ushort FieldCount = 38;
 
         public static readonly Type MaskType = typeof(Projectile.Mask<>);
 
@@ -2312,6 +2315,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Projectile_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Projectile_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Projectile_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Projectile_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2338,6 +2343,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Projectile_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Projectile_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Projectile_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -125,6 +125,18 @@ public sealed record BinaryWriteParameters
     public OverriddenFormsOption OverriddenFormsOption { get; init; } = OverriddenFormsOption.NoCheck;
 
     /// <summary>
+    /// What to do with a record's unread subrecords (UnknownSubrecords) that can't be written back: leave them out (the
+    /// default; the record is listed in <see cref="UnknownSubrecordsReport"/>), or refuse the write
+    /// </summary>
+    public UnknownSubrecordsDropOption UnknownSubrecordsDrop { get; init; } = UnknownSubrecordsDropOption.Drop;
+
+    /// <summary>
+    /// Filled by the write with the records whose unread subrecords were left out, and why
+    /// (<see cref="UnknownSubrecordsWriting.ListDropped"/> runs a write to nowhere for it)
+    /// </summary>
+    public UnknownSubrecordsReport? UnknownSubrecordsReport { get; init; }
+
+    /// <summary>
     /// Aligns a mod's ModKey to a path's implied ModKey.
     /// Will adjust its logic based on the MasterFlagSync option:
     ///  - ThrowIfMisaligned:  If the path and mod do not match, throw.

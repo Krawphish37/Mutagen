@@ -382,6 +382,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -421,6 +422,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -2034,38 +2036,39 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Base = 10,
-        EncounterZone = 11,
-        RagdollData = 12,
-        RagdollBipedData = 13,
-        Patrol = 14,
-        LevelModifier = 15,
-        MerchantContainer = 16,
-        Count = 17,
-        Radius = 18,
-        Health = 19,
-        LinkedReferences = 20,
-        ActivateParents = 21,
-        LinkedReferenceColor = 22,
-        PersistentLocation = 23,
-        LocationReference = 24,
-        IsIgnoredBySandbox = 25,
-        LocationRefTypes = 26,
-        HeadTrackingWeight = 27,
-        Horse = 28,
-        FavorCost = 29,
-        EnableParent = 30,
-        Owner = 31,
-        FactionRank = 32,
-        Emittance = 33,
-        MultiBoundReference = 34,
-        IsIgnoredBySandbox2 = 35,
-        Scale = 36,
-        Placement = 37,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Base = 11,
+        EncounterZone = 12,
+        RagdollData = 13,
+        RagdollBipedData = 14,
+        Patrol = 15,
+        LevelModifier = 16,
+        MerchantContainer = 17,
+        Count = 18,
+        Radius = 19,
+        Health = 20,
+        LinkedReferences = 21,
+        ActivateParents = 22,
+        LinkedReferenceColor = 23,
+        PersistentLocation = 24,
+        LocationReference = 25,
+        IsIgnoredBySandbox = 26,
+        LocationRefTypes = 27,
+        HeadTrackingWeight = 28,
+        Horse = 29,
+        FavorCost = 30,
+        EnableParent = 31,
+        Owner = 32,
+        FactionRank = 33,
+        Emittance = 34,
+        MultiBoundReference = 35,
+        IsIgnoredBySandbox2 = 36,
+        Scale = 37,
+        Placement = 38,
     }
     #endregion
 
@@ -2078,7 +2081,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 29;
 
-        public const ushort FieldCount = 38;
+        public const ushort FieldCount = 39;
 
         public static readonly Type MaskType = typeof(PlacedNpc.Mask<>);
 
@@ -2618,6 +2621,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (PlacedNpc_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedNpc_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedNpc_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (PlacedNpc_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -2644,6 +2649,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (PlacedNpc_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedNpc_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (PlacedNpc_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

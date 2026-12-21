@@ -1527,6 +1527,7 @@ public class MultiModOverlayModule : GenerationModule
         sb.AppendLine($"public uint VersionControl => _primary.VersionControl;");
         sb.AppendLine($"public ReadOnlyMemorySlice<byte>? UnknownSubrecords => _primary.UnknownSubrecords;");
         sb.AppendLine($"public string? UnknownSubrecordsSource => _primary.UnknownSubrecordsSource;");
+        sb.AppendLine($"public string? UnknownSubrecordsPlace => _primary.UnknownSubrecordsPlace;");
         if (hasFormVersion)
         {
             sb.AppendLine($"ushort I{gameName}MajorRecordGetter.FormVersion => _primary.FormVersion;");

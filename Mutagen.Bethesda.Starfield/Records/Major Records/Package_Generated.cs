@@ -330,6 +330,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -369,6 +370,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2125,38 +2127,39 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Components = 10,
-        Flags = 11,
-        Type = 12,
-        InterruptOverride = 13,
-        PreferredSpeed = 14,
-        Unknown = 15,
-        InterruptFlags = 16,
-        Unknown2 = 17,
-        ScheduleMonth = 18,
-        ScheduleDayOfWeek = 19,
-        ScheduleDate = 20,
-        ScheduleHour = 21,
-        ScheduleMinute = 22,
-        Unknown3 = 23,
-        ScheduleDurationInMinutes = 24,
-        Conditions = 25,
-        IdleAnimations = 26,
-        CombatStyle = 27,
-        OwnerQuest = 28,
-        AnimationFlavor = 29,
-        PackageTemplate = 30,
-        DataInputVersion = 31,
-        Data = 32,
-        NextDataInputIndex = 33,
-        ProcedureTree = 34,
-        OnBegin = 35,
-        OnEnd = 36,
-        OnChange = 37,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Components = 11,
+        Flags = 12,
+        Type = 13,
+        InterruptOverride = 14,
+        PreferredSpeed = 15,
+        Unknown = 16,
+        InterruptFlags = 17,
+        Unknown2 = 18,
+        ScheduleMonth = 19,
+        ScheduleDayOfWeek = 20,
+        ScheduleDate = 21,
+        ScheduleHour = 22,
+        ScheduleMinute = 23,
+        Unknown3 = 24,
+        ScheduleDurationInMinutes = 25,
+        Conditions = 26,
+        IdleAnimations = 27,
+        CombatStyle = 28,
+        OwnerQuest = 29,
+        AnimationFlavor = 30,
+        PackageTemplate = 31,
+        DataInputVersion = 32,
+        Data = 33,
+        NextDataInputIndex = 34,
+        ProcedureTree = 35,
+        OnBegin = 36,
+        OnEnd = 37,
+        OnChange = 38,
     }
     #endregion
 
@@ -2169,7 +2172,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 29;
 
-        public const ushort FieldCount = 38;
+        public const ushort FieldCount = 39;
 
         public static readonly Type MaskType = typeof(Package.Mask<>);
 
@@ -2714,6 +2717,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Package_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Package_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Package_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Package_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2740,6 +2745,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Package_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Package_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Package_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

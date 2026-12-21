@@ -306,6 +306,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -337,6 +338,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1719,30 +1721,31 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        Name = 12,
-        Keywords = 13,
-        EquipmentType = 14,
-        PickupSound = 15,
-        DropdownSound = 16,
-        Description = 17,
-        BaseCost = 18,
-        Flags = 19,
-        Type = 20,
-        ChargeTime = 21,
-        CastType = 22,
-        TargetType = 23,
-        CastDuration = 24,
-        Range = 25,
-        CastingPerk = 26,
-        MAGF = 27,
-        MUID = 28,
-        Effects = 29,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        Name = 13,
+        Keywords = 14,
+        EquipmentType = 15,
+        PickupSound = 16,
+        DropdownSound = 17,
+        Description = 18,
+        BaseCost = 19,
+        Flags = 20,
+        Type = 21,
+        ChargeTime = 22,
+        CastType = 23,
+        TargetType = 24,
+        CastDuration = 25,
+        Range = 26,
+        CastingPerk = 27,
+        MAGF = 28,
+        MUID = 29,
+        Effects = 30,
     }
     #endregion
 
@@ -1755,7 +1758,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(Spell.Mask<>);
 
@@ -2185,6 +2188,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Spell_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Spell_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Spell_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Spell_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2211,6 +2216,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Spell_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Spell_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Spell_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

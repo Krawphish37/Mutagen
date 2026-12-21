@@ -120,6 +120,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -138,6 +139,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -918,17 +920,18 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        OuterConeAngleDegrees = 9,
-        InnerConeAngleDegrees = 10,
-        SteeringDegreesPerSec = 11,
-        SnapSteeringMultiplierOuterRing = 12,
-        SnapSteeringMultiplierInnerRing = 13,
-        MaxAimAssistDistance = 14,
-        MeleeAimAssistEnabled = 15,
-        Unknown = 16,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        OuterConeAngleDegrees = 10,
+        InnerConeAngleDegrees = 11,
+        SteeringDegreesPerSec = 12,
+        SnapSteeringMultiplierOuterRing = 13,
+        SnapSteeringMultiplierInnerRing = 14,
+        MaxAimAssistDistance = 15,
+        MeleeAimAssistEnabled = 16,
+        Unknown = 17,
     }
     #endregion
 
@@ -941,7 +944,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 17;
+        public const ushort FieldCount = 18;
 
         public static readonly Type MaskType = typeof(MeleeAimAssistModel.Mask<>);
 
@@ -1218,6 +1221,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (MeleeAimAssistModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MeleeAimAssistModel_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (MeleeAimAssistModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (MeleeAimAssistModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1244,6 +1249,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (MeleeAimAssistModel_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MeleeAimAssistModel_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (MeleeAimAssistModel_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

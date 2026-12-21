@@ -180,6 +180,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -205,6 +206,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1265,24 +1267,25 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Version = 9,
-        DynamicBoneCount = 10,
-        Unused = 11,
-        FeedbackEnabled = 12,
-        FootIkEnabled = 13,
-        LookIkEnabled = 14,
-        GrabIkEnabled = 15,
-        PoseMatchingEnabled = 16,
-        Unused2 = 17,
-        ActorBase = 18,
-        BodyPartData = 19,
-        FeedbackData = 20,
-        FeedbackDynamicBones = 21,
-        PoseMatchingData = 22,
-        DeathPose = 23,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Version = 10,
+        DynamicBoneCount = 11,
+        Unused = 12,
+        FeedbackEnabled = 13,
+        FootIkEnabled = 14,
+        LookIkEnabled = 15,
+        GrabIkEnabled = 16,
+        PoseMatchingEnabled = 17,
+        Unused2 = 18,
+        ActorBase = 19,
+        BodyPartData = 20,
+        FeedbackData = 21,
+        FeedbackDynamicBones = 22,
+        PoseMatchingData = 23,
+        DeathPose = 24,
     }
     #endregion
 
@@ -1295,7 +1298,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 15;
 
-        public const ushort FieldCount = 24;
+        public const ushort FieldCount = 25;
 
         public static readonly Type MaskType = typeof(Ragdoll.Mask<>);
 
@@ -1638,6 +1641,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Ragdoll_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Ragdoll_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Ragdoll_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Ragdoll_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -1664,6 +1669,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Ragdoll_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Ragdoll_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Ragdoll_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

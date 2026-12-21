@@ -321,6 +321,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem Name,
                 TItem Flags,
@@ -352,6 +353,7 @@ namespace Mutagen.Bethesda.Oblivion
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Name = Name;
@@ -2142,30 +2144,31 @@ namespace Mutagen.Bethesda.Oblivion
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        OblivionMajorRecordFlags = 6,
-        Name = 7,
-        Flags = 8,
-        Grid = 9,
-        Lighting = 10,
-        Regions = 11,
-        MusicType = 12,
-        WaterHeight = 13,
-        Climate = 14,
-        Water = 15,
-        Owner = 16,
-        FactionRank = 17,
-        GlobalVariable = 18,
-        XTLI = 19,
-        XLRL = 20,
-        PathGrid = 21,
-        Landscape = 22,
-        Timestamp = 23,
-        PersistentTimestamp = 24,
-        Persistent = 25,
-        TemporaryTimestamp = 26,
-        Temporary = 27,
-        VisibleWhenDistantTimestamp = 28,
-        VisibleWhenDistant = 29,
+        UnknownSubrecordsPlace = 6,
+        OblivionMajorRecordFlags = 7,
+        Name = 8,
+        Flags = 9,
+        Grid = 10,
+        Lighting = 11,
+        Regions = 12,
+        MusicType = 13,
+        WaterHeight = 14,
+        Climate = 15,
+        Water = 16,
+        Owner = 17,
+        FactionRank = 18,
+        GlobalVariable = 19,
+        XTLI = 20,
+        XLRL = 21,
+        PathGrid = 22,
+        Landscape = 23,
+        Timestamp = 24,
+        PersistentTimestamp = 25,
+        Persistent = 26,
+        TemporaryTimestamp = 27,
+        Temporary = 28,
+        VisibleWhenDistantTimestamp = 29,
+        VisibleWhenDistant = 30,
     }
     #endregion
 
@@ -2178,7 +2181,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public const ushort AdditionalFieldCount = 23;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(Cell.Mask<>);
 
@@ -2869,6 +2872,8 @@ namespace Mutagen.Bethesda.Oblivion
                     return (Cell_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Cell_FieldIndex)((int)index);
+                case OblivionMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Cell_FieldIndex)((int)index);
                 case OblivionMajorRecord_FieldIndex.OblivionMajorRecordFlags:
                     return (Cell_FieldIndex)((int)index);
                 default:
@@ -2891,6 +2896,8 @@ namespace Mutagen.Bethesda.Oblivion
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Cell_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Cell_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Cell_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

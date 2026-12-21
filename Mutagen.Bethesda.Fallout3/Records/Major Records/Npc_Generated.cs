@@ -493,6 +493,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -544,6 +545,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -2800,50 +2802,51 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        ObjectBounds = 9,
-        Name = 10,
-        Model = 11,
-        Configuration = 12,
-        Factions = 13,
-        DeathItem = 14,
-        Voice = 15,
-        Template = 16,
-        Race = 17,
-        ActorEffects = 18,
-        UnarmedAttackEffect = 19,
-        UnarmedAttackAnimation = 20,
-        Destructible = 21,
-        Script = 22,
-        Items = 23,
-        AIData = 24,
-        Packages = 25,
-        Animations = 26,
-        Class = 27,
-        BaseHealth = 28,
-        Strength = 29,
-        Perception = 30,
-        Endurance = 31,
-        Charisma = 32,
-        Intelligence = 33,
-        Agility = 34,
-        Luck = 35,
-        PlayerSkills = 36,
-        HeadParts = 37,
-        Hair = 38,
-        HairLength = 39,
-        Eyes = 40,
-        HairColor = 41,
-        CombatStyle = 42,
-        ImpactMaterialType = 43,
-        FaceGenGeometrySymmetric = 44,
-        FaceGenGeometryAsymmetric = 45,
-        FaceGenTextureSymmetric = 46,
-        NAM5 = 47,
-        Height = 48,
-        Weight = 49,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        ObjectBounds = 10,
+        Name = 11,
+        Model = 12,
+        Configuration = 13,
+        Factions = 14,
+        DeathItem = 15,
+        Voice = 16,
+        Template = 17,
+        Race = 18,
+        ActorEffects = 19,
+        UnarmedAttackEffect = 20,
+        UnarmedAttackAnimation = 21,
+        Destructible = 22,
+        Script = 23,
+        Items = 24,
+        AIData = 25,
+        Packages = 26,
+        Animations = 27,
+        Class = 28,
+        BaseHealth = 29,
+        Strength = 30,
+        Perception = 31,
+        Endurance = 32,
+        Charisma = 33,
+        Intelligence = 34,
+        Agility = 35,
+        Luck = 36,
+        PlayerSkills = 37,
+        HeadParts = 38,
+        Hair = 39,
+        HairLength = 40,
+        Eyes = 41,
+        HairColor = 42,
+        CombatStyle = 43,
+        ImpactMaterialType = 44,
+        FaceGenGeometrySymmetric = 45,
+        FaceGenGeometryAsymmetric = 46,
+        FaceGenTextureSymmetric = 47,
+        NAM5 = 48,
+        Height = 49,
+        Weight = 50,
     }
     #endregion
 
@@ -2856,7 +2859,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 41;
 
-        public const ushort FieldCount = 50;
+        public const ushort FieldCount = 51;
 
         public static readonly Type MaskType = typeof(Npc.Mask<>);
 
@@ -3487,6 +3490,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (Npc_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Npc_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Npc_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (Npc_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -3513,6 +3518,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Npc_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Npc_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Npc_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -176,6 +176,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -208,6 +209,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1408,31 +1410,32 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        InnerConeAngleDegrees = 9,
-        OuterConeAngleDegrees = 10,
-        SteeringDegreesPerSec = 11,
-        PitchScale = 12,
-        InnerSteeringRing = 13,
-        OuterSteeringRing = 14,
-        Friction = 15,
-        MoveFollowDegreesPerSec = 16,
-        AdsSnapSteeringMult = 17,
-        AdsSnapSeconds = 18,
-        AdsSnapConeAngleDegrees = 19,
-        NoSteering = 20,
-        BulletBendingConeAngleDegrees = 21,
-        AdsSnapSteeringMultiplierInnerRing = 22,
-        AdsSnapSteeringMultiplierOuterRing = 23,
-        AdsMultiplierInnerConeAngleDegrees = 24,
-        AdsMultiplierOuterConeAngleDegrees = 25,
-        AdsMultiplierInnerSteeringRing = 26,
-        AdsMultiplierOuterSteeringRing = 27,
-        AdsMultiplierFriction = 28,
-        AdsMultiplierSteeringDegreesPerSec = 29,
-        AimAssistEnabled = 30,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        InnerConeAngleDegrees = 10,
+        OuterConeAngleDegrees = 11,
+        SteeringDegreesPerSec = 12,
+        PitchScale = 13,
+        InnerSteeringRing = 14,
+        OuterSteeringRing = 15,
+        Friction = 16,
+        MoveFollowDegreesPerSec = 17,
+        AdsSnapSteeringMult = 18,
+        AdsSnapSeconds = 19,
+        AdsSnapConeAngleDegrees = 20,
+        NoSteering = 21,
+        BulletBendingConeAngleDegrees = 22,
+        AdsSnapSteeringMultiplierInnerRing = 23,
+        AdsSnapSteeringMultiplierOuterRing = 24,
+        AdsMultiplierInnerConeAngleDegrees = 25,
+        AdsMultiplierOuterConeAngleDegrees = 26,
+        AdsMultiplierInnerSteeringRing = 27,
+        AdsMultiplierOuterSteeringRing = 28,
+        AdsMultiplierFriction = 29,
+        AdsMultiplierSteeringDegreesPerSec = 30,
+        AimAssistEnabled = 31,
     }
     #endregion
 
@@ -1445,7 +1448,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 22;
 
-        public const ushort FieldCount = 31;
+        public const ushort FieldCount = 32;
 
         public static readonly Type MaskType = typeof(AimAssistModel.Mask<>);
 
@@ -1806,6 +1809,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (AimAssistModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (AimAssistModel_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (AimAssistModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (AimAssistModel_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1832,6 +1837,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (AimAssistModel_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (AimAssistModel_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (AimAssistModel_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

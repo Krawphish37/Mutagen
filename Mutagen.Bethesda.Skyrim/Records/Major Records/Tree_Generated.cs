@@ -273,6 +273,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -302,6 +303,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -1513,28 +1515,29 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        Model = 11,
-        Ingredient = 12,
-        HarvestSound = 13,
-        Production = 14,
-        Name = 15,
-        TrunkFlexibility = 16,
-        BranchFlexibility = 17,
-        Unknown = 18,
-        Unknown2 = 19,
-        Unknown3 = 20,
-        Unknown4 = 21,
-        Unknown5 = 22,
-        Unknown6 = 23,
-        Unknown7 = 24,
-        Unknown8 = 25,
-        LeafAmplitude = 26,
-        LeafFrequency = 27,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        Model = 12,
+        Ingredient = 13,
+        HarvestSound = 14,
+        Production = 15,
+        Name = 16,
+        TrunkFlexibility = 17,
+        BranchFlexibility = 18,
+        Unknown = 19,
+        Unknown2 = 20,
+        Unknown3 = 21,
+        Unknown4 = 22,
+        Unknown5 = 23,
+        Unknown6 = 24,
+        Unknown7 = 25,
+        Unknown8 = 26,
+        LeafAmplitude = 27,
+        LeafFrequency = 28,
     }
     #endregion
 
@@ -1547,7 +1550,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 19;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 29;
 
         public static readonly Type MaskType = typeof(Tree.Mask<>);
 
@@ -1952,6 +1955,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Tree_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Tree_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Tree_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Tree_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -1978,6 +1983,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Tree_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Tree_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Tree_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

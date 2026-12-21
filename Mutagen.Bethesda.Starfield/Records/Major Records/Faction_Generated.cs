@@ -339,6 +339,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -367,6 +368,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1845,27 +1847,28 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Components = 10,
-        Name = 11,
-        Relations = 12,
-        Keyword = 13,
-        Flags = 14,
-        SharedCrimeFactionList = 15,
-        CrimeValues = 16,
-        Prisons = 17,
-        Ranks = 18,
-        VendorBuySellList = 19,
-        MerchantContainer = 20,
-        VendorValues = 21,
-        VendorLocation = 22,
-        Conditions = 23,
-        VoiceType = 24,
-        Herd = 25,
-        FormationRadius = 26,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Components = 11,
+        Name = 12,
+        Relations = 13,
+        Keyword = 14,
+        Flags = 15,
+        SharedCrimeFactionList = 16,
+        CrimeValues = 17,
+        Prisons = 18,
+        Ranks = 19,
+        VendorBuySellList = 20,
+        MerchantContainer = 21,
+        VendorValues = 22,
+        VendorLocation = 23,
+        Conditions = 24,
+        VoiceType = 25,
+        Herd = 26,
+        FormationRadius = 27,
     }
     #endregion
 
@@ -1878,7 +1881,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 18;
 
-        public const ushort FieldCount = 27;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(Faction.Mask<>);
 
@@ -2371,6 +2374,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Faction_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Faction_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Faction_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Faction_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2397,6 +2402,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Faction_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Faction_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Faction_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -463,6 +463,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -507,6 +508,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -2060,43 +2062,44 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Stimpak = 9,
-        SuperStimpak = 10,
-        RadX = 11,
-        RadAway = 12,
-        Morphine = 13,
-        PerkParalysis = 14,
-        PlayerFaction = 15,
-        MysteriousStrangerNpc = 16,
-        MysteriousStrangerFaction = 17,
-        DefaultMusic = 18,
-        BattleMusic = 19,
-        DeathMusic = 20,
-        SuccessMusic = 21,
-        LevelUpMusic = 22,
-        PlayerVoiceMale = 23,
-        PlayerVoiceMaleChild = 24,
-        PlayerVoiceFemale = 25,
-        PlayerVoiceFemaleChild = 26,
-        EatPackageDefaultFood = 27,
-        EveryActorAbility = 28,
-        DrugWearsOffImageSpace = 29,
-        DoctorsBag = 30,
-        MissFortuneNpc = 31,
-        MissFortuneFaction = 32,
-        MeltdownExplosion = 33,
-        UnarmedForwardPa = 34,
-        UnarmedBackwardPa = 35,
-        UnarmedLeftPa = 36,
-        UnarmedRightPa = 37,
-        UnarmedCrouchPa = 38,
-        UnarmedCounterPa = 39,
-        SpotterEffect = 40,
-        ItemDetectedEffect = 41,
-        CateyeMobileEffect = 42,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Stimpak = 10,
+        SuperStimpak = 11,
+        RadX = 12,
+        RadAway = 13,
+        Morphine = 14,
+        PerkParalysis = 15,
+        PlayerFaction = 16,
+        MysteriousStrangerNpc = 17,
+        MysteriousStrangerFaction = 18,
+        DefaultMusic = 19,
+        BattleMusic = 20,
+        DeathMusic = 21,
+        SuccessMusic = 22,
+        LevelUpMusic = 23,
+        PlayerVoiceMale = 24,
+        PlayerVoiceMaleChild = 25,
+        PlayerVoiceFemale = 26,
+        PlayerVoiceFemaleChild = 27,
+        EatPackageDefaultFood = 28,
+        EveryActorAbility = 29,
+        DrugWearsOffImageSpace = 30,
+        DoctorsBag = 31,
+        MissFortuneNpc = 32,
+        MissFortuneFaction = 33,
+        MeltdownExplosion = 34,
+        UnarmedForwardPa = 35,
+        UnarmedBackwardPa = 36,
+        UnarmedLeftPa = 37,
+        UnarmedRightPa = 38,
+        UnarmedCrouchPa = 39,
+        UnarmedCounterPa = 40,
+        SpotterEffect = 41,
+        ItemDetectedEffect = 42,
+        CateyeMobileEffect = 43,
     }
     #endregion
 
@@ -2109,7 +2112,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 34;
 
-        public const ushort FieldCount = 43;
+        public const ushort FieldCount = 44;
 
         public static readonly Type MaskType = typeof(DefaultObjectManager.Mask<>);
 
@@ -2576,6 +2579,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (DefaultObjectManager_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (DefaultObjectManager_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (DefaultObjectManager_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (DefaultObjectManager_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2602,6 +2607,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (DefaultObjectManager_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (DefaultObjectManager_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (DefaultObjectManager_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

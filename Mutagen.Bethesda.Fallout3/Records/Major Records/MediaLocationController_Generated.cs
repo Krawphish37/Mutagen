@@ -277,6 +277,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout3MajorRecordFlags,
@@ -303,6 +304,7 @@ namespace Mutagen.Bethesda.Fallout3
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout3MajorRecordFlags: Fallout3MajorRecordFlags)
@@ -1734,25 +1736,26 @@ namespace Mutagen.Bethesda.Fallout3
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout3MajorRecordFlags = 8,
-        Name = 9,
-        NAM1 = 10,
-        NAM2 = 11,
-        NAM3 = 12,
-        LocationDelay = 13,
-        DayStart = 14,
-        NightStart = 15,
-        RetriggerDelay = 16,
-        NeutralSets = 17,
-        AllySets = 18,
-        FriendSets = 19,
-        EnemySets = 20,
-        LocationSets = 21,
-        BattleSets = 22,
-        ConditionalFaction = 23,
-        FNAM = 24,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout3MajorRecordFlags = 9,
+        Name = 10,
+        NAM1 = 11,
+        NAM2 = 12,
+        NAM3 = 13,
+        LocationDelay = 14,
+        DayStart = 15,
+        NightStart = 16,
+        RetriggerDelay = 17,
+        NeutralSets = 18,
+        AllySets = 19,
+        FriendSets = 20,
+        EnemySets = 21,
+        LocationSets = 22,
+        BattleSets = 23,
+        ConditionalFaction = 24,
+        FNAM = 25,
     }
     #endregion
 
@@ -1765,7 +1768,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public const ushort AdditionalFieldCount = 16;
 
-        public const ushort FieldCount = 25;
+        public const ushort FieldCount = 26;
 
         public static readonly Type MaskType = typeof(MediaLocationController.Mask<>);
 
@@ -2199,6 +2202,8 @@ namespace Mutagen.Bethesda.Fallout3
                     return (MediaLocationController_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MediaLocationController_FieldIndex)((int)index);
+                case Fallout3MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (MediaLocationController_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.FormVersion:
                     return (MediaLocationController_FieldIndex)((int)index);
                 case Fallout3MajorRecord_FieldIndex.Version2:
@@ -2225,6 +2230,8 @@ namespace Mutagen.Bethesda.Fallout3
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (MediaLocationController_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MediaLocationController_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (MediaLocationController_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

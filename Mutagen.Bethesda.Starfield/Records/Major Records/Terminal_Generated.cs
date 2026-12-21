@@ -410,6 +410,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -443,6 +444,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2109,32 +2111,33 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        DirtinessScale = 11,
-        Transforms = 12,
-        SnapTemplate = 13,
-        Components = 14,
-        Menu = 15,
-        Background = 16,
-        Name = 17,
-        Model = 18,
-        Keywords = 19,
-        Properties = 20,
-        ForcedLocations = 21,
-        PNAM = 22,
-        FNAM = 23,
-        JNAM = 24,
-        MarkerFlags = 25,
-        GNAM = 26,
-        WorkbenchData = 27,
-        FurnitureTemplate = 28,
-        FNPR = 29,
-        MarkerModel = 30,
-        MarkerParameters = 31,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        DirtinessScale = 12,
+        Transforms = 13,
+        SnapTemplate = 14,
+        Components = 15,
+        Menu = 16,
+        Background = 17,
+        Name = 18,
+        Model = 19,
+        Keywords = 20,
+        Properties = 21,
+        ForcedLocations = 22,
+        PNAM = 23,
+        FNAM = 24,
+        JNAM = 25,
+        MarkerFlags = 26,
+        GNAM = 27,
+        WorkbenchData = 28,
+        FurnitureTemplate = 29,
+        FNPR = 30,
+        MarkerModel = 31,
+        MarkerParameters = 32,
     }
     #endregion
 
@@ -2147,7 +2150,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 23;
 
-        public const ushort FieldCount = 32;
+        public const ushort FieldCount = 33;
 
         public static readonly Type MaskType = typeof(Terminal.Mask<>);
 
@@ -2685,6 +2688,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Terminal_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Terminal_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Terminal_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Terminal_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2711,6 +2716,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Terminal_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Terminal_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Terminal_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

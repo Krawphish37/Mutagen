@@ -8,6 +8,7 @@
     <Property name="EditorID" type="String" field="String" nullable="true" binary="Normal" subrecords="EDID" classMember="handWritten" />
     <Property name="UnknownSubrecords" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="NoGeneration" />
     <Property name="UnknownSubrecordsSource" type="String" field="String" nullable="true" binary="NoGeneration" />
+    <Property name="UnknownSubrecordsPlace" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="MasterReference" objType="Subrecord" recordTypes="MAST">
     <Property name="Master" type="ModKey" field="ModKey" nullable="false" binary="Normal" subrecords="MAST" />

@@ -303,6 +303,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -332,6 +333,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1813,28 +1815,29 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Flags = 10,
-        Phases = 11,
-        Actors = 12,
-        Actions = 13,
-        Unused = 14,
-        Unused2 = 15,
-        Quest = 16,
-        LastActionIndex = 17,
-        VNAM = 18,
-        CameraDistanceOverride = 19,
-        DialogueDistanceOverride = 20,
-        FovOverride = 21,
-        Keywords = 22,
-        Conditions = 23,
-        SetParentQuestStage = 24,
-        Notes = 25,
-        Template = 26,
-        Index = 27,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Flags = 11,
+        Phases = 12,
+        Actors = 13,
+        Actions = 14,
+        Unused = 15,
+        Unused2 = 16,
+        Quest = 17,
+        LastActionIndex = 18,
+        VNAM = 19,
+        CameraDistanceOverride = 20,
+        DialogueDistanceOverride = 21,
+        FovOverride = 22,
+        Keywords = 23,
+        Conditions = 24,
+        SetParentQuestStage = 25,
+        Notes = 26,
+        Template = 27,
+        Index = 28,
     }
     #endregion
 
@@ -1847,7 +1850,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 19;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 29;
 
         public static readonly Type MaskType = typeof(Scene.Mask<>);
 
@@ -2353,6 +2356,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (Scene_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Scene_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Scene_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (Scene_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -2379,6 +2384,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Scene_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Scene_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Scene_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

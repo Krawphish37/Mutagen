@@ -140,6 +140,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -163,6 +164,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -1093,22 +1095,23 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        DecayMilliseconds = 9,
-        HfReferenceHertz = 10,
-        RoomFilter = 11,
-        RoomHfFilter = 12,
-        Reflections = 13,
-        ReverbAmp = 14,
-        DecayHfRatio = 15,
-        ReflectDelayMS = 16,
-        ReverbDelayMS = 17,
-        DiffusionPercent = 18,
-        DensityPercent = 19,
-        Unknown = 20,
-        ReverbClass = 21,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        DecayMilliseconds = 10,
+        HfReferenceHertz = 11,
+        RoomFilter = 12,
+        RoomHfFilter = 13,
+        Reflections = 14,
+        ReverbAmp = 15,
+        DecayHfRatio = 16,
+        ReflectDelayMS = 17,
+        ReverbDelayMS = 18,
+        DiffusionPercent = 19,
+        DensityPercent = 20,
+        Unknown = 21,
+        ReverbClass = 22,
     }
     #endregion
 
@@ -1121,7 +1124,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 13;
 
-        public const ushort FieldCount = 22;
+        public const ushort FieldCount = 23;
 
         public static readonly Type MaskType = typeof(ReverbParameters.Mask<>);
 
@@ -1429,6 +1432,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (ReverbParameters_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ReverbParameters_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (ReverbParameters_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (ReverbParameters_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -1455,6 +1460,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (ReverbParameters_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ReverbParameters_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (ReverbParameters_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

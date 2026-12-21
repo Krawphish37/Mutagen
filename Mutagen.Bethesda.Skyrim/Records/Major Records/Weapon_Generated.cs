@@ -499,6 +499,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
@@ -540,6 +541,7 @@ namespace Mutagen.Bethesda.Skyrim
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
@@ -2243,40 +2245,41 @@ namespace Mutagen.Bethesda.Skyrim
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        SkyrimMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        ObjectBounds = 10,
-        Name = 11,
-        Model = 12,
-        Icons = 13,
-        ObjectEffect = 14,
-        EnchantmentAmount = 15,
-        Destructible = 16,
-        EquipmentType = 17,
-        BlockBashImpact = 18,
-        AlternateBlockMaterial = 19,
-        PickUpSound = 20,
-        PutDownSound = 21,
-        Keywords = 22,
-        Description = 23,
-        ScopeModel = 24,
-        Unused = 25,
-        ImpactDataSet = 26,
-        FirstPersonModel = 27,
-        AttackSound = 28,
-        AttackSound2D = 29,
-        AttackLoopSound = 30,
-        AttackFailSound = 31,
-        IdleSound = 32,
-        EquipSound = 33,
-        UnequipSound = 34,
-        BasicStats = 35,
-        Data = 36,
-        Critical = 37,
-        DetectionSoundLevel = 38,
-        Template = 39,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        SkyrimMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        ObjectBounds = 11,
+        Name = 12,
+        Model = 13,
+        Icons = 14,
+        ObjectEffect = 15,
+        EnchantmentAmount = 16,
+        Destructible = 17,
+        EquipmentType = 18,
+        BlockBashImpact = 19,
+        AlternateBlockMaterial = 20,
+        PickUpSound = 21,
+        PutDownSound = 22,
+        Keywords = 23,
+        Description = 24,
+        ScopeModel = 25,
+        Unused = 26,
+        ImpactDataSet = 27,
+        FirstPersonModel = 28,
+        AttackSound = 29,
+        AttackSound2D = 30,
+        AttackLoopSound = 31,
+        AttackFailSound = 32,
+        IdleSound = 33,
+        EquipSound = 34,
+        UnequipSound = 35,
+        BasicStats = 36,
+        Data = 37,
+        Critical = 38,
+        DetectionSoundLevel = 39,
+        Template = 40,
     }
     #endregion
 
@@ -2289,7 +2292,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public const ushort AdditionalFieldCount = 31;
 
-        public const ushort FieldCount = 40;
+        public const ushort FieldCount = 41;
 
         public static readonly Type MaskType = typeof(Weapon.Mask<>);
 
@@ -2889,6 +2892,8 @@ namespace Mutagen.Bethesda.Skyrim
                     return (Weapon_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Weapon_FieldIndex)((int)index);
+                case SkyrimMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Weapon_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.FormVersion:
                     return (Weapon_FieldIndex)((int)index);
                 case SkyrimMajorRecord_FieldIndex.Version2:
@@ -2915,6 +2920,8 @@ namespace Mutagen.Bethesda.Skyrim
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Weapon_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Weapon_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Weapon_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

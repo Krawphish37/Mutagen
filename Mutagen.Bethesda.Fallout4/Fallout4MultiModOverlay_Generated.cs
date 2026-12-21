@@ -1380,6 +1380,7 @@ internal class MergedWorldspace : IWorldspaceGetter
     public uint VersionControl => _primary.VersionControl;
     public ReadOnlyMemorySlice<byte>? UnknownSubrecords => _primary.UnknownSubrecords;
     public string? UnknownSubrecordsSource => _primary.UnknownSubrecordsSource;
+    public string? UnknownSubrecordsPlace => _primary.UnknownSubrecordsPlace;
     ushort IFallout4MajorRecordGetter.FormVersion => _primary.FormVersion;
     ushort? IMajorRecordGetter.FormVersion => _primary.FormVersion;
     ushort? IFormVersionGetter.FormVersion => _primary.FormVersion;
@@ -1612,6 +1613,7 @@ internal class MergedWorldspaceCell : ICellGetter
     public uint VersionControl => _primary.VersionControl;
     public ReadOnlyMemorySlice<byte>? UnknownSubrecords => _primary.UnknownSubrecords;
     public string? UnknownSubrecordsSource => _primary.UnknownSubrecordsSource;
+    public string? UnknownSubrecordsPlace => _primary.UnknownSubrecordsPlace;
     ushort IFallout4MajorRecordGetter.FormVersion => _primary.FormVersion;
     ushort? IMajorRecordGetter.FormVersion => _primary.FormVersion;
     ushort? IFormVersionGetter.FormVersion => _primary.FormVersion;

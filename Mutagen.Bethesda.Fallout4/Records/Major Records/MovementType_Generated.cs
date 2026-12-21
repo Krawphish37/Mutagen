@@ -456,6 +456,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -499,6 +500,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2053,42 +2055,43 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        Name = 9,
-        LeftStanding = 10,
-        LeftWalk = 11,
-        LeftRun = 12,
-        LeftSprint = 13,
-        RightStanding = 14,
-        RightWalk = 15,
-        RightRun = 16,
-        RightSprint = 17,
-        ForwardStanding = 18,
-        ForwardWalk = 19,
-        ForwardRun = 20,
-        ForwardSprint = 21,
-        BackStanding = 22,
-        BackWalk = 23,
-        BackRun = 24,
-        BackSprint = 25,
-        PitchStanding = 26,
-        PitchWalk = 27,
-        PitchRun = 28,
-        PitchSprint = 29,
-        RollStanding = 30,
-        RollWalk = 31,
-        RollRun = 32,
-        RollSprint = 33,
-        YawStanding = 34,
-        YawWalk = 35,
-        YawRun = 36,
-        YawSprint = 37,
-        AnimationChangeThresholds = 38,
-        FloatHeight = 39,
-        FlightAngleGain = 40,
-        SPEDDataTypeState = 41,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        Name = 10,
+        LeftStanding = 11,
+        LeftWalk = 12,
+        LeftRun = 13,
+        LeftSprint = 14,
+        RightStanding = 15,
+        RightWalk = 16,
+        RightRun = 17,
+        RightSprint = 18,
+        ForwardStanding = 19,
+        ForwardWalk = 20,
+        ForwardRun = 21,
+        ForwardSprint = 22,
+        BackStanding = 23,
+        BackWalk = 24,
+        BackRun = 25,
+        BackSprint = 26,
+        PitchStanding = 27,
+        PitchWalk = 28,
+        PitchRun = 29,
+        PitchSprint = 30,
+        RollStanding = 31,
+        RollWalk = 32,
+        RollRun = 33,
+        RollSprint = 34,
+        YawStanding = 35,
+        YawWalk = 36,
+        YawRun = 37,
+        YawSprint = 38,
+        AnimationChangeThresholds = 39,
+        FloatHeight = 40,
+        FlightAngleGain = 41,
+        SPEDDataTypeState = 42,
     }
     #endregion
 
@@ -2101,7 +2104,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 33;
 
-        public const ushort FieldCount = 42;
+        public const ushort FieldCount = 43;
 
         public static readonly Type MaskType = typeof(MovementType.Mask<>);
 
@@ -2540,6 +2543,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (MovementType_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MovementType_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (MovementType_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (MovementType_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -2566,6 +2571,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (MovementType_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MovementType_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (MovementType_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

@@ -204,6 +204,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -233,6 +234,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1438,28 +1440,29 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        Components = 9,
-        EffectSequence = 10,
-        EdgeEffectFallOff = 11,
-        EdgeEffectColor = 12,
-        EdgeEffectAlphaFadeInTime = 13,
-        EdgeEffectFullAlphaTime = 14,
-        EdgeEffectAlphaFadeOutTime = 15,
-        EdgeEffectPersistentAlphaRatio = 16,
-        EdgeEffectAlphaPulseAmplitude = 17,
-        EdgeEffectAlphaPulseFrequency = 18,
-        EdgeEffectFullAlphaRatio = 19,
-        HolesAlphaTestAnimationStartTime = 20,
-        HolesAlphaTestAnimationStopTime = 21,
-        HolesAlphaTestAnimationStartValue = 22,
-        HolesAlphaTestAnimationStopValue = 23,
-        Sounds = 24,
-        BoneDepth = 25,
-        Flags = 26,
-        Model = 27,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        Components = 10,
+        EffectSequence = 11,
+        EdgeEffectFallOff = 12,
+        EdgeEffectColor = 13,
+        EdgeEffectAlphaFadeInTime = 14,
+        EdgeEffectFullAlphaTime = 15,
+        EdgeEffectAlphaFadeOutTime = 16,
+        EdgeEffectPersistentAlphaRatio = 17,
+        EdgeEffectAlphaPulseAmplitude = 18,
+        EdgeEffectAlphaPulseFrequency = 19,
+        EdgeEffectFullAlphaRatio = 20,
+        HolesAlphaTestAnimationStartTime = 21,
+        HolesAlphaTestAnimationStopTime = 22,
+        HolesAlphaTestAnimationStartValue = 23,
+        HolesAlphaTestAnimationStopValue = 24,
+        Sounds = 25,
+        BoneDepth = 26,
+        Flags = 27,
+        Model = 28,
     }
     #endregion
 
@@ -1472,7 +1475,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 19;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 29;
 
         public static readonly Type MaskType = typeof(EffectShader.Mask<>);
 
@@ -1880,6 +1883,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (EffectShader_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (EffectShader_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (EffectShader_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (EffectShader_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1906,6 +1911,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (EffectShader_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (EffectShader_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (EffectShader_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

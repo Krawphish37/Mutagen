@@ -228,6 +228,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -258,6 +259,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1512,29 +1514,30 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        ObjectBounds = 9,
-        DirtinessScale = 10,
-        ObjectPaletteDefaults = 11,
-        XALG = 12,
-        Components = 13,
-        Model = 14,
-        Contrast = 15,
-        ClusterScale = 16,
-        HeightRange = 17,
-        ColorRange = 18,
-        WindFrequency = 19,
-        AboveWaterClamp = 20,
-        BelowWaterClamp = 21,
-        MaxDensity = 22,
-        MinSlope = 23,
-        MaxSlope = 24,
-        Flags = 25,
-        Coverage = 26,
-        DirtinessMin = 27,
-        DirtinessMax = 28,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        ObjectBounds = 10,
+        DirtinessScale = 11,
+        ObjectPaletteDefaults = 12,
+        XALG = 13,
+        Components = 14,
+        Model = 15,
+        Contrast = 16,
+        ClusterScale = 17,
+        HeightRange = 18,
+        ColorRange = 19,
+        WindFrequency = 20,
+        AboveWaterClamp = 21,
+        BelowWaterClamp = 22,
+        MaxDensity = 23,
+        MinSlope = 24,
+        MaxSlope = 25,
+        Flags = 26,
+        Coverage = 27,
+        DirtinessMin = 28,
+        DirtinessMax = 29,
     }
     #endregion
 
@@ -1547,7 +1550,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 20;
 
-        public const ushort FieldCount = 29;
+        public const ushort FieldCount = 30;
 
         public static readonly Type MaskType = typeof(Grass.Mask<>);
 
@@ -1967,6 +1970,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Grass_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Grass_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Grass_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Grass_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -1993,6 +1998,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Grass_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Grass_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Grass_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

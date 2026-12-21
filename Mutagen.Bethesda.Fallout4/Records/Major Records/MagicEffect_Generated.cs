@@ -509,6 +509,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
@@ -564,6 +565,7 @@ namespace Mutagen.Bethesda.Fallout4
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
@@ -2770,54 +2772,55 @@ namespace Mutagen.Bethesda.Fallout4
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        Fallout4MajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Name = 10,
-        MenuDisplayObject = 11,
-        Keywords = 12,
-        Flags = 13,
-        BaseCost = 14,
-        MagicSkill = 15,
-        ResistValue = 16,
-        CounterEffectCount = 17,
-        Unknown1 = 18,
-        CastingLight = 19,
-        TaperWeight = 20,
-        HitShader = 21,
-        EnchantShader = 22,
-        MinimumSkillLevel = 23,
-        SpellmakingArea = 24,
-        SpellmakingCastingTime = 25,
-        TaperCurve = 26,
-        TaperDuration = 27,
-        SecondActorValueWeight = 28,
-        Archetype = 29,
-        Projectile = 30,
-        Explosion = 31,
-        CastType = 32,
-        TargetType = 33,
-        SecondActorValue = 34,
-        CastingArt = 35,
-        HitEffectArt = 36,
-        ImpactData = 37,
-        SkillUsageMultiplier = 38,
-        DualCastArt = 39,
-        DualCastScale = 40,
-        EnchantArt = 41,
-        HitVisuals = 42,
-        EnchantVisuals = 43,
-        EquipAbility = 44,
-        ImageSpaceModifier = 45,
-        PerkToApply = 46,
-        CastingSoundLevel = 47,
-        ScriptEffectAIScore = 48,
-        ScriptEffectAIDelayTime = 49,
-        CounterEffects = 50,
-        Sounds = 51,
-        Description = 52,
-        Conditions = 53,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        Fallout4MajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Name = 11,
+        MenuDisplayObject = 12,
+        Keywords = 13,
+        Flags = 14,
+        BaseCost = 15,
+        MagicSkill = 16,
+        ResistValue = 17,
+        CounterEffectCount = 18,
+        Unknown1 = 19,
+        CastingLight = 20,
+        TaperWeight = 21,
+        HitShader = 22,
+        EnchantShader = 23,
+        MinimumSkillLevel = 24,
+        SpellmakingArea = 25,
+        SpellmakingCastingTime = 26,
+        TaperCurve = 27,
+        TaperDuration = 28,
+        SecondActorValueWeight = 29,
+        Archetype = 30,
+        Projectile = 31,
+        Explosion = 32,
+        CastType = 33,
+        TargetType = 34,
+        SecondActorValue = 35,
+        CastingArt = 36,
+        HitEffectArt = 37,
+        ImpactData = 38,
+        SkillUsageMultiplier = 39,
+        DualCastArt = 40,
+        DualCastScale = 41,
+        EnchantArt = 42,
+        HitVisuals = 43,
+        EnchantVisuals = 44,
+        EquipAbility = 45,
+        ImageSpaceModifier = 46,
+        PerkToApply = 47,
+        CastingSoundLevel = 48,
+        ScriptEffectAIScore = 49,
+        ScriptEffectAIDelayTime = 50,
+        CounterEffects = 51,
+        Sounds = 52,
+        Description = 53,
+        Conditions = 54,
     }
     #endregion
 
@@ -2830,7 +2833,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 45;
 
-        public const ushort FieldCount = 54;
+        public const ushort FieldCount = 55;
 
         public static readonly Type MaskType = typeof(MagicEffect.Mask<>);
 
@@ -3427,6 +3430,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return (MagicEffect_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (MagicEffect_FieldIndex)((int)index);
+                case Fallout4MajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (MagicEffect_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.FormVersion:
                     return (MagicEffect_FieldIndex)((int)index);
                 case Fallout4MajorRecord_FieldIndex.Version2:
@@ -3453,6 +3458,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (MagicEffect_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (MagicEffect_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (MagicEffect_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

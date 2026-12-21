@@ -549,6 +549,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -592,6 +593,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -3501,42 +3503,43 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Properties = 10,
-        AddedPersistLocationReferences = 11,
-        MasterPersistLocationReferences = 12,
-        RemovedPersistLocationReferences = 13,
-        AddedUniqueBaseForms = 14,
-        LocationCellUniqueReferences = 15,
-        RemovedUniqueBaseForms = 16,
-        AddedUniqueNpcs = 17,
-        MasterUniqueNpcs = 18,
-        RemovedUniqueNpcs = 19,
-        AddedSpecialReferences = 20,
-        MasterSpecialReferences = 21,
-        RemovedSpecialReferences = 22,
-        MasterWorldspaceCells = 23,
-        AddedInitiallyDisabledReferences = 24,
-        MasterInitiallyDisabledReferences = 25,
-        AddedEnablePointReferences = 26,
-        MasterEnablePointReferences = 27,
-        Name = 28,
-        Keywords = 29,
-        Properties2 = 30,
-        Owner = 31,
-        ParentLocation = 32,
-        MusicType = 33,
-        UnreportedCrimeFaction = 34,
-        WorldLocationMarkerRef = 35,
-        WorldLocationRadius = 36,
-        ActorFadeMult = 37,
-        RandomConversionTimer = 38,
-        Color = 39,
-        StarID = 40,
-        PlanetID = 41,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Properties = 11,
+        AddedPersistLocationReferences = 12,
+        MasterPersistLocationReferences = 13,
+        RemovedPersistLocationReferences = 14,
+        AddedUniqueBaseForms = 15,
+        LocationCellUniqueReferences = 16,
+        RemovedUniqueBaseForms = 17,
+        AddedUniqueNpcs = 18,
+        MasterUniqueNpcs = 19,
+        RemovedUniqueNpcs = 20,
+        AddedSpecialReferences = 21,
+        MasterSpecialReferences = 22,
+        RemovedSpecialReferences = 23,
+        MasterWorldspaceCells = 24,
+        AddedInitiallyDisabledReferences = 25,
+        MasterInitiallyDisabledReferences = 26,
+        AddedEnablePointReferences = 27,
+        MasterEnablePointReferences = 28,
+        Name = 29,
+        Keywords = 30,
+        Properties2 = 31,
+        Owner = 32,
+        ParentLocation = 33,
+        MusicType = 34,
+        UnreportedCrimeFaction = 35,
+        WorldLocationMarkerRef = 36,
+        WorldLocationRadius = 37,
+        ActorFadeMult = 38,
+        RandomConversionTimer = 39,
+        Color = 40,
+        StarID = 41,
+        PlanetID = 42,
     }
     #endregion
 
@@ -3549,7 +3552,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 33;
 
-        public const ushort FieldCount = 42;
+        public const ushort FieldCount = 43;
 
         public static readonly Type MaskType = typeof(Location.Mask<>);
 
@@ -4331,6 +4334,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (Location_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (Location_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (Location_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (Location_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -4357,6 +4362,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (Location_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (Location_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (Location_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

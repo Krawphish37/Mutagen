@@ -421,6 +421,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -466,6 +467,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -2453,44 +2455,45 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        Components = 10,
-        XALG = 11,
-        Base = 12,
-        LevelModifier = 13,
-        Emittance = 14,
-        Radius = 15,
-        RagdollData = 16,
-        ReferenceGroup = 17,
-        SourcePackIn = 18,
-        PersistentLocation = 19,
-        IsIgnoredBySandbox = 20,
-        FactionRank = 21,
-        PowerLinks = 22,
-        LinkedReferences = 23,
-        IsLinkedRefTransient = 24,
-        ExternalEmittance = 25,
-        Ownership = 26,
-        EncounterLocation = 27,
-        GeometryDirtinessScale = 28,
-        GroupedPackIn = 29,
-        BlueprintPartOrigin = 30,
-        Layer = 31,
-        Location = 32,
-        HeadTrackingWeight = 33,
-        LocationRefTypes = 34,
-        AttachRef = 35,
-        RagdollBipedRotation = 36,
-        Health = 37,
-        EnableParent = 38,
-        IsActivationPoint = 39,
-        Scale = 40,
-        Position = 41,
-        Rotation = 42,
-        Comments = 43,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        Components = 11,
+        XALG = 12,
+        Base = 13,
+        LevelModifier = 14,
+        Emittance = 15,
+        Radius = 16,
+        RagdollData = 17,
+        ReferenceGroup = 18,
+        SourcePackIn = 19,
+        PersistentLocation = 20,
+        IsIgnoredBySandbox = 21,
+        FactionRank = 22,
+        PowerLinks = 23,
+        LinkedReferences = 24,
+        IsLinkedRefTransient = 25,
+        ExternalEmittance = 26,
+        Ownership = 27,
+        EncounterLocation = 28,
+        GeometryDirtinessScale = 29,
+        GroupedPackIn = 30,
+        BlueprintPartOrigin = 31,
+        Layer = 32,
+        Location = 33,
+        HeadTrackingWeight = 34,
+        LocationRefTypes = 35,
+        AttachRef = 36,
+        RagdollBipedRotation = 37,
+        Health = 38,
+        EnableParent = 39,
+        IsActivationPoint = 40,
+        Scale = 41,
+        Position = 42,
+        Rotation = 43,
+        Comments = 44,
     }
     #endregion
 
@@ -2503,7 +2506,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 35;
 
-        public const ushort FieldCount = 44;
+        public const ushort FieldCount = 45;
 
         public static readonly Type MaskType = typeof(PlacedNpc.Mask<>);
 
@@ -3121,6 +3124,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (PlacedNpc_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (PlacedNpc_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (PlacedNpc_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (PlacedNpc_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -3147,6 +3152,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (PlacedNpc_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (PlacedNpc_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (PlacedNpc_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

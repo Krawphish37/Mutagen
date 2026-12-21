@@ -213,6 +213,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem EditorID,
                 TItem UnknownSubrecords,
                 TItem UnknownSubrecordsSource,
+                TItem UnknownSubrecordsPlace,
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
@@ -249,6 +250,7 @@ namespace Mutagen.Bethesda.Starfield
                 EditorID: EditorID,
                 UnknownSubrecords: UnknownSubrecords,
                 UnknownSubrecordsSource: UnknownSubrecordsSource,
+                UnknownSubrecordsPlace: UnknownSubrecordsPlace,
                 FormVersion: FormVersion,
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
@@ -1590,35 +1592,36 @@ namespace Mutagen.Bethesda.Starfield
         EditorID = 3,
         UnknownSubrecords = 4,
         UnknownSubrecordsSource = 5,
-        FormVersion = 6,
-        Version2 = 7,
-        StarfieldMajorRecordFlags = 8,
-        VirtualMachineAdapter = 9,
-        GravityVelocity = 10,
-        Unknown1 = 11,
-        RotationVelocity = 12,
-        Unknown2 = 13,
-        ParticleSizeX = 14,
-        Unknown3 = 15,
-        ParticleSizeY = 16,
-        Unknown4 = 17,
-        CenterOffsetMin = 18,
-        Unknown5 = 19,
-        CenterOffsetMax = 20,
-        Unknown6 = 21,
-        InitialRotation = 22,
-        Unknown7 = 23,
-        NumSubtexturesX = 24,
-        Unknown8 = 25,
-        NumSubtexturesY = 26,
-        Unknown9 = 27,
-        Type = 28,
-        Unknown10 = 29,
-        BoxSize = 30,
-        Unknown11 = 31,
-        ParticleDensity = 32,
-        Unknown12 = 33,
-        ParticleTexture = 34,
+        UnknownSubrecordsPlace = 6,
+        FormVersion = 7,
+        Version2 = 8,
+        StarfieldMajorRecordFlags = 9,
+        VirtualMachineAdapter = 10,
+        GravityVelocity = 11,
+        Unknown1 = 12,
+        RotationVelocity = 13,
+        Unknown2 = 14,
+        ParticleSizeX = 15,
+        Unknown3 = 16,
+        ParticleSizeY = 17,
+        Unknown4 = 18,
+        CenterOffsetMin = 19,
+        Unknown5 = 20,
+        CenterOffsetMax = 21,
+        Unknown6 = 22,
+        InitialRotation = 23,
+        Unknown7 = 24,
+        NumSubtexturesX = 25,
+        Unknown8 = 26,
+        NumSubtexturesY = 27,
+        Unknown9 = 28,
+        Type = 29,
+        Unknown10 = 30,
+        BoxSize = 31,
+        Unknown11 = 32,
+        ParticleDensity = 33,
+        Unknown12 = 34,
+        ParticleTexture = 35,
     }
     #endregion
 
@@ -1631,7 +1634,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 26;
 
-        public const ushort FieldCount = 35;
+        public const ushort FieldCount = 36;
 
         public static readonly Type MaskType = typeof(ShaderParticleGeometry.Mask<>);
 
@@ -2026,6 +2029,8 @@ namespace Mutagen.Bethesda.Starfield
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsSource:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
+                case StarfieldMajorRecord_FieldIndex.UnknownSubrecordsPlace:
+                    return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.FormVersion:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case StarfieldMajorRecord_FieldIndex.Version2:
@@ -2052,6 +2057,8 @@ namespace Mutagen.Bethesda.Starfield
                 case MajorRecord_FieldIndex.UnknownSubrecords:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 case MajorRecord_FieldIndex.UnknownSubrecordsSource:
+                    return (ShaderParticleGeometry_FieldIndex)((int)index);
+                case MajorRecord_FieldIndex.UnknownSubrecordsPlace:
                     return (ShaderParticleGeometry_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

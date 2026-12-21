@@ -53,4 +53,7 @@ public sealed record WritingBundle(GameConstants Constants)
     public EncodingBundle Encodings { get; set; } = Constants.Encodings;
     
     public IModFlagsGetter? Header { get; set; }
+
+    /// <summary>What the mod's write knows about records' unread subrecords (M1)</summary>
+    internal UnknownSubrecordsWriteContext? UnknownSubrecords { get; set; }
 }
