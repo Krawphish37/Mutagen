@@ -9562,7 +9562,14 @@
     <Property name="FastEquip" type="SoundReference" field="Loqui" nullable="false" binary="Normal" data="WAUD" offset="240" length="40" />
     <Property name="SoundLevel" type="SoundLevel" field="Enum" nullable="false" binary="Normal" data="WAUD" offset="280" length="4" />
     <Property name="WAUDUnknown2" type="Int32" field="Int32" nullable="false" binary="Normal" data="WAUD" offset="284" length="4" />
-    <Property name="WTUR" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="WTUR" />
+    <Property name="WTURUnknown1" type="Boolean" field="Bool" nullable="false" binary="Normal" data="WTUR" offset="0" length="1" />
+    <Property name="WTURUnknown2" type="Single" field="Float" nullable="false" binary="Normal" data="WTUR" offset="1" length="4" />
+    <Property name="WTURUnknown3" type="Single" field="Float" nullable="false" binary="Normal" data="WTUR" offset="5" length="4" />
+    <Property name="WTURUnknown4" type="Single" field="Float" nullable="false" binary="Normal" data="WTUR" offset="9" length="4" />
+    <Property name="WTURUnknown5" type="Single" field="Float" nullable="false" binary="Normal" data="WTUR" offset="13" length="4" />
+    <Property name="WTURUnknown6" type="Single" field="Float" nullable="false" binary="Normal" data="WTUR" offset="17" length="4" />
+    <Property name="WTURUnknown7" type="Single" field="Float" nullable="false" binary="Normal" data="WTUR" offset="21" length="4" />
+    <Property name="WTURUnknown8" type="Single" field="Float" nullable="false" binary="Normal" data="WTUR" offset="25" length="4" />
     <Property name="ChargeFullPowerSeconds" type="Single" field="Float" nullable="false" binary="Normal" data="WCHG" offset="0" length="4" />
     <Property name="ChargeMinPowerPerShot" type="Single" field="Float" nullable="false" binary="Normal" data="WCHG" offset="4" length="4" />
     <Property name="ChargeCritBonus" type="Single" field="Float" nullable="false" binary="Normal" data="WCHG" offset="8" length="4" />

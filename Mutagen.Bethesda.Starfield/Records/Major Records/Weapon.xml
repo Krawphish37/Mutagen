@@ -80,7 +80,18 @@
           <Int32 name="WAUDUnknown2" unknown="true" />
         </Fields>
       </Data>
-      <ByteArray name="WTUR" recordType="WTUR" unknown="true" />
+      <Data recordType="WTUR" >
+        <Fields>
+          <Bool name="WTURUnknown1" byteLength="1" unknown="true" />
+          <Float name="WTURUnknown2" unknown="true" />
+          <Float name="WTURUnknown3" unknown="true" />
+          <Float name="WTURUnknown4" unknown="true" />
+          <Float name="WTURUnknown5" unknown="true" />
+          <Float name="WTURUnknown6" unknown="true" />
+          <Float name="WTURUnknown7" unknown="true" />
+          <Float name="WTURUnknown8" unknown="true" />
+        </Fields>
+      </Data>
       <Data recordType="WCHG" >
         <Fields>
           <Float name="ChargeFullPowerSeconds" />
@@ -238,6 +249,7 @@
     <LinkInterface>IBindableEquipment</LinkInterface>
     <LinkInterface>IBaseObject</LinkInterface>
     <LinkInterface>IResearchResourceTarget</LinkInterface>
+    <LinkInterface>IPlaceableObject</LinkInterface>
   </Object>
   <Object name="WeaponDamageType" objType="Subrecord">
     <Fields>

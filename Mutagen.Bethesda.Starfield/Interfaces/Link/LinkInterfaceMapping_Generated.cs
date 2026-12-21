@@ -379,6 +379,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 StaticCollection_Registration.Instance,
                 TalkingActivator_Registration.Instance,
                 TextureSet_Registration.Instance,
+                Weapon_Registration.Instance,
             },
             new InterfaceMappingTypes(
                 Setter: typeof(IPlaceableObject),

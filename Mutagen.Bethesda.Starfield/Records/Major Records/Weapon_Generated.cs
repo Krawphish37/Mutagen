@@ -530,16 +530,29 @@ namespace Mutagen.Bethesda.Starfield
         #region WAUDUnknown2
         public Int32 WAUDUnknown2 { get; set; } = default(Int32);
         #endregion
-        #region WTUR
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _WTUR;
-        public MemorySlice<Byte>? WTUR
-        {
-            get => this._WTUR;
-            set => this._WTUR = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IWeaponGetter.WTUR => this.WTUR;
+        #region WTURUnknown1
+        public Boolean WTURUnknown1 { get; set; } = default(Boolean);
+        #endregion
+        #region WTURUnknown2
+        public Single WTURUnknown2 { get; set; } = default(Single);
+        #endregion
+        #region WTURUnknown3
+        public Single WTURUnknown3 { get; set; } = default(Single);
+        #endregion
+        #region WTURUnknown4
+        public Single WTURUnknown4 { get; set; } = default(Single);
+        #endregion
+        #region WTURUnknown5
+        public Single WTURUnknown5 { get; set; } = default(Single);
+        #endregion
+        #region WTURUnknown6
+        public Single WTURUnknown6 { get; set; } = default(Single);
+        #endregion
+        #region WTURUnknown7
+        public Single WTURUnknown7 { get; set; } = default(Single);
+        #endregion
+        #region WTURUnknown8
+        public Single WTURUnknown8 { get; set; } = default(Single);
         #endregion
         #region ChargeFullPowerSeconds
         public Single ChargeFullPowerSeconds { get; set; } = default(Single);
@@ -1038,7 +1051,14 @@ namespace Mutagen.Bethesda.Starfield
                 this.FastEquip = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.SoundLevel = initialValue;
                 this.WAUDUnknown2 = initialValue;
-                this.WTUR = initialValue;
+                this.WTURUnknown1 = initialValue;
+                this.WTURUnknown2 = initialValue;
+                this.WTURUnknown3 = initialValue;
+                this.WTURUnknown4 = initialValue;
+                this.WTURUnknown5 = initialValue;
+                this.WTURUnknown6 = initialValue;
+                this.WTURUnknown7 = initialValue;
+                this.WTURUnknown8 = initialValue;
                 this.ChargeFullPowerSeconds = initialValue;
                 this.ChargeMinPowerPerShot = initialValue;
                 this.ChargeCritBonus = initialValue;
@@ -1212,7 +1232,14 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FastEquip,
                 TItem SoundLevel,
                 TItem WAUDUnknown2,
-                TItem WTUR,
+                TItem WTURUnknown1,
+                TItem WTURUnknown2,
+                TItem WTURUnknown3,
+                TItem WTURUnknown4,
+                TItem WTURUnknown5,
+                TItem WTURUnknown6,
+                TItem WTURUnknown7,
+                TItem WTURUnknown8,
                 TItem ChargeFullPowerSeconds,
                 TItem ChargeMinPowerPerShot,
                 TItem ChargeCritBonus,
@@ -1385,7 +1412,14 @@ namespace Mutagen.Bethesda.Starfield
                 this.FastEquip = new MaskItem<TItem, SoundReference.Mask<TItem>?>(FastEquip, new SoundReference.Mask<TItem>(FastEquip));
                 this.SoundLevel = SoundLevel;
                 this.WAUDUnknown2 = WAUDUnknown2;
-                this.WTUR = WTUR;
+                this.WTURUnknown1 = WTURUnknown1;
+                this.WTURUnknown2 = WTURUnknown2;
+                this.WTURUnknown3 = WTURUnknown3;
+                this.WTURUnknown4 = WTURUnknown4;
+                this.WTURUnknown5 = WTURUnknown5;
+                this.WTURUnknown6 = WTURUnknown6;
+                this.WTURUnknown7 = WTURUnknown7;
+                this.WTURUnknown8 = WTURUnknown8;
                 this.ChargeFullPowerSeconds = ChargeFullPowerSeconds;
                 this.ChargeMinPowerPerShot = ChargeMinPowerPerShot;
                 this.ChargeCritBonus = ChargeCritBonus;
@@ -1558,7 +1592,14 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? FastEquip { get; set; }
             public TItem SoundLevel;
             public TItem WAUDUnknown2;
-            public TItem WTUR;
+            public TItem WTURUnknown1;
+            public TItem WTURUnknown2;
+            public TItem WTURUnknown3;
+            public TItem WTURUnknown4;
+            public TItem WTURUnknown5;
+            public TItem WTURUnknown6;
+            public TItem WTURUnknown7;
+            public TItem WTURUnknown8;
             public TItem ChargeFullPowerSeconds;
             public TItem ChargeMinPowerPerShot;
             public TItem ChargeCritBonus;
@@ -1733,7 +1774,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.FastEquip, rhs.FastEquip)) return false;
                 if (!object.Equals(this.SoundLevel, rhs.SoundLevel)) return false;
                 if (!object.Equals(this.WAUDUnknown2, rhs.WAUDUnknown2)) return false;
-                if (!object.Equals(this.WTUR, rhs.WTUR)) return false;
+                if (!object.Equals(this.WTURUnknown1, rhs.WTURUnknown1)) return false;
+                if (!object.Equals(this.WTURUnknown2, rhs.WTURUnknown2)) return false;
+                if (!object.Equals(this.WTURUnknown3, rhs.WTURUnknown3)) return false;
+                if (!object.Equals(this.WTURUnknown4, rhs.WTURUnknown4)) return false;
+                if (!object.Equals(this.WTURUnknown5, rhs.WTURUnknown5)) return false;
+                if (!object.Equals(this.WTURUnknown6, rhs.WTURUnknown6)) return false;
+                if (!object.Equals(this.WTURUnknown7, rhs.WTURUnknown7)) return false;
+                if (!object.Equals(this.WTURUnknown8, rhs.WTURUnknown8)) return false;
                 if (!object.Equals(this.ChargeFullPowerSeconds, rhs.ChargeFullPowerSeconds)) return false;
                 if (!object.Equals(this.ChargeMinPowerPerShot, rhs.ChargeMinPowerPerShot)) return false;
                 if (!object.Equals(this.ChargeCritBonus, rhs.ChargeCritBonus)) return false;
@@ -1900,7 +1948,14 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.FastEquip);
                 hash.Add(this.SoundLevel);
                 hash.Add(this.WAUDUnknown2);
-                hash.Add(this.WTUR);
+                hash.Add(this.WTURUnknown1);
+                hash.Add(this.WTURUnknown2);
+                hash.Add(this.WTURUnknown3);
+                hash.Add(this.WTURUnknown4);
+                hash.Add(this.WTURUnknown5);
+                hash.Add(this.WTURUnknown6);
+                hash.Add(this.WTURUnknown7);
+                hash.Add(this.WTURUnknown8);
                 hash.Add(this.ChargeFullPowerSeconds);
                 hash.Add(this.ChargeMinPowerPerShot);
                 hash.Add(this.ChargeCritBonus);
@@ -2170,7 +2225,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.SoundLevel)) return false;
                 if (!eval(this.WAUDUnknown2)) return false;
-                if (!eval(this.WTUR)) return false;
+                if (!eval(this.WTURUnknown1)) return false;
+                if (!eval(this.WTURUnknown2)) return false;
+                if (!eval(this.WTURUnknown3)) return false;
+                if (!eval(this.WTURUnknown4)) return false;
+                if (!eval(this.WTURUnknown5)) return false;
+                if (!eval(this.WTURUnknown6)) return false;
+                if (!eval(this.WTURUnknown7)) return false;
+                if (!eval(this.WTURUnknown8)) return false;
                 if (!eval(this.ChargeFullPowerSeconds)) return false;
                 if (!eval(this.ChargeMinPowerPerShot)) return false;
                 if (!eval(this.ChargeCritBonus)) return false;
@@ -2453,7 +2515,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.SoundLevel)) return true;
                 if (eval(this.WAUDUnknown2)) return true;
-                if (eval(this.WTUR)) return true;
+                if (eval(this.WTURUnknown1)) return true;
+                if (eval(this.WTURUnknown2)) return true;
+                if (eval(this.WTURUnknown3)) return true;
+                if (eval(this.WTURUnknown4)) return true;
+                if (eval(this.WTURUnknown5)) return true;
+                if (eval(this.WTURUnknown6)) return true;
+                if (eval(this.WTURUnknown7)) return true;
+                if (eval(this.WTURUnknown8)) return true;
                 if (eval(this.ChargeFullPowerSeconds)) return true;
                 if (eval(this.ChargeMinPowerPerShot)) return true;
                 if (eval(this.ChargeCritBonus)) return true;
@@ -2699,7 +2768,14 @@ namespace Mutagen.Bethesda.Starfield
                 obj.FastEquip = this.FastEquip == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.FastEquip.Overall), this.FastEquip.Specific?.Translate(eval));
                 obj.SoundLevel = eval(this.SoundLevel);
                 obj.WAUDUnknown2 = eval(this.WAUDUnknown2);
-                obj.WTUR = eval(this.WTUR);
+                obj.WTURUnknown1 = eval(this.WTURUnknown1);
+                obj.WTURUnknown2 = eval(this.WTURUnknown2);
+                obj.WTURUnknown3 = eval(this.WTURUnknown3);
+                obj.WTURUnknown4 = eval(this.WTURUnknown4);
+                obj.WTURUnknown5 = eval(this.WTURUnknown5);
+                obj.WTURUnknown6 = eval(this.WTURUnknown6);
+                obj.WTURUnknown7 = eval(this.WTURUnknown7);
+                obj.WTURUnknown8 = eval(this.WTURUnknown8);
                 obj.ChargeFullPowerSeconds = eval(this.ChargeFullPowerSeconds);
                 obj.ChargeMinPowerPerShot = eval(this.ChargeMinPowerPerShot);
                 obj.ChargeCritBonus = eval(this.ChargeCritBonus);
@@ -3122,9 +3198,37 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(WAUDUnknown2, "WAUDUnknown2");
                     }
-                    if (printMask?.WTUR ?? true)
+                    if (printMask?.WTURUnknown1 ?? true)
                     {
-                        sb.AppendItem(WTUR, "WTUR");
+                        sb.AppendItem(WTURUnknown1, "WTURUnknown1");
+                    }
+                    if (printMask?.WTURUnknown2 ?? true)
+                    {
+                        sb.AppendItem(WTURUnknown2, "WTURUnknown2");
+                    }
+                    if (printMask?.WTURUnknown3 ?? true)
+                    {
+                        sb.AppendItem(WTURUnknown3, "WTURUnknown3");
+                    }
+                    if (printMask?.WTURUnknown4 ?? true)
+                    {
+                        sb.AppendItem(WTURUnknown4, "WTURUnknown4");
+                    }
+                    if (printMask?.WTURUnknown5 ?? true)
+                    {
+                        sb.AppendItem(WTURUnknown5, "WTURUnknown5");
+                    }
+                    if (printMask?.WTURUnknown6 ?? true)
+                    {
+                        sb.AppendItem(WTURUnknown6, "WTURUnknown6");
+                    }
+                    if (printMask?.WTURUnknown7 ?? true)
+                    {
+                        sb.AppendItem(WTURUnknown7, "WTURUnknown7");
+                    }
+                    if (printMask?.WTURUnknown8 ?? true)
+                    {
+                        sb.AppendItem(WTURUnknown8, "WTURUnknown8");
                     }
                     if (printMask?.ChargeFullPowerSeconds ?? true)
                     {
@@ -3631,7 +3735,14 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, SoundReference.ErrorMask?>? FastEquip;
             public Exception? SoundLevel;
             public Exception? WAUDUnknown2;
-            public Exception? WTUR;
+            public Exception? WTURUnknown1;
+            public Exception? WTURUnknown2;
+            public Exception? WTURUnknown3;
+            public Exception? WTURUnknown4;
+            public Exception? WTURUnknown5;
+            public Exception? WTURUnknown6;
+            public Exception? WTURUnknown7;
+            public Exception? WTURUnknown8;
             public Exception? ChargeFullPowerSeconds;
             public Exception? ChargeMinPowerPerShot;
             public Exception? ChargeCritBonus;
@@ -3856,8 +3967,22 @@ namespace Mutagen.Bethesda.Starfield
                         return SoundLevel;
                     case Weapon_FieldIndex.WAUDUnknown2:
                         return WAUDUnknown2;
-                    case Weapon_FieldIndex.WTUR:
-                        return WTUR;
+                    case Weapon_FieldIndex.WTURUnknown1:
+                        return WTURUnknown1;
+                    case Weapon_FieldIndex.WTURUnknown2:
+                        return WTURUnknown2;
+                    case Weapon_FieldIndex.WTURUnknown3:
+                        return WTURUnknown3;
+                    case Weapon_FieldIndex.WTURUnknown4:
+                        return WTURUnknown4;
+                    case Weapon_FieldIndex.WTURUnknown5:
+                        return WTURUnknown5;
+                    case Weapon_FieldIndex.WTURUnknown6:
+                        return WTURUnknown6;
+                    case Weapon_FieldIndex.WTURUnknown7:
+                        return WTURUnknown7;
+                    case Weapon_FieldIndex.WTURUnknown8:
+                        return WTURUnknown8;
                     case Weapon_FieldIndex.ChargeFullPowerSeconds:
                         return ChargeFullPowerSeconds;
                     case Weapon_FieldIndex.ChargeMinPowerPerShot:
@@ -4245,8 +4370,29 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.WAUDUnknown2:
                         this.WAUDUnknown2 = ex;
                         break;
-                    case Weapon_FieldIndex.WTUR:
-                        this.WTUR = ex;
+                    case Weapon_FieldIndex.WTURUnknown1:
+                        this.WTURUnknown1 = ex;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown2:
+                        this.WTURUnknown2 = ex;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown3:
+                        this.WTURUnknown3 = ex;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown4:
+                        this.WTURUnknown4 = ex;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown5:
+                        this.WTURUnknown5 = ex;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown6:
+                        this.WTURUnknown6 = ex;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown7:
+                        this.WTURUnknown7 = ex;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown8:
+                        this.WTURUnknown8 = ex;
                         break;
                     case Weapon_FieldIndex.ChargeFullPowerSeconds:
                         this.ChargeFullPowerSeconds = ex;
@@ -4742,8 +4888,29 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.WAUDUnknown2:
                         this.WAUDUnknown2 = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.WTUR:
-                        this.WTUR = (Exception?)obj;
+                    case Weapon_FieldIndex.WTURUnknown1:
+                        this.WTURUnknown1 = (Exception?)obj;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown2:
+                        this.WTURUnknown2 = (Exception?)obj;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown3:
+                        this.WTURUnknown3 = (Exception?)obj;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown4:
+                        this.WTURUnknown4 = (Exception?)obj;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown5:
+                        this.WTURUnknown5 = (Exception?)obj;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown6:
+                        this.WTURUnknown6 = (Exception?)obj;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown7:
+                        this.WTURUnknown7 = (Exception?)obj;
+                        break;
+                    case Weapon_FieldIndex.WTURUnknown8:
+                        this.WTURUnknown8 = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.ChargeFullPowerSeconds:
                         this.ChargeFullPowerSeconds = (Exception?)obj;
@@ -5127,7 +5294,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (FastEquip != null) return true;
                 if (SoundLevel != null) return true;
                 if (WAUDUnknown2 != null) return true;
-                if (WTUR != null) return true;
+                if (WTURUnknown1 != null) return true;
+                if (WTURUnknown2 != null) return true;
+                if (WTURUnknown3 != null) return true;
+                if (WTURUnknown4 != null) return true;
+                if (WTURUnknown5 != null) return true;
+                if (WTURUnknown6 != null) return true;
+                if (WTURUnknown7 != null) return true;
+                if (WTURUnknown8 != null) return true;
                 if (ChargeFullPowerSeconds != null) return true;
                 if (ChargeMinPowerPerShot != null) return true;
                 if (ChargeCritBonus != null) return true;
@@ -5462,7 +5636,28 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(WAUDUnknown2, "WAUDUnknown2");
                 }
                 {
-                    sb.AppendItem(WTUR, "WTUR");
+                    sb.AppendItem(WTURUnknown1, "WTURUnknown1");
+                }
+                {
+                    sb.AppendItem(WTURUnknown2, "WTURUnknown2");
+                }
+                {
+                    sb.AppendItem(WTURUnknown3, "WTURUnknown3");
+                }
+                {
+                    sb.AppendItem(WTURUnknown4, "WTURUnknown4");
+                }
+                {
+                    sb.AppendItem(WTURUnknown5, "WTURUnknown5");
+                }
+                {
+                    sb.AppendItem(WTURUnknown6, "WTURUnknown6");
+                }
+                {
+                    sb.AppendItem(WTURUnknown7, "WTURUnknown7");
+                }
+                {
+                    sb.AppendItem(WTURUnknown8, "WTURUnknown8");
                 }
                 {
                     sb.AppendItem(ChargeFullPowerSeconds, "ChargeFullPowerSeconds");
@@ -5858,7 +6053,14 @@ namespace Mutagen.Bethesda.Starfield
                 ret.FastEquip = this.FastEquip.Combine(rhs.FastEquip, (l, r) => l.Combine(r));
                 ret.SoundLevel = this.SoundLevel.Combine(rhs.SoundLevel);
                 ret.WAUDUnknown2 = this.WAUDUnknown2.Combine(rhs.WAUDUnknown2);
-                ret.WTUR = this.WTUR.Combine(rhs.WTUR);
+                ret.WTURUnknown1 = this.WTURUnknown1.Combine(rhs.WTURUnknown1);
+                ret.WTURUnknown2 = this.WTURUnknown2.Combine(rhs.WTURUnknown2);
+                ret.WTURUnknown3 = this.WTURUnknown3.Combine(rhs.WTURUnknown3);
+                ret.WTURUnknown4 = this.WTURUnknown4.Combine(rhs.WTURUnknown4);
+                ret.WTURUnknown5 = this.WTURUnknown5.Combine(rhs.WTURUnknown5);
+                ret.WTURUnknown6 = this.WTURUnknown6.Combine(rhs.WTURUnknown6);
+                ret.WTURUnknown7 = this.WTURUnknown7.Combine(rhs.WTURUnknown7);
+                ret.WTURUnknown8 = this.WTURUnknown8.Combine(rhs.WTURUnknown8);
                 ret.ChargeFullPowerSeconds = this.ChargeFullPowerSeconds.Combine(rhs.ChargeFullPowerSeconds);
                 ret.ChargeMinPowerPerShot = this.ChargeMinPowerPerShot.Combine(rhs.ChargeMinPowerPerShot);
                 ret.ChargeCritBonus = this.ChargeCritBonus.Combine(rhs.ChargeCritBonus);
@@ -6042,7 +6244,14 @@ namespace Mutagen.Bethesda.Starfield
             public SoundReference.TranslationMask? FastEquip;
             public bool SoundLevel;
             public bool WAUDUnknown2;
-            public bool WTUR;
+            public bool WTURUnknown1;
+            public bool WTURUnknown2;
+            public bool WTURUnknown3;
+            public bool WTURUnknown4;
+            public bool WTURUnknown5;
+            public bool WTURUnknown6;
+            public bool WTURUnknown7;
+            public bool WTURUnknown8;
             public bool ChargeFullPowerSeconds;
             public bool ChargeMinPowerPerShot;
             public bool ChargeCritBonus;
@@ -6196,7 +6405,14 @@ namespace Mutagen.Bethesda.Starfield
                 this.WAMM = defaultOn;
                 this.SoundLevel = defaultOn;
                 this.WAUDUnknown2 = defaultOn;
-                this.WTUR = defaultOn;
+                this.WTURUnknown1 = defaultOn;
+                this.WTURUnknown2 = defaultOn;
+                this.WTURUnknown3 = defaultOn;
+                this.WTURUnknown4 = defaultOn;
+                this.WTURUnknown5 = defaultOn;
+                this.WTURUnknown6 = defaultOn;
+                this.WTURUnknown7 = defaultOn;
+                this.WTURUnknown8 = defaultOn;
                 this.ChargeFullPowerSeconds = defaultOn;
                 this.ChargeMinPowerPerShot = defaultOn;
                 this.ChargeCritBonus = defaultOn;
@@ -6363,7 +6579,14 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((FastEquip != null ? FastEquip.OnOverall : DefaultOn, FastEquip?.GetCrystal()));
                 ret.Add((SoundLevel, null));
                 ret.Add((WAUDUnknown2, null));
-                ret.Add((WTUR, null));
+                ret.Add((WTURUnknown1, null));
+                ret.Add((WTURUnknown2, null));
+                ret.Add((WTURUnknown3, null));
+                ret.Add((WTURUnknown4, null));
+                ret.Add((WTURUnknown5, null));
+                ret.Add((WTURUnknown6, null));
+                ret.Add((WTURUnknown7, null));
+                ret.Add((WTURUnknown8, null));
                 ret.Add((ChargeFullPowerSeconds, null));
                 ret.Add((ChargeMinPowerPerShot, null));
                 ret.Add((ChargeCritBonus, null));
@@ -6635,6 +6858,7 @@ namespace Mutagen.Bethesda.Starfield
         INamed,
         INamedRequired,
         IObjectBounded,
+        IPlaceableObject,
         IResearchResourceTarget,
         IScripted,
         IStarfieldMajorRecordInternal,
@@ -6713,7 +6937,14 @@ namespace Mutagen.Bethesda.Starfield
         new SoundReference FastEquip { get; set; }
         new SoundLevel SoundLevel { get; set; }
         new Int32 WAUDUnknown2 { get; set; }
-        new MemorySlice<Byte>? WTUR { get; set; }
+        new Boolean WTURUnknown1 { get; set; }
+        new Single WTURUnknown2 { get; set; }
+        new Single WTURUnknown3 { get; set; }
+        new Single WTURUnknown4 { get; set; }
+        new Single WTURUnknown5 { get; set; }
+        new Single WTURUnknown6 { get; set; }
+        new Single WTURUnknown7 { get; set; }
+        new Single WTURUnknown8 { get; set; }
         new Single ChargeFullPowerSeconds { get; set; }
         new Single ChargeMinPowerPerShot { get; set; }
         new Single ChargeCritBonus { get; set; }
@@ -6852,6 +7083,7 @@ namespace Mutagen.Bethesda.Starfield
         INamedGetter,
         INamedRequiredGetter,
         IObjectBoundedGetter,
+        IPlaceableObjectGetter,
         IResearchResourceTargetGetter,
         IScriptedGetter,
         IStaticTargetGetter,
@@ -6939,7 +7171,14 @@ namespace Mutagen.Bethesda.Starfield
         ISoundReferenceGetter FastEquip { get; }
         SoundLevel SoundLevel { get; }
         Int32 WAUDUnknown2 { get; }
-        ReadOnlyMemorySlice<Byte>? WTUR { get; }
+        Boolean WTURUnknown1 { get; }
+        Single WTURUnknown2 { get; }
+        Single WTURUnknown3 { get; }
+        Single WTURUnknown4 { get; }
+        Single WTURUnknown5 { get; }
+        Single WTURUnknown6 { get; }
+        Single WTURUnknown7 { get; }
+        Single WTURUnknown8 { get; }
         Single ChargeFullPowerSeconds { get; }
         Single ChargeMinPowerPerShot { get; }
         Single ChargeCritBonus { get; }
@@ -7283,113 +7522,120 @@ namespace Mutagen.Bethesda.Starfield
         FastEquip = 61,
         SoundLevel = 62,
         WAUDUnknown2 = 63,
-        WTUR = 64,
-        ChargeFullPowerSeconds = 65,
-        ChargeMinPowerPerShot = 66,
-        ChargeCritBonus = 67,
-        ChargeHoldInput = 68,
-        ChargingAttack = 69,
-        AttackDamage = 70,
-        MinRange = 71,
-        MaxRange = 72,
-        OutOfRangeDamageMult = 73,
-        CritDamageMult = 74,
-        CriticalHitSpell = 75,
-        CritEffectOnDeathOnly = 76,
-        HitBehavior = 77,
-        Resistance = 78,
-        Skill = 79,
-        WDMGUnknown4 = 80,
-        WDMGUnknown5 = 81,
-        WDMGUnknown6 = 82,
-        WDMGUnknown7 = 83,
-        WDMGUnknown8 = 84,
-        WDMGUnknown9 = 85,
-        CritChanceIncMult = 86,
-        DamageTypes = 87,
-        FiringType = 88,
-        BurstCount = 89,
-        RepeatableFire = 90,
-        AttackSeconds = 91,
-        FireSeconds = 92,
-        AttackDelaySeconds = 93,
-        BoltChargeSeconds = 94,
-        BoltAction = 95,
-        DisableShellCaseEject = 96,
-        ShotsPerSecond = 97,
-        WFIRUnknown7 = 98,
-        OverrideRateOfFire = 99,
-        TriggerThresholdPrimaryTrigger = 100,
-        WFIRUnknown10 = 101,
-        TriggerThresholdSecondStage = 102,
-        HasStagedTrigger = 103,
-        HasDualTrigger = 104,
-        BurstDelaySeconds = 105,
-        NonPlayable = 106,
-        PlayerOnly = 107,
-        WFLGUnknown1 = 108,
-        WFLGUnknown2 = 109,
-        CannotDrop = 110,
-        MinorCrime = 111,
-        NonHostile = 112,
-        WFLGUnknown3 = 113,
-        WFLGUnknown4 = 114,
-        WFLGUnknown5 = 115,
-        WFLGUnknown6 = 116,
-        WFLGUnknown7 = 117,
-        WGENUnknown1 = 118,
-        BaseWeight = 119,
-        BaseValue = 120,
-        BaseSpeed = 121,
-        AttackOxygenCost = 122,
-        WeaponBarrel = 123,
-        General = 124,
-        WMELUnknown1 = 125,
-        MeleeBashDamage = 126,
-        MeleeReach = 127,
-        MeleeStagger = 128,
-        Power = 129,
-        PowerRechargeTime = 130,
-        PowerRechargeDelay = 131,
-        ConsumeAmmo = 132,
-        PowerBonus = 133,
-        UsePower = 134,
-        QNAMUnknown1 = 135,
-        QNAMUnknown2 = 136,
-        QNAMUnknown3 = 137,
-        QNAMUnknown4 = 138,
-        QNAMUnknown5 = 139,
-        PowerConsumption = 140,
-        WRLOUnknown1 = 141,
-        ReloadSpeed = 142,
-        ReloadCharging = 143,
-        ReloadSingle = 144,
-        WRUM = 145,
-        ApertureValueMin = 146,
-        ApertureValueMax = 147,
-        ApertureInputMin = 148,
-        ApertureInputMax = 149,
-        ApertureAcceleration = 150,
-        ApertureDeceleration = 151,
-        DistanceValueMin = 152,
-        DistanceValueMax = 153,
-        DistanceInputMin = 154,
-        DistanceInputMax = 155,
-        DistanceAcceleration = 156,
-        DistanceDeceleration = 157,
-        UseVariableRange = 158,
-        FirstPersonModel = 159,
-        WVISUnknown1 = 160,
-        WVISUnknown2 = 161,
-        WVISUnknown3 = 162,
-        ImpactDataSet = 163,
-        ColorRemappingIndex = 164,
-        ImageSpaceAdapter = 165,
-        WTRMUnknown1 = 166,
-        WTRMUnknown2 = 167,
-        WTRMUnknown3 = 168,
-        WTRMUnknown4 = 169,
-        WTRMUnknown5 = 170,
+        WTURUnknown1 = 64,
+        WTURUnknown2 = 65,
+        WTURUnknown3 = 66,
+        WTURUnknown4 = 67,
+        WTURUnknown5 = 68,
+        WTURUnknown6 = 69,
+        WTURUnknown7 = 70,
+        WTURUnknown8 = 71,
+        ChargeFullPowerSeconds = 72,
+        ChargeMinPowerPerShot = 73,
+        ChargeCritBonus = 74,
+        ChargeHoldInput = 75,
+        ChargingAttack = 76,
+        AttackDamage = 77,
+        MinRange = 78,
+        MaxRange = 79,
+        OutOfRangeDamageMult = 80,
+        CritDamageMult = 81,
+        CriticalHitSpell = 82,
+        CritEffectOnDeathOnly = 83,
+        HitBehavior = 84,
+        Resistance = 85,
+        Skill = 86,
+        WDMGUnknown4 = 87,
+        WDMGUnknown5 = 88,
+        WDMGUnknown6 = 89,
+        WDMGUnknown7 = 90,
+        WDMGUnknown8 = 91,
+        WDMGUnknown9 = 92,
+        CritChanceIncMult = 93,
+        DamageTypes = 94,
+        FiringType = 95,
+        BurstCount = 96,
+        RepeatableFire = 97,
+        AttackSeconds = 98,
+        FireSeconds = 99,
+        AttackDelaySeconds = 100,
+        BoltChargeSeconds = 101,
+        BoltAction = 102,
+        DisableShellCaseEject = 103,
+        ShotsPerSecond = 104,
+        WFIRUnknown7 = 105,
+        OverrideRateOfFire = 106,
+        TriggerThresholdPrimaryTrigger = 107,
+        WFIRUnknown10 = 108,
+        TriggerThresholdSecondStage = 109,
+        HasStagedTrigger = 110,
+        HasDualTrigger = 111,
+        BurstDelaySeconds = 112,
+        NonPlayable = 113,
+        PlayerOnly = 114,
+        WFLGUnknown1 = 115,
+        WFLGUnknown2 = 116,
+        CannotDrop = 117,
+        MinorCrime = 118,
+        NonHostile = 119,
+        WFLGUnknown3 = 120,
+        WFLGUnknown4 = 121,
+        WFLGUnknown5 = 122,
+        WFLGUnknown6 = 123,
+        WFLGUnknown7 = 124,
+        WGENUnknown1 = 125,
+        BaseWeight = 126,
+        BaseValue = 127,
+        BaseSpeed = 128,
+        AttackOxygenCost = 129,
+        WeaponBarrel = 130,
+        General = 131,
+        WMELUnknown1 = 132,
+        MeleeBashDamage = 133,
+        MeleeReach = 134,
+        MeleeStagger = 135,
+        Power = 136,
+        PowerRechargeTime = 137,
+        PowerRechargeDelay = 138,
+        ConsumeAmmo = 139,
+        PowerBonus = 140,
+        UsePower = 141,
+        QNAMUnknown1 = 142,
+        QNAMUnknown2 = 143,
+        QNAMUnknown3 = 144,
+        QNAMUnknown4 = 145,
+        QNAMUnknown5 = 146,
+        PowerConsumption = 147,
+        WRLOUnknown1 = 148,
+        ReloadSpeed = 149,
+        ReloadCharging = 150,
+        ReloadSingle = 151,
+        WRUM = 152,
+        ApertureValueMin = 153,
+        ApertureValueMax = 154,
+        ApertureInputMin = 155,
+        ApertureInputMax = 156,
+        ApertureAcceleration = 157,
+        ApertureDeceleration = 158,
+        DistanceValueMin = 159,
+        DistanceValueMax = 160,
+        DistanceInputMin = 161,
+        DistanceInputMax = 162,
+        DistanceAcceleration = 163,
+        DistanceDeceleration = 164,
+        UseVariableRange = 165,
+        FirstPersonModel = 166,
+        WVISUnknown1 = 167,
+        WVISUnknown2 = 168,
+        WVISUnknown3 = 169,
+        ImpactDataSet = 170,
+        ColorRemappingIndex = 171,
+        ImageSpaceAdapter = 172,
+        WTRMUnknown1 = 173,
+        WTRMUnknown2 = 174,
+        WTRMUnknown3 = 175,
+        WTRMUnknown4 = 176,
+        WTRMUnknown5 = 177,
     }
     #endregion
 
@@ -7400,9 +7646,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 162;
+        public const ushort AdditionalFieldCount = 169;
 
-        public const ushort FieldCount = 171;
+        public const ushort FieldCount = 178;
 
         public static readonly Type MaskType = typeof(Weapon.Mask<>);
 
@@ -7591,7 +7837,14 @@ namespace Mutagen.Bethesda.Starfield
             item.FastEquip.Clear();
             item.SoundLevel = default(SoundLevel);
             item.WAUDUnknown2 = default(Int32);
-            item.WTUR = default;
+            item.WTURUnknown1 = default(Boolean);
+            item.WTURUnknown2 = default(Single);
+            item.WTURUnknown3 = default(Single);
+            item.WTURUnknown4 = default(Single);
+            item.WTURUnknown5 = default(Single);
+            item.WTURUnknown6 = default(Single);
+            item.WTURUnknown7 = default(Single);
+            item.WTURUnknown8 = default(Single);
             item.ChargeFullPowerSeconds = default(Single);
             item.ChargeMinPowerPerShot = default(Single);
             item.ChargeCritBonus = default(Single);
@@ -7956,7 +8209,14 @@ namespace Mutagen.Bethesda.Starfield
             ret.FastEquip = MaskItemExt.Factory(item.FastEquip.GetEqualsMask(rhs.FastEquip, include), include);
             ret.SoundLevel = item.SoundLevel == rhs.SoundLevel;
             ret.WAUDUnknown2 = item.WAUDUnknown2 == rhs.WAUDUnknown2;
-            ret.WTUR = MemorySliceExt.SequenceEqual(item.WTUR, rhs.WTUR);
+            ret.WTURUnknown1 = item.WTURUnknown1 == rhs.WTURUnknown1;
+            ret.WTURUnknown2 = item.WTURUnknown2.EqualsWithin(rhs.WTURUnknown2);
+            ret.WTURUnknown3 = item.WTURUnknown3.EqualsWithin(rhs.WTURUnknown3);
+            ret.WTURUnknown4 = item.WTURUnknown4.EqualsWithin(rhs.WTURUnknown4);
+            ret.WTURUnknown5 = item.WTURUnknown5.EqualsWithin(rhs.WTURUnknown5);
+            ret.WTURUnknown6 = item.WTURUnknown6.EqualsWithin(rhs.WTURUnknown6);
+            ret.WTURUnknown7 = item.WTURUnknown7.EqualsWithin(rhs.WTURUnknown7);
+            ret.WTURUnknown8 = item.WTURUnknown8.EqualsWithin(rhs.WTURUnknown8);
             ret.ChargeFullPowerSeconds = item.ChargeFullPowerSeconds.EqualsWithin(rhs.ChargeFullPowerSeconds);
             ret.ChargeMinPowerPerShot = item.ChargeMinPowerPerShot.EqualsWithin(rhs.ChargeMinPowerPerShot);
             ret.ChargeCritBonus = item.ChargeCritBonus.EqualsWithin(rhs.ChargeCritBonus);
@@ -8394,10 +8654,37 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.WAUDUnknown2, "WAUDUnknown2");
             }
-            if ((printMask?.WTUR ?? true)
-                && item.WTUR is {} WTURItem)
+            if (printMask?.WTURUnknown1 ?? true)
             {
-                sb.AppendLine($"WTUR => {SpanExt.ToHexString(WTURItem)}");
+                sb.AppendItem(item.WTURUnknown1, "WTURUnknown1");
+            }
+            if (printMask?.WTURUnknown2 ?? true)
+            {
+                sb.AppendItem(item.WTURUnknown2, "WTURUnknown2");
+            }
+            if (printMask?.WTURUnknown3 ?? true)
+            {
+                sb.AppendItem(item.WTURUnknown3, "WTURUnknown3");
+            }
+            if (printMask?.WTURUnknown4 ?? true)
+            {
+                sb.AppendItem(item.WTURUnknown4, "WTURUnknown4");
+            }
+            if (printMask?.WTURUnknown5 ?? true)
+            {
+                sb.AppendItem(item.WTURUnknown5, "WTURUnknown5");
+            }
+            if (printMask?.WTURUnknown6 ?? true)
+            {
+                sb.AppendItem(item.WTURUnknown6, "WTURUnknown6");
+            }
+            if (printMask?.WTURUnknown7 ?? true)
+            {
+                sb.AppendItem(item.WTURUnknown7, "WTURUnknown7");
+            }
+            if (printMask?.WTURUnknown8 ?? true)
+            {
+                sb.AppendItem(item.WTURUnknown8, "WTURUnknown8");
             }
             if (printMask?.ChargeFullPowerSeconds ?? true)
             {
@@ -9171,9 +9458,37 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.WAUDUnknown2 != rhs.WAUDUnknown2) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTUR) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown1) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.WTUR, rhs.WTUR)) return false;
+                if (lhs.WTURUnknown1 != rhs.WTURUnknown1) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown2) ?? true))
+            {
+                if (!lhs.WTURUnknown2.EqualsWithin(rhs.WTURUnknown2)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown3) ?? true))
+            {
+                if (!lhs.WTURUnknown3.EqualsWithin(rhs.WTURUnknown3)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown4) ?? true))
+            {
+                if (!lhs.WTURUnknown4.EqualsWithin(rhs.WTURUnknown4)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown5) ?? true))
+            {
+                if (!lhs.WTURUnknown5.EqualsWithin(rhs.WTURUnknown5)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown6) ?? true))
+            {
+                if (!lhs.WTURUnknown6.EqualsWithin(rhs.WTURUnknown6)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown7) ?? true))
+            {
+                if (!lhs.WTURUnknown7.EqualsWithin(rhs.WTURUnknown7)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown8) ?? true))
+            {
+                if (!lhs.WTURUnknown8.EqualsWithin(rhs.WTURUnknown8)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ChargeFullPowerSeconds) ?? true))
             {
@@ -9743,10 +10058,14 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.FastEquip);
             hash.Add(item.SoundLevel);
             hash.Add(item.WAUDUnknown2);
-            if (item.WTUR is {} WTURItem)
-            {
-                hash.AddBytes(WTURItem);
-            }
+            hash.Add(item.WTURUnknown1);
+            hash.Add(item.WTURUnknown2);
+            hash.Add(item.WTURUnknown3);
+            hash.Add(item.WTURUnknown4);
+            hash.Add(item.WTURUnknown5);
+            hash.Add(item.WTURUnknown6);
+            hash.Add(item.WTURUnknown7);
+            hash.Add(item.WTURUnknown8);
             hash.Add(item.ChargeFullPowerSeconds);
             hash.Add(item.ChargeMinPowerPerShot);
             hash.Add(item.ChargeCritBonus);
@@ -10771,16 +11090,37 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.WAUDUnknown2 = rhs.WAUDUnknown2;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTUR) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown1) ?? true))
             {
-                if(rhs.WTUR is {} WTURrhs)
-                {
-                    item.WTUR = WTURrhs.ToArray();
-                }
-                else
-                {
-                    item.WTUR = default;
-                }
+                item.WTURUnknown1 = rhs.WTURUnknown1;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown2) ?? true))
+            {
+                item.WTURUnknown2 = rhs.WTURUnknown2;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown3) ?? true))
+            {
+                item.WTURUnknown3 = rhs.WTURUnknown3;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown4) ?? true))
+            {
+                item.WTURUnknown4 = rhs.WTURUnknown4;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown5) ?? true))
+            {
+                item.WTURUnknown5 = rhs.WTURUnknown5;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown6) ?? true))
+            {
+                item.WTURUnknown6 = rhs.WTURUnknown6;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown7) ?? true))
+            {
+                item.WTURUnknown7 = rhs.WTURUnknown7;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WTURUnknown8) ?? true))
+            {
+                item.WTURUnknown8 = rhs.WTURUnknown8;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ChargeFullPowerSeconds) ?? true))
             {
@@ -11699,10 +12039,31 @@ namespace Mutagen.Bethesda.Starfield
                     length: 4);
                 writer.Write(item.WAUDUnknown2);
             }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.WTUR,
-                header: translationParams.ConvertToCustom(RecordTypes.WTUR));
+            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WTUR)))
+            {
+                writer.Write(item.WTURUnknown1);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.WTURUnknown2);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.WTURUnknown3);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.WTURUnknown4);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.WTURUnknown5);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.WTURUnknown6);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.WTURUnknown7);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.WTURUnknown8);
+            }
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WCHG)))
             {
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
@@ -12491,11 +12852,41 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.WTUR:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WTUR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.WTUR = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weapon_FieldIndex.WTUR;
+                    var dataFrame = frame.SpawnWithLength(contentLength);
+                    if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown1");
+                    item.WTURUnknown1 = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown2");
+                    item.WTURUnknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown3");
+                    item.WTURUnknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown4");
+                    item.WTURUnknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown5");
+                    item.WTURUnknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown6");
+                    item.WTURUnknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown7");
+                    item.WTURUnknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown8");
+                    item.WTURUnknown8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    return (int)Weapon_FieldIndex.WTURUnknown8;
                 }
                 case RecordTypeInts.WCHG:
                 {
@@ -13341,9 +13732,46 @@ namespace Mutagen.Bethesda.Starfield
         private bool _WAUDUnknown2_IsSet => _WAUDLocation.HasValue && _WAUDLocation!.Value.Max - _WAUDUnknown2Location + 1 >= 4;
         public Int32 WAUDUnknown2 => _WAUDUnknown2_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_WAUDUnknown2Location, 4)) : default(Int32);
         #endregion
-        #region WTUR
-        private int? _WTURLocation;
-        public ReadOnlyMemorySlice<Byte>? WTUR => _WTURLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _WTURLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        private RangeInt32? _WTURLocation;
+        #region WTURUnknown1
+        private int _WTURUnknown1Location => _WTURLocation!.Value.Min;
+        private bool _WTURUnknown1_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown1Location + 1 >= 1;
+        public Boolean WTURUnknown1 => _WTURUnknown1_IsSet ? _recordData.Slice(_WTURUnknown1Location, 1)[0] >= 1 : default(Boolean);
+        #endregion
+        #region WTURUnknown2
+        private int _WTURUnknown2Location => _WTURLocation!.Value.Min + 0x1;
+        private bool _WTURUnknown2_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown2Location + 1 >= 4;
+        public Single WTURUnknown2 => _WTURUnknown2_IsSet ? _recordData.Slice(_WTURUnknown2Location, 4).Float() : default(Single);
+        #endregion
+        #region WTURUnknown3
+        private int _WTURUnknown3Location => _WTURLocation!.Value.Min + 0x5;
+        private bool _WTURUnknown3_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown3Location + 1 >= 4;
+        public Single WTURUnknown3 => _WTURUnknown3_IsSet ? _recordData.Slice(_WTURUnknown3Location, 4).Float() : default(Single);
+        #endregion
+        #region WTURUnknown4
+        private int _WTURUnknown4Location => _WTURLocation!.Value.Min + 0x9;
+        private bool _WTURUnknown4_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown4Location + 1 >= 4;
+        public Single WTURUnknown4 => _WTURUnknown4_IsSet ? _recordData.Slice(_WTURUnknown4Location, 4).Float() : default(Single);
+        #endregion
+        #region WTURUnknown5
+        private int _WTURUnknown5Location => _WTURLocation!.Value.Min + 0xD;
+        private bool _WTURUnknown5_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown5Location + 1 >= 4;
+        public Single WTURUnknown5 => _WTURUnknown5_IsSet ? _recordData.Slice(_WTURUnknown5Location, 4).Float() : default(Single);
+        #endregion
+        #region WTURUnknown6
+        private int _WTURUnknown6Location => _WTURLocation!.Value.Min + 0x11;
+        private bool _WTURUnknown6_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown6Location + 1 >= 4;
+        public Single WTURUnknown6 => _WTURUnknown6_IsSet ? _recordData.Slice(_WTURUnknown6Location, 4).Float() : default(Single);
+        #endregion
+        #region WTURUnknown7
+        private int _WTURUnknown7Location => _WTURLocation!.Value.Min + 0x15;
+        private bool _WTURUnknown7_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown7Location + 1 >= 4;
+        public Single WTURUnknown7 => _WTURUnknown7_IsSet ? _recordData.Slice(_WTURUnknown7Location, 4).Float() : default(Single);
+        #endregion
+        #region WTURUnknown8
+        private int _WTURUnknown8Location => _WTURLocation!.Value.Min + 0x19;
+        private bool _WTURUnknown8_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown8Location + 1 >= 4;
+        public Single WTURUnknown8 => _WTURUnknown8_IsSet ? _recordData.Slice(_WTURUnknown8Location, 4).Float() : default(Single);
         #endregion
         private RangeInt32? _WCHGLocation;
         #region ChargeFullPowerSeconds
@@ -14177,8 +14605,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.WTUR:
                 {
-                    _WTURLocation = (stream.Position - offset);
-                    return (int)Weapon_FieldIndex.WTUR;
+                    _WTURLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
+                    return (int)Weapon_FieldIndex.WTURUnknown8;
                 }
                 case RecordTypeInts.WCHG:
                 {
