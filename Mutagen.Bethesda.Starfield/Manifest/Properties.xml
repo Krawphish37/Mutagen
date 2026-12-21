@@ -4166,8 +4166,8 @@
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="Contrast" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="0" length="4" />
     <Property name="ClusterScale" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="4" length="4" />
-    <Property name="HeightRange" type="Percent" field="Percent" nullable="false" binary="Normal" data="DNAM" offset="8" length="4" />
-    <Property name="ColorRange" type="Percent" field="Percent" nullable="false" binary="Normal" data="DNAM" offset="12" length="4" />
+    <Property name="HeightRange" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="8" length="4" />
+    <Property name="ColorRange" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="12" length="4" />
     <Property name="WindFrequency" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="16" length="4" />
     <Property name="AboveWaterClamp" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="20" length="4" />
     <Property name="BelowWaterClamp" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="24" length="4" />

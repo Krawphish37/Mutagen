@@ -12,8 +12,8 @@
         <Fields>
           <Float name="Contrast" min="0" max="100" />
           <Float name="ClusterScale" min="0" max="10" />
-          <Percent name="HeightRange" />
-          <Percent name="ColorRange" />
+          <Float name="HeightRange" />
+          <Float name="ColorRange" />
           <Float name="WindFrequency" />
           <Float name="AboveWaterClamp" />
           <Float name="BelowWaterClamp" />

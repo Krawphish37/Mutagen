@@ -138,10 +138,10 @@ namespace Mutagen.Bethesda.Starfield
         public static RangeFloat ClusterScale_Range = new RangeFloat(0f, 10f);
         #endregion
         #region HeightRange
-        public Percent HeightRange { get; set; } = default(Percent);
+        public Single HeightRange { get; set; } = default(Single);
         #endregion
         #region ColorRange
-        public Percent ColorRange { get; set; } = default(Percent);
+        public Single ColorRange { get; set; } = default(Single);
         #endregion
         #region WindFrequency
         public Single WindFrequency { get; set; } = default(Single);
@@ -1271,8 +1271,8 @@ namespace Mutagen.Bethesda.Starfield
         new Model? Model { get; set; }
         new Single Contrast { get; set; }
         new Single ClusterScale { get; set; }
-        new Percent HeightRange { get; set; }
-        new Percent ColorRange { get; set; }
+        new Single HeightRange { get; set; }
+        new Single ColorRange { get; set; }
         new Single WindFrequency { get; set; }
         new Single AboveWaterClamp { get; set; }
         new Single BelowWaterClamp { get; set; }
@@ -1323,8 +1323,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         Single Contrast { get; }
         Single ClusterScale { get; }
-        Percent HeightRange { get; }
-        Percent ColorRange { get; }
+        Single HeightRange { get; }
+        Single ColorRange { get; }
         Single WindFrequency { get; }
         Single AboveWaterClamp { get; }
         Single BelowWaterClamp { get; }
@@ -1644,8 +1644,8 @@ namespace Mutagen.Bethesda.Starfield
             item.Model = null;
             item.Contrast = default(Single);
             item.ClusterScale = default(Single);
-            item.HeightRange = default(Percent);
-            item.ColorRange = default(Percent);
+            item.HeightRange = default(Single);
+            item.ColorRange = default(Single);
             item.WindFrequency = default(Single);
             item.AboveWaterClamp = default(Single);
             item.BelowWaterClamp = default(Single);
@@ -1793,8 +1793,8 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Contrast = item.Contrast.EqualsWithin(rhs.Contrast);
             ret.ClusterScale = item.ClusterScale.EqualsWithin(rhs.ClusterScale);
-            ret.HeightRange = item.HeightRange.Equals(rhs.HeightRange);
-            ret.ColorRange = item.ColorRange.Equals(rhs.ColorRange);
+            ret.HeightRange = item.HeightRange.EqualsWithin(rhs.HeightRange);
+            ret.ColorRange = item.ColorRange.EqualsWithin(rhs.ColorRange);
             ret.WindFrequency = item.WindFrequency.EqualsWithin(rhs.WindFrequency);
             ret.AboveWaterClamp = item.AboveWaterClamp.EqualsWithin(rhs.AboveWaterClamp);
             ret.BelowWaterClamp = item.BelowWaterClamp.EqualsWithin(rhs.BelowWaterClamp);
@@ -2051,11 +2051,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Grass_FieldIndex.HeightRange) ?? true))
             {
-                if (!lhs.HeightRange.Equals(rhs.HeightRange)) return false;
+                if (!lhs.HeightRange.EqualsWithin(rhs.HeightRange)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Grass_FieldIndex.ColorRange) ?? true))
             {
-                if (!lhs.ColorRange.Equals(rhs.ColorRange)) return false;
+                if (!lhs.ColorRange.EqualsWithin(rhs.ColorRange)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Grass_FieldIndex.WindFrequency) ?? true))
             {
@@ -2712,14 +2712,12 @@ namespace Mutagen.Bethesda.Starfield
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.ClusterScale);
-                PercentBinaryTranslation.Write(
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.HeightRange,
-                    integerType: FloatIntegerType.UInt);
-                PercentBinaryTranslation.Write(
+                    item: item.HeightRange);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.ColorRange,
-                    integerType: FloatIntegerType.UInt);
+                    item: item.ColorRange);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.WindFrequency);
@@ -2886,16 +2884,12 @@ namespace Mutagen.Bethesda.Starfield
                     item.ClusterScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HeightRange", true);
-                    item.HeightRange = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HeightRange");
+                    item.HeightRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ColorRange", true);
-                    item.ColorRange = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.UInt);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ColorRange");
+                    item.ColorRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WindFrequency");
@@ -3038,12 +3032,12 @@ namespace Mutagen.Bethesda.Starfield
         #region HeightRange
         private int _HeightRangeLocation => _DNAMLocation!.Value.Min + 0x8;
         private bool _HeightRange_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _HeightRangeLocation + 1 >= 4;
-        public Percent HeightRange => _HeightRange_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_HeightRangeLocation, 4), FloatIntegerType.UInt) : default(Percent);
+        public Single HeightRange => _HeightRange_IsSet ? _recordData.Slice(_HeightRangeLocation, 4).Float() : default(Single);
         #endregion
         #region ColorRange
         private int _ColorRangeLocation => _DNAMLocation!.Value.Min + 0xC;
         private bool _ColorRange_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ColorRangeLocation + 1 >= 4;
-        public Percent ColorRange => _ColorRange_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ColorRangeLocation, 4), FloatIntegerType.UInt) : default(Percent);
+        public Single ColorRange => _ColorRange_IsSet ? _recordData.Slice(_ColorRangeLocation, 4).Float() : default(Single);
         #endregion
         #region WindFrequency
         private int _WindFrequencyLocation => _DNAMLocation!.Value.Min + 0x10;
