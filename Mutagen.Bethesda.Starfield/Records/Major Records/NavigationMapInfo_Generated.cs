@@ -116,6 +116,39 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
+        #region Unknown2
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<NavigationMapInfoUnknown2> _Unknown2 = new ExtendedList<NavigationMapInfoUnknown2>();
+        public ExtendedList<NavigationMapInfoUnknown2> Unknown2
+        {
+            get => this._Unknown2;
+            init => this._Unknown2 = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<INavigationMapInfoUnknown2Getter> INavigationMapInfoGetter.Unknown2 => _Unknown2;
+        #endregion
+
+        #endregion
+        #region Unknown3
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private NavigationMapInfoUnknown3? _Unknown3;
+        public NavigationMapInfoUnknown3? Unknown3
+        {
+            get => _Unknown3;
+            set => _Unknown3 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        INavigationMapInfoUnknown3Getter? INavigationMapInfoGetter.Unknown3 => this.Unknown3;
+        #endregion
+        #region Unknown4
+        public NavigationMapInfoUnknown4 Unknown4 { get; set; } = new NavigationMapInfoUnknown4();
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        INavigationMapInfoUnknown4Getter INavigationMapInfoGetter.Unknown4 => Unknown4;
+        #endregion
+        #region Unknown5
+        public Byte Unknown5 { get; set; } = default(Byte);
+        #endregion
         #region Unknown
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private MemorySlice<Byte> _Unknown = new byte[0];
@@ -171,6 +204,10 @@ namespace Mutagen.Bethesda.Starfield
                 this.MergedTo = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.PreferredMerges = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.LinkedDoors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>(initialValue, []);
+                this.Unknown2 = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMapInfoUnknown2.Mask<TItem>?>>?>(initialValue, []);
+                this.Unknown3 = new MaskItem<TItem, NavigationMapInfoUnknown3.Mask<TItem>?>(initialValue, new NavigationMapInfoUnknown3.Mask<TItem>(initialValue));
+                this.Unknown4 = new MaskItem<TItem, NavigationMapInfoUnknown4.Mask<TItem>?>(initialValue, new NavigationMapInfoUnknown4.Mask<TItem>(initialValue));
+                this.Unknown5 = initialValue;
                 this.Unknown = initialValue;
             }
 
@@ -180,6 +217,10 @@ namespace Mutagen.Bethesda.Starfield
                 TItem MergedTo,
                 TItem PreferredMerges,
                 TItem LinkedDoors,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4,
+                TItem Unknown5,
                 TItem Unknown)
             {
                 this.NavigationMesh = NavigationMesh;
@@ -187,6 +228,10 @@ namespace Mutagen.Bethesda.Starfield
                 this.MergedTo = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(MergedTo, []);
                 this.PreferredMerges = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(PreferredMerges, []);
                 this.LinkedDoors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>(LinkedDoors, []);
+                this.Unknown2 = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMapInfoUnknown2.Mask<TItem>?>>?>(Unknown2, []);
+                this.Unknown3 = new MaskItem<TItem, NavigationMapInfoUnknown3.Mask<TItem>?>(Unknown3, new NavigationMapInfoUnknown3.Mask<TItem>(Unknown3));
+                this.Unknown4 = new MaskItem<TItem, NavigationMapInfoUnknown4.Mask<TItem>?>(Unknown4, new NavigationMapInfoUnknown4.Mask<TItem>(Unknown4));
+                this.Unknown5 = Unknown5;
                 this.Unknown = Unknown;
             }
 
@@ -204,6 +249,10 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? MergedTo;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? PreferredMerges;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>? LinkedDoors;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMapInfoUnknown2.Mask<TItem>?>>?>? Unknown2;
+            public MaskItem<TItem, NavigationMapInfoUnknown3.Mask<TItem>?>? Unknown3 { get; set; }
+            public MaskItem<TItem, NavigationMapInfoUnknown4.Mask<TItem>?>? Unknown4 { get; set; }
+            public TItem Unknown5;
             public TItem Unknown;
             #endregion
 
@@ -222,6 +271,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.MergedTo, rhs.MergedTo)) return false;
                 if (!object.Equals(this.PreferredMerges, rhs.PreferredMerges)) return false;
                 if (!object.Equals(this.LinkedDoors, rhs.LinkedDoors)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
@@ -233,6 +286,10 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.MergedTo);
                 hash.Add(this.PreferredMerges);
                 hash.Add(this.LinkedDoors);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
+                hash.Add(this.Unknown5);
                 hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
@@ -278,6 +335,29 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (this.Unknown2 != null)
+                {
+                    if (!eval(this.Unknown2.Overall)) return false;
+                    if (this.Unknown2.Specific != null)
+                    {
+                        foreach (var item in this.Unknown2.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
+                if (Unknown3 != null)
+                {
+                    if (!eval(this.Unknown3.Overall)) return false;
+                    if (this.Unknown3.Specific != null && !this.Unknown3.Specific.All(eval)) return false;
+                }
+                if (Unknown4 != null)
+                {
+                    if (!eval(this.Unknown4.Overall)) return false;
+                    if (this.Unknown4.Specific != null && !this.Unknown4.Specific.All(eval)) return false;
+                }
+                if (!eval(this.Unknown5)) return false;
                 if (!eval(this.Unknown)) return false;
                 return true;
             }
@@ -322,6 +402,29 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (this.Unknown2 != null)
+                {
+                    if (eval(this.Unknown2.Overall)) return true;
+                    if (this.Unknown2.Specific != null)
+                    {
+                        foreach (var item in this.Unknown2.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
+                if (Unknown3 != null)
+                {
+                    if (eval(this.Unknown3.Overall)) return true;
+                    if (this.Unknown3.Specific != null && this.Unknown3.Specific.Any(eval)) return true;
+                }
+                if (Unknown4 != null)
+                {
+                    if (eval(this.Unknown4.Overall)) return true;
+                    if (this.Unknown4.Specific != null && this.Unknown4.Specific.Any(eval)) return true;
+                }
+                if (eval(this.Unknown5)) return true;
                 if (eval(this.Unknown)) return true;
                 return false;
             }
@@ -382,6 +485,24 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (Unknown2 != null)
+                {
+                    obj.Unknown2 = new MaskItem<R, IEnumerable<MaskItemIndexed<R, NavigationMapInfoUnknown2.Mask<R>?>>?>(eval(this.Unknown2.Overall), []);
+                    if (Unknown2.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, NavigationMapInfoUnknown2.Mask<R>?>>();
+                        obj.Unknown2.Specific = l;
+                        foreach (var item in Unknown2.Specific)
+                        {
+                            MaskItemIndexed<R, NavigationMapInfoUnknown2.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, NavigationMapInfoUnknown2.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
+                obj.Unknown3 = this.Unknown3 == null ? null : new MaskItem<R, NavigationMapInfoUnknown3.Mask<R>?>(eval(this.Unknown3.Overall), this.Unknown3.Specific?.Translate(eval));
+                obj.Unknown4 = this.Unknown4 == null ? null : new MaskItem<R, NavigationMapInfoUnknown4.Mask<R>?>(eval(this.Unknown4.Overall), this.Unknown4.Specific?.Translate(eval));
+                obj.Unknown5 = eval(this.Unknown5);
                 obj.Unknown = eval(this.Unknown);
             }
             #endregion
@@ -470,6 +591,37 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
+                    if ((printMask?.Unknown2?.Overall ?? true)
+                        && Unknown2 is {} Unknown2Item)
+                    {
+                        sb.AppendLine("Unknown2 =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(Unknown2Item.Overall);
+                            if (Unknown2Item.Specific != null)
+                            {
+                                foreach (var subItem in Unknown2Item.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (printMask?.Unknown3?.Overall ?? true)
+                    {
+                        Unknown3?.Print(sb);
+                    }
+                    if (printMask?.Unknown4?.Overall ?? true)
+                    {
+                        Unknown4?.Print(sb);
+                    }
+                    if (printMask?.Unknown5 ?? true)
+                    {
+                        sb.AppendItem(Unknown5, "Unknown5");
+                    }
                     if (printMask?.Unknown ?? true)
                     {
                         sb.AppendItem(Unknown, "Unknown");
@@ -503,6 +655,10 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? MergedTo;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? PreferredMerges;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>? LinkedDoors;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMapInfoUnknown2.ErrorMask?>>?>? Unknown2;
+            public MaskItem<Exception?, NavigationMapInfoUnknown3.ErrorMask?>? Unknown3;
+            public MaskItem<Exception?, NavigationMapInfoUnknown4.ErrorMask?>? Unknown4;
+            public Exception? Unknown5;
             public Exception? Unknown;
             #endregion
 
@@ -522,6 +678,14 @@ namespace Mutagen.Bethesda.Starfield
                         return PreferredMerges;
                     case NavigationMapInfo_FieldIndex.LinkedDoors:
                         return LinkedDoors;
+                    case NavigationMapInfo_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case NavigationMapInfo_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case NavigationMapInfo_FieldIndex.Unknown4:
+                        return Unknown4;
+                    case NavigationMapInfo_FieldIndex.Unknown5:
+                        return Unknown5;
                     case NavigationMapInfo_FieldIndex.Unknown:
                         return Unknown;
                     default:
@@ -548,6 +712,18 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case NavigationMapInfo_FieldIndex.LinkedDoors:
                         this.LinkedDoors = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>(ex, null);
+                        break;
+                    case NavigationMapInfo_FieldIndex.Unknown2:
+                        this.Unknown2 = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMapInfoUnknown2.ErrorMask?>>?>(ex, null);
+                        break;
+                    case NavigationMapInfo_FieldIndex.Unknown3:
+                        this.Unknown3 = new MaskItem<Exception?, NavigationMapInfoUnknown3.ErrorMask?>(ex, null);
+                        break;
+                    case NavigationMapInfo_FieldIndex.Unknown4:
+                        this.Unknown4 = new MaskItem<Exception?, NavigationMapInfoUnknown4.ErrorMask?>(ex, null);
+                        break;
+                    case NavigationMapInfo_FieldIndex.Unknown5:
+                        this.Unknown5 = ex;
                         break;
                     case NavigationMapInfo_FieldIndex.Unknown:
                         this.Unknown = ex;
@@ -577,6 +753,18 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMapInfo_FieldIndex.LinkedDoors:
                         this.LinkedDoors = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>)obj;
                         break;
+                    case NavigationMapInfo_FieldIndex.Unknown2:
+                        this.Unknown2 = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMapInfoUnknown2.ErrorMask?>>?>)obj;
+                        break;
+                    case NavigationMapInfo_FieldIndex.Unknown3:
+                        this.Unknown3 = (MaskItem<Exception?, NavigationMapInfoUnknown3.ErrorMask?>?)obj;
+                        break;
+                    case NavigationMapInfo_FieldIndex.Unknown4:
+                        this.Unknown4 = (MaskItem<Exception?, NavigationMapInfoUnknown4.ErrorMask?>?)obj;
+                        break;
+                    case NavigationMapInfo_FieldIndex.Unknown5:
+                        this.Unknown5 = (Exception?)obj;
+                        break;
                     case NavigationMapInfo_FieldIndex.Unknown:
                         this.Unknown = (Exception?)obj;
                         break;
@@ -593,6 +781,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (MergedTo != null) return true;
                 if (PreferredMerges != null) return true;
                 if (LinkedDoors != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
+                if (Unknown5 != null) return true;
                 if (Unknown != null) return true;
                 return false;
             }
@@ -683,6 +875,29 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (Unknown2 is {} Unknown2Item)
+                {
+                    sb.AppendLine("Unknown2 =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(Unknown2Item.Overall);
+                        if (Unknown2Item.Specific != null)
+                        {
+                            foreach (var subItem in Unknown2Item.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
+                Unknown3?.Print(sb);
+                Unknown4?.Print(sb);
+                {
+                    sb.AppendItem(Unknown5, "Unknown5");
+                }
                 {
                     sb.AppendItem(Unknown, "Unknown");
                 }
@@ -699,6 +914,10 @@ namespace Mutagen.Bethesda.Starfield
                 ret.MergedTo = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.MergedTo?.Overall, rhs.MergedTo?.Overall), Noggog.ExceptionExt.Combine(this.MergedTo?.Specific, rhs.MergedTo?.Specific));
                 ret.PreferredMerges = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.PreferredMerges?.Overall, rhs.PreferredMerges?.Overall), Noggog.ExceptionExt.Combine(this.PreferredMerges?.Specific, rhs.PreferredMerges?.Specific));
                 ret.LinkedDoors = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.LinkedDoors?.Overall, rhs.LinkedDoors?.Overall), Noggog.ExceptionExt.Combine(this.LinkedDoors?.Specific, rhs.LinkedDoors?.Specific));
+                ret.Unknown2 = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMapInfoUnknown2.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Unknown2?.Overall, rhs.Unknown2?.Overall), Noggog.ExceptionExt.Combine(this.Unknown2?.Specific, rhs.Unknown2?.Specific));
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3, (l, r) => l.Combine(r));
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4, (l, r) => l.Combine(r));
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
@@ -728,6 +947,10 @@ namespace Mutagen.Bethesda.Starfield
             public bool MergedTo;
             public bool PreferredMerges;
             public LinkedDoor.TranslationMask? LinkedDoors;
+            public NavigationMapInfoUnknown2.TranslationMask? Unknown2;
+            public NavigationMapInfoUnknown3.TranslationMask? Unknown3;
+            public NavigationMapInfoUnknown4.TranslationMask? Unknown4;
+            public bool Unknown5;
             public bool Unknown;
             #endregion
 
@@ -742,6 +965,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Data = defaultOn;
                 this.MergedTo = defaultOn;
                 this.PreferredMerges = defaultOn;
+                this.Unknown5 = defaultOn;
                 this.Unknown = defaultOn;
             }
 
@@ -763,6 +987,10 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((MergedTo, null));
                 ret.Add((PreferredMerges, null));
                 ret.Add((LinkedDoors == null ? DefaultOn : !LinkedDoors.GetCrystal().CopyNothing, LinkedDoors?.GetCrystal()));
+                ret.Add((Unknown2 == null ? DefaultOn : !Unknown2.GetCrystal().CopyNothing, Unknown2?.GetCrystal()));
+                ret.Add((Unknown3 != null ? Unknown3.OnOverall : DefaultOn, Unknown3?.GetCrystal()));
+                ret.Add((Unknown4 != null ? Unknown4.OnOverall : DefaultOn, Unknown4?.GetCrystal()));
+                ret.Add((Unknown5, null));
                 ret.Add((Unknown, null));
             }
 
@@ -847,6 +1075,10 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<IFormLinkGetter<INavigationMeshGetter>> MergedTo { get; }
         new ExtendedList<IFormLinkGetter<INavigationMeshGetter>> PreferredMerges { get; }
         new ExtendedList<LinkedDoor> LinkedDoors { get; }
+        new ExtendedList<NavigationMapInfoUnknown2> Unknown2 { get; }
+        new NavigationMapInfoUnknown3? Unknown3 { get; set; }
+        new NavigationMapInfoUnknown4 Unknown4 { get; set; }
+        new Byte Unknown5 { get; set; }
         new MemorySlice<Byte> Unknown { get; set; }
     }
 
@@ -868,6 +1100,10 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> MergedTo { get; }
         IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> PreferredMerges { get; }
         IReadOnlyList<ILinkedDoorGetter> LinkedDoors { get; }
+        IReadOnlyList<INavigationMapInfoUnknown2Getter> Unknown2 { get; }
+        INavigationMapInfoUnknown3Getter? Unknown3 { get; }
+        INavigationMapInfoUnknown4Getter Unknown4 { get; }
+        Byte Unknown5 { get; }
         ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
@@ -1043,7 +1279,11 @@ namespace Mutagen.Bethesda.Starfield
         MergedTo = 2,
         PreferredMerges = 3,
         LinkedDoors = 4,
-        Unknown = 5,
+        Unknown2 = 5,
+        Unknown3 = 6,
+        Unknown4 = 7,
+        Unknown5 = 8,
+        Unknown = 9,
     }
     #endregion
 
@@ -1054,9 +1294,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 6;
+        public const ushort AdditionalFieldCount = 10;
 
-        public const ushort FieldCount = 6;
+        public const ushort FieldCount = 10;
 
         public static readonly Type MaskType = typeof(NavigationMapInfo.Mask<>);
 
@@ -1134,6 +1374,10 @@ namespace Mutagen.Bethesda.Starfield
             item.MergedTo.Clear();
             item.PreferredMerges.Clear();
             item.LinkedDoors.Clear();
+            item.Unknown2.Clear();
+            item.Unknown3 = null;
+            item.Unknown4.Clear();
+            item.Unknown5 = default(Byte);
             item.Unknown = [];
         }
         
@@ -1144,6 +1388,8 @@ namespace Mutagen.Bethesda.Starfield
             obj.MergedTo.RemapLinks(mapping);
             obj.PreferredMerges.RemapLinks(mapping);
             obj.LinkedDoors.RemapLinks(mapping);
+            obj.Unknown2.RemapLinks(mapping);
+            obj.Unknown4.RemapLinks(mapping);
         }
         
         #endregion
@@ -1206,6 +1452,17 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.LinkedDoors,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
+            ret.Unknown2 = item.Unknown2.CollectionEqualsHelper(
+                rhs.Unknown2,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
+            ret.Unknown3 = EqualsMaskHelper.EqualsHelper(
+                item.Unknown3,
+                rhs.Unknown3,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
+            ret.Unknown4 = MaskItemExt.Factory(item.Unknown4.GetEqualsMask(rhs.Unknown4, include), include);
+            ret.Unknown5 = item.Unknown5 == rhs.Unknown5;
             ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
@@ -1301,6 +1558,33 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
+            if (printMask?.Unknown2?.Overall ?? true)
+            {
+                sb.AppendLine("Unknown2 =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.Unknown2)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
+            }
+            if ((printMask?.Unknown3?.Overall ?? true)
+                && item.Unknown3 is {} Unknown3Item)
+            {
+                Unknown3Item?.Print(sb, "Unknown3");
+            }
+            if (printMask?.Unknown4?.Overall ?? true)
+            {
+                item.Unknown4?.Print(sb, "Unknown4");
+            }
+            if (printMask?.Unknown5 ?? true)
+            {
+                sb.AppendItem(item.Unknown5, "Unknown5");
+            }
             if (printMask?.Unknown ?? true)
             {
                 sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
@@ -1334,6 +1618,30 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.LinkedDoors.SequenceEqual(rhs.LinkedDoors, (l, r) => ((LinkedDoorCommon)((ILinkedDoorGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.LinkedDoors)))) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown2) ?? true))
+            {
+                if (!lhs.Unknown2.SequenceEqual(rhs.Unknown2, (l, r) => ((NavigationMapInfoUnknown2Common)((INavigationMapInfoUnknown2Getter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.Unknown2)))) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown3) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.Unknown3, rhs.Unknown3, out var lhsUnknown3, out var rhsUnknown3, out var isUnknown3Equal))
+                {
+                    if (!((NavigationMapInfoUnknown3Common)((INavigationMapInfoUnknown3Getter)lhsUnknown3).CommonInstance()!).Equals(lhsUnknown3, rhsUnknown3, equalsMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.Unknown3))) return false;
+                }
+                else if (!isUnknown3Equal) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown4) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.Unknown4, rhs.Unknown4, out var lhsUnknown4, out var rhsUnknown4, out var isUnknown4Equal))
+                {
+                    if (!((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)lhsUnknown4).CommonInstance()!).Equals(lhsUnknown4, rhsUnknown4, equalsMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.Unknown4))) return false;
+                }
+                else if (!isUnknown4Equal) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown5) ?? true))
+            {
+                if (lhs.Unknown5 != rhs.Unknown5) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown) ?? true))
             {
                 if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
@@ -1358,6 +1666,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
+            foreach (var subItem in item.Unknown2)
+            {
+                hash.Add(subItem);
+            }
+            if (item.Unknown3 is {} Unknown3item)
+            {
+                hash.Add(Unknown3item);
+            }
+            hash.Add(item.Unknown4);
+            hash.Add(item.Unknown5);
             hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
@@ -1385,6 +1703,14 @@ namespace Mutagen.Bethesda.Starfield
             foreach (var item in obj.LinkedDoors.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
+            }
+            foreach (var item in obj.Unknown2.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
+            }
+            foreach (var item in obj.Unknown4.EnumerateFormLinks(iterateNestedRecords))
+            {
+                yield return item;
             }
             yield break;
         }
@@ -1473,6 +1799,82 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     errorMask?.PopIndex();
                 }
+            }
+            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown2) ?? true))
+            {
+                errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.Unknown2);
+                try
+                {
+                    item.Unknown2.SetTo(
+                        rhs.Unknown2
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown3) ?? true))
+            {
+                errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.Unknown3);
+                try
+                {
+                    if(rhs.Unknown3 is {} rhsUnknown3)
+                    {
+                        item.Unknown3 = rhsUnknown3.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.Unknown3));
+                    }
+                    else
+                    {
+                        item.Unknown3 = default;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown4) ?? true))
+            {
+                errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.Unknown4);
+                try
+                {
+                    if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown4) ?? true))
+                    {
+                        item.Unknown4 = rhs.Unknown4.DeepCopy(
+                            copyMask: copyMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.Unknown4),
+                            errorMask: errorMask);
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown5) ?? true))
+            {
+                item.Unknown5 = rhs.Unknown5;
             }
             if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown) ?? true))
             {
@@ -1640,9 +2042,37 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<INavigationMapInfoUnknown2Getter>.Instance.Write(
+                writer: writer,
+                items: item.Unknown2,
+                countLengthLength: 4,
+                transl: (MutagenWriter subWriter, INavigationMapInfoUnknown2Getter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((NavigationMapInfoUnknown2BinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
+            NavigationMapInfoBinaryWriteTranslation.WriteBinaryTailParse(
+                writer: writer,
+                item: item);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Unknown);
+        }
+
+        public static partial void WriteBinaryTailParseCustom(
+            MutagenWriter writer,
+            INavigationMapInfoGetter item);
+
+        public static void WriteBinaryTailParse(
+            MutagenWriter writer,
+            INavigationMapInfoGetter item)
+        {
+            WriteBinaryTailParseCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1710,10 +2140,26 @@ namespace Mutagen.Bethesda.Starfield
                     reader: frame,
                     transl: LinkedDoor.TryCreateFromBinary));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown2");
+            item.Unknown2.SetTo(
+                Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<NavigationMapInfoUnknown2>.Instance.Parse(
+                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
+                    reader: frame,
+                    transl: NavigationMapInfoUnknown2.TryCreateFromBinary));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "TailParse");
+            NavigationMapInfoBinaryCreateTranslation.FillBinaryTailParseCustom(
+                frame: frame,
+                item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryTailParseCustom(
+            MutagenFrame frame,
+            INavigationMapInfo item);
 
     }
 
@@ -1793,8 +2239,18 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<ILinkedDoorGetter> LinkedDoors => BinaryOverlayList.FactoryByCountLength<ILinkedDoorGetter>(_structData.Slice(PreferredMergesEndingPos), _package, 8, countLength: 4, (s, p) => LinkedDoorBinaryOverlay.LinkedDoorFactory(s, p));
         protected int LinkedDoorsEndingPos;
         #endregion
+        #region Unknown2
+        public IReadOnlyList<INavigationMapInfoUnknown2Getter> Unknown2 => BinaryOverlayList.FactoryByCountLength<INavigationMapInfoUnknown2Getter>(_structData.Slice(LinkedDoorsEndingPos), _package, 60, countLength: 4, (s, p) => NavigationMapInfoUnknown2BinaryOverlay.NavigationMapInfoUnknown2Factory(s, p));
+        protected int Unknown2EndingPos;
+        #endregion
+        #region TailParse
+        partial void TailParseCustomParse(
+            OverlayStream stream,
+            int offset);
+        protected int TailParseEndingPos;
+        #endregion
         #region Unknown
-        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(LinkedDoorsEndingPos).ToArray();
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(TailParseEndingPos).ToArray();
         protected int UnknownEndingPos;
         #endregion
         partial void CustomFactoryEnd(
@@ -1820,6 +2276,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.MergedToEndingPos = 0x18 + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(0x18)) * 4 + 4;
             ret.PreferredMergesEndingPos = ret.MergedToEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.MergedToEndingPos)) * 4 + 4;
             ret.LinkedDoorsEndingPos = ret.PreferredMergesEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.PreferredMergesEndingPos)) * 8 + 4;
+            ret.Unknown2EndingPos = ret.LinkedDoorsEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.LinkedDoorsEndingPos)) * 60 + 4;
         }
 
         public static INavigationMapInfoGetter NavigationMapInfoFactory(

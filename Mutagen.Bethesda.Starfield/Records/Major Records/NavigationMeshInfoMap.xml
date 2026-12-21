@@ -18,7 +18,49 @@
         <FormLink refName="NavigationMesh" />
       </List>
       <RefList name="LinkedDoors" refName="LinkedDoor" counterLength="4" />
+      <RefList name="Unknown2" refName="NavigationMapInfoUnknown2" counterLength="4" />
+      <!-- A byte saying whether Unknown3 follows, Unknown3, Unknown4 (whose last part is one of two) and Unknown5 are
+           read and written by hand (NavigationMapInfo.cs) -->
+      <CustomLogic name="TailParse" fills="Unknown3,Unknown4,Unknown5" />
+      <RefDirect name="Unknown3" refName="NavigationMapInfoUnknown3" nullable="True" binary="NoGeneration" />
+      <RefDirect name="Unknown4" refName="NavigationMapInfoUnknown4" binary="NoGeneration" />
+      <UInt8 name="Unknown5" binary="NoGeneration" />
       <ByteArray name="Unknown" />
+    </Fields>
+  </Object>
+  <Object name="NavigationMapInfoUnknown2" objType="Subrecord">
+    <Fields>
+      <UInt32 name="Unknown1" />
+      <FormLink name="Unknown2" refName="StarfieldMajorRecord" />
+      <FormLink name="Unknown3" refName="StarfieldMajorRecord" />
+      <P3Float name="Unknown4" />
+      <P3Float name="Unknown5" />
+      <P3Float name="Unknown6" />
+      <UInt32 name="Unknown7" />
+      <FormLink name="Unknown8" refName="StarfieldMajorRecord" />
+      <FormLink name="Unknown9" refName="StarfieldMajorRecord" />
+    </Fields>
+  </Object>
+  <Object name="NavigationMapInfoUnknown3" objType="Subrecord">
+    <Fields>
+      <P3Float name="Unknown1" />
+      <P3Float name="Unknown2" />
+      <List name="Unknown3" counterLength="4">
+        <P3Int16 />
+      </List>
+      <List name="Unknown4" counterLength="4">
+        <P3Float />
+      </List>
+    </Fields>
+  </Object>
+  <Object name="NavigationMapInfoUnknown4" objType="Subrecord">
+    <Fields>
+      <UInt32 name="Unknown1" />
+      <FormLink name="Unknown2" refName="StarfieldMajorRecord" />
+      <!-- One of these follows Unknown2: Unknown3 when Unknown2 is null, else Unknown4. Read and written by
+           NavigationMapInfo. -->
+      <FormLink name="Unknown3" refName="Cell" binary="NoGeneration" />
+      <P2Int16 name="Unknown4" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="LinkedDoor" objType="Subrecord">

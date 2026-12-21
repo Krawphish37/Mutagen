@@ -1,0 +1,92 @@
+using Mutagen.Bethesda.Plugins.Binary.Overlay;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Translations.Binary;
+using Noggog;
+
+namespace Mutagen.Bethesda.Starfield;
+
+// After Unknown2 (UInt32-counted entries of 60 bytes), NVMI holds a byte that says whether Unknown3 follows, then
+// Unknown3 when that byte is not 0, then Unknown4: a UInt32, a link, and after it a second link when the first is null,
+// else two Int16 (kept in stored order); then one byte, Unknown5. What is left is official's Unknown (in the files, a
+// UInt32 count of 0).
+partial class NavigationMapInfoBinaryCreateTranslation
+{
+    public static partial void FillBinaryTailParseCustom(MutagenFrame frame, INavigationMapInfo item)
+    {
+        ReadTail(frame, out var unknown3, out var unknown4, out var unknown5);
+        item.Unknown3 = unknown3;
+        item.Unknown4 = unknown4;
+        item.Unknown5 = unknown5;
+    }
+
+    internal static void ReadTail(MutagenFrame frame, out NavigationMapInfoUnknown3? unknown3, out NavigationMapInfoUnknown4 unknown4, out byte unknown5)
+    {
+        unknown3 = frame.ReadUInt8() != 0 ? NavigationMapInfoUnknown3.CreateFromBinary(frame) : null;
+        unknown4 = new NavigationMapInfoUnknown4 { Unknown1 = frame.ReadUInt32() };
+        unknown4.Unknown2.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
+        if (unknown4.Unknown2.IsNull)
+        {
+            unknown4.Unknown3.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
+        }
+        else
+        {
+            unknown4.Unknown4 = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(frame);
+        }
+        unknown5 = frame.ReadUInt8();
+    }
+}
+
+partial class NavigationMapInfoBinaryWriteTranslation
+{
+    public static partial void WriteBinaryTailParseCustom(MutagenWriter writer, INavigationMapInfoGetter item)
+    {
+        if (item.Unknown3 is { } unknown3)
+        {
+            writer.Write((byte)1);
+            unknown3.WriteToBinary(writer);
+        }
+        else
+        {
+            writer.Write((byte)0);
+        }
+        var unknown4 = item.Unknown4;
+        writer.Write(unknown4.Unknown1);
+        FormLinkBinaryTranslation.Instance.Write(writer, unknown4.Unknown2);
+        if (unknown4.Unknown2.IsNull)
+        {
+            FormLinkBinaryTranslation.Instance.Write(writer, unknown4.Unknown3);
+        }
+        else
+        {
+            P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, unknown4.Unknown4);
+        }
+        writer.Write(item.Unknown5);
+    }
+}
+
+partial class NavigationMapInfoBinaryOverlay
+{
+    public INavigationMapInfoUnknown3Getter? Unknown3 { get; private set; }
+    public INavigationMapInfoUnknown4Getter Unknown4 { get; private set; } = null!;
+    public byte Unknown5 { get; private set; }
+
+    partial void CustomFactoryEnd(OverlayStream stream, int finalPos, int offset)
+    {
+        var frame = new MutagenFrame(new MutagenMemoryReadStream(_structData.Slice(Unknown2EndingPos), _package.MetaData));
+        NavigationMapInfoBinaryCreateTranslation.ReadTail(frame, out var unknown3, out var unknown4, out var unknown5);
+        Unknown3 = unknown3;
+        Unknown4 = unknown4;
+        Unknown5 = unknown5;
+        TailParseEndingPos = Unknown2EndingPos + checked((int)frame.Position);
+    }
+}
+
+partial class NavigationMapInfoUnknown4BinaryOverlay
+{
+    // Read only through NavigationMapInfo (above), which builds the object fully; on its own the overlay can't tell
+    // which of the two follows Unknown2.
+    public IFormLinkGetter<ICellGetter> Unknown3 => FormLink<ICellGetter>.Null;
+    public P2Int16 Unknown4 => default;
+}

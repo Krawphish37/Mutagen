@@ -2501,6 +2501,9 @@
     <Compile Include="Records\Major Records\PreferredPathing.cs">
       <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\NavigationMapInfo.cs">
+      <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\Projectile.cs">
       <DependentUpon>Projectile.xml</DependentUpon>
     </Compile>
@@ -6960,6 +6963,15 @@
     </Compile>
     <Compile Include="Records\Major Records\SpaceshipModification_Generated.cs">
       <DependentUpon>ObjectModification.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\NavigationMapInfoUnknown2_Generated.cs">
+      <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\NavigationMapInfoUnknown3_Generated.cs">
+      <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\NavigationMapInfoUnknown4_Generated.cs">
+      <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
     </Compile>
   </ItemGroup>
 </Project>
