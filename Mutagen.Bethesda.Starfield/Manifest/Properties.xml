@@ -9094,7 +9094,7 @@
     <Property name="TX15" type="String" field="String" nullable="true" binary="Normal" subrecords="TX15" />
     <Property name="TX17" type="String" field="String" nullable="true" binary="Normal" subrecords="TX17" />
     <Property name="Opacity" type="String" field="String" nullable="true" binary="Normal" subrecords="TX19" />
-    <Property name="DODT" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DODT" />
+    <Property name="DODT" type="Decal" field="Loqui" nullable="true" binary="Normal" subrecords="DODT" />
     <Property name="Flags" type="TextureSet.Flag" field="Enum" nullable="false" binary="Normal" subrecords="DNAM" />
     <Property name="Material" type="String" field="String" nullable="true" binary="Normal" subrecords="MNAM" />
   </Object>

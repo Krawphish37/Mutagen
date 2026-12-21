@@ -144,14 +144,14 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region DODT
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _DODT;
-        public MemorySlice<Byte>? DODT
+        private Decal? _DODT;
+        public Decal? DODT
         {
-            get => this._DODT;
-            set => this._DODT = value;
+            get => _DODT;
+            set => _DODT = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ITextureSetGetter.DODT => this.DODT;
+        IDecalGetter? ITextureSetGetter.DODT => this.DODT;
         #endregion
         #region Flags
         public TextureSet.Flag Flags { get; set; } = default(TextureSet.Flag);
@@ -196,7 +196,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.TX15 = initialValue;
                 this.TX17 = initialValue;
                 this.Opacity = initialValue;
-                this.DODT = initialValue;
+                this.DODT = new MaskItem<TItem, Decal.Mask<TItem>?>(initialValue, new Decal.Mask<TItem>(initialValue));
                 this.Flags = initialValue;
                 this.Material = initialValue;
             }
@@ -245,7 +245,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.TX15 = TX15;
                 this.TX17 = TX17;
                 this.Opacity = Opacity;
-                this.DODT = DODT;
+                this.DODT = new MaskItem<TItem, Decal.Mask<TItem>?>(DODT, new Decal.Mask<TItem>(DODT));
                 this.Flags = Flags;
                 this.Material = Material;
             }
@@ -269,7 +269,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem TX15;
             public TItem TX17;
             public TItem Opacity;
-            public TItem DODT;
+            public MaskItem<TItem, Decal.Mask<TItem>?>? DODT { get; set; }
             public TItem Flags;
             public TItem Material;
             #endregion
@@ -344,7 +344,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.TX15)) return false;
                 if (!eval(this.TX17)) return false;
                 if (!eval(this.Opacity)) return false;
-                if (!eval(this.DODT)) return false;
+                if (DODT != null)
+                {
+                    if (!eval(this.DODT.Overall)) return false;
+                    if (this.DODT.Specific != null && !this.DODT.Specific.All(eval)) return false;
+                }
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.Material)) return false;
                 return true;
@@ -373,7 +377,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.TX15)) return true;
                 if (eval(this.TX17)) return true;
                 if (eval(this.Opacity)) return true;
-                if (eval(this.DODT)) return true;
+                if (DODT != null)
+                {
+                    if (eval(this.DODT.Overall)) return true;
+                    if (this.DODT.Specific != null && this.DODT.Specific.Any(eval)) return true;
+                }
                 if (eval(this.Flags)) return true;
                 if (eval(this.Material)) return true;
                 return false;
@@ -401,7 +409,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.TX15 = eval(this.TX15);
                 obj.TX17 = eval(this.TX17);
                 obj.Opacity = eval(this.Opacity);
-                obj.DODT = eval(this.DODT);
+                obj.DODT = this.DODT == null ? null : new MaskItem<R, Decal.Mask<R>?>(eval(this.DODT.Overall), this.DODT.Specific?.Translate(eval));
                 obj.Flags = eval(this.Flags);
                 obj.Material = eval(this.Material);
             }
@@ -462,9 +470,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Opacity, "Opacity");
                     }
-                    if (printMask?.DODT ?? true)
+                    if (printMask?.DODT?.Overall ?? true)
                     {
-                        sb.AppendItem(DODT, "DODT");
+                        DODT?.Print(sb);
                     }
                     if (printMask?.Flags ?? true)
                     {
@@ -495,7 +503,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? TX15;
             public Exception? TX17;
             public Exception? Opacity;
-            public Exception? DODT;
+            public MaskItem<Exception?, Decal.ErrorMask?>? DODT;
             public Exception? Flags;
             public Exception? Material;
             #endregion
@@ -573,7 +581,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.Opacity = ex;
                         break;
                     case TextureSet_FieldIndex.DODT:
-                        this.DODT = ex;
+                        this.DODT = new MaskItem<Exception?, Decal.ErrorMask?>(ex, null);
                         break;
                     case TextureSet_FieldIndex.Flags:
                         this.Flags = ex;
@@ -623,7 +631,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.Opacity = (Exception?)obj;
                         break;
                     case TextureSet_FieldIndex.DODT:
-                        this.DODT = (Exception?)obj;
+                        this.DODT = (MaskItem<Exception?, Decal.ErrorMask?>?)obj;
                         break;
                     case TextureSet_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
@@ -705,9 +713,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Opacity, "Opacity");
                 }
-                {
-                    sb.AppendItem(DODT, "DODT");
-                }
+                DODT?.Print(sb);
                 {
                     sb.AppendItem(Flags, "Flags");
                 }
@@ -732,7 +738,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.TX15 = this.TX15.Combine(rhs.TX15);
                 ret.TX17 = this.TX17.Combine(rhs.TX17);
                 ret.Opacity = this.Opacity.Combine(rhs.Opacity);
-                ret.DODT = this.DODT.Combine(rhs.DODT);
+                ret.DODT = this.DODT.Combine(rhs.DODT, (l, r) => l.Combine(r));
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Material = this.Material.Combine(rhs.Material);
                 return ret;
@@ -767,7 +773,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool TX15;
             public bool TX17;
             public bool Opacity;
-            public bool DODT;
+            public Decal.TranslationMask? DODT;
             public bool Flags;
             public bool Material;
             #endregion
@@ -786,7 +792,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.TX15 = defaultOn;
                 this.TX17 = defaultOn;
                 this.Opacity = defaultOn;
-                this.DODT = defaultOn;
                 this.Flags = defaultOn;
                 this.Material = defaultOn;
             }
@@ -806,7 +811,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((TX15, null));
                 ret.Add((TX17, null));
                 ret.Add((Opacity, null));
-                ret.Add((DODT, null));
+                ret.Add((DODT != null ? DODT.OnOverall : DefaultOn, DODT?.GetCrystal()));
                 ret.Add((Flags, null));
                 ret.Add((Material, null));
             }
@@ -980,7 +985,7 @@ namespace Mutagen.Bethesda.Starfield
         new String? TX15 { get; set; }
         new String? TX17 { get; set; }
         new String? Opacity { get; set; }
-        new MemorySlice<Byte>? DODT { get; set; }
+        new Decal? DODT { get; set; }
         new TextureSet.Flag Flags { get; set; }
         new String? Material { get; set; }
     }
@@ -1029,7 +1034,7 @@ namespace Mutagen.Bethesda.Starfield
         String? TX15 { get; }
         String? TX17 { get; }
         String? Opacity { get; }
-        ReadOnlyMemorySlice<Byte>? DODT { get; }
+        IDecalGetter? DODT { get; }
         TextureSet.Flag Flags { get; }
         String? Material { get; }
 
@@ -1336,7 +1341,7 @@ namespace Mutagen.Bethesda.Starfield
             item.TX15 = default;
             item.TX17 = default;
             item.Opacity = default;
-            item.DODT = default;
+            item.DODT = null;
             item.Flags = default(TextureSet.Flag);
             item.Material = default;
             base.Clear(item);
@@ -1438,7 +1443,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.TX15 = string.Equals(item.TX15, rhs.TX15);
             ret.TX17 = string.Equals(item.TX17, rhs.TX17);
             ret.Opacity = string.Equals(item.Opacity, rhs.Opacity);
-            ret.DODT = MemorySliceExt.SequenceEqual(item.DODT, rhs.DODT);
+            ret.DODT = EqualsMaskHelper.EqualsHelper(
+                item.DODT,
+                rhs.DODT,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
             ret.Flags = item.Flags == rhs.Flags;
             ret.Material = string.Equals(item.Material, rhs.Material);
             base.FillEqualsMask(item, rhs, ret, include);
@@ -1539,10 +1548,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(OpacityItem, "Opacity");
             }
-            if ((printMask?.DODT ?? true)
+            if ((printMask?.DODT?.Overall ?? true)
                 && item.DODT is {} DODTItem)
             {
-                sb.AppendLine($"DODT => {SpanExt.ToHexString(DODTItem)}");
+                DODTItem?.Print(sb, "DODT");
             }
             if (printMask?.Flags ?? true)
             {
@@ -1661,7 +1670,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.DODT) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.DODT, rhs.DODT)) return false;
+                if (EqualsMaskHelper.RefEquality(lhs.DODT, rhs.DODT, out var lhsDODT, out var rhsDODT, out var isDODTEqual))
+                {
+                    if (!((DecalCommon)((IDecalGetter)lhsDODT).CommonInstance()!).Equals(lhsDODT, rhsDODT, equalsMask?.GetSubCrystal((int)TextureSet_FieldIndex.DODT))) return false;
+                }
+                else if (!isDODTEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Flags) ?? true))
             {
@@ -1736,9 +1749,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Opacityitem);
             }
-            if (item.DODT is {} DODTItem)
+            if (item.DODT is {} DODTitem)
             {
-                hash.AddBytes(DODTItem);
+                hash.Add(DODTitem);
             }
             hash.Add(item.Flags);
             if (item.Material is {} Materialitem)
@@ -1966,13 +1979,28 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.DODT) ?? true))
             {
-                if(rhs.DODT is {} DODTrhs)
+                errorMask?.PushIndex((int)TextureSet_FieldIndex.DODT);
+                try
                 {
-                    item.DODT = DODTrhs.ToArray();
+                    if(rhs.DODT is {} rhsDODT)
+                    {
+                        item.DODT = rhsDODT.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)TextureSet_FieldIndex.DODT));
+                    }
+                    else
+                    {
+                        item.DODT = default;
+                    }
                 }
-                else
+                catch (Exception ex)
+                when (errorMask != null)
                 {
-                    item.DODT = default;
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Flags) ?? true))
@@ -2223,10 +2251,13 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Opacity,
                 header: translationParams.ConvertToCustom(RecordTypes.TX19),
                 binaryType: StringBinaryType.NullTerminate);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.DODT,
-                header: translationParams.ConvertToCustom(RecordTypes.DODT));
+            if (item.DODT is {} DODTItem)
+            {
+                ((DecalBinaryWriteTranslation)((IBinaryItem)DODTItem).BinaryWriteTranslator).Write(
+                    item: DODTItem,
+                    writer: writer,
+                    translationParams: translationParams);
+            }
             EnumBinaryTranslation<TextureSet.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Flags,
@@ -2409,8 +2440,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DODT:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DODT");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DODT = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.DODT = Mutagen.Bethesda.Starfield.Decal.CreateFromBinary(frame: frame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.DODT;
                 }
@@ -2543,8 +2573,8 @@ namespace Mutagen.Bethesda.Starfield
         public String? Opacity => _OpacityLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _OpacityLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         #region DODT
-        private int? _DODTLocation;
-        public ReadOnlyMemorySlice<Byte>? DODT => _DODTLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DODTLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        private RangeInt32? _DODTLocation;
+        public IDecalGetter? DODT => _DODTLocation.HasValue ? DecalBinaryOverlay.DecalFactory(_recordData.Slice(_DODTLocation!.Value.Min), _package) : default;
         #endregion
         #region Flags
         private int? _FlagsLocation;
@@ -2680,7 +2710,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DODT:
                 {
-                    _DODTLocation = (stream.Position - offset);
+                    _DODTLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
                     return (int)TextureSet_FieldIndex.DODT;
                 }
                 case RecordTypeInts.DNAM:

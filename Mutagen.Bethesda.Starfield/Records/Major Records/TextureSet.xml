@@ -12,7 +12,7 @@
       <String name="TX15" recordType="TX15" />
       <String name="TX17" recordType="TX17" />
       <String name="Opacity" recordType="TX19" />
-      <ByteArray name="DODT" recordType="DODT" />
+      <RefDirect name="DODT" refName="Decal" />
       <Enum name="Flags" enumName="TextureSet.Flag" byteLength="2" recordType="DNAM" nullable="false" />
       <String name="Material" recordType="MNAM" />
     </Fields>
