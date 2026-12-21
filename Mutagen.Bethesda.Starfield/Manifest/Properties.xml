@@ -42,13 +42,13 @@
     <Property name="Filter" type="String" field="String" nullable="true" binary="Normal" subrecords="FLTR" />
     <Property name="MajorFlags" type="AObjectModification.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
-  <Object name="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
-    <Property name="Name" type="String" field="String" nullable="true" binary="NoGeneration" subrecords="BNAM" />
-    <Property name="Flags" type="APackageData.Flag" field="Enum" nullable="true" binary="NoGeneration" subrecords="PNAM" />
+  <Object name="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM" enteredBy="Package.FillPackageData,Package.AbsorbPackageData">
+    <Property name="Name" type="String" field="String" nullable="true" binary="NoGeneration" subrecords="BNAM" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
+    <Property name="Flags" type="APackageData.Flag" field="Enum" nullable="true" binary="NoGeneration" subrecords="PNAM" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
   </Object>
-  <Object name="APackageTarget" objType="Subrecord" abstract="true">
-    <Step name="DataParse" offset="0" length="8" />
-    <Property name="CountOrDistance" type="Int32" field="Int32" nullable="false" binary="Normal" offset="8" length="4" />
+  <Object name="APackageTarget" objType="Subrecord" abstract="true" enteredBy="APackageTarget.CreateFromBinary">
+    <Step name="DataParse" fills="" writtenFrom="class" />
+    <Property name="CountOrDistance" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
   <Object name="APerkEffect" objType="Subrecord" abstract="true" recordTypes="PRKE">
     <Property name="Rank" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" data="PRKE" />
@@ -7254,17 +7254,17 @@
     <Property name="CombatStyle" type="IFormLinkNullable&lt;ICombatStyleGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CNAM" />
     <Property name="OwnerQuest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
     <Property name="AnimationFlavor" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="FLAV" />
-    <Property name="PackageTemplate" type="IFormLink&lt;IPackageGetter&gt;" field="FormLink" nullable="false" binary="Custom" subrecords="PKCU" reader="PackageTemplate" />
-    <Property name="DataInputVersion" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
-    <Property name="Data" type="Dictionary&lt;SByte, APackageData&gt;" field="Dict" nullable="false" binary="NoGeneration" />
+    <Property name="PackageTemplate" type="IFormLink&lt;IPackageGetter&gt;" field="FormLink" nullable="false" binary="Custom" subrecords="PKCU" reader="PackageTemplate" fills="PackageTemplate,DataInputVersion,Data" />
+    <Property name="DataInputVersion" type="Int32" field="Int32" nullable="false" binary="NoGeneration" filledBy="PackageTemplate" />
+    <Property name="Data" type="Dictionary&lt;SByte, APackageData&gt;" field="Dict" nullable="false" binary="NoGeneration" filledBy="PackageTemplate" />
     <Property name="NextDataInputIndex" type="Byte" field="UInt8" nullable="false" binary="Normal" subrecords="XNAM" />
-    <Property name="ProcedureTree" type="ExtendedList&lt;PackageBranch&gt;" field="List" nullable="false" binary="Custom" subrecords="ANAM" reader="ProcedureTree" />
+    <Property name="ProcedureTree" type="ExtendedList&lt;PackageBranch&gt;" field="List" nullable="false" binary="Custom" subrecords="ANAM" reader="ProcedureTree" fills="ProcedureTree,Data" />
     <Property name="OnBegin" type="PackageEvent" field="Loqui" nullable="true" binary="Normal" subrecords="POBA" />
     <Property name="OnEnd" type="PackageEvent" field="Loqui" nullable="true" binary="Normal" subrecords="POEA" />
     <Property name="OnChange" type="PackageEvent" field="Loqui" nullable="true" binary="Normal" subrecords="POCA" />
   </Object>
   <Object name="PackageAdapter" baseClass="AVirtualMachineAdapter" objType="Subrecord" recordTypes="VMAD">
-    <Property name="ScriptFragments" type="PackageScriptFragments" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" />
+    <Property name="ScriptFragments" type="PackageScriptFragments" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" fills="ScriptFragments" />
   </Object>
   <Object name="PackageBranch" objType="Subrecord" recordTypes="ANAM">
     <Property name="BranchType" type="String" field="String" nullable="false" binary="Normal" subrecords="ANAM" />
@@ -7274,39 +7274,39 @@
     <Property name="ProcedureType" type="String" field="String" nullable="true" binary="Normal" subrecords="PNAM" />
     <Property name="Flags" type="PackageBranch.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="DataInputIndices" type="ExtendedList&lt;Byte&gt;" field="List" nullable="false" binary="Normal" subrecords="PKC2" />
-    <Property name="FlagsOverride" type="PackageFlagsOverride" field="Loqui" nullable="true" binary="Custom" subrecords="PFO2" reader="FlagsOverride" />
-    <Property name="FlagsOverrideUnused" type="PackageFlagsOverride" field="Loqui" nullable="true" binary="NoGeneration" subrecords="PFO2" />
+    <Property name="FlagsOverride" type="PackageFlagsOverride" field="Loqui" nullable="true" binary="Custom" subrecords="PFO2" reader="FlagsOverride" fills="FlagsOverride,FlagsOverrideUnused" />
+    <Property name="FlagsOverrideUnused" type="PackageFlagsOverride" field="Loqui" nullable="true" binary="NoGeneration" subrecords="PFO2" filledBy="FlagsOverride" />
   </Object>
-  <Object name="PackageDataBool" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
-    <Property name="Data" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" />
+  <Object name="PackageDataBool" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM" enteredBy="Package.FillPackageData,Package.AbsorbPackageData">
+    <Property name="Data" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
   </Object>
-  <Object name="PackageDataFloat" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
-    <Property name="Data" type="Single" field="Float" nullable="false" binary="NoGeneration" />
+  <Object name="PackageDataFloat" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM" enteredBy="Package.FillPackageData,Package.AbsorbPackageData">
+    <Property name="Data" type="Single" field="Float" nullable="false" binary="NoGeneration" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
   </Object>
-  <Object name="PackageDataInt" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
-    <Property name="Data" type="UInt32" field="UInt32" nullable="false" binary="NoGeneration" />
+  <Object name="PackageDataInt" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM" enteredBy="Package.FillPackageData,Package.AbsorbPackageData">
+    <Property name="Data" type="UInt32" field="UInt32" nullable="false" binary="NoGeneration" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
   </Object>
-  <Object name="PackageDataLocation" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
-    <Property name="Location" type="LocationTargetRadius" field="Loqui" nullable="false" binary="NoGeneration" subrecords="PLDT" />
+  <Object name="PackageDataLocation" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM" enteredBy="Package.FillPackageData,Package.AbsorbPackageData">
+    <Property name="Location" type="LocationTargetRadius" field="Loqui" nullable="false" binary="NoGeneration" subrecords="PLDT" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
   </Object>
-  <Object name="PackageDataObjectList" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
-    <Property name="Data" type="Single" field="Float" nullable="true" binary="NoGeneration" />
+  <Object name="PackageDataObjectList" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM" enteredBy="Package.FillPackageData,Package.AbsorbPackageData">
+    <Property name="Data" type="Single" field="Float" nullable="true" binary="NoGeneration" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
   </Object>
-  <Object name="PackageDataScene" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
-    <Property name="Scene" type="IFormLinkNullable&lt;ISceneGetter&gt;" field="FormLink" nullable="true" binary="NoGeneration" />
+  <Object name="PackageDataScene" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM" enteredBy="Package.FillPackageData,Package.AbsorbPackageData">
+    <Property name="Scene" type="IFormLinkNullable&lt;ISceneGetter&gt;" field="FormLink" nullable="true" binary="NoGeneration" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
   </Object>
-  <Object name="PackageDataTarget" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
-    <Property name="Type" type="PackageDataTarget.Types" field="Enum" nullable="false" binary="NoGeneration" />
-    <Property name="Target" type="APackageTarget" field="Loqui" nullable="false" binary="NoGeneration" subrecords="PTDA" classMember="handWritten" />
-    <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="CTDA,CITC" />
+  <Object name="PackageDataTarget" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM" enteredBy="Package.FillPackageData,Package.AbsorbPackageData">
+    <Property name="Type" type="PackageDataTarget.Types" field="Enum" nullable="false" binary="NoGeneration" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
+    <Property name="Target" type="APackageTarget" field="Loqui" nullable="false" binary="NoGeneration" subrecords="PTDA" filledBy="Package.FillPackageData,Package.AbsorbPackageData" classMember="handWritten" />
+    <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="CTDA,CITC" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
   </Object>
-  <Object name="PackageDataTopic" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
-    <Property name="Topics" type="ExtendedList&lt;ATopicReference&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="PDTO" />
-    <Property name="TPIC" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="NoGeneration" subrecords="TPIC" />
+  <Object name="PackageDataTopic" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM" enteredBy="Package.FillPackageData,Package.AbsorbPackageData">
+    <Property name="Topics" type="ExtendedList&lt;ATopicReference&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="PDTO" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
+    <Property name="TPIC" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="NoGeneration" subrecords="TPIC" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
   </Object>
   <Object name="PackageEvent" objType="Subrecord" recordTypes="INAM">
     <Property name="Idle" type="IFormLink&lt;IIdleAnimationGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="INAM" />
-    <Property name="Topics" type="ExtendedList&lt;ATopicReference&gt;" field="List" nullable="false" binary="Custom" subrecords="PDTO" reader="Topics" />
+    <Property name="Topics" type="ExtendedList&lt;ATopicReference&gt;" field="List" nullable="false" binary="Custom" subrecords="PDTO" reader="Topics" fills="Topics" />
   </Object>
   <Object name="PackageFlagsOverride" objType="Subrecord" recordTypes="PFO2">
     <Property name="SetFlags" type="Package.Flag" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
@@ -7318,8 +7318,8 @@
   </Object>
   <Object name="PackageIdles" objType="Subrecord" recordTypes="IDLF">
     <Property name="Type" type="PackageIdles.Types" field="Enum" nullable="false" binary="Normal" subrecords="IDLF" />
-    <Property name="TimerSetting" type="Single" field="Float" nullable="true" binary="Custom" subrecords="IDLT" reader="TimerSetting" />
-    <Property name="Animations" type="ExtendedList&lt;IFormLinkGetter&lt;IIdleAnimationGetter&gt;&gt;" field="List" nullable="true" binary="Custom" subrecords="IDLC,IDLA" reader="Animations" />
+    <Property name="TimerSetting" type="Single" field="Float" nullable="true" binary="Custom" subrecords="IDLT" reader="TimerSetting" fills="TimerSetting,Animations" />
+    <Property name="Animations" type="ExtendedList&lt;IFormLinkGetter&lt;IIdleAnimationGetter&gt;&gt;" field="List" nullable="true" binary="Custom" subrecords="IDLC,IDLA" reader="Animations" fills="Animations,TimerSetting" />
   </Object>
   <Object name="PackageRoot" objType="Subrecord">
     <Property name="BranchCount" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
@@ -7328,40 +7328,40 @@
   <Object name="PackageSceneAction" baseClass="ASceneAction" objType="Subrecord" recordTypes="NAM0">
     <Property name="Packages" type="ExtendedList&lt;IFormLinkGetter&lt;IPackageGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="PNAM" />
   </Object>
-  <Object name="PackageScriptFragments" objType="Subrecord">
-    <Property name="ExtraBindDataVersion" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />
-    <Property name="Script" type="ScriptEntry" field="Loqui" nullable="false" binary="NoGeneration" />
-    <Property name="OnBegin" type="ScriptFragment" field="Loqui" nullable="true" binary="NoGeneration" />
-    <Property name="OnEnd" type="ScriptFragment" field="Loqui" nullable="true" binary="NoGeneration" />
-    <Property name="OnChange" type="ScriptFragment" field="Loqui" nullable="true" binary="NoGeneration" />
+  <Object name="PackageScriptFragments" objType="Subrecord" enteredBy="PackageScriptFragments.ReadFragments">
+    <Property name="ExtraBindDataVersion" type="Byte" field="UInt8" nullable="false" binary="Normal" filledBy="PackageScriptFragments.ReadFragments" />
+    <Property name="Script" type="ScriptEntry" field="Loqui" nullable="false" binary="NoGeneration" filledBy="PackageScriptFragments.ReadFragments" />
+    <Property name="OnBegin" type="ScriptFragment" field="Loqui" nullable="true" binary="NoGeneration" filledBy="PackageScriptFragments.ReadFragments" />
+    <Property name="OnEnd" type="ScriptFragment" field="Loqui" nullable="true" binary="NoGeneration" filledBy="PackageScriptFragments.ReadFragments" />
+    <Property name="OnChange" type="ScriptFragment" field="Loqui" nullable="true" binary="NoGeneration" filledBy="PackageScriptFragments.ReadFragments" />
   </Object>
-  <Object name="PackageTargetAlias" baseClass="APackageTarget" objType="Subrecord">
-    <Property name="Alias" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
+  <Object name="PackageTargetAlias" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
+    <Property name="Alias" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
-  <Object name="PackageTargetInterruptData" baseClass="APackageTarget" objType="Subrecord">
-    <Property name="Data" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="12" length="4" />
+  <Object name="PackageTargetInterruptData" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
+    <Property name="Data" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
-  <Object name="PackageTargetKeyword" baseClass="APackageTarget" objType="Subrecord">
-    <Property name="Keyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="12" length="4" />
+  <Object name="PackageTargetKeyword" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
+    <Property name="Keyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
-  <Object name="PackageTargetLinkedReference" baseClass="APackageTarget" objType="Subrecord">
-    <Property name="Keyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="12" length="4" />
+  <Object name="PackageTargetLinkedReference" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
+    <Property name="Keyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
-  <Object name="PackageTargetObjectID" baseClass="APackageTarget" objType="Subrecord">
-    <Property name="Reference" type="IFormLink&lt;IObjectIdGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="12" length="4" />
+  <Object name="PackageTargetObjectID" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
+    <Property name="Reference" type="IFormLink&lt;IObjectIdGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
-  <Object name="PackageTargetObjectType" baseClass="APackageTarget" objType="Subrecord">
-    <Property name="Type" type="TargetObjectType" field="Enum" nullable="false" binary="Normal" offset="12" length="4" />
+  <Object name="PackageTargetObjectType" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
+    <Property name="Type" type="TargetObjectType" field="Enum" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
-  <Object name="PackageTargetSelf" baseClass="APackageTarget" objType="Subrecord">
-    <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
+  <Object name="PackageTargetSelf" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
+    <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
-  <Object name="PackageTargetSpecificReference" baseClass="APackageTarget" objType="Subrecord">
-    <Property name="Reference" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="12" length="4" />
+  <Object name="PackageTargetSpecificReference" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
+    <Property name="Reference" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
-  <Object name="PackageTargetUnknown" baseClass="APackageTarget" objType="Subrecord">
-    <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="Type" type="Int32" field="Int32" nullable="false" binary="Normal" offset="16" length="4" />
+  <Object name="PackageTargetUnknown" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
+    <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
+    <Property name="Type" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
   <Object name="PapyrusScriptsComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB" />
   <Object name="ParticleSystemComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
