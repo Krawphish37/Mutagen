@@ -1264,10 +1264,9 @@
       <Generated sigs="VNAM,WNAM,GPOD" />
     </Object>
   </Record>
-  <!-- A biome's terrain palette (Biome.xml BTPS, binary="Custom"): Mutagen reads it by hand for the old forms, which
-       hold it in another order or with shorter items (the record xml's comment). From form version 458 it is
-       BiomeBTPS as defined: seven items of eight floats. Below 458 the bytes aren't described here, so a reader of
-       this layout reads none, the subrecord is left unread, and the record goes to Mutagen's own reader. -->
+  <!-- A biome's terrain palette (Biome.xml BTPS): official's BiomeBTPS, seven items of eight floats, read by generated
+       code at every form version. Described here from form version 458 (every BIOM in Data is 581-582); below 458 a
+       reader of this layout reads none of it, the subrecord is left unread, and the record goes to Mutagen's own reader. -->
   <Define name="BiomeBTPSItem"><F32 field="NoiseOffsetU" /><F32 field="NoiseOffsetV" /><F32 field="NoiseScaleU" /><F32 field="NoiseScaleV" /><F32 field="NoiseContrast" /><F32 field="AltTextureCoverage" /><F32 field="AlternateDataContributionMin" /><F32 field="AlternateDataContributionMax" /></Define>
   <Record sig="BIOM" object="Biome">
     <Sub sig="BTPS" field="BTPS">
