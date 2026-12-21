@@ -548,9 +548,9 @@
     <Property name="EffectShader" type="IFormLinkNullable&lt;IEffectShaderGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ENAM" />
   </Object>
   <Object name="Atmosphere" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="ATMO">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
     <Property name="ReflectionParent" type="IFormLinkNullable&lt;IAtmosphereGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RFDP" />
-    <Property name="ReflectionDiff" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="RDIF" />
+    <Property name="ReflectionDiff" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="RDIF,REFL" />
   </Object>
   <Object name="AtmosphereData" objType="Subrecord" recordTypes="INAM">
     <Property name="Atmosphere" type="IFormLink&lt;IAtmosphereGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
