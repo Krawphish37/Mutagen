@@ -64,10 +64,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Byte StealthSkill { get; set; } = default(Byte);
         #endregion
         #region Health
-        public Int16 Health { get; set; } = default(Int16);
-        #endregion
-        #region Unused
-        public UInt16 Unused { get; set; } = default(UInt16);
+        public Int32 Health { get; set; } = default(Int32);
         #endregion
         #region Damage
         public Int16 Damage { get; set; } = default(Int16);
@@ -137,7 +134,6 @@ namespace Mutagen.Bethesda.Fallout3
                 this.MagicSkill = initialValue;
                 this.StealthSkill = initialValue;
                 this.Health = initialValue;
-                this.Unused = initialValue;
                 this.Damage = initialValue;
                 this.Strength = initialValue;
                 this.Perception = initialValue;
@@ -154,7 +150,6 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem MagicSkill,
                 TItem StealthSkill,
                 TItem Health,
-                TItem Unused,
                 TItem Damage,
                 TItem Strength,
                 TItem Perception,
@@ -169,7 +164,6 @@ namespace Mutagen.Bethesda.Fallout3
                 this.MagicSkill = MagicSkill;
                 this.StealthSkill = StealthSkill;
                 this.Health = Health;
-                this.Unused = Unused;
                 this.Damage = Damage;
                 this.Strength = Strength;
                 this.Perception = Perception;
@@ -194,7 +188,6 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem MagicSkill;
             public TItem StealthSkill;
             public TItem Health;
-            public TItem Unused;
             public TItem Damage;
             public TItem Strength;
             public TItem Perception;
@@ -220,7 +213,6 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.MagicSkill, rhs.MagicSkill)) return false;
                 if (!object.Equals(this.StealthSkill, rhs.StealthSkill)) return false;
                 if (!object.Equals(this.Health, rhs.Health)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.Damage, rhs.Damage)) return false;
                 if (!object.Equals(this.Strength, rhs.Strength)) return false;
                 if (!object.Equals(this.Perception, rhs.Perception)) return false;
@@ -239,7 +231,6 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.MagicSkill);
                 hash.Add(this.StealthSkill);
                 hash.Add(this.Health);
-                hash.Add(this.Unused);
                 hash.Add(this.Damage);
                 hash.Add(this.Strength);
                 hash.Add(this.Perception);
@@ -261,7 +252,6 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.MagicSkill)) return false;
                 if (!eval(this.StealthSkill)) return false;
                 if (!eval(this.Health)) return false;
-                if (!eval(this.Unused)) return false;
                 if (!eval(this.Damage)) return false;
                 if (!eval(this.Strength)) return false;
                 if (!eval(this.Perception)) return false;
@@ -282,7 +272,6 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.MagicSkill)) return true;
                 if (eval(this.StealthSkill)) return true;
                 if (eval(this.Health)) return true;
-                if (eval(this.Unused)) return true;
                 if (eval(this.Damage)) return true;
                 if (eval(this.Strength)) return true;
                 if (eval(this.Perception)) return true;
@@ -310,7 +299,6 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.MagicSkill = eval(this.MagicSkill);
                 obj.StealthSkill = eval(this.StealthSkill);
                 obj.Health = eval(this.Health);
-                obj.Unused = eval(this.Unused);
                 obj.Damage = eval(this.Damage);
                 obj.Strength = eval(this.Strength);
                 obj.Perception = eval(this.Perception);
@@ -356,10 +344,6 @@ namespace Mutagen.Bethesda.Fallout3
                     if (printMask?.Health ?? true)
                     {
                         sb.AppendItem(Health, "Health");
-                    }
-                    if (printMask?.Unused ?? true)
-                    {
-                        sb.AppendItem(Unused, "Unused");
                     }
                     if (printMask?.Damage ?? true)
                     {
@@ -422,7 +406,6 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? MagicSkill;
             public Exception? StealthSkill;
             public Exception? Health;
-            public Exception? Unused;
             public Exception? Damage;
             public Exception? Strength;
             public Exception? Perception;
@@ -449,8 +432,6 @@ namespace Mutagen.Bethesda.Fallout3
                         return StealthSkill;
                     case CreatureData_FieldIndex.Health:
                         return Health;
-                    case CreatureData_FieldIndex.Unused:
-                        return Unused;
                     case CreatureData_FieldIndex.Damage:
                         return Damage;
                     case CreatureData_FieldIndex.Strength:
@@ -491,9 +472,6 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case CreatureData_FieldIndex.Health:
                         this.Health = ex;
-                        break;
-                    case CreatureData_FieldIndex.Unused:
-                        this.Unused = ex;
                         break;
                     case CreatureData_FieldIndex.Damage:
                         this.Damage = ex;
@@ -544,9 +522,6 @@ namespace Mutagen.Bethesda.Fallout3
                     case CreatureData_FieldIndex.Health:
                         this.Health = (Exception?)obj;
                         break;
-                    case CreatureData_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
-                        break;
                     case CreatureData_FieldIndex.Damage:
                         this.Damage = (Exception?)obj;
                         break;
@@ -584,7 +559,6 @@ namespace Mutagen.Bethesda.Fallout3
                 if (MagicSkill != null) return true;
                 if (StealthSkill != null) return true;
                 if (Health != null) return true;
-                if (Unused != null) return true;
                 if (Damage != null) return true;
                 if (Strength != null) return true;
                 if (Perception != null) return true;
@@ -634,9 +608,6 @@ namespace Mutagen.Bethesda.Fallout3
                     sb.AppendItem(Health, "Health");
                 }
                 {
-                    sb.AppendItem(Unused, "Unused");
-                }
-                {
                     sb.AppendItem(Damage, "Damage");
                 }
                 {
@@ -673,7 +644,6 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.MagicSkill = this.MagicSkill.Combine(rhs.MagicSkill);
                 ret.StealthSkill = this.StealthSkill.Combine(rhs.StealthSkill);
                 ret.Health = this.Health.Combine(rhs.Health);
-                ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.Damage = this.Damage.Combine(rhs.Damage);
                 ret.Strength = this.Strength.Combine(rhs.Strength);
                 ret.Perception = this.Perception.Combine(rhs.Perception);
@@ -710,7 +680,6 @@ namespace Mutagen.Bethesda.Fallout3
             public bool MagicSkill;
             public bool StealthSkill;
             public bool Health;
-            public bool Unused;
             public bool Damage;
             public bool Strength;
             public bool Perception;
@@ -733,7 +702,6 @@ namespace Mutagen.Bethesda.Fallout3
                 this.MagicSkill = defaultOn;
                 this.StealthSkill = defaultOn;
                 this.Health = defaultOn;
-                this.Unused = defaultOn;
                 this.Damage = defaultOn;
                 this.Strength = defaultOn;
                 this.Perception = defaultOn;
@@ -762,7 +730,6 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((MagicSkill, null));
                 ret.Add((StealthSkill, null));
                 ret.Add((Health, null));
-                ret.Add((Unused, null));
                 ret.Add((Damage, null));
                 ret.Add((Strength, null));
                 ret.Add((Perception, null));
@@ -847,8 +814,7 @@ namespace Mutagen.Bethesda.Fallout3
         new Byte CombatSkill { get; set; }
         new Byte MagicSkill { get; set; }
         new Byte StealthSkill { get; set; }
-        new Int16 Health { get; set; }
-        new UInt16 Unused { get; set; }
+        new Int32 Health { get; set; }
         new Int16 Damage { get; set; }
         new Byte Strength { get; set; }
         new Byte Perception { get; set; }
@@ -875,8 +841,7 @@ namespace Mutagen.Bethesda.Fallout3
         Byte CombatSkill { get; }
         Byte MagicSkill { get; }
         Byte StealthSkill { get; }
-        Int16 Health { get; }
-        UInt16 Unused { get; }
+        Int32 Health { get; }
         Int16 Damage { get; }
         Byte Strength { get; }
         Byte Perception { get; }
@@ -1059,15 +1024,14 @@ namespace Mutagen.Bethesda.Fallout3
         MagicSkill = 2,
         StealthSkill = 3,
         Health = 4,
-        Unused = 5,
-        Damage = 6,
-        Strength = 7,
-        Perception = 8,
-        Endurance = 9,
-        Charisma = 10,
-        Intelligence = 11,
-        Agility = 12,
-        Luck = 13,
+        Damage = 5,
+        Strength = 6,
+        Perception = 7,
+        Endurance = 8,
+        Charisma = 9,
+        Intelligence = 10,
+        Agility = 11,
+        Luck = 12,
     }
     #endregion
 
@@ -1078,9 +1042,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 14;
+        public const ushort AdditionalFieldCount = 13;
 
-        public const ushort FieldCount = 14;
+        public const ushort FieldCount = 13;
 
         public static readonly Type MaskType = typeof(CreatureData.Mask<>);
 
@@ -1157,8 +1121,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.CombatSkill = default(Byte);
             item.MagicSkill = default(Byte);
             item.StealthSkill = default(Byte);
-            item.Health = default(Int16);
-            item.Unused = default(UInt16);
+            item.Health = default(Int32);
             item.Damage = default(Int16);
             item.Strength = default(Byte);
             item.Perception = default(Byte);
@@ -1225,7 +1188,6 @@ namespace Mutagen.Bethesda.Fallout3
             ret.MagicSkill = item.MagicSkill == rhs.MagicSkill;
             ret.StealthSkill = item.StealthSkill == rhs.StealthSkill;
             ret.Health = item.Health == rhs.Health;
-            ret.Unused = item.Unused == rhs.Unused;
             ret.Damage = item.Damage == rhs.Damage;
             ret.Strength = item.Strength == rhs.Strength;
             ret.Perception = item.Perception == rhs.Perception;
@@ -1298,10 +1260,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.Health, "Health");
             }
-            if (printMask?.Unused ?? true)
-            {
-                sb.AppendItem(item.Unused, "Unused");
-            }
             if (printMask?.Damage ?? true)
             {
                 sb.AppendItem(item.Damage, "Damage");
@@ -1363,10 +1321,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.Health != rhs.Health) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CreatureData_FieldIndex.Unused) ?? true))
-            {
-                if (lhs.Unused != rhs.Unused) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)CreatureData_FieldIndex.Damage) ?? true))
             {
                 if (lhs.Damage != rhs.Damage) return false;
@@ -1410,7 +1364,6 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.MagicSkill);
             hash.Add(item.StealthSkill);
             hash.Add(item.Health);
-            hash.Add(item.Unused);
             hash.Add(item.Damage);
             hash.Add(item.Strength);
             hash.Add(item.Perception);
@@ -1470,10 +1423,6 @@ namespace Mutagen.Bethesda.Fallout3
             if ((copyMask?.GetShouldTranslate((int)CreatureData_FieldIndex.Health) ?? true))
             {
                 item.Health = rhs.Health;
-            }
-            if ((copyMask?.GetShouldTranslate((int)CreatureData_FieldIndex.Unused) ?? true))
-            {
-                item.Unused = rhs.Unused;
             }
             if ((copyMask?.GetShouldTranslate((int)CreatureData_FieldIndex.Damage) ?? true))
             {
@@ -1639,7 +1588,6 @@ namespace Mutagen.Bethesda.Fallout3
             writer.Write(item.MagicSkill);
             writer.Write(item.StealthSkill);
             writer.Write(item.Health);
-            writer.Write(item.Unused);
             writer.Write(item.Damage);
             writer.Write(item.Strength);
             writer.Write(item.Perception);
@@ -1703,10 +1651,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.StealthSkill = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Health");
-            item.Health = frame.ReadInt16();
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
-            item.Unused = frame.ReadUInt16();
+            item.Health = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Damage");
             item.Damage = frame.ReadInt16();
@@ -1801,8 +1746,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Byte CombatSkill => _structData.Span[0x1];
         public Byte MagicSkill => _structData.Span[0x2];
         public Byte StealthSkill => _structData.Span[0x3];
-        public Int16 Health => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x4, 0x2));
-        public UInt16 Unused => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x6, 0x2));
+        public Int32 Health => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public Int16 Damage => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x8, 0x2));
         public Byte Strength => _structData.Span[0xA];
         public Byte Perception => _structData.Span[0xB];

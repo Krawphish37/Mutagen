@@ -660,8 +660,7 @@
     <Property name="CombatSkill" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" />
     <Property name="MagicSkill" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="2" length="1" />
     <Property name="StealthSkill" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="3" length="1" />
-    <Property name="Health" type="Int16" field="Int16" nullable="false" binary="Normal" offset="4" length="2" />
-    <Property name="Unused" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="6" length="2" />
+    <Property name="Health" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Damage" type="Int16" field="Int16" nullable="false" binary="Normal" offset="8" length="2" />
     <Property name="Strength" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="10" length="1" />
     <Property name="Perception" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="11" length="1" />

@@ -91,8 +91,7 @@
       <UInt8 name="CombatSkill" />
       <UInt8 name="MagicSkill" />
       <UInt8 name="StealthSkill" />
-      <Int16 name="Health" />
-      <UInt16 name="Unused" />
+      <Int32 name="Health" />
       <Int16 name="Damage" />
       <UInt8 name="Strength" />
       <UInt8 name="Perception" />
