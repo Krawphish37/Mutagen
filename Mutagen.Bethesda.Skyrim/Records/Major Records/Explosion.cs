@@ -3,6 +3,7 @@ using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
@@ -48,6 +49,16 @@ internal static class ExplosionStoredData
         NoVerticalOffset,
     }
 
+    /// <summary>
+    /// The DATA lengths files hold: 40, 44, 48 (today's form cut at a break, or an older form) and 52. Any other length
+    /// is refused by both readers, as official refused it (it read past the end).
+    /// </summary>
+    internal static void CheckLength(int length)
+    {
+        if (length is 40 or 44 or 48 or 52) return;
+        throw new MalformedDataException($"EXPL DATA of {length} bytes: files hold 40, 44, 48 or 52");
+    }
+
     internal static Form? FormOf(ushort formVersion, int length)
     {
         if (formVersion <= 28 && (length == 40 || length == 44)) return Form.Old;
@@ -73,9 +84,9 @@ internal static class ExplosionStoredData
 
     /// <summary>
     /// Whether VerticalOffsetMult, Flags and SoundLevel are written right after ISRadius, all three, whatever the
-    /// breaks say. A record read in an older form has a break set (the full read sets Break0; the overlay, from DATA's
-    /// length, sets Break1 and Break2 for 44 bytes and Break2 for 48) yet holds values in the fields after it, and a
-    /// copy of either keeps both. A record of form version 30 or before written short would be read back as an older
+    /// breaks say. A record read in an older form has breaks set from DATA's length (both readers: Break0 to Break2 for
+    /// 40 bytes, Break1 and Break2 for 44, Break2 for 48) yet holds values in the fields after them, and a copy keeps
+    /// both. A record of form version 30 or before written short would be read back as an older
     /// form, so it is written whole.
     /// </summary>
     internal static bool WritesTailWithISRadius(IExplosionGetter item)
@@ -104,11 +115,29 @@ partial class ExplosionBinaryCreateTranslation
 
     private static Explosion.Flag Flags(MutagenFrame frame) => EnumBinaryTranslation<Explosion.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame, length: 4);
 
+    // An older form is read whole in Light's reader, but its last bytes past 40 are left for the tail fields' readers
+    // to step over, so the generated code marks the breaks from DATA's length, as the overlay does (40 bytes: Break0
+    // to Break2; 44: Break1 and Break2; 48: Break2). Set by Light's reader, which runs first for every DATA.
+    [ThreadStatic] private static int _olderFormLeft;
+    // Whether Light's reader took an older form: the readers up to ISRadius then read nothing
+    [ThreadStatic] private static bool _olderForm;
+
+    private static bool StepOverOlderForm(MutagenFrame frame)
+    {
+        if (_olderFormLeft < 4) return false;
+        frame.Position += 4;
+        _olderFormLeft -= 4;
+        return true;
+    }
+
     public static partial void FillBinaryLightCustom(MutagenFrame frame, IExplosionInternal item)
     {
         var length = checked((int)frame.Remaining);
-        // Either older form is read whole here. The frame is then at its end, so the fields after this one read
-        // nothing and the generated code marks Break0.
+        _olderFormLeft = 0;
+        _olderForm = false;
+        ExplosionStoredData.CheckLength(length);
+        var start = frame.Position;
+        // Either older form is read whole here; the frame is then put back to byte 40 (see _olderFormLeft)
         switch (ExplosionStoredData.FormOf(item.FormVersion, length))
         {
             case ExplosionStoredData.Form.Old:
@@ -123,6 +152,7 @@ partial class ExplosionBinaryCreateTranslation
                 item.Sound2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                 // The one or two values after these: Unknown
                 item.Unknown = frame.ReadBytes(checked((int)frame.Remaining));
+                LeaveTail(frame, start, length);
                 return;
             case ExplosionStoredData.Form.NoVerticalOffset:
                 item.Light.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -137,69 +167,89 @@ partial class ExplosionBinaryCreateTranslation
                 item.ISRadius = Float(frame);
                 item.Flags = Flags(frame);
                 item.SoundLevel = EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame, length: 4);
+                LeaveTail(frame, start, length);
                 return;
         }
         if (frame.Remaining < 4) return;
         item.Light.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
     }
 
+    private static void LeaveTail(MutagenFrame frame, long start, int length)
+    {
+        _olderForm = true;
+        _olderFormLeft = length - 40;
+        frame.Position = start + 40;
+    }
+
     public static partial void FillBinarySound1Custom(MutagenFrame frame, IExplosionInternal item)
     {
+        if (_olderForm) return;
         if (frame.Remaining >= 4) item.Sound1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
     }
 
     public static partial void FillBinarySound2Custom(MutagenFrame frame, IExplosionInternal item)
     {
+        if (_olderForm) return;
         if (frame.Remaining >= 4) item.Sound2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
     }
 
     public static partial void FillBinaryImpactDataSetCustom(MutagenFrame frame, IExplosionInternal item)
     {
+        if (_olderForm) return;
         if (frame.Remaining >= 4) item.ImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
     }
 
     public static partial void FillBinaryPlacedObjectCustom(MutagenFrame frame, IExplosionInternal item)
     {
+        if (_olderForm) return;
         if (frame.Remaining >= 4) item.PlacedObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
     }
 
     public static partial void FillBinarySpawnProjectileCustom(MutagenFrame frame, IExplosionInternal item)
     {
+        if (_olderForm) return;
         if (frame.Remaining >= 4) item.SpawnProjectile.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
     }
 
     public static partial void FillBinaryForceCustom(MutagenFrame frame, IExplosionInternal item)
     {
+        if (_olderForm) return;
         if (frame.Remaining >= 4) item.Force = Float(frame);
     }
 
     public static partial void FillBinaryDamageCustom(MutagenFrame frame, IExplosionInternal item)
     {
+        if (_olderForm) return;
         if (frame.Remaining >= 4) item.Damage = Float(frame);
     }
 
     public static partial void FillBinaryRadiusCustom(MutagenFrame frame, IExplosionInternal item)
     {
+        if (_olderForm) return;
         if (frame.Remaining >= 4) item.Radius = Float(frame);
     }
 
     public static partial void FillBinaryISRadiusCustom(MutagenFrame frame, IExplosionInternal item)
     {
+        if (_olderForm) return;
         if (frame.Remaining >= 4) item.ISRadius = Float(frame);
     }
 
     public static partial void FillBinaryVerticalOffsetMultCustom(MutagenFrame frame, IExplosionInternal item)
     {
+        if (StepOverOlderForm(frame)) return;
         if (frame.Remaining >= 4) item.VerticalOffsetMult = Float(frame);
     }
 
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, IExplosionInternal item)
     {
+        if (StepOverOlderForm(frame)) return;
         if (frame.Remaining >= 4) item.Flags = Flags(frame);
     }
 
     public static partial void FillBinarySoundLevelCustom(MutagenFrame frame, IExplosionInternal item)
     {
+        if (StepOverOlderForm(frame)) return;
         if (frame.Remaining >= 4) item.SoundLevel = EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame, length: 4);
     }
 }
@@ -335,6 +385,7 @@ partial class ExplosionBinaryOverlay
             var length = BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(start - 2, 2));
             // The answer is set before the mark that it was looked up: two threads may both work it out, and
             // neither sees the mark without the answer
+            ExplosionStoredData.CheckLength(length);
             var found = ExplosionStoredData.FormOf(FormVersion, length);
             _form = found;
             System.Threading.Volatile.Write(ref _formLooked, true);
