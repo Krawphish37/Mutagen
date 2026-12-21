@@ -15,7 +15,7 @@
   <Object name="AInstanceNamingRules" objType="Subrecord" abstract="true" />
   <Object name="ALocationTarget" objType="Subrecord" abstract="true" enteredBy="LocationTargetRadius.Target" />
   <Object name="AMagicEffectArchetype" objType="Subrecord" abstract="true" />
-  <Object name="ANavmeshParent" objType="Subrecord" abstract="true" />
+  <Object name="ANavmeshParent" objType="Subrecord" abstract="true" enteredBy="NavmeshGeometry.Parent" />
   <Object name="ANoteData" objType="Subrecord" abstract="true" />
   <Object name="ANpcLevel" objType="Subrecord" abstract="true" />
   <Object name="AObjectModProperty" objType="Subrecord" abstract="true" generics="T">
@@ -1140,9 +1140,9 @@
     <Property name="Offset" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="HeightMap" type="IArray2d&lt;Byte&gt;" field="Array2d" nullable="false" binary="Normal" offset="4" length="2500" />
   </Object>
-  <Object name="CellNavmeshParent" baseClass="ANavmeshParent" objType="Subrecord">
-    <Property name="UnusedWorldspaceParent" type="IFormLink&lt;IWorldspaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Parent" type="IFormLink&lt;ICellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
+  <Object name="CellNavmeshParent" baseClass="ANavmeshParent" objType="Subrecord" enteredBy="NavmeshGeometry.Parent">
+    <Property name="UnusedWorldspaceParent" type="IFormLink&lt;IWorldspaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="NavmeshGeometry.Parent" />
+    <Property name="Parent" type="IFormLink&lt;ICellGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="NavmeshGeometry.Parent" />
   </Object>
   <Object name="CellShipBlueprintSnapLink" objType="Subrecord">
     <Property name="ParentReference" type="IFormLink&lt;IPlacedObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -6676,7 +6676,7 @@
     <Property name="Versioning" type="NavmeshGeometry.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="NavmeshVersion" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="CrcHash" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Parent" type="ANavmeshParent" field="Loqui" nullable="false" binary="Custom" offset="8" length="8" reader="Parent" />
+    <Property name="Parent" type="ANavmeshParent" field="Loqui" nullable="false" binary="Custom" offset="8" length="8" reader="Parent" fills="Parent" />
     <Property name="Vertices" type="ExtendedList&lt;NavmeshVertex&gt;" field="List" nullable="false" binary="Normal" offset="16" />
     <Property name="Triangles" type="ExtendedList&lt;NavmeshTriangle&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="EdgeLinks" type="ExtendedList&lt;EdgeLink&gt;" field="List" nullable="false" binary="Normal" />
@@ -6688,7 +6688,7 @@
     <Property name="GridMaxDistance" type="P2Float" field="P2Float" nullable="false" binary="Normal" />
     <Property name="GridMin" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
     <Property name="GridMax" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
-    <Property name="GridArrays" type="ExtendedList&lt;NavmeshGridArray&gt;" field="List" nullable="false" binary="Custom" reader="GridArrays" />
+    <Property name="GridArrays" type="ExtendedList&lt;NavmeshGridArray&gt;" field="List" nullable="false" binary="Custom" reader="GridArrays" fills="GridArrays" />
     <Break />
     <Property name="Unknown3" type="Int32" field="Int32" nullable="false" binary="Normal" />
   </Object>
@@ -10032,9 +10032,9 @@
     <Property name="NorthwestCellCoords" type="P2Int16" field="P2Int16" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="SoutheastCellCoords" type="P2Int16" field="P2Int16" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
-  <Object name="WorldspaceNavmeshParent" baseClass="ANavmeshParent" objType="Subrecord">
-    <Property name="Parent" type="IFormLink&lt;IWorldspaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Coordinates" type="P2Int16" field="P2Int16" nullable="false" binary="Normal" offset="4" length="4" />
+  <Object name="WorldspaceNavmeshParent" baseClass="ANavmeshParent" objType="Subrecord" enteredBy="NavmeshGeometry.Parent">
+    <Property name="Parent" type="IFormLink&lt;IWorldspaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="NavmeshGeometry.Parent" />
+    <Property name="Coordinates" type="P2Int16" field="P2Int16" nullable="false" binary="Normal" filledBy="NavmeshGeometry.Parent" />
   </Object>
   <Object name="WorldspaceParent" objType="Subrecord" recordTypes="WNAM">
     <Property name="Worldspace" type="IFormLink&lt;IWorldspaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="WNAM" />

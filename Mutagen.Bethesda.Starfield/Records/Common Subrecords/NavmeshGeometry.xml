@@ -4,7 +4,7 @@
     <Fields>
       <UInt32 name="NavmeshVersion" default="17" />
       <UInt32 name="CrcHash" default="0xA5E9A03C" />
-      <RefDirect name="Parent" refName="ANavmeshParent" binary="Custom" byteLength="8" />
+      <RefDirect name="Parent" refName="ANavmeshParent" binary="Custom" byteLength="8" selectedBy="here:FormID" fills="Parent" />
       <RefList name="Vertices" counterLength="4" refName="NavmeshVertex" />
       <RefList name="Triangles" refName="NavmeshTriangle" counterLength="4" binaryOverlay="Custom" />
       <RefList name="EdgeLinks" refName="EdgeLink" counterLength="4" />
@@ -17,20 +17,20 @@
       <P3Float name="GridMin" />
       <P3Float name="GridMax" />
       <!-- GridSize x GridSize arrays, each a 4-byte count and that many Int16 -->
-      <RefList name="GridArrays" refName="NavmeshGridArray" binary="Custom" />
+      <RefList name="GridArrays" refName="NavmeshGridArray" binary="Custom" fills="GridArrays" />
       <Break />
       <Int32 name="Unknown3" />
     </Fields>
   </Object>
-  <Object name="ANavmeshParent" abstract="true" objType="Subrecord">
+  <Object name="ANavmeshParent" abstract="true" objType="Subrecord" enteredBy="NavmeshGeometry.Parent">
   </Object>
-  <Object name="WorldspaceNavmeshParent" objType="Subrecord" baseClass="ANavmeshParent">
+  <Object name="WorldspaceNavmeshParent" objType="Subrecord" baseClass="ANavmeshParent" selectorValue="notnull">
     <Fields>
       <FormLink name="Parent" refName="Worldspace" />
       <P2Int16 name="Coordinates" swapCoords="true" />
     </Fields>
   </Object>
-  <Object name="CellNavmeshParent" objType="Subrecord" baseClass="ANavmeshParent">
+  <Object name="CellNavmeshParent" objType="Subrecord" baseClass="ANavmeshParent" selectorValue="null">
     <Fields>
       <FormLink name="UnusedWorldspaceParent" refName="Worldspace" />
       <FormLink name="Parent" refName="Cell" />
