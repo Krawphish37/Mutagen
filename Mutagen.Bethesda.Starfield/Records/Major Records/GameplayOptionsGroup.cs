@@ -6,16 +6,6 @@ using RecordTypes = Mutagen.Bethesda.Starfield.Internals.RecordTypes;
 
 namespace Mutagen.Bethesda.Starfield;
 
-public partial class GameplayOptionsGroup
-{
-    // A new record starts with an empty leaf, so it can be written. Options is required: an explicit null still
-    // throws on write, naming the field.
-    partial void CustomCtor()
-    {
-        Options = new GameplayOptionsGroupLeaf();
-    }
-}
-
 internal partial class GameplayOptionsGroupBinaryOverlay
 {
     public IAGameplayOptionsNodeGetter Options { get; private set; } = null!;
@@ -59,12 +49,8 @@ public partial class GameplayOptionsGroupBinaryWriteTranslation
 {
     public static partial void WriteBinaryGroupsCustom(MutagenWriter writer, IGameplayOptionsGroupGetter item)
     {
-        if (item.Options is null)
-        {
-            throw SubrecordException.Enrich(
-                new NullReferenceException($"{nameof(IGameplayOptionsGroupGetter.Options)} was null"),
-                RecordTypes.BNAM);
-        }
+        // No options (a record read without BNAM, or built without them): no BNAM is written, as INNR and OMOD do
+        if (item.Options is null) return;
         var opt = item.Options;
         var isRoot = opt is IGameplayOptionsGroupRootGetter;
         using (HeaderExport.Subrecord(writer, RecordTypes.BNAM))
