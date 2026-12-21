@@ -293,10 +293,6 @@ partial class AObjectModificationBinaryOverlay
     public string DataName => StringBinaryTranslation.Instance.Parse(_dataBytes.Slice(10, StringLen), 
         _package.MetaData.Encodings.NonTranslated, parseWhole: true);
 
-    public byte MaxRank => _dataBytes[0xE];
-
-    public byte LevelTierScaledOffset => _dataBytes[0xF];
-
     public IFormLinkGetter<IKeywordGetter> AttachPoint => HasData
         ? FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _dataBytes.Slice(StringEnd + 2, 0x4))
         : FormLink<IKeywordGetter>.Null;
