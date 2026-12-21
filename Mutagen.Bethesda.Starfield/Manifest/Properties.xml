@@ -4483,7 +4483,7 @@
     <Property name="ReflectionDiff" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="RDIF" />
   </Object>
   <Object name="ImageSpaceAdapter" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="IMAD">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="ImageSpaceModifiableFormComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="ImageSpaceAdapter" type="IFormLinkNullable&lt;IImageSpaceAdapterGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="MNAM" />
