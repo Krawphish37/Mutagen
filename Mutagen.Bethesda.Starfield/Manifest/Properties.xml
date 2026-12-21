@@ -7513,7 +7513,7 @@
     <Property name="ExternalEmittance" type="ExternalEmittance" field="Loqui" nullable="true" binary="Normal" subrecords="XEED" />
     <Property name="HeadTrackingWeight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XHTW" />
     <Property name="Spline" type="PlacedObjectSpline" field="Loqui" nullable="true" binary="Normal" subrecords="XBSD" />
-    <Property name="XNSE" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XNSE" />
+    <Property name="XNSE" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="XNSE,REFL" />
     <Property name="AttachRef" type="IFormLinkNullable&lt;IPlacedGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XATR" />
     <Property name="RagdollBipedRotation" type="P3Float" field="P3Float" nullable="true" binary="Normal" subrecords="XRGB" />
     <Property name="HealthPercent" type="Percent" field="Percent" nullable="true" binary="Normal" subrecords="XHLT" />

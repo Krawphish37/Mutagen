@@ -745,14 +745,14 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region XNSE
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _XNSE;
-        public MemorySlice<Byte>? XNSE
+        private Reflection? _XNSE;
+        public Reflection? XNSE
         {
-            get => this._XNSE;
-            set => this._XNSE = value;
+            get => _XNSE;
+            set => _XNSE = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IPlacedObjectGetter.XNSE => this.XNSE;
+        IReflectionGetter? IPlacedObjectGetter.XNSE => this.XNSE;
         #endregion
         #region AttachRef
         private readonly IFormLinkNullable<IPlacedGetter> _AttachRef = new FormLinkNullable<IPlacedGetter>();
@@ -940,7 +940,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ExternalEmittance = new MaskItem<TItem, ExternalEmittance.Mask<TItem>?>(initialValue, new ExternalEmittance.Mask<TItem>(initialValue));
                 this.HeadTrackingWeight = initialValue;
                 this.Spline = new MaskItem<TItem, PlacedObjectSpline.Mask<TItem>?>(initialValue, new PlacedObjectSpline.Mask<TItem>(initialValue));
-                this.XNSE = initialValue;
+                this.XNSE = new MaskItem<TItem, Reflection.Mask<TItem>?>(initialValue, new Reflection.Mask<TItem>(initialValue));
                 this.AttachRef = initialValue;
                 this.RagdollBipedRotation = initialValue;
                 this.HealthPercent = initialValue;
@@ -1133,7 +1133,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ExternalEmittance = new MaskItem<TItem, ExternalEmittance.Mask<TItem>?>(ExternalEmittance, new ExternalEmittance.Mask<TItem>(ExternalEmittance));
                 this.HeadTrackingWeight = HeadTrackingWeight;
                 this.Spline = new MaskItem<TItem, PlacedObjectSpline.Mask<TItem>?>(Spline, new PlacedObjectSpline.Mask<TItem>(Spline));
-                this.XNSE = XNSE;
+                this.XNSE = new MaskItem<TItem, Reflection.Mask<TItem>?>(XNSE, new Reflection.Mask<TItem>(XNSE));
                 this.AttachRef = AttachRef;
                 this.RagdollBipedRotation = RagdollBipedRotation;
                 this.HealthPercent = HealthPercent;
@@ -1229,7 +1229,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, ExternalEmittance.Mask<TItem>?>? ExternalEmittance { get; set; }
             public TItem HeadTrackingWeight;
             public MaskItem<TItem, PlacedObjectSpline.Mask<TItem>?>? Spline { get; set; }
-            public TItem XNSE;
+            public MaskItem<TItem, Reflection.Mask<TItem>?>? XNSE { get; set; }
             public TItem AttachRef;
             public TItem RagdollBipedRotation;
             public TItem HealthPercent;
@@ -1726,7 +1726,11 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.Spline.Overall)) return false;
                     if (this.Spline.Specific != null && !this.Spline.Specific.All(eval)) return false;
                 }
-                if (!eval(this.XNSE)) return false;
+                if (XNSE != null)
+                {
+                    if (!eval(this.XNSE.Overall)) return false;
+                    if (this.XNSE.Specific != null && !this.XNSE.Specific.All(eval)) return false;
+                }
                 if (!eval(this.AttachRef)) return false;
                 if (!eval(this.RagdollBipedRotation)) return false;
                 if (!eval(this.HealthPercent)) return false;
@@ -2052,7 +2056,11 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.Spline.Overall)) return true;
                     if (this.Spline.Specific != null && this.Spline.Specific.Any(eval)) return true;
                 }
-                if (eval(this.XNSE)) return true;
+                if (XNSE != null)
+                {
+                    if (eval(this.XNSE.Overall)) return true;
+                    if (this.XNSE.Specific != null && this.XNSE.Specific.Any(eval)) return true;
+                }
                 if (eval(this.AttachRef)) return true;
                 if (eval(this.RagdollBipedRotation)) return true;
                 if (eval(this.HealthPercent)) return true;
@@ -2322,7 +2330,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ExternalEmittance = this.ExternalEmittance == null ? null : new MaskItem<R, ExternalEmittance.Mask<R>?>(eval(this.ExternalEmittance.Overall), this.ExternalEmittance.Specific?.Translate(eval));
                 obj.HeadTrackingWeight = eval(this.HeadTrackingWeight);
                 obj.Spline = this.Spline == null ? null : new MaskItem<R, PlacedObjectSpline.Mask<R>?>(eval(this.Spline.Overall), this.Spline.Specific?.Translate(eval));
-                obj.XNSE = eval(this.XNSE);
+                obj.XNSE = this.XNSE == null ? null : new MaskItem<R, Reflection.Mask<R>?>(eval(this.XNSE.Overall), this.XNSE.Specific?.Translate(eval));
                 obj.AttachRef = eval(this.AttachRef);
                 obj.RagdollBipedRotation = eval(this.RagdollBipedRotation);
                 obj.HealthPercent = eval(this.HealthPercent);
@@ -2820,9 +2828,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Spline?.Print(sb);
                     }
-                    if (printMask?.XNSE ?? true)
+                    if (printMask?.XNSE?.Overall ?? true)
                     {
-                        sb.AppendItem(XNSE, "XNSE");
+                        XNSE?.Print(sb);
                     }
                     if (printMask?.AttachRef ?? true)
                     {
@@ -2976,7 +2984,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, ExternalEmittance.ErrorMask?>? ExternalEmittance;
             public Exception? HeadTrackingWeight;
             public MaskItem<Exception?, PlacedObjectSpline.ErrorMask?>? Spline;
-            public Exception? XNSE;
+            public MaskItem<Exception?, Reflection.ErrorMask?>? XNSE;
             public Exception? AttachRef;
             public Exception? RagdollBipedRotation;
             public Exception? HealthPercent;
@@ -3390,7 +3398,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.Spline = new MaskItem<Exception?, PlacedObjectSpline.ErrorMask?>(ex, null);
                         break;
                     case PlacedObject_FieldIndex.XNSE:
-                        this.XNSE = ex;
+                        this.XNSE = new MaskItem<Exception?, Reflection.ErrorMask?>(ex, null);
                         break;
                     case PlacedObject_FieldIndex.AttachRef:
                         this.AttachRef = ex;
@@ -3656,7 +3664,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.Spline = (MaskItem<Exception?, PlacedObjectSpline.ErrorMask?>?)obj;
                         break;
                     case PlacedObject_FieldIndex.XNSE:
-                        this.XNSE = (Exception?)obj;
+                        this.XNSE = (MaskItem<Exception?, Reflection.ErrorMask?>?)obj;
                         break;
                     case PlacedObject_FieldIndex.AttachRef:
                         this.AttachRef = (Exception?)obj;
@@ -4153,9 +4161,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(HeadTrackingWeight, "HeadTrackingWeight");
                 }
                 Spline?.Print(sb);
-                {
-                    sb.AppendItem(XNSE, "XNSE");
-                }
+                XNSE?.Print(sb);
                 {
                     sb.AppendItem(AttachRef, "AttachRef");
                 }
@@ -4287,7 +4293,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ExternalEmittance = this.ExternalEmittance.Combine(rhs.ExternalEmittance, (l, r) => l.Combine(r));
                 ret.HeadTrackingWeight = this.HeadTrackingWeight.Combine(rhs.HeadTrackingWeight);
                 ret.Spline = this.Spline.Combine(rhs.Spline, (l, r) => l.Combine(r));
-                ret.XNSE = this.XNSE.Combine(rhs.XNSE);
+                ret.XNSE = this.XNSE.Combine(rhs.XNSE, (l, r) => l.Combine(r));
                 ret.AttachRef = this.AttachRef.Combine(rhs.AttachRef);
                 ret.RagdollBipedRotation = this.RagdollBipedRotation.Combine(rhs.RagdollBipedRotation);
                 ret.HealthPercent = this.HealthPercent.Combine(rhs.HealthPercent);
@@ -4394,7 +4400,7 @@ namespace Mutagen.Bethesda.Starfield
             public ExternalEmittance.TranslationMask? ExternalEmittance;
             public bool HeadTrackingWeight;
             public PlacedObjectSpline.TranslationMask? Spline;
-            public bool XNSE;
+            public Reflection.TranslationMask? XNSE;
             public bool AttachRef;
             public bool RagdollBipedRotation;
             public bool HealthPercent;
@@ -4455,7 +4461,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.EncounterZone = defaultOn;
                 this.GeometryDirtinessScale = defaultOn;
                 this.HeadTrackingWeight = defaultOn;
-                this.XNSE = defaultOn;
                 this.AttachRef = defaultOn;
                 this.RagdollBipedRotation = defaultOn;
                 this.HealthPercent = defaultOn;
@@ -4544,7 +4549,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ExternalEmittance != null ? ExternalEmittance.OnOverall : DefaultOn, ExternalEmittance?.GetCrystal()));
                 ret.Add((HeadTrackingWeight, null));
                 ret.Add((Spline != null ? Spline.OnOverall : DefaultOn, Spline?.GetCrystal()));
-                ret.Add((XNSE, null));
+                ret.Add((XNSE != null ? XNSE.OnOverall : DefaultOn, XNSE?.GetCrystal()));
                 ret.Add((AttachRef, null));
                 ret.Add((RagdollBipedRotation, null));
                 ret.Add((HealthPercent, null));
@@ -4794,7 +4799,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExternalEmittance? ExternalEmittance { get; set; }
         new Single? HeadTrackingWeight { get; set; }
         new PlacedObjectSpline? Spline { get; set; }
-        new MemorySlice<Byte>? XNSE { get; set; }
+        new Reflection? XNSE { get; set; }
         new IFormLinkNullable<IPlacedGetter> AttachRef { get; set; }
         new P3Float? RagdollBipedRotation { get; set; }
         new Percent? HealthPercent { get; set; }
@@ -4913,7 +4918,7 @@ namespace Mutagen.Bethesda.Starfield
         IExternalEmittanceGetter? ExternalEmittance { get; }
         Single? HeadTrackingWeight { get; }
         IPlacedObjectSplineGetter? Spline { get; }
-        ReadOnlyMemorySlice<Byte>? XNSE { get; }
+        IReflectionGetter? XNSE { get; }
         IFormLinkNullableGetter<IPlacedGetter> AttachRef { get; }
         P3Float? RagdollBipedRotation { get; }
         Percent? HealthPercent { get; }
@@ -5311,6 +5316,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.XHTW,
                 RecordTypes.XBSD,
                 RecordTypes.XNSE,
+                RecordTypes.REFL,
                 RecordTypes.XATR,
                 RecordTypes.XRGB,
                 RecordTypes.XHLT,
@@ -5327,6 +5333,10 @@ namespace Mutagen.Bethesda.Starfield
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
         });
+        public static RecordTypeConverter XNSEConverter = new RecordTypeConverter(
+            new KeyValuePair<RecordType, RecordType>(
+                RecordTypes.REFL,
+                RecordTypes.XNSE));
         public static readonly Type BinaryWriteTranslation = typeof(PlacedObjectBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
@@ -5437,7 +5447,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ExternalEmittance = null;
             item.HeadTrackingWeight = default;
             item.Spline = null;
-            item.XNSE = default;
+            item.XNSE = null;
             item.AttachRef.Clear();
             item.RagdollBipedRotation = default;
             item.HealthPercent = default;
@@ -5503,6 +5513,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.EncounterZone.Relink(mapping);
             obj.Lock?.RemapLinks(mapping);
             obj.Properties?.RemapLinks(mapping);
+            obj.XNSE?.RemapLinks(mapping);
             obj.AttachRef.Relink(mapping);
             obj.TimeOfDay.Relink(mapping);
             obj.EnableParent?.RemapLinks(mapping);
@@ -5799,7 +5810,11 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Spline,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.XNSE = MemorySliceExt.SequenceEqual(item.XNSE, rhs.XNSE);
+            ret.XNSE = EqualsMaskHelper.EqualsHelper(
+                item.XNSE,
+                rhs.XNSE,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
             ret.AttachRef = item.AttachRef.Equals(rhs.AttachRef);
             ret.RagdollBipedRotation = item.RagdollBipedRotation.Equals(rhs.RagdollBipedRotation);
             ret.HealthPercent = item.HealthPercent.Equals(rhs.HealthPercent);
@@ -6312,10 +6327,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 SplineItem?.Print(sb, "Spline");
             }
-            if ((printMask?.XNSE ?? true)
+            if ((printMask?.XNSE?.Overall ?? true)
                 && item.XNSE is {} XNSEItem)
             {
-                sb.AppendLine($"XNSE => {SpanExt.ToHexString(XNSEItem)}");
+                XNSEItem?.Print(sb, "XNSE");
             }
             if (printMask?.AttachRef ?? true)
             {
@@ -6826,7 +6841,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XNSE) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.XNSE, rhs.XNSE)) return false;
+                if (EqualsMaskHelper.RefEquality(lhs.XNSE, rhs.XNSE, out var lhsXNSE, out var rhsXNSE, out var isXNSEEqual))
+                {
+                    if (!((ReflectionCommon)((IReflectionGetter)lhsXNSE).CommonInstance()!).Equals(lhsXNSE, rhsXNSE, equalsMask?.GetSubCrystal((int)PlacedObject_FieldIndex.XNSE))) return false;
+                }
+                else if (!isXNSEEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.AttachRef) ?? true))
             {
@@ -7167,9 +7186,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Splineitem);
             }
-            if (item.XNSE is {} XNSEItem)
+            if (item.XNSE is {} XNSEitem)
             {
-                hash.AddBytes(XNSEItem);
+                hash.Add(XNSEitem);
             }
             hash.Add(item.AttachRef);
             if (item.RagdollBipedRotation is {} RagdollBipedRotationitem)
@@ -7415,6 +7434,13 @@ namespace Mutagen.Bethesda.Starfield
                 foreach (var item in PropertiesItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
+                }
+            }
+            if (obj.XNSE is {} XNSEItems)
+            {
+                foreach (var item in XNSEItems.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
                 }
             }
             if (FormLinkInformation.TryFactory(obj.AttachRef, out var AttachRefInfo))
@@ -8633,13 +8659,28 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XNSE) ?? true))
             {
-                if(rhs.XNSE is {} XNSErhs)
+                errorMask?.PushIndex((int)PlacedObject_FieldIndex.XNSE);
+                try
                 {
-                    item.XNSE = XNSErhs.ToArray();
+                    if(rhs.XNSE is {} rhsXNSE)
+                    {
+                        item.XNSE = rhsXNSE.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)PlacedObject_FieldIndex.XNSE));
+                    }
+                    else
+                    {
+                        item.XNSE = default;
+                    }
                 }
-                else
+                catch (Exception ex)
+                when (errorMask != null)
                 {
-                    item.XNSE = default;
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.AttachRef) ?? true))
@@ -9408,10 +9449,13 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams);
             }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.XNSE,
-                header: translationParams.ConvertToCustom(RecordTypes.XNSE));
+            if (item.XNSE is {} XNSEItem)
+            {
+                ((ReflectionBinaryWriteTranslation)((IBinaryItem)XNSEItem).BinaryWriteTranslator).Write(
+                    item: XNSEItem,
+                    writer: writer,
+                    translationParams: translationParams.With(PlacedObject_Registration.XNSEConverter, RecordTypes.XXXX));
+            }
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.AttachRef,
@@ -10166,10 +10210,12 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)PlacedObject_FieldIndex.Spline;
                 }
                 case RecordTypeInts.XNSE:
+                case RecordTypeInts.REFL:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XNSE");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XNSE = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.XNSE = Mutagen.Bethesda.Starfield.Reflection.CreateFromBinary(
+                        frame: frame,
+                        translationParams: translationParams.With(PlacedObject_Registration.XNSEConverter, lastParsed.LengthOverride).DoNotShortCircuit());
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XNSE;
                 }
@@ -10577,8 +10623,9 @@ namespace Mutagen.Bethesda.Starfield
         public IPlacedObjectSplineGetter? Spline => _SplineLocation.HasValue ? PlacedObjectSplineBinaryOverlay.PlacedObjectSplineFactory(_recordData.Slice(_SplineLocation!.Value.Min), _package) : default;
         #endregion
         #region XNSE
-        private int? _XNSELocation;
-        public ReadOnlyMemorySlice<Byte>? XNSE => _XNSELocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XNSELocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        private int? _XNSELengthOverride;
+        private RangeInt32? _XNSELocation;
+        public IReflectionGetter? XNSE => _XNSELocation.HasValue ? ReflectionBinaryOverlay.ReflectionFactory(_recordData.Slice(_XNSELocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_XNSELengthOverride).With(PlacedObject_Registration.XNSEConverter)) : default;
         #endregion
         #region AttachRef
         private int? _AttachRefLocation;
@@ -11162,8 +11209,14 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)PlacedObject_FieldIndex.Spline;
                 }
                 case RecordTypeInts.XNSE:
+                case RecordTypeInts.REFL:
                 {
-                    _XNSELocation = (stream.Position - offset);
+                    _XNSELocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    _XNSELengthOverride = lastParsed.LengthOverride;
+                    if (lastParsed.LengthOverride.HasValue)
+                    {
+                        stream.Position += lastParsed.LengthOverride.Value;
+                    }
                     return (int)PlacedObject_FieldIndex.XNSE;
                 }
                 case RecordTypeInts.XATR:
