@@ -53,7 +53,18 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region BoneId
-        public Int32 BoneId { get; set; } = default(Int32);
+        public Byte BoneId { get; set; } = default(Byte);
+        #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IRagdollDataGetter.Unknown => this.Unknown;
         #endregion
         #region Position
         public P3Float Position { get; set; } = default(P3Float);
@@ -101,16 +112,19 @@ namespace Mutagen.Bethesda.Fallout3
             public Mask(TItem initialValue)
             {
                 this.BoneId = initialValue;
+                this.Unknown = initialValue;
                 this.Position = initialValue;
                 this.Rotation = initialValue;
             }
 
             public Mask(
                 TItem BoneId,
+                TItem Unknown,
                 TItem Position,
                 TItem Rotation)
             {
                 this.BoneId = BoneId;
+                this.Unknown = Unknown;
                 this.Position = Position;
                 this.Rotation = Rotation;
             }
@@ -125,6 +139,7 @@ namespace Mutagen.Bethesda.Fallout3
 
             #region Members
             public TItem BoneId;
+            public TItem Unknown;
             public TItem Position;
             public TItem Rotation;
             #endregion
@@ -140,6 +155,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.BoneId, rhs.BoneId)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Position, rhs.Position)) return false;
                 if (!object.Equals(this.Rotation, rhs.Rotation)) return false;
                 return true;
@@ -148,6 +164,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 var hash = new HashCode();
                 hash.Add(this.BoneId);
+                hash.Add(this.Unknown);
                 hash.Add(this.Position);
                 hash.Add(this.Rotation);
                 return hash.ToHashCode();
@@ -159,6 +176,7 @@ namespace Mutagen.Bethesda.Fallout3
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.BoneId)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.Position)) return false;
                 if (!eval(this.Rotation)) return false;
                 return true;
@@ -169,6 +187,7 @@ namespace Mutagen.Bethesda.Fallout3
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.BoneId)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.Position)) return true;
                 if (eval(this.Rotation)) return true;
                 return false;
@@ -186,6 +205,7 @@ namespace Mutagen.Bethesda.Fallout3
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.BoneId = eval(this.BoneId);
+                obj.Unknown = eval(this.Unknown);
                 obj.Position = eval(this.Position);
                 obj.Rotation = eval(this.Rotation);
             }
@@ -209,6 +229,10 @@ namespace Mutagen.Bethesda.Fallout3
                     if (printMask?.BoneId ?? true)
                     {
                         sb.AppendItem(BoneId, "BoneId");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.Position ?? true)
                     {
@@ -243,6 +267,7 @@ namespace Mutagen.Bethesda.Fallout3
                 }
             }
             public Exception? BoneId;
+            public Exception? Unknown;
             public Exception? Position;
             public Exception? Rotation;
             #endregion
@@ -255,6 +280,8 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     case RagdollData_FieldIndex.BoneId:
                         return BoneId;
+                    case RagdollData_FieldIndex.Unknown:
+                        return Unknown;
                     case RagdollData_FieldIndex.Position:
                         return Position;
                     case RagdollData_FieldIndex.Rotation:
@@ -271,6 +298,9 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     case RagdollData_FieldIndex.BoneId:
                         this.BoneId = ex;
+                        break;
+                    case RagdollData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case RagdollData_FieldIndex.Position:
                         this.Position = ex;
@@ -291,6 +321,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case RagdollData_FieldIndex.BoneId:
                         this.BoneId = (Exception?)obj;
                         break;
+                    case RagdollData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case RagdollData_FieldIndex.Position:
                         this.Position = (Exception?)obj;
                         break;
@@ -306,6 +339,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (Overall != null) return true;
                 if (BoneId != null) return true;
+                if (Unknown != null) return true;
                 if (Position != null) return true;
                 if (Rotation != null) return true;
                 return false;
@@ -337,6 +371,9 @@ namespace Mutagen.Bethesda.Fallout3
                     sb.AppendItem(BoneId, "BoneId");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(Position, "Position");
                 }
                 {
@@ -351,6 +388,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.BoneId = this.BoneId.Combine(rhs.BoneId);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Position = this.Position.Combine(rhs.Position);
                 ret.Rotation = this.Rotation.Combine(rhs.Rotation);
                 return ret;
@@ -377,6 +415,7 @@ namespace Mutagen.Bethesda.Fallout3
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool BoneId;
+            public bool Unknown;
             public bool Position;
             public bool Rotation;
             #endregion
@@ -389,6 +428,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.BoneId = defaultOn;
+                this.Unknown = defaultOn;
                 this.Position = defaultOn;
                 this.Rotation = defaultOn;
             }
@@ -407,6 +447,7 @@ namespace Mutagen.Bethesda.Fallout3
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((BoneId, null));
+                ret.Add((Unknown, null));
                 ret.Add((Position, null));
                 ret.Add((Rotation, null));
             }
@@ -482,7 +523,8 @@ namespace Mutagen.Bethesda.Fallout3
         IPositionRotation,
         IRagdollDataGetter
     {
-        new Int32 BoneId { get; set; }
+        new Byte BoneId { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new P3Float Position { get; set; }
         new P3Float Rotation { get; set; }
     }
@@ -500,7 +542,8 @@ namespace Mutagen.Bethesda.Fallout3
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => RagdollData_Registration.Instance;
-        Int32 BoneId { get; }
+        Byte BoneId { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         P3Float Position { get; }
         P3Float Rotation { get; }
 
@@ -673,8 +716,9 @@ namespace Mutagen.Bethesda.Fallout3
     internal enum RagdollData_FieldIndex
     {
         BoneId = 0,
-        Position = 1,
-        Rotation = 2,
+        Unknown = 1,
+        Position = 2,
+        Rotation = 3,
     }
     #endregion
 
@@ -685,9 +729,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 3;
+        public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 3;
+        public const ushort FieldCount = 4;
 
         public static readonly Type MaskType = typeof(RagdollData.Mask<>);
 
@@ -753,7 +797,8 @@ namespace Mutagen.Bethesda.Fallout3
         public void Clear(IRagdollData item)
         {
             ClearPartial();
-            item.BoneId = default(Int32);
+            item.BoneId = default(Byte);
+            item.Unknown = new byte[3];
             item.Position = default(P3Float);
             item.Rotation = default(P3Float);
         }
@@ -806,6 +851,7 @@ namespace Mutagen.Bethesda.Fallout3
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.BoneId = item.BoneId == rhs.BoneId;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.Position = item.Position.Equals(rhs.Position);
             ret.Rotation = item.Rotation.Equals(rhs.Rotation);
         }
@@ -856,6 +902,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.BoneId, "BoneId");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
             if (printMask?.Position ?? true)
             {
                 sb.AppendItem(item.Position, "Position");
@@ -877,6 +927,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.BoneId != rhs.BoneId) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)RagdollData_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)RagdollData_FieldIndex.Position) ?? true))
             {
                 if (!lhs.Position.Equals(rhs.Position)) return false;
@@ -892,6 +946,7 @@ namespace Mutagen.Bethesda.Fallout3
         {
             var hash = new HashCode();
             hash.Add(item.BoneId);
+            hash.AddBytes(item.Unknown);
             hash.Add(item.Position);
             hash.Add(item.Rotation);
             return hash.ToHashCode();
@@ -929,6 +984,10 @@ namespace Mutagen.Bethesda.Fallout3
             if ((copyMask?.GetShouldTranslate((int)RagdollData_FieldIndex.BoneId) ?? true))
             {
                 item.BoneId = rhs.BoneId;
+            }
+            if ((copyMask?.GetShouldTranslate((int)RagdollData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)RagdollData_FieldIndex.Position) ?? true))
             {
@@ -1061,6 +1120,9 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenWriter writer)
         {
             writer.Write(item.BoneId);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Position);
@@ -1101,7 +1163,10 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BoneId");
-            item.BoneId = frame.ReadInt32();
+            item.BoneId = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Position");
             item.Position = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1174,7 +1239,8 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
 
-        public Int32 BoneId => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
+        public Byte BoneId => _structData.Span[0x0];
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x1, 0x3).ToArray();
         public P3Float Position => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x4, 0xC));
         public P3Float Rotation => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x10, 0xC));
         partial void CustomFactoryEnd(
