@@ -71,6 +71,26 @@ public partial class MajorRecord : IFormLinkContainer
     String? IMajorRecordGetter.EditorID => EditorID;
     #endregion
 
+    #region FormKey
+    private FormKey _formKey = FormKey.Null;
+    public FormKey FormKey
+    {
+        get => _formKey;
+        protected set
+        {
+            // Every record is given its FormKey here, so the allocator can know which IDs may be taken
+            AssignedFormKeys.Note(_formKey, value);
+            _formKey = value;
+        }
+    }
+    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    FormKey IMajorRecordInternal.FormKey
+    {
+        get => this.FormKey;
+        set => this.FormKey = value;
+    }
+    #endregion
+
     /// <summary>
     /// A convenience property to print "EditorID - FormKey"
     /// </summary>

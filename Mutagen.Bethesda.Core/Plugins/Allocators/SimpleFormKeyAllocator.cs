@@ -9,17 +9,13 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// This class is thread safe. 
 /// </summary> 
 /// <remarks>
-/// It never hands out an object ID that one of the mod's own records already uses, with one exception.
-/// What it sees: every record in the mod at its first allocation (nested records included), every ID it hands out, and
-/// every own record added to a top-level group later (Add, AddReturn, Set).
-/// What it does not see: an own record given an explicit ID and added inside another record after allocation started
-/// (a placed object put in a cell's list, a response in a topic). If that ID is one the allocator reaches later, it is
-/// handed out again. Official's allocator has the same gap; watching nested lists would mean walking the mod at every
-/// allocation (about a thousand times slower) or changing their types.
-/// Writing the mod refuses the duplicate with "Two records with the same FormKey were encountered", naming the FormKey
-/// and both records, as long as the write's uniqueness check is on, which is the default. With it turned off
-/// (NoFormIDUniquenessCheck, or FormIDUniqueness = NoCheck), both records are written under one FormKey, without a word.
-/// To avoid it, add such records before the first allocation, or give them IDs from this allocator.
+/// It never hands out an object ID that a record in the mod holds, nested ones included, whatever way the record came in.
+/// The first allocation walks the mod and starts above its highest own ID. After that an ID is handed out at once when no
+/// record in this process was ever given it (AssignedFormKeys); if one was, the mod is asked first (HeldFormKeyLookup).
+/// Not covered: a record that isn't in the mod yet when its ID is handed out, and goes in later. Writing the mod refuses
+/// the duplicate with "Two records with the same FormKey were encountered", naming the FormKey and both records, as long
+/// as the write's uniqueness check is on, which is the default. With it turned off (NoFormIDUniquenessCheck, or
+/// FormIDUniqueness = NoCheck), both records are written under one FormKey, without a word.
 /// </remarks>
 public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
 {
@@ -138,8 +134,11 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
                         $"no new FormKey fits its range (up to 0x{limit:X}). Write it as a larger master to add more records.");
                 }
             }
-            // A record nested in another one can have been given this ID after the walk; nothing tells the mod about it
-            if (HeldFormKeyLookup.IsHeld(Mod, new FormKey(Mod.ModKey, (uint)id), trustCaches: true))
+            // A record nested in another one can have been given this ID after the walk; nothing tells the mod about it. An
+            // ID no record was ever given is free; otherwise the mod is asked
+            var candidate = new FormKey(Mod.ModKey, (uint)id);
+            if (AssignedFormKeys.Contains(candidate)
+                && HeldFormKeyLookup.IsHeld(Mod, candidate, trustCaches: !AssignedFormKeys.AnyChanged))
             {
                 id = NextFree(id, limit);
             }
