@@ -35,21 +35,36 @@ partial class TraversalReferenceBinaryCreateTranslation
         Unknown1 = true
     };
     
+    public static void NoteFluffBytes(MutagenFrame frame, string name, uint fluffBytes)
+    {
+        if (fluffBytes == 0)
+        {
+            ValuePositionRecorder.Filled(name);
+            return;
+        }
+        var end = ValuePositionRecorder.Pos(frame);
+        ValuePositionRecorder.At(name, end - fluffBytes, checked((int)fluffBytes), converted: true);
+    }
+
     public static partial void FillBinaryTraversalCustom(
         MutagenFrame frame,
         ITraversalReference item)
     {
         var flags = frame.ReadInt32();
+        var at = ValuePositionRecorder.Here(frame);
         if (flags != HasNoTraversal)
         {
             item.Traversal.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
+            ValuePositionRecorder.Value(frame, nameof(item.Traversal), at);
         }
         else
         {
             item.Traversal.SetToNull();
         }
 
+        at = ValuePositionRecorder.Here(frame);
         item.Unknown = frame.ReadBytes(8);
+        ValuePositionRecorder.Value(frame, nameof(item.Unknown), at);
     }
  
     public static ExtendedList<TraversalReference> Parse( 
@@ -63,18 +78,22 @@ partial class TraversalReferenceBinaryCreateTranslation
             var remaining = checked((uint)reader.Remaining);
             try
             {
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
                 if (!TraversalReference.TryCreateFromBinary(reader, out var subItem)
                     || Zeroed.Equals(subItem, _equalsMask))
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
                     fluffBytes = remaining;
                     reader.SkipRemainingBytes();
                     break;
                 } 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             
                 ret.Add(subItem); 
             }
             catch (ArgumentOutOfRangeException)
             {
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
                 // Expected to occur within Starfield.esm, due to fluff bytes of unknown length
                 fluffBytes = remaining;
                 reader.SkipRemainingBytes();
