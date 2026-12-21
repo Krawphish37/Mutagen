@@ -18,10 +18,10 @@ partial class RoadBinaryCreateTranslation
         if (!frame.Reader.TryReadSubrecordHeader(PGRP, out var subMeta)) return;
         var pointBytes = frame.Reader.ReadSpan(subMeta.ContentLength);
 
-        subMeta = frame.ReadSubrecordHeader();
-        switch (subMeta.RecordType.TypeInt)
+        // PGRR is absent when no point has a connection. PGRP can then be the last subrecord of the file
+        switch (frame.Reader.TryReadSubrecordHeader(PGRR, out subMeta))
         {
-            case RecordTypeInts.PGRR:
+            case true:
                 var connBytes = frame.Reader.ReadSpan(subMeta.ContentLength);
                 var connFloats = connBytes.AsFloatSpan();
                 int numPts = pointBytes.Length / POINT_LEN;
@@ -49,7 +49,6 @@ partial class RoadBinaryCreateTranslation
                 }
                 break;
             default:
-                frame.Reader.Position -= subMeta.HeaderLength;
                 item.Points = new ExtendedList<RoadPoint>();
                 while (pointBytes.Length > 0)
                 {
@@ -78,6 +77,8 @@ partial class RoadBinaryWriteTranslation
 {
     public static partial void WriteBinaryPointsCustom(MutagenWriter writer, IRoadGetter item)
     {
+        // No points at all is a road without PGRP; an empty list is an empty PGRP
+        if (item.Points == null) return;
         bool anyConnections = false;
         using (HeaderExport.Subrecord(writer, RoadBinaryCreateTranslation.PGRP))
         {
@@ -122,11 +123,9 @@ partial class RoadBinaryOverlay
         if (subMeta.RecordType != RecordTypes.PGRP) return;
         stream.Position += subMeta.HeaderLength;
         var pointBytes = stream.ReadMemory(subMeta.ContentLength);
-        subMeta = stream.GetSubrecordHeader();
-        switch (subMeta.RecordTypeInt)
+        switch (stream.TryReadSubrecordHeader(RoadBinaryCreateTranslation.PGRR, out subMeta))
         {
-            case RecordTypeInts.PGRR:
-                stream.Position += subMeta.HeaderLength;
+            case true:
                 var connBytes = stream.ReadMemory(subMeta.ContentLength);
                 this.Points = BinaryOverlayList.FactoryByLazyParse<IRoadPointGetter>(
                     pointBytes,
