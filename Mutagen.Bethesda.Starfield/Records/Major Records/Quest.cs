@@ -265,10 +265,10 @@ partial class QuestBinaryWriteTranslation
         }
         using (HeaderExport.Subrecord(writer, RecordTypes.ANAM))
         {
-            uint next = NextFromAliases(aliases);
-            // The next alias ID is a counter that can sit above the existing aliases (IDs of deleted aliases are not
-            // reused): the stored counter is written, or the highest alias ID + 1 when the counter is lower
-            writer.Write(nextAliasId is { } stored ? Math.Max(next, stored) : next);
+            // The field is written as it stands; only a quest without one gets the highest alias ID + 1. The files hold
+            // counters no higher than an alias ID (TGAH_UpdateHandlerQuest 00083D:Aurie_TheGangsAllHere.esm: 0 with
+            // alias 0), so a writer that raised it would change data
+            writer.Write(nextAliasId ?? NextFromAliases(aliases));
         }
 
         foreach (var alias in aliases)
