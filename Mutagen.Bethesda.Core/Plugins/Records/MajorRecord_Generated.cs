@@ -1989,7 +1989,7 @@ namespace Mutagen.Bethesda.Plugins.Records
                             edid: EditorID,
                             message: "Unexpected subrecord");
                     }
-                    KeepUnknownSubrecord(stream);
+                    KeepUnknownSubrecord(stream, lastParsed.LengthOverride);
                     return default(int?);
             }
         }

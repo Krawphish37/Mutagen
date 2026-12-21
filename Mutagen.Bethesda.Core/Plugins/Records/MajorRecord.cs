@@ -187,14 +187,16 @@ internal abstract partial class MajorRecordBinaryOverlay : IMajorRecordGetter
     public string? UnknownSubrecordsSource { get; private set; }
 
     /// <summary>
-    /// Keeps a subrecord no field claimed, with its header. The stream stays where it is.
+    /// Keeps a subrecord no field claimed, with its header. The stream stays where it is. After an XXXX the real length
+    /// is the one the XXXX gave (lengthOverride), as in the full read.
     /// </summary>
-    protected void KeepUnknownSubrecord(OverlayStream stream)
+    protected void KeepUnknownSubrecord(OverlayStream stream, int? lengthOverride = null)
     {
         var header = stream.GetSubrecordHeader();
+        var total = lengthOverride is { } length ? header.HeaderLength + length : header.TotalLength;
         // As the full read: a length past the record's end is no whole subrecord, and nothing is kept
-        if (header.TotalLength > stream.Remaining) return;
-        _unknownSubrecords = MajorRecordUnknownSubrecords.Append(_unknownSubrecords, stream.RemainingMemory.Slice(0, header.TotalLength));
+        if (total > stream.Remaining) return;
+        _unknownSubrecords = MajorRecordUnknownSubrecords.Append(_unknownSubrecords, stream.RemainingMemory.Slice(0, total));
         UnknownSubrecordsSource = MajorRecordUnknownSubrecords.SourceKey(_package.MetaData.MasterReferences.Raw);
     }
 

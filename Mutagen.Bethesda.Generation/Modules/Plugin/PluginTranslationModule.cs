@@ -2143,7 +2143,7 @@ public class PluginTranslationModule : BinaryTranslationModule
                                         c.Add("message: \"Unexpected subrecord\"");
                                     }
                                 }
-                                sb.AppendLine("KeepUnknownSubrecord(stream);");
+                                sb.AppendLine("KeepUnknownSubrecord(stream, lastParsed.LengthOverride);");
                             }
                             if (obj.GetObjectType() == ObjectType.Subrecord)
                             {
