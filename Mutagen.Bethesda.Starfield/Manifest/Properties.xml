@@ -64,7 +64,7 @@
   <Object name="APlacedTrap" baseClass="StarfieldMajorRecord" objType="Record" abstract="true" recordTypes="VMAD,BFCB,NAME,XEMI,XRGD,XRFG,XPCS,XIS2,XRNK,XLKR,XLKT,XOWN,XEZN,XLYR,XHTW,XLRT,XESP,XATP,XSCL,DATA">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
-    <Step name="TrapForm" subrecords="NAME" />
+    <Step name="TrapForm" fills="Projectile,Hazard" subrecords="NAME" />
     <Property name="Emittance" type="IFormLinkNullable&lt;IEmittanceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XEMI" />
     <Property name="RagdollData" type="ExtendedList&lt;RagdollData&gt;" field="List" nullable="true" binary="Normal" subrecords="XRGD" />
     <Property name="ReferenceGroup" type="IFormLinkNullable&lt;IReferenceGroupGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XRFG" />
