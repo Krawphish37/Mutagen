@@ -23,6 +23,7 @@
       <ByteArray name="CNAM" recordType="CNAM" unknown="true" />
       <ByteArray name="DNAM" recordType="DNAM" unknown="true" />
       <ByteArray name="ENAM" recordType="ENAM" unknown="true" />
+      <RefList name="Conditions" refName="Condition" />
       <String name="Description" recordType="NNAM" />
     </Fields>
   </Object>

@@ -1899,7 +1899,7 @@
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" subrecords="CIS2" />
   </Object>
-  <Object name="EchoMarker" objType="Subrecord" recordTypes="ECTE,ECSH,ANAM,BNAM,CNAM,DNAM,ENAM,NNAM">
+  <Object name="EchoMarker" objType="Subrecord" recordTypes="ECTE,ECSH,ANAM,BNAM,CNAM,DNAM,ENAM,CTDA,NNAM">
     <Property name="ECTE" type="Guid" field="Guid" nullable="true" binary="Normal" subrecords="ECTE" />
     <Property name="Sound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="ECSH" />
     <Property name="ANAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="ANAM" />
@@ -1907,6 +1907,7 @@
     <Property name="CNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="CNAM" />
     <Property name="DNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DNAM" />
     <Property name="ENAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="ENAM" />
+    <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="Description" type="String" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
   </Object>
   <Object name="EdgeLink" objType="Subrecord">
