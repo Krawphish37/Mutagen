@@ -33,6 +33,32 @@ partial class Worldspace
     }
 }
 
+partial class Worldspace
+{
+    // NAM0 and NAM9 as stored (units), kept by the full read so that a record whose bounds are not changed is written
+    // back exactly: dividing by 100 is not exact for every float, and two stored values can give the same cells
+    internal P2Float? StoredBoundsMin;
+    internal P2Float? StoredBoundsMax;
+}
+
+internal static class WorldspaceStoredBounds
+{
+    // The units to write for a bounds value in cells: the stored units when they still give that value, else the value
+    // times 100 (a value changed or made in code)
+    internal static P2Float Units(P2Float cells, P2Float? stored)
+    {
+        if (stored is { } s
+            && BitConverter.SingleToInt32Bits(s.X / WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell) == BitConverter.SingleToInt32Bits(cells.X)
+            && BitConverter.SingleToInt32Bits(s.Y / WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell) == BitConverter.SingleToInt32Bits(cells.Y))
+        {
+            return s;
+        }
+        return new P2Float(
+            cells.X * WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell,
+            cells.Y * WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell);
+    }
+}
+
 partial class WorldspaceBinaryCreateTranslation
 {
     // NAM0/NAM9 are stored in units and read in cells; a Starfield cell is 100 units (4096 is Skyrim's and Fallout 4's)
@@ -41,18 +67,22 @@ partial class WorldspaceBinaryCreateTranslation
     public static partial void FillBinaryObjectBoundsMinCustom(MutagenFrame frame, IWorldspaceInternal item)
     {
         var at = ValuePositionRecorder.Here(frame);
+        var units = new P2Float(frame.ReadFloat(), frame.ReadFloat());
+        if (item is Worldspace w) w.StoredBoundsMin = units;
         item.ObjectBoundsMin = new P2Float(
-            frame.ReadFloat() / WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell,
-            frame.ReadFloat() / WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell);
+            units.X / WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell,
+            units.Y / WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell);
         ValuePositionRecorder.Value(frame, nameof(item.ObjectBoundsMin), at, converted: true);
     }
 
     public static partial void FillBinaryObjectBoundsMaxCustom(MutagenFrame frame, IWorldspaceInternal item)
     {
         var at = ValuePositionRecorder.Here(frame);
+        var units = new P2Float(frame.ReadFloat(), frame.ReadFloat());
+        if (item is Worldspace w) w.StoredBoundsMax = units;
         item.ObjectBoundsMax = new P2Float(
-            frame.ReadFloat() / WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell,
-            frame.ReadFloat() / WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell);
+            units.X / WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell,
+            units.Y / WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell);
         ValuePositionRecorder.Value(frame, nameof(item.ObjectBoundsMax), at, converted: true);
     }
 
@@ -125,16 +155,26 @@ partial class WorldspaceBinaryWriteTranslation
 {
     public static partial void WriteBinaryObjectBoundsMinCustom(MutagenWriter writer, IWorldspaceGetter item)
     {
-        var min = item.ObjectBoundsMin;
-        writer.Write(min.X * WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell);
-        writer.Write(min.Y * WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell);
+        var units = WorldspaceStoredBounds.Units(item.ObjectBoundsMin, item switch
+        {
+            Worldspace w => w.StoredBoundsMin,
+            WorldspaceBinaryOverlay o => o.StoredBoundsMin,
+            _ => null,
+        });
+        writer.Write(units.X);
+        writer.Write(units.Y);
     }
 
     public static partial void WriteBinaryObjectBoundsMaxCustom(MutagenWriter writer, IWorldspaceGetter item)
     {
-        var max = item.ObjectBoundsMax;
-        writer.Write(max.X * WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell);
-        writer.Write(max.Y * WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell);
+        var units = WorldspaceStoredBounds.Units(item.ObjectBoundsMax, item switch
+        {
+            Worldspace w => w.StoredBoundsMax,
+            WorldspaceBinaryOverlay o => o.StoredBoundsMax,
+            _ => null,
+        });
+        writer.Write(units.X);
+        writer.Write(units.Y);
     }
 
     public static partial void CustomBinaryEndExport(MutagenWriter writer, IWorldspaceGetter obj)
@@ -174,6 +214,15 @@ partial class WorldspaceBinaryWriteTranslation
 
 partial class WorldspaceBinaryOverlay
 {
+    // NAM0 and NAM9 as stored (units), written back as they are
+    internal P2Float? StoredBoundsMin => _NAM0Location.HasValue
+        ? new P2Float(_recordData.Slice(_NAM0Location.Value.Min).Float(), _recordData.Slice(_NAM0Location.Value.Min + 4).Float())
+        : null;
+
+    internal P2Float? StoredBoundsMax => _NAM9Location.HasValue
+        ? new P2Float(_recordData.Slice(_NAM9Location.Value.Min).Float(), _recordData.Slice(_NAM9Location.Value.Min + 4).Float())
+        : null;
+
     public partial P2Float GetObjectBoundsMinCustom() => _NAM0Location.HasValue
         ? new P2Float(
             _recordData.Slice(_NAM0Location.Value.Min).Float() / WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell,
