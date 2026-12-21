@@ -1,4 +1,5 @@
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
@@ -181,7 +182,16 @@ partial class RaceBinaryOverlay
         var ret = new FaceFxPhonemes();
         if (_faceFxPhonemesLoc == null) return ret;
         var frame = new MutagenFrame(new MutagenMemoryReadStream(_recordData.Slice(_faceFxPhonemesLoc.Value), _package.MetaData));
-        FaceFxPhonemesBinaryCreateTranslation.ParseFaceFxPhonemes(frame, ret);
+        try
+        {
+            FaceFxPhonemesBinaryCreateTranslation.ParseFaceFxPhonemes(frame, ret);
+        }
+        catch (Exception ex)
+            when (MalformedDataException.RecordEnded(ex, frame.Position, frame.Reader.Length, RecordTypes.PHTN, _package.MetaData.Constants) is { } ended)
+        {
+            // Read when asked for, outside the record's own read: a record that ends inside the phonemes is refused here
+            throw ended;
+        }
         return ret;
     }
 

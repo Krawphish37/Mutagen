@@ -1,4 +1,5 @@
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
@@ -219,6 +220,12 @@ partial class PackageBinaryCreateTranslation
             switch (subRecord.RecordTypeInt)
             {
                 case RecordTypeInts.ANAM:
+                    if (itemIndex + 1 >= packages.Count)
+                    {
+                        // The values hold more inputs than the indexes (UNAM) that follow them name
+                        throw new MalformedDataException(
+                            $"Package data: input {itemIndex + 2} has no index (UNAM): {packages.Count} index(es) for more inputs. The record was cut short or written wrong");
+                    }
                     lastPackage = packages[++itemIndex];
                     stream.Position += subRecord.TotalLength;
                     break;

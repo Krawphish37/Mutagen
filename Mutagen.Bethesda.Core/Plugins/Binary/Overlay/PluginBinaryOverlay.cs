@@ -264,7 +264,9 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
             catch (Exception e)
                 when (lastParsedType != null)
             {
-                SubrecordException.EnrichAndThrow(e, lastParsedType.Value);
+                SubrecordException.EnrichAndThrow(
+                    MalformedDataException.RecordEnded(e, stream.Position, finalPos, lastParsedType.Value, stream.MetaData.Constants) ?? e,
+                    lastParsedType.Value);
                 throw;
             }
         }

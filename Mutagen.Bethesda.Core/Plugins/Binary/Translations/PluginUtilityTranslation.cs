@@ -178,7 +178,7 @@ internal static class PluginUtilityTranslation
                         majorRecordType: record.Registration.ClassType,
                         modKey: frame.Reader.MetaData.ModKey,
                         edid: record.EditorID,
-                        innerException: ex);
+                        innerException: MalformedDataException.RecordEnded(ex, targetFrame.Reader.Position, targetFrame.FinalLocation, subMeta.RecordType, targetFrame.MetaData.Constants) ?? ex);
                 }
 
                 if (!parsed.KeepParsing) break;

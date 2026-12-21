@@ -165,8 +165,9 @@ partial class WeatherBinaryCreateTranslation
     {
         AmbientColors Parse(string name)
         {
-            var subMeta = frame.GetSubrecordHeader();
-            if (subMeta.RecordType != RecordTypes.DALC)
+            // A weather may hold fewer than 8, and nothing may follow them (as Fallout 4's old weathers): asked of the
+            // reader, so the look for the next one stops where the record ends
+            if (!frame.Reader.TryGetSubrecordHeader(RecordTypes.DALC, out var subMeta))
             {
                 return new AmbientColors();
             }

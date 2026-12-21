@@ -1,4 +1,5 @@
 using Mutagen.Bethesda.Binary;
+using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -459,8 +460,17 @@ partial class WeatherBinaryOverlay
     public partial IWeatherAmbientColorSetGetter? GetDirectionalAmbientLightingColorsCustom()
     {
         if (!_directionalLoc.HasValue) return null;
-        return WeatherBinaryCreateTranslation.GetBinaryDirectionalAmbientLightingColors(
-            new MutagenFrame(new MutagenMemoryReadStream(_recordData.Slice(_directionalLoc.Value), _package.MetaData)));
+        var frame = new MutagenFrame(new MutagenMemoryReadStream(_recordData.Slice(_directionalLoc.Value), _package.MetaData));
+        try
+        {
+            return WeatherBinaryCreateTranslation.GetBinaryDirectionalAmbientLightingColors(frame);
+        }
+        catch (Exception ex)
+            when (MalformedDataException.RecordEnded(ex, frame.Position, frame.Reader.Length, RecordTypes.DALC, _package.MetaData.Constants) is { } ended)
+        {
+            // Read when asked for, outside the record's own read: a weather that ends inside its 4 DALC is refused here
+            throw ended;
+        }
     }
 
     private ParseResult CustomRecordFallback(
