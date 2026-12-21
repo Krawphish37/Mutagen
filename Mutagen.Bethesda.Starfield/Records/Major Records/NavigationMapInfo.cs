@@ -23,18 +23,39 @@ partial class NavigationMapInfoBinaryCreateTranslation
 
     internal static void ReadTail(MutagenFrame frame, out NavigationMapInfoUnknown3? unknown3, out NavigationMapInfoUnknown4 unknown4, out byte unknown5)
     {
-        unknown3 = frame.ReadUInt8() != 0 ? NavigationMapInfoUnknown3.CreateFromBinary(frame) : null;
+        // Value positions: Unknown3 and Unknown4 are noted as objects, so what they hold is named under them
+        if (frame.ReadUInt8() != 0)
+        {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(NavigationMapInfo.Unknown3));
+            unknown3 = NavigationMapInfoUnknown3.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        }
+        else
+        {
+            unknown3 = null;
+        }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(NavigationMapInfo.Unknown4));
+        var at = ValuePositionRecorder.Here(frame);
         unknown4 = new NavigationMapInfoUnknown4 { Unknown1 = frame.ReadUInt32() };
+        ValuePositionRecorder.Value(frame, nameof(unknown4.Unknown1), at);
+        at = ValuePositionRecorder.Here(frame);
         unknown4.Unknown2.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
+        ValuePositionRecorder.Value(frame, nameof(unknown4.Unknown2), at);
+        at = ValuePositionRecorder.Here(frame);
         if (unknown4.Unknown2.IsNull)
         {
             unknown4.Unknown3.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
+            ValuePositionRecorder.Value(frame, nameof(unknown4.Unknown3), at);
         }
         else
         {
             unknown4.Unknown4 = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(frame);
+            ValuePositionRecorder.Value(frame, nameof(unknown4.Unknown4), at);
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        at = ValuePositionRecorder.Here(frame);
         unknown5 = frame.ReadUInt8();
+        ValuePositionRecorder.Value(frame, nameof(NavigationMapInfo.Unknown5), at);
     }
 }
 
