@@ -1,6 +1,7 @@
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Exceptions;
 using Noggog;
 using System.Buffers.Binary;
 using System.Collections;
@@ -27,10 +28,10 @@ partial class NavmeshGeometryBinaryCreateTranslation
         long arrays = (long)item.GridSize * item.GridSize;
         for (long i = 0; i < arrays; i++)
         {
-            // A whole array must be left (as the overlay checks): its count, then that many Int16
-            if (frame.Remaining < 4) break;
+            // A whole array must be left (as the overlay checks): its count, then that many Int16; else it throws
+            if (frame.Remaining < 4) throw NavmeshGeometryBinaryOverlay.GridArrayPast(i, arrays, null);
             int count = frame.GetInt32();
-            if (count < 0 || count > (frame.Remaining - 4) / 2) break;
+            if (count < 0 || count > (frame.Remaining - 4) / 2) throw NavmeshGeometryBinaryOverlay.GridArrayPast(i, arrays, count);
             item.GridArrays.Add(NavmeshGridArray.CreateFromBinary(frame));
         }
     }
@@ -89,6 +90,10 @@ partial class NavmeshGeometryBinaryOverlay
     public IReadOnlyList<INavmeshGridArrayGetter> GridArrays => _gridArrays ??= ReadGridArrays();
 
     /// <summary>Whether a whole grid array (its 4-byte count and that many Int16) lies at <paramref name="pos"/></summary>
+    /// <summary>A grid array that runs past the subrecord: a layout no file holds, refused as official refuses one</summary>
+    internal static MalformedDataException GridArrayPast(long index, long arrays, int? count) =>
+        new($"NVNM grid array {index} of {arrays}: " + (count is { } c ? $"a count of {c} runs past the subrecord" : "no room for its count"));
+
     internal static bool HoldsGridArray(ReadOnlyMemorySlice<byte> data, int pos, out int length)
     {
         length = 0;
@@ -104,8 +109,13 @@ partial class NavmeshGeometryBinaryOverlay
         var ret = new List<INavmeshGridArrayGetter>();
         int pos = WaypointsEndingPos + 0x24;
         long arrays = (long)GridSize * GridSize;
-        for (long i = 0; i < arrays && HoldsGridArray(_structData, pos, out var length); i++)
+        for (long i = 0; i < arrays; i++)
         {
+            if (!HoldsGridArray(_structData, pos, out var length))
+            {
+                throw GridArrayPast(i, arrays,
+                    _structData.Length - pos >= 4 ? BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(pos)) : null);
+            }
             ret.Add(NavmeshGridArrayBinaryOverlay.NavmeshGridArrayFactory(_structData.Slice(pos, length), _package));
             pos += length;
         }
@@ -116,8 +126,13 @@ partial class NavmeshGeometryBinaryOverlay
     {
         int pos = WaypointsEndingPos + 0x24;
         long arrays = (long)GridSize * GridSize;
-        for (long i = 0; i < arrays && HoldsGridArray(_structData, pos, out var length); i++)
+        for (long i = 0; i < arrays; i++)
         {
+            if (!HoldsGridArray(_structData, pos, out var length))
+            {
+                throw GridArrayPast(i, arrays,
+                    _structData.Length - pos >= 4 ? BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(pos)) : null);
+            }
             pos += length;
         }
         GridArraysEndingPos = pos;
