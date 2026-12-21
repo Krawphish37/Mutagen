@@ -185,6 +185,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             true,
             new ILoquiRegistration[]
             {
+                Activator_Registration.Instance,
                 TextureSet_Registration.Instance,
             },
             new InterfaceMappingTypes(
@@ -364,6 +365,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             true,
             new ILoquiRegistration[]
             {
+                Activator_Registration.Instance,
                 TalkingActivator_Registration.Instance,
                 TextureSet_Registration.Instance,
             },

@@ -11901,6 +11901,7 @@ namespace Mutagen.Bethesda.Starfield
                     break;
                 case "IExplodeSpawn":
                 case "IExplodeSpawnGetter":
+                    Remove(obj, keys, typeof(IActivatorGetter), throwIfUnknown: throwIfUnknown);
                     Remove(obj, keys, typeof(ITextureSetGetter), throwIfUnknown: throwIfUnknown);
                     break;
                 case "IExternalBaseTemplate":
@@ -12046,6 +12047,7 @@ namespace Mutagen.Bethesda.Starfield
                     break;
                 case "IPlaceableObject":
                 case "IPlaceableObjectGetter":
+                    Remove(obj, keys, typeof(IActivatorGetter), throwIfUnknown: throwIfUnknown);
                     Remove(obj, keys, typeof(ITalkingActivatorGetter), throwIfUnknown: throwIfUnknown);
                     Remove(obj, keys, typeof(ITextureSetGetter), throwIfUnknown: throwIfUnknown);
                     break;
