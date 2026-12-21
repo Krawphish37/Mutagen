@@ -63,6 +63,17 @@ namespace Mutagen.Bethesda.Starfield
         #region IsWindDetachedEnd
         public Boolean IsWindDetachedEnd { get; set; } = default(Boolean);
         #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IPlacedObjectSplineGetter.Unknown => this.Unknown;
+        #endregion
 
         #region To String
 
@@ -106,18 +117,21 @@ namespace Mutagen.Bethesda.Starfield
                 this.Thickness = initialValue;
                 this.HalfExtents = initialValue;
                 this.IsWindDetachedEnd = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Slack,
                 TItem Thickness,
                 TItem HalfExtents,
-                TItem IsWindDetachedEnd)
+                TItem IsWindDetachedEnd,
+                TItem Unknown)
             {
                 this.Slack = Slack;
                 this.Thickness = Thickness;
                 this.HalfExtents = HalfExtents;
                 this.IsWindDetachedEnd = IsWindDetachedEnd;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -133,6 +147,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Thickness;
             public TItem HalfExtents;
             public TItem IsWindDetachedEnd;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -149,6 +164,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Thickness, rhs.Thickness)) return false;
                 if (!object.Equals(this.HalfExtents, rhs.HalfExtents)) return false;
                 if (!object.Equals(this.IsWindDetachedEnd, rhs.IsWindDetachedEnd)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -158,6 +174,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Thickness);
                 hash.Add(this.HalfExtents);
                 hash.Add(this.IsWindDetachedEnd);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -170,6 +187,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Thickness)) return false;
                 if (!eval(this.HalfExtents)) return false;
                 if (!eval(this.IsWindDetachedEnd)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -181,6 +199,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Thickness)) return true;
                 if (eval(this.HalfExtents)) return true;
                 if (eval(this.IsWindDetachedEnd)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -199,6 +218,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Thickness = eval(this.Thickness);
                 obj.HalfExtents = eval(this.HalfExtents);
                 obj.IsWindDetachedEnd = eval(this.IsWindDetachedEnd);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -233,6 +253,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(IsWindDetachedEnd, "IsWindDetachedEnd");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                 }
             }
             #endregion
@@ -261,6 +285,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Thickness;
             public Exception? HalfExtents;
             public Exception? IsWindDetachedEnd;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -277,6 +302,8 @@ namespace Mutagen.Bethesda.Starfield
                         return HalfExtents;
                     case PlacedObjectSpline_FieldIndex.IsWindDetachedEnd:
                         return IsWindDetachedEnd;
+                    case PlacedObjectSpline_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -298,6 +325,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case PlacedObjectSpline_FieldIndex.IsWindDetachedEnd:
                         this.IsWindDetachedEnd = ex;
+                        break;
+                    case PlacedObjectSpline_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -321,6 +351,9 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectSpline_FieldIndex.IsWindDetachedEnd:
                         this.IsWindDetachedEnd = (Exception?)obj;
                         break;
+                    case PlacedObjectSpline_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -333,6 +366,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Thickness != null) return true;
                 if (HalfExtents != null) return true;
                 if (IsWindDetachedEnd != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -370,6 +404,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(IsWindDetachedEnd, "IsWindDetachedEnd");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -382,6 +419,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Thickness = this.Thickness.Combine(rhs.Thickness);
                 ret.HalfExtents = this.HalfExtents.Combine(rhs.HalfExtents);
                 ret.IsWindDetachedEnd = this.IsWindDetachedEnd.Combine(rhs.IsWindDetachedEnd);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -409,6 +447,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Thickness;
             public bool HalfExtents;
             public bool IsWindDetachedEnd;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -422,6 +461,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Thickness = defaultOn;
                 this.HalfExtents = defaultOn;
                 this.IsWindDetachedEnd = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -441,6 +481,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Thickness, null));
                 ret.Add((HalfExtents, null));
                 ret.Add((IsWindDetachedEnd, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -517,6 +558,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single Thickness { get; set; }
         new P3Float HalfExtents { get; set; }
         new Boolean IsWindDetachedEnd { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface IPlacedObjectSplineGetter :
@@ -535,6 +577,7 @@ namespace Mutagen.Bethesda.Starfield
         Single Thickness { get; }
         P3Float HalfExtents { get; }
         Boolean IsWindDetachedEnd { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -708,6 +751,7 @@ namespace Mutagen.Bethesda.Starfield
         Thickness = 1,
         HalfExtents = 2,
         IsWindDetachedEnd = 3,
+        Unknown = 4,
     }
     #endregion
 
@@ -718,9 +762,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 4;
+        public const ushort FieldCount = 5;
 
         public static readonly Type MaskType = typeof(PlacedObjectSpline.Mask<>);
 
@@ -797,6 +841,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Thickness = default(Single);
             item.HalfExtents = default(P3Float);
             item.IsWindDetachedEnd = default(Boolean);
+            item.Unknown = new byte[3];
         }
         
         #region Mutagen
@@ -854,6 +899,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Thickness = item.Thickness.EqualsWithin(rhs.Thickness);
             ret.HalfExtents = item.HalfExtents.Equals(rhs.HalfExtents);
             ret.IsWindDetachedEnd = item.IsWindDetachedEnd == rhs.IsWindDetachedEnd;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
         public string Print(
@@ -914,6 +960,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.IsWindDetachedEnd, "IsWindDetachedEnd");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
         }
         
         #region Equals and Hash
@@ -939,6 +989,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.IsWindDetachedEnd != rhs.IsWindDetachedEnd) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             return true;
         }
         
@@ -949,6 +1003,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Thickness);
             hash.Add(item.HalfExtents);
             hash.Add(item.IsWindDetachedEnd);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -996,6 +1051,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.IsWindDetachedEnd) ?? true))
             {
                 item.IsWindDetachedEnd = rhs.IsWindDetachedEnd;
+            }
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1130,7 +1189,10 @@ namespace Mutagen.Bethesda.Starfield
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.HalfExtents);
-            writer.Write(item.IsWindDetachedEnd, length: 4);
+            writer.Write(item.IsWindDetachedEnd);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
         }
 
         public void Write(
@@ -1181,10 +1243,10 @@ namespace Mutagen.Bethesda.Starfield
             item.HalfExtents = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsWindDetachedEnd");
-            item.IsWindDetachedEnd = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
-                reader: frame,
-                byteLength: 4,
-                importantByteLength: 1);
+            item.IsWindDetachedEnd = frame.ReadBoolean();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1254,7 +1316,8 @@ namespace Mutagen.Bethesda.Starfield
         public Single Slack => _structData.Slice(0x0, 0x4).Float();
         public Single Thickness => _structData.Slice(0x4, 0x4).Float();
         public P3Float HalfExtents => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x8, 0xC));
-        public Boolean IsWindDetachedEnd => _structData.Slice(0x14, 0x4)[0] >= 1;
+        public Boolean IsWindDetachedEnd => _structData.Slice(0x14, 0x1)[0] >= 1;
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x15, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
