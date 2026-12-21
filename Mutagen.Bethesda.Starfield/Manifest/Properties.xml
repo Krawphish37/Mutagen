@@ -9081,7 +9081,7 @@
   <Object name="TerminalMenuItemReturnToDesktop" baseClass="ATerminalMenuItemTarget" objType="Subrecord" />
   <Object name="TerminalMenuItemReturnToPrevious" baseClass="ATerminalMenuItemTarget" objType="Subrecord" />
   <Object name="TerminalMenuItemSubmenu" baseClass="ATerminalMenuItemTarget" objType="Subrecord" recordTypes="TNAM">
-    <Property name="Submenu" type="IFormLinkNullable&lt;ITerminalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TNAM" />
+    <Property name="Submenu" type="IFormLinkNullable&lt;ITerminalMenuGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TNAM" />
   </Object>
   <Object name="TextureSet" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="TXST">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
