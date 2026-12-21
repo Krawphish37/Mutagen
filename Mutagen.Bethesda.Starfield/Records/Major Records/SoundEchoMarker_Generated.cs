@@ -819,6 +819,7 @@ namespace Mutagen.Bethesda.Starfield
         IHaveVirtualMachineAdapter,
         ILoquiObjectSetter<ISoundEchoMarkerInternal>,
         IObjectBounded,
+        IPlaceableObject,
         IScripted,
         ISoundEchoMarkerGetter,
         IStarfieldMajorRecordInternal
@@ -855,6 +856,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<ISoundEchoMarkerGetter>,
         IMapsToGetter<ISoundEchoMarkerGetter>,
         IObjectBoundedGetter,
+        IPlaceableObjectGetter,
         IScriptedGetter
     {
         static new ILoquiRegistration StaticRegistration => SoundEchoMarker_Registration.Instance;

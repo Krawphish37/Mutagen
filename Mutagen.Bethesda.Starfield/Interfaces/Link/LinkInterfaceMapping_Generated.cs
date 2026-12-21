@@ -377,6 +377,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 Light_Registration.Instance,
                 MoveableStatic_Registration.Instance,
                 PackIn_Registration.Instance,
+                SoundEchoMarker_Registration.Instance,
                 Static_Registration.Instance,
                 StaticCollection_Registration.Instance,
                 TalkingActivator_Registration.Instance,
