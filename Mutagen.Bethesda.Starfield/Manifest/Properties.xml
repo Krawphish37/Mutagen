@@ -1599,7 +1599,7 @@
   <Object name="Destructible" objType="Subrecord" recordTypes="DEST,DAMC,DSDL,DSTD">
     <Property name="Data" type="DestructibleData" field="Loqui" nullable="true" binary="Normal" subrecords="DEST" />
     <Property name="Resistances" type="ExtendedList&lt;ResistanceDestructible&gt;" field="List" nullable="true" binary="Normal" subrecords="DAMC" />
-    <Property name="DSDL" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DSDL" />
+    <Property name="DSDL" type="IFormLinkNullable&lt;ISecondaryDamageListGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DSDL" />
     <Property name="Stages" type="ExtendedList&lt;DestructionStage&gt;" field="List" nullable="false" binary="Normal" subrecords="DSTD" />
   </Object>
   <Object name="DestructibleData" objType="Subrecord" recordTypes="DEST">

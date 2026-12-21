@@ -4,7 +4,7 @@
     <Fields>
       <RefDirect name="Data" refName="DestructibleData" />
       <RefList name="Resistances" refName="ResistanceDestructible" recordType="DAMC" />
-      <ByteArray name="DSDL" recordType="DSDL" unknown="true" refName="SecondaryDamageList" />
+      <FormLink name="DSDL" recordType="DSDL" refName="SecondaryDamageList" unknown="true" />
       <RefList name="Stages" refName="DestructionStage" />
     </Fields>
   </Object>

@@ -81,15 +81,14 @@ namespace Mutagen.Bethesda.Starfield
 
         #endregion
         #region DSDL
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _DSDL;
-        public MemorySlice<Byte>? DSDL
+        private readonly IFormLinkNullable<ISecondaryDamageListGetter> _DSDL = new FormLinkNullable<ISecondaryDamageListGetter>();
+        public IFormLinkNullable<ISecondaryDamageListGetter> DSDL
         {
-            get => this._DSDL;
-            set => this._DSDL = value;
+            get => _DSDL;
+            set => _DSDL.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IDestructibleGetter.DSDL => this.DSDL;
+        IFormLinkNullableGetter<ISecondaryDamageListGetter> IDestructibleGetter.DSDL => this.DSDL;
         #endregion
         #region Stages
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -703,7 +702,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new DestructibleData? Data { get; set; }
         new ExtendedList<ResistanceDestructible>? Resistances { get; set; }
-        new MemorySlice<Byte>? DSDL { get; set; }
+        new IFormLinkNullable<ISecondaryDamageListGetter> DSDL { get; set; }
         new ExtendedList<DestructionStage> Stages { get; }
     }
 
@@ -723,7 +722,7 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => Destructible_Registration.Instance;
         IDestructibleDataGetter? Data { get; }
         IReadOnlyList<IResistanceDestructibleGetter>? Resistances { get; }
-        ReadOnlyMemorySlice<Byte>? DSDL { get; }
+        IFormLinkNullableGetter<ISecondaryDamageListGetter> DSDL { get; }
         IReadOnlyList<IDestructionStageGetter> Stages { get; }
 
     }
@@ -1005,7 +1004,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Data = null;
             item.Resistances = null;
-            item.DSDL = default;
+            item.DSDL.Clear();
             item.Stages.Clear();
         }
         
@@ -1013,6 +1012,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IDestructible obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.Resistances?.RemapLinks(mapping);
+            obj.DSDL.Relink(mapping);
             obj.Stages.RemapLinks(mapping);
         }
         
@@ -1085,7 +1085,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Resistances,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.DSDL = MemorySliceExt.SequenceEqual(item.DSDL, rhs.DSDL);
+            ret.DSDL = item.DSDL.Equals(rhs.DSDL);
             ret.Stages = item.Stages.CollectionEqualsHelper(
                 rhs.Stages,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1154,10 +1154,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.DSDL ?? true)
-                && item.DSDL is {} DSDLItem)
+            if (printMask?.DSDL ?? true)
             {
-                sb.AppendLine($"DSDL => {SpanExt.ToHexString(DSDLItem)}");
+                sb.AppendItem(item.DSDL.FormKeyNullable, "DSDL");
             }
             if (printMask?.Stages?.Overall ?? true)
             {
@@ -1196,7 +1195,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Destructible_FieldIndex.DSDL) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.DSDL, rhs.DSDL)) return false;
+                if (!lhs.DSDL.Equals(rhs.DSDL)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Destructible_FieldIndex.Stages) ?? true))
             {
@@ -1219,10 +1218,7 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.DSDL is {} DSDLItem)
-            {
-                hash.AddBytes(DSDLItem);
-            }
+            hash.Add(item.DSDL);
             foreach (var subItem in item.Stages)
             {
                 hash.Add(subItem);
@@ -1247,6 +1243,10 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
+            }
+            if (FormLinkInformation.TryFactory(obj.DSDL, out var DSDLInfo))
+            {
+                yield return DSDLInfo;
             }
             foreach (var item in obj.Stages.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
@@ -1339,14 +1339,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)Destructible_FieldIndex.DSDL) ?? true))
             {
-                if(rhs.DSDL is {} DSDLrhs)
-                {
-                    item.DSDL = DSDLrhs.ToArray();
-                }
-                else
-                {
-                    item.DSDL = default;
-                }
+                item.DSDL.SetTo(rhs.DSDL.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)Destructible_FieldIndex.Stages) ?? true))
             {
@@ -1514,7 +1507,7 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.DSDL,
                 header: translationParams.ConvertToCustom(RecordTypes.DSDL));
@@ -1597,7 +1590,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (lastParsed.ShortCircuit((int)Destructible_FieldIndex.DSDL, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DSDL");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DSDL = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.DSDL.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Destructible_FieldIndex.DSDL;
                 }
@@ -1691,7 +1684,7 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<IResistanceDestructibleGetter>? Resistances { get; private set; }
         #region DSDL
         private int? _DSDLLocation;
-        public ReadOnlyMemorySlice<Byte>? DSDL => _DSDLLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DSDLLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public IFormLinkNullableGetter<ISecondaryDamageListGetter> DSDL => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISecondaryDamageListGetter>(_package, _recordData, _DSDLLocation);
         #endregion
         public IReadOnlyList<IDestructionStageGetter> Stages { get; private set; } = [];
         partial void CustomFactoryEnd(
