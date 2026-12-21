@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="FogVolume" recordType="FOGV" objType="Record" baseClass="StarfieldMajorRecord">
+  <Object name="FogVolume" recordType="FOGV" objType="Record" baseClass="StarfieldMajorRecord" engineClass="BGSFogVolumeForm" ckName="Fog Volumes">
     <Fields>
       <RefDirect name="Reflection" refName="Reflection" overflowRecordType="XXXX" />
     </Fields>
