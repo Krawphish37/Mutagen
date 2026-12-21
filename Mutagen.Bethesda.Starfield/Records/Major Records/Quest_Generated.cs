@@ -195,15 +195,15 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region QDUPs
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<IDialogResponsesGetter>>? _QDUPs;
-        public ExtendedList<IFormLinkGetter<IDialogResponsesGetter>>? QDUPs
+        private ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? _QDUPs;
+        public ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? QDUPs
         {
             get => this._QDUPs;
             set => this._QDUPs = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<IDialogResponsesGetter>>? IQuestGetter.QDUPs => _QDUPs;
+        IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? IQuestGetter.QDUPs => _QDUPs;
         #endregion
 
         #endregion
@@ -286,6 +286,11 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IQuestObjectiveGetter> IQuestGetter.Objectives => _Objectives;
         #endregion
 
+        #endregion
+        #region NextAliasID
+        public UInt32? NextAliasID { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        UInt32? IQuestGetter.NextAliasID => this.NextAliasID;
         #endregion
         #region Aliases
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -462,6 +467,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnusedConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.Stages = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestStage.Mask<TItem>?>>?>(initialValue, []);
                 this.Objectives = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestObjective.Mask<TItem>?>>?>(initialValue, []);
+                this.NextAliasID = initialValue;
                 this.Aliases = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AQuestAlias.Mask<TItem>?>>?>(initialValue, []);
                 this.QuestGroup = initialValue;
                 this.SwfFile = initialValue;
@@ -505,6 +511,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem UnusedConditions,
                 TItem Stages,
                 TItem Objectives,
+                TItem NextAliasID,
                 TItem Aliases,
                 TItem QuestGroup,
                 TItem SwfFile,
@@ -547,6 +554,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnusedConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(UnusedConditions, []);
                 this.Stages = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestStage.Mask<TItem>?>>?>(Stages, []);
                 this.Objectives = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestObjective.Mask<TItem>?>>?>(Objectives, []);
+                this.NextAliasID = NextAliasID;
                 this.Aliases = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AQuestAlias.Mask<TItem>?>>?>(Aliases, []);
                 this.QuestGroup = QuestGroup;
                 this.SwfFile = SwfFile;
@@ -589,6 +597,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? UnusedConditions;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestStage.Mask<TItem>?>>?>? Stages;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestObjective.Mask<TItem>?>>?>? Objectives;
+            public TItem NextAliasID;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AQuestAlias.Mask<TItem>?>>?>? Aliases;
             public TItem QuestGroup;
             public TItem SwfFile;
@@ -633,6 +642,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.UnusedConditions, rhs.UnusedConditions)) return false;
                 if (!object.Equals(this.Stages, rhs.Stages)) return false;
                 if (!object.Equals(this.Objectives, rhs.Objectives)) return false;
+                if (!object.Equals(this.NextAliasID, rhs.NextAliasID)) return false;
                 if (!object.Equals(this.Aliases, rhs.Aliases)) return false;
                 if (!object.Equals(this.QuestGroup, rhs.QuestGroup)) return false;
                 if (!object.Equals(this.SwfFile, rhs.SwfFile)) return false;
@@ -669,6 +679,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.UnusedConditions);
                 hash.Add(this.Stages);
                 hash.Add(this.Objectives);
+                hash.Add(this.NextAliasID);
                 hash.Add(this.Aliases);
                 hash.Add(this.QuestGroup);
                 hash.Add(this.SwfFile);
@@ -793,6 +804,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (!eval(this.NextAliasID)) return false;
                 if (this.Aliases != null)
                 {
                     if (!eval(this.Aliases.Overall)) return false;
@@ -980,6 +992,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (eval(this.NextAliasID)) return true;
                 if (this.Aliases != null)
                 {
                     if (eval(this.Aliases.Overall)) return true;
@@ -1187,6 +1200,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                obj.NextAliasID = eval(this.NextAliasID);
                 if (Aliases != null)
                 {
                     obj.Aliases = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AQuestAlias.Mask<R>?>>?>(eval(this.Aliases.Overall), []);
@@ -1482,6 +1496,10 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
+                    if (printMask?.NextAliasID ?? true)
+                    {
+                        sb.AppendItem(NextAliasID, "NextAliasID");
+                    }
                     if ((printMask?.Aliases?.Overall ?? true)
                         && Aliases is {} AliasesItem)
                     {
@@ -1655,6 +1673,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? UnusedConditions;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestStage.ErrorMask?>>?>? Stages;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestObjective.ErrorMask?>>?>? Objectives;
+            public Exception? NextAliasID;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AQuestAlias.ErrorMask?>>?>? Aliases;
             public Exception? QuestGroup;
             public Exception? SwfFile;
@@ -1712,6 +1731,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Stages;
                     case Quest_FieldIndex.Objectives:
                         return Objectives;
+                    case Quest_FieldIndex.NextAliasID:
+                        return NextAliasID;
                     case Quest_FieldIndex.Aliases:
                         return Aliases;
                     case Quest_FieldIndex.QuestGroup:
@@ -1801,6 +1822,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Quest_FieldIndex.Objectives:
                         this.Objectives = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestObjective.ErrorMask?>>?>(ex, null);
+                        break;
+                    case Quest_FieldIndex.NextAliasID:
+                        this.NextAliasID = ex;
                         break;
                     case Quest_FieldIndex.Aliases:
                         this.Aliases = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AQuestAlias.ErrorMask?>>?>(ex, null);
@@ -1906,6 +1930,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Quest_FieldIndex.Objectives:
                         this.Objectives = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestObjective.ErrorMask?>>?>)obj;
                         break;
+                    case Quest_FieldIndex.NextAliasID:
+                        this.NextAliasID = (Exception?)obj;
+                        break;
                     case Quest_FieldIndex.Aliases:
                         this.Aliases = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AQuestAlias.ErrorMask?>>?>)obj;
                         break;
@@ -1972,6 +1999,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (UnusedConditions != null) return true;
                 if (Stages != null) return true;
                 if (Objectives != null) return true;
+                if (NextAliasID != null) return true;
                 if (Aliases != null) return true;
                 if (QuestGroup != null) return true;
                 if (SwfFile != null) return true;
@@ -2170,6 +2198,9 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                {
+                    sb.AppendItem(NextAliasID, "NextAliasID");
+                }
                 if (Aliases is {} AliasesItem)
                 {
                     sb.AppendLine("Aliases =>");
@@ -2327,6 +2358,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.UnusedConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.UnusedConditions?.Overall, rhs.UnusedConditions?.Overall), Noggog.ExceptionExt.Combine(this.UnusedConditions?.Specific, rhs.UnusedConditions?.Specific));
                 ret.Stages = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestStage.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Stages?.Overall, rhs.Stages?.Overall), Noggog.ExceptionExt.Combine(this.Stages?.Specific, rhs.Stages?.Specific));
                 ret.Objectives = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestObjective.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Objectives?.Overall, rhs.Objectives?.Overall), Noggog.ExceptionExt.Combine(this.Objectives?.Specific, rhs.Objectives?.Specific));
+                ret.NextAliasID = this.NextAliasID.Combine(rhs.NextAliasID);
                 ret.Aliases = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AQuestAlias.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Aliases?.Overall, rhs.Aliases?.Overall), Noggog.ExceptionExt.Combine(this.Aliases?.Specific, rhs.Aliases?.Specific));
                 ret.QuestGroup = this.QuestGroup.Combine(rhs.QuestGroup);
                 ret.SwfFile = this.SwfFile.Combine(rhs.SwfFile);
@@ -2380,6 +2412,7 @@ namespace Mutagen.Bethesda.Starfield
             public Condition.TranslationMask? UnusedConditions;
             public QuestStage.TranslationMask? Stages;
             public QuestObjective.TranslationMask? Objectives;
+            public bool NextAliasID;
             public AQuestAlias.TranslationMask? Aliases;
             public bool QuestGroup;
             public bool SwfFile;
@@ -2412,6 +2445,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.TextDisplayGlobals = defaultOn;
                 this.Filter = defaultOn;
                 this.Summary = defaultOn;
+                this.NextAliasID = defaultOn;
                 this.QuestGroup = defaultOn;
                 this.SwfFile = defaultOn;
                 this.MissionTypeKeyword = defaultOn;
@@ -2445,6 +2479,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((UnusedConditions == null ? DefaultOn : !UnusedConditions.GetCrystal().CopyNothing, UnusedConditions?.GetCrystal()));
                 ret.Add((Stages == null ? DefaultOn : !Stages.GetCrystal().CopyNothing, Stages?.GetCrystal()));
                 ret.Add((Objectives == null ? DefaultOn : !Objectives.GetCrystal().CopyNothing, Objectives?.GetCrystal()));
+                ret.Add((NextAliasID, null));
                 ret.Add((Aliases == null ? DefaultOn : !Aliases.GetCrystal().CopyNothing, Aliases?.GetCrystal()));
                 ret.Add((QuestGroup, null));
                 ret.Add((SwfFile, null));
@@ -2676,7 +2711,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<ILocationGetter> Location { get; set; }
         new IFormLinkNullable<IGlobalGetter> QuestTimeLimit { get; set; }
         new IFormLinkNullable<IQuestGetter> SourceQuest { get; set; }
-        new ExtendedList<IFormLinkGetter<IDialogResponsesGetter>>? QDUPs { get; set; }
+        new ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? QDUPs { get; set; }
         new ExtendedList<IFormLinkGetter<IGlobalGetter>> TextDisplayGlobals { get; }
         new String? Filter { get; set; }
         new String? Summary { get; set; }
@@ -2684,6 +2719,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<Condition>? UnusedConditions { get; set; }
         new ExtendedList<QuestStage> Stages { get; }
         new ExtendedList<QuestObjective> Objectives { get; }
+        new UInt32? NextAliasID { get; set; }
         new ExtendedList<AQuestAlias>? Aliases { get; set; }
         new IFormLinkNullable<IKeywordGetter> QuestGroup { get; set; }
         new String? SwfFile { get; set; }
@@ -2750,7 +2786,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<ILocationGetter> Location { get; }
         IFormLinkNullableGetter<IGlobalGetter> QuestTimeLimit { get; }
         IFormLinkNullableGetter<IQuestGetter> SourceQuest { get; }
-        IReadOnlyList<IFormLinkGetter<IDialogResponsesGetter>>? QDUPs { get; }
+        IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? QDUPs { get; }
         IReadOnlyList<IFormLinkGetter<IGlobalGetter>> TextDisplayGlobals { get; }
         String? Filter { get; }
         String? Summary { get; }
@@ -2758,6 +2794,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IConditionGetter>? UnusedConditions { get; }
         IReadOnlyList<IQuestStageGetter> Stages { get; }
         IReadOnlyList<IQuestObjectiveGetter> Objectives { get; }
+        UInt32? NextAliasID { get; }
         IReadOnlyList<IAQuestAliasGetter>? Aliases { get; }
         IFormLinkNullableGetter<IKeywordGetter> QuestGroup { get; }
         String? SwfFile { get; }
@@ -3202,19 +3239,20 @@ namespace Mutagen.Bethesda.Starfield
         UnusedConditions = 24,
         Stages = 25,
         Objectives = 26,
-        Aliases = 27,
-        QuestGroup = 28,
-        SwfFile = 29,
-        MissionTypeKeyword = 30,
-        MissionBoardDescription = 31,
-        MissionBoardInfoPanels = 32,
-        Keywords = 33,
-        ScriptComment = 34,
-        Timestamp = 35,
-        Unknown = 36,
-        DialogBranches = 37,
-        DialogTopics = 38,
-        Scenes = 39,
+        NextAliasID = 27,
+        Aliases = 28,
+        QuestGroup = 29,
+        SwfFile = 30,
+        MissionTypeKeyword = 31,
+        MissionBoardDescription = 32,
+        MissionBoardInfoPanels = 33,
+        Keywords = 34,
+        ScriptComment = 35,
+        Timestamp = 36,
+        Unknown = 37,
+        DialogBranches = 38,
+        DialogTopics = 39,
+        Scenes = 40,
     }
     #endregion
 
@@ -3225,9 +3263,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 31;
+        public const ushort AdditionalFieldCount = 32;
 
-        public const ushort FieldCount = 40;
+        public const ushort FieldCount = 41;
 
         public static readonly Type MaskType = typeof(Quest.Mask<>);
 
@@ -3610,6 +3648,7 @@ namespace Mutagen.Bethesda.Starfield
             item.UnusedConditions = null;
             item.Stages.Clear();
             item.Objectives.Clear();
+            item.NextAliasID = default;
             item.Aliases = null;
             item.QuestGroup.Clear();
             item.SwfFile = default;
@@ -4167,6 +4206,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Objectives,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
+            ret.NextAliasID = item.NextAliasID == rhs.NextAliasID;
             ret.Aliases = item.Aliases.CollectionEqualsHelper(
                 rhs.Aliases,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -4396,6 +4436,11 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+            }
+            if ((printMask?.NextAliasID ?? true)
+                && item.NextAliasID is {} NextAliasIDItem)
+            {
+                sb.AppendItem(NextAliasIDItem, "NextAliasID");
             }
             if ((printMask?.Aliases?.Overall ?? true)
                 && item.Aliases is {} AliasesItem)
@@ -4652,6 +4697,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Objectives.SequenceEqual(rhs.Objectives, (l, r) => ((QuestObjectiveCommon)((IQuestObjectiveGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Quest_FieldIndex.Objectives)))) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.NextAliasID) ?? true))
+            {
+                if (lhs.NextAliasID != rhs.NextAliasID) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.Aliases) ?? true))
             {
                 if (!lhs.Aliases.SequenceEqualNullable(rhs.Aliases, (l, r) => ((AQuestAliasCommon)((IAQuestAliasGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Quest_FieldIndex.Aliases)))) return false;
@@ -4794,6 +4843,10 @@ namespace Mutagen.Bethesda.Starfield
             foreach (var subItem in item.Objectives)
             {
                 hash.Add(subItem);
+            }
+            if (item.NextAliasID is {} NextAliasIDitem)
+            {
+                hash.Add(NextAliasIDitem);
             }
             if (item.Aliases is {} Aliasesitem)
             {
@@ -5772,8 +5825,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         item.QDUPs = 
                             rhs.QDUPs
-                                .Select(b => (IFormLinkGetter<IDialogResponsesGetter>)new FormLink<IDialogResponsesGetter>(b.FormKey))
-                            .ToExtendedList<IFormLinkGetter<IDialogResponsesGetter>>();
+                                .Select(b => (IFormLinkGetter<IStarfieldMajorRecordGetter>)new FormLink<IStarfieldMajorRecordGetter>(b.FormKey))
+                            .ToExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>();
                     }
                     else
                     {
@@ -5920,6 +5973,10 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     errorMask?.PopIndex();
                 }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.NextAliasID) ?? true))
+            {
+                item.NextAliasID = rhs.NextAliasID;
             }
             if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.Aliases) ?? true))
             {
@@ -6360,11 +6417,11 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.SourceQuest,
                 header: translationParams.ConvertToCustom(RecordTypes.QSRC));
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IDialogResponsesGetter>>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IStarfieldMajorRecordGetter>>.Instance.Write(
                 writer: writer,
                 items: item.QDUPs,
                 recordType: translationParams.ConvertToCustom(RecordTypes.QDUP),
-                transl: (MutagenWriter subWriter, IFormLinkGetter<IDialogResponsesGetter> subItem, TypedWriteParams conv) =>
+                transl: (MutagenWriter subWriter, IFormLinkGetter<IStarfieldMajorRecordGetter> subItem, TypedWriteParams conv) =>
                 {
                     FormLinkBinaryTranslation.Instance.Write(
                         writer: subWriter,
@@ -6685,10 +6742,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "QDUPs");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.QDUPs = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IDialogResponsesGetter>>.Instance.Parse(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IStarfieldMajorRecordGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
-                        .CastExtendedList<IFormLinkGetter<IDialogResponsesGetter>>();
+                        .CastExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.QDUPs;
                 }
@@ -6999,7 +7056,7 @@ namespace Mutagen.Bethesda.Starfield
         private int? _SourceQuestLocation;
         public IFormLinkNullableGetter<IQuestGetter> SourceQuest => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IQuestGetter>(_package, _recordData, _SourceQuestLocation);
         #endregion
-        public IReadOnlyList<IFormLinkGetter<IDialogResponsesGetter>>? QDUPs { get; private set; }
+        public IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? QDUPs { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IGlobalGetter>> TextDisplayGlobals { get; private set; } = [];
         #region Filter
         private int? _FilterLocation;
@@ -7191,12 +7248,12 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.QDUP:
                 {
-                    this.QDUPs = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IDialogResponsesGetter>>(
+                    this.QDUPs = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IStarfieldMajorRecordGetter>>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 4,
-                        getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IDialogResponsesGetter>(p, s));
+                        getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(p, s));
                     return (int)Quest_FieldIndex.QDUPs;
                 }
                 case RecordTypeInts.QTGL:

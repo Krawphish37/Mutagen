@@ -108,7 +108,10 @@ partial class QuestBinaryCreateTranslation
         PreviousParse lastParsed)
     {
         frame = frame.SpawnAll();
-        frame.TryReadSubrecord(RecordTypes.ANAM, out _);
+        if (frame.TryReadSubrecord(RecordTypes.ANAM, out var nextAliasId))
+        {
+            item.NextAliasID = nextAliasId.AsUInt32();
+        }
         item.Aliases = new();
         while (frame.TryGetSubrecord(_expectedAliasRecords, out var subRec))
         {
@@ -223,39 +226,49 @@ partial class QuestBinaryWriteTranslation
         ConditionBinaryWriteTranslation.WriteConditionsList(unusedConditions, writer);
     }
 
+    // The next alias ID the quest's aliases need: the highest alias ID + 1 (0 without aliases)
+    private static uint NextFromAliases(IEnumerable<object>? aliases)
+    {
+        if (aliases == null) return 0;
+        uint next = 0;
+        foreach (var alias in aliases)
+        {
+            uint id = alias switch
+            {
+                IQuestReferenceAliasGetter refAlias => refAlias.ID,
+                IQuestLocationAliasGetter locAlias => locAlias.ID,
+                IQuestCollectionAliasGetter collAlias => collAlias.Collection
+                    .Select(x => Math.Max(x.ReferenceAlias.ID, x.ID ?? 0))
+                    .StartWith((uint)0)
+                    .Max(),
+                _ => throw new NotImplementedException(),
+            };
+            if (id + 1 > next) next = id + 1;
+        }
+        return next;
+    }
+
     public static partial void WriteBinaryAliasParseCustom(MutagenWriter writer, IQuestGetter item)
     {
         var aliases = item.Aliases;
-        if (aliases == null) return;
+        var nextAliasId = item.NextAliasID;
+        if (aliases == null)
+        {
+            if (nextAliasId.HasValue)
+            {
+                using (HeaderExport.Subrecord(writer, RecordTypes.ANAM))
+                {
+                    writer.Write(nextAliasId.Value);
+                }
+            }
+            return;
+        }
         using (HeaderExport.Subrecord(writer, RecordTypes.ANAM))
         {
-            if (aliases.Count == 0)
-            {
-                writer.Write(0);
-            }
-            else
-            {
-                var max = aliases.Select(x =>
-                {
-                    switch (x)
-                    {
-                        case IQuestReferenceAliasGetter refAlias:
-                            return refAlias.ID;
-                        case IQuestLocationAliasGetter locAlias:
-                            return locAlias.ID;
-                        case IQuestCollectionAliasGetter collAlias:
-                        {
-                            return collAlias.Collection
-                                .Select(x => Math.Max(x.ReferenceAlias.ID, x.ID ?? 0))
-                                .StartWith((uint)0)
-                                .Max();
-                        }
-                        default:
-                            throw new NotImplementedException();
-                    }
-                }).Max();
-                writer.Write(max + 1);
-            }
+            uint next = NextFromAliases(aliases);
+            // The next alias ID is a counter that can sit above the existing aliases (IDs of deleted aliases are not
+            // reused): the stored counter is written, or the highest alias ID + 1 when the counter is lower
+            writer.Write(nextAliasId is { } stored ? Math.Max(next, stored) : next);
         }
 
         foreach (var alias in aliases)
@@ -334,6 +347,7 @@ partial class QuestBinaryOverlay
 {
     public IReadOnlyList<IConditionGetter> DialogConditions { get; private set; } = [];
     public IReadOnlyList<IConditionGetter>? UnusedConditions { get; private set; }
+    public UInt32? NextAliasID { get; private set; }
     public IReadOnlyList<IAQuestAliasGetter>? Aliases { get; private set; }
 
     private ReadOnlyMemorySlice<byte>? _grupData;
@@ -381,7 +395,10 @@ partial class QuestBinaryOverlay
     
     public partial ParseResult AliasParseCustomParse(OverlayStream stream, int offset, PreviousParse lastParsed)
     {
-        stream.TryReadSubrecord(RecordTypes.ANAM, out _);
+        if (stream.TryReadSubrecord(RecordTypes.ANAM, out var nextAliasId))
+        {
+            NextAliasID = nextAliasId.AsUInt32();
+        }
         var mem = stream.RemainingMemory;
         var locs = ParseRecordLocationsEnder(
             stream,

@@ -53,16 +53,10 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region QSRD
+        #region RewardCount
+        public UInt32? RewardCount { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _QSRD;
-        public MemorySlice<Byte>? QSRD
-        {
-            get => this._QSRD;
-            set => this._QSRD = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IQuestStageCompleteDataGetter.QSRD => this.QSRD;
+        UInt32? IQuestStageCompleteDataGetter.RewardCount => this.RewardCount;
         #endregion
         #region AffinityChange
         private readonly IFormLinkNullable<IAffinityEventGetter> _AffinityChange = new FormLinkNullable<IAffinityEventGetter>();
@@ -127,17 +121,17 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.QSRD = initialValue;
+                this.RewardCount = initialValue;
                 this.AffinityChange = initialValue;
                 this.RewardDatas = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestStageRewardData.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
-                TItem QSRD,
+                TItem RewardCount,
                 TItem AffinityChange,
                 TItem RewardDatas)
             {
-                this.QSRD = QSRD;
+                this.RewardCount = RewardCount;
                 this.AffinityChange = AffinityChange;
                 this.RewardDatas = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestStageRewardData.Mask<TItem>?>>?>(RewardDatas, []);
             }
@@ -151,7 +145,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem QSRD;
+            public TItem RewardCount;
             public TItem AffinityChange;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestStageRewardData.Mask<TItem>?>>?>? RewardDatas;
             #endregion
@@ -166,7 +160,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.QSRD, rhs.QSRD)) return false;
+                if (!object.Equals(this.RewardCount, rhs.RewardCount)) return false;
                 if (!object.Equals(this.AffinityChange, rhs.AffinityChange)) return false;
                 if (!object.Equals(this.RewardDatas, rhs.RewardDatas)) return false;
                 return true;
@@ -174,7 +168,7 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.QSRD);
+                hash.Add(this.RewardCount);
                 hash.Add(this.AffinityChange);
                 hash.Add(this.RewardDatas);
                 return hash.ToHashCode();
@@ -185,7 +179,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.QSRD)) return false;
+                if (!eval(this.RewardCount)) return false;
                 if (!eval(this.AffinityChange)) return false;
                 if (this.RewardDatas != null)
                 {
@@ -206,7 +200,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.QSRD)) return true;
+                if (eval(this.RewardCount)) return true;
                 if (eval(this.AffinityChange)) return true;
                 if (this.RewardDatas != null)
                 {
@@ -234,7 +228,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.QSRD = eval(this.QSRD);
+                obj.RewardCount = eval(this.RewardCount);
                 obj.AffinityChange = eval(this.AffinityChange);
                 if (RewardDatas != null)
                 {
@@ -269,9 +263,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(QuestStageCompleteData.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.QSRD ?? true)
+                    if (printMask?.RewardCount ?? true)
                     {
-                        sb.AppendItem(QSRD, "QSRD");
+                        sb.AppendItem(RewardCount, "RewardCount");
                     }
                     if (printMask?.AffinityChange ?? true)
                     {
@@ -320,7 +314,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? QSRD;
+            public Exception? RewardCount;
             public Exception? AffinityChange;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestStageRewardData.ErrorMask?>>?>? RewardDatas;
             #endregion
@@ -331,8 +325,8 @@ namespace Mutagen.Bethesda.Starfield
                 QuestStageCompleteData_FieldIndex enu = (QuestStageCompleteData_FieldIndex)index;
                 switch (enu)
                 {
-                    case QuestStageCompleteData_FieldIndex.QSRD:
-                        return QSRD;
+                    case QuestStageCompleteData_FieldIndex.RewardCount:
+                        return RewardCount;
                     case QuestStageCompleteData_FieldIndex.AffinityChange:
                         return AffinityChange;
                     case QuestStageCompleteData_FieldIndex.RewardDatas:
@@ -347,8 +341,8 @@ namespace Mutagen.Bethesda.Starfield
                 QuestStageCompleteData_FieldIndex enu = (QuestStageCompleteData_FieldIndex)index;
                 switch (enu)
                 {
-                    case QuestStageCompleteData_FieldIndex.QSRD:
-                        this.QSRD = ex;
+                    case QuestStageCompleteData_FieldIndex.RewardCount:
+                        this.RewardCount = ex;
                         break;
                     case QuestStageCompleteData_FieldIndex.AffinityChange:
                         this.AffinityChange = ex;
@@ -366,8 +360,8 @@ namespace Mutagen.Bethesda.Starfield
                 QuestStageCompleteData_FieldIndex enu = (QuestStageCompleteData_FieldIndex)index;
                 switch (enu)
                 {
-                    case QuestStageCompleteData_FieldIndex.QSRD:
-                        this.QSRD = (Exception?)obj;
+                    case QuestStageCompleteData_FieldIndex.RewardCount:
+                        this.RewardCount = (Exception?)obj;
                         break;
                     case QuestStageCompleteData_FieldIndex.AffinityChange:
                         this.AffinityChange = (Exception?)obj;
@@ -383,7 +377,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (QSRD != null) return true;
+                if (RewardCount != null) return true;
                 if (AffinityChange != null) return true;
                 if (RewardDatas != null) return true;
                 return false;
@@ -412,7 +406,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(QSRD, "QSRD");
+                    sb.AppendItem(RewardCount, "RewardCount");
                 }
                 {
                     sb.AppendItem(AffinityChange, "AffinityChange");
@@ -443,7 +437,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.QSRD = this.QSRD.Combine(rhs.QSRD);
+                ret.RewardCount = this.RewardCount.Combine(rhs.RewardCount);
                 ret.AffinityChange = this.AffinityChange.Combine(rhs.AffinityChange);
                 ret.RewardDatas = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestStageRewardData.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.RewardDatas?.Overall, rhs.RewardDatas?.Overall), Noggog.ExceptionExt.Combine(this.RewardDatas?.Specific, rhs.RewardDatas?.Specific));
                 return ret;
@@ -469,7 +463,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool QSRD;
+            public bool RewardCount;
             public bool AffinityChange;
             public QuestStageRewardData.TranslationMask? RewardDatas;
             #endregion
@@ -481,7 +475,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.QSRD = defaultOn;
+                this.RewardCount = defaultOn;
                 this.AffinityChange = defaultOn;
             }
 
@@ -498,7 +492,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((QSRD, null));
+                ret.Add((RewardCount, null));
                 ret.Add((AffinityChange, null));
                 ret.Add((RewardDatas == null ? DefaultOn : !RewardDatas.GetCrystal().CopyNothing, RewardDatas?.GetCrystal()));
             }
@@ -579,7 +573,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IQuestStageCompleteData>,
         IQuestStageCompleteDataGetter
     {
-        new MemorySlice<Byte>? QSRD { get; set; }
+        new UInt32? RewardCount { get; set; }
         new IFormLinkNullable<IAffinityEventGetter> AffinityChange { get; set; }
         new ExtendedList<QuestStageRewardData> RewardDatas { get; }
     }
@@ -597,7 +591,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => QuestStageCompleteData_Registration.Instance;
-        ReadOnlyMemorySlice<Byte>? QSRD { get; }
+        UInt32? RewardCount { get; }
         IFormLinkNullableGetter<IAffinityEventGetter> AffinityChange { get; }
         IReadOnlyList<IQuestStageRewardDataGetter> RewardDatas { get; }
 
@@ -769,7 +763,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum QuestStageCompleteData_FieldIndex
     {
-        QSRD = 0,
+        RewardCount = 0,
         AffinityChange = 1,
         RewardDatas = 2,
     }
@@ -874,7 +868,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IQuestStageCompleteData item)
         {
             ClearPartial();
-            item.QSRD = default;
+            item.RewardCount = default;
             item.AffinityChange.Clear();
             item.RewardDatas.Clear();
         }
@@ -928,7 +922,7 @@ namespace Mutagen.Bethesda.Starfield
             QuestStageCompleteData.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.QSRD = MemorySliceExt.SequenceEqual(item.QSRD, rhs.QSRD);
+            ret.RewardCount = item.RewardCount == rhs.RewardCount;
             ret.AffinityChange = item.AffinityChange.Equals(rhs.AffinityChange);
             ret.RewardDatas = item.RewardDatas.CollectionEqualsHelper(
                 rhs.RewardDatas,
@@ -978,10 +972,10 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             QuestStageCompleteData.Mask<bool>? printMask = null)
         {
-            if ((printMask?.QSRD ?? true)
-                && item.QSRD is {} QSRDItem)
+            if ((printMask?.RewardCount ?? true)
+                && item.RewardCount is {} RewardCountItem)
             {
-                sb.AppendLine($"QSRD => {SpanExt.ToHexString(QSRDItem)}");
+                sb.AppendItem(RewardCountItem, "RewardCount");
             }
             if (printMask?.AffinityChange ?? true)
             {
@@ -1010,9 +1004,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)QuestStageCompleteData_FieldIndex.QSRD) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)QuestStageCompleteData_FieldIndex.RewardCount) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.QSRD, rhs.QSRD)) return false;
+                if (lhs.RewardCount != rhs.RewardCount) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)QuestStageCompleteData_FieldIndex.AffinityChange) ?? true))
             {
@@ -1028,9 +1022,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IQuestStageCompleteDataGetter item)
         {
             var hash = new HashCode();
-            if (item.QSRD is {} QSRDItem)
+            if (item.RewardCount is {} RewardCountitem)
             {
-                hash.AddBytes(QSRDItem);
+                hash.Add(RewardCountitem);
             }
             hash.Add(item.AffinityChange);
             foreach (var subItem in item.RewardDatas)
@@ -1077,16 +1071,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)QuestStageCompleteData_FieldIndex.QSRD) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)QuestStageCompleteData_FieldIndex.RewardCount) ?? true))
             {
-                if(rhs.QSRD is {} QSRDrhs)
-                {
-                    item.QSRD = QSRDrhs.ToArray();
-                }
-                else
-                {
-                    item.QSRD = default;
-                }
+                item.RewardCount = rhs.RewardCount;
             }
             if ((copyMask?.GetShouldTranslate((int)QuestStageCompleteData_FieldIndex.AffinityChange) ?? true))
             {
@@ -1239,10 +1226,11 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.QSRD,
+                item: item.RewardCount,
                 header: translationParams.ConvertToCustom(RecordTypes.QSRD));
+            using (HeaderExport.Subrecord(writer, RecordTypes.QSRD)) { }
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.AffinityChange,
@@ -1302,12 +1290,38 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.QSRD:
                 {
-                    if (lastParsed.ShortCircuit((int)QuestStageCompleteData_FieldIndex.QSRD, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QSRD");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.QSRD = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)QuestStageCompleteData_FieldIndex.QSRD;
+                    if (!lastParsed.ParsedIndex.HasValue)
+                    {
+                        if (lastParsed.ShortCircuit((int)QuestStageCompleteData_FieldIndex.RewardCount, translationParams)) return ParseResult.Stop;
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RewardCount");
+                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                        item.RewardCount = frame.ReadUInt32();
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                        return new ParseResult((int)QuestStageCompleteData_FieldIndex.RewardCount, nextRecordType);
+                    }
+                    else if (lastParsed.ParsedIndex.Value <= (int)QuestStageCompleteData_FieldIndex.RewardCount)
+                    {
+                        frame.ReadSubrecord();
+                        return new ParseResult(default(int?), nextRecordType);
+                    }
+                    else
+                    {
+                        switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
+                        {
+                            case 0:
+                                if (lastParsed.ShortCircuit((int)QuestStageCompleteData_FieldIndex.RewardCount, translationParams)) return ParseResult.Stop;
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RewardCount");
+                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                                item.RewardCount = frame.ReadUInt32();
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                                return new ParseResult((int)QuestStageCompleteData_FieldIndex.RewardCount, nextRecordType);
+                            case 1:
+                                frame.ReadSubrecord();
+                                return new ParseResult(default(int?), nextRecordType);
+                            default:
+                                throw new NotImplementedException();
+                        }
+                    }
                 }
                 case RecordTypeInts.NAM1:
                 {
@@ -1403,9 +1417,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region QSRD
-        private int? _QSRDLocation;
-        public ReadOnlyMemorySlice<Byte>? QSRD => _QSRDLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _QSRDLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region RewardCount
+        private int? _RewardCountLocation;
+        public UInt32? RewardCount => _RewardCountLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _RewardCountLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         #region AffinityChange
         private int? _AffinityChangeLocation;
@@ -1477,9 +1491,36 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.QSRD:
                 {
-                    if (lastParsed.ShortCircuit((int)QuestStageCompleteData_FieldIndex.QSRD, translationParams)) return ParseResult.Stop;
-                    _QSRDLocation = (stream.Position - offset);
-                    return (int)QuestStageCompleteData_FieldIndex.QSRD;
+                    if (!lastParsed.ParsedIndex.HasValue)
+                    {
+                        if (lastParsed.ShortCircuit((int)QuestStageCompleteData_FieldIndex.RewardCount, translationParams)) return ParseResult.Stop;
+                        _RewardCountLocation = (stream.Position - offset);
+                        return new ParseResult((int)QuestStageCompleteData_FieldIndex.RewardCount, type);
+                    }
+                    else if (lastParsed.ParsedIndex.Value <= (int)QuestStageCompleteData_FieldIndex.RewardCount)
+                    {
+                        stream.ReadSubrecord();
+                        return new ParseResult(default(int?), type);
+                    }
+                    else
+                    {
+                        switch (recordParseCount?.GetOrAdd(type) ?? 0)
+                        {
+                            case 0:
+                            {
+                                if (lastParsed.ShortCircuit((int)QuestStageCompleteData_FieldIndex.RewardCount, translationParams)) return ParseResult.Stop;
+                                _RewardCountLocation = (stream.Position - offset);
+                                return new ParseResult((int)QuestStageCompleteData_FieldIndex.RewardCount, type);
+                            }
+                            case 1:
+                            {
+                                stream.ReadSubrecord();
+                                return new ParseResult(default(int?), type);
+                            }
+                            default:
+                                throw new NotImplementedException();
+                        }
+                    }
                 }
                 case RecordTypeInts.NAM1:
                 {

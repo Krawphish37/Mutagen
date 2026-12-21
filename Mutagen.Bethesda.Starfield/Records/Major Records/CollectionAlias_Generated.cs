@@ -62,9 +62,9 @@ namespace Mutagen.Bethesda.Starfield
         public Byte MaxInitialFillCount { get; set; } = default(Byte);
         #endregion
         #region ALAM
-        public Int32? ALAM { get; set; }
+        public Single? ALAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? ICollectionAliasGetter.ALAM => this.ALAM;
+        Single? ICollectionAliasGetter.ALAM => this.ALAM;
         #endregion
         #region ReferenceAlias
         public QuestReferenceAlias ReferenceAlias { get; set; } = new QuestReferenceAlias();
@@ -534,7 +534,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new UInt32? ID { get; set; }
         new Byte MaxInitialFillCount { get; set; }
-        new Int32? ALAM { get; set; }
+        new Single? ALAM { get; set; }
         new QuestReferenceAlias ReferenceAlias { get; set; }
     }
 
@@ -553,7 +553,7 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => CollectionAlias_Registration.Instance;
         UInt32? ID { get; }
         Byte MaxInitialFillCount { get; }
-        Int32? ALAM { get; }
+        Single? ALAM { get; }
         IQuestReferenceAliasGetter ReferenceAlias { get; }
 
     }
@@ -877,7 +877,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.ID = item.ID == rhs.ID;
             ret.MaxInitialFillCount = item.MaxInitialFillCount == rhs.MaxInitialFillCount;
-            ret.ALAM = item.ALAM == rhs.ALAM;
+            ret.ALAM = item.ALAM.EqualsWithin(rhs.ALAM);
             ret.ReferenceAlias = MaskItemExt.Factory(item.ReferenceAlias.GetEqualsMask(rhs.ReferenceAlias, include), include);
         }
         
@@ -960,7 +960,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)CollectionAlias_FieldIndex.ALAM) ?? true))
             {
-                if (lhs.ALAM != rhs.ALAM) return false;
+                if (!lhs.ALAM.EqualsWithin(rhs.ALAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CollectionAlias_FieldIndex.ReferenceAlias) ?? true))
             {
@@ -1187,7 +1187,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.MaxInitialFillCount,
                 header: translationParams.ConvertToCustom(RecordTypes.ALMI));
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.ALAM,
                 header: translationParams.ConvertToCustom(RecordTypes.ALAM));
@@ -1260,7 +1260,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ALAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ALAM = frame.ReadInt32();
+                    item.ALAM = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CollectionAlias_FieldIndex.ALAM;
                 }
@@ -1352,7 +1352,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region ALAM
         private int? _ALAMLocation;
-        public Int32? ALAM => _ALAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ALAMLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        public Single? ALAM => _ALAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ALAMLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         #region ReferenceAlias
         private IQuestReferenceAliasGetter? _ReferenceAlias;

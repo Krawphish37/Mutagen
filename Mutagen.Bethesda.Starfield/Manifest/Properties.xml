@@ -1197,7 +1197,7 @@
   <Object name="CollectionAlias" objType="Subrecord" recordTypes="ALCS,ALMI">
     <Property name="ID" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="ALCS" />
     <Property name="MaxInitialFillCount" type="Byte" field="UInt8" nullable="false" binary="Normal" subrecords="ALMI" />
-    <Property name="ALAM" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="ALAM" />
+    <Property name="ALAM" type="Single" field="Float" nullable="true" binary="Normal" subrecords="ALAM" />
     <Property name="ReferenceAlias" type="QuestReferenceAlias" field="Loqui" nullable="false" binary="Normal" subrecords="ALST" />
   </Object>
   <Object name="CollisionLayer" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="COLL">
@@ -7943,7 +7943,7 @@
     <Property name="Location" type="IFormLinkNullable&lt;ILocationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="QuestTimeLimit" type="IFormLinkNullable&lt;IGlobalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QTLM" />
     <Property name="SourceQuest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QSRC" />
-    <Property name="QDUPs" type="ExtendedList&lt;IFormLinkGetter&lt;IDialogResponsesGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="QDUP" />
+    <Property name="QDUPs" type="ExtendedList&lt;IFormLinkGetter&lt;IStarfieldMajorRecordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="QDUP" />
     <Property name="TextDisplayGlobals" type="ExtendedList&lt;IFormLinkGetter&lt;IGlobalGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="QTGL" />
     <Property name="Filter" type="String" field="String" nullable="true" binary="Normal" subrecords="FLTR" />
     <Property name="Summary" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM3" />
@@ -7953,6 +7953,7 @@
     <Property name="Stages" type="ExtendedList&lt;QuestStage&gt;" field="List" nullable="false" binary="Normal" subrecords="INDX" />
     <Property name="Objectives" type="ExtendedList&lt;QuestObjective&gt;" field="List" nullable="false" binary="Normal" subrecords="QOBJ" />
     <Step name="AliasParse" subrecords="ANAM,ALST,ALLS,ALCS,ALMI" />
+    <Property name="NextAliasID" type="UInt32" field="UInt32" nullable="true" binary="NoGeneration" />
     <Property name="Aliases" type="ExtendedList&lt;AQuestAlias&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="ALST,ALLS,ALCS,ALMI" />
     <Property name="QuestGroup" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="GNAM" />
     <Property name="SwfFile" type="String" field="String" nullable="true" binary="Normal" subrecords="SNAM" />
@@ -8074,7 +8075,7 @@
     <Property name="PackageData" type="ExtendedList&lt;IFormLinkGetter&lt;IPackageGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="ALPC" />
     <Property name="ScriptComment" type="String" field="String" nullable="true" binary="Normal" subrecords="SCCM" />
     <Property name="VoiceTypes" type="IFormLinkNullable&lt;IAliasVoiceTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="VTCK" />
-    <Property name="TerminalMenus" type="ExtendedList&lt;IFormLinkGetter&lt;ITerminalGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="ALTM" />
+    <Property name="TerminalMenus" type="ExtendedList&lt;IFormLinkGetter&lt;ITerminalMenuGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="ALTM" />
   </Object>
   <Object name="QuestScriptFragment" objType="Subrecord">
     <Property name="Stage" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="0" length="2" />
@@ -8091,7 +8092,8 @@
     <Property name="LogEntries" type="ExtendedList&lt;QuestLogEntry&gt;" field="List" nullable="false" binary="Normal" subrecords="QSDT,CTDA,NAM2,SCFC,CNAM,QSRD,NAM1,QRXP,QRCR,QRRD" />
   </Object>
   <Object name="QuestStageCompleteData" objType="Subrecord" recordTypes="QSRD,NAM1,QRXP,QRCR,QRRD,CTDA">
-    <Property name="QSRD" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="QSRD" />
+    <Property name="RewardCount" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="QSRD" />
+    <Marker subrecord="QSRD" />
     <Property name="AffinityChange" type="IFormLinkNullable&lt;IAffinityEventGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM1" />
     <Property name="RewardDatas" type="ExtendedList&lt;QuestStageRewardData&gt;" field="List" nullable="false" binary="Normal" subrecords="QRXP,QRCR,QRRD,CTDA" />
   </Object>
