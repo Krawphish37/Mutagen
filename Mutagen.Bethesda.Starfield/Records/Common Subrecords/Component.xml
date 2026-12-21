@@ -630,8 +630,16 @@
   </Object>
   <Object name="AdaptiveTriggerDataComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSAdaptiveTriggerData_Component">
     <Fields>
-      <ByteArray name="WFIR" recordType="WFIR" unknown="true" />
-      <ByteArray name="WAIM" recordType="WAIM" unknown="true" />
+      <RefDirect name="WFIR" refName="AdaptiveTriggerEffect" recordType="WFIR" unknown="true" />
+      <RefDirect name="WAIM" refName="AdaptiveTriggerEffect" recordType="WAIM" unknown="true" />
+    </Fields>
+  </Object>
+  <Object name="AdaptiveTriggerEffect" objType="Subrecord">
+    <Fields>
+      <UInt8 name="Unknown1" />
+      <UInt8 name="Unknown2" />
+      <UInt8 name="Unknown3" />
+      <UInt8 name="Unknown4" />
     </Fields>
   </Object>
   <Object name="QualityUpgradeComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSQualityUpgrade_Component">

@@ -226,8 +226,14 @@
     <Property name="Color" type="Color" field="Color" nullable="true" binary="Normal" subrecords="NNAM" />
   </Object>
   <Object name="AdaptiveTriggerDataComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="WFIR" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="WFIR" />
-    <Property name="WAIM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="WAIM" />
+    <Property name="WFIR" type="AdaptiveTriggerEffect" field="Loqui" nullable="true" binary="Normal" subrecords="WFIR" />
+    <Property name="WAIM" type="AdaptiveTriggerEffect" field="Loqui" nullable="true" binary="Normal" subrecords="WAIM" />
+  </Object>
+  <Object name="AdaptiveTriggerEffect" objType="Subrecord">
+    <Property name="Unknown1" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />
+    <Property name="Unknown2" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" />
+    <Property name="Unknown3" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="2" length="1" />
+    <Property name="Unknown4" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="3" length="1" />
   </Object>
   <Object name="AddToInventoryOnDestroyComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Item" type="IFormLinkNullable&lt;ILeveledItemGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="INAM" />
