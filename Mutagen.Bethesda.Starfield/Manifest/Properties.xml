@@ -6744,7 +6744,7 @@
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
     <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;Npc.Property&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
-    <Marker subrecord="STOP" />
+    <Property name="STOPMarker" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="STOP" />
     <Property name="Class" type="IFormLinkNullable&lt;IClassGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CNAM" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="ShortName" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="SHRT" />
