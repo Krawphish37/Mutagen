@@ -176,6 +176,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - MoveableStatic
 - PackIn
 - SoundEchoMarker
+- SoundMarker
 - Static
 - StaticCollection
 - TalkingActivator
@@ -473,6 +474,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IPlaceableObject
 ### SoundMarker
 - IBaseObject
+- IPlaceableObject
 ### Spell
 - IBaseObject
 - IEffectRecord

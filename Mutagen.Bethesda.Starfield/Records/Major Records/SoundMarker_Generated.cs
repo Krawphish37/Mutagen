@@ -860,6 +860,7 @@ namespace Mutagen.Bethesda.Starfield
         IKeyworded<IKeywordGetter>,
         ILoquiObjectSetter<ISoundMarkerInternal>,
         IObjectBounded,
+        IPlaceableObject,
         IScripted,
         ISoundMarkerGetter,
         IStarfieldMajorRecordInternal
@@ -901,6 +902,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<ISoundMarkerGetter>,
         IMapsToGetter<ISoundMarkerGetter>,
         IObjectBoundedGetter,
+        IPlaceableObjectGetter,
         IScriptedGetter
     {
         static new ILoquiRegistration StaticRegistration => SoundMarker_Registration.Instance;
