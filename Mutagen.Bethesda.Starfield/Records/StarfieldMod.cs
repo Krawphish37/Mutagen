@@ -597,7 +597,10 @@ partial class StarfieldModCommon
 
         // Tally Dialog Group Counts
         var quests = item.Quests.ToArray();
-        count += (uint)quests.Length;
+        // A quest has a children group only when it holds scenes, topics or branches (SFBGS00D.esm: 116 QUST, 67 groups)
+        count += (uint)quests.Count(q => q.Scenes.Count > 0
+            || q.DialogTopics.Count > 0
+            || q.DialogBranches.Count > 0);
         count += (uint)quests.SelectMany(x => x.DialogTopics)
             .Select(x => x.Responses.Count > 0 ? 1 : 0)
             .Sum();
