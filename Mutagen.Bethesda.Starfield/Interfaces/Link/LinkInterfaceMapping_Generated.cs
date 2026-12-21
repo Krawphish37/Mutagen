@@ -27,6 +27,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             {
                 Faction_Registration.Instance,
                 FormList_Registration.Instance,
+                VoiceType_Registration.Instance,
             },
             new InterfaceMappingTypes(
                 Setter: typeof(IAliasVoiceType),

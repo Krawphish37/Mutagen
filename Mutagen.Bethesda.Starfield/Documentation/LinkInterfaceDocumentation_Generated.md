@@ -8,6 +8,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### IAliasVoiceType
 - Faction
 - FormList
+- VoiceType
 ### IBaseObject
 - AcousticSpace
 - Activator
@@ -514,6 +515,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### Traversal
 - ITraversalTarget
 ### VoiceType
+- IAliasVoiceType
 - IVoiceTypeOrList
 ### Water
 - IBaseObject
