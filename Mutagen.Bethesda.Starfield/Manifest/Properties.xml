@@ -6236,7 +6236,7 @@
   <Object name="LocationTargetRadius" objType="Subrecord">
     <Property name="Versioning" type="LocationTargetRadius.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="Target" type="ALocationTarget" field="Loqui" nullable="false" binary="Custom" offset="0" length="8" reader="Target" classMember="handWritten" />
-    <Property name="Radius" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Radius" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
     <Break />
     <Property name="CollectionIndex" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
