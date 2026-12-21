@@ -44,7 +44,7 @@ A common question is what happens when some records are created with EditorIDs (
 Persistent allocators (`TextFileFormKeyAllocator`, `TextFileSharedFormKeyAllocator`, `SQLiteFormKeyAllocator`) track **all** allocated FormIDs internally, regardless of whether they were allocated with an EditorID or not. When a blind allocation is requested, the allocator:
 
 1. Starts with the mod's `NextFormID` as a candidate
-2. Checks if that FormID is already in use (from the persistence file or previous allocations)
+2. Checks if that FormID is already in use (from the persistence file or previous allocations, or by a record in the mod, wherever it is nested)
 3. If in use, increments and checks again until finding an unused FormID
 4. Returns the unused FormID
 
@@ -67,8 +67,11 @@ var anotherTemp = mod.Npcs.AddNew();                // Gets 0x803
 
 The blind allocations never interfere with the EditorID-mapped FormKeys, even if they're requested in a different order than the original run.
 
+### When a Saved FormID Is Already Taken
+An EditorID always gets its saved FormID back. If a record with another EditorID (or none) already has that FormID in the mod, the allocator throws a `ConstraintException` naming both, rather than hand out a FormKey that two records would share or quietly change a saved one. If the record in the way has the EditorID you ask for, it is taken to be the same record from an earlier run, and the FormKey is given.
+
 ### SimpleFormKeyAllocator Caveat
-Note that `SimpleFormKeyAllocator` (the default non-persistent allocator) does **not** provide this collision avoidance. It simply increments the mod's `NextFormID` sequentially. If you need to mix EditorID and blind allocations safely across runs, use one of the persistent allocators.
+Note that `SimpleFormKeyAllocator` (the default non-persistent allocator) saves nothing between runs. It never hands out a FormID that a record in the mod holds, but it knows nothing of FormIDs that were saved for an EditorID in an earlier run. If you need to mix EditorID and blind allocations safely across runs, use one of the persistent allocators.
 
 ## Persistence and Allocation
 The other half that needs to be considered is where the mapping information is stored, and how that data gets imported/used to fulfill the allocation requests described above.

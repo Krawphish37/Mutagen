@@ -20,7 +20,16 @@ internal static class HeldFormKeyLookup
     /// <param name="mod">Mod to look in</param>
     /// <param name="formKey">FormKey to look for</param>
     /// <param name="trustCaches">False when a record may sit in a group's cache under a FormKey it no longer has</param>
-    public static bool IsHeld(IMod mod, FormKey formKey, bool trustCaches)
+    public static bool IsHeld(IMod mod, FormKey formKey, bool trustCaches) => Find(mod, formKey, trustCaches) != null;
+
+    /// <summary>
+    /// The record in the mod that holds a FormKey, or null. The mod is only asked when some record was ever given it
+    /// </summary>
+    public static IMajorRecordGetter? Holder(IMod mod, FormKey formKey) => AssignedFormKeys.Contains(formKey)
+        ? Find(mod, formKey, trustCaches: !AssignedFormKeys.AnyChanged)
+        : null;
+
+    private static IMajorRecordGetter? Find(IMod mod, FormKey formKey, bool trustCaches)
     {
         foreach (var slot in GetSlots(mod.GetType()))
         {
@@ -28,19 +37,19 @@ internal static class HeldFormKeyLookup
             {
                 case IGroupGetter group:
                     if (group.Count == 0) continue;
-                    if (group.ContainsKey(formKey)) return true;
+                    if (group.ContainsKey(formKey)) return group[formKey];
                     if (slot.IsFlatGroup && trustCaches) continue;
-                    if (Walk(group.Records, formKey)) return true;
+                    if (Walk(group.Records, formKey) is { } inGroup) return inGroup;
                     break;
                 case IGroupCommonGetter list:
-                    if (Walk(list.Records, formKey)) return true;
+                    if (Walk(list.Records, formKey) is { } inList) return inList;
                     break;
             }
         }
-        return false;
+        return null;
     }
 
-    private static bool Walk(IEnumerable<object> items, FormKey formKey)
+    private static IMajorRecordGetter? Walk(IEnumerable<object> items, FormKey formKey)
     {
         Type? type = null;
         Slot[] slots = [];
@@ -48,21 +57,21 @@ internal static class HeldFormKeyLookup
         {
             for (var i = 0; i < list.Count; i++)
             {
-                if (Holds(list[i], formKey, ref type, ref slots)) return true;
+                if (Look(list[i], formKey, ref type, ref slots) is { } found) return found;
             }
-            return false;
+            return null;
         }
         foreach (var item in items)
         {
-            if (Holds(item, formKey, ref type, ref slots)) return true;
+            if (Look(item, formKey, ref type, ref slots) is { } found) return found;
         }
-        return false;
+        return null;
     }
 
     // type and slots: the last item's, as neighbours are mostly of one type
-    private static bool Holds(object item, FormKey formKey, ref Type? type, ref Slot[] slots)
+    private static IMajorRecordGetter? Look(object item, FormKey formKey, ref Type? type, ref Slot[] slots)
     {
-        if (item is MajorRecord record && record.FormKey.ID == formKey.ID && record.FormKey == formKey) return true;
+        if (item is MajorRecord record && record.FormKey.ID == formKey.ID && record.FormKey == formKey) return record;
         if (item.GetType() != type)
         {
             type = item.GetType();
@@ -75,16 +84,16 @@ internal static class HeldFormKeyLookup
                 case null:
                     break;
                 case IEnumerable<object> nested when slot.IsList:
-                    if (Walk(nested, formKey)) return true;
+                    if (Walk(nested, formKey) is { } inNested) return inNested;
                     break;
                 case { } single:
                     Type? singleType = null;
                     Slot[] singleSlots = [];
-                    if (Holds(single, formKey, ref singleType, ref singleSlots)) return true;
+                    if (Look(single, formKey, ref singleType, ref singleSlots) is { } inSingle) return inSingle;
                     break;
             }
         }
-        return false;
+        return null;
     }
 
     private static Slot[] GetSlots(Type type) => _slots.GetOrAdd(type, static t => t

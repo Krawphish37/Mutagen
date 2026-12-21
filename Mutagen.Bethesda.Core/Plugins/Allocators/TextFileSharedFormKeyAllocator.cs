@@ -104,7 +104,7 @@ public sealed class TextFileSharedFormKeyAllocator : BaseSharedFormKeyAllocator
                     throw new OverflowException();
 
                 var set = _state.Value.FormIDSet;
-                while (set.Contains(candidateFormID))
+                while (set.Contains(candidateFormID) || IsHeld(candidateFormID))
                 {
                     candidateFormID++;
                     if (candidateFormID > 0xFFFFFF)
@@ -126,7 +126,7 @@ public sealed class TextFileSharedFormKeyAllocator : BaseSharedFormKeyAllocator
             {
                 if (rec.patcherName != ActivePatcherName)
                     throw new ConstraintException($"Attempted to allocate a unique FormKey for {editorID} when it was previously allocated by {rec.patcherName}");
-                return rec.formKey;
+                return ConfirmSaved(editorID, rec.formKey);
             }
 
             var formKey = GetNextFormKey();
