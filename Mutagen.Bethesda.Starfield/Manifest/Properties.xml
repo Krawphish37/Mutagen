@@ -8,7 +8,7 @@
   </Object>
   <Object name="AColorRecordData" objType="Subrecord" abstract="true" />
   <Object name="AComponent" objType="Subrecord" abstract="true" recordTypes="BFCB">
-    <Step name="BFCBString" subrecords="BFCB" />
+    <Step name="BFCBString" fills="" writtenFrom="class" subrecords="BFCB" />
   </Object>
   <Object name="AGameplayOptionData" objType="Subrecord" />
   <Object name="AGameplayOptionsNode" objType="Subrecord" abstract="true" />
@@ -108,7 +108,7 @@
     <Property name="ObjectFormat" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="2" length="2" />
     <Property name="Scripts" type="ExtendedList&lt;ScriptEntry&gt;" field="List" nullable="false" binary="Custom" offset="4" reader="Scripts" />
   </Object>
-  <Object name="AVolumesUnknownEnder" objType="Subrecord" abstract="true" />
+  <Object name="AVolumesUnknownEnder" objType="Subrecord" abstract="true" enteredBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender" />
   <Object name="AcousticSpace" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="ASPC">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
@@ -9549,7 +9549,7 @@
     <Property name="Items" type="ExtendedList&lt;VolumesComponentItem&gt;" field="List" nullable="true" binary="Normal" subrecords="VLMS" />
   </Object>
   <Object name="VolumesComponentItem" objType="Subrecord">
-    <Step name="TypeParse" offset="0" length="4" />
+    <Step name="TypeParse" fills="Ender" offset="0" length="4" />
     <Property name="Matrix1" type="VolumesMatrix" field="Loqui" nullable="false" binary="Normal" offset="4" length="16" />
     <Property name="Matrix2" type="VolumesMatrix" field="Loqui" nullable="false" binary="Normal" offset="20" length="16" />
     <Property name="Matrix3" type="VolumesMatrix" field="Loqui" nullable="false" binary="Normal" offset="36" length="16" />
@@ -9557,7 +9557,7 @@
     <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" offset="68" length="4" />
     <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" offset="72" length="4" />
     <Property name="Unknown3" type="Single" field="Float" nullable="false" binary="Normal" offset="76" length="4" />
-    <Property name="Ender" type="AVolumesUnknownEnder" field="Loqui" nullable="false" binary="Custom" offset="80" reader="Ender" />
+    <Property name="Ender" type="AVolumesUnknownEnder" field="Loqui" nullable="false" binary="Custom" offset="80" reader="Ender" fills="Ender" />
   </Object>
   <Object name="VolumesMatrix" objType="Subrecord">
     <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
@@ -9565,18 +9565,18 @@
     <Property name="Unknown3" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Unknown4" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
-  <Object name="VolumesUnknownEnderDouble" baseClass="AVolumesUnknownEnder" objType="Subrecord">
-    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
+  <Object name="VolumesUnknownEnderDouble" baseClass="AVolumesUnknownEnder" objType="Subrecord" enteredBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender">
+    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" filledBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender" />
+    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" filledBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender" />
   </Object>
-  <Object name="VolumesUnknownEnderEmpty" baseClass="AVolumesUnknownEnder" objType="Subrecord" />
-  <Object name="VolumesUnknownEnderSingle" baseClass="AVolumesUnknownEnder" objType="Subrecord">
-    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="VolumesUnknownEnderEmpty" baseClass="AVolumesUnknownEnder" objType="Subrecord" enteredBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender" />
+  <Object name="VolumesUnknownEnderSingle" baseClass="AVolumesUnknownEnder" objType="Subrecord" enteredBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender">
+    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" filledBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender" />
   </Object>
-  <Object name="VolumesUnknownEnderTrio" baseClass="AVolumesUnknownEnder" objType="Subrecord">
-    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Unknown3" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
+  <Object name="VolumesUnknownEnderTrio" baseClass="AVolumesUnknownEnder" objType="Subrecord" enteredBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender">
+    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" filledBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender" />
+    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" filledBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender" />
+    <Property name="Unknown3" type="Single" field="Float" nullable="false" binary="Normal" filledBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender" />
   </Object>
   <Object name="VolumetricLighting" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="VOLI">
     <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
