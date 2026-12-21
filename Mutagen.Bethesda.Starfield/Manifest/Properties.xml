@@ -9555,6 +9555,7 @@
   </Object>
   <Object name="WWiseEventData" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="WWED">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
+    <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Start" type="Guid" field="Guid" nullable="true" binary="Normal" subrecords="WSED" />
     <Property name="Condition" type="IFormLinkNullable&lt;IConditionRecordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CNAM" />
     <Property name="End" type="Guid" field="Guid" nullable="true" binary="Normal" subrecords="WTED" />

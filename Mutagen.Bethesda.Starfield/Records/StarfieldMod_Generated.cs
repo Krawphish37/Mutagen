@@ -13639,6 +13639,13 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
+            if (obj.WWiseEventDatas is IAssetLinkContainer WWiseEventDataslinkCont)
+            {
+                foreach (var item in WWiseEventDataslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
             if (obj.AimOpticalSightMarkers is IAssetLinkContainer AimOpticalSightMarkerslinkCont)
             {
                 foreach (var item in AimOpticalSightMarkerslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
@@ -13773,6 +13780,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.PlanetContentManagerBranchNodes.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.PlanetContentManagerContentNodes.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Stars.RemapAssetLinks(mapping, queryCategories, linkCache);
+            obj.WWiseEventDatas.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.AimOpticalSightMarkers.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.LayeredMaterialSwaps.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.LegendaryItems.RemapAssetLinks(mapping, queryCategories, linkCache);
@@ -26198,6 +26206,13 @@ namespace Mutagen.Bethesda.Starfield
             if (obj.Stars is IAssetLinkContainerGetter StarslinkCont)
             {
                 foreach (var item in StarslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            if (obj.WWiseEventDatas is IAssetLinkContainerGetter WWiseEventDataslinkCont)
+            {
+                foreach (var item in WWiseEventDataslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
                 {
                     yield return item;
                 }
