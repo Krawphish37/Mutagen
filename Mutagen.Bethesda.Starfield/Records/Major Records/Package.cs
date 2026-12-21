@@ -325,6 +325,7 @@ partial class PackageBinaryCreateTranslation
                     if (lastPackage is PackageDataTopic tpic)
                     {
                         tpic.TPIC = subRecord.Content.ToArray();
+                        if (contentAt >= 0) ValuePositionRecorder.At($"{key}.TPIC", contentAt, subRecord.ContentLength);
                     }
                     else
                     {
