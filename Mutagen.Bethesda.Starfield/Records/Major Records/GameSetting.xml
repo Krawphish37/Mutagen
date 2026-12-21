@@ -4,11 +4,13 @@
     <Fields>
       <UInt64 name="XALG" recordType="XALG" unknown="true" />
     </Fields>
+    <HandWritten name="SettingType" type="GameSettingType" from="class" note="the class, picked from the EDID prefix" />
   </Object>
   <Object name="GameSettingInt" recordType="GMST" baseClass="GameSetting" objType="Record">
     <Fields>
       <Int32 name="Data" recordType="DATA" />
     </Fields>
+    <HandWritten name="RawData" type="Single?" from="Data" note="Data as a float" />
   </Object>
   <Object name="GameSettingFloat" recordType="GMST" baseClass="GameSetting" objType="Record">
     <Fields>
@@ -29,5 +31,6 @@
     <Fields>
       <UInt32 name="Data" recordType="DATA" />
     </Fields>
+    <HandWritten name="RawData" type="Single?" from="Data" note="Data as a float" />
   </Object>
 </Loqui>

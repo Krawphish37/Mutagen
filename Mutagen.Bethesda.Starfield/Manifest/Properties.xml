@@ -2301,6 +2301,7 @@
   </Object>
   <Object name="GameSetting" baseClass="StarfieldMajorRecord" objType="Record" abstract="true" recordTypes="GMST">
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
+    <Property name="SettingType" type="GameSettingType" from="class" note="the class, picked from the EDID prefix" derived="handWritten" />
   </Object>
   <Object name="GameSettingBool" baseClass="GameSetting" objType="Record" recordTypes="GMST">
     <Property name="Data" type="Boolean" field="Bool" nullable="true" binary="Custom" subrecords="DATA" reader="Data" fills="Data" />
@@ -2310,12 +2311,14 @@
   </Object>
   <Object name="GameSettingInt" baseClass="GameSetting" objType="Record" recordTypes="GMST">
     <Property name="Data" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="DATA" />
+    <Property name="RawData" type="Single?" from="Data" note="Data as a float" derived="handWritten" />
   </Object>
   <Object name="GameSettingString" baseClass="GameSetting" objType="Record" recordTypes="GMST">
     <Property name="Data" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DATA" />
   </Object>
   <Object name="GameSettingUInt" baseClass="GameSetting" objType="Record" recordTypes="GMST">
     <Property name="Data" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="DATA" />
+    <Property name="RawData" type="Single?" from="Data" note="Data as a float" derived="handWritten" />
   </Object>
   <Object name="GameplayOption" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="GPOF">
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
