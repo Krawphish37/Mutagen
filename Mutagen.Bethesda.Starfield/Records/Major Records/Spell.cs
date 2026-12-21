@@ -13,7 +13,9 @@ public partial class Spell
         NoAbsorbOrReflect = 0x0020_0000,
     }
     
-    [Flags]
+    /// <summary>
+    /// One type per spell (not flags)
+    /// </summary>
     public enum SpellType
     {
         Spell = 0,
