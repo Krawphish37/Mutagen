@@ -76,16 +76,17 @@ namespace Mutagen.Bethesda.Starfield
         IVirtualMachineAdapterGetter? IScriptedGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
         #endregion
-        #region DNAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _DNAM;
-        public MemorySlice<Byte>? DNAM
-        {
-            get => this._DNAM;
-            set => this._DNAM = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ITraversalGetter.DNAM => this.DNAM;
+        #region Unknown1
+        public UInt32 Unknown1 { get; set; } = default(UInt32);
+        #endregion
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
+        #endregion
+        #region Unknown3
+        public Single Unknown3 { get; set; } = default(Single);
+        #endregion
+        #region Unknown4
+        public UInt32 Unknown4 { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -113,7 +114,10 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
-                this.DNAM = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
             }
 
             public Mask(
@@ -127,7 +131,10 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem VirtualMachineAdapter,
-                TItem DNAM)
+                TItem Unknown1,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -140,7 +147,10 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
-                this.DNAM = DNAM;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
             }
 
             #pragma warning disable CS8618
@@ -153,7 +163,10 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
-            public TItem DNAM;
+            public TItem Unknown1;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem Unknown4;
             #endregion
 
             #region Equals
@@ -168,14 +181,20 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
-                if (!object.Equals(this.DNAM, rhs.DNAM)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.VirtualMachineAdapter);
-                hash.Add(this.DNAM);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -191,7 +210,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.VirtualMachineAdapter.Overall)) return false;
                     if (this.VirtualMachineAdapter.Specific != null && !this.VirtualMachineAdapter.Specific.All(eval)) return false;
                 }
-                if (!eval(this.DNAM)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
                 return true;
             }
             #endregion
@@ -205,7 +227,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.VirtualMachineAdapter.Overall)) return true;
                     if (this.VirtualMachineAdapter.Specific != null && this.VirtualMachineAdapter.Specific.Any(eval)) return true;
                 }
-                if (eval(this.DNAM)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
                 return false;
             }
             #endregion
@@ -222,7 +247,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.VirtualMachineAdapter = this.VirtualMachineAdapter == null ? null : new MaskItem<R, VirtualMachineAdapter.Mask<R>?>(eval(this.VirtualMachineAdapter.Overall), this.VirtualMachineAdapter.Specific?.Translate(eval));
-                obj.DNAM = eval(this.DNAM);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
             }
             #endregion
 
@@ -245,9 +273,21 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         VirtualMachineAdapter?.Print(sb);
                     }
-                    if (printMask?.DNAM ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(DNAM, "DNAM");
+                        sb.AppendItem(Unknown1, "Unknown1");
+                    }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
+                    }
+                    if (printMask?.Unknown3 ?? true)
+                    {
+                        sb.AppendItem(Unknown3, "Unknown3");
+                    }
+                    if (printMask?.Unknown4 ?? true)
+                    {
+                        sb.AppendItem(Unknown4, "Unknown4");
                     }
                 }
             }
@@ -261,7 +301,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
-            public Exception? DNAM;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
             #endregion
 
             #region IErrorMask
@@ -272,8 +315,14 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case Traversal_FieldIndex.VirtualMachineAdapter:
                         return VirtualMachineAdapter;
-                    case Traversal_FieldIndex.DNAM:
-                        return DNAM;
+                    case Traversal_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case Traversal_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case Traversal_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case Traversal_FieldIndex.Unknown4:
+                        return Unknown4;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -287,8 +336,17 @@ namespace Mutagen.Bethesda.Starfield
                     case Traversal_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = new MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>(ex, null);
                         break;
-                    case Traversal_FieldIndex.DNAM:
-                        this.DNAM = ex;
+                    case Traversal_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
+                        break;
+                    case Traversal_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
+                        break;
+                    case Traversal_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
+                        break;
+                    case Traversal_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -304,8 +362,17 @@ namespace Mutagen.Bethesda.Starfield
                     case Traversal_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = (MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>?)obj;
                         break;
-                    case Traversal_FieldIndex.DNAM:
-                        this.DNAM = (Exception?)obj;
+                    case Traversal_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
+                        break;
+                    case Traversal_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
+                        break;
+                    case Traversal_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
+                        break;
+                    case Traversal_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -317,7 +384,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (VirtualMachineAdapter != null) return true;
-                if (DNAM != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
                 return false;
             }
             #endregion
@@ -346,7 +416,16 @@ namespace Mutagen.Bethesda.Starfield
                 base.PrintFillInternal(sb);
                 VirtualMachineAdapter?.Print(sb);
                 {
-                    sb.AppendItem(DNAM, "DNAM");
+                    sb.AppendItem(Unknown1, "Unknown1");
+                }
+                {
+                    sb.AppendItem(Unknown2, "Unknown2");
+                }
+                {
+                    sb.AppendItem(Unknown3, "Unknown3");
+                }
+                {
+                    sb.AppendItem(Unknown4, "Unknown4");
                 }
             }
             #endregion
@@ -357,7 +436,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
-                ret.DNAM = this.DNAM.Combine(rhs.DNAM);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -381,7 +463,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
-            public bool DNAM;
+            public bool Unknown1;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool Unknown4;
             #endregion
 
             #region Ctors
@@ -390,7 +475,10 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.DNAM = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
             }
 
             #endregion
@@ -399,7 +487,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
-                ret.Add((DNAM, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -554,7 +645,10 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IHaveVirtualMachineAdapter, IScripted
         /// </summary>
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
-        new MemorySlice<Byte>? DNAM { get; set; }
+        new UInt32 Unknown1 { get; set; }
+        new Single Unknown2 { get; set; }
+        new Single Unknown3 { get; set; }
+        new UInt32 Unknown4 { get; set; }
     }
 
     public partial interface ITraversalInternal :
@@ -582,7 +676,10 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
-        ReadOnlyMemorySlice<Byte>? DNAM { get; }
+        UInt32 Unknown1 { get; }
+        Single Unknown2 { get; }
+        Single Unknown3 { get; }
+        UInt32 Unknown4 { get; }
 
     }
 
@@ -762,7 +859,10 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         VirtualMachineAdapter = 9,
-        DNAM = 10,
+        Unknown1 = 10,
+        Unknown2 = 11,
+        Unknown3 = 12,
+        Unknown4 = 13,
     }
     #endregion
 
@@ -773,9 +873,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 11;
+        public const ushort FieldCount = 14;
 
         public static readonly Type MaskType = typeof(Traversal.Mask<>);
 
@@ -856,7 +956,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.VirtualMachineAdapter = null;
-            item.DNAM = default;
+            item.Unknown1 = default(UInt32);
+            item.Unknown2 = default(Single);
+            item.Unknown3 = default(Single);
+            item.Unknown4 = default(UInt32);
             base.Clear(item);
         }
         
@@ -947,7 +1050,10 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.VirtualMachineAdapter,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.DNAM = MemorySliceExt.SequenceEqual(item.DNAM, rhs.DNAM);
+            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.Unknown4 = item.Unknown4 == rhs.Unknown4;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1002,10 +1108,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 VirtualMachineAdapterItem?.Print(sb, "VirtualMachineAdapter");
             }
-            if ((printMask?.DNAM ?? true)
-                && item.DNAM is {} DNAMItem)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendLine($"DNAM => {SpanExt.ToHexString(DNAMItem)}");
+                sb.AppendItem(item.Unknown1, "Unknown1");
+            }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendItem(item.Unknown2, "Unknown2");
+            }
+            if (printMask?.Unknown3 ?? true)
+            {
+                sb.AppendItem(item.Unknown3, "Unknown3");
+            }
+            if (printMask?.Unknown4 ?? true)
+            {
+                sb.AppendItem(item.Unknown4, "Unknown4");
             }
         }
         
@@ -1073,9 +1190,21 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isVirtualMachineAdapterEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.DNAM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown1) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.DNAM, rhs.DNAM)) return false;
+                if (lhs.Unknown1 != rhs.Unknown1) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown2) ?? true))
+            {
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown3) ?? true))
+            {
+                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown4) ?? true))
+            {
+                if (lhs.Unknown4 != rhs.Unknown4) return false;
             }
             return true;
         }
@@ -1109,10 +1238,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(VirtualMachineAdapteritem);
             }
-            if (item.DNAM is {} DNAMItem)
-            {
-                hash.AddBytes(DNAMItem);
-            }
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1271,16 +1400,21 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.DNAM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown1) ?? true))
             {
-                if(rhs.DNAM is {} DNAMrhs)
-                {
-                    item.DNAM = DNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.DNAM = default;
-                }
+                item.Unknown1 = rhs.Unknown1;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown3) ?? true))
+            {
+                item.Unknown3 = rhs.Unknown3;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Traversal_FieldIndex.Unknown4) ?? true))
+            {
+                item.Unknown4 = rhs.Unknown4;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1478,10 +1612,17 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams.With(RecordTypes.XXXX));
             }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.DNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.DNAM));
+            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DNAM)))
+            {
+                writer.Write(item.Unknown1);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown2);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown3);
+                writer.Write(item.Unknown4);
+            }
         }
 
         public void Write(
@@ -1561,11 +1702,25 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Traversal_FieldIndex.DNAM;
+                    var dataFrame = frame.SpawnWithLength(contentLength);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown1");
+                    item.Unknown1 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
+                    item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
+                    item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown4");
+                    item.Unknown4 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    return (int)Traversal_FieldIndex.Unknown4;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -1637,9 +1792,26 @@ namespace Mutagen.Bethesda.Starfield
         public IVirtualMachineAdapterGetter? VirtualMachineAdapter => _VirtualMachineAdapterLocation.HasValue ? VirtualMachineAdapterBinaryOverlay.VirtualMachineAdapterFactory(_recordData.Slice(_VirtualMachineAdapterLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_VirtualMachineAdapterLengthOverride)) : default;
         IAVirtualMachineAdapterGetter? IHaveVirtualMachineAdapterGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
-        #region DNAM
-        private int? _DNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? DNAM => _DNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        private RangeInt32? _DNAMLocation;
+        #region Unknown1
+        private int _Unknown1Location => _DNAMLocation!.Value.Min;
+        private bool _Unknown1_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown1Location + 1 >= 4;
+        public UInt32 Unknown1 => _Unknown1_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unknown1Location, 4)) : default(UInt32);
+        #endregion
+        #region Unknown2
+        private int _Unknown2Location => _DNAMLocation!.Value.Min + 0x4;
+        private bool _Unknown2_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown2Location + 1 >= 4;
+        public Single Unknown2 => _Unknown2_IsSet ? _recordData.Slice(_Unknown2Location, 4).Float() : default(Single);
+        #endregion
+        #region Unknown3
+        private int _Unknown3Location => _DNAMLocation!.Value.Min + 0x8;
+        private bool _Unknown3_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown3Location + 1 >= 4;
+        public Single Unknown3 => _Unknown3_IsSet ? _recordData.Slice(_Unknown3Location, 4).Float() : default(Single);
+        #endregion
+        #region Unknown4
+        private int _Unknown4Location => _DNAMLocation!.Value.Min + 0xC;
+        private bool _Unknown4_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _Unknown4Location + 1 >= 4;
+        public UInt32 Unknown4 => _Unknown4_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unknown4Location, 4)) : default(UInt32);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1722,8 +1894,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    _DNAMLocation = (stream.Position - offset);
-                    return (int)Traversal_FieldIndex.DNAM;
+                    _DNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
+                    return (int)Traversal_FieldIndex.Unknown4;
                 }
                 case RecordTypeInts.XXXX:
                 {

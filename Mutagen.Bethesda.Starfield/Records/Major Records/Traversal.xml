@@ -3,7 +3,14 @@
   <Object name="Traversal" recordType="TRAV" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
-      <ByteArray name="DNAM" recordType="DNAM" unknown="true" />
+      <Data recordType="DNAM">
+        <Fields>
+          <UInt32 name="Unknown1" />
+          <Float name="Unknown2" />
+          <Float name="Unknown3" />
+          <UInt32 name="Unknown4" />
+        </Fields>
+      </Data>
     </Fields>
     <LinkInterface>ITraversalTarget</LinkInterface>
   </Object>

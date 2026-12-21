@@ -9175,7 +9175,10 @@
   </Object>
   <Object name="Traversal" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="TRAV">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
-    <Property name="DNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DNAM" />
+    <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DNAM" offset="0" length="4" />
+    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="4" length="4" />
+    <Property name="Unknown3" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="8" length="4" />
+    <Property name="Unknown4" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DNAM" offset="12" length="4" />
   </Object>
   <Object name="TraversalReference" objType="Subrecord">
     <Property name="Unknown1" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
