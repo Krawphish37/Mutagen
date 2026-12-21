@@ -20,11 +20,11 @@
       <RefList name="LnamEntries" refName="LegendaryItemLnamEntry" recordType="LNAM" binary="Custom" fills="LnamEntries" />
       <RefList name="IncludeFilters" refName="LegendaryFilter" recordType="CNAM" />
       <RefList name="ExcludeFilters" refName="LegendaryFilter" recordType="DNAM" />
-      <RefList name="FNAM" refName="LegendaryItemRankCost" recordType="FNAM" unknown="true" />
-      <RefList name="KNAM" refName="LegendaryItemRankCost" recordType="KNAM" unknown="true" />
+      <RefList name="FNAM" refName="LegendaryItemFnamEntry" recordType="FNAM" unknown="true" />
+      <RefList name="KNAM" refName="LegendaryItemFnamEntry" recordType="KNAM" unknown="true" />
       <RefList name="GNAM" refName="LegendaryMod" recordType="GNAM" unknown="true" />
       <RefList name="HNAM" refName="LegendaryItemHNAMEntry" recordType="HNAM" unknown="true" />
-      <RefList name="JNAM" refName="LegendaryItemQualityCost" recordType="JNAM" unknown="true" />
+      <RefList name="JNAM" refName="LegendaryItemJnamEntry" recordType="JNAM" unknown="true" />
     </Fields>
     <LinkInterface>IItem</LinkInterface>
     <LinkInterface>IBaseObject</LinkInterface>
@@ -61,7 +61,7 @@
       <FormLink name="Keyword" refName="Keyword" />
     </Fields>
   </Object>
-  <Object name="LegendaryItemRankCost" objType="Subrecord">
+  <Object name="LegendaryItemFnamEntry" objType="Subrecord">
     <Fields>
       <UInt32 name="Unknown1" />
       <UInt32 name="Unknown2" />
@@ -70,7 +70,7 @@
       </FormLink>
     </Fields>
   </Object>
-  <Object name="LegendaryItemQualityCost" objType="Subrecord">
+  <Object name="LegendaryItemJnamEntry" objType="Subrecord">
     <Fields>
       <UInt32 name="Unknown1" />
       <UInt32 name="Unknown2" />
