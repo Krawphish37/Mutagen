@@ -9437,7 +9437,7 @@
     <Property name="Unknown3" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="VolumetricLighting" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="VOLI">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="WWiseEventData" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="WWED">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />

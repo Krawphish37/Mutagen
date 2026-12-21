@@ -10760,6 +10760,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Atmospheres.RemapLinks(mapping);
             obj.LeveledSpaceCells.RemapLinks(mapping);
             obj.SpeechChallenges.RemapLinks(mapping);
+            obj.VolumetricLightings.RemapLinks(mapping);
             obj.SurfaceBlocks.RemapLinks(mapping);
             obj.SurfacePatternConfigs.RemapLinks(mapping);
             obj.SurfacePatterns.RemapLinks(mapping);
@@ -18403,6 +18404,10 @@ namespace Mutagen.Bethesda.Starfield
                 yield return item;
             }
             foreach (var item in obj.SpeechChallenges.EnumerateFormLinks(iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.VolumetricLightings.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }
