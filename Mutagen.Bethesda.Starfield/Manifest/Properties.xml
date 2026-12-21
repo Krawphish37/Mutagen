@@ -2144,7 +2144,7 @@
     <Property name="ForcedLocations" type="ExtendedList&lt;IFormLinkGetter&lt;ILocationReferenceTypeGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="FTYP" />
   </Object>
   <Object name="FormFolderKeywordList" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="FFKW">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="FormLinkComponentLink" objType="Subrecord" recordTypes="FLKW,FLFM">
     <Property name="Keyword" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="FLKW" />
