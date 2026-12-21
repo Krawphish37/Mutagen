@@ -32,6 +32,7 @@ public partial class MagicEffectArchetype
         SoulTrap = 23,
         TurnUndead = 24,
         Guide = 25,
+        SummonDuplicate = 26,
         CureParalysis = 27,
         CureAddiction = 28,
         CurePoison = 29,
@@ -54,6 +55,7 @@ public partial class MagicEffectArchetype
         PermanentReanimate = 47,
         Jetpack = 48,
         Chameleon = 49,
+        GravityWielder = 55,
     }
 
     public MagicEffectArchetype(TypeEnum type = TypeEnum.ValueModifier)

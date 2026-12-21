@@ -6928,5 +6928,11 @@
     <Compile Include="Records\Common Subrecords\LocationUnknownKeyword_Generated.cs">
       <DependentUpon>LocationTargetRadius.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\MagicEffectSummonDuplicateArchetype_Generated.cs">
+      <DependentUpon>MagicEffect.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\MagicEffectGravityWielderArchetype_Generated.cs">
+      <DependentUpon>MagicEffect.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

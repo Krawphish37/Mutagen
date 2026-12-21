@@ -6341,6 +6341,9 @@
   <Object name="MagicEffectEnhanceWeaponArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
     <Property name="Association" type="IFormLink&lt;IObjectEffectGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
   </Object>
+  <Object name="MagicEffectGravityWielderArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
+    <Property name="Association" type="IFormLink&lt;IGravityWielderEffectDataGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  </Object>
   <Object name="MagicEffectGuideArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
     <Property name="Association" type="IFormLink&lt;IHazardGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
   </Object>
@@ -6365,6 +6368,9 @@
   </Object>
   <Object name="MagicEffectSummonCreatureArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
     <Property name="Association" type="IFormLink&lt;INpcGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  </Object>
+  <Object name="MagicEffectSummonDuplicateArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
+    <Property name="Association" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="MagicTargetFormComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB" />
   <Object name="MannequinSkinSwap" objType="Subrecord" recordTypes="MSSS,MSSI,MSSA">

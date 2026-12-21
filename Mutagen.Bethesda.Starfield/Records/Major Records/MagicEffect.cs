@@ -128,6 +128,30 @@ partial class MagicEffectBinaryCreateTranslation
                     Association = associatedItemKey.ToLink<IObjectEffectGetter>()
                 };
                 break;
+            case MagicEffectArchetype.TypeEnum.Immunity:
+                archetype = new MagicEffectImmunityModArchetype()
+                {
+                    Association = associatedItemKey.ToLink<IDamageTypeGetter>()
+                };
+                break;
+            case MagicEffectArchetype.TypeEnum.Damage:
+                archetype = new MagicEffectDamageTypeModArchetype()
+                {
+                    Association = associatedItemKey.ToLink<IDamageTypeGetter>()
+                };
+                break;
+            case MagicEffectArchetype.TypeEnum.SummonDuplicate:
+                archetype = new MagicEffectSummonDuplicateArchetype()
+                {
+                    Association = associatedItemKey.ToLink<ISpellGetter>()
+                };
+                break;
+            case MagicEffectArchetype.TypeEnum.GravityWielder:
+                archetype = new MagicEffectGravityWielderArchetype()
+                {
+                    Association = associatedItemKey.ToLink<IGravityWielderEffectDataGetter>()
+                };
+                break;
             case MagicEffectArchetype.TypeEnum.Calm:
             case MagicEffectArchetype.TypeEnum.Frenzy:
                 archetype = new MagicEffectArchetype(archetypeEnum)
@@ -183,6 +207,18 @@ partial class MagicEffectBinaryWriteTranslation
     {
         FormKeyBinaryTranslation.Instance.Write(writer, item.Archetype.AssociationKey);
     }
+}
+
+public partial class MagicEffectSummonDuplicateArchetype
+{
+    public MagicEffectArchetype.TypeEnum Type => MagicEffectArchetype.TypeEnum.SummonDuplicate;
+    public override IFormLinkIdentifier AssociationKey => Association;
+}
+
+public partial class MagicEffectGravityWielderArchetype
+{
+    public MagicEffectArchetype.TypeEnum Type => MagicEffectArchetype.TypeEnum.GravityWielder;
+    public override IFormLinkIdentifier AssociationKey => Association;
 }
 
 partial class MagicEffectBinaryOverlay
