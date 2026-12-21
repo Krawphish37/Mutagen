@@ -81,35 +81,74 @@ public class PerkFunctionParametersTests
         choice.Flags.ShouldBe(flags);
     }
 
+    // EPFB, EPF2 and EPF3 sit with an entry point's function data (EPFT): the entry ID on every entry point, the button
+    // label and flags on Add Activate Choice only, as the files hold them (ffb8b3b6).
     [Theory, MutagenModAutoData(GameRelease.Starfield)]
-    public void AbilityCarryingFunctionParameters_RereadsThem(
+    public void EntryPointWithFunctionData_RereadsItsEntryId(
         IFileSystem fileSystem,
         ModPath modPath,
         StarfieldMod mod,
         Perk perk,
-        ushort perkEntryId,
-        string buttonLabel,
-        APerkEffect.Flag flags)
+        ushort perkEntryId)
     {
         perk.Ranks.Add(new PerkRank
         {
             Effects =
             {
-                new PerkAbilityEffect
+                new PerkEntryPointAddRangeToValue
                 {
                     PerkEntryID = perkEntryId,
-                    ButtonLabel = buttonLabel,
-                    Flags = flags,
+                    From = 1,
+                    To = 2,
                 },
             },
         });
 
         using var reread = WriteAndReread(fileSystem, modPath, mod);
 
-        var ability = reread.Perks.ShouldHaveSingleItem().Ranks.ShouldHaveSingleItem().Effects.ShouldHaveSingleItem()
-            .ShouldBeAssignableTo<IPerkAbilityEffectGetter>().ShouldNotBeNull();
-        ability.PerkEntryID.ShouldBe(perkEntryId);
-        ability.ButtonLabel.ShouldNotBeNull().String.ShouldBe(buttonLabel);
-        ability.Flags.ShouldBe(flags);
+        reread.Perks.ShouldHaveSingleItem().Ranks.ShouldHaveSingleItem().Effects.ShouldHaveSingleItem()
+            .ShouldBeAssignableTo<IPerkEntryPointAddRangeToValueGetter>().ShouldNotBeNull()
+            .PerkEntryID.ShouldBe(perkEntryId);
+    }
+
+    // An entry point with no function data (no EPFT is written for it) writes no EPFB either: every EPFB in the files
+    // follows an EPFT
+    [Theory, MutagenModAutoData(GameRelease.Starfield)]
+    public void EntryPointWithoutFunctionData_WritesNoEntryId(
+        IFileSystem fileSystem,
+        ModPath modPath,
+        StarfieldMod mod,
+        Perk perk,
+        ushort perkEntryId)
+    {
+        perk.Ranks.Add(new PerkRank
+        {
+            Effects =
+            {
+                new PerkEntryPointAbsoluteValue
+                {
+                    PerkEntryID = perkEntryId,
+                },
+            },
+        });
+
+        using var reread = WriteAndReread(fileSystem, modPath, mod);
+
+        reread.Perks.ShouldHaveSingleItem().Ranks.ShouldHaveSingleItem().Effects.ShouldHaveSingleItem()
+            .ShouldBeAssignableTo<IPerkEntryPointAbsoluteValueGetter>().ShouldNotBeNull()
+            .PerkEntryID.ShouldBeNull();
+    }
+
+    // The members are where the game keeps them: not on every effect
+    [Fact]
+    public void FunctionDataMembers_AreOnTheirOwnClasses()
+    {
+        typeof(IAPerkEffectGetter).GetProperty("PerkEntryID").ShouldBeNull();
+        typeof(IAPerkEffectGetter).GetProperty("ButtonLabel").ShouldBeNull();
+        typeof(IAPerkEffectGetter).GetProperty("Flags").ShouldBeNull();
+        typeof(IAPerkEntryPointEffectGetter).GetProperty("PerkEntryID").ShouldNotBeNull();
+        typeof(IAPerkEntryPointEffectGetter).GetProperty("ButtonLabel").ShouldBeNull();
+        typeof(IPerkEntryPointAddActivateChoiceGetter).GetProperty("ButtonLabel").ShouldNotBeNull();
+        typeof(IPerkEntryPointAddActivateChoiceGetter).GetProperty("Flags").ShouldNotBeNull();
     }
 }
