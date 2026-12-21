@@ -159,6 +159,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Activator
 - Container
 - Furniture
+- Key
 - MoveableStatic
 - PackIn
 - Static
@@ -339,6 +340,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IStaticTarget
 ### Key
 - IItem
+- IPlaceableObject
 - IResearchResourceTarget
 ### Keyword
 - IKeywordLinkedReference

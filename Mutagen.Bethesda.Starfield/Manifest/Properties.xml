@@ -5682,6 +5682,7 @@
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
     <Property name="Flags" type="Key.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FLAG" />
     <Property name="ShortName" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
+    <Property name="MajorFlags" type="Key.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="Keyword" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="KYWD">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
