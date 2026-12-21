@@ -25,7 +25,7 @@
       <String name="ShortText" translated="Normal" recordType="ISTX" />
       <Data recordType="ISET">
         <Fields>
-          <CustomLogic name="TypeParse" byteLength="2" />
+          <CustomLogic name="TypeParse" byteLength="2" fills="Target" />
           <UInt16 name="UnusedISET" />
           <Enum name="Flags" byteLength="1" enumName="TerminalMenuItem.Flag" />
           <ByteArray name="UnusedISET2" byteLength="3" nullable="false" />
@@ -33,8 +33,8 @@
       </Data>
       <UInt16 name="ID" recordType="ITID" nullable="False" />
       <RefDirect name="Lock" refName="LockData" />
-      <RefDirect name="Target" refName="ATerminalMenuItemTarget" nullable="False" binary="NoGeneration" />
-      <CustomLogic name="TargetParse" >
+      <RefDirect name="Target" refName="ATerminalMenuItemTarget" nullable="False" binary="NoGeneration" selectedBy="field:TypeParse:UInt16" selectorEnum="TerminalMenuItemBinaryCreateTranslation.TypeOption" />
+      <CustomLogic name="TargetParse" fills="Target" >
         <RecordType>UNAM</RecordType>
         <RecordType>TNAM</RecordType>
         <RecordType>BNAM</RecordType>
@@ -42,31 +42,31 @@
       <RefList name="Conditions" refName="Condition" />
     </Fields>
   </Object>
-  <Object name="ATerminalMenuItemTarget" objType="Subrecord" abstract="true" />
-  <Object name="TerminalMenuItemDisplayText" objType="Subrecord" baseClass="ATerminalMenuItemTarget" >
+  <Object name="ATerminalMenuItemTarget" objType="Subrecord" abstract="true" enteredBy="TerminalMenuItem.TypeParse" />
+  <Object name="TerminalMenuItemDisplayText" objType="Subrecord" baseClass="ATerminalMenuItemTarget" selectorValue="DisplayText" >
     <Fields>
       <String name="DisplayText" translated="Normal" recordType="UNAM" />
     </Fields>
   </Object>
-  <Object name="TerminalMenuItemSubmenu" objType="Subrecord" baseClass="ATerminalMenuItemTarget" >
+  <Object name="TerminalMenuItemSubmenu" objType="Subrecord" baseClass="ATerminalMenuItemTarget" selectorValue="SubmenuTerminalMenu" >
     <Fields>
       <FormLink name="Submenu" recordType="TNAM" refName="TerminalMenu" />
     </Fields>
   </Object>
-  <Object name="TerminalMenuItemDataslate" objType="Subrecord" baseClass="ATerminalMenuItemTarget" >
+  <Object name="TerminalMenuItemDataslate" objType="Subrecord" baseClass="ATerminalMenuItemTarget" selectorValue="DataSlateBOOK" >
     <Fields>
       <FormLink name="Dataslate" recordType="BNAM" refName="Book" />
     </Fields>
   </Object>
-  <Object name="TerminalMenuItemReturnToDesktop" objType="Subrecord" baseClass="ATerminalMenuItemTarget" >
+  <Object name="TerminalMenuItemReturnToDesktop" objType="Subrecord" baseClass="ATerminalMenuItemTarget" selectorValue="ActionReturnToDesktop" >
     <Fields>
     </Fields>
   </Object>
-  <Object name="TerminalMenuItemReturnToPrevious" objType="Subrecord" baseClass="ATerminalMenuItemTarget" >
+  <Object name="TerminalMenuItemReturnToPrevious" objType="Subrecord" baseClass="ATerminalMenuItemTarget" selectorValue="ActionReturnToPrevious" >
     <Fields>
     </Fields>
   </Object>
-  <Object name="TerminalMenuItemForceRedraw" objType="Subrecord" baseClass="ATerminalMenuItemTarget" >
+  <Object name="TerminalMenuItemForceRedraw" objType="Subrecord" baseClass="ATerminalMenuItemTarget" selectorValue="ActionForceRedraw" >
     <Fields>
     </Fields>
   </Object>

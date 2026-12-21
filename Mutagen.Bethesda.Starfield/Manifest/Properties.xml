@@ -101,7 +101,7 @@
     <Property name="PreviousSibling" type="IFormLinkNullable&lt;IAStoryManagerNodeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNAM" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA,CITC" />
   </Object>
-  <Object name="ATerminalMenuItemTarget" objType="Subrecord" abstract="true" />
+  <Object name="ATerminalMenuItemTarget" objType="Subrecord" abstract="true" enteredBy="TerminalMenuItem.TypeParse" />
   <Object name="ATopicReference" objType="Subrecord" abstract="true" recordTypes="PDTO" enteredBy="ATopicReference.Factory" />
   <Object name="AVirtualMachineAdapter" objType="Subrecord" abstract="true" recordTypes="VMAD">
     <Property name="Version" type="Int16" field="Int16" nullable="false" binary="Normal" offset="0" length="2" />
@@ -9192,27 +9192,27 @@
   <Object name="TerminalMenuItem" objType="Subrecord" recordTypes="ITXT">
     <Property name="Text" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="ITXT" />
     <Property name="ShortText" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="ISTX" />
-    <Step name="TypeParse" data="ISET" offset="0" length="2" />
+    <Step name="TypeParse" fills="Target" data="ISET" offset="0" length="2" />
     <Property name="UnusedISET" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="ISET" offset="2" length="2" />
     <Property name="Flags" type="TerminalMenuItem.Flag" field="Enum" nullable="false" binary="Normal" data="ISET" offset="4" length="1" />
     <Property name="UnusedISET2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="ISET" offset="5" length="3" />
     <Property name="ID" type="UInt16" field="UInt16" nullable="false" binary="Normal" subrecords="ITID" />
     <Property name="Lock" type="LockData" field="Loqui" nullable="true" binary="Normal" subrecords="XLOC" />
-    <Property name="Target" type="ATerminalMenuItemTarget" field="Loqui" nullable="false" binary="NoGeneration" />
-    <Step name="TargetParse" subrecords="UNAM,TNAM,BNAM" />
+    <Property name="Target" type="ATerminalMenuItemTarget" field="Loqui" nullable="false" binary="NoGeneration" filledBy="TypeParse" />
+    <Step name="TargetParse" fills="Target" subrecords="UNAM,TNAM,BNAM" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
   </Object>
-  <Object name="TerminalMenuItemDataslate" baseClass="ATerminalMenuItemTarget" objType="Subrecord" recordTypes="BNAM">
-    <Property name="Dataslate" type="IFormLinkNullable&lt;IBookGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="BNAM" />
+  <Object name="TerminalMenuItemDataslate" baseClass="ATerminalMenuItemTarget" objType="Subrecord" recordTypes="BNAM" enteredBy="TerminalMenuItem.TypeParse">
+    <Property name="Dataslate" type="IFormLinkNullable&lt;IBookGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="BNAM" filledBy="TerminalMenuItem.TypeParse" />
   </Object>
-  <Object name="TerminalMenuItemDisplayText" baseClass="ATerminalMenuItemTarget" objType="Subrecord" recordTypes="UNAM">
-    <Property name="DisplayText" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="UNAM" />
+  <Object name="TerminalMenuItemDisplayText" baseClass="ATerminalMenuItemTarget" objType="Subrecord" recordTypes="UNAM" enteredBy="TerminalMenuItem.TypeParse">
+    <Property name="DisplayText" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="UNAM" filledBy="TerminalMenuItem.TypeParse" />
   </Object>
-  <Object name="TerminalMenuItemForceRedraw" baseClass="ATerminalMenuItemTarget" objType="Subrecord" />
-  <Object name="TerminalMenuItemReturnToDesktop" baseClass="ATerminalMenuItemTarget" objType="Subrecord" />
-  <Object name="TerminalMenuItemReturnToPrevious" baseClass="ATerminalMenuItemTarget" objType="Subrecord" />
-  <Object name="TerminalMenuItemSubmenu" baseClass="ATerminalMenuItemTarget" objType="Subrecord" recordTypes="TNAM">
-    <Property name="Submenu" type="IFormLinkNullable&lt;ITerminalMenuGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TNAM" />
+  <Object name="TerminalMenuItemForceRedraw" baseClass="ATerminalMenuItemTarget" objType="Subrecord" enteredBy="TerminalMenuItem.TypeParse" />
+  <Object name="TerminalMenuItemReturnToDesktop" baseClass="ATerminalMenuItemTarget" objType="Subrecord" enteredBy="TerminalMenuItem.TypeParse" />
+  <Object name="TerminalMenuItemReturnToPrevious" baseClass="ATerminalMenuItemTarget" objType="Subrecord" enteredBy="TerminalMenuItem.TypeParse" />
+  <Object name="TerminalMenuItemSubmenu" baseClass="ATerminalMenuItemTarget" objType="Subrecord" recordTypes="TNAM" enteredBy="TerminalMenuItem.TypeParse">
+    <Property name="Submenu" type="IFormLinkNullable&lt;ITerminalMenuGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TNAM" filledBy="TerminalMenuItem.TypeParse" />
   </Object>
   <Object name="TextureSet" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="TXST">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
