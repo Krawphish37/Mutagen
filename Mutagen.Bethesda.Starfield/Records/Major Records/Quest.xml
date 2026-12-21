@@ -112,9 +112,9 @@
   </Object>
   <Object name="QuestStageCompleteData" objType="Subrecord">
     <Fields>
-      <!-- QSRD twice: the number of reward entries (UInt32), the rewards, then an empty QSRD that ends them; NAM1 after it -->
-      <UInt32 name="RewardCount" recordType="QSRD" />
-      <RefList name="RewardDatas" refName="QuestStageRewardData" />
+      <!-- QSRD twice: the number of reward entries (UInt32, written from the list: in Starfield.esm it equals the
+           entries on all 15,098, 0 on 14,590), the rewards, then an empty QSRD that ends them; NAM1 after it -->
+      <RefList name="RewardDatas" refName="QuestStageRewardData" counterRecType="QSRD" allowNoCounter="false" nullable="false" />
       <Marker name="RewardDataEndMarker" recordType="QSRD" />
       <FormLink name="AffinityChange" recordType="NAM1" refName="AffinityEvent" />
     </Fields>

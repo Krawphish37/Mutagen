@@ -8156,13 +8156,13 @@
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="PcmTypeKeyword" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="LNAM" />
   </Object>
-  <Object name="QuestLogEntry" objType="Subrecord" recordTypes="QSDT,CTDA,NAM2,SCFC,CNAM,QSRD,QRXP,QRCR,QRRD,NAM1">
+  <Object name="QuestLogEntry" objType="Subrecord" recordTypes="QSDT,CTDA,NAM2,SCFC,CNAM,QSRD,NAM1">
     <Property name="Flags" type="QuestLogEntry.Flag" field="Enum" nullable="true" binary="Normal" subrecords="QSDT" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="Note" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM2" />
     <Property name="ScriptFlagComment" type="String" field="String" nullable="true" binary="Normal" subrecords="SCFC" />
     <Property name="Entry" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="CNAM" />
-    <Property name="StageCompleteDatas" type="ExtendedList&lt;QuestStageCompleteData&gt;" field="List" nullable="false" binary="Normal" subrecords="QSRD,QRXP,QRCR,QRRD,CTDA,NAM1" />
+    <Property name="StageCompleteDatas" type="ExtendedList&lt;QuestStageCompleteData&gt;" field="List" nullable="false" binary="Normal" subrecords="QSRD,NAM1" />
   </Object>
   <Object name="QuestMissionBoardPanel" objType="Subrecord" recordTypes="QMDT,QMDP,QMDS">
     <Property name="Header" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="QMDT" />
@@ -8230,11 +8230,10 @@
     <Property name="Index" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="INDX" offset="0" length="2" />
     <Property name="Flags" type="QuestStage.Flag" field="Enum" nullable="false" binary="Normal" data="INDX" offset="2" length="1" />
     <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Normal" data="INDX" offset="3" length="1" />
-    <Property name="LogEntries" type="ExtendedList&lt;QuestLogEntry&gt;" field="List" nullable="false" binary="Normal" subrecords="QSDT,CTDA,NAM2,SCFC,CNAM,QSRD,QRXP,QRCR,QRRD,NAM1" />
+    <Property name="LogEntries" type="ExtendedList&lt;QuestLogEntry&gt;" field="List" nullable="false" binary="Normal" subrecords="QSDT,CTDA,NAM2,SCFC,CNAM,QSRD,NAM1" />
   </Object>
-  <Object name="QuestStageCompleteData" objType="Subrecord" recordTypes="QSRD,QRXP,QRCR,QRRD,CTDA,NAM1">
-    <Property name="RewardCount" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="QSRD" />
-    <Property name="RewardDatas" type="ExtendedList&lt;QuestStageRewardData&gt;" field="List" nullable="false" binary="Normal" subrecords="QRXP,QRCR,QRRD,CTDA" />
+  <Object name="QuestStageCompleteData" objType="Subrecord" recordTypes="QSRD,NAM1">
+    <Property name="RewardDatas" type="ExtendedList&lt;QuestStageRewardData&gt;" field="List" nullable="false" binary="Normal" subrecords="QSRD" />
     <Marker subrecord="QSRD" />
     <Property name="AffinityChange" type="IFormLinkNullable&lt;IAffinityEventGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM1" />
   </Object>

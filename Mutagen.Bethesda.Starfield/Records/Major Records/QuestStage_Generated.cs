@@ -844,13 +844,13 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.SCFC,
                 RecordTypes.CNAM,
                 RecordTypes.QSRD,
-                RecordTypes.QRXP,
-                RecordTypes.QRCR,
-                RecordTypes.QRRD,
                 RecordTypes.NAM1,
                 RecordTypes.CITC,
                 RecordTypes.CIS1,
-                RecordTypes.CIS2);
+                RecordTypes.CIS2,
+                RecordTypes.QRXP,
+                RecordTypes.QRCR,
+                RecordTypes.QRRD);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -1350,9 +1350,6 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.SCFC:
                 case RecordTypeInts.CNAM:
                 case RecordTypeInts.QSRD:
-                case RecordTypeInts.QRXP:
-                case RecordTypeInts.QRCR:
-                case RecordTypeInts.QRRD:
                 case RecordTypeInts.NAM1:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LogEntries");
@@ -1526,9 +1523,6 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.SCFC:
                 case RecordTypeInts.CNAM:
                 case RecordTypeInts.QSRD:
-                case RecordTypeInts.QRXP:
-                case RecordTypeInts.QRCR:
-                case RecordTypeInts.QRRD:
                 case RecordTypeInts.NAM1:
                 {
                     this.LogEntries = this.ParseRepeatedTypelessSubrecord<IQuestLogEntryGetter>(

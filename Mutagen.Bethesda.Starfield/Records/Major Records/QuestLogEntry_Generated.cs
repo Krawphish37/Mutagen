@@ -998,9 +998,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.SCFC,
                 RecordTypes.CNAM,
                 RecordTypes.QSRD,
-                RecordTypes.QRXP,
-                RecordTypes.QRCR,
-                RecordTypes.QRRD,
                 RecordTypes.NAM1);
             var all = RecordCollection.Factory(
                 RecordTypes.QSDT,
@@ -1009,13 +1006,13 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.SCFC,
                 RecordTypes.CNAM,
                 RecordTypes.QSRD,
-                RecordTypes.QRXP,
-                RecordTypes.QRCR,
-                RecordTypes.QRRD,
                 RecordTypes.NAM1,
                 RecordTypes.CITC,
                 RecordTypes.CIS1,
-                RecordTypes.CIS2);
+                RecordTypes.CIS2,
+                RecordTypes.QRXP,
+                RecordTypes.QRCR,
+                RecordTypes.QRRD);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -1609,63 +1606,16 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.CTDA:
                 {
-                    if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)QuestLogEntry_FieldIndex.Flags)
-                    {
-                        if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Conditions, translationParams)) return ParseResult.Stop;
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
-                        item.Conditions.SetTo(
-                            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
-                                reader: frame,
-                                triggeringRecord: Condition_Registration.TriggerSpecs,
-                                translationParams: translationParams,
-                                transl: Condition.TryCreateFromBinary));
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)QuestLogEntry_FieldIndex.Conditions, nextRecordType);
-                    }
-                    else if (lastParsed.ParsedIndex.Value <= (int)QuestLogEntry_FieldIndex.Entry)
-                    {
-                        if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.StageCompleteDatas, translationParams)) return ParseResult.Stop;
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "StageCompleteDatas");
-                        item.StageCompleteDatas.SetTo(
-                            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<QuestStageCompleteData>.Instance.Parse(
-                                reader: frame,
-                                triggeringRecord: QuestStageCompleteData_Registration.TriggerSpecs,
-                                translationParams: translationParams,
-                                transl: QuestStageCompleteData.TryCreateFromBinary));
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)QuestLogEntry_FieldIndex.StageCompleteDatas, nextRecordType);
-                    }
-                    else
-                    {
-                        switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
-                        {
-                            case 0:
-                                if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Conditions, translationParams)) return ParseResult.Stop;
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
-                                item.Conditions.SetTo(
-                                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
-                                        reader: frame,
-                                        triggeringRecord: Condition_Registration.TriggerSpecs,
-                                        translationParams: translationParams,
-                                        transl: Condition.TryCreateFromBinary));
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)QuestLogEntry_FieldIndex.Conditions, nextRecordType);
-                            case 1:
-                                if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.StageCompleteDatas, translationParams)) return ParseResult.Stop;
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "StageCompleteDatas");
-                                item.StageCompleteDatas.SetTo(
-                                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<QuestStageCompleteData>.Instance.Parse(
-                                        reader: frame,
-                                        triggeringRecord: QuestStageCompleteData_Registration.TriggerSpecs,
-                                        translationParams: translationParams,
-                                        transl: QuestStageCompleteData.TryCreateFromBinary));
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)QuestLogEntry_FieldIndex.StageCompleteDatas, nextRecordType);
-                            default:
-                                throw new NotImplementedException();
-                        }
-                    }
+                    if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Conditions, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
+                    item.Conditions.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
+                            reader: frame,
+                            triggeringRecord: Condition_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)QuestLogEntry_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.NAM2:
                 {
@@ -1706,9 +1656,6 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)QuestLogEntry_FieldIndex.Entry;
                 }
                 case RecordTypeInts.QSRD:
-                case RecordTypeInts.QRXP:
-                case RecordTypeInts.QRCR:
-                case RecordTypeInts.QRRD:
                 case RecordTypeInts.NAM1:
                 {
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.StageCompleteDatas, translationParams)) return ParseResult.Stop;
@@ -1880,67 +1827,19 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.CTDA:
                 {
-                    if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)QuestLogEntry_FieldIndex.Flags)
-                    {
-                        if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Conditions, translationParams)) return ParseResult.Stop;
-                        this.Conditions = BinaryOverlayList.FactoryByArray<IConditionGetter>(
-                            mem: stream.RemainingMemory,
-                            package: _package,
-                            translationParams: translationParams,
-                            getter: (s, p, recConv) => ConditionBinaryOverlay.ConditionFactory(new OverlayStream(s, p), p, recConv),
-                            locs: ParseRecordLocations(
-                                stream: stream,
-                                trigger: Condition_Registration.TriggerSpecs,
-                                triggersAlwaysAreNewRecords: true,
-                                constants: _package.MetaData.Constants.SubConstants,
-                                skipHeader: false));
-                        return new ParseResult((int)QuestLogEntry_FieldIndex.Conditions, type);
-                    }
-                    else if (lastParsed.ParsedIndex.Value <= (int)QuestLogEntry_FieldIndex.Entry)
-                    {
-                        if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.StageCompleteDatas, translationParams)) return ParseResult.Stop;
-                        this.StageCompleteDatas = this.ParseRepeatedTypelessSubrecord<IQuestStageCompleteDataGetter>(
+                    if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Conditions, translationParams)) return ParseResult.Stop;
+                    this.Conditions = BinaryOverlayList.FactoryByArray<IConditionGetter>(
+                        mem: stream.RemainingMemory,
+                        package: _package,
+                        translationParams: translationParams,
+                        getter: (s, p, recConv) => ConditionBinaryOverlay.ConditionFactory(new OverlayStream(s, p), p, recConv),
+                        locs: ParseRecordLocations(
                             stream: stream,
-                            translationParams: translationParams,
-                            trigger: QuestStageCompleteData_Registration.TriggerSpecs,
-                            factory: QuestStageCompleteDataBinaryOverlay.QuestStageCompleteDataFactory);
-                        return new ParseResult((int)QuestLogEntry_FieldIndex.StageCompleteDatas, type);
-                    }
-                    else
-                    {
-                        switch (recordParseCount?.GetOrAdd(type) ?? 0)
-                        {
-                            case 0:
-                            {
-                                if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Conditions, translationParams)) return ParseResult.Stop;
-                                this.Conditions = BinaryOverlayList.FactoryByArray<IConditionGetter>(
-                                    mem: stream.RemainingMemory,
-                                    package: _package,
-                                    translationParams: translationParams,
-                                    getter: (s, p, recConv) => ConditionBinaryOverlay.ConditionFactory(new OverlayStream(s, p), p, recConv),
-                                    locs: ParseRecordLocations(
-                                        stream: stream,
-                                        trigger: Condition_Registration.TriggerSpecs,
-                                        triggersAlwaysAreNewRecords: true,
-                                        constants: _package.MetaData.Constants.SubConstants,
-                                        skipHeader: false));
-                                return new ParseResult((int)QuestLogEntry_FieldIndex.Conditions, type);
-                            }
-                            case 1:
-                            {
-                                if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.StageCompleteDatas, translationParams)) return ParseResult.Stop;
-                                this.StageCompleteDatas = this.ParseRepeatedTypelessSubrecord<IQuestStageCompleteDataGetter>(
-                                    stream: stream,
-                                    translationParams: translationParams,
-                                    trigger: QuestStageCompleteData_Registration.TriggerSpecs,
-                                    factory: QuestStageCompleteDataBinaryOverlay.QuestStageCompleteDataFactory);
-                                return new ParseResult((int)QuestLogEntry_FieldIndex.StageCompleteDatas, type);
-                            }
-                            default:
-                                throw new NotImplementedException();
-                        }
-                    }
+                            trigger: Condition_Registration.TriggerSpecs,
+                            triggersAlwaysAreNewRecords: true,
+                            constants: _package.MetaData.Constants.SubConstants,
+                            skipHeader: false));
+                    return (int)QuestLogEntry_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.NAM2:
                 {
@@ -1961,9 +1860,6 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)QuestLogEntry_FieldIndex.Entry;
                 }
                 case RecordTypeInts.QSRD:
-                case RecordTypeInts.QRXP:
-                case RecordTypeInts.QRCR:
-                case RecordTypeInts.QRRD:
                 case RecordTypeInts.NAM1:
                 {
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.StageCompleteDatas, translationParams)) return ParseResult.Stop;
