@@ -954,8 +954,8 @@
     <Property name="FeaturedItemMessage" type="IFormLinkNullable&lt;IMessageGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="FIMD" />
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
-    <Property name="Flags" type="Book.Flag" field="Enum" nullable="false" binary="Custom" data="DNAM" offset="0" length="1" reader="Flags" />
-    <Property name="Teaches" type="BookTeachTarget" field="Loqui" nullable="true" binary="Custom" data="DNAM" offset="1" length="4" reader="Teaches" />
+    <Property name="Flags" type="Book.Flag" field="Enum" nullable="false" binary="Custom" data="DNAM" offset="0" length="1" reader="Flags" fills="Flags" />
+    <Property name="Teaches" type="BookTeachTarget" field="Loqui" nullable="true" binary="Custom" data="DNAM" offset="1" length="4" reader="Teaches" fills="Teaches" />
     <Property name="TextOffsetX" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DNAM" offset="5" length="4" />
     <Property name="TextOffsetY" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DNAM" offset="9" length="4" />
     <Property name="DataSlateType" type="Book.DataSlateTypeEnum" field="Enum" nullable="false" binary="Normal" data="DNAM" offset="13" length="4" />
@@ -965,18 +965,18 @@
     <Property name="InventoryArt" type="IFormLinkNullable&lt;IStaticGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="INAM" />
     <Property name="Scene" type="IFormLinkNullable&lt;ISceneGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="GNAM" />
   </Object>
-  <Object name="BookActorValue" baseClass="BookTeachTarget" objType="Subrecord">
-    <Property name="ActorValue" type="IFormLink&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="BookActorValue" baseClass="BookTeachTarget" objType="Subrecord" enteredBy="Book.Teaches">
+    <Property name="ActorValue" type="IFormLink&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="Book.Teaches" />
   </Object>
-  <Object name="BookPerk" baseClass="BookTeachTarget" objType="Subrecord">
-    <Property name="Perk" type="IFormLink&lt;IPerkGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="BookPerk" baseClass="BookTeachTarget" objType="Subrecord" enteredBy="Book.Teaches">
+    <Property name="Perk" type="IFormLink&lt;IPerkGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="Book.Teaches" />
   </Object>
-  <Object name="BookSpell" baseClass="BookTeachTarget" objType="Subrecord">
-    <Property name="Spell" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="BookSpell" baseClass="BookTeachTarget" objType="Subrecord" enteredBy="Book.Teaches">
+    <Property name="Spell" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="Book.Teaches" />
   </Object>
-  <Object name="BookTeachTarget" objType="Subrecord" abstract="true" />
-  <Object name="BookTeachesNothing" baseClass="BookTeachTarget" objType="Subrecord">
-    <Property name="RawContent" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="BookTeachTarget" objType="Subrecord" abstract="true" enteredBy="Book.Teaches" />
+  <Object name="BookTeachesNothing" baseClass="BookTeachTarget" objType="Subrecord" enteredBy="Book.Teaches">
+    <Property name="RawContent" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="Book.Teaches" />
   </Object>
   <Object name="BoolGameplayOptionData" baseClass="AGameplayOptionData" objType="Subrecord" recordTypes="VNAM,WNAM">
     <Property name="Value1" type="Boolean" field="Bool" nullable="true" binary="Normal" subrecords="VNAM" />

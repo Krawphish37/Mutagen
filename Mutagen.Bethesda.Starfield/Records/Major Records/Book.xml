@@ -27,8 +27,8 @@
       </Data>
       <Data recordType="DNAM">
         <Fields>
-          <Enum name="Flags" enumName="Book.Flag" byteLength="1" binary="Custom" />
-          <RefDirect name="Teaches" objType="Subrecord" nullable="True" refName="BookTeachTarget" binary="Custom" byteLength="4" />
+          <Enum name="Flags" enumName="Book.Flag" byteLength="1" binary="Custom" layoutEncoding="uint8" layoutOffset="0" fills="Flags" />
+          <RefDirect name="Teaches" objType="Subrecord" nullable="True" refName="BookTeachTarget" binary="Custom" byteLength="4" selectedBy="field:Flags:bit=0,2,4" fills="Teaches" />
           <UInt32 name="TextOffsetX" />
           <UInt32 name="TextOffsetY" />
           <Enum name="DataSlateType" enumName="Book.DataSlateTypeEnum" byteLength="4" />
@@ -47,23 +47,23 @@
     <LinkInterface>IResearchResourceTarget</LinkInterface>
     <LinkInterface>IPlaceableObject</LinkInterface>
   </Object>
-  <Object name="BookTeachTarget" abstract="true" objType="Subrecord" />
-  <Object name="BookActorValue" objType="Subrecord" baseClass="BookTeachTarget">
+  <Object name="BookTeachTarget" abstract="true" objType="Subrecord" enteredBy="Book.Teaches" />
+  <Object name="BookActorValue" objType="Subrecord" baseClass="BookTeachTarget" selectorValue="0">
     <Fields>
       <FormLink name="ActorValue" refName="ActorValueInformation" />
     </Fields>
   </Object>
-  <Object name="BookPerk" objType="Subrecord" baseClass="BookTeachTarget">
+  <Object name="BookPerk" objType="Subrecord" baseClass="BookTeachTarget" selectorValue="4">
     <Fields>
       <FormLink name="Perk" refName="Perk" />
     </Fields>
   </Object>
-  <Object name="BookSpell" objType="Subrecord" baseClass="BookTeachTarget">
+  <Object name="BookSpell" objType="Subrecord" baseClass="BookTeachTarget" selectorValue="2">
     <Fields>
       <FormLink name="Spell" refName="Spell" />
     </Fields>
   </Object>
-  <Object name="BookTeachesNothing" objType="Subrecord" baseClass="BookTeachTarget">
+  <Object name="BookTeachesNothing" objType="Subrecord" baseClass="BookTeachTarget" selectorValue="none">
     <Fields>
       <UInt32 name="RawContent" default="uint.MaxValue" />
     </Fields>
