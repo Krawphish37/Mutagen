@@ -2187,6 +2187,18 @@
   <Object name="FullNameComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
   </Object>
+  <Object name="Function961ConditionData" baseClass="ConditionData" objType="Subrecord">
+    <Property name="FirstParameter" type="IFormLink&lt;IGameplayOptionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
+    <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
+  </Object>
+  <Object name="Function966ConditionData" baseClass="ConditionData" objType="Subrecord">
+    <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
+    <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
+  </Object>
   <Object name="Furniture" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="FURN">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />

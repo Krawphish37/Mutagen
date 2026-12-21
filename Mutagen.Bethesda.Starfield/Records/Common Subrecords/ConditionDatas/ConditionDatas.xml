@@ -5003,4 +5003,20 @@
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
+  <Object name="Function961ConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
+    <Fields>
+      <FormLink name="FirstParameter" refName="GameplayOption" />
+      <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
+      <Int32 name="SecondParameter" />
+      <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
+    </Fields>
+  </Object>
+  <Object name="Function966ConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
+    <Fields>
+      <Int32 name="FirstParameter" />
+      <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
+      <Int32 name="SecondParameter" />
+      <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
+    </Fields>
+  </Object>
 </Loqui>

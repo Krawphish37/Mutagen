@@ -288,6 +288,8 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             FormList_Registration.Instance,
             FormListConditionalEntry_Registration.Instance,
             FullNameComponent_Registration.Instance,
+            Function961ConditionData_Registration.Instance,
+            Function966ConditionData_Registration.Instance,
             Furniture_Registration.Instance,
             FurnitureInstanceNamingRules_Registration.Instance,
             FurnitureMarkerEntryPoints_Registration.Instance,

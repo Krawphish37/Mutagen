@@ -121,6 +121,7 @@ public partial class Condition
         WardState,
         Weather,
         WorldSpace,
+        GameplayOption,
     }
 
     public enum Function
@@ -732,6 +733,8 @@ public partial class Condition
         GetShipReactorClass = 957,
         ShipReactorHasClassKeyword = 958,
         EPIsResistanceActorValue = 960,
+        Function961 = 961,
+        Function966 = 966,
     }
 
     public static (ParameterType First, ParameterType Second) GetParameterTypes(Function function)
@@ -1032,6 +1035,7 @@ public partial class Condition
             955 => (ParameterType.Keyword, ParameterType.Integer),
             958 => (ParameterType.Keyword, ParameterType.None),
             960 => (ParameterType.ActorValue, ParameterType.None),
+            961 => (ParameterType.GameplayOption, ParameterType.None),
             _ => (ParameterType.None, ParameterType.None),
         };
     }
@@ -2401,6 +2405,10 @@ partial class ConditionBinaryCreateTranslation
                 return ShipReactorHasClassKeywordConditionData.CreateFromBinary(frame);
             case 960:
                 return EPIsResistanceActorValueConditionData.CreateFromBinary(frame);
+            case 961:
+                return Function961ConditionData.CreateFromBinary(frame);
+            case 966:
+                return Function966ConditionData.CreateFromBinary(frame);
             default:
                 return null;
         }

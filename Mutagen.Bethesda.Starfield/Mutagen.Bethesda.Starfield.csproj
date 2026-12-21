@@ -210,6 +210,12 @@
     <Compile Include="Records\Common Subrecords\ConditionDatas\AreHostileActorsNearConditionData.cs">
       <DependentUpon>ConditionDatas.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\ConditionDatas\Function961ConditionData.cs">
+      <DependentUpon>ConditionDatas.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Common Subrecords\ConditionDatas\Function966ConditionData.cs">
+      <DependentUpon>ConditionDatas.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Common Subrecords\ConditionDatas\BiomeHasKeywordConditionData.cs">
       <DependentUpon>ConditionDatas.xml</DependentUpon>
     </Compile>
@@ -6936,6 +6942,12 @@
     </Compile>
     <Compile Include="Records\Major Records\Relationship_Generated.cs">
       <DependentUpon>Relationship.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Common Subrecords\ConditionDatas\Function961ConditionData_Generated.cs">
+      <DependentUpon>ConditionDatas.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Common Subrecords\ConditionDatas\Function966ConditionData_Generated.cs">
+      <DependentUpon>ConditionDatas.xml</DependentUpon>
     </Compile>
   </ItemGroup>
 </Project>
