@@ -1706,7 +1706,7 @@
     <Property name="MajorFlags" type="DialogResponses.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="DialogResponsesAdapter" baseClass="AVirtualMachineAdapter" objType="Subrecord" recordTypes="VMAD">
-    <Property name="ScriptFragments" type="ScriptFragments" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" />
+    <Property name="ScriptFragments" type="ScriptFragments" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" fills="ScriptFragments" />
   </Object>
   <Object name="DialogSetParentQuestStage" objType="Subrecord" recordTypes="TIQS">
     <Property name="OnBegin" type="Int16" field="Int16" nullable="false" binary="Normal" offset="0" length="2" />
