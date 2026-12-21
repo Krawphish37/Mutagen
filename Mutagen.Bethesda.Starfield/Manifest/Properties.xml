@@ -8367,6 +8367,7 @@
     <Step name="HeaderLogic" fills="Flags,Priority" subrecords="RDAT" />
     <Property name="Flags" type="RegionData.RegionDataFlag" field="Enum" nullable="false" binary="NoGeneration" filledBy="HeaderLogic" />
     <Property name="Priority" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="HeaderLogic" />
+    <Property name="DataType" type="RegionData.RegionDataType" from="class" subrecord="RDAT" offset="0" length="4" note="the class, picked from RDAT 0-3" derived="handWritten" />
   </Object>
   <Object name="RegionSounds" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT" />
   <Object name="RegionWeather" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT">
