@@ -57,6 +57,7 @@ partial class TraversalReferenceBinaryCreateTranslation
         MutagenFrame frame,
         ITraversalReference item)
     {
+        var flagsAt = ValuePositionRecorder.Here(frame);
         var flags = frame.ReadInt32();
         var at = ValuePositionRecorder.Here(frame);
         if (!Enums.HasFlag(flags, HasNoTraversal))
@@ -69,6 +70,8 @@ partial class TraversalReferenceBinaryCreateTranslation
             item.Traversal.SetToNull();
         }
         item.Flags = GetFlags(flags);
+        // The no-traversal bit says whether the traversal follows; it isn't kept in Flags
+        if (flagsAt >= 0) ValuePositionRecorder.At(nameof(item.Flags), flagsAt, 4, ~(ulong)HasNoTraversal & 0xFFFF_FFFF);
 
         at = ValuePositionRecorder.Here(frame);
         item.Unknown = frame.ReadBytes(8);
