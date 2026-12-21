@@ -5790,7 +5790,7 @@
     <Property name="RankTemplate" type="IFormLinkNullable&lt;ILegendaryItemGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ENAM" />
     <Property name="MNAM" type="IFormLinkNullable&lt;ILegendaryItemGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="MNAM" />
     <Property name="LegendaryMods" type="ExtendedList&lt;LegendaryMod&gt;" field="List" nullable="true" binary="Normal" subrecords="BNAM" />
-    <Property name="LnamEntries" type="ExtendedList&lt;LegendaryItemLnamEntry&gt;" field="List" nullable="true" binary="Custom" subrecords="LNAM" reader="LnamEntries" />
+    <Property name="LnamEntries" type="ExtendedList&lt;LegendaryItemLnamEntry&gt;" field="List" nullable="true" binary="Custom" subrecords="LNAM" reader="LnamEntries" fills="LnamEntries" />
     <Property name="IncludeFilters" type="ExtendedList&lt;LegendaryFilter&gt;" field="List" nullable="true" binary="Normal" subrecords="CNAM" />
     <Property name="ExcludeFilters" type="ExtendedList&lt;LegendaryFilter&gt;" field="List" nullable="true" binary="Normal" subrecords="DNAM" />
     <Property name="FNAM" type="ExtendedList&lt;LegendaryItemRankCost&gt;" field="List" nullable="true" binary="Normal" subrecords="FNAM" />
@@ -5804,10 +5804,10 @@
     <Property name="Unknown2" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Keyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
-  <Object name="LegendaryItemLnamEntry" objType="Subrecord">
-    <Property name="Slot" type="LegendaryItem.StarSlot" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="Normal" subrecords="CTDA,CITC" />
+  <Object name="LegendaryItemLnamEntry" objType="Subrecord" enteredBy="LegendaryItem.LnamEntries">
+    <Property name="Slot" type="LegendaryItem.StarSlot" field="Enum" nullable="false" binary="Normal" filledBy="LegendaryItem.LnamEntries" />
+    <Property name="Unknown" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="LegendaryItem.LnamEntries" />
+    <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="Normal" subrecords="CTDA,CITC" filledBy="LegendaryItem.LnamEntries" />
   </Object>
   <Object name="LegendaryItemQualityCost" objType="Subrecord">
     <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
