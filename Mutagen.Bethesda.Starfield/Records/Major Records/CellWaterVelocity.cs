@@ -146,3 +146,31 @@ partial class CellBinaryOverlay
         return (int)Cell_FieldIndex.WaterVelocities;
     }
 }
+
+partial class PlacedObjectBinaryCreateTranslation
+{
+    public static partial ParseResult FillBinaryWaterVelocitiesParseCustom(MutagenFrame frame, IPlacedObjectInternal item, PreviousParse lastParsed)
+    {
+        item.WaterVelocities.SetTo(CellWaterVelocityBinaryCreateTranslation.ReadList(frame));
+        return (int)PlacedObject_FieldIndex.WaterVelocities;
+    }
+}
+
+partial class PlacedObjectBinaryWriteTranslation
+{
+    public static partial void WriteBinaryWaterVelocitiesParseCustom(MutagenWriter writer, IPlacedObjectGetter item)
+    {
+        CellWaterVelocityBinaryWriteTranslation.WriteList(writer, item.WaterVelocities);
+    }
+}
+
+partial class PlacedObjectBinaryOverlay
+{
+    public IReadOnlyList<ICellWaterVelocityGetter> WaterVelocities { get; private set; } = [];
+
+    public partial ParseResult WaterVelocitiesParseCustomParse(OverlayStream stream, int offset, PreviousParse lastParsed)
+    {
+        WaterVelocities = CellWaterVelocityBinaryOverlay.ReadList(stream, _package);
+        return (int)PlacedObject_FieldIndex.WaterVelocities;
+    }
+}

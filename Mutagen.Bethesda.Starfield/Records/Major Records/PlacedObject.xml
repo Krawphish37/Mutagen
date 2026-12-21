@@ -68,8 +68,13 @@
       <UInt32 name="BlueprintPartOrigin" recordType="XBPO" />
       <FormLink name="Layer" refName="Layer" recordType="XLYR" />
       <UInt16 name="BOLV" recordType="BOLV" unknown="true" />
-      <FormLink name="XWCN" recordType="XWCN" refName="Static" unknown="true" />
-      <ByteArray name="XWCU" recordType="XWCU" unknown="true" />
+      <!-- XWCN counts the 16-byte rows of XWCU; XWCU follows XWCN directly in every file. Read and written by hand
+           (CellWaterVelocity.cs) -->
+      <CustomLogic name="WaterVelocitiesParse">
+        <RecordType>XWCN</RecordType>
+        <RecordType>XWCU</RecordType>
+      </CustomLogic>
+      <RefList name="WaterVelocities" refName="CellWaterVelocity" binary="NoGeneration" />
       <FormLink name="Location" refName="Location" recordType="XLRL" />
       <UInt32 name="XTRI" recordType="XTRI" unknown="true" />
       <RefDirect name="LightRoundedness" refName="LightRoundness" recordType="XLRD" />

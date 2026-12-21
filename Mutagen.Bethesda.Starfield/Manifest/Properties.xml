@@ -7569,8 +7569,8 @@
     <Property name="BlueprintPartOrigin" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="XBPO" />
     <Property name="Layer" type="IFormLinkNullable&lt;ILayerGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLYR" />
     <Property name="BOLV" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="BOLV" />
-    <Property name="XWCN" type="IFormLinkNullable&lt;IStaticGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XWCN" />
-    <Property name="XWCU" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XWCU" />
+    <Step name="WaterVelocitiesParse" subrecords="XWCN,XWCU" />
+    <Property name="WaterVelocities" type="ExtendedList&lt;CellWaterVelocity&gt;" field="List" nullable="false" binary="NoGeneration" />
     <Property name="Location" type="IFormLinkNullable&lt;ILocationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLRL" />
     <Property name="XTRI" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="XTRI" />
     <Property name="LightRoundedness" type="LightRoundness" field="Loqui" nullable="true" binary="Normal" subrecords="XLRD" />
