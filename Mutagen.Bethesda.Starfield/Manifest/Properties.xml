@@ -61,8 +61,9 @@
     <Property name="PerkConditionTabCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" />
     <Property name="PerkEntryID" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="EPFB" />
   </Object>
-  <Object name="APlacedTrap" baseClass="StarfieldMajorRecord" objType="Record" abstract="true" recordTypes="VMAD,NAME,XEMI,XRGD,XRFG,XPCS,XIS2,XRNK,XLKR,XLKT,XOWN,XEZN,XLYR,XHTW,XLRT,XESP,XATP,XSCL,DATA">
+  <Object name="APlacedTrap" baseClass="StarfieldMajorRecord" objType="Record" abstract="true" recordTypes="VMAD,BFCB,NAME,XEMI,XRGD,XRFG,XPCS,XIS2,XRNK,XLKR,XLKT,XOWN,XEZN,XLYR,XHTW,XLRT,XESP,XATP,XSCL,DATA">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
+    <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Step name="TrapForm" subrecords="NAME" />
     <Property name="Emittance" type="IFormLinkNullable&lt;IEmittanceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XEMI" />
     <Property name="RagdollData" type="ExtendedList&lt;RagdollData&gt;" field="List" nullable="true" binary="Normal" subrecords="XRGD" />
@@ -1090,10 +1091,10 @@
     <Property name="UnknownGroupData" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="PersistentTimestamp" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="PersistentUnknownGroupData" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
-    <Property name="Persistent" type="ExtendedList&lt;IPlaced&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="ACHR,REFR,VMAD,NAME,XEMI,XRGD,XRFG,XPCS,XIS2,XRNK,XLKR,XLKT,XOWN,XEZN,XLYR,XHTW,XLRT,XESP,XATP,XSCL,DATA" />
+    <Property name="Persistent" type="ExtendedList&lt;IPlaced&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="ACHR,REFR,VMAD,BFCB,NAME,XEMI,XRGD,XRFG,XPCS,XIS2,XRNK,XLKR,XLKT,XOWN,XEZN,XLYR,XHTW,XLRT,XESP,XATP,XSCL,DATA" />
     <Property name="TemporaryTimestamp" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="TemporaryUnknownGroupData" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
-    <Property name="Temporary" type="ExtendedList&lt;IPlaced&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="ACHR,REFR,VMAD,NAME,XEMI,XRGD,XRFG,XPCS,XIS2,XRNK,XLKR,XLKT,XOWN,XEZN,XLYR,XHTW,XLRT,XESP,XATP,XSCL,DATA" />
+    <Property name="Temporary" type="ExtendedList&lt;IPlaced&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="ACHR,REFR,VMAD,BFCB,NAME,XEMI,XRGD,XRFG,XPCS,XIS2,XRNK,XLKR,XLKT,XOWN,XEZN,XLYR,XHTW,XLRT,XESP,XATP,XSCL,DATA" />
     <Property name="MajorFlags" type="Cell.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="CellGrid" objType="Subrecord" recordTypes="XCLC">

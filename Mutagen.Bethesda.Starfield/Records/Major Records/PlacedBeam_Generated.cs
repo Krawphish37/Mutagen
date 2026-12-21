@@ -105,6 +105,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
                 TItem VirtualMachineAdapter,
+                TItem Components,
                 TItem Emittance,
                 TItem RagdollData,
                 TItem ReferenceGroup,
@@ -136,6 +137,7 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags,
                 VirtualMachineAdapter: VirtualMachineAdapter,
+                Components: Components,
                 Emittance: Emittance,
                 RagdollData: RagdollData,
                 ReferenceGroup: ReferenceGroup,
@@ -736,26 +738,27 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         VirtualMachineAdapter = 9,
-        Emittance = 10,
-        RagdollData = 11,
-        ReferenceGroup = 12,
-        SourcePackIn = 13,
-        IgnoredBySandbox = 14,
-        OwnerFactionRank = 15,
-        LinkedReferences = 16,
-        IsLinkedRefTransient = 17,
-        Ownership = 18,
-        EncounterLocation = 19,
-        Layer = 20,
-        HeadTrackingWeight = 21,
-        LocationRefTypes = 22,
-        EnableParent = 23,
-        ActivationPoint = 24,
-        Scale = 25,
-        Position = 26,
-        Rotation = 27,
-        Comments = 28,
-        Projectile = 29,
+        Components = 10,
+        Emittance = 11,
+        RagdollData = 12,
+        ReferenceGroup = 13,
+        SourcePackIn = 14,
+        IgnoredBySandbox = 15,
+        OwnerFactionRank = 16,
+        LinkedReferences = 17,
+        IsLinkedRefTransient = 18,
+        Ownership = 19,
+        EncounterLocation = 20,
+        Layer = 21,
+        HeadTrackingWeight = 22,
+        LocationRefTypes = 23,
+        EnableParent = 24,
+        ActivationPoint = 25,
+        Scale = 26,
+        Position = 27,
+        Rotation = 28,
+        Comments = 29,
+        Projectile = 30,
     }
     #endregion
 
@@ -768,7 +771,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 30;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(PlacedBeam.Mask<>);
 
@@ -1022,6 +1025,8 @@ namespace Mutagen.Bethesda.Starfield
                 case APlacedTrap_FieldIndex.StarfieldMajorRecordFlags:
                     return (PlacedBeam_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.VirtualMachineAdapter:
+                    return (PlacedBeam_FieldIndex)((int)index);
+                case APlacedTrap_FieldIndex.Components:
                     return (PlacedBeam_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.Emittance:
                     return (PlacedBeam_FieldIndex)((int)index);
