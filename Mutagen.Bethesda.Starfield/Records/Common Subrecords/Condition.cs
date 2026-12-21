@@ -2518,6 +2518,12 @@ partial class ConditionBinaryWriteTranslation
         {
             FormLinkBinaryTranslation.Instance.Write(writer, data.LinkedReferenceKeyword);
         }
+        else if (data.RunOnType == RunOnType.LinkedReference && data.Unknown3 != 0 && data.Unknown3 != -1)
+        {
+            // The keyword was cleared: Unknown3 still holds its old FormID, which is not written back. 0 is what the
+            // files hold where a Linked Reference condition has no keyword (all 152 in the official plugins)
+            writer.Write(0);
+        }
         else
         {
             writer.Write(data.Unknown3);
