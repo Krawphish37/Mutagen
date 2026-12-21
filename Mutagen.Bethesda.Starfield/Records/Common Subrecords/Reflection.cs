@@ -88,9 +88,35 @@ partial class ReflectionBinaryWriteTranslation
         for (int i = 0; i < locations.Count; i++)
         {
             writer.Position = start + locations[i].Position;
-            FormKeyBinaryTranslation.Instance.Write(writer, links[i]);
+            if (OwnSizeForm(writer, links[i].FormKey) is { } own)
+            {
+                writer.Write(own);
+            }
+            else
+            {
+                FormKeyBinaryTranslation.Instance.Write(writer, links[i]);
+            }
         }
         writer.Position = end;
+    }
+
+    /// <summary>
+    /// A link to the plugin's own record, when the plugin being written is Small or Medium: the FormID in the form of
+    /// its size (FE or FD, then its index among its masters of that size, then the ID), or null to write it as any link.
+    /// Reflection data in the official Medium plugins stores the plugin's own records this way (kgcdoom.esm, no Medium
+    /// master: FD0076CA; sfta04.esm, one Medium master: FD0152D9). The game reading the full-index form inside
+    /// reflection data is not shown, so this form is kept. The size and index come from the plugin being written.
+    /// </summary>
+    private static uint? OwnSizeForm(MutagenWriter writer, FormKey formKey)
+    {
+        if (writer.MetaData.SeparatedMasterPackage is not SeparatedMasterPackage masters) return null;
+        if (formKey.ModKey != masters.CurrentMod || masters.OwnHeaderStyle == MasterStyle.Full) return null;
+        var marker = masters.OwnHeaderStyle == MasterStyle.Medium ? FormID.MediumMasterMarker : FormID.SmallMasterMarker;
+        foreach (var form in masters.EnumerateStoredForms(formKey))
+        {
+            if (form.Raw >> 24 == marker) return form.Raw;
+        }
+        return null;
     }
 }
 
