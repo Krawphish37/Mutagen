@@ -16,7 +16,7 @@
   <Object name="ALocationTarget" objType="Subrecord" abstract="true" enteredBy="LocationTargetRadius.Target" />
   <Object name="AMagicEffectArchetype" objType="Subrecord" abstract="true" enteredBy="MagicEffect.Archetype" />
   <Object name="ANavmeshParent" objType="Subrecord" abstract="true" enteredBy="NavmeshGeometry.Parent" />
-  <Object name="ANoteData" objType="Subrecord" abstract="true" />
+  <Object name="ANoteData" objType="Subrecord" abstract="true" enteredBy="Note.TypeParse" />
   <Object name="ANpcLevel" objType="Subrecord" abstract="true" />
   <Object name="AObjectModProperty" objType="Subrecord" abstract="true" generics="T" enteredBy="ObjectTemplate.ReadProperty">
     <Property name="Property" type="T" field="Enum" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
@@ -6734,20 +6734,20 @@
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="PickupSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="PUSH" />
     <Property name="DropdownSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="PDSH" />
-    <Step name="TypeParse" subrecords="DNAM" />
+    <Step name="TypeParse" fills="Data" subrecords="DNAM" />
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
-    <Step name="DataParse" subrecords="SNAM,PNAM" />
-    <Property name="Data" type="ANoteData" field="Loqui" nullable="false" binary="NoGeneration" />
+    <Step name="DataParse" fills="Data.Sound,Data.Scene,Data.File,Data.Terminal" subrecords="SNAM,PNAM" />
+    <Property name="Data" type="ANoteData" field="Loqui" nullable="false" binary="NoGeneration" filledBy="TypeParse" />
   </Object>
-  <Object name="NoteProgram" baseClass="ANoteData" objType="Subrecord">
-    <Property name="File" type="String" field="String" nullable="true" binary="Normal" offset="0" />
+  <Object name="NoteProgram" baseClass="ANoteData" objType="Subrecord" enteredBy="Note.TypeParse">
+    <Property name="File" type="String" field="String" nullable="true" binary="Normal" filledBy="Note.TypeParse" />
   </Object>
-  <Object name="NoteTerminal" baseClass="ANoteData" objType="Subrecord">
-    <Property name="Terminal" type="IFormLinkNullable&lt;ITerminalGetter&gt;" field="FormLink" nullable="true" binary="Normal" offset="0" length="4" />
+  <Object name="NoteTerminal" baseClass="ANoteData" objType="Subrecord" enteredBy="Note.TypeParse">
+    <Property name="Terminal" type="IFormLinkNullable&lt;ITerminalGetter&gt;" field="FormLink" nullable="true" binary="Normal" filledBy="Note.TypeParse" />
   </Object>
-  <Object name="NoteVoice" baseClass="ANoteData" objType="Subrecord">
-    <Property name="Scene" type="IFormLinkNullable&lt;ISceneGetter&gt;" field="FormLink" nullable="true" binary="Normal" offset="0" length="4" />
+  <Object name="NoteVoice" baseClass="ANoteData" objType="Subrecord" enteredBy="Note.TypeParse">
+    <Property name="Scene" type="IFormLinkNullable&lt;ISceneGetter&gt;" field="FormLink" nullable="true" binary="Normal" filledBy="Note.TypeParse" />
   </Object>
   <Object name="Npc" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="NPC_">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />

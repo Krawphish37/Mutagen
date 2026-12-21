@@ -11,32 +11,32 @@
       <RefDirect name="Model" refName="Model" />
       <RefDirect name="PickupSound" recordType="PUSH" refName="SoundReference" />
       <RefDirect name="DropdownSound" recordType="PDSH" refName="SoundReference" />
-      <CustomLogic name="TypeParse" recordType="DNAM" />
+      <CustomLogic name="TypeParse" recordType="DNAM" fills="Data" />
       <Data>
         <Fields>
           <UInt32 name="Value" />
           <Float name="Weight" />
         </Fields>
       </Data>
-      <CustomLogic name="DataParse">
+      <CustomLogic name="DataParse" fills="Data.Sound,Data.Scene,Data.File,Data.Terminal">
         <RecordType>SNAM</RecordType>
         <RecordType>PNAM</RecordType>
       </CustomLogic>
-      <RefDirect name="Data" refName="ANoteData" binary="NoGeneration" />
+      <RefDirect name="Data" refName="ANoteData" binary="NoGeneration" selectedBy="subrecord:DNAM:UInt8" selectorEnum="Note.Types" />
     </Fields>
   </Object>
-  <Object name="ANoteData" objType="Subrecord" abstract="true" />
-  <Object name="NoteVoice" objType="Subrecord" baseClass="ANoteData">
+  <Object name="ANoteData" objType="Subrecord" abstract="true" enteredBy="Note.TypeParse" />
+  <Object name="NoteVoice" objType="Subrecord" baseClass="ANoteData" selectorValue="Voice">
     <Fields>
       <FormLink name="Scene" refName="Scene" nullable="True" />
     </Fields>
   </Object>
-  <Object name="NoteProgram" objType="Subrecord" baseClass="ANoteData">
+  <Object name="NoteProgram" objType="Subrecord" baseClass="ANoteData" selectorValue="Program">
     <Fields>
       <String name="File" nullable="True" />
     </Fields>
   </Object>
-  <Object name="NoteTerminal" objType="Subrecord" baseClass="ANoteData">
+  <Object name="NoteTerminal" objType="Subrecord" baseClass="ANoteData" selectorValue="Terminal">
     <Fields>
       <FormLink name="Terminal" refName="Terminal" nullable="True" />
     </Fields>
