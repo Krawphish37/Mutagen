@@ -9315,7 +9315,8 @@
   </Object>
   <Object name="UniqueOverlayListComponentItem" objType="Subrecord">
     <Property name="Worldspace" type="IFormLink&lt;IWorldspaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Grid" type="P2Float" field="P2Float" nullable="false" binary="Normal" offset="4" length="8" />
+    <Property name="GridY" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="GridX" type="Int32" field="Int32" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="UniquePatternPlacementInfoComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Planet" type="IFormLink&lt;IPlanetGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
