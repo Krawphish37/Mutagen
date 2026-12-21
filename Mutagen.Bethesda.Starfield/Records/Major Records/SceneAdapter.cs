@@ -1,5 +1,6 @@
 ﻿using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 
 namespace Mutagen.Bethesda.Starfield;
 
@@ -9,7 +10,9 @@ partial class SceneAdapterBinaryCreateTranslation
         MutagenFrame frame,
         ISceneAdapter item)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.ScriptFragments));
         item.ScriptFragments = SceneScriptFragmentsBinaryCreateTranslation.ReadFragments(frame: frame, objectFormat: item.ObjectFormat);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 
