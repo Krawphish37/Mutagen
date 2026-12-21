@@ -9092,7 +9092,7 @@
   </Object>
   <Object name="TimeOfDayRecord" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="TODD">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="TimelineSceneAction" baseClass="ASceneAction" objType="Subrecord" recordTypes="NAM0">
     <Property name="TNAM" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="TNAM" />
