@@ -211,6 +211,15 @@ partial class CellBinaryCreateTranslation
 
 partial class CellBinaryWriteTranslation
 {
+    // Landscape is an IPlaced, so these lists take one, but a plugin only holds it among a cell's temporary records:
+    // written here it could not be read back
+    private static void ThrowIfLandscape(IPlacedGetter item, string list)
+    {
+        if (item is not ILandscapeGetter) return;
+        throw new ArgumentException(
+            $"Landscape {item.FormKey} is in the cell's {list} list, which can't hold one. Put it in the cell's {nameof(ICell.Landscape)} instead.");
+    }
+
     public static partial void CustomBinaryEndExport(MutagenWriter writer, ICellGetter obj)
     {
         try
@@ -243,6 +252,7 @@ partial class CellBinaryWriteTranslation
                             items: obj.Persistent,
                             transl: (r, item) =>
                             {
+                                ThrowIfLandscape(item, nameof(obj.Persistent));
                                 item.WriteToBinary(r);
                             });
                     }
@@ -262,11 +272,22 @@ partial class CellBinaryWriteTranslation
                         pathGrid?.WriteToBinary(writer);
                         if (obj.Temporary != null)
                         {
+                            var hasLandscape = landscape != null;
                             ListBinaryTranslation<IPlacedGetter>.Instance.Write(
                                 writer: writer,
                                 items: obj.Temporary,
                                 transl: (r, item) =>
                                 {
+                                    // One landscape in this list is read back as the cell's Landscape; a second one would be lost
+                                    if (item is ILandscapeGetter)
+                                    {
+                                        if (hasLandscape)
+                                        {
+                                            throw new ArgumentException(
+                                                $"The cell has more than one Landscape: {item.FormKey} in {nameof(obj.Temporary)} is one too many. A cell holds one, in its {nameof(obj.Landscape)}.");
+                                        }
+                                        hasLandscape = true;
+                                    }
                                     item.WriteToBinary(r);
                                 });
                         }
@@ -286,6 +307,7 @@ partial class CellBinaryWriteTranslation
                             items: obj.VisibleWhenDistant,
                             transl: (r, item) =>
                             {
+                                ThrowIfLandscape(item, nameof(obj.VisibleWhenDistant));
                                 item.WriteToBinary(r);
                             });
                     }
