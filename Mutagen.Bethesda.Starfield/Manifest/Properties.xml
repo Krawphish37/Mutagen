@@ -14,7 +14,10 @@
   <Object name="AGameplayOptionsNode" objType="Subrecord" abstract="true" />
   <Object name="AInstanceNamingRules" objType="Subrecord" abstract="true" />
   <Object name="ALocationTarget" objType="Subrecord" abstract="true" enteredBy="LocationTargetRadius.Target" />
-  <Object name="AMagicEffectArchetype" objType="Subrecord" abstract="true" enteredBy="MagicEffect.Archetype" />
+  <Object name="AMagicEffectArchetype" objType="Subrecord" abstract="true" enteredBy="MagicEffect.Archetype">
+    <Property name="AssociationKey" type="IFormLinkIdentifier" from="Association" note="the association as an untyped link" derived="handWritten" />
+    <Property name="Type" type="MagicEffectArchetype.TypeEnum" from="class" note="the archetype type of the class; MagicEffectArchetype keeps the one read (DATA 80)" derived="handWritten" />
+  </Object>
   <Object name="ANavmeshParent" objType="Subrecord" abstract="true" enteredBy="NavmeshGeometry.Parent" />
   <Object name="ANoteData" objType="Subrecord" abstract="true" enteredBy="Note.TypeParse" />
   <Object name="ANpcLevel" objType="Subrecord" abstract="true" enteredBy="Npc.Level" />
