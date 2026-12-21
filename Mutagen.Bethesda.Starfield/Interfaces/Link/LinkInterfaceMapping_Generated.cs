@@ -369,6 +369,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             {
                 Activator_Registration.Instance,
                 Container_Registration.Instance,
+                Furniture_Registration.Instance,
                 MoveableStatic_Registration.Instance,
                 PackIn_Registration.Instance,
                 Static_Registration.Instance,

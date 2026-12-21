@@ -136,14 +136,14 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<ISnapTemplateGetter> IFurnitureGetter.SnapTemplate => this.SnapTemplate;
         #endregion
         #region SnapBehavior
-        private readonly IFormLinkNullable<ISnapTemplateGetter> _SnapBehavior = new FormLinkNullable<ISnapTemplateGetter>();
-        public IFormLinkNullable<ISnapTemplateGetter> SnapBehavior
+        private readonly IFormLinkNullable<ISnapTemplateBehaviorGetter> _SnapBehavior = new FormLinkNullable<ISnapTemplateBehaviorGetter>();
+        public IFormLinkNullable<ISnapTemplateBehaviorGetter> SnapBehavior
         {
             get => _SnapBehavior;
             set => _SnapBehavior.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ISnapTemplateGetter> IFurnitureGetter.SnapBehavior => this.SnapBehavior;
+        IFormLinkNullableGetter<ISnapTemplateBehaviorGetter> IFurnitureGetter.SnapBehavior => this.SnapBehavior;
         #endregion
         #region XALG
         public UInt64? XALG { get; set; }
@@ -2396,6 +2396,7 @@ namespace Mutagen.Bethesda.Starfield
         INamed,
         INamedRequired,
         IObjectBounded,
+        IPlaceableObject,
         IScripted,
         IStarfieldMajorRecordInternal,
         IStaticTarget,
@@ -2414,7 +2415,7 @@ namespace Mutagen.Bethesda.Starfield
         new ObjectPaletteDefaults? ObjectPaletteDefaults { get; set; }
         new Transforms? Transforms { get; set; }
         new IFormLinkNullable<ISnapTemplateGetter> SnapTemplate { get; set; }
-        new IFormLinkNullable<ISnapTemplateGetter> SnapBehavior { get; set; }
+        new IFormLinkNullable<ISnapTemplateBehaviorGetter> SnapBehavior { get; set; }
         new UInt64? XALG { get; set; }
         new ExtendedList<AComponent> Components { get; }
         /// <summary>
@@ -2483,6 +2484,7 @@ namespace Mutagen.Bethesda.Starfield
         INamedGetter,
         INamedRequiredGetter,
         IObjectBoundedGetter,
+        IPlaceableObjectGetter,
         IScriptedGetter,
         IStaticTargetGetter,
         ITranslatedNamedGetter,
@@ -2505,7 +2507,7 @@ namespace Mutagen.Bethesda.Starfield
         IObjectPaletteDefaultsGetter? ObjectPaletteDefaults { get; }
         ITransformsGetter? Transforms { get; }
         IFormLinkNullableGetter<ISnapTemplateGetter> SnapTemplate { get; }
-        IFormLinkNullableGetter<ISnapTemplateGetter> SnapBehavior { get; }
+        IFormLinkNullableGetter<ISnapTemplateBehaviorGetter> SnapBehavior { get; }
         UInt64? XALG { get; }
         IReadOnlyList<IAComponentGetter> Components { get; }
         #region Name
@@ -5457,7 +5459,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region SnapBehavior
         private int? _SnapBehaviorLocation;
-        public IFormLinkNullableGetter<ISnapTemplateGetter> SnapBehavior => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISnapTemplateGetter>(_package, _recordData, _SnapBehaviorLocation);
+        public IFormLinkNullableGetter<ISnapTemplateBehaviorGetter> SnapBehavior => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISnapTemplateBehaviorGetter>(_package, _recordData, _SnapBehaviorLocation);
         #endregion
         #region XALG
         private int? _XALGLocation;
