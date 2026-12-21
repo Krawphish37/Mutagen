@@ -12,9 +12,9 @@
       <RefList name="Components" refName="AComponent" />
       <Data recordType="ACBS">
         <Fields>
-          <Enum name="Flags" enumName="Npc.Flag" byteLength="4" binary="Custom" />
+          <Enum name="Flags" enumName="Npc.Flag" byteLength="4" binary="Custom" fills="Flags" layoutDroppedBits="7" />
           <Int16 name="XpValueOffset" />
-          <RefDirect name="Level" refName="ANpcLevel" binary="Custom" generateClassMembers="false" byteLength="2" />
+          <RefDirect name="Level" refName="ANpcLevel" binary="Custom" generateClassMembers="false" byteLength="2" selectedBy="field:Flags:bit=7" layoutOffset="6" fills="Level,Flags" />
           <Int16 name="CalcMinLevel" />
           <Int16 name="CalcMaxLevel" />
           <Int16 name="DispositionBase" />
@@ -192,15 +192,15 @@
       </FormLink>
     </Fields>
   </Object>
-  <Object name="ANpcLevel" abstract="true" objType="Subrecord" />
-  <Object name="NpcLevel" baseClass="ANpcLevel" objType="Subrecord">
+  <Object name="ANpcLevel" abstract="true" objType="Subrecord" enteredBy="Npc.Level" />
+  <Object name="NpcLevel" baseClass="ANpcLevel" objType="Subrecord" selectorValue="0">
     <Fields>
       <Int16 name="Level" />
     </Fields>
   </Object>
-  <Object name="PcLevelMult" baseClass="ANpcLevel" objType="Subrecord">
+  <Object name="PcLevelMult" baseClass="ANpcLevel" objType="Subrecord" selectorValue="1">
     <Fields>
-      <Float name="LevelMult" binary="NoGeneration" />
+      <Float name="LevelMult" binary="NoGeneration" layoutEncoding="uint16/1000" />
     </Fields>
   </Object>
   <Object name="NpcFLEE" objType="Subrecord" recordType="FLEE" >
@@ -310,7 +310,7 @@
   <Object name="NpcRaceOverride" objType="Subrecord" recordType="ONA2" >
     <Fields>
       <!-- FlagParse reads the flags and then each section they name -->
-      <CustomLogic name="FlagParse" />
+      <CustomLogic name="FlagParse" fills="Size,Unknown1,Unknown2,UnarmedWeapon,Flag,Unknown5,General,Unknown7" />
       <RefDirect name="Size" refName="NpcRaceOverrideSize" nullable="true" binary="NoGeneration" />
       <RefDirect name="Unknown1" refName="NpcRaceOverrideUnknown1" nullable="true" binary="NoGeneration" />
       <RefDirect name="Unknown2" refName="NpcRaceOverrideUnknown2" nullable="true" binary="NoGeneration" />
