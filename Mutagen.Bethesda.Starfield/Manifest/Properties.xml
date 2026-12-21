@@ -4511,9 +4511,9 @@
     <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
     <Property name="Flags" type="IdleMarker.Flag" field="Enum" nullable="true" binary="Normal" subrecords="IDLF" />
-    <Step name="AnimationCount" subrecords="IDLC" />
+    <Step name="AnimationCount" fills="" writtenFrom="count:Animations" subrecords="IDLC" />
     <Property name="IdleTimer" type="Single" field="Float" nullable="true" binary="Normal" subrecords="IDLT" />
-    <Property name="Animations" type="ExtendedList&lt;IFormLinkGetter&lt;IIdleAnimationGetter&gt;&gt;" field="List" nullable="true" binary="Custom" subrecords="IDLA" reader="Animations" />
+    <Property name="Animations" type="ExtendedList&lt;IFormLinkGetter&lt;IIdleAnimationGetter&gt;&gt;" field="List" nullable="true" binary="Custom" subrecords="IDLA" reader="Animations" fills="Animations" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="ActorAction" type="IFormLinkNullable&lt;IActionRecordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RNAM" />
     <Property name="AnimationFlavor" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />

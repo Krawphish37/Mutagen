@@ -9,9 +9,9 @@
         <FormLink refName="Keyword" />
       </List>
       <Enum name="Flags" enumName="IdleMarker.Flag" recordType="IDLF" byteLength="1" />
-      <CustomLogic name="AnimationCount" recordType="IDLC" />
+      <CustomLogic name="AnimationCount" recordType="IDLC" writtenFrom="count:Animations" fills="" />
       <Float name="IdleTimer" recordType="IDLT" />
-      <List name="Animations" recordType="IDLA" binary="Custom">
+      <List name="Animations" recordType="IDLA" binary="Custom" fills="Animations">
         <FormLink refName="IdleAnimation" />
       </List>
       <RefDirect name="Model" refName="Model" />
