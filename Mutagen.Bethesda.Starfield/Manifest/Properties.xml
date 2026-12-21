@@ -9464,11 +9464,10 @@
   <Object name="WWiseKeywordMapping" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="WKMF">
     <Property name="WMTI" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="WMTI" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="WMKA" />
-    <Property name="WMSS" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="WMSS" />
-    <Property name="Items" type="ExtendedList&lt;WWiseKeywordMappingItem&gt;" field="List" nullable="false" binary="Normal" subrecords="WMSI,WMSD" />
+    <Property name="Items" type="ExtendedList&lt;WWiseKeywordMappingItem&gt;" field="List" nullable="true" binary="Normal" subrecords="WMSI,WMSS" />
   </Object>
-  <Object name="WWiseKeywordMappingItem" objType="Subrecord" recordTypes="WMSI,WMSD">
-    <Property name="WMSI" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="WMSI" />
+  <Object name="WWiseKeywordMappingItem" objType="Subrecord" recordTypes="WMSI">
+    <Property name="WMSI" type="UInt16" field="UInt16" nullable="false" binary="Normal" subrecords="WMSI" />
     <Property name="Sound" type="WWiseKeywordMappingSoundItem" field="Loqui" nullable="true" binary="Normal" subrecords="WMSD" />
   </Object>
   <Object name="WWiseKeywordMappingSoundItem" objType="Subrecord" recordTypes="WMSD">

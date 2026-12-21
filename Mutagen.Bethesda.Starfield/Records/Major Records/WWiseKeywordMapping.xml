@@ -6,13 +6,12 @@
       <List name="Keywords" recordType="WMKA" >
         <FormLink refName="Keyword" />
       </List>
-      <UInt32 name="WMSS" recordType="WMSS" unknown="true" />
-      <RefList name="Items" refName="WWiseKeywordMappingItem" />
+      <RefList name="Items" refName="WWiseKeywordMappingItem" counterRecType="WMSS" />
     </Fields>
   </Object>
   <Object name="WWiseKeywordMappingItem" objType="Subrecord" >
     <Fields>
-      <UInt16 name="WMSI" recordType="WMSI" unknown="true" />
+      <UInt16 name="WMSI" recordType="WMSI" unknown="true" nullable="False" />
       <RefDirect name="Sound" refName="WWiseKeywordMappingSoundItem" />
     </Fields>
   </Object>

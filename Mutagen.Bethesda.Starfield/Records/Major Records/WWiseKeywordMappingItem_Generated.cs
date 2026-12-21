@@ -54,9 +54,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region WMSI
-        public UInt16? WMSI { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt16? IWWiseKeywordMappingItemGetter.WMSI => this.WMSI;
+        public UInt16 WMSI { get; set; } = default(UInt16);
         #endregion
         #region Sound
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -470,7 +468,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IWWiseKeywordMappingItem>,
         IWWiseKeywordMappingItemGetter
     {
-        new UInt16? WMSI { get; set; }
+        new UInt16 WMSI { get; set; }
         new WWiseKeywordMappingSoundItem? Sound { get; set; }
     }
 
@@ -487,7 +485,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => WWiseKeywordMappingItem_Registration.Instance;
-        UInt16? WMSI { get; }
+        UInt16 WMSI { get; }
         IWWiseKeywordMappingSoundItemGetter? Sound { get; }
 
     }
@@ -698,13 +696,17 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
+        public static readonly RecordType TriggeringRecordType = RecordTypes.WMSI;
         public static RecordTriggerSpecs TriggerSpecs => _recordSpecs.Value;
         private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
         {
+            var triggers = RecordCollection.Factory(RecordTypes.WMSI);
             var all = RecordCollection.Factory(
                 RecordTypes.WMSI,
                 RecordTypes.WMSD);
-            return new RecordTriggerSpecs(allRecordTypes: all);
+            return new RecordTriggerSpecs(
+                allRecordTypes: all,
+                triggeringRecordTypes: triggers);
         });
         public static readonly Type BinaryWriteTranslation = typeof(WWiseKeywordMappingItemBinaryWriteTranslation);
         #region Interface
@@ -746,7 +748,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IWWiseKeywordMappingItem item)
         {
             ClearPartial();
-            item.WMSI = default;
+            item.WMSI = default(UInt16);
             item.Sound = null;
         }
         
@@ -848,10 +850,9 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             WWiseKeywordMappingItem.Mask<bool>? printMask = null)
         {
-            if ((printMask?.WMSI ?? true)
-                && item.WMSI is {} WMSIItem)
+            if (printMask?.WMSI ?? true)
             {
-                sb.AppendItem(WMSIItem, "WMSI");
+                sb.AppendItem(item.WMSI, "WMSI");
             }
             if ((printMask?.Sound?.Overall ?? true)
                 && item.Sound is {} SoundItem)
@@ -885,10 +886,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IWWiseKeywordMappingItemGetter item)
         {
             var hash = new HashCode();
-            if (item.WMSI is {} WMSIitem)
-            {
-                hash.Add(WMSIitem);
-            }
+            hash.Add(item.WMSI);
             if (item.Sound is {} Sounditem)
             {
                 hash.Add(Sounditem);
@@ -1064,8 +1062,10 @@ namespace Mutagen.Bethesda.Starfield
 {
     internal partial class WWiseKeywordMappingItem_Registration :
         IBinaryFactory<WWiseKeywordMappingItem>,
-        IBinaryOverlayFactory<IWWiseKeywordMappingItemGetter>
+        IBinaryOverlayFactory<IWWiseKeywordMappingItemGetter>,
+        ITriggeringRecordRegistration
     {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
         WWiseKeywordMappingItem IBinaryFactory<WWiseKeywordMappingItem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WWiseKeywordMappingItem.CreateFromBinary(frame, translationParams);
         IWWiseKeywordMappingItemGetter IBinaryOverlayFactory<IWWiseKeywordMappingItemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WWiseKeywordMappingItemBinaryOverlay.WWiseKeywordMappingItemFactory(stream, package, translationParams);
     }
@@ -1085,7 +1085,7 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.WMSI,
                 header: translationParams.ConvertToCustom(RecordTypes.WMSI));
@@ -1149,7 +1149,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.WMSD:
                 {
-                    if (lastParsed.ShortCircuit((int)WWiseKeywordMappingItem_FieldIndex.Sound, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sound");
                     item.Sound = Mutagen.Bethesda.Starfield.WWiseKeywordMappingSoundItem.CreateFromBinary(frame: frame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1226,7 +1225,7 @@ namespace Mutagen.Bethesda.Starfield
 
         #region WMSI
         private int? _WMSILocation;
-        public UInt16? WMSI => _WMSILocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _WMSILocation.Value, _package.MetaData.Constants)) : default(UInt16?);
+        public UInt16 WMSI => _WMSILocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _WMSILocation.Value, _package.MetaData.Constants)) : default(UInt16);
         #endregion
         #region Sound
         private RangeInt32? _SoundLocation;
@@ -1303,7 +1302,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.WMSD:
                 {
-                    if (lastParsed.ShortCircuit((int)WWiseKeywordMappingItem_FieldIndex.Sound, translationParams)) return ParseResult.Stop;
                     _SoundLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
                     return (int)WWiseKeywordMappingItem_FieldIndex.Sound;
                 }
