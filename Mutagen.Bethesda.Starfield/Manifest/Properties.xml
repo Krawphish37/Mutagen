@@ -7192,16 +7192,16 @@
   </Object>
   <Object name="PERS" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PERS">
     <Property name="EntryCount" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="DATA" />
-    <Step name="ItemsParse" subrecords="XXXX,DAT2" />
-    <Property name="Items" type="ExtendedList&lt;PERSItems&gt;" field="List" nullable="false" binary="NoGeneration" />
+    <Step name="ItemsParse" fills="Items" subrecords="XXXX,DAT2" />
+    <Property name="Items" type="ExtendedList&lt;PERSItems&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="ItemsParse" />
   </Object>
   <Object name="PERSItem" objType="Subrecord">
     <Property name="Record" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Unknown2" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
-  <Object name="PERSItems" objType="Subrecord">
-    <Property name="Items" type="ExtendedList&lt;PERSItem&gt;" field="List" nullable="false" binary="Normal" offset="0" />
+  <Object name="PERSItems" objType="Subrecord" enteredBy="PERS.ItemsParse">
+    <Property name="Items" type="ExtendedList&lt;PERSItem&gt;" field="List" nullable="false" binary="Normal" filledBy="PERS.ItemsParse" />
   </Object>
   <Object name="PTTA" objType="Subrecord" recordTypes="PTTA">
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />

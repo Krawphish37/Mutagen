@@ -3,14 +3,14 @@
   <Object name="PERS" recordType="PERS" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
       <UInt32 name="EntryCount" recordType="DATA" />
-      <CustomLogic name="ItemsParse">
+      <CustomLogic name="ItemsParse" fills="Items">
         <RecordType>XXXX</RecordType>
         <RecordType>DAT2</RecordType>
       </CustomLogic>
       <RefList name="Items" refName="PERSItems" unknown="true" binary="NoGeneration" />
     </Fields>
   </Object>
-  <Object name="PERSItems" objType="Subrecord">
+  <Object name="PERSItems" objType="Subrecord" enteredBy="PERS.ItemsParse">
     <Fields>
       <RefList name="Items" refName="PERSItem" unknown="true" />
     </Fields>
