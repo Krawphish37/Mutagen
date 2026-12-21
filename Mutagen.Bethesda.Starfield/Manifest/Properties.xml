@@ -811,9 +811,9 @@
   </Object>
   <Object name="BlueprintComponentBODSItem" objType="Subrecord" recordTypes="BODS">
     <Property name="Name" type="String" field="String" nullable="false" binary="Normal" subrecords="BODS" />
-    <Property name="Color1" type="Color" field="Color" nullable="false" binary="Normal" data="BODV" offset="0" length="12" />
-    <Property name="Color2" type="Color" field="Color" nullable="false" binary="Normal" data="BODV" offset="12" length="12" />
-    <Property name="Color3" type="Color" field="Color" nullable="false" binary="Normal" data="BODV" offset="24" length="12" />
+    <Property name="Color1" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="BODV" offset="0" length="12" />
+    <Property name="Color2" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="BODV" offset="12" length="12" />
+    <Property name="Color3" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="BODV" offset="24" length="12" />
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" data="BODV" offset="36" length="4" />
   </Object>
   <Object name="BlueprintComponentBODSRow" objType="Subrecord" recordTypes="BODC">

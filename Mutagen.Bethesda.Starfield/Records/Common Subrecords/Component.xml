@@ -346,9 +346,9 @@
       <String name="Name" recordType="BODS" nullable="false" />
       <Data recordType="BODV" >
         <Fields>
-          <Color name="Color1" binaryType="NoAlphaFloat" unknown="true" />
-          <Color name="Color2" binaryType="NoAlphaFloat" unknown="true" />
-          <Color name="Color3" binaryType="NoAlphaFloat" unknown="true" />
+          <P3Float name="Color1" unknown="true" />
+          <P3Float name="Color2" unknown="true" />
+          <P3Float name="Color3" unknown="true" />
           <Int32 name="Unknown" unknown="true" />
         </Fields>
       </Data>
