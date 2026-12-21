@@ -7488,10 +7488,13 @@
     <Property name="Ownership" type="Ownership" field="Loqui" nullable="true" binary="Normal" subrecords="XOWN" />
     <Property name="EncounterLocation" type="IFormLinkNullable&lt;ILocationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XEZN" />
     <Property name="GeometryDirtinessScale" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XGDS" />
+    <Property name="GroupedPackIn" type="GroupedPackIn" field="Loqui" nullable="true" binary="Normal" subrecords="XWPK" />
+    <Property name="BlueprintPartOrigin" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="XBPO" />
     <Property name="Layer" type="IFormLinkNullable&lt;ILayerGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLYR" />
     <Property name="Location" type="IFormLinkNullable&lt;ILocationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLRL" />
     <Property name="HeadTrackingWeight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XHTW" />
     <Property name="LocationRefTypes" type="ExtendedList&lt;IFormLinkGetter&lt;ILocationReferenceTypeGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="XLRT" />
+    <Property name="AttachRef" type="IFormLinkNullable&lt;IPlacedGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XATR" />
     <Property name="RagdollBipedRotation" type="P3Float" field="P3Float" nullable="true" binary="Normal" subrecords="XRGB" />
     <Property name="Health" type="Percent" field="Percent" nullable="true" binary="Normal" subrecords="XHLT" />
     <Property name="EnableParent" type="EnableParent" field="Loqui" nullable="true" binary="Normal" subrecords="XESP" />
