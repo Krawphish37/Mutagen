@@ -11,7 +11,15 @@
       <Int32 name="MUID" recordType="MUID" unknown="true" />
       <Data recordType="ENIT">
         <Fields>
-          <ByteArray name="UnknownENIT" byteLength="27" nullable="false" />
+          <!-- Split of official's 27-byte UnknownENIT; bytes 14-18 stay one piece (always 06 00 00 00 00, so where a field ends is not shown) -->
+          <Int32 name="Unknown1" />
+          <UInt32 name="Unknown2" />
+          <UInt8 name="Unknown3" />
+          <Int32 name="Unknown4" />
+          <UInt8 name="Unknown5" />
+          <ByteArray name="Unknown6" byteLength="5" nullable="False" />
+          <FormLink name="Unknown7" refName="ObjectEffect" />
+          <UInt32 name="Unknown8" />
         </Fields>
       </Data>
       <RefList name="Effects" refName="Effect" nullable="False" />

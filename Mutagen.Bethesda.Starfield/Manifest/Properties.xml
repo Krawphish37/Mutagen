@@ -6917,7 +6917,14 @@
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="MAGF" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="MAGF" />
     <Property name="MUID" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="MUID" />
-    <Property name="UnknownENIT" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="ENIT" offset="0" length="27" />
+    <Property name="Unknown1" type="Int32" field="Int32" nullable="false" binary="Normal" data="ENIT" offset="0" length="4" />
+    <Property name="Unknown2" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="ENIT" offset="4" length="4" />
+    <Property name="Unknown3" type="Byte" field="UInt8" nullable="false" binary="Normal" data="ENIT" offset="8" length="1" />
+    <Property name="Unknown4" type="Int32" field="Int32" nullable="false" binary="Normal" data="ENIT" offset="9" length="4" />
+    <Property name="Unknown5" type="Byte" field="UInt8" nullable="false" binary="Normal" data="ENIT" offset="13" length="1" />
+    <Property name="Unknown6" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="ENIT" offset="14" length="5" />
+    <Property name="Unknown7" type="IFormLink&lt;IObjectEffectGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="ENIT" offset="19" length="4" />
+    <Property name="Unknown8" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="ENIT" offset="23" length="4" />
     <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFID,EFIT,CTDA,MNAM,ANAM,ZNAM,MAGF,EFIF,MUID" />
   </Object>
   <Object name="ObjectModBoolProperty" baseClass="AObjectModProperty" objType="Subrecord" generics="T">
