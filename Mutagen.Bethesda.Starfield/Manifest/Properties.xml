@@ -7618,8 +7618,8 @@
     <Property name="Format" type="PlacedObjectDebugTextFormat" field="Loqui" nullable="true" binary="Normal" subrecords="XDTF" />
   </Object>
   <Object name="PlacedObjectDebugTextFormat" objType="Subrecord" recordTypes="XDTF">
-    <Property name="Size" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Color" type="Color" field="Color" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Color" type="Color" field="Color" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Size" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="PlacedObjectGoboAnimatedProperties" objType="Subrecord" recordTypes="XLGD">
     <Property name="StaticRotation" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
