@@ -181,20 +181,6 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region WaterVelocities
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<CellWaterVelocity> _WaterVelocities = new ExtendedList<CellWaterVelocity>();
-        public ExtendedList<CellWaterVelocity> WaterVelocities
-        {
-            get => this._WaterVelocities;
-            init => this._WaterVelocities = value;
-        }
-        #region Interface Members
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<ICellWaterVelocityGetter> ICellGetter.WaterVelocities => _WaterVelocities;
-        #endregion
-
-        #endregion
         #region CellSkyRegion
         private readonly IFormLinkNullable<IRegionGetter> _CellSkyRegion = new FormLinkNullable<IRegionGetter>();
         public IFormLinkNullable<IRegionGetter> CellSkyRegion
@@ -342,6 +328,20 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ICellGetter.EnvironmentMap => this.EnvironmentMap;
         #endregion
+        #region WaterVelocities
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<CellWaterVelocity> _WaterVelocities = new ExtendedList<CellWaterVelocity>();
+        public ExtendedList<CellWaterVelocity> WaterVelocities
+        {
+            get => this._WaterVelocities;
+            init => this._WaterVelocities = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<ICellWaterVelocityGetter> ICellGetter.WaterVelocities => _WaterVelocities;
+        #endregion
+
+        #endregion
         #region Traversals
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<TraversalReference>? _Traversals;
@@ -454,7 +454,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.WaterHeight = initialValue;
                 this.XILS = initialValue;
                 this.LightLayers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellLightLayer.Mask<TItem>?>>?>(initialValue, []);
-                this.WaterVelocities = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellWaterVelocity.Mask<TItem>?>>?>(initialValue, []);
                 this.CellSkyRegion = initialValue;
                 this.Ownership = new MaskItem<TItem, Ownership.Mask<TItem>?>(initialValue, new Ownership.Mask<TItem>(initialValue));
                 this.Location = initialValue;
@@ -472,6 +471,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.LinkedReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedReferences.Mask<TItem>?>>?>(initialValue, []);
                 this.IsLinkedRefTransient = initialValue;
                 this.EnvironmentMap = initialValue;
+                this.WaterVelocities = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellWaterVelocity.Mask<TItem>?>>?>(initialValue, []);
                 this.Traversals = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TraversalReference.Mask<TItem>?>>?>(initialValue, []);
                 this.NumTraversalFluffBytes = initialValue;
                 this.NavigationMeshes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMesh.Mask<TItem>?>>?>(initialValue, []);
@@ -505,7 +505,6 @@ namespace Mutagen.Bethesda.Starfield
                 TItem WaterHeight,
                 TItem XILS,
                 TItem LightLayers,
-                TItem WaterVelocities,
                 TItem CellSkyRegion,
                 TItem Ownership,
                 TItem Location,
@@ -523,6 +522,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem LinkedReferences,
                 TItem IsLinkedRefTransient,
                 TItem EnvironmentMap,
+                TItem WaterVelocities,
                 TItem Traversals,
                 TItem NumTraversalFluffBytes,
                 TItem NavigationMeshes,
@@ -555,7 +555,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.WaterHeight = WaterHeight;
                 this.XILS = XILS;
                 this.LightLayers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellLightLayer.Mask<TItem>?>>?>(LightLayers, []);
-                this.WaterVelocities = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellWaterVelocity.Mask<TItem>?>>?>(WaterVelocities, []);
                 this.CellSkyRegion = CellSkyRegion;
                 this.Ownership = new MaskItem<TItem, Ownership.Mask<TItem>?>(Ownership, new Ownership.Mask<TItem>(Ownership));
                 this.Location = Location;
@@ -573,6 +572,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.LinkedReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedReferences.Mask<TItem>?>>?>(LinkedReferences, []);
                 this.IsLinkedRefTransient = IsLinkedRefTransient;
                 this.EnvironmentMap = EnvironmentMap;
+                this.WaterVelocities = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellWaterVelocity.Mask<TItem>?>>?>(WaterVelocities, []);
                 this.Traversals = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TraversalReference.Mask<TItem>?>>?>(Traversals, []);
                 this.NumTraversalFluffBytes = NumTraversalFluffBytes;
                 this.NavigationMeshes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMesh.Mask<TItem>?>>?>(NavigationMeshes, []);
@@ -605,7 +605,6 @@ namespace Mutagen.Bethesda.Starfield
             public TItem WaterHeight;
             public TItem XILS;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellLightLayer.Mask<TItem>?>>?>? LightLayers;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellWaterVelocity.Mask<TItem>?>>?>? WaterVelocities;
             public TItem CellSkyRegion;
             public MaskItem<TItem, Ownership.Mask<TItem>?>? Ownership { get; set; }
             public TItem Location;
@@ -623,6 +622,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedReferences.Mask<TItem>?>>?>? LinkedReferences;
             public TItem IsLinkedRefTransient;
             public TItem EnvironmentMap;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellWaterVelocity.Mask<TItem>?>>?>? WaterVelocities;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TraversalReference.Mask<TItem>?>>?>? Traversals;
             public TItem NumTraversalFluffBytes;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMesh.Mask<TItem>?>>?>? NavigationMeshes;
@@ -657,7 +657,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.WaterHeight, rhs.WaterHeight)) return false;
                 if (!object.Equals(this.XILS, rhs.XILS)) return false;
                 if (!object.Equals(this.LightLayers, rhs.LightLayers)) return false;
-                if (!object.Equals(this.WaterVelocities, rhs.WaterVelocities)) return false;
                 if (!object.Equals(this.CellSkyRegion, rhs.CellSkyRegion)) return false;
                 if (!object.Equals(this.Ownership, rhs.Ownership)) return false;
                 if (!object.Equals(this.Location, rhs.Location)) return false;
@@ -675,6 +674,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.LinkedReferences, rhs.LinkedReferences)) return false;
                 if (!object.Equals(this.IsLinkedRefTransient, rhs.IsLinkedRefTransient)) return false;
                 if (!object.Equals(this.EnvironmentMap, rhs.EnvironmentMap)) return false;
+                if (!object.Equals(this.WaterVelocities, rhs.WaterVelocities)) return false;
                 if (!object.Equals(this.Traversals, rhs.Traversals)) return false;
                 if (!object.Equals(this.NumTraversalFluffBytes, rhs.NumTraversalFluffBytes)) return false;
                 if (!object.Equals(this.NavigationMeshes, rhs.NavigationMeshes)) return false;
@@ -701,7 +701,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.WaterHeight);
                 hash.Add(this.XILS);
                 hash.Add(this.LightLayers);
-                hash.Add(this.WaterVelocities);
                 hash.Add(this.CellSkyRegion);
                 hash.Add(this.Ownership);
                 hash.Add(this.Location);
@@ -719,6 +718,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.LinkedReferences);
                 hash.Add(this.IsLinkedRefTransient);
                 hash.Add(this.EnvironmentMap);
+                hash.Add(this.WaterVelocities);
                 hash.Add(this.Traversals);
                 hash.Add(this.NumTraversalFluffBytes);
                 hash.Add(this.NavigationMeshes);
@@ -784,18 +784,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.WaterVelocities != null)
-                {
-                    if (!eval(this.WaterVelocities.Overall)) return false;
-                    if (this.WaterVelocities.Specific != null)
-                    {
-                        foreach (var item in this.WaterVelocities.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
                 if (!eval(this.CellSkyRegion)) return false;
                 if (Ownership != null)
                 {
@@ -839,6 +827,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.IsLinkedRefTransient)) return false;
                 if (!eval(this.EnvironmentMap)) return false;
+                if (this.WaterVelocities != null)
+                {
+                    if (!eval(this.WaterVelocities.Overall)) return false;
+                    if (this.WaterVelocities.Specific != null)
+                    {
+                        foreach (var item in this.WaterVelocities.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (this.Traversals != null)
                 {
                     if (!eval(this.Traversals.Overall)) return false;
@@ -946,18 +946,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.WaterVelocities != null)
-                {
-                    if (eval(this.WaterVelocities.Overall)) return true;
-                    if (this.WaterVelocities.Specific != null)
-                    {
-                        foreach (var item in this.WaterVelocities.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
-                }
                 if (eval(this.CellSkyRegion)) return true;
                 if (Ownership != null)
                 {
@@ -1001,6 +989,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.IsLinkedRefTransient)) return true;
                 if (eval(this.EnvironmentMap)) return true;
+                if (this.WaterVelocities != null)
+                {
+                    if (eval(this.WaterVelocities.Overall)) return true;
+                    if (this.WaterVelocities.Specific != null)
+                    {
+                        foreach (var item in this.WaterVelocities.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (this.Traversals != null)
                 {
                     if (eval(this.Traversals.Overall)) return true;
@@ -1109,21 +1109,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (WaterVelocities != null)
-                {
-                    obj.WaterVelocities = new MaskItem<R, IEnumerable<MaskItemIndexed<R, CellWaterVelocity.Mask<R>?>>?>(eval(this.WaterVelocities.Overall), []);
-                    if (WaterVelocities.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, CellWaterVelocity.Mask<R>?>>();
-                        obj.WaterVelocities.Specific = l;
-                        foreach (var item in WaterVelocities.Specific)
-                        {
-                            MaskItemIndexed<R, CellWaterVelocity.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, CellWaterVelocity.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
                 obj.CellSkyRegion = eval(this.CellSkyRegion);
                 obj.Ownership = this.Ownership == null ? null : new MaskItem<R, Ownership.Mask<R>?>(eval(this.Ownership.Overall), this.Ownership.Specific?.Translate(eval));
                 obj.Location = eval(this.Location);
@@ -1169,6 +1154,21 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.IsLinkedRefTransient = eval(this.IsLinkedRefTransient);
                 obj.EnvironmentMap = eval(this.EnvironmentMap);
+                if (WaterVelocities != null)
+                {
+                    obj.WaterVelocities = new MaskItem<R, IEnumerable<MaskItemIndexed<R, CellWaterVelocity.Mask<R>?>>?>(eval(this.WaterVelocities.Overall), []);
+                    if (WaterVelocities.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, CellWaterVelocity.Mask<R>?>>();
+                        obj.WaterVelocities.Specific = l;
+                        foreach (var item in WaterVelocities.Specific)
+                        {
+                            MaskItemIndexed<R, CellWaterVelocity.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, CellWaterVelocity.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
                 if (Traversals != null)
                 {
                     obj.Traversals = new MaskItem<R, IEnumerable<MaskItemIndexed<R, TraversalReference.Mask<R>?>>?>(eval(this.Traversals.Overall), []);
@@ -1326,25 +1326,6 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.WaterVelocities?.Overall ?? true)
-                        && WaterVelocities is {} WaterVelocitiesItem)
-                    {
-                        sb.AppendLine("WaterVelocities =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(WaterVelocitiesItem.Overall);
-                            if (WaterVelocitiesItem.Specific != null)
-                            {
-                                foreach (var subItem in WaterVelocitiesItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
-                    }
                     if (printMask?.CellSkyRegion ?? true)
                     {
                         sb.AppendItem(CellSkyRegion, "CellSkyRegion");
@@ -1442,6 +1423,25 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.EnvironmentMap ?? true)
                     {
                         sb.AppendItem(EnvironmentMap, "EnvironmentMap");
+                    }
+                    if ((printMask?.WaterVelocities?.Overall ?? true)
+                        && WaterVelocities is {} WaterVelocitiesItem)
+                    {
+                        sb.AppendLine("WaterVelocities =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(WaterVelocitiesItem.Overall);
+                            if (WaterVelocitiesItem.Specific != null)
+                            {
+                                foreach (var subItem in WaterVelocitiesItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
                     }
                     if ((printMask?.Traversals?.Overall ?? true)
                         && Traversals is {} TraversalsItem)
@@ -1568,7 +1568,6 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? WaterHeight;
             public Exception? XILS;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>? LightLayers;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellWaterVelocity.ErrorMask?>>?>? WaterVelocities;
             public Exception? CellSkyRegion;
             public MaskItem<Exception?, Ownership.ErrorMask?>? Ownership;
             public Exception? Location;
@@ -1586,6 +1585,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedReferences.ErrorMask?>>?>? LinkedReferences;
             public Exception? IsLinkedRefTransient;
             public Exception? EnvironmentMap;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellWaterVelocity.ErrorMask?>>?>? WaterVelocities;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TraversalReference.ErrorMask?>>?>? Traversals;
             public Exception? NumTraversalFluffBytes;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMesh.ErrorMask?>>?>? NavigationMeshes;
@@ -1625,8 +1625,6 @@ namespace Mutagen.Bethesda.Starfield
                         return XILS;
                     case Cell_FieldIndex.LightLayers:
                         return LightLayers;
-                    case Cell_FieldIndex.WaterVelocities:
-                        return WaterVelocities;
                     case Cell_FieldIndex.CellSkyRegion:
                         return CellSkyRegion;
                     case Cell_FieldIndex.Ownership:
@@ -1661,6 +1659,8 @@ namespace Mutagen.Bethesda.Starfield
                         return IsLinkedRefTransient;
                     case Cell_FieldIndex.EnvironmentMap:
                         return EnvironmentMap;
+                    case Cell_FieldIndex.WaterVelocities:
+                        return WaterVelocities;
                     case Cell_FieldIndex.Traversals:
                         return Traversals;
                     case Cell_FieldIndex.NumTraversalFluffBytes:
@@ -1723,9 +1723,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.LightLayers:
                         this.LightLayers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>(ex, null);
                         break;
-                    case Cell_FieldIndex.WaterVelocities:
-                        this.WaterVelocities = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellWaterVelocity.ErrorMask?>>?>(ex, null);
-                        break;
                     case Cell_FieldIndex.CellSkyRegion:
                         this.CellSkyRegion = ex;
                         break;
@@ -1776,6 +1773,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Cell_FieldIndex.EnvironmentMap:
                         this.EnvironmentMap = ex;
+                        break;
+                    case Cell_FieldIndex.WaterVelocities:
+                        this.WaterVelocities = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellWaterVelocity.ErrorMask?>>?>(ex, null);
                         break;
                     case Cell_FieldIndex.Traversals:
                         this.Traversals = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TraversalReference.ErrorMask?>>?>(ex, null);
@@ -1851,9 +1851,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.LightLayers:
                         this.LightLayers = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>)obj;
                         break;
-                    case Cell_FieldIndex.WaterVelocities:
-                        this.WaterVelocities = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellWaterVelocity.ErrorMask?>>?>)obj;
-                        break;
                     case Cell_FieldIndex.CellSkyRegion:
                         this.CellSkyRegion = (Exception?)obj;
                         break;
@@ -1904,6 +1901,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Cell_FieldIndex.EnvironmentMap:
                         this.EnvironmentMap = (Exception?)obj;
+                        break;
+                    case Cell_FieldIndex.WaterVelocities:
+                        this.WaterVelocities = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellWaterVelocity.ErrorMask?>>?>)obj;
                         break;
                     case Cell_FieldIndex.Traversals:
                         this.Traversals = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TraversalReference.ErrorMask?>>?>)obj;
@@ -1957,7 +1957,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (WaterHeight != null) return true;
                 if (XILS != null) return true;
                 if (LightLayers != null) return true;
-                if (WaterVelocities != null) return true;
                 if (CellSkyRegion != null) return true;
                 if (Ownership != null) return true;
                 if (Location != null) return true;
@@ -1975,6 +1974,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (LinkedReferences != null) return true;
                 if (IsLinkedRefTransient != null) return true;
                 if (EnvironmentMap != null) return true;
+                if (WaterVelocities != null) return true;
                 if (Traversals != null) return true;
                 if (NumTraversalFluffBytes != null) return true;
                 if (NavigationMeshes != null) return true;
@@ -2066,24 +2066,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (WaterVelocities is {} WaterVelocitiesItem)
-                {
-                    sb.AppendLine("WaterVelocities =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(WaterVelocitiesItem.Overall);
-                        if (WaterVelocitiesItem.Specific != null)
-                        {
-                            foreach (var subItem in WaterVelocitiesItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
                 {
                     sb.AppendItem(CellSkyRegion, "CellSkyRegion");
                 }
@@ -2162,6 +2144,24 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(EnvironmentMap, "EnvironmentMap");
+                }
+                if (WaterVelocities is {} WaterVelocitiesItem)
+                {
+                    sb.AppendLine("WaterVelocities =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(WaterVelocitiesItem.Overall);
+                        if (WaterVelocitiesItem.Specific != null)
+                        {
+                            foreach (var subItem in WaterVelocitiesItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
                 }
                 if (Traversals is {} TraversalsItem)
                 {
@@ -2274,7 +2274,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.WaterHeight = this.WaterHeight.Combine(rhs.WaterHeight);
                 ret.XILS = this.XILS.Combine(rhs.XILS);
                 ret.LightLayers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.LightLayers?.Overall, rhs.LightLayers?.Overall), Noggog.ExceptionExt.Combine(this.LightLayers?.Specific, rhs.LightLayers?.Specific));
-                ret.WaterVelocities = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellWaterVelocity.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.WaterVelocities?.Overall, rhs.WaterVelocities?.Overall), Noggog.ExceptionExt.Combine(this.WaterVelocities?.Specific, rhs.WaterVelocities?.Specific));
                 ret.CellSkyRegion = this.CellSkyRegion.Combine(rhs.CellSkyRegion);
                 ret.Ownership = this.Ownership.Combine(rhs.Ownership, (l, r) => l.Combine(r));
                 ret.Location = this.Location.Combine(rhs.Location);
@@ -2292,6 +2291,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.LinkedReferences = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedReferences.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.LinkedReferences?.Overall, rhs.LinkedReferences?.Overall), Noggog.ExceptionExt.Combine(this.LinkedReferences?.Specific, rhs.LinkedReferences?.Specific));
                 ret.IsLinkedRefTransient = this.IsLinkedRefTransient.Combine(rhs.IsLinkedRefTransient);
                 ret.EnvironmentMap = this.EnvironmentMap.Combine(rhs.EnvironmentMap);
+                ret.WaterVelocities = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellWaterVelocity.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.WaterVelocities?.Overall, rhs.WaterVelocities?.Overall), Noggog.ExceptionExt.Combine(this.WaterVelocities?.Specific, rhs.WaterVelocities?.Specific));
                 ret.Traversals = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TraversalReference.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Traversals?.Overall, rhs.Traversals?.Overall), Noggog.ExceptionExt.Combine(this.Traversals?.Specific, rhs.Traversals?.Specific));
                 ret.NumTraversalFluffBytes = this.NumTraversalFluffBytes.Combine(rhs.NumTraversalFluffBytes);
                 ret.NavigationMeshes = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMesh.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.NavigationMeshes?.Overall, rhs.NavigationMeshes?.Overall), Noggog.ExceptionExt.Combine(this.NavigationMeshes?.Specific, rhs.NavigationMeshes?.Specific));
@@ -2335,7 +2335,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool WaterHeight;
             public bool XILS;
             public CellLightLayer.TranslationMask? LightLayers;
-            public CellWaterVelocity.TranslationMask? WaterVelocities;
             public bool CellSkyRegion;
             public Ownership.TranslationMask? Ownership;
             public bool Location;
@@ -2353,6 +2352,7 @@ namespace Mutagen.Bethesda.Starfield
             public LinkedReferences.TranslationMask? LinkedReferences;
             public bool IsLinkedRefTransient;
             public bool EnvironmentMap;
+            public CellWaterVelocity.TranslationMask? WaterVelocities;
             public TraversalReference.TranslationMask? Traversals;
             public bool NumTraversalFluffBytes;
             public NavigationMesh.TranslationMask? NavigationMeshes;
@@ -2417,7 +2417,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((WaterHeight, null));
                 ret.Add((XILS, null));
                 ret.Add((LightLayers == null ? DefaultOn : !LightLayers.GetCrystal().CopyNothing, LightLayers?.GetCrystal()));
-                ret.Add((WaterVelocities == null ? DefaultOn : !WaterVelocities.GetCrystal().CopyNothing, WaterVelocities?.GetCrystal()));
                 ret.Add((CellSkyRegion, null));
                 ret.Add((Ownership != null ? Ownership.OnOverall : DefaultOn, Ownership?.GetCrystal()));
                 ret.Add((Location, null));
@@ -2435,6 +2434,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((LinkedReferences == null ? DefaultOn : !LinkedReferences.GetCrystal().CopyNothing, LinkedReferences?.GetCrystal()));
                 ret.Add((IsLinkedRefTransient, null));
                 ret.Add((EnvironmentMap, null));
+                ret.Add((WaterVelocities == null ? DefaultOn : !WaterVelocities.GetCrystal().CopyNothing, WaterVelocities?.GetCrystal()));
                 ret.Add((Traversals == null ? DefaultOn : !Traversals.GetCrystal().CopyNothing, Traversals?.GetCrystal()));
                 ret.Add((NumTraversalFluffBytes, null));
                 ret.Add((NavigationMeshes == null ? DefaultOn : !NavigationMeshes.GetCrystal().CopyNothing, NavigationMeshes?.GetCrystal()));
@@ -2662,7 +2662,6 @@ namespace Mutagen.Bethesda.Starfield
         new Single? WaterHeight { get; set; }
         new Single? XILS { get; set; }
         new ExtendedList<CellLightLayer> LightLayers { get; }
-        new ExtendedList<CellWaterVelocity> WaterVelocities { get; }
         new IFormLinkNullable<IRegionGetter> CellSkyRegion { get; set; }
         new Ownership? Ownership { get; set; }
         new IFormLinkNullable<ILocationGetter> Location { get; set; }
@@ -2680,6 +2679,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<LinkedReferences> LinkedReferences { get; }
         new Boolean IsLinkedRefTransient { get; set; }
         new String? EnvironmentMap { get; set; }
+        new ExtendedList<CellWaterVelocity> WaterVelocities { get; }
         new ExtendedList<TraversalReference>? Traversals { get; set; }
         new UInt32 NumTraversalFluffBytes { get; set; }
         new ExtendedList<NavigationMesh> NavigationMeshes { get; }
@@ -2737,7 +2737,6 @@ namespace Mutagen.Bethesda.Starfield
         Single? WaterHeight { get; }
         Single? XILS { get; }
         IReadOnlyList<ICellLightLayerGetter> LightLayers { get; }
-        IReadOnlyList<ICellWaterVelocityGetter> WaterVelocities { get; }
         IFormLinkNullableGetter<IRegionGetter> CellSkyRegion { get; }
         IOwnershipGetter? Ownership { get; }
         IFormLinkNullableGetter<ILocationGetter> Location { get; }
@@ -2755,6 +2754,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<ILinkedReferencesGetter> LinkedReferences { get; }
         Boolean IsLinkedRefTransient { get; }
         String? EnvironmentMap { get; }
+        IReadOnlyList<ICellWaterVelocityGetter> WaterVelocities { get; }
         IReadOnlyList<ITraversalReferenceGetter>? Traversals { get; }
         UInt32 NumTraversalFluffBytes { get; }
         IReadOnlyList<INavigationMeshGetter> NavigationMeshes { get; }
@@ -3184,24 +3184,24 @@ namespace Mutagen.Bethesda.Starfield
         WaterHeight = 16,
         XILS = 17,
         LightLayers = 18,
-        WaterVelocities = 19,
-        CellSkyRegion = 20,
-        Ownership = 21,
-        Location = 22,
-        Water = 23,
-        WaterType = 24,
-        ShipBlueprintSnapLinks = 25,
-        AcousticSpace = 26,
-        ImageSpace = 27,
-        WaterEnvironmentMap = 28,
-        LockList = 29,
-        Music = 30,
-        GlobalDirtLayerMaterial = 31,
-        GlobalDirtLayerInheritBiomeLayer = 32,
-        TimeOfDay = 33,
-        LinkedReferences = 34,
-        IsLinkedRefTransient = 35,
-        EnvironmentMap = 36,
+        CellSkyRegion = 19,
+        Ownership = 20,
+        Location = 21,
+        Water = 22,
+        WaterType = 23,
+        ShipBlueprintSnapLinks = 24,
+        AcousticSpace = 25,
+        ImageSpace = 26,
+        WaterEnvironmentMap = 27,
+        LockList = 28,
+        Music = 29,
+        GlobalDirtLayerMaterial = 30,
+        GlobalDirtLayerInheritBiomeLayer = 31,
+        TimeOfDay = 32,
+        LinkedReferences = 33,
+        IsLinkedRefTransient = 34,
+        EnvironmentMap = 35,
+        WaterVelocities = 36,
         Traversals = 37,
         NumTraversalFluffBytes = 38,
         NavigationMeshes = 39,
@@ -3270,8 +3270,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.XILS,
                 RecordTypes.XCLA,
                 RecordTypes.XCLD,
-                RecordTypes.XWCN,
-                RecordTypes.XWCU,
                 RecordTypes.XCCM,
                 RecordTypes.XOWN,
                 RecordTypes.XLCN,
@@ -3289,6 +3287,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.XLKR,
                 RecordTypes.XLKT,
                 RecordTypes.XEMP,
+                RecordTypes.XWCN,
+                RecordTypes.XWCU,
                 RecordTypes.XTV2,
                 RecordTypes.XXXX,
                 RecordTypes.NAVM,
@@ -3367,7 +3367,6 @@ namespace Mutagen.Bethesda.Starfield
             item.WaterHeight = default;
             item.XILS = default;
             item.LightLayers.Clear();
-            item.WaterVelocities.Clear();
             item.CellSkyRegion.Clear();
             item.Ownership = null;
             item.Location.Clear();
@@ -3385,6 +3384,7 @@ namespace Mutagen.Bethesda.Starfield
             item.LinkedReferences.Clear();
             item.IsLinkedRefTransient = default(Boolean);
             item.EnvironmentMap = default;
+            item.WaterVelocities.Clear();
             item.Traversals = null;
             item.NumTraversalFluffBytes = default(UInt32);
             item.NavigationMeshes.Clear();
@@ -3990,10 +3990,6 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.LightLayers,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.WaterVelocities = item.WaterVelocities.CollectionEqualsHelper(
-                rhs.WaterVelocities,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
             ret.CellSkyRegion = item.CellSkyRegion.Equals(rhs.CellSkyRegion);
             ret.Ownership = EqualsMaskHelper.EqualsHelper(
                 item.Ownership,
@@ -4021,6 +4017,10 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.IsLinkedRefTransient = item.IsLinkedRefTransient == rhs.IsLinkedRefTransient;
             ret.EnvironmentMap = string.Equals(item.EnvironmentMap, rhs.EnvironmentMap);
+            ret.WaterVelocities = item.WaterVelocities.CollectionEqualsHelper(
+                rhs.WaterVelocities,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             ret.Traversals = item.Traversals.CollectionEqualsHelper(
                 rhs.Traversals,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -4160,20 +4160,6 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.WaterVelocities?.Overall ?? true)
-            {
-                sb.AppendLine("WaterVelocities =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in item.WaterVelocities)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
-            }
             if (printMask?.CellSkyRegion ?? true)
             {
                 sb.AppendItem(item.CellSkyRegion.FormKeyNullable, "CellSkyRegion");
@@ -4268,6 +4254,20 @@ namespace Mutagen.Bethesda.Starfield
                 && item.EnvironmentMap is {} EnvironmentMapItem)
             {
                 sb.AppendItem(EnvironmentMapItem, "EnvironmentMap");
+            }
+            if (printMask?.WaterVelocities?.Overall ?? true)
+            {
+                sb.AppendLine("WaterVelocities =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.WaterVelocities)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
             if ((printMask?.Traversals?.Overall ?? true)
                 && item.Traversals is {} TraversalsItem)
@@ -4464,10 +4464,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.LightLayers.SequenceEqual(rhs.LightLayers, (l, r) => ((CellLightLayerCommon)((ICellLightLayerGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Cell_FieldIndex.LightLayers)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.WaterVelocities) ?? true))
-            {
-                if (!lhs.WaterVelocities.SequenceEqual(rhs.WaterVelocities, (l, r) => ((CellWaterVelocityCommon)((ICellWaterVelocityGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Cell_FieldIndex.WaterVelocities)))) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.CellSkyRegion) ?? true))
             {
                 if (!lhs.CellSkyRegion.Equals(rhs.CellSkyRegion)) return false;
@@ -4539,6 +4535,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.EnvironmentMap) ?? true))
             {
                 if (!string.Equals(lhs.EnvironmentMap, rhs.EnvironmentMap)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.WaterVelocities) ?? true))
+            {
+                if (!lhs.WaterVelocities.SequenceEqual(rhs.WaterVelocities, (l, r) => ((CellWaterVelocityCommon)((ICellWaterVelocityGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Cell_FieldIndex.WaterVelocities)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Traversals) ?? true))
             {
@@ -4649,10 +4649,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            foreach (var subItem in item.WaterVelocities)
-            {
-                hash.Add(subItem);
-            }
             hash.Add(item.CellSkyRegion);
             if (item.Ownership is {} Ownershipitem)
             {
@@ -4696,6 +4692,10 @@ namespace Mutagen.Bethesda.Starfield
             if (item.EnvironmentMap is {} EnvironmentMapitem)
             {
                 hash.Add(EnvironmentMapitem);
+            }
+            foreach (var subItem in item.WaterVelocities)
+            {
+                hash.Add(subItem);
             }
             if (item.Traversals is {} Traversalsitem)
             {
@@ -5728,30 +5728,6 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.WaterVelocities) ?? true))
-            {
-                errorMask?.PushIndex((int)Cell_FieldIndex.WaterVelocities);
-                try
-                {
-                    item.WaterVelocities.SetTo(
-                        rhs.WaterVelocities
-                        .Select(r =>
-                        {
-                            return r.DeepCopy(
-                                errorMask: errorMask,
-                                default(TranslationCrystal));
-                        }));
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.CellSkyRegion) ?? true))
             {
                 item.CellSkyRegion.SetTo(rhs.CellSkyRegion.FormKeyNullable);
@@ -5889,6 +5865,30 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.EnvironmentMap) ?? true))
             {
                 item.EnvironmentMap = rhs.EnvironmentMap;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.WaterVelocities) ?? true))
+            {
+                errorMask?.PushIndex((int)Cell_FieldIndex.WaterVelocities);
+                try
+                {
+                    item.WaterVelocities.SetTo(
+                        rhs.WaterVelocities
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.Traversals) ?? true))
             {
@@ -6282,9 +6282,6 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            CellBinaryWriteTranslation.WriteBinaryWaterVelocitiesParse(
-                writer: writer,
-                item: item);
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.CellSkyRegion,
@@ -6375,6 +6372,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.EnvironmentMap,
                 header: translationParams.ConvertToCustom(RecordTypes.XEMP),
                 binaryType: StringBinaryType.NullTerminate);
+            CellBinaryWriteTranslation.WriteBinaryWaterVelocitiesParse(
+                writer: writer,
+                item: item);
             CellBinaryWriteTranslation.WriteBinaryTraversals(
                 writer: writer,
                 item: item);
@@ -6588,16 +6588,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.LightLayers;
                 }
-                case RecordTypeInts.XWCN:
-                case RecordTypeInts.XWCU:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "WaterVelocitiesParse");
-                    return CellBinaryCreateTranslation.FillBinaryWaterVelocitiesParseCustom(
-                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
-                        item: item,
-                        lastParsed: lastParsed);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                }
                 case RecordTypeInts.XCCM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CellSkyRegion");
@@ -6752,6 +6742,16 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.EnvironmentMap;
                 }
+                case RecordTypeInts.XWCN:
+                case RecordTypeInts.XWCU:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "WaterVelocitiesParse");
+                    return CellBinaryCreateTranslation.FillBinaryWaterVelocitiesParseCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                }
                 case RecordTypeInts.XTV2:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Traversals");
@@ -6897,12 +6897,6 @@ namespace Mutagen.Bethesda.Starfield
         public Single? XILS => _XILSLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XILSLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         public IReadOnlyList<ICellLightLayerGetter> LightLayers { get; private set; } = [];
-        #region WaterVelocitiesParse
-        public partial ParseResult WaterVelocitiesParseCustomParse(
-            OverlayStream stream,
-            int offset,
-            PreviousParse lastParsed);
-        #endregion
         #region CellSkyRegion
         private int? _CellSkyRegionLocation;
         public IFormLinkNullableGetter<IRegionGetter> CellSkyRegion => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IRegionGetter>(_package, _recordData, _CellSkyRegionLocation);
@@ -6961,6 +6955,12 @@ namespace Mutagen.Bethesda.Starfield
         #region EnvironmentMap
         private int? _EnvironmentMapLocation;
         public String? EnvironmentMap => _EnvironmentMapLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EnvironmentMapLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region WaterVelocitiesParse
+        public partial ParseResult WaterVelocitiesParseCustomParse(
+            OverlayStream stream,
+            int offset,
+            PreviousParse lastParsed);
         #endregion
         #region Traversals
         partial void TraversalsCustomParse(
@@ -7107,14 +7107,6 @@ namespace Mutagen.Bethesda.Starfield
                         factory: CellLightLayerBinaryOverlay.CellLightLayerFactory);
                     return (int)Cell_FieldIndex.LightLayers;
                 }
-                case RecordTypeInts.XWCN:
-                case RecordTypeInts.XWCU:
-                {
-                    return WaterVelocitiesParseCustomParse(
-                        stream,
-                        offset,
-                        lastParsed: lastParsed);
-                }
                 case RecordTypeInts.XCCM:
                 {
                     _CellSkyRegionLocation = (stream.Position - offset);
@@ -7217,6 +7209,14 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _EnvironmentMapLocation = (stream.Position - offset);
                     return (int)Cell_FieldIndex.EnvironmentMap;
+                }
+                case RecordTypeInts.XWCN:
+                case RecordTypeInts.XWCU:
+                {
+                    return WaterVelocitiesParseCustomParse(
+                        stream,
+                        offset,
+                        lastParsed: lastParsed);
                 }
                 case RecordTypeInts.XTV2:
                 {

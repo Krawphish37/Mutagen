@@ -30,13 +30,6 @@
       <Float name="WaterHeight" recordType="XCLW" />
       <Float name="XILS" recordType="XILS" unknown="true" />
       <RefList name="LightLayers" refName="CellLightLayer" />
-      <!-- XWCN counts the 16-byte rows of XWCU; XWCU follows XWCN directly in every file. Read and written by hand
-           (CellWaterVelocity.cs) -->
-      <CustomLogic name="WaterVelocitiesParse" fills="WaterVelocities">
-        <RecordType>XWCN</RecordType>
-        <RecordType>XWCU</RecordType>
-      </CustomLogic>
-      <RefList name="WaterVelocities" refName="CellWaterVelocity" binary="NoGeneration" />
       <FormLink name="CellSkyRegion" refName="Region" recordType="XCCM" />
       <RefDirect name="Ownership" refName="Ownership" />
       <FormLink name="Location" refName="Location" recordType="XLCN" />
@@ -54,6 +47,15 @@
       <RefList name="LinkedReferences" refName="LinkedReferences" />
       <Bool name="IsLinkedRefTransient" boolAsMarker="XLKT" />
       <String name="EnvironmentMap" recordType="XEMP" />
+      <!-- XWCN counts the 16-byte rows of XWCU; XWCU follows XWCN directly in every file. Read and written by hand
+           (CellWaterVelocity.cs). Written just before XTV2, where 2 of the 3 CELL that hold them have them
+           (DazraCityExt05 0470DD:ShatteredSpace.esm after XLCN, BanditTrail06 2AD41B after XCLA); NewAtlantisSpaceport
+           (0125B6:Starfield.esm) has them after XTV2 (known-differences.md) -->
+      <CustomLogic name="WaterVelocitiesParse" fills="WaterVelocities">
+        <RecordType>XWCN</RecordType>
+        <RecordType>XWCU</RecordType>
+      </CustomLogic>
+      <RefList name="WaterVelocities" refName="CellWaterVelocity" binary="NoGeneration" />
       <RefList name="Traversals" refName="TraversalReference" recordType="XTV2" overflowRecordType="XXXX" binary="Custom" fills="Traversals,NumTraversalFluffBytes" />
       <UInt32 name="NumTraversalFluffBytes" binary="NoGeneration" layoutEncoding="trailingZeroCount" layoutSubrecord="XTV2" layoutOffset="after:Traversals" />
       <RefList name="NavigationMeshes" binary="NoGeneration" refName="NavigationMesh" layoutGroup="CellChildren/CellTemporaryChildren" />

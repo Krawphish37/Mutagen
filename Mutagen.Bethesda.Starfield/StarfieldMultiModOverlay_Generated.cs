@@ -1848,7 +1848,6 @@ internal class MergedWorldspaceCell : ICellGetter
     public Single? WaterHeight => _primary.WaterHeight;
     public Single? XILS => _primary.XILS;
     public IReadOnlyList<ICellLightLayerGetter> LightLayers => _primary.LightLayers;
-    public IReadOnlyList<ICellWaterVelocityGetter> WaterVelocities => _primary.WaterVelocities;
     public IFormLinkNullableGetter<IRegionGetter> CellSkyRegion => _primary.CellSkyRegion;
     public IOwnershipGetter? Ownership => _primary.Ownership;
     public IFormLinkNullableGetter<ILocationGetter> Location => _primary.Location;
@@ -1866,6 +1865,7 @@ internal class MergedWorldspaceCell : ICellGetter
     public IReadOnlyList<ILinkedReferencesGetter> LinkedReferences => _primary.LinkedReferences;
     public Boolean IsLinkedRefTransient => _primary.IsLinkedRefTransient;
     public String? EnvironmentMap => _primary.EnvironmentMap;
+    public IReadOnlyList<ICellWaterVelocityGetter> WaterVelocities => _primary.WaterVelocities;
     public IReadOnlyList<ITraversalReferenceGetter>? Traversals => _primary.Traversals;
     public UInt32 NumTraversalFluffBytes => _primary.NumTraversalFluffBytes;
     public IReadOnlyList<INavigationMeshGetter> NavigationMeshes => _primary.NavigationMeshes;

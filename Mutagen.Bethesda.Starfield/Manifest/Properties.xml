@@ -1082,8 +1082,6 @@
     <Property name="WaterHeight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XCLW" />
     <Property name="XILS" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XILS" />
     <Property name="LightLayers" type="ExtendedList&lt;CellLightLayer&gt;" field="List" nullable="false" binary="Normal" subrecords="XCLA,XCLD" />
-    <Step name="WaterVelocitiesParse" fills="WaterVelocities" subrecords="XWCN,XWCU" />
-    <Property name="WaterVelocities" type="ExtendedList&lt;CellWaterVelocity&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="WaterVelocitiesParse" />
     <Property name="CellSkyRegion" type="IFormLinkNullable&lt;IRegionGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCCM" />
     <Property name="Ownership" type="Ownership" field="Loqui" nullable="true" binary="Normal" subrecords="XOWN" />
     <Property name="Location" type="IFormLinkNullable&lt;ILocationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLCN" />
@@ -1101,6 +1099,8 @@
     <Property name="LinkedReferences" type="ExtendedList&lt;LinkedReferences&gt;" field="List" nullable="false" binary="Normal" subrecords="XLKR" />
     <Property name="IsLinkedRefTransient" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="XLKT" />
     <Property name="EnvironmentMap" type="String" field="String" nullable="true" binary="Normal" subrecords="XEMP" />
+    <Step name="WaterVelocitiesParse" fills="WaterVelocities" subrecords="XWCN,XWCU" />
+    <Property name="WaterVelocities" type="ExtendedList&lt;CellWaterVelocity&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="WaterVelocitiesParse" />
     <Property name="Traversals" type="ExtendedList&lt;TraversalReference&gt;" field="List" nullable="true" binary="Custom" subrecords="XTV2" reader="Traversals" fills="Traversals,NumTraversalFluffBytes" />
     <Property name="NumTraversalFluffBytes" type="UInt32" field="UInt32" nullable="false" binary="NoGeneration" filledBy="Traversals" />
     <Property name="NavigationMeshes" type="ExtendedList&lt;NavigationMesh&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="NAVM" />
