@@ -51,6 +51,9 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
+        #region Versioning
+        public CellWaterVelocity.VersioningBreaks Versioning { get; set; } = default(CellWaterVelocity.VersioningBreaks);
+        #endregion
         #region Offset
         public P3Float Offset { get; set; } = default(P3Float);
         #endregion
@@ -60,16 +63,20 @@ namespace Mutagen.Bethesda.Starfield
         #region Angle
         public P3Float Angle { get; set; } = default(P3Float);
         #endregion
-        #region UnknownBytes
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _UnknownBytes = new byte[0];
-        public MemorySlice<Byte> UnknownBytes
-        {
-            get => _UnknownBytes;
-            set => this._UnknownBytes = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> ICellWaterVelocityGetter.UnknownBytes => this.UnknownBytes;
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
+        #endregion
+        #region Unknown3
+        public P3Float Unknown3 { get; set; } = default(P3Float);
+        #endregion
+        #region Unknown4
+        public UInt32 Unknown4 { get; set; } = default(UInt32);
+        #endregion
+        #region Unknown5
+        public P3Float Unknown5 { get; set; } = default(P3Float);
+        #endregion
+        #region Unknown6
+        public Single Unknown6 { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -110,22 +117,37 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
+                this.Versioning = initialValue;
                 this.Offset = initialValue;
                 this.Unknown = initialValue;
                 this.Angle = initialValue;
-                this.UnknownBytes = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
+                this.Unknown5 = initialValue;
+                this.Unknown6 = initialValue;
             }
 
             public Mask(
+                TItem Versioning,
                 TItem Offset,
                 TItem Unknown,
                 TItem Angle,
-                TItem UnknownBytes)
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4,
+                TItem Unknown5,
+                TItem Unknown6)
             {
+                this.Versioning = Versioning;
                 this.Offset = Offset;
                 this.Unknown = Unknown;
                 this.Angle = Angle;
-                this.UnknownBytes = UnknownBytes;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
+                this.Unknown5 = Unknown5;
+                this.Unknown6 = Unknown6;
             }
 
             #pragma warning disable CS8618
@@ -137,10 +159,15 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
+            public TItem Versioning;
             public TItem Offset;
             public TItem Unknown;
             public TItem Angle;
-            public TItem UnknownBytes;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem Unknown4;
+            public TItem Unknown5;
+            public TItem Unknown6;
             #endregion
 
             #region Equals
@@ -153,19 +180,29 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
+                if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.Offset, rhs.Offset)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Angle, rhs.Angle)) return false;
-                if (!object.Equals(this.UnknownBytes, rhs.UnknownBytes)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
+                if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
+                hash.Add(this.Versioning);
                 hash.Add(this.Offset);
                 hash.Add(this.Unknown);
                 hash.Add(this.Angle);
-                hash.Add(this.UnknownBytes);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
+                hash.Add(this.Unknown5);
+                hash.Add(this.Unknown6);
                 return hash.ToHashCode();
             }
 
@@ -174,10 +211,15 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
+                if (!eval(this.Versioning)) return false;
                 if (!eval(this.Offset)) return false;
                 if (!eval(this.Unknown)) return false;
                 if (!eval(this.Angle)) return false;
-                if (!eval(this.UnknownBytes)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Unknown5)) return false;
+                if (!eval(this.Unknown6)) return false;
                 return true;
             }
             #endregion
@@ -185,10 +227,15 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
+                if (eval(this.Versioning)) return true;
                 if (eval(this.Offset)) return true;
                 if (eval(this.Unknown)) return true;
                 if (eval(this.Angle)) return true;
-                if (eval(this.UnknownBytes)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
+                if (eval(this.Unknown5)) return true;
+                if (eval(this.Unknown6)) return true;
                 return false;
             }
             #endregion
@@ -203,10 +250,15 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
+                obj.Versioning = eval(this.Versioning);
                 obj.Offset = eval(this.Offset);
                 obj.Unknown = eval(this.Unknown);
                 obj.Angle = eval(this.Angle);
-                obj.UnknownBytes = eval(this.UnknownBytes);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
+                obj.Unknown5 = eval(this.Unknown5);
+                obj.Unknown6 = eval(this.Unknown6);
             }
             #endregion
 
@@ -225,6 +277,10 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(CellWaterVelocity.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
+                    if (printMask?.Versioning ?? true)
+                    {
+                        sb.AppendItem(Versioning, "Versioning");
+                    }
                     if (printMask?.Offset ?? true)
                     {
                         sb.AppendItem(Offset, "Offset");
@@ -237,9 +293,25 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Angle, "Angle");
                     }
-                    if (printMask?.UnknownBytes ?? true)
+                    if (printMask?.Unknown2 ?? true)
                     {
-                        sb.AppendItem(UnknownBytes, "UnknownBytes");
+                        sb.AppendItem(Unknown2, "Unknown2");
+                    }
+                    if (printMask?.Unknown3 ?? true)
+                    {
+                        sb.AppendItem(Unknown3, "Unknown3");
+                    }
+                    if (printMask?.Unknown4 ?? true)
+                    {
+                        sb.AppendItem(Unknown4, "Unknown4");
+                    }
+                    if (printMask?.Unknown5 ?? true)
+                    {
+                        sb.AppendItem(Unknown5, "Unknown5");
+                    }
+                    if (printMask?.Unknown6 ?? true)
+                    {
+                        sb.AppendItem(Unknown6, "Unknown6");
                     }
                 }
             }
@@ -265,10 +337,15 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
+            public Exception? Versioning;
             public Exception? Offset;
             public Exception? Unknown;
             public Exception? Angle;
-            public Exception? UnknownBytes;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
+            public Exception? Unknown5;
+            public Exception? Unknown6;
             #endregion
 
             #region IErrorMask
@@ -277,14 +354,24 @@ namespace Mutagen.Bethesda.Starfield
                 CellWaterVelocity_FieldIndex enu = (CellWaterVelocity_FieldIndex)index;
                 switch (enu)
                 {
+                    case CellWaterVelocity_FieldIndex.Versioning:
+                        return Versioning;
                     case CellWaterVelocity_FieldIndex.Offset:
                         return Offset;
                     case CellWaterVelocity_FieldIndex.Unknown:
                         return Unknown;
                     case CellWaterVelocity_FieldIndex.Angle:
                         return Angle;
-                    case CellWaterVelocity_FieldIndex.UnknownBytes:
-                        return UnknownBytes;
+                    case CellWaterVelocity_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case CellWaterVelocity_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case CellWaterVelocity_FieldIndex.Unknown4:
+                        return Unknown4;
+                    case CellWaterVelocity_FieldIndex.Unknown5:
+                        return Unknown5;
+                    case CellWaterVelocity_FieldIndex.Unknown6:
+                        return Unknown6;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -295,6 +382,9 @@ namespace Mutagen.Bethesda.Starfield
                 CellWaterVelocity_FieldIndex enu = (CellWaterVelocity_FieldIndex)index;
                 switch (enu)
                 {
+                    case CellWaterVelocity_FieldIndex.Versioning:
+                        this.Versioning = ex;
+                        break;
                     case CellWaterVelocity_FieldIndex.Offset:
                         this.Offset = ex;
                         break;
@@ -304,8 +394,20 @@ namespace Mutagen.Bethesda.Starfield
                     case CellWaterVelocity_FieldIndex.Angle:
                         this.Angle = ex;
                         break;
-                    case CellWaterVelocity_FieldIndex.UnknownBytes:
-                        this.UnknownBytes = ex;
+                    case CellWaterVelocity_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
+                        break;
+                    case CellWaterVelocity_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
+                        break;
+                    case CellWaterVelocity_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
+                        break;
+                    case CellWaterVelocity_FieldIndex.Unknown5:
+                        this.Unknown5 = ex;
+                        break;
+                    case CellWaterVelocity_FieldIndex.Unknown6:
+                        this.Unknown6 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -317,6 +419,9 @@ namespace Mutagen.Bethesda.Starfield
                 CellWaterVelocity_FieldIndex enu = (CellWaterVelocity_FieldIndex)index;
                 switch (enu)
                 {
+                    case CellWaterVelocity_FieldIndex.Versioning:
+                        this.Versioning = (Exception?)obj;
+                        break;
                     case CellWaterVelocity_FieldIndex.Offset:
                         this.Offset = (Exception?)obj;
                         break;
@@ -326,8 +431,20 @@ namespace Mutagen.Bethesda.Starfield
                     case CellWaterVelocity_FieldIndex.Angle:
                         this.Angle = (Exception?)obj;
                         break;
-                    case CellWaterVelocity_FieldIndex.UnknownBytes:
-                        this.UnknownBytes = (Exception?)obj;
+                    case CellWaterVelocity_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
+                        break;
+                    case CellWaterVelocity_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
+                        break;
+                    case CellWaterVelocity_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
+                        break;
+                    case CellWaterVelocity_FieldIndex.Unknown5:
+                        this.Unknown5 = (Exception?)obj;
+                        break;
+                    case CellWaterVelocity_FieldIndex.Unknown6:
+                        this.Unknown6 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -337,10 +454,15 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
+                if (Versioning != null) return true;
                 if (Offset != null) return true;
                 if (Unknown != null) return true;
                 if (Angle != null) return true;
-                if (UnknownBytes != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
+                if (Unknown5 != null) return true;
+                if (Unknown6 != null) return true;
                 return false;
             }
             #endregion
@@ -367,6 +489,9 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
+                    sb.AppendItem(Versioning, "Versioning");
+                }
+                {
                     sb.AppendItem(Offset, "Offset");
                 }
                 {
@@ -376,7 +501,19 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Angle, "Angle");
                 }
                 {
-                    sb.AppendItem(UnknownBytes, "UnknownBytes");
+                    sb.AppendItem(Unknown2, "Unknown2");
+                }
+                {
+                    sb.AppendItem(Unknown3, "Unknown3");
+                }
+                {
+                    sb.AppendItem(Unknown4, "Unknown4");
+                }
+                {
+                    sb.AppendItem(Unknown5, "Unknown5");
+                }
+                {
+                    sb.AppendItem(Unknown6, "Unknown6");
                 }
             }
             #endregion
@@ -386,10 +523,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
+                ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.Offset = this.Offset.Combine(rhs.Offset);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Angle = this.Angle.Combine(rhs.Angle);
-                ret.UnknownBytes = this.UnknownBytes.Combine(rhs.UnknownBytes);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
+                ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -413,10 +555,15 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
+            public bool Versioning;
             public bool Offset;
             public bool Unknown;
             public bool Angle;
-            public bool UnknownBytes;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool Unknown4;
+            public bool Unknown5;
+            public bool Unknown6;
             #endregion
 
             #region Ctors
@@ -426,10 +573,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
+                this.Versioning = defaultOn;
                 this.Offset = defaultOn;
                 this.Unknown = defaultOn;
                 this.Angle = defaultOn;
-                this.UnknownBytes = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
+                this.Unknown5 = defaultOn;
+                this.Unknown6 = defaultOn;
             }
 
             #endregion
@@ -445,10 +597,15 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
+                ret.Add((Versioning, null));
                 ret.Add((Offset, null));
                 ret.Add((Unknown, null));
                 ret.Add((Angle, null));
-                ret.Add((UnknownBytes, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
+                ret.Add((Unknown5, null));
+                ret.Add((Unknown6, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -456,6 +613,14 @@ namespace Mutagen.Bethesda.Starfield
                 return new TranslationMask(defaultOn: defaultOn, onOverall: defaultOn);
             }
 
+        }
+        #endregion
+
+        #region Mutagen
+        [Flags]
+        public enum VersioningBreaks
+        {
+            Break0 = 1
         }
         #endregion
 
@@ -521,10 +686,15 @@ namespace Mutagen.Bethesda.Starfield
         ICellWaterVelocityGetter,
         ILoquiObjectSetter<ICellWaterVelocity>
     {
+        new CellWaterVelocity.VersioningBreaks Versioning { get; set; }
         new P3Float Offset { get; set; }
         new Int32 Unknown { get; set; }
         new P3Float Angle { get; set; }
-        new MemorySlice<Byte> UnknownBytes { get; set; }
+        new Single Unknown2 { get; set; }
+        new P3Float Unknown3 { get; set; }
+        new UInt32 Unknown4 { get; set; }
+        new P3Float Unknown5 { get; set; }
+        new Single Unknown6 { get; set; }
     }
 
     public partial interface ICellWaterVelocityGetter :
@@ -539,10 +709,15 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => CellWaterVelocity_Registration.Instance;
+        CellWaterVelocity.VersioningBreaks Versioning { get; }
         P3Float Offset { get; }
         Int32 Unknown { get; }
         P3Float Angle { get; }
-        ReadOnlyMemorySlice<Byte> UnknownBytes { get; }
+        Single Unknown2 { get; }
+        P3Float Unknown3 { get; }
+        UInt32 Unknown4 { get; }
+        P3Float Unknown5 { get; }
+        Single Unknown6 { get; }
 
     }
 
@@ -712,10 +887,15 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum CellWaterVelocity_FieldIndex
     {
-        Offset = 0,
-        Unknown = 1,
-        Angle = 2,
-        UnknownBytes = 3,
+        Versioning = 0,
+        Offset = 1,
+        Unknown = 2,
+        Angle = 3,
+        Unknown2 = 4,
+        Unknown3 = 5,
+        Unknown4 = 6,
+        Unknown5 = 7,
+        Unknown6 = 8,
     }
     #endregion
 
@@ -726,9 +906,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 9;
 
-        public const ushort FieldCount = 4;
+        public const ushort FieldCount = 9;
 
         public static readonly Type MaskType = typeof(CellWaterVelocity.Mask<>);
 
@@ -754,13 +934,6 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
-        public static readonly RecordType TriggeringRecordType = RecordTypes.XWCU;
-        public static RecordTriggerSpecs TriggerSpecs => _recordSpecs.Value;
-        private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
-        {
-            var all = RecordCollection.Factory(RecordTypes.XWCU);
-            return new RecordTriggerSpecs(allRecordTypes: all);
-        });
         public static readonly Type BinaryWriteTranslation = typeof(CellWaterVelocityBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
@@ -801,10 +974,15 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ICellWaterVelocity item)
         {
             ClearPartial();
+            item.Versioning = default(CellWaterVelocity.VersioningBreaks);
             item.Offset = default(P3Float);
             item.Unknown = default(Int32);
             item.Angle = default(P3Float);
-            item.UnknownBytes = [];
+            item.Unknown2 = default(Single);
+            item.Unknown3 = default(P3Float);
+            item.Unknown4 = default(UInt32);
+            item.Unknown5 = default(P3Float);
+            item.Unknown6 = default(Single);
         }
         
         #region Mutagen
@@ -820,10 +998,6 @@ namespace Mutagen.Bethesda.Starfield
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
-            frame = frame.SpawnWithFinalPosition(HeaderTranslation.ParseSubrecord(
-                frame.Reader,
-                translationParams.ConvertToCustom(RecordTypes.XWCU),
-                translationParams.LengthOverride));
             PluginUtilityTranslation.SubrecordParse(
                 record: item,
                 frame: frame,
@@ -858,10 +1032,15 @@ namespace Mutagen.Bethesda.Starfield
             CellWaterVelocity.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
+            ret.Versioning = item.Versioning == rhs.Versioning;
             ret.Offset = item.Offset.Equals(rhs.Offset);
             ret.Unknown = item.Unknown == rhs.Unknown;
             ret.Angle = item.Angle.Equals(rhs.Angle);
-            ret.UnknownBytes = MemoryExtensions.SequenceEqual(item.UnknownBytes.Span, rhs.UnknownBytes.Span);
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.Unknown3 = item.Unknown3.Equals(rhs.Unknown3);
+            ret.Unknown4 = item.Unknown4 == rhs.Unknown4;
+            ret.Unknown5 = item.Unknown5.Equals(rhs.Unknown5);
+            ret.Unknown6 = item.Unknown6.EqualsWithin(rhs.Unknown6);
         }
         
         public string Print(
@@ -906,6 +1085,10 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             CellWaterVelocity.Mask<bool>? printMask = null)
         {
+            if (printMask?.Versioning ?? true)
+            {
+                sb.AppendItem(item.Versioning, "Versioning");
+            }
             if (printMask?.Offset ?? true)
             {
                 sb.AppendItem(item.Offset, "Offset");
@@ -918,9 +1101,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Angle, "Angle");
             }
-            if (printMask?.UnknownBytes ?? true)
+            if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendLine($"UnknownBytes => {SpanExt.ToHexString(item.UnknownBytes)}");
+                sb.AppendItem(item.Unknown2, "Unknown2");
+            }
+            if (printMask?.Unknown3 ?? true)
+            {
+                sb.AppendItem(item.Unknown3, "Unknown3");
+            }
+            if (printMask?.Unknown4 ?? true)
+            {
+                sb.AppendItem(item.Unknown4, "Unknown4");
+            }
+            if (printMask?.Unknown5 ?? true)
+            {
+                sb.AppendItem(item.Unknown5, "Unknown5");
+            }
+            if (printMask?.Unknown6 ?? true)
+            {
+                sb.AppendItem(item.Unknown6, "Unknown6");
             }
         }
         
@@ -931,6 +1130,10 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
+            if ((equalsMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Versioning) ?? true))
+            {
+                if (lhs.Versioning != rhs.Versioning) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Offset) ?? true))
             {
                 if (!lhs.Offset.Equals(rhs.Offset)) return false;
@@ -943,9 +1146,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Angle.Equals(rhs.Angle)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.UnknownBytes) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown2) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.UnknownBytes.Span, rhs.UnknownBytes.Span)) return false;
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown3) ?? true))
+            {
+                if (!lhs.Unknown3.Equals(rhs.Unknown3)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown4) ?? true))
+            {
+                if (lhs.Unknown4 != rhs.Unknown4) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown5) ?? true))
+            {
+                if (!lhs.Unknown5.Equals(rhs.Unknown5)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown6) ?? true))
+            {
+                if (!lhs.Unknown6.EqualsWithin(rhs.Unknown6)) return false;
             }
             return true;
         }
@@ -953,10 +1172,15 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ICellWaterVelocityGetter item)
         {
             var hash = new HashCode();
+            hash.Add(item.Versioning);
             hash.Add(item.Offset);
             hash.Add(item.Unknown);
             hash.Add(item.Angle);
-            hash.AddBytes(item.UnknownBytes);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
+            hash.Add(item.Unknown5);
+            hash.Add(item.Unknown6);
             return hash.ToHashCode();
         }
         
@@ -989,6 +1213,10 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if ((copyMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Versioning) ?? true))
+            {
+                item.Versioning = rhs.Versioning;
+            }
             if ((copyMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Offset) ?? true))
             {
                 item.Offset = rhs.Offset;
@@ -1001,9 +1229,26 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Angle = rhs.Angle;
             }
-            if ((copyMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.UnknownBytes) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown2) ?? true))
             {
-                item.UnknownBytes = rhs.UnknownBytes.ToArray();
+                item.Unknown2 = rhs.Unknown2;
+            }
+            if ((copyMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown3) ?? true))
+            {
+                item.Unknown3 = rhs.Unknown3;
+            }
+            if ((copyMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown4) ?? true))
+            {
+                item.Unknown4 = rhs.Unknown4;
+            }
+            if (rhs.Versioning.HasFlag(CellWaterVelocity.VersioningBreaks.Break0)) return;
+            if ((copyMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown5) ?? true))
+            {
+                item.Unknown5 = rhs.Unknown5;
+            }
+            if ((copyMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown6) ?? true))
+            {
+                item.Unknown6 = rhs.Unknown6;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1105,14 +1350,9 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class CellWaterVelocity_Registration :
-        IBinaryFactory<CellWaterVelocity>,
-        IBinaryOverlayFactory<ICellWaterVelocityGetter>,
-        ITriggeringRecordRegistration
+    internal partial class CellWaterVelocity_Registration : IBinaryFactory<CellWaterVelocity>
     {
-        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
         CellWaterVelocity IBinaryFactory<CellWaterVelocity>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellWaterVelocity.CreateFromBinary(frame, translationParams);
-        ICellWaterVelocityGetter IBinaryOverlayFactory<ICellWaterVelocityGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellWaterVelocityBinaryOverlay.CellWaterVelocityFactory(stream, package, translationParams);
     }
 }
 
@@ -1136,9 +1376,22 @@ namespace Mutagen.Bethesda.Starfield
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Angle);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.UnknownBytes);
+                item: item.Unknown2);
+            P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown3);
+            writer.Write(item.Unknown4);
+            if (!item.Versioning.HasFlag(CellWaterVelocity.VersioningBreaks.Break0))
+            {
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown5);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown6);
+            }
         }
 
         public void Write(
@@ -1146,16 +1399,9 @@ namespace Mutagen.Bethesda.Starfield
             ICellWaterVelocityGetter item,
             TypedWriteParams translationParams)
         {
-            using (HeaderExport.Subrecord(
-                writer: writer,
-                record: translationParams.ConvertToCustom(RecordTypes.XWCU),
-                overflowRecord: translationParams.OverflowRecordType,
-                out var writerToUse))
-            {
-                WriteEmbedded(
-                    item: item,
-                    writer: writerToUse);
-            }
+            WriteEmbedded(
+                item: item,
+                writer: writer);
         }
 
         public void Write(
@@ -1188,8 +1434,25 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Angle");
             item.Angle = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownBytes");
-            item.UnknownBytes = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
+            item.Unknown4 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (frame.Complete)
+            {
+                item.Versioning |= CellWaterVelocity.VersioningBreaks.Break0;
+                return;
+            }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown5");
+            item.Unknown5 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown6");
+            item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1256,13 +1519,15 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
+        public CellWaterVelocity.VersioningBreaks Versioning { get; private set; }
         public P3Float Offset => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
         public Int32 Unknown => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
         public P3Float Angle => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x10, 0xC));
-        #region UnknownBytes
-        public ReadOnlyMemorySlice<Byte> UnknownBytes => _structData.Span.Slice(0x1C).ToArray();
-        protected int UnknownBytesEndingPos;
-        #endregion
+        public Single Unknown2 => _structData.Slice(0x1C, 0x4).Float();
+        public P3Float Unknown3 => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x20, 0xC));
+        public UInt32 Unknown4 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x2C, 0x4));
+        public P3Float Unknown5 => _structData.Length <= 0x30 ? default(P3Float) : P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x30, 0xC));
+        public Single Unknown6 => _structData.Length <= 0x3C ? default(Single) : _structData.Slice(0x3C, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1282,18 +1547,23 @@ namespace Mutagen.Bethesda.Starfield
         public static ICellWaterVelocityGetter CellWaterVelocityFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
+            int finalPos,
             TypedParseParams translationParams = default)
         {
-            stream = ExtractSubrecordStructMemory(
+            stream = ExtractTypelessSubrecordStructMemory(
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
+                length: finalPos - stream.Position,
                 memoryPair: out var memoryPair,
-                offset: out var offset,
-                finalPos: out var finalPos);
+                offset: out var offset);
             var ret = new CellWaterVelocityBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
+            if (ret._structData.Length <= 0x30)
+            {
+                ret.Versioning |= CellWaterVelocity.VersioningBreaks.Break0;
+            }
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,
@@ -1309,6 +1579,7 @@ namespace Mutagen.Bethesda.Starfield
             return CellWaterVelocityFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
+                finalPos: slice.Length,
                 translationParams: translationParams);
         }
 

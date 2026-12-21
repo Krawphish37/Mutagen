@@ -30,14 +30,19 @@
       <Float name="WaterHeight" recordType="XCLW" />
       <Float name="XILS" recordType="XILS" unknown="true" />
       <RefList name="LightLayers" refName="CellLightLayer" />
-      <ByteArray name="WaterData" recordType="XWCN" />
+      <!-- XWCN counts the 16-byte rows of XWCU; XWCU follows XWCN directly in every file. Read and written by hand
+           (CellWaterVelocity.cs) -->
+      <CustomLogic name="WaterVelocitiesParse">
+        <RecordType>XWCN</RecordType>
+        <RecordType>XWCU</RecordType>
+      </CustomLogic>
+      <RefList name="WaterVelocities" refName="CellWaterVelocity" binary="NoGeneration" />
       <FormLink name="CellSkyRegion" refName="Region" recordType="XCCM" />
       <RefDirect name="Ownership" refName="Ownership" />
       <FormLink name="Location" refName="Location" recordType="XLCN" />
       <FormLink name="Water" refName="Water" recordType="XCWT" />
       <String name="WaterType" recordType="XCWM" />
       <RefList name="ShipBlueprintSnapLinks" refName="CellShipBlueprintSnapLink" recordType="XBPS" />
-      <RefDirect name="WaterVelocity" refName="CellWaterVelocity" />
       <FormLink name="AcousticSpace" refName="AcousticSpace" recordType="XCAS" />
       <FormLink name="ImageSpace" refName="ImageSpace" recordType="XCIM" />
       <String name="WaterEnvironmentMap" recordType="XWEM" />
@@ -106,12 +111,20 @@
       <Enum name="InteriorType" enumName="Cell.InteriorType" byteLength="4" />
     </Fields>
   </Object>
-  <Object name="CellWaterVelocity" objType="Subrecord" recordType="XWCU">
+  <!-- One entry of XWCU (CELL, REFR): three rows of 16 bytes, or four. In the files Unknown4 = 1 comes with three rows
+       (XWCN 3, 48 bytes: NewAtlantisSpaceport 0125B6, REFR 007064) and 3 with four (XWCN 4, 64 bytes: BanditTrail06
+       2AD41B). Every XWCU in the official plugins holds one entry. -->
+  <Object name="CellWaterVelocity" objType="Subrecord">
     <Fields>
       <P3Float name="Offset" />
       <Int32 name="Unknown" />
       <P3Float name="Angle" />
-      <ByteArray name="UnknownBytes" />
+      <Float name="Unknown2" />
+      <P3Float name="Unknown3" />
+      <UInt32 name="Unknown4" />
+      <Break />
+      <P3Float name="Unknown5" />
+      <Float name="Unknown6" />
     </Fields>
   </Object>
   <Object name="CellShipBlueprintSnapLink" objType="Subrecord">

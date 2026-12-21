@@ -1064,14 +1064,14 @@
     <Property name="WaterHeight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XCLW" />
     <Property name="XILS" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XILS" />
     <Property name="LightLayers" type="ExtendedList&lt;CellLightLayer&gt;" field="List" nullable="false" binary="Normal" subrecords="XCLA,XCLD" />
-    <Property name="WaterData" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XWCN" />
+    <Step name="WaterVelocitiesParse" subrecords="XWCN,XWCU" />
+    <Property name="WaterVelocities" type="ExtendedList&lt;CellWaterVelocity&gt;" field="List" nullable="false" binary="NoGeneration" />
     <Property name="CellSkyRegion" type="IFormLinkNullable&lt;IRegionGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCCM" />
     <Property name="Ownership" type="Ownership" field="Loqui" nullable="true" binary="Normal" subrecords="XOWN" />
     <Property name="Location" type="IFormLinkNullable&lt;ILocationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLCN" />
     <Property name="Water" type="IFormLinkNullable&lt;IWaterGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCWT" />
     <Property name="WaterType" type="String" field="String" nullable="true" binary="Normal" subrecords="XCWM" />
     <Property name="ShipBlueprintSnapLinks" type="ExtendedList&lt;CellShipBlueprintSnapLink&gt;" field="List" nullable="true" binary="Normal" subrecords="XBPS" />
-    <Property name="WaterVelocity" type="CellWaterVelocity" field="Loqui" nullable="true" binary="Normal" subrecords="XWCU" />
     <Property name="AcousticSpace" type="IFormLinkNullable&lt;IAcousticSpaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCAS" />
     <Property name="ImageSpace" type="IFormLinkNullable&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCIM" />
     <Property name="WaterEnvironmentMap" type="String" field="String" nullable="true" binary="Normal" subrecords="XWEM" />
@@ -1147,11 +1147,17 @@
     <Property name="ParentNode" type="Int32" field="Int32" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="LinkedNode" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
-  <Object name="CellWaterVelocity" objType="Subrecord" recordTypes="XWCU">
+  <Object name="CellWaterVelocity" objType="Subrecord">
+    <Property name="Versioning" type="CellWaterVelocity.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="Offset" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
     <Property name="Angle" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="16" length="12" />
-    <Property name="UnknownBytes" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="28" />
+    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
+    <Property name="Unknown3" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="32" length="12" />
+    <Property name="Unknown4" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="44" length="4" />
+    <Break />
+    <Property name="Unknown5" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="48" length="12" />
+    <Property name="Unknown6" type="Single" field="Float" nullable="false" binary="Normal" offset="60" length="4" />
   </Object>
   <Object name="Challenge" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CHAL">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
