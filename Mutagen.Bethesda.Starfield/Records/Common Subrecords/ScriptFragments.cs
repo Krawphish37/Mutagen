@@ -1,5 +1,6 @@
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using static Mutagen.Bethesda.Starfield.ScriptFragmentsBinaryCreateTranslation;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 
 namespace Mutagen.Bethesda.Starfield;
 
@@ -21,16 +22,24 @@ partial class ScriptFragmentsBinaryCreateTranslation
 
     public static void FillFragments(MutagenFrame frame, ushort objectFormat, IScriptFragments ret)
     {
+        var at = ValuePositionRecorder.Here(frame);
         ret.ExtraBindDataVersion = frame.ReadUInt8();
+        ValuePositionRecorder.Value(frame, nameof(ret.ExtraBindDataVersion), at);
         var flag = (Flag)frame.ReadUInt8();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(ret.Script));
         ret.Script = AVirtualMachineAdapterBinaryCreateTranslation.ReadEntry(frame, objectFormat);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         if (flag.HasFlag(Flag.OnBegin))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(ret.OnBegin));
             ret.OnBegin = ScriptFragment.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         if (flag.HasFlag(Flag.OnEnd))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(ret.OnEnd));
             ret.OnEnd = ScriptFragment.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
     }
 }
