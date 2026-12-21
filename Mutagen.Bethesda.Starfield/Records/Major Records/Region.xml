@@ -4,7 +4,7 @@
     <Fields>
       <Color name="MapColor" recordType="RCLR" binaryType="Alpha" nullable="False" />
       <RefList name="RegionAreas" refName="RegionArea" />
-      <CustomLogic name="RegionAreaLogic" recordType="RDAT" fills="Weather,Map,Sounds" />
+      <CustomLogic name="RegionAreaLogic" recordType="RDAT" fills="Weather,Sounds" />
       <RefDirect name="Weather" refName="RegionWeather" binary="NoGeneration" nullable="True" />
       <RefDirect name="Sounds" refName="RegionSounds" binary="NoGeneration" nullable="True" />
     </Fields>

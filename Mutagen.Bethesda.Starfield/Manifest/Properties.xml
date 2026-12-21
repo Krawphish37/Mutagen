@@ -8332,7 +8332,7 @@
   <Object name="Region" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="REGN">
     <Property name="MapColor" type="Color" field="Color" nullable="false" binary="Normal" subrecords="RCLR" />
     <Property name="RegionAreas" type="ExtendedList&lt;RegionArea&gt;" field="List" nullable="false" binary="Normal" subrecords="RPLI" />
-    <Step name="RegionAreaLogic" fills="Weather,Map,Sounds" subrecords="RDAT" />
+    <Step name="RegionAreaLogic" fills="Weather,Sounds" subrecords="RDAT" />
     <Property name="Weather" type="RegionWeather" field="Loqui" nullable="true" binary="NoGeneration" subrecords="RDAT" filledBy="RegionAreaLogic" />
     <Property name="Sounds" type="RegionSounds" field="Loqui" nullable="true" binary="NoGeneration" subrecords="RDAT" filledBy="RegionAreaLogic" />
   </Object>
