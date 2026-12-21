@@ -985,7 +985,10 @@
   </Object>
   <Object name="IsSpellTargetConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration" conditionFunction="223">
     <Fields>
-      <FormLink refName="Spell" name="FirstParameter" />
+      <!-- A spell or an enchantment: 07E9FD and 07E9FE:Starfield.esm name Ench_Weapon_ShockCharge (069DFA) -->
+      <FormLink name="FirstParameter">
+        <Interface>IEffectRecord</Interface>
+      </FormLink>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" recordType="CIS1" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" recordType="CIS2" />

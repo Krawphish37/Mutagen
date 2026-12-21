@@ -55,14 +55,14 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region FirstParameter
-        private readonly IFormLink<ISpellGetter> _FirstParameter = new FormLink<ISpellGetter>();
-        public IFormLink<ISpellGetter> FirstParameter
+        private readonly IFormLink<IEffectRecordGetter> _FirstParameter = new FormLink<IEffectRecordGetter>();
+        public IFormLink<IEffectRecordGetter> FirstParameter
         {
             get => _FirstParameter;
             set => _FirstParameter.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<ISpellGetter> IIsSpellTargetConditionDataGetter.FirstParameter => this.FirstParameter;
+        IFormLinkGetter<IEffectRecordGetter> IIsSpellTargetConditionDataGetter.FirstParameter => this.FirstParameter;
         #endregion
         #region FirstUnusedStringParameter
         public String? FirstUnusedStringParameter { get; set; }
@@ -471,7 +471,7 @@ namespace Mutagen.Bethesda.Starfield
         object? IConditionParameters.Parameter1
         {
             get => FirstParameter;
-            set => FirstParameter = (value is IFormLink<ISpellGetter> v ? v : throw new ArgumentException());
+            set => FirstParameter = (value is IFormLink<IEffectRecordGetter> v ? v : throw new ArgumentException());
         }
         object? IConditionParametersGetter.Parameter1
         {
@@ -479,7 +479,7 @@ namespace Mutagen.Bethesda.Starfield
         }
         Type? IConditionParametersGetter.Parameter1Type
         {
-            get => typeof(IFormLinkGetter<ISpellGetter>);
+            get => typeof(IFormLinkGetter<IEffectRecordGetter>);
         }
         object? IConditionParameters.Parameter2
         {
@@ -558,7 +558,7 @@ namespace Mutagen.Bethesda.Starfield
         IIsSpellTargetConditionDataGetter,
         ILoquiObjectSetter<IIsSpellTargetConditionData>
     {
-        new IFormLink<ISpellGetter> FirstParameter { get; set; }
+        new IFormLink<IEffectRecordGetter> FirstParameter { get; set; }
         new String? FirstUnusedStringParameter { get; set; }
         new Int32 SecondParameter { get; set; }
         new String? SecondUnusedStringParameter { get; set; }
@@ -571,7 +571,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IIsSpellTargetConditionDataGetter>
     {
         static new ILoquiRegistration StaticRegistration => IsSpellTargetConditionData_Registration.Instance;
-        IFormLinkGetter<ISpellGetter> FirstParameter { get; }
+        IFormLinkGetter<IEffectRecordGetter> FirstParameter { get; }
         String? FirstUnusedStringParameter { get; }
         Int32 SecondParameter { get; }
         String? SecondUnusedStringParameter { get; }

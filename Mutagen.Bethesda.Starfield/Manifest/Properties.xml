@@ -5494,7 +5494,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" subrecords="CIS2" />
   </Object>
   <Object name="IsSpellTargetConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IEffectRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" subrecords="CIS1" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" subrecords="CIS2" />
