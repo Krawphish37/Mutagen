@@ -15,8 +15,10 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// What it does not see: an own record given an explicit ID and added inside another record after allocation started
 /// (a placed object put in a cell's list, a response in a topic). If that ID is one the allocator reaches later, it is
 /// handed out again. Official's allocator has the same gap; watching nested lists would mean walking the mod at every
-/// allocation (about a thousand times slower) or changing their types. Nothing is lost silently: writing the mod
-/// refuses it with "Two records with the same FormKey were encountered", naming the FormKey and both records.
+/// allocation (about a thousand times slower) or changing their types.
+/// Writing the mod refuses the duplicate with "Two records with the same FormKey were encountered", naming the FormKey
+/// and both records, as long as the write's uniqueness check is on, which is the default. With it turned off
+/// (NoFormIDUniquenessCheck, or FormIDUniqueness = NoCheck), both records are written under one FormKey, without a word.
 /// To avoid it, add such records before the first allocation, or give them IDs from this allocator.
 /// </remarks>
 public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
