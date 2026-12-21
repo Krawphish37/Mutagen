@@ -7194,6 +7194,7 @@
   </Object>
   <Object name="Package" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PACK">
     <Property name="VirtualMachineAdapter" type="PackageAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
+    <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Flags" type="Package.Flag" field="Enum" nullable="false" binary="Normal" data="PKDT" offset="0" length="4" />
     <Property name="Type" type="Package.Types" field="Enum" nullable="false" binary="Normal" data="PKDT" offset="4" length="1" />
     <Property name="InterruptOverride" type="Package.Interrupt" field="Enum" nullable="false" binary="Normal" data="PKDT" offset="5" length="1" />

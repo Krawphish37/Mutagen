@@ -13422,6 +13422,13 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
+            if (obj.Packages is IAssetLinkContainer PackageslinkCont)
+            {
+                foreach (var item in PackageslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
             if (obj.AnimatedObjects is IAssetLinkContainer AnimatedObjectslinkCont)
             {
                 foreach (var item in AnimatedObjectslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
@@ -13730,6 +13737,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Cells.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Worldspaces.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Quests.RemapAssetLinks(mapping, queryCategories, linkCache);
+            obj.Packages.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.AnimatedObjects.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.EffectShaders.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Explosions.RemapAssetLinks(mapping, queryCategories, linkCache);
@@ -25977,6 +25985,13 @@ namespace Mutagen.Bethesda.Starfield
             if (obj.Quests is IAssetLinkContainerGetter QuestslinkCont)
             {
                 foreach (var item in QuestslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            if (obj.Packages is IAssetLinkContainerGetter PackageslinkCont)
+            {
+                foreach (var item in PackageslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
                 {
                     yield return item;
                 }
