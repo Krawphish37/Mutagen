@@ -8959,13 +8959,13 @@
   </Object>
   <Object name="SurfaceTree" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="SFTR">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
-    <Property name="CNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" subrecords="CNAM" />
-    <Property name="DNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" subrecords="DNAM" />
-    <Property name="SurfacePatterns" type="IFormLinkGetter&lt;ISurfacePatternGetter&gt;[]" field="Array" nullable="false" binary="Normal" subrecords="FNAM" />
+    <Property name="CNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="CNAM" />
+    <Property name="DNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DNAM" />
+    <Property name="SurfacePatterns" type="IFormLinkGetter&lt;ISurfacePatternGetter&gt;[]" field="Array" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="GNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="GNAM" />
-    <Property name="SurfacePatterns2" type="IFormLinkGetter&lt;ISurfacePatternGetter&gt;[]" field="Array" nullable="false" binary="Normal" subrecords="FNAM" />
+    <Property name="SurfacePatterns2" type="IFormLinkGetter&lt;ISurfacePatternGetter&gt;[]" field="Array" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="GNAM2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="GNAM" />
-    <Property name="Filter" type="String" field="String" nullable="false" binary="Normal" subrecords="NAM1" />
+    <Property name="Filter" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM1" />
   </Object>
   <Object name="SurfaceTreePatternSwapInfoComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Data" type="SurfaceTreePatternSwapInfoComponentData" field="Loqui" nullable="true" binary="Normal" subrecords="DAT2" />
