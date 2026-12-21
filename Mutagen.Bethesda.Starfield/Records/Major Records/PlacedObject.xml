@@ -126,7 +126,7 @@
   <Object name="PlacedPrimitive" objType="Subrecord" recordType="XPRM">
     <Fields>
       <P3Float name="Bounds" binary="Custom" byteLength="12" layoutEncoding="float*2" fills="Bounds" />
-      <Color name="Color" binaryType="NoAlphaFloat" />
+      <P3Float name="Color" />
       <Float name="Unknown" />
       <Enum name="Type" enumName="PlacedPrimitive.TypeEnum" byteLength="4" />
     </Fields>
