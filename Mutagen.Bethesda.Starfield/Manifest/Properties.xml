@@ -1664,6 +1664,7 @@
     <Property name="Emotion" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="TRDA" offset="0" length="4" />
     <Property name="WEMFile" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="TRDA" offset="4" length="4" />
     <Property name="EmotionOut" type="Single" field="Float" nullable="false" binary="Normal" data="TRDA" offset="8" length="4" />
+    <Property name="TROI" type="IFormLinkNullable&lt;IDialogResponsesGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TROI" />
     <Property name="TROTs" type="ExtendedList&lt;DialogResponseTROT&gt;" field="List" nullable="false" binary="Normal" subrecords="TROT" />
     <Property name="ResponseText" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="NAM1" />
     <Property name="ScriptNotes" type="String" field="String" nullable="false" binary="Normal" subrecords="NAM2" />
