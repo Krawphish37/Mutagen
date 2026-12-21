@@ -29,9 +29,11 @@ partial class MaterialSwapBinaryCreateTranslation
     {
         if (frame.MetaData.FormVersion >= NewFormVersion) return;
         var pos = frame.Position;
-        frame.TryReadSubrecord(RecordTypes.EDID, out _);
+        // This runs before the record's own read inflates a compressed record: look into it inflated
+        var scan = item.IsCompressed ? frame.Decompress() : frame;
+        scan.TryReadSubrecord(RecordTypes.EDID, out _);
         string? str = null;
-        while (frame.SpawnAll().TryScanToRecord(
+        while (scan.SpawnAll().TryScanToRecord(
                    RecordTypes.FNAM, 
                    out var foundRecord, 
                    MaterialSubstitution_Registration.TriggerSpecs.AllRecordTypes))
