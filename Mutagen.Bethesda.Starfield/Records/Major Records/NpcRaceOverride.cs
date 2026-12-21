@@ -1,4 +1,5 @@
-﻿using Mutagen.Bethesda.Plugins.Binary.Streams;
+﻿using Mutagen.Bethesda.Plugins.Binary.Overlay;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Noggog;
 
 namespace Mutagen.Bethesda.Starfield;
@@ -59,6 +60,14 @@ partial class NpcRaceOverrideBinaryCreateTranslation
             item.Unknown7 = NpcRaceOverrideUnknown7.CreateFromBinary(frame);
         }
     }
+
+    public static NpcRaceOverride ParseContent(ReadOnlyMemorySlice<byte> content, BinaryOverlayFactoryPackage package)
+    {
+        var ret = new NpcRaceOverride();
+        var frame = new MutagenFrame(new MutagenMemoryReadStream(content, package.MetaData));
+        FillBinaryFlagParseCustom(frame, ret);
+        return ret;
+    }
 }
 
 partial class NpcRaceOverrideBinaryWriteTranslation
@@ -86,4 +95,20 @@ partial class NpcRaceOverrideBinaryWriteTranslation
         item.General?.WriteToBinary(writer);
         item.Unknown7?.WriteToBinary(writer);
     }
+}
+
+partial class NpcRaceOverrideBinaryOverlay
+{
+    // The sections follow the flags one after another, so they are read together, once
+    private NpcRaceOverride? _parsed;
+    private NpcRaceOverride Parsed => _parsed ??= NpcRaceOverrideBinaryCreateTranslation.ParseContent(_structData, _package);
+
+    public INpcRaceOverrideSizeGetter? Size => Parsed.Size;
+    public INpcRaceOverrideUnknown1Getter? Unknown1 => Parsed.Unknown1;
+    public INpcRaceOverrideUnknown2Getter? Unknown2 => Parsed.Unknown2;
+    public INpcRaceOverrideUnarmedWeaponGetter? UnarmedWeapon => Parsed.UnarmedWeapon;
+    public INpcRaceOverrideFlagGetter? Flag => Parsed.Flag;
+    public INpcRaceOverrideUnknown5Getter? Unknown5 => Parsed.Unknown5;
+    public INpcRaceOverrideGeneralGetter? General => Parsed.General;
+    public INpcRaceOverrideUnknown7Getter? Unknown7 => Parsed.Unknown7;
 }

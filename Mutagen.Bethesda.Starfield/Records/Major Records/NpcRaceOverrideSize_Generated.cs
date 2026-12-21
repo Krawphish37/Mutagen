@@ -952,7 +952,7 @@ namespace Mutagen.Bethesda.Starfield
             EnumBinaryTranslation<Size, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Size,
-                length: 4);
+                length: 1);
         }
 
         public void Write(
@@ -989,7 +989,7 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Size");
             item.Size = EnumBinaryTranslation<Size, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1056,7 +1056,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Size Size => (Size)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
+        public Size Size => (Size)_structData.Span.Slice(0x0, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1082,13 +1082,13 @@ namespace Mutagen.Bethesda.Starfield
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x4,
+                length: 0x1,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
             var ret = new NpcRaceOverrideSizeBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x4;
+            stream.Position += 0x1;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

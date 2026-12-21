@@ -130,7 +130,7 @@
       <String name="JewelryColor" recordType="JCOL" />
       <String name="TeethColor" recordType="TETC" />
       <Enum name="Pronoun" enumName="Pronoun" byteLength="1" recordType="PRON" />
-      <ByteArray name="ONA2" recordType="ONA2" unknown="true" />
+      <RefDirect name="ONA2" refName="NpcRaceOverride" unknown="true" />
       <!-- Finish parsing ONA2 -->
 <!--      <RefDirect name="RaceOverrides" refName="NpcRaceOverride" />-->
     </Fields>
@@ -305,20 +305,22 @@
   </Object>
   <Object name="NpcRaceOverride" objType="Subrecord" recordType="ONA2" >
     <Fields>
-      <CustomLogic name="FlagParse" byteLength="4" />
-      <RefDirect name="Size" refName="NpcRaceOverrideSize" nullable="true" />
-      <RefDirect name="Unknown1" refName="NpcRaceOverrideUnknown1" nullable="true" />
-      <RefDirect name="Unknown2" refName="NpcRaceOverrideUnknown2" nullable="true" />
-      <RefDirect name="UnarmedWeapon" refName="NpcRaceOverrideUnarmedWeapon" nullable="true" />
-      <RefDirect name="Flag" refName="NpcRaceOverrideFlag" nullable="true" />
-      <RefDirect name="Unknown5" refName="NpcRaceOverrideUnknown5" nullable="true" />
-      <RefDirect name="General" refName="NpcRaceOverrideGeneral" nullable="true" />
-      <RefDirect name="Unknown7" refName="NpcRaceOverrideUnknown7" nullable="true" />
+      <!-- FlagParse reads the flags and then each section they name -->
+      <CustomLogic name="FlagParse" />
+      <RefDirect name="Size" refName="NpcRaceOverrideSize" nullable="true" binary="NoGeneration" />
+      <RefDirect name="Unknown1" refName="NpcRaceOverrideUnknown1" nullable="true" binary="NoGeneration" />
+      <RefDirect name="Unknown2" refName="NpcRaceOverrideUnknown2" nullable="true" binary="NoGeneration" />
+      <RefDirect name="UnarmedWeapon" refName="NpcRaceOverrideUnarmedWeapon" nullable="true" binary="NoGeneration" />
+      <RefDirect name="Flag" refName="NpcRaceOverrideFlag" nullable="true" binary="NoGeneration" />
+      <RefDirect name="Unknown5" refName="NpcRaceOverrideUnknown5" nullable="true" binary="NoGeneration" />
+      <RefDirect name="General" refName="NpcRaceOverrideGeneral" nullable="true" binary="NoGeneration" />
+      <RefDirect name="Unknown7" refName="NpcRaceOverrideUnknown7" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="NpcRaceOverrideSize" objType="Subrecord" >
     <Fields>
-      <Enum name="Size" enumName="Size" />
+      <!-- One byte: UC_NA_CL_TolimanScene_Friend (00697A:Starfield.esm) holds FF here (no named Size) -->
+      <Enum name="Size" enumName="Size" byteLength="1" />
     </Fields>
   </Object>
   <Object name="NpcRaceOverrideUnknown1" objType="Subrecord" >
@@ -359,8 +361,8 @@
   <Object name="NpcRaceOverrideGeneral" objType="Subrecord" >
     <Fields>
       <FormLink name="ImpactMaterialType" refName="MaterialType" />
-      <RefDirect name="WED0" unknown="true" refName="SoundReference" />
-      <RefDirect name="WED1" unknown="true" refName="SoundReference" />
+      <RefDirect name="WED0" unknown="true" refName="SoundReference" nullable="False" />
+      <RefDirect name="WED1" unknown="true" refName="SoundReference" nullable="False" />
       <FormLink name="UnknownForm1" refName="Explosion" />
       <FormLink name="UnknownForm2" refName="Debris" />
       <FormLink name="UnknownForm3" refName="ImpactDataSet" />

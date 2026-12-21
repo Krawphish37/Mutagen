@@ -1729,54 +1729,6 @@ namespace Mutagen.Bethesda.Starfield
             NpcRaceOverrideBinaryWriteTranslation.WriteBinaryFlagParse(
                 writer: writer,
                 item: item);
-            if (item.Size is {} SizeItem)
-            {
-                ((NpcRaceOverrideSizeBinaryWriteTranslation)((IBinaryItem)SizeItem).BinaryWriteTranslator).Write(
-                    item: SizeItem,
-                    writer: writer);
-            }
-            if (item.Unknown1 is {} Unknown1Item)
-            {
-                ((NpcRaceOverrideUnknown1BinaryWriteTranslation)((IBinaryItem)Unknown1Item).BinaryWriteTranslator).Write(
-                    item: Unknown1Item,
-                    writer: writer);
-            }
-            if (item.Unknown2 is {} Unknown2Item)
-            {
-                ((NpcRaceOverrideUnknown2BinaryWriteTranslation)((IBinaryItem)Unknown2Item).BinaryWriteTranslator).Write(
-                    item: Unknown2Item,
-                    writer: writer);
-            }
-            if (item.UnarmedWeapon is {} UnarmedWeaponItem)
-            {
-                ((NpcRaceOverrideUnarmedWeaponBinaryWriteTranslation)((IBinaryItem)UnarmedWeaponItem).BinaryWriteTranslator).Write(
-                    item: UnarmedWeaponItem,
-                    writer: writer);
-            }
-            if (item.Flag is {} FlagItem)
-            {
-                ((NpcRaceOverrideFlagBinaryWriteTranslation)((IBinaryItem)FlagItem).BinaryWriteTranslator).Write(
-                    item: FlagItem,
-                    writer: writer);
-            }
-            if (item.Unknown5 is {} Unknown5Item)
-            {
-                ((NpcRaceOverrideUnknown5BinaryWriteTranslation)((IBinaryItem)Unknown5Item).BinaryWriteTranslator).Write(
-                    item: Unknown5Item,
-                    writer: writer);
-            }
-            if (item.General is {} GeneralItem)
-            {
-                ((NpcRaceOverrideGeneralBinaryWriteTranslation)((IBinaryItem)GeneralItem).BinaryWriteTranslator).Write(
-                    item: GeneralItem,
-                    writer: writer);
-            }
-            if (item.Unknown7 is {} Unknown7Item)
-            {
-                ((NpcRaceOverrideUnknown7BinaryWriteTranslation)((IBinaryItem)Unknown7Item).BinaryWriteTranslator).Write(
-                    item: Unknown7Item,
-                    writer: writer);
-            }
         }
 
         public static partial void WriteBinaryFlagParseCustom(
@@ -1834,38 +1786,6 @@ namespace Mutagen.Bethesda.Starfield
             NpcRaceOverrideBinaryCreateTranslation.FillBinaryFlagParseCustom(
                 frame: frame,
                 item: item);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (frame.Complete) return;
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Size");
-            item.Size = Mutagen.Bethesda.Starfield.NpcRaceOverrideSize.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (frame.Complete) return;
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = Mutagen.Bethesda.Starfield.NpcRaceOverrideUnknown1.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (frame.Complete) return;
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = Mutagen.Bethesda.Starfield.NpcRaceOverrideUnknown2.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (frame.Complete) return;
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnarmedWeapon");
-            item.UnarmedWeapon = Mutagen.Bethesda.Starfield.NpcRaceOverrideUnarmedWeapon.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (frame.Complete) return;
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flag");
-            item.Flag = Mutagen.Bethesda.Starfield.NpcRaceOverrideFlag.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (frame.Complete) return;
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown5");
-            item.Unknown5 = Mutagen.Bethesda.Starfield.NpcRaceOverrideUnknown5.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (frame.Complete) return;
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "General");
-            item.General = Mutagen.Bethesda.Starfield.NpcRaceOverrideGeneral.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (frame.Complete) return;
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown7");
-            item.Unknown7 = Mutagen.Bethesda.Starfield.NpcRaceOverrideUnknown7.CreateFromBinary(frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1941,15 +1861,8 @@ namespace Mutagen.Bethesda.Starfield
         partial void FlagParseCustomParse(
             OverlayStream stream,
             int offset);
+        protected int FlagParseEndingPos;
         #endregion
-        public INpcRaceOverrideSizeGetter Size => NpcRaceOverrideSizeBinaryOverlay.NpcRaceOverrideSizeFactory(_structData.Slice(0x4), _package, default(TypedParseParams));
-        public INpcRaceOverrideUnknown1Getter Unknown1 => NpcRaceOverrideUnknown1BinaryOverlay.NpcRaceOverrideUnknown1Factory(_structData.Slice(0x8), _package, default(TypedParseParams));
-        public INpcRaceOverrideUnknown2Getter Unknown2 => NpcRaceOverrideUnknown2BinaryOverlay.NpcRaceOverrideUnknown2Factory(_structData.Slice(0x18), _package, default(TypedParseParams));
-        public INpcRaceOverrideUnarmedWeaponGetter UnarmedWeapon => NpcRaceOverrideUnarmedWeaponBinaryOverlay.NpcRaceOverrideUnarmedWeaponFactory(_structData.Slice(0x1C), _package, default(TypedParseParams));
-        public INpcRaceOverrideFlagGetter Flag => NpcRaceOverrideFlagBinaryOverlay.NpcRaceOverrideFlagFactory(_structData.Slice(0x24), _package, default(TypedParseParams));
-        public INpcRaceOverrideUnknown5Getter Unknown5 => NpcRaceOverrideUnknown5BinaryOverlay.NpcRaceOverrideUnknown5Factory(_structData.Slice(0x34), _package, default(TypedParseParams));
-        public INpcRaceOverrideGeneralGetter General => NpcRaceOverrideGeneralBinaryOverlay.NpcRaceOverrideGeneralFactory(_structData.Slice(0x4C), _package, default(TypedParseParams));
-        public INpcRaceOverrideUnknown7Getter Unknown7 => NpcRaceOverrideUnknown7BinaryOverlay.NpcRaceOverrideUnknown7Factory(_structData.Slice(0xB6), _package, default(TypedParseParams));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1975,13 +1888,12 @@ namespace Mutagen.Bethesda.Starfield
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0xD3,
                 memoryPair: out var memoryPair,
-                offset: out var offset);
+                offset: out var offset,
+                finalPos: out var finalPos);
             var ret = new NpcRaceOverrideBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0xD3 + package.MetaData.Constants.SubConstants.HeaderLength;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

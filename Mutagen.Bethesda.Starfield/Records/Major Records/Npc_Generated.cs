@@ -845,14 +845,14 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region ONA2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _ONA2;
-        public MemorySlice<Byte>? ONA2
+        private NpcRaceOverride? _ONA2;
+        public NpcRaceOverride? ONA2
         {
-            get => this._ONA2;
-            set => this._ONA2 = value;
+            get => _ONA2;
+            set => _ONA2 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? INpcGetter.ONA2 => this.ONA2;
+        INpcRaceOverrideGetter? INpcGetter.ONA2 => this.ONA2;
         #endregion
 
         #region To String
@@ -967,7 +967,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.JewelryColor = initialValue;
                 this.TeethColor = initialValue;
                 this.Pronoun = initialValue;
-                this.ONA2 = initialValue;
+                this.ONA2 = new MaskItem<TItem, NpcRaceOverride.Mask<TItem>?>(initialValue, new NpcRaceOverride.Mask<TItem>(initialValue));
             }
 
             public Mask(
@@ -1168,7 +1168,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.JewelryColor = JewelryColor;
                 this.TeethColor = TeethColor;
                 this.Pronoun = Pronoun;
-                this.ONA2 = ONA2;
+                this.ONA2 = new MaskItem<TItem, NpcRaceOverride.Mask<TItem>?>(ONA2, new NpcRaceOverride.Mask<TItem>(ONA2));
             }
 
             #pragma warning disable CS8618
@@ -1268,7 +1268,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem JewelryColor;
             public TItem TeethColor;
             public TItem Pronoun;
-            public TItem ONA2;
+            public MaskItem<TItem, NpcRaceOverride.Mask<TItem>?>? ONA2 { get; set; }
             #endregion
 
             #region Equals
@@ -1802,7 +1802,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.JewelryColor)) return false;
                 if (!eval(this.TeethColor)) return false;
                 if (!eval(this.Pronoun)) return false;
-                if (!eval(this.ONA2)) return false;
+                if (ONA2 != null)
+                {
+                    if (!eval(this.ONA2.Overall)) return false;
+                    if (this.ONA2.Specific != null && !this.ONA2.Specific.All(eval)) return false;
+                }
                 return true;
             }
             #endregion
@@ -2138,7 +2142,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.JewelryColor)) return true;
                 if (eval(this.TeethColor)) return true;
                 if (eval(this.Pronoun)) return true;
-                if (eval(this.ONA2)) return true;
+                if (ONA2 != null)
+                {
+                    if (eval(this.ONA2.Overall)) return true;
+                    if (this.ONA2.Specific != null && this.ONA2.Specific.Any(eval)) return true;
+                }
                 return false;
             }
             #endregion
@@ -2502,7 +2510,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.JewelryColor = eval(this.JewelryColor);
                 obj.TeethColor = eval(this.TeethColor);
                 obj.Pronoun = eval(this.Pronoun);
-                obj.ONA2 = eval(this.ONA2);
+                obj.ONA2 = this.ONA2 == null ? null : new MaskItem<R, NpcRaceOverride.Mask<R>?>(eval(this.ONA2.Overall), this.ONA2.Specific?.Translate(eval));
             }
             #endregion
 
@@ -3170,9 +3178,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Pronoun, "Pronoun");
                     }
-                    if (printMask?.ONA2 ?? true)
+                    if (printMask?.ONA2?.Overall ?? true)
                     {
-                        sb.AppendItem(ONA2, "ONA2");
+                        ONA2?.Print(sb);
                     }
                 }
             }
@@ -3273,7 +3281,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? JewelryColor;
             public Exception? TeethColor;
             public Exception? Pronoun;
-            public Exception? ONA2;
+            public MaskItem<Exception?, NpcRaceOverride.ErrorMask?>? ONA2;
             #endregion
 
             #region IErrorMask
@@ -3735,7 +3743,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.Pronoun = ex;
                         break;
                     case Npc_FieldIndex.ONA2:
-                        this.ONA2 = ex;
+                        this.ONA2 = new MaskItem<Exception?, NpcRaceOverride.ErrorMask?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -4013,7 +4021,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.Pronoun = (Exception?)obj;
                         break;
                     case Npc_FieldIndex.ONA2:
-                        this.ONA2 = (Exception?)obj;
+                        this.ONA2 = (MaskItem<Exception?, NpcRaceOverride.ErrorMask?>?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -4682,9 +4690,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Pronoun, "Pronoun");
                 }
-                {
-                    sb.AppendItem(ONA2, "ONA2");
-                }
+                ONA2?.Print(sb);
             }
             #endregion
 
@@ -4781,7 +4787,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.JewelryColor = this.JewelryColor.Combine(rhs.JewelryColor);
                 ret.TeethColor = this.TeethColor.Combine(rhs.TeethColor);
                 ret.Pronoun = this.Pronoun.Combine(rhs.Pronoun);
-                ret.ONA2 = this.ONA2.Combine(rhs.ONA2);
+                ret.ONA2 = this.ONA2.Combine(rhs.ONA2, (l, r) => l.Combine(r));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -4892,7 +4898,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool JewelryColor;
             public bool TeethColor;
             public bool Pronoun;
-            public bool ONA2;
+            public NpcRaceOverride.TranslationMask? ONA2;
             #endregion
 
             #region Ctors
@@ -4967,7 +4973,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.JewelryColor = defaultOn;
                 this.TeethColor = defaultOn;
                 this.Pronoun = defaultOn;
-                this.ONA2 = defaultOn;
             }
 
             #endregion
@@ -5063,7 +5068,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((JewelryColor, null));
                 ret.Add((TeethColor, null));
                 ret.Add((Pronoun, null));
-                ret.Add((ONA2, null));
+                ret.Add((ONA2 != null ? ONA2.OnOverall : DefaultOn, ONA2?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -5336,7 +5341,7 @@ namespace Mutagen.Bethesda.Starfield
         new String? JewelryColor { get; set; }
         new String? TeethColor { get; set; }
         new Pronoun? Pronoun { get; set; }
-        new MemorySlice<Byte>? ONA2 { get; set; }
+        new NpcRaceOverride? ONA2 { get; set; }
         #region Mutagen
         new Npc.MajorFlag MajorFlags { get; set; }
         #endregion
@@ -5483,7 +5488,7 @@ namespace Mutagen.Bethesda.Starfield
         String? JewelryColor { get; }
         String? TeethColor { get; }
         Pronoun? Pronoun { get; }
-        ReadOnlyMemorySlice<Byte>? ONA2 { get; }
+        INpcRaceOverrideGetter? ONA2 { get; }
 
         #region Mutagen
         Npc.MajorFlag MajorFlags { get; }
@@ -6031,7 +6036,7 @@ namespace Mutagen.Bethesda.Starfield
             item.JewelryColor = default;
             item.TeethColor = default;
             item.Pronoun = default;
-            item.ONA2 = default;
+            item.ONA2 = null;
             base.Clear(item);
         }
         
@@ -6090,6 +6095,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.DefaultPackageList.Relink(mapping);
             obj.CrimeFaction.Relink(mapping);
             obj.FormationFaction.Relink(mapping);
+            obj.ONA2?.RemapLinks(mapping);
         }
         
         public IEnumerable<IAssetLink> EnumerateListedAssetLinks(INpc obj, bool iterateNestedRecords = true)
@@ -6354,7 +6360,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.JewelryColor = string.Equals(item.JewelryColor, rhs.JewelryColor);
             ret.TeethColor = string.Equals(item.TeethColor, rhs.TeethColor);
             ret.Pronoun = item.Pronoun == rhs.Pronoun;
-            ret.ONA2 = MemorySliceExt.SequenceEqual(item.ONA2, rhs.ONA2);
+            ret.ONA2 = EqualsMaskHelper.EqualsHelper(
+                item.ONA2,
+                rhs.ONA2,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -6980,10 +6990,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(PronounItem, "Pronoun");
             }
-            if ((printMask?.ONA2 ?? true)
+            if ((printMask?.ONA2?.Overall ?? true)
                 && item.ONA2 is {} ONA2Item)
             {
-                sb.AppendLine($"ONA2 => {SpanExt.ToHexString(ONA2Item)}");
+                ONA2Item?.Print(sb, "ONA2");
             }
         }
         
@@ -7433,7 +7443,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.ONA2) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.ONA2, rhs.ONA2)) return false;
+                if (EqualsMaskHelper.RefEquality(lhs.ONA2, rhs.ONA2, out var lhsONA2, out var rhsONA2, out var isONA2Equal))
+                {
+                    if (!((NpcRaceOverrideCommon)((INpcRaceOverrideGetter)lhsONA2).CommonInstance()!).Equals(lhsONA2, rhsONA2, equalsMask?.GetSubCrystal((int)Npc_FieldIndex.ONA2))) return false;
+                }
+                else if (!isONA2Equal) return false;
             }
             return true;
         }
@@ -7710,9 +7724,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Pronounitem);
             }
-            if (item.ONA2 is {} ONA2Item)
+            if (item.ONA2 is {} ONA2item)
             {
-                hash.AddBytes(ONA2Item);
+                hash.Add(ONA2item);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -7944,6 +7958,13 @@ namespace Mutagen.Bethesda.Starfield
             if (FormLinkInformation.TryFactory(obj.FormationFaction, out var FormationFactionInfo))
             {
                 yield return FormationFactionInfo;
+            }
+            if (obj.ONA2 is {} ONA2Items)
+            {
+                foreach (var item in ONA2Items.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
             }
             yield break;
         }
@@ -9036,13 +9057,28 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.ONA2) ?? true))
             {
-                if(rhs.ONA2 is {} ONA2rhs)
+                errorMask?.PushIndex((int)Npc_FieldIndex.ONA2);
+                try
                 {
-                    item.ONA2 = ONA2rhs.ToArray();
+                    if(rhs.ONA2 is {} rhsONA2)
+                    {
+                        item.ONA2 = rhsONA2.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)Npc_FieldIndex.ONA2));
+                    }
+                    else
+                    {
+                        item.ONA2 = default;
+                    }
                 }
-                else
+                catch (Exception ex)
+                when (errorMask != null)
                 {
-                    item.ONA2 = default;
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
                 }
             }
             DeepCopyInCustom(
@@ -9744,10 +9780,13 @@ namespace Mutagen.Bethesda.Starfield
                 item.Pronoun,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.PRON));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.ONA2,
-                header: translationParams.ConvertToCustom(RecordTypes.ONA2));
+            if (item.ONA2 is {} ONA2Item)
+            {
+                ((NpcRaceOverrideBinaryWriteTranslation)((IBinaryItem)ONA2Item).BinaryWriteTranslator).Write(
+                    item: ONA2Item,
+                    writer: writer,
+                    translationParams: translationParams);
+            }
         }
 
         public static partial void WriteBinaryFlagsCustom(
@@ -10652,8 +10691,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.ONA2:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ONA2");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ONA2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.ONA2 = Mutagen.Bethesda.Starfield.NpcRaceOverride.CreateFromBinary(frame: frame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Npc_FieldIndex.ONA2;
                 }
@@ -11055,8 +11093,8 @@ namespace Mutagen.Bethesda.Starfield
         public Pronoun? Pronoun => EnumBinaryTranslation<Pronoun, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_PronounLocation, _recordData, _package, 1);
         #endregion
         #region ONA2
-        private int? _ONA2Location;
-        public ReadOnlyMemorySlice<Byte>? ONA2 => _ONA2Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ONA2Location.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        private RangeInt32? _ONA2Location;
+        public INpcRaceOverrideGetter? ONA2 => _ONA2Location.HasValue ? NpcRaceOverrideBinaryOverlay.NpcRaceOverrideFactory(_recordData.Slice(_ONA2Location!.Value.Min), _package) : default;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -11644,7 +11682,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ONA2:
                 {
-                    _ONA2Location = (stream.Position - offset);
+                    _ONA2Location = new RangeInt32((stream.Position - offset), finalPos - offset);
                     return (int)Npc_FieldIndex.ONA2;
                 }
                 case RecordTypeInts.XXXX:
