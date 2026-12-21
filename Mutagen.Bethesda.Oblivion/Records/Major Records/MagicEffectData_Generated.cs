@@ -1817,7 +1817,7 @@ namespace Mutagen.Bethesda.Oblivion
         public IFormLinkGetter<ILightGetter> Light => FormLinkBinaryTranslation.Instance.OverlayFactory<ILightGetter>(_package, _structData.Span.Slice(0x18, 0x4));
         public Single ProjectileSpeed => _structData.Slice(0x1C, 0x4).Float();
         public IFormLinkGetter<IEffectShaderGetter> EffectShader => FormLinkBinaryTranslation.Instance.OverlayFactory<IEffectShaderGetter>(_package, _structData.Span.Slice(0x20, 0x4));
-        public IMagicEffectSubDataGetter SubData => _structData.Length > 0x24 ? MagicEffectSubDataBinaryOverlay.MagicEffectSubDataFactory(_structData.Slice(0x24), _package, default(TypedParseParams)) : new MagicEffectSubData();
+        public IMagicEffectSubDataGetter? SubData => _structData.Length > 0x24 ? MagicEffectSubDataBinaryOverlay.MagicEffectSubDataFactory(_structData.Slice(0x24), _package, default(TypedParseParams)) : null;
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

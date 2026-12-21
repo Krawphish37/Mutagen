@@ -528,7 +528,7 @@ public class LoquiBinaryTranslationGeneration : BinaryTranslationGeneration
                     var finalPosParam = loqui.TargetObjectGeneration.IsVariableLengthStruct() ? $".Slice(0, {structDataAccessor}.Length - {passedLengthAccessor})" : null;
                     if (data.IsAfterBreak)
                     {
-                        sb.AppendLine($"public {loqui.Interface(getter: true, internalInterface: true)} {typeGen.Name} => {structDataAccessor}.Length > {passedLengthAccessor} ? {this.Module.BinaryOverlayClassName(loqui)}.{loqui.TargetObjectGeneration.Name}Factory({structDataAccessor}{(passedLengthAccessor == null ? null : $".Slice({passedLengthAccessor})")}{finalPosParam}, _package, {recConverter}) : new {loqui.TargetObjectGeneration.Name}();"); 
+                        sb.AppendLine($"public {loqui.Interface(getter: true, internalInterface: true)}{(typeGen.Nullable ? "?" : null)} {typeGen.Name} => {structDataAccessor}.Length > {passedLengthAccessor} ? {this.Module.BinaryOverlayClassName(loqui)}.{loqui.TargetObjectGeneration.Name}Factory({structDataAccessor}{(passedLengthAccessor == null ? null : $".Slice({passedLengthAccessor})")}{finalPosParam}, _package, {recConverter}) : {(typeGen.Nullable ? "null" : $"new {loqui.TargetObjectGeneration.Name}()")};"); 
                     }
                     else
                     {
