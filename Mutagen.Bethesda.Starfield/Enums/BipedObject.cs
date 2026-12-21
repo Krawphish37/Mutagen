@@ -1,5 +1,48 @@
 ﻿namespace Mutagen.Bethesda.Starfield;
 
+// Official Mutagen's flag type, kept unchanged and unused. Its names and the slot 30-61 table of official's helpers
+// are Fallout 4's (official marks the file "ToDo / Copy paste risk"); Starfield's 64 slots are BipedObject below, and
+// their flags FirstPersonFlag (bit n for slot n). A lead in field-leads.md.
+// ToDo
+// Copy paste risk
+
+[Flags]
+public enum BipedObjectFlag : uint
+{
+    HairTop = 0x0000_0001,
+    HairLong = 0x0000_0002,
+    FaceGenHead = 0x0000_0004,
+    Body = 0x0000_0008,
+    LeftHand = 0x0000_0010,
+    RightHand = 0x0000_0020,
+    TorsoUnderArmor = 0x0000_0040,
+    LeftArmUnderArmor = 0x0000_0080,
+    RightArmUnderArmor = 0x0000_0100,
+    LeftLegUnderArmor = 0x0000_0200,
+    RightLegUnderArmor = 0x0000_0400,
+    TorsoArmor = 0x0000_0800,
+    LeftArmArmor = 0x0000_1000,
+    RightArmArmor = 0x0000_2000,
+    LeftLegArmor = 0x0000_4000,
+    RightLegArmor = 0x0000_8000,
+    Headband = 0x0001_0000,
+    Eyes = 0x0002_0000,
+    Beard = 0x0004_0000,
+    Mouth = 0x0008_0000,
+    Neck = 0x0010_0000,
+    Ring = 0x0020_0000,
+    Scalp = 0x0040_0000,
+    Decapitation = 0x0080_0000,
+    Unnamed54 = 0x0100_0000,
+    Unnamed55 = 0x0200_0000,
+    Unnamed56 = 0x0400_0000,
+    Unnamed57 = 0x0800_0000,
+    Unnamed58 = 0x1000_0000,
+    Shield = 0x2000_0000,
+    Pipboy = 0x4000_0000,
+    FX = 0x8000_0000
+}
+
 /// <summary>
 /// Starfield's biped object slots 0-63, as named in Starfield.esm itself (a race's NAME list, e.g. HumanRace) and in
 /// xEdit's Starfield definitions. Slot n is bit n of <see cref="FirstPersonFlag"/>. Slots 21, 28, 31, 55-58 and
