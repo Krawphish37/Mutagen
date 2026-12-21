@@ -137,69 +137,19 @@ namespace Mutagen.Bethesda.Starfield
         UInt32? ISceneGetter.LastActionIndex => this.LastActionIndex;
         #endregion
         #region VNAM1
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Int32 _VNAM1;
-        public Int32 VNAM1
-        {
-            get => this._VNAM1;
-            set
-            {
-                this.VNAMDataTypeState &= ~VNAMDataType.Break0;
-                this._VNAM1 = value;
-            }
-        }
+        public Int32 VNAM1 { get; set; } = default(Int32);
         #endregion
         #region VNAM2
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Int32 _VNAM2;
-        public Int32 VNAM2
-        {
-            get => this._VNAM2;
-            set
-            {
-                this.VNAMDataTypeState &= ~VNAMDataType.Break0;
-                this._VNAM2 = value;
-            }
-        }
+        public Int32 VNAM2 { get; set; } = default(Int32);
         #endregion
         #region VNAM3
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Int32 _VNAM3;
-        public Int32 VNAM3
-        {
-            get => this._VNAM3;
-            set
-            {
-                this.VNAMDataTypeState &= ~VNAMDataType.Break0;
-                this._VNAM3 = value;
-            }
-        }
+        public Int32 VNAM3 { get; set; } = default(Int32);
         #endregion
         #region VNAM4
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Int32 _VNAM4;
-        public Int32 VNAM4
-        {
-            get => this._VNAM4;
-            set
-            {
-                this.VNAMDataTypeState &= ~VNAMDataType.Break0;
-                this._VNAM4 = value;
-            }
-        }
+        public Int32 VNAM4 { get; set; } = default(Int32);
         #endregion
         #region VNAM5
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Int32 _VNAM5;
-        public Int32 VNAM5
-        {
-            get => this._VNAM5;
-            set
-            {
-                this.VNAMDataTypeState &= ~VNAMDataType.Break0;
-                this._VNAM5 = value;
-            }
-        }
+        public Int32 VNAM5 { get; set; } = default(Int32);
         #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -396,9 +346,6 @@ namespace Mutagen.Bethesda.Starfield
         #region DEVT
         public Boolean DEVT { get; set; } = default(Boolean);
         #endregion
-        #region VNAMDataTypeState
-        public Scene.VNAMDataType VNAMDataTypeState { get; set; } = default(Scene.VNAMDataType);
-        #endregion
 
         #region To String
 
@@ -457,7 +404,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.SPPK = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.SPKY = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.DEVT = initialValue;
-                this.VNAMDataTypeState = initialValue;
             }
 
             public Mask(
@@ -502,8 +448,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem SPKW,
                 TItem SPPK,
                 TItem SPKY,
-                TItem DEVT,
-                TItem VNAMDataTypeState)
+                TItem DEVT)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -548,7 +493,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.SPPK = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SPPK, []);
                 this.SPKY = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SPKY, []);
                 this.DEVT = DEVT;
-                this.VNAMDataTypeState = VNAMDataTypeState;
             }
 
             #pragma warning disable CS8618
@@ -593,7 +537,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SPPK;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SPKY;
             public TItem DEVT;
-            public TItem VNAMDataTypeState;
             #endregion
 
             #region Equals
@@ -640,7 +583,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.SPPK, rhs.SPPK)) return false;
                 if (!object.Equals(this.SPKY, rhs.SPKY)) return false;
                 if (!object.Equals(this.DEVT, rhs.DEVT)) return false;
-                if (!object.Equals(this.VNAMDataTypeState, rhs.VNAMDataTypeState)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -679,7 +621,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.SPPK);
                 hash.Add(this.SPKY);
                 hash.Add(this.DEVT);
-                hash.Add(this.VNAMDataTypeState);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -825,7 +766,6 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.DEVT)) return false;
-                if (!eval(this.VNAMDataTypeState)) return false;
                 return true;
             }
             #endregion
@@ -969,7 +909,6 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.DEVT)) return true;
-                if (eval(this.VNAMDataTypeState)) return true;
                 return false;
             }
             #endregion
@@ -1139,7 +1078,6 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.DEVT = eval(this.DEVT);
-                obj.VNAMDataTypeState = eval(this.VNAMDataTypeState);
             }
             #endregion
 
@@ -1435,10 +1373,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(DEVT, "DEVT");
                     }
-                    if (printMask?.VNAMDataTypeState ?? true)
-                    {
-                        sb.AppendItem(VNAMDataTypeState, "VNAMDataTypeState");
-                    }
                 }
             }
             #endregion
@@ -1483,7 +1417,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SPPK;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SPKY;
             public Exception? DEVT;
-            public Exception? VNAMDataTypeState;
             #endregion
 
             #region IErrorMask
@@ -1558,8 +1491,6 @@ namespace Mutagen.Bethesda.Starfield
                         return SPKY;
                     case Scene_FieldIndex.DEVT:
                         return DEVT;
-                    case Scene_FieldIndex.VNAMDataTypeState:
-                        return VNAMDataTypeState;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -1668,9 +1599,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Scene_FieldIndex.DEVT:
                         this.DEVT = ex;
-                        break;
-                    case Scene_FieldIndex.VNAMDataTypeState:
-                        this.VNAMDataTypeState = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -1782,9 +1710,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Scene_FieldIndex.DEVT:
                         this.DEVT = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.VNAMDataTypeState:
-                        this.VNAMDataTypeState = (Exception?)obj;
-                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -1827,7 +1752,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (SPPK != null) return true;
                 if (SPKY != null) return true;
                 if (DEVT != null) return true;
-                if (VNAMDataTypeState != null) return true;
                 return false;
             }
             #endregion
@@ -2094,9 +2018,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(DEVT, "DEVT");
                 }
-                {
-                    sb.AppendItem(VNAMDataTypeState, "VNAMDataTypeState");
-                }
             }
             #endregion
 
@@ -2138,7 +2059,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.SPPK = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SPPK?.Overall, rhs.SPPK?.Overall), Noggog.ExceptionExt.Combine(this.SPPK?.Specific, rhs.SPPK?.Specific));
                 ret.SPKY = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SPKY?.Overall, rhs.SPKY?.Overall), Noggog.ExceptionExt.Combine(this.SPKY?.Specific, rhs.SPKY?.Specific));
                 ret.DEVT = this.DEVT.Combine(rhs.DEVT);
-                ret.VNAMDataTypeState = this.VNAMDataTypeState.Combine(rhs.VNAMDataTypeState);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -2194,7 +2114,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool SPPK;
             public bool SPKY;
             public bool DEVT;
-            public bool VNAMDataTypeState;
             #endregion
 
             #region Ctors
@@ -2230,7 +2149,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.SPPK = defaultOn;
                 this.SPKY = defaultOn;
                 this.DEVT = defaultOn;
-                this.VNAMDataTypeState = defaultOn;
             }
 
             #endregion
@@ -2271,7 +2189,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((SPPK, null));
                 ret.Add((SPKY, null));
                 ret.Add((DEVT, null));
-                ret.Add((VNAMDataTypeState, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -2335,11 +2252,6 @@ namespace Mutagen.Bethesda.Starfield
 
         protected override Type LinkType => typeof(IScene);
 
-        [Flags]
-        public enum VNAMDataType
-        {
-            Break0 = 1
-        }
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
@@ -2461,7 +2373,6 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<IFormLinkGetter<IPerkGetter>>? SPPK { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? SPKY { get; set; }
         new Boolean DEVT { get; set; }
-        new Scene.VNAMDataType VNAMDataTypeState { get; set; }
     }
 
     public partial interface ISceneInternal :
@@ -2519,7 +2430,6 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IPerkGetter>>? SPPK { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? SPKY { get; }
         Boolean DEVT { get; }
-        Scene.VNAMDataType VNAMDataTypeState { get; }
 
     }
 
@@ -2731,7 +2641,6 @@ namespace Mutagen.Bethesda.Starfield
         SPPK = 39,
         SPKY = 40,
         DEVT = 41,
-        VNAMDataTypeState = 42,
     }
     #endregion
 
@@ -2742,9 +2651,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 34;
+        public const ushort AdditionalFieldCount = 33;
 
-        public const ushort FieldCount = 43;
+        public const ushort FieldCount = 42;
 
         public static readonly Type MaskType = typeof(Scene.Mask<>);
 
@@ -2896,7 +2805,6 @@ namespace Mutagen.Bethesda.Starfield
             item.SPPK = null;
             item.SPKY = null;
             item.DEVT = default(Boolean);
-            item.VNAMDataTypeState = default(Scene.VNAMDataType);
             base.Clear(item);
         }
         
@@ -3061,7 +2969,6 @@ namespace Mutagen.Bethesda.Starfield
                 (l, r) => object.Equals(l, r),
                 include);
             ret.DEVT = item.DEVT == rhs.DEVT;
-            ret.VNAMDataTypeState = item.VNAMDataTypeState == rhs.VNAMDataTypeState;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -3350,10 +3257,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.DEVT, "DEVT");
             }
-            if (printMask?.VNAMDataTypeState ?? true)
-            {
-                sb.AppendItem(item.VNAMDataTypeState, "VNAMDataTypeState");
-            }
         }
         
         public static Scene_FieldIndex ConvertFieldIndex(StarfieldMajorRecord_FieldIndex index)
@@ -3552,10 +3455,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.DEVT != rhs.DEVT) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAMDataTypeState) ?? true))
-            {
-                if (lhs.VNAMDataTypeState != rhs.VNAMDataTypeState) return false;
-            }
             return true;
         }
         
@@ -3695,7 +3594,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             hash.Add(item.DEVT);
-            hash.Add(item.VNAMDataTypeState);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -4305,10 +4203,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.DEVT = rhs.DEVT;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.VNAMDataTypeState) ?? true))
-            {
-                item.VNAMDataTypeState = rhs.VNAMDataTypeState;
-            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,
@@ -4489,15 +4383,6 @@ namespace Mutagen.Bethesda.Starfield
     {
         public new static readonly SceneBinaryWriteTranslation Instance = new();
 
-        public static void WriteEmbedded(
-            ISceneGetter item,
-            MutagenWriter writer)
-        {
-            StarfieldMajorRecordBinaryWriteTranslation.WriteEmbedded(
-                item: item,
-                writer: writer);
-        }
-
         public static void WriteRecordTypes(
             ISceneGetter item,
             MutagenWriter writer,
@@ -4554,14 +4439,11 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.INAM));
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.VNAM)))
             {
-                if (!item.VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0))
-                {
-                    writer.Write(item.VNAM1);
-                    writer.Write(item.VNAM2);
-                    writer.Write(item.VNAM3);
-                    writer.Write(item.VNAM4);
-                    writer.Write(item.VNAM5);
-                }
+                writer.Write(item.VNAM1);
+                writer.Write(item.VNAM2);
+                writer.Write(item.VNAM3);
+                writer.Write(item.VNAM4);
+                writer.Write(item.VNAM5);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
                 writer: writer,
@@ -4757,15 +4639,6 @@ namespace Mutagen.Bethesda.Starfield
         public new static readonly SceneBinaryCreateTranslation Instance = new SceneBinaryCreateTranslation();
 
         public override RecordType RecordType => RecordTypes.SCEN;
-        public static void FillBinaryStructs(
-            ISceneInternal item,
-            MutagenFrame frame)
-        {
-            StarfieldMajorRecordBinaryCreateTranslation.FillBinaryStructs(
-                item: item,
-                frame: frame);
-        }
-
         public static ParseResult FillBinaryRecordTypes(
             ISceneInternal item,
             MutagenFrame frame,
@@ -4851,11 +4724,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Complete)
-                    {
-                        item.VNAMDataTypeState |= Scene.VNAMDataType.Break0;
-                        return default(int?);
-                    }
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "VNAM1");
                     item.VNAM1 = dataFrame.ReadInt32();
@@ -5165,30 +5033,29 @@ namespace Mutagen.Bethesda.Starfield
         public UInt32? LastActionIndex => _LastActionIndexLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _LastActionIndexLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         private RangeInt32? _VNAMLocation;
-        public Scene.VNAMDataType VNAMDataTypeState { get; private set; }
         #region VNAM1
         private int _VNAM1Location => _VNAMLocation!.Value.Min;
-        private bool _VNAM1_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _VNAM1Location + 1 >= 4;
+        private bool _VNAM1_IsSet => _VNAMLocation.HasValue && _VNAMLocation!.Value.Max - _VNAM1Location + 1 >= 4;
         public Int32 VNAM1 => _VNAM1_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_VNAM1Location, 4)) : default(Int32);
         #endregion
         #region VNAM2
         private int _VNAM2Location => _VNAMLocation!.Value.Min + 0x4;
-        private bool _VNAM2_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _VNAM2Location + 1 >= 4;
+        private bool _VNAM2_IsSet => _VNAMLocation.HasValue && _VNAMLocation!.Value.Max - _VNAM2Location + 1 >= 4;
         public Int32 VNAM2 => _VNAM2_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_VNAM2Location, 4)) : default(Int32);
         #endregion
         #region VNAM3
         private int _VNAM3Location => _VNAMLocation!.Value.Min + 0x8;
-        private bool _VNAM3_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _VNAM3Location + 1 >= 4;
+        private bool _VNAM3_IsSet => _VNAMLocation.HasValue && _VNAMLocation!.Value.Max - _VNAM3Location + 1 >= 4;
         public Int32 VNAM3 => _VNAM3_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_VNAM3Location, 4)) : default(Int32);
         #endregion
         #region VNAM4
         private int _VNAM4Location => _VNAMLocation!.Value.Min + 0xC;
-        private bool _VNAM4_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _VNAM4Location + 1 >= 4;
+        private bool _VNAM4_IsSet => _VNAMLocation.HasValue && _VNAMLocation!.Value.Max - _VNAM4Location + 1 >= 4;
         public Int32 VNAM4 => _VNAM4_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_VNAM4Location, 4)) : default(Int32);
         #endregion
         #region VNAM5
         private int _VNAM5Location => _VNAMLocation!.Value.Min + 0x10;
-        private bool _VNAM5_IsSet => _VNAMLocation.HasValue && !VNAMDataTypeState.HasFlag(Scene.VNAMDataType.Break0) && _VNAMLocation!.Value.Max - _VNAM5Location + 1 >= 4;
+        private bool _VNAM5_IsSet => _VNAMLocation.HasValue && _VNAMLocation!.Value.Max - _VNAM5Location + 1 >= 4;
         public Int32 VNAM5 => _VNAM5_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_VNAM5Location, 4)) : default(Int32);
         #endregion
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
@@ -5382,11 +5249,6 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.VNAM:
                 {
                     _VNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    var subLen = _package.MetaData.Constants.SubrecordHeader(_recordData.Slice((stream.Position - offset))).ContentLength;
-                    if (subLen <= 0)
-                    {
-                        this.VNAMDataTypeState |= Scene.VNAMDataType.Break0;
-                    }
                     return (int)Scene_FieldIndex.VNAM5;
                 }
                 case RecordTypeInts.CTDA:

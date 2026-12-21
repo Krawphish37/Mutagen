@@ -8448,7 +8448,6 @@
     <Property name="SPPK" type="ExtendedList&lt;IFormLinkGetter&lt;IPerkGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="SPPK" />
     <Property name="SPKY" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="SPKY" />
     <Property name="DEVT" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="DEVT" />
-    <Property name="VNAMDataTypeState" type="Scene.VNAMDataType" field="Enum" nullable="false" derived="DataType" from="VNAM" />
   </Object>
   <Object name="SceneActor" objType="Subrecord" recordTypes="ALID">
     <Property name="ID" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="ALID" />
