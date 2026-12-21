@@ -9293,6 +9293,7 @@
     <Property name="From" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="4" length="12" />
     <Property name="To" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="16" length="12" />
     <Property name="UnknownVector" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="28" length="12" />
+    <Property name="Flags" type="TraversalReference.Flag" field="Enum" nullable="false" binary="NoGeneration" filledBy="Traversal" />
     <Property name="Traversal" type="IFormLinkNullable&lt;ITraversalGetter&gt;" field="FormLink" nullable="true" binary="Custom" reader="Traversal" fills="Traversal,Flags,Unknown" />
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="NoGeneration" filledBy="Traversal" />
   </Object>
