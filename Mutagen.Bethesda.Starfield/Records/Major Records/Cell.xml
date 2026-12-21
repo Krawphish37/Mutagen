@@ -109,7 +109,8 @@
       <Float name="FogHighFarScale" />
       <Float name="FarHeightMid" />
       <Float name="FarHeightRange" />
-      <Enum name="InteriorType" enumName="Cell.InteriorType" byteLength="4" />
+      <Enum name="InteriorType" enumName="Cell.InteriorType" byteLength="1" />
+      <ByteArray name="Unknown2" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <!-- One entry of XWCU (CELL, REFR): three rows of 16 bytes, or four. In the files Unknown4 = 1 comes with three rows

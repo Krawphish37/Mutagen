@@ -133,6 +133,17 @@ namespace Mutagen.Bethesda.Starfield
         #region InteriorType
         public Cell.InteriorType InteriorType { get; set; } = default(Cell.InteriorType);
         #endregion
+        #region Unknown2
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown2 = new byte[3];
+        public MemorySlice<Byte> Unknown2
+        {
+            get => _Unknown2;
+            set => this._Unknown2 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> ICellLightingGetter.Unknown2 => this.Unknown2;
+        #endregion
 
         #region To String
 
@@ -199,6 +210,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FarHeightMid = initialValue;
                 this.FarHeightRange = initialValue;
                 this.InteriorType = initialValue;
+                this.Unknown2 = initialValue;
             }
 
             public Mask(
@@ -228,7 +240,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FogHighFarScale,
                 TItem FarHeightMid,
                 TItem FarHeightRange,
-                TItem InteriorType)
+                TItem InteriorType,
+                TItem Unknown2)
             {
                 this.AmbientColor = AmbientColor;
                 this.DirectionalColor = DirectionalColor;
@@ -257,6 +270,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FarHeightMid = FarHeightMid;
                 this.FarHeightRange = FarHeightRange;
                 this.InteriorType = InteriorType;
+                this.Unknown2 = Unknown2;
             }
 
             #pragma warning disable CS8618
@@ -295,6 +309,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem FarHeightMid;
             public TItem FarHeightRange;
             public TItem InteriorType;
+            public TItem Unknown2;
             #endregion
 
             #region Equals
@@ -334,6 +349,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.FarHeightMid, rhs.FarHeightMid)) return false;
                 if (!object.Equals(this.FarHeightRange, rhs.FarHeightRange)) return false;
                 if (!object.Equals(this.InteriorType, rhs.InteriorType)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -366,6 +382,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.FarHeightMid);
                 hash.Add(this.FarHeightRange);
                 hash.Add(this.InteriorType);
+                hash.Add(this.Unknown2);
                 return hash.ToHashCode();
             }
 
@@ -401,6 +418,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.FarHeightMid)) return false;
                 if (!eval(this.FarHeightRange)) return false;
                 if (!eval(this.InteriorType)) return false;
+                if (!eval(this.Unknown2)) return false;
                 return true;
             }
             #endregion
@@ -435,6 +453,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.FarHeightMid)) return true;
                 if (eval(this.FarHeightRange)) return true;
                 if (eval(this.InteriorType)) return true;
+                if (eval(this.Unknown2)) return true;
                 return false;
             }
             #endregion
@@ -476,6 +495,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.FarHeightMid = eval(this.FarHeightMid);
                 obj.FarHeightRange = eval(this.FarHeightRange);
                 obj.InteriorType = eval(this.InteriorType);
+                obj.Unknown2 = eval(this.Unknown2);
             }
             #endregion
 
@@ -602,6 +622,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(InteriorType, "InteriorType");
                     }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
+                    }
                 }
             }
             #endregion
@@ -653,6 +677,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? FarHeightMid;
             public Exception? FarHeightRange;
             public Exception? InteriorType;
+            public Exception? Unknown2;
             #endregion
 
             #region IErrorMask
@@ -715,6 +740,8 @@ namespace Mutagen.Bethesda.Starfield
                         return FarHeightRange;
                     case CellLighting_FieldIndex.InteriorType:
                         return InteriorType;
+                    case CellLighting_FieldIndex.Unknown2:
+                        return Unknown2;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -805,6 +832,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case CellLighting_FieldIndex.InteriorType:
                         this.InteriorType = ex;
+                        break;
+                    case CellLighting_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -897,6 +927,9 @@ namespace Mutagen.Bethesda.Starfield
                     case CellLighting_FieldIndex.InteriorType:
                         this.InteriorType = (Exception?)obj;
                         break;
+                    case CellLighting_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -932,6 +965,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (FarHeightMid != null) return true;
                 if (FarHeightRange != null) return true;
                 if (InteriorType != null) return true;
+                if (Unknown2 != null) return true;
                 return false;
             }
             #endregion
@@ -1038,6 +1072,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(InteriorType, "InteriorType");
                 }
+                {
+                    sb.AppendItem(Unknown2, "Unknown2");
+                }
             }
             #endregion
 
@@ -1073,6 +1110,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.FarHeightMid = this.FarHeightMid.Combine(rhs.FarHeightMid);
                 ret.FarHeightRange = this.FarHeightRange.Combine(rhs.FarHeightRange);
                 ret.InteriorType = this.InteriorType.Combine(rhs.InteriorType);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -1123,6 +1161,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool FarHeightMid;
             public bool FarHeightRange;
             public bool InteriorType;
+            public bool Unknown2;
             #endregion
 
             #region Ctors
@@ -1159,6 +1198,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FarHeightMid = defaultOn;
                 this.FarHeightRange = defaultOn;
                 this.InteriorType = defaultOn;
+                this.Unknown2 = defaultOn;
             }
 
             #endregion
@@ -1201,6 +1241,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((FarHeightMid, null));
                 ret.Add((FarHeightRange, null));
                 ret.Add((InteriorType, null));
+                ret.Add((Unknown2, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1300,6 +1341,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single FarHeightMid { get; set; }
         new Single FarHeightRange { get; set; }
         new Cell.InteriorType InteriorType { get; set; }
+        new MemorySlice<Byte> Unknown2 { get; set; }
     }
 
     public partial interface ICellLightingGetter :
@@ -1341,6 +1383,7 @@ namespace Mutagen.Bethesda.Starfield
         Single FarHeightMid { get; }
         Single FarHeightRange { get; }
         Cell.InteriorType InteriorType { get; }
+        ReadOnlyMemorySlice<Byte> Unknown2 { get; }
 
     }
 
@@ -1537,6 +1580,7 @@ namespace Mutagen.Bethesda.Starfield
         FarHeightMid = 24,
         FarHeightRange = 25,
         InteriorType = 26,
+        Unknown2 = 27,
     }
     #endregion
 
@@ -1547,9 +1591,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 27;
+        public const ushort AdditionalFieldCount = 28;
 
-        public const ushort FieldCount = 27;
+        public const ushort FieldCount = 28;
 
         public static readonly Type MaskType = typeof(CellLighting.Mask<>);
 
@@ -1649,6 +1693,7 @@ namespace Mutagen.Bethesda.Starfield
             item.FarHeightMid = default(Single);
             item.FarHeightRange = default(Single);
             item.InteriorType = default(Cell.InteriorType);
+            item.Unknown2 = new byte[3];
         }
         
         #region Mutagen
@@ -1729,6 +1774,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.FarHeightMid = item.FarHeightMid.EqualsWithin(rhs.FarHeightMid);
             ret.FarHeightRange = item.FarHeightRange.EqualsWithin(rhs.FarHeightRange);
             ret.InteriorType = item.InteriorType == rhs.InteriorType;
+            ret.Unknown2 = MemoryExtensions.SequenceEqual(item.Unknown2.Span, rhs.Unknown2.Span);
         }
         
         public string Print(
@@ -1881,6 +1927,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.InteriorType, "InteriorType");
             }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendLine($"Unknown2 => {SpanExt.ToHexString(item.Unknown2)}");
+            }
         }
         
         #region Equals and Hash
@@ -1998,6 +2048,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.InteriorType != rhs.InteriorType) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)CellLighting_FieldIndex.Unknown2) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown2.Span, rhs.Unknown2.Span)) return false;
+            }
             return true;
         }
         
@@ -2031,6 +2085,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.FarHeightMid);
             hash.Add(item.FarHeightRange);
             hash.Add(item.InteriorType);
+            hash.AddBytes(item.Unknown2);
             return hash.ToHashCode();
         }
         
@@ -2170,6 +2225,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.InteriorType) ?? true))
             {
                 item.InteriorType = rhs.InteriorType;
+            }
+            if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -2370,7 +2429,10 @@ namespace Mutagen.Bethesda.Starfield
             EnumBinaryTranslation<Cell.InteriorType, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.InteriorType,
-                length: 4);
+                length: 1);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown2);
         }
 
         public void Write(
@@ -2492,7 +2554,10 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "InteriorType");
             item.InteriorType = EnumBinaryTranslation<Cell.InteriorType, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -2585,7 +2650,8 @@ namespace Mutagen.Bethesda.Starfield
         public Single FogHighFarScale => _structData.Slice(0x5C, 0x4).Float();
         public Single FarHeightMid => _structData.Slice(0x60, 0x4).Float();
         public Single FarHeightRange => _structData.Slice(0x64, 0x4).Float();
-        public Cell.InteriorType InteriorType => (Cell.InteriorType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x68, 0x4));
+        public Cell.InteriorType InteriorType => (Cell.InteriorType)_structData.Span.Slice(0x68, 0x1)[0];
+        public ReadOnlyMemorySlice<Byte> Unknown2 => _structData.Span.Slice(0x69, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
