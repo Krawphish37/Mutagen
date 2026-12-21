@@ -246,7 +246,7 @@
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="NodeIndex" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="DATA" />
     <Property name="Light" type="IFormLinkNullable&lt;ILightGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="LNAM" />
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="PSDF" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="PSDF,REFL" />
     <Property name="MasterParticleSystemCap" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DNAM" offset="0" length="2" />
     <Property name="Flags" type="AddonNode.Flag" field="Enum" nullable="false" binary="Normal" data="DNAM" offset="2" length="2" />
   </Object>
