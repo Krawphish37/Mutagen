@@ -6121,16 +6121,23 @@
     <Property name="DirectionalFade" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="28" length="4" />
     <Property name="FogClipDistance" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="32" length="4" />
     <Property name="FogPower" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="36" length="4" />
-    <Property name="Unused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DATA" offset="40" length="32" />
-    <Property name="FogFarColor" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="72" length="4" />
-    <Property name="FogMax" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="76" length="4" />
-    <Property name="LightFadeStartDistance" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="80" length="4" />
-    <Property name="LightFadeEndDistance" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="84" length="4" />
-    <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" data="DATA" offset="88" length="4" />
-    <Property name="NearHeightMid" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="92" length="4" />
-    <Property name="NearHeightRange" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="96" length="4" />
-    <Property name="FogColorHighNear" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="100" length="4" />
-    <Property name="FogColorHighFar" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="104" length="4" />
+    <Property name="FogFarColor" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="40" length="4" />
+    <Property name="FogMax" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="44" length="4" />
+    <Property name="LightFadeStartDistance" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="48" length="4" />
+    <Property name="LightFadeEndDistance" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="52" length="4" />
+    <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" data="DATA" offset="56" length="4" />
+    <Property name="NearHeightMid" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="60" length="4" />
+    <Property name="NearHeightRange" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="64" length="4" />
+    <Property name="FogColorHighNear" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="68" length="4" />
+    <Property name="FogColorHighFar" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="72" length="4" />
+    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="76" length="4" />
+    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="80" length="4" />
+    <Property name="Unknown3" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="84" length="4" />
+    <Property name="Unknown4" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="88" length="4" />
+    <Property name="Unknown5" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="92" length="4" />
+    <Property name="Unknown6" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="96" length="4" />
+    <Property name="Unknown7" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="100" length="4" />
+    <Property name="Unknown8" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DATA" offset="104" length="4" />
     <Property name="DirectionalAmbientColors" type="AmbientColors" field="Loqui" nullable="true" binary="Normal" subrecords="DALC" />
   </Object>
   <Object name="LinkedAlias" objType="Subrecord">
