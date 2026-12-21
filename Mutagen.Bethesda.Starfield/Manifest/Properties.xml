@@ -1192,7 +1192,7 @@
     <Property name="Alphas" type="WeatherAlpha" field="Loqui" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="Clouds" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CLDF">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="CollectionAlias" objType="Subrecord" recordTypes="ALCS,ALMI">
     <Property name="ID" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="ALCS" />
