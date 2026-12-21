@@ -1877,7 +1877,7 @@
   </Object>
   <Object name="EffectData" objType="Subrecord" recordTypes="EFIT">
     <Property name="Magnitude" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Area" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Area" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Duration" type="Int32" field="Int32" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="EffectSequence" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="EFSQ">
