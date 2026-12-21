@@ -5889,7 +5889,7 @@
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
-    <Property name="ChanceNone" type="Single" field="Float" nullable="false" binary="Custom" subrecords="LVLD" reader="ChanceNone" />
+    <Property name="ChanceNone" type="Single" field="Float" nullable="false" binary="Custom" subrecords="LVLD" reader="ChanceNone" fills="ChanceNone" />
     <Property name="MaxCount" type="Byte" field="UInt8" nullable="true" binary="Normal" subrecords="LVLM" />
     <Property name="Flags" type="LeveledItem.Flag" field="Enum" nullable="false" binary="Normal" subrecords="LVLF" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
