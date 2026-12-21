@@ -7603,8 +7603,8 @@
     <Property name="BlueprintPartOrigin" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="XBPO" />
     <Property name="Layer" type="IFormLinkNullable&lt;ILayerGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLYR" />
     <Property name="BOLV" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="BOLV" />
-    <Step name="WaterVelocitiesParse" subrecords="XWCN,XWCU" />
-    <Property name="WaterVelocities" type="ExtendedList&lt;CellWaterVelocity&gt;" field="List" nullable="false" binary="NoGeneration" />
+    <Step name="WaterVelocitiesParse" fills="WaterVelocities" subrecords="XWCN,XWCU" />
+    <Property name="WaterVelocities" type="ExtendedList&lt;CellWaterVelocity&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="WaterVelocitiesParse" />
     <Property name="Location" type="IFormLinkNullable&lt;ILocationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLRL" />
     <Property name="XTRI" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="XTRI" />
     <Property name="LightRoundedness" type="LightRoundness" field="Loqui" nullable="true" binary="Normal" subrecords="XLRD" />
@@ -7625,8 +7625,8 @@
     <Property name="HealthPercent" type="Percent" field="Percent" nullable="true" binary="Normal" subrecords="XHLT" />
     <Property name="TimeOfDay" type="IFormLinkNullable&lt;ITimeOfDayRecordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TODD" />
     <Property name="EnableParent" type="EnableParent" field="Loqui" nullable="true" binary="Normal" subrecords="XESP" />
-    <Property name="Traversals" type="ExtendedList&lt;TraversalReference&gt;" field="List" nullable="true" binary="Custom" subrecords="XTV2" reader="Traversals" />
-    <Property name="NumTraversalFluffBytes" type="UInt32" field="UInt32" nullable="false" binary="NoGeneration" />
+    <Property name="Traversals" type="ExtendedList&lt;TraversalReference&gt;" field="List" nullable="true" binary="Custom" subrecords="XTV2" reader="Traversals" fills="Traversals,NumTraversalFluffBytes" />
+    <Property name="NumTraversalFluffBytes" type="UInt32" field="UInt32" nullable="false" binary="NoGeneration" filledBy="Traversals" />
     <Property name="NavigationDoorLink" type="NavigationDoorLink" field="Loqui" nullable="true" binary="Normal" subrecords="XNDP" />
     <Property name="IsActivationPoint" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="XATP" />
     <Property name="Scale" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XSCL" />
@@ -7767,7 +7767,7 @@
     <Property name="XCZA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCZA" />
   </Object>
   <Object name="PlacedPrimitive" objType="Subrecord" recordTypes="XPRM">
-    <Property name="Bounds" type="P3Float" field="P3Float" nullable="false" binary="Custom" offset="0" length="12" reader="Bounds" />
+    <Property name="Bounds" type="P3Float" field="P3Float" nullable="false" binary="Custom" offset="0" length="12" reader="Bounds" fills="Bounds" />
     <Property name="Color" type="Color" field="Color" nullable="false" binary="Normal" offset="12" length="12" />
     <Property name="Unknown" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
     <Property name="Type" type="PlacedPrimitive.TypeEnum" field="Enum" nullable="false" binary="Normal" offset="28" length="4" />

@@ -70,7 +70,7 @@
       <UInt16 name="BOLV" recordType="BOLV" unknown="true" />
       <!-- XWCN counts the 16-byte rows of XWCU; XWCU follows XWCN directly in every file. Read and written by hand
            (CellWaterVelocity.cs) -->
-      <CustomLogic name="WaterVelocitiesParse">
+      <CustomLogic name="WaterVelocitiesParse" fills="WaterVelocities">
         <RecordType>XWCN</RecordType>
         <RecordType>XWCU</RecordType>
       </CustomLogic>
@@ -101,8 +101,8 @@
       <Percent name="HealthPercent" recordType="XHLT" />
       <FormLink name="TimeOfDay" refName="TimeOfDayRecord" recordType="TODD" />
       <RefDirect name="EnableParent" refName="EnableParent" />
-      <RefList name="Traversals" refName="TraversalReference" recordType="XTV2" binary="Custom" />
-      <UInt32 name="NumTraversalFluffBytes" binary="NoGeneration" />
+      <RefList name="Traversals" refName="TraversalReference" recordType="XTV2" binary="Custom" fills="Traversals,NumTraversalFluffBytes" />
+      <UInt32 name="NumTraversalFluffBytes" binary="NoGeneration" layoutEncoding="trailingZeroCount" layoutSubrecord="XTV2" layoutOffset="after:Traversals" />
       <RefDirect name="NavigationDoorLink" refName="NavigationDoorLink" />
       <Bool name="IsActivationPoint" boolAsMarker="XATP" />
       <Float name="Scale" recordType="XSCL" />
@@ -125,7 +125,7 @@
   </Object>
   <Object name="PlacedPrimitive" objType="Subrecord" recordType="XPRM">
     <Fields>
-      <P3Float name="Bounds" binary="Custom" byteLength="12" />
+      <P3Float name="Bounds" binary="Custom" byteLength="12" layoutEncoding="float*2" fills="Bounds" />
       <Color name="Color" binaryType="NoAlphaFloat" />
       <Float name="Unknown" />
       <Enum name="Type" enumName="PlacedPrimitive.TypeEnum" byteLength="4" />
@@ -286,10 +286,10 @@
       <Bool name="XGOM" boolAsMarker="XGOM" unknown="true" />
     </Fields>
   </Object>
-  <Object name="PlacedObjectSpline" objType="Subrecord" recordType="XBSD">
+  <Object name="PlacedObjectSpline" objType="Subrecord" recordType="XBSD" engineClass="ExtraBendableSplineParams::ParamData">
     <Fields>
       <Float name="Slack" />
-      <Float name="Thickness" />
+      <Float name="Thickness" ckName="Spline Radius" engineField="fThickness" />
       <P3Float name="HalfExtents" />
       <Bool name="IsWindDetachedEnd" byteLength="1" />
       <ByteArray name="Unknown" byteLength="3" nullable="False" />
