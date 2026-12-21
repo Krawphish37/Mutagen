@@ -178,6 +178,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - FormList
 - Furniture
 - GenericBaseForm
+- Grass
 - IdleMarker
 - Ingestible
 - Key
@@ -372,6 +373,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IPlaceableObject
 ### Grass
 - IBaseObject
+- IPlaceableObject
 ### Hazard
 - IBaseObject
 - IExplodeSpawn

@@ -1255,6 +1255,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IGrassInternal>,
         IModeled,
         IObjectBounded,
+        IPlaceableObject,
         IStarfieldMajorRecordInternal
     {
         /// <summary>
@@ -1302,7 +1303,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IGrassGetter>,
         IMapsToGetter<IGrassGetter>,
         IModeledGetter,
-        IObjectBoundedGetter
+        IObjectBoundedGetter,
+        IPlaceableObjectGetter
     {
         static new ILoquiRegistration StaticRegistration => Grass_Registration.Instance;
         #region ObjectBounds
