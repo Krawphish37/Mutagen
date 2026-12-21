@@ -110,6 +110,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - MiscItem
 ### IIdleRelation
 - ActionRecord
+- IdleAnimation
 ### IItem
 - Activator
 - Ammunition
@@ -364,6 +365,8 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IBaseObject
 ### Hazard
 - IBaseObject
+### IdleAnimation
+- IIdleRelation
 ### IdleMarker
 - IBaseObject
 - IPlaceableObject

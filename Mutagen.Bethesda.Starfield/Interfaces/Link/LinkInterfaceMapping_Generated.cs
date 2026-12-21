@@ -225,6 +225,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             new ILoquiRegistration[]
             {
                 ActionRecord_Registration.Instance,
+                IdleAnimation_Registration.Instance,
             },
             new InterfaceMappingTypes(
                 Setter: typeof(IIdleRelation),
