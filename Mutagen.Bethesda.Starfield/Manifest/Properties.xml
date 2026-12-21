@@ -1925,10 +1925,10 @@
     <Property name="EdgeEffectAlphaFadeInTime" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="8" length="4" />
     <Property name="EdgeEffectFullAlphaTime" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="12" length="4" />
     <Property name="EdgeEffectAlphaFadeOutTime" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="16" length="4" />
-    <Property name="EdgeEffectPersistentAlphaRatio" type="Percent" field="Percent" nullable="false" binary="Normal" data="DNAM" offset="20" length="4" />
+    <Property name="EdgeEffectPersistentAlphaRatio" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="20" length="4" />
     <Property name="EdgeEffectAlphaPulseAmplitude" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="24" length="4" />
     <Property name="EdgeEffectAlphaPulseFrequency" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="28" length="4" />
-    <Property name="EdgeEffectFullAlphaRatio" type="Percent" field="Percent" nullable="false" binary="Normal" data="DNAM" offset="32" length="4" />
+    <Property name="EdgeEffectFullAlphaRatio" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="32" length="4" />
     <Property name="HolesAlphaTestAnimationStartTime" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="36" length="4" />
     <Property name="HolesAlphaTestAnimationStopTime" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="40" length="4" />
     <Property name="HolesAlphaTestAnimationStartValue" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="44" length="4" />
