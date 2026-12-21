@@ -7885,6 +7885,8 @@
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
     <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
+    <Property name="DefaultLayer" type="IFormLinkNullable&lt;ILayerGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DEFL" />
+    <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="PTTA" type="PTTA" field="Loqui" nullable="true" binary="Normal" subrecords="PTTA" />

@@ -185,6 +185,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - MiscItem
 - MoveableStatic
 - PackIn
+- ProjectedDecal
 - Resource
 - SoundEchoMarker
 - SoundMarker
@@ -480,6 +481,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### ProjectedDecal
 - IBaseObject
 - IItem
+- IPlaceableObject
 ### Projectile
 - IBaseObject
 ### Race
