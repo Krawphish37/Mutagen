@@ -7381,7 +7381,7 @@
     <Property name="Height" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="FNAM" offset="21" length="4" />
     <Property name="UnknownFNAM2" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="FNAM" offset="25" length="4" />
     <Property name="Texture" type="String" field="String" nullable="true" binary="Normal" subrecords="HNAM" />
-    <Property name="ImageSpace" type="IFormLinkNullable&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="INAM" />
+    <Property name="ImageSpace" type="IFormLinkNullable&lt;IImageSpaceAdapterGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="INAM" />
   </Object>
   <Object name="PlacedArrow" baseClass="APlacedTrap" objType="Record" recordTypes="PARW">
     <Property name="Projectile" type="IFormLink&lt;IProjectileGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
