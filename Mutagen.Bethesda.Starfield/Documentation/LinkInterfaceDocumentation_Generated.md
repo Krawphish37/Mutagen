@@ -159,6 +159,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - AcousticSpace
 - Activator
 - Ammunition
+- Armor
 - Container
 - Furniture
 - IdleMarker
@@ -275,6 +276,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IConstructibleObjectTarget
 - IItem
 - IOutfitTarget
+- IPlaceableObject
 - IResearchResourceTarget
 ### ArtObject
 - IBaseObject

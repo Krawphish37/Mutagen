@@ -78,6 +78,7 @@
     <LinkInterface>IConstructibleObjectTarget</LinkInterface>
     <LinkInterface>IBaseObject</LinkInterface>
     <LinkInterface>IResearchResourceTarget</LinkInterface>
+    <LinkInterface>IPlaceableObject</LinkInterface>
   </Object>
   <Object name="ArmorMorph" objType="Subrecord" >
     <Fields>

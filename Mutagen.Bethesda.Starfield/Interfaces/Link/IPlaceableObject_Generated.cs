@@ -10,7 +10,7 @@ using Mutagen.Bethesda;
 namespace Mutagen.Bethesda.Starfield
 {
     /// <summary>
-    /// Implemented by: [AcousticSpace, Activator, Ammunition, Container, Furniture, IdleMarker, Key, LeveledItem, LeveledPackIn, Light, MoveableStatic, PackIn, SoundEchoMarker, Static, StaticCollection, TalkingActivator, TextureSet, Weapon]
+    /// Implemented by: [AcousticSpace, Activator, Ammunition, Armor, Container, Furniture, IdleMarker, Key, LeveledItem, LeveledPackIn, Light, MoveableStatic, PackIn, SoundEchoMarker, Static, StaticCollection, TalkingActivator, TextureSet, Weapon]
     /// </summary>
     public partial interface IPlaceableObject :
         IPlaceableObjectGetter,
@@ -19,7 +19,7 @@ namespace Mutagen.Bethesda.Starfield
     }
 
     /// <summary>
-    /// Implemented by: [AcousticSpace, Activator, Ammunition, Container, Furniture, IdleMarker, Key, LeveledItem, LeveledPackIn, Light, MoveableStatic, PackIn, SoundEchoMarker, Static, StaticCollection, TalkingActivator, TextureSet, Weapon]
+    /// Implemented by: [AcousticSpace, Activator, Ammunition, Armor, Container, Furniture, IdleMarker, Key, LeveledItem, LeveledPackIn, Light, MoveableStatic, PackIn, SoundEchoMarker, Static, StaticCollection, TalkingActivator, TextureSet, Weapon]
     /// </summary>
     public partial interface IPlaceableObjectGetter : IStarfieldMajorRecordGetter
     {
