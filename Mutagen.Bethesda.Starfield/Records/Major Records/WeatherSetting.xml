@@ -4,7 +4,7 @@
     <Fields>
       <RefDirect name="Reflection" refName="Reflection" overflowRecordType="XXXX" />
       <FormLink name="ReflectionParent" refName="WeatherSetting" recordType="RFDP" />
-      <RefDirect name="ReflectionDiff" refName="Reflection" overflowRecordType="XXXX">
+      <RefDirect name="ReflectionDiff" refName="Reflection" overflowRecordType="XXXX" unknown="true">
         <RecordTypeOverrides>
           <Mapping From="REFL" To="RDIF" />
         </RecordTypeOverrides>
