@@ -23,6 +23,7 @@
     <LinkInterface>IBaseObject</LinkInterface>
     <LinkInterface>IPlanetContentTarget</LinkInterface>
     <LinkInterface>IBiomeObjectPackInTarget</LinkInterface>
+    <LinkInterface>IPlaceableObject</LinkInterface>
   </Object>
   <Object name="LeveledPackInEntry" objType="Subrecord">
     <Fields>

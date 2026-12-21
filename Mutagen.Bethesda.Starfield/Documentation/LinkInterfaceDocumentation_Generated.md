@@ -164,6 +164,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IdleMarker
 - Key
 - LeveledItem
+- LeveledPackIn
 - Light
 - MoveableStatic
 - PackIn
@@ -377,6 +378,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IBaseObject
 - IBiomeObjectPackInTarget
 - ILeveledPackInTarget
+- IPlaceableObject
 - IPlanetContentTarget
 ### LeveledSpaceCell
 - ISpaceCellSpawn

@@ -1323,6 +1323,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ILeveledPackInInternal>,
         IModeled,
         IObjectBounded,
+        IPlaceableObject,
         IPlanetContentTarget,
         IScripted,
         IStarfieldMajorRecordInternal
@@ -1377,6 +1378,7 @@ namespace Mutagen.Bethesda.Starfield
         IMapsToGetter<ILeveledPackInGetter>,
         IModeledGetter,
         IObjectBoundedGetter,
+        IPlaceableObjectGetter,
         IPlanetContentTargetGetter,
         IScriptedGetter
     {
