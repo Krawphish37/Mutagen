@@ -6987,9 +6987,6 @@
     <Compile Include="Records\Common Subrecords\CrowdComponentProperty_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Common Subrecords\AdaptiveTriggerEffect_Generated.cs">
-      <DependentUpon>Component.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\LegendaryItemFnamEntry_Generated.cs">
       <DependentUpon>LegendaryItem.xml</DependentUpon>
     </Compile>
