@@ -6343,7 +6343,7 @@
     <Property name="Worldspace" type="IFormLink&lt;IWorldspaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="16" length="4" />
   </Object>
   <Object name="MaterialPath" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="MTPT">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="MaterialPropertyComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
