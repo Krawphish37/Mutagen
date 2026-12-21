@@ -12,10 +12,14 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// It never hands out an object ID that a record in the mod holds, nested ones included, whatever way the record came in.
 /// The first allocation walks the mod and starts above its highest own ID. After that an ID is handed out at once when no
 /// record in this process was ever given it (AssignedFormKeys); if one was, the mod is asked first (HeldFormKeyLookup).
-/// Not covered: a record that isn't in the mod yet when its ID is handed out, and goes in later. Writing the mod refuses
-/// the duplicate with "Two records with the same FormKey were encountered", naming the FormKey and both records, as long
-/// as the write's uniqueness check is on, which is the default. With it turned off (NoFormIDUniquenessCheck, or
-/// FormIDUniqueness = NoCheck), both records are written under one FormKey, without a word.
+/// Not covered: a record that isn't in the mod yet when its ID is handed out, and goes in later.
+/// In a top-level group, Set, RecordCache.Set and AddRecords then do what they are for: the record that got the ID is
+/// replaced, without a word. GetOrAddAsOverride returns the record that got the ID, and Add throws.
+/// Nested in another record, both stay in the mod. Writing the mod refuses the duplicate with "Two records with the same
+/// FormKey were encountered", naming the FormKey and both records, as long as the write's uniqueness check is on, which is
+/// the default. With it turned off (NoFormIDUniquenessCheck, or FormIDUniqueness = NoCheck), both records are written
+/// under one FormKey, without a word.
+/// To avoid it, take the ID from the mod (GetNextFormKey), or put a record with an ID of your own in as soon as it is made.
 /// </remarks>
 public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
 {
