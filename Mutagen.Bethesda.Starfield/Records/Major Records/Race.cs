@@ -86,7 +86,7 @@ partial class RaceBinaryCreateTranslation
         IRaceInternal item,
         PreviousParse lastParsed)
     {
-        return ParseMnamFnam(frame, item, lastParsed);
+        return ParseMnamFnam(frame, item);
     }
 
     public static partial ParseResult FillBinaryFNAMLogicCustom(
@@ -94,20 +94,16 @@ partial class RaceBinaryCreateTranslation
         IRaceInternal item,
         PreviousParse lastParsed)
     {
-        return ParseMnamFnam(frame, item, lastParsed);
+        return ParseMnamFnam(frame, item);
     }
 
+    // The generated reader calls this only where the markers are the skeletal model's. Checking the place again skipped
+    // them, and lost the model, when nothing had been read before them; the overlay reads them there.
     private static ParseResult ParseMnamFnam(
         MutagenFrame frame,
-        IRaceInternal item,
-        PreviousParse lastParsed)
+        IRaceInternal item)
     {
-        if (lastParsed.ParsedIndex < (int)Race_FieldIndex.SkeletalModel)
-        {
-            return ParseSkeletalModel(item, frame.SpawnAll());
-        }
-
-        return null;
+        return ParseSkeletalModel(item, frame.SpawnAll());
     }
 
     private static ParseResult ParseSkeletalModel(
