@@ -101,14 +101,9 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter IPerkRankGetter.Description => this.Description;
         #endregion
         #region UnknownStatic
-        private readonly IFormLinkNullable<IStaticGetter> _UnknownStatic = new FormLinkNullable<IStaticGetter>();
-        public IFormLinkNullable<IStaticGetter> UnknownStatic
-        {
-            get => _UnknownStatic;
-            set => _UnknownStatic.SetTo(value);
-        }
+        public UInt32? UnknownStatic { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IStaticGetter> IPerkRankGetter.UnknownStatic => this.UnknownStatic;
+        UInt32? IPerkRankGetter.UnknownStatic => this.UnknownStatic;
         #endregion
 
         #region To String
@@ -795,7 +790,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<Condition> Conditions { get; }
         new ExtendedList<Activity>? Activities { get; set; }
         new TranslatedString Description { get; set; }
-        new IFormLinkNullable<IStaticGetter> UnknownStatic { get; set; }
+        new UInt32? UnknownStatic { get; set; }
     }
 
     public partial interface IPerkRankGetter :
@@ -815,7 +810,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IConditionGetter> Conditions { get; }
         IReadOnlyList<IActivityGetter>? Activities { get; }
         ITranslatedStringGetter Description { get; }
-        IFormLinkNullableGetter<IStaticGetter> UnknownStatic { get; }
+        UInt32? UnknownStatic { get; }
 
     }
 
@@ -1106,7 +1101,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Conditions.Clear();
             item.Activities = null;
             item.Description.Clear();
-            item.UnknownStatic.Clear();
+            item.UnknownStatic = default;
         }
         
         #region Mutagen
@@ -1115,7 +1110,6 @@ namespace Mutagen.Bethesda.Starfield
             obj.Effects.RemapLinks(mapping);
             obj.Conditions.RemapLinks(mapping);
             obj.Activities?.RemapLinks(mapping);
-            obj.UnknownStatic.Relink(mapping);
         }
         
         #endregion
@@ -1173,7 +1167,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Description = object.Equals(item.Description, rhs.Description);
-            ret.UnknownStatic = item.UnknownStatic.Equals(rhs.UnknownStatic);
+            ret.UnknownStatic = item.UnknownStatic == rhs.UnknownStatic;
         }
         
         public string Print(
@@ -1265,9 +1259,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Description, "Description");
             }
-            if (printMask?.UnknownStatic ?? true)
+            if ((printMask?.UnknownStatic ?? true)
+                && item.UnknownStatic is {} UnknownStaticItem)
             {
-                sb.AppendItem(item.UnknownStatic.FormKeyNullable, "UnknownStatic");
+                sb.AppendItem(UnknownStaticItem, "UnknownStatic");
             }
         }
         
@@ -1296,7 +1291,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PerkRank_FieldIndex.UnknownStatic) ?? true))
             {
-                if (!lhs.UnknownStatic.Equals(rhs.UnknownStatic)) return false;
+                if (lhs.UnknownStatic != rhs.UnknownStatic) return false;
             }
             return true;
         }
@@ -1320,7 +1315,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             hash.Add(item.Description);
-            hash.Add(item.UnknownStatic);
+            if (item.UnknownStatic is {} UnknownStaticitem)
+            {
+                hash.Add(UnknownStaticitem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1349,10 +1347,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
-            }
-            if (FormLinkInformation.TryFactory(obj.UnknownStatic, out var UnknownStaticInfo))
-            {
-                yield return UnknownStaticInfo;
             }
             yield break;
         }
@@ -1458,7 +1452,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)PerkRank_FieldIndex.UnknownStatic) ?? true))
             {
-                item.UnknownStatic.SetTo(rhs.UnknownStatic.FormKeyNullable);
+                item.UnknownStatic = rhs.UnknownStatic;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1616,7 +1610,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.DESC),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.DL);
-            FormLinkBinaryTranslation.Instance.WriteNullable(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.UnknownStatic,
                 header: translationParams.ConvertToCustom(RecordTypes.PRUC));
@@ -1734,7 +1728,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownStatic");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UnknownStatic.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.UnknownStatic = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PerkRank_FieldIndex.UnknownStatic;
                 }
@@ -1828,7 +1822,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region UnknownStatic
         private int? _UnknownStaticLocation;
-        public IFormLinkNullableGetter<IStaticGetter> UnknownStatic => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IStaticGetter>(_package, _recordData, _UnknownStaticLocation);
+        public UInt32? UnknownStatic => _UnknownStaticLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnknownStaticLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

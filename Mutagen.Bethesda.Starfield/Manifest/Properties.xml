@@ -7370,7 +7370,7 @@
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="Activities" type="ExtendedList&lt;Activity&gt;" field="List" nullable="true" binary="Normal" subrecords="ATAN,ATCP" />
     <Property name="Description" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="DESC" />
-    <Property name="UnknownStatic" type="IFormLinkNullable&lt;IStaticGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PRUC" />
+    <Property name="UnknownStatic" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="PRUC" />
   </Object>
   <Object name="PerkScriptFragment" objType="Subrecord">
     <Property name="Index" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="0" length="2" />
