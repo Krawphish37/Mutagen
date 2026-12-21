@@ -13,19 +13,24 @@ partial class FootstepSetBinaryCreateTranslation
     {
         var counts = GetListCounts(frame, frame.Length, out var dataEnd);
 
-        IEnumerable<IFormLinkGetter<Footstep>> ReadIn(int count)
+        // The list's last footstep comes first in the file (see below)
+        IFormLinkGetter<Footstep>[] ReadIn(int count)
         {
-            for (int i = 0; i < count; i++)
+            var ret = new IFormLinkGetter<Footstep>[count];
+            for (int i = count - 1; i >= 0; i--)
             {
-                yield return new FormLink<Footstep>(FormKeyBinaryTranslation.Instance.Parse(frame));
+                ret[i] = new FormLink<Footstep>(FormKeyBinaryTranslation.Instance.Parse(frame));
             }
+            return ret;
         }
 
-        item.WalkFootsteps.SetTo(ReadIn(counts[0]));
-        item.RunFootsteps.SetTo(ReadIn(counts[1]));
-        item.SprintFootsteps.SetTo(ReadIn(counts[2]));
-        item.SneakFootsteps.SetTo(ReadIn(counts[3]));
+        // XCNT counts are Walk ... Swim. DATA holds all the footsteps backwards: Swim's list first, Walk's last,
+        // and each list's last footstep first (FSTDefaultFootstepSet 03E091:Starfield.esm)
         item.SwimFootsteps.SetTo(ReadIn(counts[4]));
+        item.SneakFootsteps.SetTo(ReadIn(counts[3]));
+        item.SprintFootsteps.SetTo(ReadIn(counts[2]));
+        item.RunFootsteps.SetTo(ReadIn(counts[1]));
+        item.WalkFootsteps.SetTo(ReadIn(counts[0]));
         frame.Position = dataEnd;
 
         return null;
@@ -88,19 +93,20 @@ partial class FootstepSetBinaryWriteTranslation
 
         void WriteListOfFormKeys(IReadOnlyList<IFormLinkGetter<IFootstepGetter>> formKeys)
         {
-            foreach (var link in formKeys)
+            for (int i = formKeys.Count - 1; i >= 0; i--)
             {
-                FormLinkBinaryTranslation.Instance.Write(writer, link);
+                FormLinkBinaryTranslation.Instance.Write(writer, formKeys[i]);
             }
         }
 
         using (HeaderExport.Subrecord(writer, RecordTypes.DATA))
         {
-            WriteListOfFormKeys(walkFootsteps);
-            WriteListOfFormKeys(runFootsteps);
-            WriteListOfFormKeys(sprint);
-            WriteListOfFormKeys(sneak);
+            // Backwards: Swim, Sneak, Sprint, Run, Walk, each list's last footstep first
             WriteListOfFormKeys(swim);
+            WriteListOfFormKeys(sneak);
+            WriteListOfFormKeys(sprint);
+            WriteListOfFormKeys(runFootsteps);
+            WriteListOfFormKeys(walkFootsteps);
         }
     }
 }
@@ -130,16 +136,42 @@ partial class FootstepSetBinaryOverlay
                 count: checked((uint)counts[index]),
                 getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IFootstepGetter>(p, s));
             stream.Position += 4 * counts[index];
-            return ret;
+            // Each list's last footstep comes first in the file
+            return new ReversedList<IFormLinkGetter<IFootstepGetter>>(ret);
         }
 
-        WalkFootsteps = Get(0);
-        RunFootsteps = Get(1);
-        SprintFootsteps = Get(2);
-        SneakFootsteps = Get(3);
         SwimFootsteps = Get(4);
+        SneakFootsteps = Get(3);
+        SprintFootsteps = Get(2);
+        RunFootsteps = Get(1);
+        WalkFootsteps = Get(0);
         stream.Position = checked((int)dataEnd);
 
         return null;
     }
+}
+
+/// <summary>A list read from its end: the footstep lists are stored backwards</summary>
+internal sealed class ReversedList<T> : IReadOnlyList<T>
+{
+    private readonly IReadOnlyList<T> _inner;
+
+    public ReversedList(IReadOnlyList<T> inner)
+    {
+        _inner = inner;
+    }
+
+    public int Count => _inner.Count;
+
+    public T this[int index] => _inner[_inner.Count - 1 - index];
+
+    public IEnumerator<T> GetEnumerator()
+    {
+        for (int i = _inner.Count - 1; i >= 0; i--)
+        {
+            yield return _inner[i];
+        }
+    }
+
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 }
