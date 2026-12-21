@@ -1459,7 +1459,7 @@
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="SnapTemplate" type="IFormLinkNullable&lt;ISnapTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNTP" />
-    <Property name="SnapBehavior" type="IFormLinkNullable&lt;ISnapTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNBH" />
+    <Property name="SnapBehavior" type="IFormLinkNullable&lt;ISnapTemplateBehaviorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNBH" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />

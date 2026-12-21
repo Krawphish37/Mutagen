@@ -22,7 +22,10 @@ public partial class Container
     {
         AllowSoundsWhenAnimation = 0x01,
         Respawns = 0x02,
-        ShowOwner = 0x04
+        ShowOwner = 0x04,
+        // In the official plugins it is set on exactly the 205 containers that hold APPR
+        // (OutpostHarvesterGas_Argon_01, 0083FD:Starfield.esm, holds flags 8)
+        Unknown3 = 0x08,
     }
 
     public enum Property

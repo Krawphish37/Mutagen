@@ -366,6 +366,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             new ILoquiRegistration[]
             {
                 Activator_Registration.Instance,
+                Container_Registration.Instance,
                 TalkingActivator_Registration.Instance,
                 TextureSet_Registration.Instance,
             },
