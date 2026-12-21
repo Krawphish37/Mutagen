@@ -1054,7 +1054,7 @@
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" subrecords="CIS2" />
   </Object>
-  <Object name="Cell" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CELL" customBinaryEnd="Normal">
+  <Object name="Cell" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CELL" customBinaryEnd="Normal" customBinaryEndFills="Timestamp,UnknownGroupData,Persistent,PersistentTimestamp,PersistentUnknownGroupData,Temporary,TemporaryTimestamp,TemporaryUnknownGroupData,NavigationMeshes">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Flags" type="Cell.Flag" field="Enum" nullable="true" binary="Normal" subrecords="DATA" />
@@ -1065,8 +1065,8 @@
     <Property name="WaterHeight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XCLW" />
     <Property name="XILS" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XILS" />
     <Property name="LightLayers" type="ExtendedList&lt;CellLightLayer&gt;" field="List" nullable="false" binary="Normal" subrecords="XCLA,XCLD" />
-    <Step name="WaterVelocitiesParse" subrecords="XWCN,XWCU" />
-    <Property name="WaterVelocities" type="ExtendedList&lt;CellWaterVelocity&gt;" field="List" nullable="false" binary="NoGeneration" />
+    <Step name="WaterVelocitiesParse" fills="WaterVelocities" subrecords="XWCN,XWCU" />
+    <Property name="WaterVelocities" type="ExtendedList&lt;CellWaterVelocity&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="WaterVelocitiesParse" />
     <Property name="CellSkyRegion" type="IFormLinkNullable&lt;IRegionGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCCM" />
     <Property name="Ownership" type="Ownership" field="Loqui" nullable="true" binary="Normal" subrecords="XOWN" />
     <Property name="Location" type="IFormLinkNullable&lt;ILocationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLCN" />
@@ -1084,8 +1084,8 @@
     <Property name="LinkedReferences" type="ExtendedList&lt;LinkedReferences&gt;" field="List" nullable="false" binary="Normal" subrecords="XLKR" />
     <Property name="IsLinkedRefTransient" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="XLKT" />
     <Property name="EnvironmentMap" type="String" field="String" nullable="true" binary="Normal" subrecords="XEMP" />
-    <Property name="Traversals" type="ExtendedList&lt;TraversalReference&gt;" field="List" nullable="true" binary="Custom" subrecords="XTV2" reader="Traversals" />
-    <Property name="NumTraversalFluffBytes" type="UInt32" field="UInt32" nullable="false" binary="NoGeneration" />
+    <Property name="Traversals" type="ExtendedList&lt;TraversalReference&gt;" field="List" nullable="true" binary="Custom" subrecords="XTV2" reader="Traversals" fills="Traversals,NumTraversalFluffBytes" />
+    <Property name="NumTraversalFluffBytes" type="UInt32" field="UInt32" nullable="false" binary="NoGeneration" filledBy="Traversals" />
     <Property name="NavigationMeshes" type="ExtendedList&lt;NavigationMesh&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="NAVM" />
     <Property name="Timestamp" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="UnknownGroupData" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
