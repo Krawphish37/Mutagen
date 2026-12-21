@@ -1160,6 +1160,7 @@ namespace Mutagen.Bethesda.Starfield
         IModeled,
         INpcTemplateTarget,
         IObjectBounded,
+        IPlaceableObject,
         IScripted,
         IStarfieldMajorRecordInternal
     {
@@ -1209,6 +1210,7 @@ namespace Mutagen.Bethesda.Starfield
         IModeledGetter,
         INpcTemplateTargetGetter,
         IObjectBoundedGetter,
+        IPlaceableObjectGetter,
         IScriptedGetter
     {
         static new ILoquiRegistration StaticRegistration => BiomeMarker_Registration.Instance;
