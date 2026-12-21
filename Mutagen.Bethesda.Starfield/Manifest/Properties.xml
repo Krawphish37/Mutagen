@@ -6228,9 +6228,11 @@
   </Object>
   <Object name="LockData" objType="Subrecord" recordTypes="XLOC">
     <Property name="Versioning" type="LockData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
-    <Property name="Level" type="LockLevel" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Level" type="LockLevel" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="1" length="3" />
     <Property name="Key" type="IFormLink&lt;IKeyGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Flags" type="LockData.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Flags" type="LockData.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
+    <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
     <Break />
     <Property name="Unused" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
