@@ -8916,7 +8916,7 @@
     <Property name="Deleted" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DELE" />
     <Property name="Author" type="String" field="String" nullable="true" binary="Normal" subrecords="CNAM" />
     <Property name="Description" type="String" field="String" nullable="true" binary="Normal" subrecords="SNAM" />
-    <Property name="MasterReferences" type="ExtendedList&lt;MasterReference&gt;" field="List" nullable="false" binary="Custom" subrecords="MAST" reader="MasterReferences" />
+    <Property name="MasterReferences" type="ExtendedList&lt;MasterReference&gt;" field="List" nullable="false" binary="Custom" subrecords="MAST" reader="MasterReferences" fills="MasterReferences" />
     <Property name="OverriddenForms" type="ExtendedList&lt;IFormLinkGetter&lt;IStarfieldMajorRecordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="ONAM" />
     <Property name="Screenshot" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SCRN" />
     <Property name="TransientTypes" type="ExtendedList&lt;TransientType&gt;" field="List" nullable="false" binary="Normal" subrecords="TNAM" />
