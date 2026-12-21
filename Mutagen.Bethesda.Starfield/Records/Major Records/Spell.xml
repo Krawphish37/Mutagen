@@ -17,13 +17,13 @@
         <Fields>
           <UInt32 name="BaseCost" />
           <Enum name="Flags" enumName="Spell.Flag" byteLength="4" />
-          <Enum name="Type" enumName="Spell.SpellType" byteLength="1" />
-          <Float name="ChargeTime" />
-          <Enum name="CastType" enumName="CastType" byteLength="1" />
-          <Enum name="TargetType" enumName="TargetType" byteLength="1" />
-          <Float name="CastDuration" />
-          <Float name="Range" />
-          <FormLink name="CastingPerk" refName="Perk" />
+          <Enum name="Type" enumName="Spell.SpellType" byteLength="1" layoutEncoding="uint8" layoutOffset="8" />
+          <Float name="ChargeTime" layoutEncoding="float" layoutOffset="9" />
+          <Enum name="CastType" enumName="CastType" byteLength="1" layoutEncoding="uint8" layoutOffset="13" />
+          <Enum name="TargetType" enumName="TargetType" byteLength="1" layoutEncoding="uint8" layoutOffset="14" />
+          <Float name="CastDuration" layoutEncoding="float" layoutOffset="15" />
+          <Float name="Range" layoutEncoding="float" layoutOffset="19" />
+          <FormLink name="CastingPerk" refName="Perk" layoutOffset="23" />
         </Fields>
       </Data>
       <Int32 name="MAGF" recordType="MAGF" unknown="true" />
