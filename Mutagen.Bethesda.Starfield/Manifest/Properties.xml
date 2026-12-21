@@ -50,16 +50,16 @@
     <Step name="DataParse" fills="" writtenFrom="class" />
     <Property name="CountOrDistance" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
-  <Object name="APerkEffect" objType="Subrecord" abstract="true" recordTypes="PRKE">
-    <Property name="Rank" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" data="PRKE" />
-    <Property name="Priority" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" data="PRKE" />
-    <Property name="Conditions" type="ExtendedList&lt;PerkCondition&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="PRKC" />
-    <Step name="FunctionParameters" subrecords="EPFT" />
+  <Object name="APerkEffect" objType="Subrecord" abstract="true" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Rank" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" data="PRKE" filledBy="PerkRank.Effects" />
+    <Property name="Priority" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" data="PRKE" filledBy="PerkRank.Effects" />
+    <Property name="Conditions" type="ExtendedList&lt;PerkCondition&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="PRKC" filledBy="PerkRank.Effects" />
+    <Step name="FunctionParameters" fills="" writtenFrom="class" subrecords="EPFT" />
   </Object>
-  <Object name="APerkEntryPointEffect" baseClass="APerkEffect" objType="Subrecord" abstract="true" recordTypes="PRKE">
-    <Property name="EntryPoint" type="APerkEntryPointEffect.EntryType" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
-    <Property name="PerkConditionTabCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" />
-    <Property name="PerkEntryID" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="EPFB" />
+  <Object name="APerkEntryPointEffect" baseClass="APerkEffect" objType="Subrecord" abstract="true" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="EntryPoint" type="APerkEntryPointEffect.EntryType" field="Enum" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
+    <Property name="PerkConditionTabCount" type="Byte" field="UInt8" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
+    <Property name="PerkEntryID" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="EPFB" filledBy="PerkRank.Effects" />
   </Object>
   <Object name="APlacedTrap" baseClass="StarfieldMajorRecord" objType="Record" abstract="true" recordTypes="VMAD,BFCB,NAME,XEMI,XRGD,XRFG,XPCS,XIS2,XRNK,XLKR,XLKT,XOWN,XEZN,XLYR,XHTW,XLRT,XESP,XATP,XSCL,DATA">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
@@ -7396,70 +7396,70 @@
     <Property name="BackgroundSkills" type="ExtendedList&lt;IFormLinkGetter&lt;IPerkGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="RNAM" />
     <Property name="MajorFlags" type="Perk.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
-  <Object name="PerkAbilityEffect" baseClass="APerkEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="Ability" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="PerkAbilityEffect" baseClass="APerkEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Ability" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
   </Object>
   <Object name="PerkAdapter" baseClass="AVirtualMachineAdapter" objType="Subrecord" recordTypes="VMAD">
-    <Property name="ScriptFragments" type="PerkScriptFragments" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" />
+    <Property name="ScriptFragments" type="PerkScriptFragments" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" fills="ScriptFragments" />
   </Object>
   <Object name="PerkCondition" objType="Subrecord" recordTypes="PRKC">
     <Property name="RunOnTabIndex" type="Byte" field="UInt8" nullable="false" binary="Normal" subrecords="PRKC" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
   </Object>
-  <Object name="PerkEntryPointAbsoluteValue" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="Negative" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="2" length="1" />
+  <Object name="PerkEntryPointAbsoluteValue" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Negative" type="Boolean" field="Bool" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
   </Object>
-  <Object name="PerkEntryPointAddActivateChoice" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="Spell" type="IFormLinkNullable&lt;ISpellGetter&gt;" field="FormLink" nullable="true" binary="Normal" offset="2" length="4" />
-    <Property name="ButtonLabel" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="EPF2" />
-    <Property name="Flags" type="APerkEffect.Flag" field="Enum" nullable="true" binary="Normal" subrecords="EPF3" />
+  <Object name="PerkEntryPointAddActivateChoice" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Spell" type="IFormLinkNullable&lt;ISpellGetter&gt;" field="FormLink" nullable="true" binary="Normal" filledBy="PerkRank.Effects" />
+    <Property name="ButtonLabel" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="EPF2" filledBy="PerkRank.Effects" />
+    <Property name="Flags" type="APerkEffect.Flag" field="Enum" nullable="true" binary="Normal" subrecords="EPF3" filledBy="PerkRank.Effects" />
   </Object>
-  <Object name="PerkEntryPointAddLeveledItem" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="Item" type="IFormLink&lt;ILeveledItemGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="2" length="4" />
+  <Object name="PerkEntryPointAddLeveledItem" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Item" type="IFormLink&lt;ILeveledItemGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
   </Object>
-  <Object name="PerkEntryPointAddRangeToValue" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="From" type="Single" field="Float" nullable="false" binary="Normal" offset="2" length="4" />
-    <Property name="To" type="Single" field="Float" nullable="false" binary="Normal" offset="6" length="4" />
+  <Object name="PerkEntryPointAddRangeToValue" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="From" type="Single" field="Float" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
+    <Property name="To" type="Single" field="Float" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
   </Object>
-  <Object name="PerkEntryPointLegendaryGravitational" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="Spell" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="2" length="4" />
+  <Object name="PerkEntryPointLegendaryGravitational" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Spell" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
   </Object>
-  <Object name="PerkEntryPointLegendaryMagicEffectEvent" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="Projectile" type="IFormLink&lt;IProjectileGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="2" length="4" />
+  <Object name="PerkEntryPointLegendaryMagicEffectEvent" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Projectile" type="IFormLink&lt;IProjectileGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
   </Object>
-  <Object name="PerkEntryPointModifyActorValue" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="ActorValue" type="IFormLink&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="2" length="4" />
-    <Property name="Value" type="Single" field="Float" nullable="false" binary="Normal" offset="6" length="4" />
-    <Property name="Modification" type="PerkEntryPointModifyActorValue.ModificationType" field="Enum" nullable="false" binary="Normal" offset="10" length="4" />
+  <Object name="PerkEntryPointModifyActorValue" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="ActorValue" type="IFormLink&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
+    <Property name="Value" type="Single" field="Float" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
+    <Property name="Modification" type="PerkEntryPointModifyActorValue.ModificationType" field="Enum" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
   </Object>
-  <Object name="PerkEntryPointModifyValue" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="Modification" type="PerkEntryPointModifyValue.ModificationType" field="Enum" nullable="false" binary="Normal" offset="2" length="4" />
-    <Property name="Value" type="Single" field="Float" nullable="true" binary="Normal" subrecords="EPFD" />
+  <Object name="PerkEntryPointModifyValue" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Modification" type="PerkEntryPointModifyValue.ModificationType" field="Enum" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
+    <Property name="Value" type="Single" field="Float" nullable="true" binary="Normal" subrecords="EPFD" filledBy="PerkRank.Effects" />
   </Object>
-  <Object name="PerkEntryPointModifyValues" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="Modification" type="PerkEntryPointModifyValue.ModificationType" field="Enum" nullable="false" binary="Normal" offset="2" length="4" />
-    <Property name="Value" type="Single" field="Float" nullable="true" binary="Normal" offset="6" length="4" />
-    <Property name="Value2" type="Single" field="Float" nullable="true" binary="Normal" offset="10" length="4" />
+  <Object name="PerkEntryPointModifyValues" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Modification" type="PerkEntryPointModifyValue.ModificationType" field="Enum" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
+    <Property name="Value" type="Single" field="Float" nullable="true" binary="Normal" filledBy="PerkRank.Effects" />
+    <Property name="Value2" type="Single" field="Float" nullable="true" binary="Normal" filledBy="PerkRank.Effects" />
   </Object>
-  <Object name="PerkEntryPointSelectSpell" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="Spell" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="2" length="4" />
+  <Object name="PerkEntryPointSelectSpell" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Spell" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
   </Object>
-  <Object name="PerkEntryPointSelectText" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="Text" type="String" field="String" nullable="false" binary="Normal" offset="2" />
+  <Object name="PerkEntryPointSelectText" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Text" type="String" field="String" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
   </Object>
-  <Object name="PerkEntryPointSetText" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="Text" type="TranslatedString" field="String" nullable="false" binary="Normal" offset="2" />
+  <Object name="PerkEntryPointSetText" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Text" type="TranslatedString" field="String" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
   </Object>
   <Object name="PerkPlacement" objType="Subrecord" recordTypes="PRKR">
     <Property name="Perk" type="IFormLink&lt;IPerkGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Rank" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="4" length="1" />
   </Object>
-  <Object name="PerkQuestEffect" baseClass="APerkEffect" objType="Subrecord" recordTypes="PRKE">
-    <Property name="Quest" type="IFormLink&lt;IQuestGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Stage" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="4" length="2" />
+  <Object name="PerkQuestEffect" baseClass="APerkEffect" objType="Subrecord" recordTypes="PRKE" enteredBy="PerkRank.Effects">
+    <Property name="Quest" type="IFormLink&lt;IQuestGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
+    <Property name="Stage" type="UInt16" field="UInt16" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
   </Object>
   <Object name="PerkRank" objType="Subrecord" recordTypes="PRKE,CTDA,ATAN,ATCP,DESC">
-    <Property name="Effects" type="ExtendedList&lt;APerkEffect&gt;" field="List" nullable="false" binary="Custom" subrecords="PRKE" reader="Effects" />
+    <Property name="Effects" type="ExtendedList&lt;APerkEffect&gt;" field="List" nullable="false" binary="Custom" subrecords="PRKE" reader="Effects" fills="Effects" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="Activities" type="ExtendedList&lt;Activity&gt;" field="List" nullable="true" binary="Normal" subrecords="ATAN,ATCP" />
     <Property name="Description" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="DESC" />
@@ -7472,10 +7472,10 @@
     <Property name="ScriptName" type="String" field="String" nullable="false" binary="Normal" offset="5" />
     <Property name="FragmentName" type="String" field="String" nullable="false" binary="Normal" />
   </Object>
-  <Object name="PerkScriptFragments" objType="Subrecord">
-    <Property name="ExtraBindDataVersion" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" />
-    <Property name="Script" type="ScriptEntry" field="Loqui" nullable="false" binary="NoGeneration" />
-    <Property name="Fragments" type="ExtendedList&lt;PerkScriptFragment&gt;" field="List" nullable="false" binary="NoGeneration" />
+  <Object name="PerkScriptFragments" objType="Subrecord" enteredBy="PerkScriptFragments.ReadFragments">
+    <Property name="ExtraBindDataVersion" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="PerkScriptFragments.ReadFragments" />
+    <Property name="Script" type="ScriptEntry" field="Loqui" nullable="false" binary="NoGeneration" filledBy="PerkScriptFragments.ReadFragments" />
+    <Property name="Fragments" type="ExtendedList&lt;PerkScriptFragment&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="PerkScriptFragments.ReadFragments" />
   </Object>
   <Object name="PhotoModeFeature" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PMFT">
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />

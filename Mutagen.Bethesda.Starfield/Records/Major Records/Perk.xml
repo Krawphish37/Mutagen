@@ -24,10 +24,10 @@
   </Object>
   <Object name="PerkAdapter" baseClass="AVirtualMachineAdapter" recordType="VMAD" objType="Subrecord">
     <Fields>
-      <RefDirect name="ScriptFragments" refName="PerkScriptFragments" binary="Custom" nullable="True" />
+      <RefDirect name="ScriptFragments" refName="PerkScriptFragments" binary="Custom" nullable="True" fills="ScriptFragments" />
     </Fields>
   </Object>
-  <Object name="PerkScriptFragments" objType="Subrecord">
+  <Object name="PerkScriptFragments" objType="Subrecord" enteredBy="PerkScriptFragments.ReadFragments">
     <Fields>
       <UInt8 name="ExtraBindDataVersion" default="2" binary="NoGeneration" />
       <RefDirect name="Script" refName="ScriptEntry" binary="NoGeneration" />
@@ -45,14 +45,14 @@
   </Object>
   <Object name="PerkRank" objType="Subrecord" >
     <Fields>
-      <RefList name="Effects" refName="APerkEffect" binary="Custom" />
+      <RefList name="Effects" refName="APerkEffect" binary="Custom" selectedBy="subrecord:PRKE:UInt8" selectorEnum="Perk.EffectType" fills="Effects" />
       <RefList name="Conditions" refName="Condition" />
       <RefList name="Activities" refName="Activity" counterRecType="ATCP" />
       <String name="Description" recordType="DESC" translated="DL" nullable="False" />
       <UInt32 name="UnknownStatic" recordType="PRUC" nullable="True" />
     </Fields>
   </Object>
-  <Object name="APerkEffect" objType="Subrecord" abstract="true" endMarkerType="PRKF" >
+  <Object name="APerkEffect" objType="Subrecord" abstract="true" endMarkerType="PRKF" enteredBy="PerkRank.Effects" >
     <Fields>
       <Data recordType="PRKE">
         <Fields>
@@ -61,21 +61,21 @@
         </Fields>
       </Data>
       <RefList name="Conditions" refName="PerkCondition" binary="NoGeneration" />
-      <CustomLogic name="FunctionParameters" recordType="EPFT" binary="NoGeneration" />
+      <CustomLogic name="FunctionParameters" recordType="EPFT" binary="NoGeneration" writtenFrom="class" fills="" />
     </Fields>
   </Object>
-  <Object name="PerkQuestEffect" objType="Subrecord" baseClass="APerkEffect">
+  <Object name="PerkQuestEffect" objType="Subrecord" baseClass="APerkEffect" selectorValue="Quest">
     <Fields>
       <FormLink name="Quest" refName="Quest" />
       <UInt16 name="Stage" />
     </Fields>
   </Object>
-  <Object name="PerkAbilityEffect" objType="Subrecord" baseClass="APerkEffect">
+  <Object name="PerkAbilityEffect" objType="Subrecord" baseClass="APerkEffect" selectorValue="Ability">
     <Fields>
       <FormLink name="Ability" refName="Spell" />
     </Fields>
   </Object>
-  <Object name="APerkEntryPointEffect" objType="Subrecord" abstract="true" baseClass="APerkEffect">
+  <Object name="APerkEntryPointEffect" objType="Subrecord" abstract="true" baseClass="APerkEffect" selectorValue="EntryPoint">
     <Fields>
       <Enum name="EntryPoint" enumName="APerkEntryPointEffect.EntryType" byteLength="1" />
       <UInt8 name="PerkConditionTabCount" />
@@ -85,13 +85,13 @@
   </Object>
   <Object name="PerkEntryPointModifyValue" objType="Subrecord" baseClass="APerkEntryPointEffect">
     <Fields>
-      <Enum name="Modification" enumName="PerkEntryPointModifyValue.ModificationType" />
+      <Enum name="Modification" enumName="PerkEntryPointModifyValue.ModificationType" layoutSubrecord="DATA" layoutMap="1:Set,2:Add,3:Multiply" layoutOffset="1" />
       <Float name="Value" recordType="EPFD" nullable="True" />
     </Fields>
   </Object>
   <Object name="PerkEntryPointModifyValues" objType="Subrecord" baseClass="APerkEntryPointEffect">
     <Fields>
-      <Enum name="Modification" enumName="PerkEntryPointModifyValue.ModificationType" />
+      <Enum name="Modification" enumName="PerkEntryPointModifyValue.ModificationType" layoutSubrecord="DATA" layoutMap="1:Set,2:Add,3:Multiply" layoutOffset="1" />
       <Float name="Value" nullable="True" />
       <Float name="Value2" nullable="True" />
     </Fields>
@@ -106,7 +106,7 @@
     <Fields>
       <FormLink name="ActorValue" refName="ActorValueInformation" />
       <Float name="Value" />
-      <Enum name="Modification" enumName="PerkEntryPointModifyActorValue.ModificationType" />
+      <Enum name="Modification" enumName="PerkEntryPointModifyActorValue.ModificationType" layoutSubrecord="DATA" layoutMap="5:AddAVMult,12:SetToAVMult,13:MultiplyAVMult,14:MultiplyOnePlusAVMult" layoutOffset="1" />
     </Fields>
   </Object>
   <Object name="PerkEntryPointAbsoluteValue" objType="Subrecord" baseClass="APerkEntryPointEffect">
