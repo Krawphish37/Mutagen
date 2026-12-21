@@ -20,12 +20,12 @@
       </List>
       <String name="Filter" recordType="FLTR" />
       <String name="Summary" recordType="NAM3" />
-      <RefList name="DialogConditions" refName="Condition" binary="Custom" />
-      <CustomLogic name="UnusedConditionsLogic" recordType="NEXT" />
+      <RefList name="DialogConditions" refName="Condition" binary="Custom" fills="DialogConditions" />
+      <CustomLogic name="UnusedConditionsLogic" recordType="NEXT" fills="UnusedConditions" />
       <RefList name="UnusedConditions" refName="Condition" binary="NoGeneration" nullable="True" />
       <RefList name="Stages" refName="QuestStage" />
       <RefList name="Objectives" refName="QuestObjective" />
-      <CustomLogic name="AliasParse">
+      <CustomLogic name="AliasParse" fills="NextAliasID,Aliases">
         <RecordType>ANAM</RecordType>
         <RecordType>ALST</RecordType>
         <RecordType>ALLS</RecordType>
@@ -33,7 +33,7 @@
         <RecordType>ALMI</RecordType>
       </CustomLogic>
       <UInt32 name="NextAliasID" binary="NoGeneration" nullable="True" />
-      <RefList name="Aliases" refName="AQuestAlias" binary="NoGeneration" nullable="True" />
+      <RefList name="Aliases" refName="AQuestAlias" binary="NoGeneration" nullable="True" selectedBy="subrecordType" />
       <FormLink name="QuestGroup" recordType="GNAM" refName="Keyword" />
       <String name="SwfFile" recordType="SNAM" />
       <FormLink name="MissionTypeKeyword" refName="Keyword" recordType="QMTY" />
@@ -43,11 +43,11 @@
         <FormLink refName="Keyword" />
       </List>
       <String name="ScriptComment" recordType="SCCM" />
-      <Int32 name="Timestamp" binary="NoGeneration" />
-      <Int32 name="Unknown" binary="NoGeneration" />
-      <RefList name="DialogBranches" binary="NoGeneration" refName="DialogBranch" />
-      <RefList name="DialogTopics" binary="NoGeneration" refName="DialogTopic" />
-      <RefList name="Scenes" binary="NoGeneration" refName="Scene" />
+      <Int32 name="Timestamp" binary="NoGeneration" layoutGroup="QuestChildren" layoutOffset="16" />
+      <Int32 name="Unknown" binary="NoGeneration" layoutGroup="QuestChildren" layoutOffset="20" />
+      <RefList name="DialogBranches" binary="NoGeneration" refName="DialogBranch" layoutGroup="QuestChildren" />
+      <RefList name="DialogTopics" binary="NoGeneration" refName="DialogTopic" layoutGroup="QuestChildren" />
+      <RefList name="Scenes" binary="NoGeneration" refName="Scene" layoutGroup="QuestChildren" />
     </Fields>
     <SubgroupType>10</SubgroupType>
     <AdditionalContainedRecordType>ALED</AdditionalContainedRecordType>
@@ -56,10 +56,10 @@
     <Fields>
       <Break />
       <UInt8 name="ExtraBindDataVersion" default="3" />
-      <CustomLogic name="FragmentCount" byteLength="2" />
-      <RefDirect name="Script" refName="ScriptEntry" binary="Custom" />
-      <RefList name="Fragments" refName="QuestScriptFragment" binary="Custom" />
-      <RefList name="Aliases" refName="QuestFragmentAlias" binary="Custom" />
+      <CustomLogic name="FragmentCount" byteLength="2" fills="Script,Fragments,Aliases" />
+      <RefDirect name="Script" refName="ScriptEntry" binary="Custom" fills="" />
+      <RefList name="Fragments" refName="QuestScriptFragment" binary="Custom" fills="" />
+      <RefList name="Aliases" refName="QuestFragmentAlias" binary="Custom" fills="" />
     </Fields>
   </Object>
   <Object name="QuestScriptFragment" objType="Subrecord">
@@ -74,10 +74,10 @@
   </Object>
   <Object name="QuestFragmentAlias" objType="Subrecord">
     <Fields>
-      <RefDirect name="Property" refName="ScriptObjectProperty" binary="Custom" />
+      <RefDirect name="Property" refName="ScriptObjectProperty" binary="Custom" fills="Property" />
       <Int16 name="Version" default="6" />
       <UInt16 name="ObjectFormat" default="2" />
-      <RefList name="Scripts" refName="ScriptEntry" binary="Custom" />
+      <RefList name="Scripts" refName="ScriptEntry" binary="Custom" fills="Scripts" />
     </Fields>
   </Object>
   <Object name="QuestData" objType="Subrecord" recordType="DNAM">
@@ -157,7 +157,7 @@
     </Fields>
   </Object>
   <Object name="AQuestAlias" objType="Subrecord" abstract="true" />
-  <Object name="QuestReferenceAlias" objType="Subrecord" baseClass="AQuestAlias" >
+  <Object name="QuestReferenceAlias" objType="Subrecord" baseClass="AQuestAlias" selectorValue="ALST" >
     <Fields>
       <UInt32 name="ID" recordType="ALST" nullable="false" />
       <String name="Name" recordType="ALID" nullable="false" />
@@ -210,7 +210,7 @@
       </List>
     </Fields>
   </Object>
-  <Object name="QuestLocationAlias" objType="Subrecord" baseClass="AQuestAlias" >
+  <Object name="QuestLocationAlias" objType="Subrecord" baseClass="AQuestAlias" selectorValue="ALLS" >
     <Fields>
       <UInt32 name="ID" recordType="ALLS" nullable="false" />
       <String name="Name" recordType="ALID" nullable="false" />
@@ -236,7 +236,7 @@
       <FormLink name="PcmTypeKeyword" refName="Keyword" recordType="LNAM" />
     </Fields>
   </Object>
-  <Object name="QuestCollectionAlias" objType="Subrecord" baseClass="AQuestAlias">
+  <Object name="QuestCollectionAlias" objType="Subrecord" baseClass="AQuestAlias" selectorValue="ALCS,ALMI" enteredBy="Quest.AliasParse">
     <Fields>
       <RefList name="Collection" refName="CollectionAlias" />
     </Fields>
@@ -288,7 +288,7 @@
   </Object>
   <Object name="FindMatchingRefNearAlias" objType="Subrecord">
     <Fields>
-      <Int16 name="AliasID" recordType="ALNA" binary="Custom" />
+      <Int16 name="AliasID" recordType="ALNA" binary="Custom" layoutEncoding="int32" fills="AliasID" />
       <Enum name="Type" enumName="FindMatchingRefNearAlias.TypeEnum" byteLength="4" recordType="ALNT" />
       <FormLink name="RefType" recordType="ALNR" refName="LocationReferenceType" />
     </Fields>

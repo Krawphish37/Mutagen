@@ -2096,7 +2096,7 @@
     <Property name="EventData" type="GetEventDataConditionData.EventMember" field="Enum" nullable="true" binary="Normal" subrecords="ALFD" />
   </Object>
   <Object name="FindMatchingRefNearAlias" objType="Subrecord" recordTypes="ALNA,ALNT,ALNR">
-    <Property name="AliasID" type="Int16" field="Int16" nullable="true" binary="Custom" subrecords="ALNA" reader="AliasID" />
+    <Property name="AliasID" type="Int16" field="Int16" nullable="true" binary="Custom" subrecords="ALNA" reader="AliasID" fills="AliasID" />
     <Property name="Type" type="FindMatchingRefNearAlias.TypeEnum" field="Enum" nullable="true" binary="Normal" subrecords="ALNT" />
     <Property name="RefType" type="IFormLinkNullable&lt;ILocationReferenceTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ALNR" />
   </Object>
@@ -8061,14 +8061,14 @@
     <Property name="TextDisplayGlobals" type="ExtendedList&lt;IFormLinkGetter&lt;IGlobalGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="QTGL" />
     <Property name="Filter" type="String" field="String" nullable="true" binary="Normal" subrecords="FLTR" />
     <Property name="Summary" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM3" />
-    <Property name="DialogConditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Custom" subrecords="CTDA" reader="DialogConditions" />
-    <Step name="UnusedConditionsLogic" subrecords="NEXT" />
-    <Property name="UnusedConditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="CTDA" />
+    <Property name="DialogConditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Custom" subrecords="CTDA" reader="DialogConditions" fills="DialogConditions" />
+    <Step name="UnusedConditionsLogic" fills="UnusedConditions" subrecords="NEXT" />
+    <Property name="UnusedConditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="CTDA" filledBy="UnusedConditionsLogic" />
     <Property name="Stages" type="ExtendedList&lt;QuestStage&gt;" field="List" nullable="false" binary="Normal" subrecords="INDX" />
     <Property name="Objectives" type="ExtendedList&lt;QuestObjective&gt;" field="List" nullable="false" binary="Normal" subrecords="QOBJ" />
-    <Step name="AliasParse" subrecords="ANAM,ALST,ALLS,ALCS,ALMI" />
-    <Property name="NextAliasID" type="UInt32" field="UInt32" nullable="true" binary="NoGeneration" />
-    <Property name="Aliases" type="ExtendedList&lt;AQuestAlias&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="ALST,ALLS,ALCS,ALMI" />
+    <Step name="AliasParse" fills="NextAliasID,Aliases" subrecords="ANAM,ALST,ALLS,ALCS,ALMI" />
+    <Property name="NextAliasID" type="UInt32" field="UInt32" nullable="true" binary="NoGeneration" filledBy="AliasParse" />
+    <Property name="Aliases" type="ExtendedList&lt;AQuestAlias&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="ALST,ALLS,ALCS,ALMI" filledBy="AliasParse" />
     <Property name="QuestGroup" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="GNAM" />
     <Property name="SwfFile" type="String" field="String" nullable="true" binary="Normal" subrecords="SNAM" />
     <Property name="MissionTypeKeyword" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QMTY" />
@@ -8087,13 +8087,13 @@
     <Property name="Versioning" type="QuestAdapter.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Break />
     <Property name="ExtraBindDataVersion" type="Byte" field="UInt8" nullable="false" binary="Normal" />
-    <Step name="FragmentCount" />
-    <Property name="Script" type="ScriptEntry" field="Loqui" nullable="false" binary="Custom" reader="Script" />
-    <Property name="Fragments" type="ExtendedList&lt;QuestScriptFragment&gt;" field="List" nullable="false" binary="Custom" reader="Fragments" />
-    <Property name="Aliases" type="ExtendedList&lt;QuestFragmentAlias&gt;" field="List" nullable="false" binary="Custom" reader="Aliases" />
+    <Step name="FragmentCount" fills="Script,Fragments,Aliases" />
+    <Property name="Script" type="ScriptEntry" field="Loqui" nullable="false" binary="Custom" reader="Script" fills="" />
+    <Property name="Fragments" type="ExtendedList&lt;QuestScriptFragment&gt;" field="List" nullable="false" binary="Custom" reader="Fragments" fills="" />
+    <Property name="Aliases" type="ExtendedList&lt;QuestFragmentAlias&gt;" field="List" nullable="false" binary="Custom" reader="Aliases" fills="" />
   </Object>
-  <Object name="QuestCollectionAlias" baseClass="AQuestAlias" objType="Subrecord" recordTypes="ALCS,ALMI">
-    <Property name="Collection" type="ExtendedList&lt;CollectionAlias&gt;" field="List" nullable="false" binary="Normal" subrecords="ALCS,ALMI" />
+  <Object name="QuestCollectionAlias" baseClass="AQuestAlias" objType="Subrecord" recordTypes="ALCS,ALMI" enteredBy="Quest.AliasParse">
+    <Property name="Collection" type="ExtendedList&lt;CollectionAlias&gt;" field="List" nullable="false" binary="Normal" subrecords="ALCS,ALMI" filledBy="Quest.AliasParse" />
   </Object>
   <Object name="QuestData" objType="Subrecord" recordTypes="DNAM">
     <Property name="Flags" type="Quest.Flag" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
@@ -8102,10 +8102,10 @@
     <Property name="Type" type="Quest.TypeEnum" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="QuestFragmentAlias" objType="Subrecord">
-    <Property name="Property" type="ScriptObjectProperty" field="Loqui" nullable="false" binary="Custom" offset="0" reader="Property" />
+    <Property name="Property" type="ScriptObjectProperty" field="Loqui" nullable="false" binary="Custom" offset="0" reader="Property" fills="Property" />
     <Property name="Version" type="Int16" field="Int16" nullable="false" binary="Normal" />
     <Property name="ObjectFormat" type="UInt16" field="UInt16" nullable="false" binary="Normal" />
-    <Property name="Scripts" type="ExtendedList&lt;ScriptEntry&gt;" field="List" nullable="false" binary="Custom" reader="Scripts" />
+    <Property name="Scripts" type="ExtendedList&lt;ScriptEntry&gt;" field="List" nullable="false" binary="Custom" reader="Scripts" fills="Scripts" />
   </Object>
   <Object name="QuestLocationAlias" baseClass="AQuestAlias" objType="Subrecord" recordTypes="ALLS">
     <Property name="ID" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="ALLS" />
