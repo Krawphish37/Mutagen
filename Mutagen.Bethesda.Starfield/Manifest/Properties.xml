@@ -638,8 +638,8 @@
     <Property name="MarkerObjectKeywords" type="ExtendedList&lt;BiomeMarkerType&gt;" field="List" nullable="false" binary="Normal" subrecords="KNAM,KSIZ,KWDA" />
     <Property name="Terrain" type="ExtendedList&lt;BiomeTerrain&gt;" field="List" nullable="false" binary="Normal" subrecords="LNAM,ANAM,TX00,UX00,VX00,WX00,XX00,YX00" />
     <Property name="GroundLayerNormal" type="String" field="String" nullable="true" binary="Normal" subrecords="TX16" />
-    <Property name="BTPS" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="BTPS" />
-    <Property name="DistantView" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" subrecords="BDFS" />
+    <Property name="BTPS" type="BiomeBTPS" field="Loqui" nullable="true" binary="Normal" subrecords="BTPS" />
+    <Property name="DistantView" type="BiomeDistantView" field="Loqui" nullable="false" binary="Normal" subrecords="BDFS" />
     <Property name="GlobalLayerMaterial" type="String" field="String" nullable="true" binary="Normal" subrecords="EFSD" />
     <Property name="BlockDensityMultGlobal" type="IFormLinkNullable&lt;IGlobalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM2" />
     <Property name="CellDensityMultGlobal" type="IFormLinkNullable&lt;IGlobalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM3" />
@@ -722,7 +722,26 @@
   </Object>
   <Object name="BiomeObject" objType="Subrecord" recordTypes="GNAM">
     <Property name="PackIn" type="IFormLink&lt;IBiomeObjectPackInTargetGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="4" />
+    <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Unknown3" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Unknown4" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
+    <Property name="Unknown5" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
+    <Property name="Unknown6" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
+    <Property name="Unknown7" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
+    <Property name="Unknown8" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
+    <Property name="Unknown9" type="Single" field="Float" nullable="false" binary="Normal" offset="36" length="4" />
+    <Property name="Unknown10" type="Single" field="Float" nullable="false" binary="Normal" offset="40" length="4" />
+    <Property name="Unknown11" type="Single" field="Float" nullable="false" binary="Normal" offset="44" length="4" />
+    <Property name="Unknown12" type="Single" field="Float" nullable="false" binary="Normal" offset="48" length="4" />
+    <Property name="Unknown13" type="Single" field="Float" nullable="false" binary="Normal" offset="52" length="4" />
+    <Property name="Unknown14" type="Single" field="Float" nullable="false" binary="Normal" offset="56" length="4" />
+    <Property name="Unknown15" type="Single" field="Float" nullable="false" binary="Normal" offset="60" length="4" />
+    <Property name="Unknown16" type="Single" field="Float" nullable="false" binary="Normal" offset="64" length="4" />
+    <Property name="Unknown17" type="Single" field="Float" nullable="false" binary="Normal" offset="68" length="4" />
+    <Property name="Unknown18" type="Single" field="Float" nullable="false" binary="Normal" offset="72" length="4" />
+    <Property name="Unknown19" type="Single" field="Float" nullable="false" binary="Normal" offset="76" length="4" />
+    <Property name="Unknown20" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="80" length="4" />
   </Object>
   <Object name="BiomeProceduralObjectGeneration" objType="Subrecord" recordTypes="FNAM,BNAM,GNAM,DNAM">
     <Property name="ProceduralObjectGenerationMaskName" type="String" field="String" nullable="true" binary="Normal" subrecords="FNAM" />

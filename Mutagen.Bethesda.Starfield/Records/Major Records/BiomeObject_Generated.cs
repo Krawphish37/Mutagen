@@ -62,16 +62,65 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IBiomeObjectPackInTargetGetter> IBiomeObjectGetter.PackIn => this.PackIn;
         #endregion
-        #region Unknown
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unknown = new byte[0];
-        public MemorySlice<Byte> Unknown
-        {
-            get => _Unknown;
-            set => this._Unknown = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IBiomeObjectGetter.Unknown => this.Unknown;
+        #region Unknown1
+        public UInt32 Unknown1 { get; set; } = default(UInt32);
+        #endregion
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
+        #endregion
+        #region Unknown3
+        public Single Unknown3 { get; set; } = default(Single);
+        #endregion
+        #region Unknown4
+        public Single Unknown4 { get; set; } = default(Single);
+        #endregion
+        #region Unknown5
+        public Single Unknown5 { get; set; } = default(Single);
+        #endregion
+        #region Unknown6
+        public Single Unknown6 { get; set; } = default(Single);
+        #endregion
+        #region Unknown7
+        public Single Unknown7 { get; set; } = default(Single);
+        #endregion
+        #region Unknown8
+        public Single Unknown8 { get; set; } = default(Single);
+        #endregion
+        #region Unknown9
+        public Single Unknown9 { get; set; } = default(Single);
+        #endregion
+        #region Unknown10
+        public Single Unknown10 { get; set; } = default(Single);
+        #endregion
+        #region Unknown11
+        public Single Unknown11 { get; set; } = default(Single);
+        #endregion
+        #region Unknown12
+        public Single Unknown12 { get; set; } = default(Single);
+        #endregion
+        #region Unknown13
+        public Single Unknown13 { get; set; } = default(Single);
+        #endregion
+        #region Unknown14
+        public Single Unknown14 { get; set; } = default(Single);
+        #endregion
+        #region Unknown15
+        public Single Unknown15 { get; set; } = default(Single);
+        #endregion
+        #region Unknown16
+        public Single Unknown16 { get; set; } = default(Single);
+        #endregion
+        #region Unknown17
+        public Single Unknown17 { get; set; } = default(Single);
+        #endregion
+        #region Unknown18
+        public Single Unknown18 { get; set; } = default(Single);
+        #endregion
+        #region Unknown19
+        public Single Unknown19 { get; set; } = default(Single);
+        #endregion
+        #region Unknown20
+        public UInt32 Unknown20 { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -113,15 +162,72 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.PackIn = initialValue;
-                this.Unknown = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
+                this.Unknown5 = initialValue;
+                this.Unknown6 = initialValue;
+                this.Unknown7 = initialValue;
+                this.Unknown8 = initialValue;
+                this.Unknown9 = initialValue;
+                this.Unknown10 = initialValue;
+                this.Unknown11 = initialValue;
+                this.Unknown12 = initialValue;
+                this.Unknown13 = initialValue;
+                this.Unknown14 = initialValue;
+                this.Unknown15 = initialValue;
+                this.Unknown16 = initialValue;
+                this.Unknown17 = initialValue;
+                this.Unknown18 = initialValue;
+                this.Unknown19 = initialValue;
+                this.Unknown20 = initialValue;
             }
 
             public Mask(
                 TItem PackIn,
-                TItem Unknown)
+                TItem Unknown1,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4,
+                TItem Unknown5,
+                TItem Unknown6,
+                TItem Unknown7,
+                TItem Unknown8,
+                TItem Unknown9,
+                TItem Unknown10,
+                TItem Unknown11,
+                TItem Unknown12,
+                TItem Unknown13,
+                TItem Unknown14,
+                TItem Unknown15,
+                TItem Unknown16,
+                TItem Unknown17,
+                TItem Unknown18,
+                TItem Unknown19,
+                TItem Unknown20)
             {
                 this.PackIn = PackIn;
-                this.Unknown = Unknown;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
+                this.Unknown5 = Unknown5;
+                this.Unknown6 = Unknown6;
+                this.Unknown7 = Unknown7;
+                this.Unknown8 = Unknown8;
+                this.Unknown9 = Unknown9;
+                this.Unknown10 = Unknown10;
+                this.Unknown11 = Unknown11;
+                this.Unknown12 = Unknown12;
+                this.Unknown13 = Unknown13;
+                this.Unknown14 = Unknown14;
+                this.Unknown15 = Unknown15;
+                this.Unknown16 = Unknown16;
+                this.Unknown17 = Unknown17;
+                this.Unknown18 = Unknown18;
+                this.Unknown19 = Unknown19;
+                this.Unknown20 = Unknown20;
             }
 
             #pragma warning disable CS8618
@@ -134,7 +240,26 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem PackIn;
-            public TItem Unknown;
+            public TItem Unknown1;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem Unknown4;
+            public TItem Unknown5;
+            public TItem Unknown6;
+            public TItem Unknown7;
+            public TItem Unknown8;
+            public TItem Unknown9;
+            public TItem Unknown10;
+            public TItem Unknown11;
+            public TItem Unknown12;
+            public TItem Unknown13;
+            public TItem Unknown14;
+            public TItem Unknown15;
+            public TItem Unknown16;
+            public TItem Unknown17;
+            public TItem Unknown18;
+            public TItem Unknown19;
+            public TItem Unknown20;
             #endregion
 
             #region Equals
@@ -148,14 +273,52 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.PackIn, rhs.PackIn)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
+                if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
+                if (!object.Equals(this.Unknown7, rhs.Unknown7)) return false;
+                if (!object.Equals(this.Unknown8, rhs.Unknown8)) return false;
+                if (!object.Equals(this.Unknown9, rhs.Unknown9)) return false;
+                if (!object.Equals(this.Unknown10, rhs.Unknown10)) return false;
+                if (!object.Equals(this.Unknown11, rhs.Unknown11)) return false;
+                if (!object.Equals(this.Unknown12, rhs.Unknown12)) return false;
+                if (!object.Equals(this.Unknown13, rhs.Unknown13)) return false;
+                if (!object.Equals(this.Unknown14, rhs.Unknown14)) return false;
+                if (!object.Equals(this.Unknown15, rhs.Unknown15)) return false;
+                if (!object.Equals(this.Unknown16, rhs.Unknown16)) return false;
+                if (!object.Equals(this.Unknown17, rhs.Unknown17)) return false;
+                if (!object.Equals(this.Unknown18, rhs.Unknown18)) return false;
+                if (!object.Equals(this.Unknown19, rhs.Unknown19)) return false;
+                if (!object.Equals(this.Unknown20, rhs.Unknown20)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.PackIn);
-                hash.Add(this.Unknown);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
+                hash.Add(this.Unknown5);
+                hash.Add(this.Unknown6);
+                hash.Add(this.Unknown7);
+                hash.Add(this.Unknown8);
+                hash.Add(this.Unknown9);
+                hash.Add(this.Unknown10);
+                hash.Add(this.Unknown11);
+                hash.Add(this.Unknown12);
+                hash.Add(this.Unknown13);
+                hash.Add(this.Unknown14);
+                hash.Add(this.Unknown15);
+                hash.Add(this.Unknown16);
+                hash.Add(this.Unknown17);
+                hash.Add(this.Unknown18);
+                hash.Add(this.Unknown19);
+                hash.Add(this.Unknown20);
                 return hash.ToHashCode();
             }
 
@@ -165,7 +328,26 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.PackIn)) return false;
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Unknown5)) return false;
+                if (!eval(this.Unknown6)) return false;
+                if (!eval(this.Unknown7)) return false;
+                if (!eval(this.Unknown8)) return false;
+                if (!eval(this.Unknown9)) return false;
+                if (!eval(this.Unknown10)) return false;
+                if (!eval(this.Unknown11)) return false;
+                if (!eval(this.Unknown12)) return false;
+                if (!eval(this.Unknown13)) return false;
+                if (!eval(this.Unknown14)) return false;
+                if (!eval(this.Unknown15)) return false;
+                if (!eval(this.Unknown16)) return false;
+                if (!eval(this.Unknown17)) return false;
+                if (!eval(this.Unknown18)) return false;
+                if (!eval(this.Unknown19)) return false;
+                if (!eval(this.Unknown20)) return false;
                 return true;
             }
             #endregion
@@ -174,7 +356,26 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.PackIn)) return true;
-                if (eval(this.Unknown)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
+                if (eval(this.Unknown5)) return true;
+                if (eval(this.Unknown6)) return true;
+                if (eval(this.Unknown7)) return true;
+                if (eval(this.Unknown8)) return true;
+                if (eval(this.Unknown9)) return true;
+                if (eval(this.Unknown10)) return true;
+                if (eval(this.Unknown11)) return true;
+                if (eval(this.Unknown12)) return true;
+                if (eval(this.Unknown13)) return true;
+                if (eval(this.Unknown14)) return true;
+                if (eval(this.Unknown15)) return true;
+                if (eval(this.Unknown16)) return true;
+                if (eval(this.Unknown17)) return true;
+                if (eval(this.Unknown18)) return true;
+                if (eval(this.Unknown19)) return true;
+                if (eval(this.Unknown20)) return true;
                 return false;
             }
             #endregion
@@ -190,7 +391,26 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.PackIn = eval(this.PackIn);
-                obj.Unknown = eval(this.Unknown);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
+                obj.Unknown5 = eval(this.Unknown5);
+                obj.Unknown6 = eval(this.Unknown6);
+                obj.Unknown7 = eval(this.Unknown7);
+                obj.Unknown8 = eval(this.Unknown8);
+                obj.Unknown9 = eval(this.Unknown9);
+                obj.Unknown10 = eval(this.Unknown10);
+                obj.Unknown11 = eval(this.Unknown11);
+                obj.Unknown12 = eval(this.Unknown12);
+                obj.Unknown13 = eval(this.Unknown13);
+                obj.Unknown14 = eval(this.Unknown14);
+                obj.Unknown15 = eval(this.Unknown15);
+                obj.Unknown16 = eval(this.Unknown16);
+                obj.Unknown17 = eval(this.Unknown17);
+                obj.Unknown18 = eval(this.Unknown18);
+                obj.Unknown19 = eval(this.Unknown19);
+                obj.Unknown20 = eval(this.Unknown20);
             }
             #endregion
 
@@ -213,9 +433,85 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(PackIn, "PackIn");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Unknown1 ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Unknown1, "Unknown1");
+                    }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
+                    }
+                    if (printMask?.Unknown3 ?? true)
+                    {
+                        sb.AppendItem(Unknown3, "Unknown3");
+                    }
+                    if (printMask?.Unknown4 ?? true)
+                    {
+                        sb.AppendItem(Unknown4, "Unknown4");
+                    }
+                    if (printMask?.Unknown5 ?? true)
+                    {
+                        sb.AppendItem(Unknown5, "Unknown5");
+                    }
+                    if (printMask?.Unknown6 ?? true)
+                    {
+                        sb.AppendItem(Unknown6, "Unknown6");
+                    }
+                    if (printMask?.Unknown7 ?? true)
+                    {
+                        sb.AppendItem(Unknown7, "Unknown7");
+                    }
+                    if (printMask?.Unknown8 ?? true)
+                    {
+                        sb.AppendItem(Unknown8, "Unknown8");
+                    }
+                    if (printMask?.Unknown9 ?? true)
+                    {
+                        sb.AppendItem(Unknown9, "Unknown9");
+                    }
+                    if (printMask?.Unknown10 ?? true)
+                    {
+                        sb.AppendItem(Unknown10, "Unknown10");
+                    }
+                    if (printMask?.Unknown11 ?? true)
+                    {
+                        sb.AppendItem(Unknown11, "Unknown11");
+                    }
+                    if (printMask?.Unknown12 ?? true)
+                    {
+                        sb.AppendItem(Unknown12, "Unknown12");
+                    }
+                    if (printMask?.Unknown13 ?? true)
+                    {
+                        sb.AppendItem(Unknown13, "Unknown13");
+                    }
+                    if (printMask?.Unknown14 ?? true)
+                    {
+                        sb.AppendItem(Unknown14, "Unknown14");
+                    }
+                    if (printMask?.Unknown15 ?? true)
+                    {
+                        sb.AppendItem(Unknown15, "Unknown15");
+                    }
+                    if (printMask?.Unknown16 ?? true)
+                    {
+                        sb.AppendItem(Unknown16, "Unknown16");
+                    }
+                    if (printMask?.Unknown17 ?? true)
+                    {
+                        sb.AppendItem(Unknown17, "Unknown17");
+                    }
+                    if (printMask?.Unknown18 ?? true)
+                    {
+                        sb.AppendItem(Unknown18, "Unknown18");
+                    }
+                    if (printMask?.Unknown19 ?? true)
+                    {
+                        sb.AppendItem(Unknown19, "Unknown19");
+                    }
+                    if (printMask?.Unknown20 ?? true)
+                    {
+                        sb.AppendItem(Unknown20, "Unknown20");
                     }
                 }
             }
@@ -242,7 +538,26 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? PackIn;
-            public Exception? Unknown;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
+            public Exception? Unknown5;
+            public Exception? Unknown6;
+            public Exception? Unknown7;
+            public Exception? Unknown8;
+            public Exception? Unknown9;
+            public Exception? Unknown10;
+            public Exception? Unknown11;
+            public Exception? Unknown12;
+            public Exception? Unknown13;
+            public Exception? Unknown14;
+            public Exception? Unknown15;
+            public Exception? Unknown16;
+            public Exception? Unknown17;
+            public Exception? Unknown18;
+            public Exception? Unknown19;
+            public Exception? Unknown20;
             #endregion
 
             #region IErrorMask
@@ -253,8 +568,46 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case BiomeObject_FieldIndex.PackIn:
                         return PackIn;
-                    case BiomeObject_FieldIndex.Unknown:
-                        return Unknown;
+                    case BiomeObject_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case BiomeObject_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case BiomeObject_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case BiomeObject_FieldIndex.Unknown4:
+                        return Unknown4;
+                    case BiomeObject_FieldIndex.Unknown5:
+                        return Unknown5;
+                    case BiomeObject_FieldIndex.Unknown6:
+                        return Unknown6;
+                    case BiomeObject_FieldIndex.Unknown7:
+                        return Unknown7;
+                    case BiomeObject_FieldIndex.Unknown8:
+                        return Unknown8;
+                    case BiomeObject_FieldIndex.Unknown9:
+                        return Unknown9;
+                    case BiomeObject_FieldIndex.Unknown10:
+                        return Unknown10;
+                    case BiomeObject_FieldIndex.Unknown11:
+                        return Unknown11;
+                    case BiomeObject_FieldIndex.Unknown12:
+                        return Unknown12;
+                    case BiomeObject_FieldIndex.Unknown13:
+                        return Unknown13;
+                    case BiomeObject_FieldIndex.Unknown14:
+                        return Unknown14;
+                    case BiomeObject_FieldIndex.Unknown15:
+                        return Unknown15;
+                    case BiomeObject_FieldIndex.Unknown16:
+                        return Unknown16;
+                    case BiomeObject_FieldIndex.Unknown17:
+                        return Unknown17;
+                    case BiomeObject_FieldIndex.Unknown18:
+                        return Unknown18;
+                    case BiomeObject_FieldIndex.Unknown19:
+                        return Unknown19;
+                    case BiomeObject_FieldIndex.Unknown20:
+                        return Unknown20;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -268,8 +621,65 @@ namespace Mutagen.Bethesda.Starfield
                     case BiomeObject_FieldIndex.PackIn:
                         this.PackIn = ex;
                         break;
-                    case BiomeObject_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case BiomeObject_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown5:
+                        this.Unknown5 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown6:
+                        this.Unknown6 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown7:
+                        this.Unknown7 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown8:
+                        this.Unknown8 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown9:
+                        this.Unknown9 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown10:
+                        this.Unknown10 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown11:
+                        this.Unknown11 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown12:
+                        this.Unknown12 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown13:
+                        this.Unknown13 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown14:
+                        this.Unknown14 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown15:
+                        this.Unknown15 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown16:
+                        this.Unknown16 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown17:
+                        this.Unknown17 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown18:
+                        this.Unknown18 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown19:
+                        this.Unknown19 = ex;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown20:
+                        this.Unknown20 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -284,8 +694,65 @@ namespace Mutagen.Bethesda.Starfield
                     case BiomeObject_FieldIndex.PackIn:
                         this.PackIn = (Exception?)obj;
                         break;
-                    case BiomeObject_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case BiomeObject_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown5:
+                        this.Unknown5 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown6:
+                        this.Unknown6 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown7:
+                        this.Unknown7 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown8:
+                        this.Unknown8 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown9:
+                        this.Unknown9 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown10:
+                        this.Unknown10 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown11:
+                        this.Unknown11 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown12:
+                        this.Unknown12 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown13:
+                        this.Unknown13 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown14:
+                        this.Unknown14 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown15:
+                        this.Unknown15 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown16:
+                        this.Unknown16 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown17:
+                        this.Unknown17 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown18:
+                        this.Unknown18 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown19:
+                        this.Unknown19 = (Exception?)obj;
+                        break;
+                    case BiomeObject_FieldIndex.Unknown20:
+                        this.Unknown20 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -296,7 +763,26 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (PackIn != null) return true;
-                if (Unknown != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
+                if (Unknown5 != null) return true;
+                if (Unknown6 != null) return true;
+                if (Unknown7 != null) return true;
+                if (Unknown8 != null) return true;
+                if (Unknown9 != null) return true;
+                if (Unknown10 != null) return true;
+                if (Unknown11 != null) return true;
+                if (Unknown12 != null) return true;
+                if (Unknown13 != null) return true;
+                if (Unknown14 != null) return true;
+                if (Unknown15 != null) return true;
+                if (Unknown16 != null) return true;
+                if (Unknown17 != null) return true;
+                if (Unknown18 != null) return true;
+                if (Unknown19 != null) return true;
+                if (Unknown20 != null) return true;
                 return false;
             }
             #endregion
@@ -326,7 +812,64 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(PackIn, "PackIn");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Unknown1, "Unknown1");
+                }
+                {
+                    sb.AppendItem(Unknown2, "Unknown2");
+                }
+                {
+                    sb.AppendItem(Unknown3, "Unknown3");
+                }
+                {
+                    sb.AppendItem(Unknown4, "Unknown4");
+                }
+                {
+                    sb.AppendItem(Unknown5, "Unknown5");
+                }
+                {
+                    sb.AppendItem(Unknown6, "Unknown6");
+                }
+                {
+                    sb.AppendItem(Unknown7, "Unknown7");
+                }
+                {
+                    sb.AppendItem(Unknown8, "Unknown8");
+                }
+                {
+                    sb.AppendItem(Unknown9, "Unknown9");
+                }
+                {
+                    sb.AppendItem(Unknown10, "Unknown10");
+                }
+                {
+                    sb.AppendItem(Unknown11, "Unknown11");
+                }
+                {
+                    sb.AppendItem(Unknown12, "Unknown12");
+                }
+                {
+                    sb.AppendItem(Unknown13, "Unknown13");
+                }
+                {
+                    sb.AppendItem(Unknown14, "Unknown14");
+                }
+                {
+                    sb.AppendItem(Unknown15, "Unknown15");
+                }
+                {
+                    sb.AppendItem(Unknown16, "Unknown16");
+                }
+                {
+                    sb.AppendItem(Unknown17, "Unknown17");
+                }
+                {
+                    sb.AppendItem(Unknown18, "Unknown18");
+                }
+                {
+                    sb.AppendItem(Unknown19, "Unknown19");
+                }
+                {
+                    sb.AppendItem(Unknown20, "Unknown20");
                 }
             }
             #endregion
@@ -337,7 +880,26 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.PackIn = this.PackIn.Combine(rhs.PackIn);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
+                ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
+                ret.Unknown7 = this.Unknown7.Combine(rhs.Unknown7);
+                ret.Unknown8 = this.Unknown8.Combine(rhs.Unknown8);
+                ret.Unknown9 = this.Unknown9.Combine(rhs.Unknown9);
+                ret.Unknown10 = this.Unknown10.Combine(rhs.Unknown10);
+                ret.Unknown11 = this.Unknown11.Combine(rhs.Unknown11);
+                ret.Unknown12 = this.Unknown12.Combine(rhs.Unknown12);
+                ret.Unknown13 = this.Unknown13.Combine(rhs.Unknown13);
+                ret.Unknown14 = this.Unknown14.Combine(rhs.Unknown14);
+                ret.Unknown15 = this.Unknown15.Combine(rhs.Unknown15);
+                ret.Unknown16 = this.Unknown16.Combine(rhs.Unknown16);
+                ret.Unknown17 = this.Unknown17.Combine(rhs.Unknown17);
+                ret.Unknown18 = this.Unknown18.Combine(rhs.Unknown18);
+                ret.Unknown19 = this.Unknown19.Combine(rhs.Unknown19);
+                ret.Unknown20 = this.Unknown20.Combine(rhs.Unknown20);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -362,7 +924,26 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool PackIn;
-            public bool Unknown;
+            public bool Unknown1;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool Unknown4;
+            public bool Unknown5;
+            public bool Unknown6;
+            public bool Unknown7;
+            public bool Unknown8;
+            public bool Unknown9;
+            public bool Unknown10;
+            public bool Unknown11;
+            public bool Unknown12;
+            public bool Unknown13;
+            public bool Unknown14;
+            public bool Unknown15;
+            public bool Unknown16;
+            public bool Unknown17;
+            public bool Unknown18;
+            public bool Unknown19;
+            public bool Unknown20;
             #endregion
 
             #region Ctors
@@ -373,7 +954,26 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.PackIn = defaultOn;
-                this.Unknown = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
+                this.Unknown5 = defaultOn;
+                this.Unknown6 = defaultOn;
+                this.Unknown7 = defaultOn;
+                this.Unknown8 = defaultOn;
+                this.Unknown9 = defaultOn;
+                this.Unknown10 = defaultOn;
+                this.Unknown11 = defaultOn;
+                this.Unknown12 = defaultOn;
+                this.Unknown13 = defaultOn;
+                this.Unknown14 = defaultOn;
+                this.Unknown15 = defaultOn;
+                this.Unknown16 = defaultOn;
+                this.Unknown17 = defaultOn;
+                this.Unknown18 = defaultOn;
+                this.Unknown19 = defaultOn;
+                this.Unknown20 = defaultOn;
             }
 
             #endregion
@@ -390,7 +990,26 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((PackIn, null));
-                ret.Add((Unknown, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
+                ret.Add((Unknown5, null));
+                ret.Add((Unknown6, null));
+                ret.Add((Unknown7, null));
+                ret.Add((Unknown8, null));
+                ret.Add((Unknown9, null));
+                ret.Add((Unknown10, null));
+                ret.Add((Unknown11, null));
+                ret.Add((Unknown12, null));
+                ret.Add((Unknown13, null));
+                ret.Add((Unknown14, null));
+                ret.Add((Unknown15, null));
+                ret.Add((Unknown16, null));
+                ret.Add((Unknown17, null));
+                ret.Add((Unknown18, null));
+                ret.Add((Unknown19, null));
+                ret.Add((Unknown20, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -470,7 +1089,26 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IBiomeObject>
     {
         new IFormLink<IBiomeObjectPackInTargetGetter> PackIn { get; set; }
-        new MemorySlice<Byte> Unknown { get; set; }
+        new UInt32 Unknown1 { get; set; }
+        new Single Unknown2 { get; set; }
+        new Single Unknown3 { get; set; }
+        new Single Unknown4 { get; set; }
+        new Single Unknown5 { get; set; }
+        new Single Unknown6 { get; set; }
+        new Single Unknown7 { get; set; }
+        new Single Unknown8 { get; set; }
+        new Single Unknown9 { get; set; }
+        new Single Unknown10 { get; set; }
+        new Single Unknown11 { get; set; }
+        new Single Unknown12 { get; set; }
+        new Single Unknown13 { get; set; }
+        new Single Unknown14 { get; set; }
+        new Single Unknown15 { get; set; }
+        new Single Unknown16 { get; set; }
+        new Single Unknown17 { get; set; }
+        new Single Unknown18 { get; set; }
+        new Single Unknown19 { get; set; }
+        new UInt32 Unknown20 { get; set; }
     }
 
     public partial interface IBiomeObjectGetter :
@@ -487,7 +1125,26 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => BiomeObject_Registration.Instance;
         IFormLinkGetter<IBiomeObjectPackInTargetGetter> PackIn { get; }
-        ReadOnlyMemorySlice<Byte> Unknown { get; }
+        UInt32 Unknown1 { get; }
+        Single Unknown2 { get; }
+        Single Unknown3 { get; }
+        Single Unknown4 { get; }
+        Single Unknown5 { get; }
+        Single Unknown6 { get; }
+        Single Unknown7 { get; }
+        Single Unknown8 { get; }
+        Single Unknown9 { get; }
+        Single Unknown10 { get; }
+        Single Unknown11 { get; }
+        Single Unknown12 { get; }
+        Single Unknown13 { get; }
+        Single Unknown14 { get; }
+        Single Unknown15 { get; }
+        Single Unknown16 { get; }
+        Single Unknown17 { get; }
+        Single Unknown18 { get; }
+        Single Unknown19 { get; }
+        UInt32 Unknown20 { get; }
 
     }
 
@@ -658,7 +1315,26 @@ namespace Mutagen.Bethesda.Starfield
     internal enum BiomeObject_FieldIndex
     {
         PackIn = 0,
-        Unknown = 1,
+        Unknown1 = 1,
+        Unknown2 = 2,
+        Unknown3 = 3,
+        Unknown4 = 4,
+        Unknown5 = 5,
+        Unknown6 = 6,
+        Unknown7 = 7,
+        Unknown8 = 8,
+        Unknown9 = 9,
+        Unknown10 = 10,
+        Unknown11 = 11,
+        Unknown12 = 12,
+        Unknown13 = 13,
+        Unknown14 = 14,
+        Unknown15 = 15,
+        Unknown16 = 16,
+        Unknown17 = 17,
+        Unknown18 = 18,
+        Unknown19 = 19,
+        Unknown20 = 20,
     }
     #endregion
 
@@ -669,9 +1345,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 21;
 
         public static readonly Type MaskType = typeof(BiomeObject.Mask<>);
 
@@ -745,7 +1421,26 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.PackIn.Clear();
-            item.Unknown = [];
+            item.Unknown1 = default(UInt32);
+            item.Unknown2 = default(Single);
+            item.Unknown3 = default(Single);
+            item.Unknown4 = default(Single);
+            item.Unknown5 = default(Single);
+            item.Unknown6 = default(Single);
+            item.Unknown7 = default(Single);
+            item.Unknown8 = default(Single);
+            item.Unknown9 = default(Single);
+            item.Unknown10 = default(Single);
+            item.Unknown11 = default(Single);
+            item.Unknown12 = default(Single);
+            item.Unknown13 = default(Single);
+            item.Unknown14 = default(Single);
+            item.Unknown15 = default(Single);
+            item.Unknown16 = default(Single);
+            item.Unknown17 = default(Single);
+            item.Unknown18 = default(Single);
+            item.Unknown19 = default(Single);
+            item.Unknown20 = default(UInt32);
         }
         
         #region Mutagen
@@ -801,7 +1496,26 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.PackIn = item.PackIn.Equals(rhs.PackIn);
-            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
+            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
+            ret.Unknown5 = item.Unknown5.EqualsWithin(rhs.Unknown5);
+            ret.Unknown6 = item.Unknown6.EqualsWithin(rhs.Unknown6);
+            ret.Unknown7 = item.Unknown7.EqualsWithin(rhs.Unknown7);
+            ret.Unknown8 = item.Unknown8.EqualsWithin(rhs.Unknown8);
+            ret.Unknown9 = item.Unknown9.EqualsWithin(rhs.Unknown9);
+            ret.Unknown10 = item.Unknown10.EqualsWithin(rhs.Unknown10);
+            ret.Unknown11 = item.Unknown11.EqualsWithin(rhs.Unknown11);
+            ret.Unknown12 = item.Unknown12.EqualsWithin(rhs.Unknown12);
+            ret.Unknown13 = item.Unknown13.EqualsWithin(rhs.Unknown13);
+            ret.Unknown14 = item.Unknown14.EqualsWithin(rhs.Unknown14);
+            ret.Unknown15 = item.Unknown15.EqualsWithin(rhs.Unknown15);
+            ret.Unknown16 = item.Unknown16.EqualsWithin(rhs.Unknown16);
+            ret.Unknown17 = item.Unknown17.EqualsWithin(rhs.Unknown17);
+            ret.Unknown18 = item.Unknown18.EqualsWithin(rhs.Unknown18);
+            ret.Unknown19 = item.Unknown19.EqualsWithin(rhs.Unknown19);
+            ret.Unknown20 = item.Unknown20 == rhs.Unknown20;
         }
         
         public string Print(
@@ -850,9 +1564,85 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.PackIn.FormKey, "PackIn");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+                sb.AppendItem(item.Unknown1, "Unknown1");
+            }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendItem(item.Unknown2, "Unknown2");
+            }
+            if (printMask?.Unknown3 ?? true)
+            {
+                sb.AppendItem(item.Unknown3, "Unknown3");
+            }
+            if (printMask?.Unknown4 ?? true)
+            {
+                sb.AppendItem(item.Unknown4, "Unknown4");
+            }
+            if (printMask?.Unknown5 ?? true)
+            {
+                sb.AppendItem(item.Unknown5, "Unknown5");
+            }
+            if (printMask?.Unknown6 ?? true)
+            {
+                sb.AppendItem(item.Unknown6, "Unknown6");
+            }
+            if (printMask?.Unknown7 ?? true)
+            {
+                sb.AppendItem(item.Unknown7, "Unknown7");
+            }
+            if (printMask?.Unknown8 ?? true)
+            {
+                sb.AppendItem(item.Unknown8, "Unknown8");
+            }
+            if (printMask?.Unknown9 ?? true)
+            {
+                sb.AppendItem(item.Unknown9, "Unknown9");
+            }
+            if (printMask?.Unknown10 ?? true)
+            {
+                sb.AppendItem(item.Unknown10, "Unknown10");
+            }
+            if (printMask?.Unknown11 ?? true)
+            {
+                sb.AppendItem(item.Unknown11, "Unknown11");
+            }
+            if (printMask?.Unknown12 ?? true)
+            {
+                sb.AppendItem(item.Unknown12, "Unknown12");
+            }
+            if (printMask?.Unknown13 ?? true)
+            {
+                sb.AppendItem(item.Unknown13, "Unknown13");
+            }
+            if (printMask?.Unknown14 ?? true)
+            {
+                sb.AppendItem(item.Unknown14, "Unknown14");
+            }
+            if (printMask?.Unknown15 ?? true)
+            {
+                sb.AppendItem(item.Unknown15, "Unknown15");
+            }
+            if (printMask?.Unknown16 ?? true)
+            {
+                sb.AppendItem(item.Unknown16, "Unknown16");
+            }
+            if (printMask?.Unknown17 ?? true)
+            {
+                sb.AppendItem(item.Unknown17, "Unknown17");
+            }
+            if (printMask?.Unknown18 ?? true)
+            {
+                sb.AppendItem(item.Unknown18, "Unknown18");
+            }
+            if (printMask?.Unknown19 ?? true)
+            {
+                sb.AppendItem(item.Unknown19, "Unknown19");
+            }
+            if (printMask?.Unknown20 ?? true)
+            {
+                sb.AppendItem(item.Unknown20, "Unknown20");
             }
         }
         
@@ -867,9 +1657,85 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.PackIn.Equals(rhs.PackIn)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown1) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+                if (lhs.Unknown1 != rhs.Unknown1) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown2) ?? true))
+            {
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown3) ?? true))
+            {
+                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown4) ?? true))
+            {
+                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown5) ?? true))
+            {
+                if (!lhs.Unknown5.EqualsWithin(rhs.Unknown5)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown6) ?? true))
+            {
+                if (!lhs.Unknown6.EqualsWithin(rhs.Unknown6)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown7) ?? true))
+            {
+                if (!lhs.Unknown7.EqualsWithin(rhs.Unknown7)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown8) ?? true))
+            {
+                if (!lhs.Unknown8.EqualsWithin(rhs.Unknown8)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown9) ?? true))
+            {
+                if (!lhs.Unknown9.EqualsWithin(rhs.Unknown9)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown10) ?? true))
+            {
+                if (!lhs.Unknown10.EqualsWithin(rhs.Unknown10)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown11) ?? true))
+            {
+                if (!lhs.Unknown11.EqualsWithin(rhs.Unknown11)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown12) ?? true))
+            {
+                if (!lhs.Unknown12.EqualsWithin(rhs.Unknown12)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown13) ?? true))
+            {
+                if (!lhs.Unknown13.EqualsWithin(rhs.Unknown13)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown14) ?? true))
+            {
+                if (!lhs.Unknown14.EqualsWithin(rhs.Unknown14)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown15) ?? true))
+            {
+                if (!lhs.Unknown15.EqualsWithin(rhs.Unknown15)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown16) ?? true))
+            {
+                if (!lhs.Unknown16.EqualsWithin(rhs.Unknown16)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown17) ?? true))
+            {
+                if (!lhs.Unknown17.EqualsWithin(rhs.Unknown17)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown18) ?? true))
+            {
+                if (!lhs.Unknown18.EqualsWithin(rhs.Unknown18)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown19) ?? true))
+            {
+                if (!lhs.Unknown19.EqualsWithin(rhs.Unknown19)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown20) ?? true))
+            {
+                if (lhs.Unknown20 != rhs.Unknown20) return false;
             }
             return true;
         }
@@ -878,7 +1744,26 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.PackIn);
-            hash.AddBytes(item.Unknown);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
+            hash.Add(item.Unknown5);
+            hash.Add(item.Unknown6);
+            hash.Add(item.Unknown7);
+            hash.Add(item.Unknown8);
+            hash.Add(item.Unknown9);
+            hash.Add(item.Unknown10);
+            hash.Add(item.Unknown11);
+            hash.Add(item.Unknown12);
+            hash.Add(item.Unknown13);
+            hash.Add(item.Unknown14);
+            hash.Add(item.Unknown15);
+            hash.Add(item.Unknown16);
+            hash.Add(item.Unknown17);
+            hash.Add(item.Unknown18);
+            hash.Add(item.Unknown19);
+            hash.Add(item.Unknown20);
             return hash.ToHashCode();
         }
         
@@ -916,9 +1801,85 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.PackIn.SetTo(rhs.PackIn.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown1) ?? true))
             {
-                item.Unknown = rhs.Unknown.ToArray();
+                item.Unknown1 = rhs.Unknown1;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown3) ?? true))
+            {
+                item.Unknown3 = rhs.Unknown3;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown4) ?? true))
+            {
+                item.Unknown4 = rhs.Unknown4;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown5) ?? true))
+            {
+                item.Unknown5 = rhs.Unknown5;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown6) ?? true))
+            {
+                item.Unknown6 = rhs.Unknown6;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown7) ?? true))
+            {
+                item.Unknown7 = rhs.Unknown7;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown8) ?? true))
+            {
+                item.Unknown8 = rhs.Unknown8;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown9) ?? true))
+            {
+                item.Unknown9 = rhs.Unknown9;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown10) ?? true))
+            {
+                item.Unknown10 = rhs.Unknown10;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown11) ?? true))
+            {
+                item.Unknown11 = rhs.Unknown11;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown12) ?? true))
+            {
+                item.Unknown12 = rhs.Unknown12;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown13) ?? true))
+            {
+                item.Unknown13 = rhs.Unknown13;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown14) ?? true))
+            {
+                item.Unknown14 = rhs.Unknown14;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown15) ?? true))
+            {
+                item.Unknown15 = rhs.Unknown15;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown16) ?? true))
+            {
+                item.Unknown16 = rhs.Unknown16;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown17) ?? true))
+            {
+                item.Unknown17 = rhs.Unknown17;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown18) ?? true))
+            {
+                item.Unknown18 = rhs.Unknown18;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown19) ?? true))
+            {
+                item.Unknown19 = rhs.Unknown19;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BiomeObject_FieldIndex.Unknown20) ?? true))
+            {
+                item.Unknown20 = rhs.Unknown20;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1047,9 +2008,62 @@ namespace Mutagen.Bethesda.Starfield
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.PackIn);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            writer.Write(item.Unknown1);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown);
+                item: item.Unknown2);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown3);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown4);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown5);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown6);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown7);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown8);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown9);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown10);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown11);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown12);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown13);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown14);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown15);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown16);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown17);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown18);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown19);
+            writer.Write(item.Unknown20);
         }
 
         public void Write(
@@ -1093,8 +2107,65 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PackIn");
             item.PackIn.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
+            item.Unknown1 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+            item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
+            item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown5");
+            item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown6");
+            item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown7");
+            item.Unknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown8");
+            item.Unknown8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown9");
+            item.Unknown9 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown10");
+            item.Unknown10 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown11");
+            item.Unknown11 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown12");
+            item.Unknown12 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown13");
+            item.Unknown13 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown14");
+            item.Unknown14 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown15");
+            item.Unknown15 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown16");
+            item.Unknown16 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown17");
+            item.Unknown17 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown18");
+            item.Unknown18 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown19");
+            item.Unknown19 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown20");
+            item.Unknown20 = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1163,10 +2234,26 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public IFormLinkGetter<IBiomeObjectPackInTargetGetter> PackIn => FormLinkBinaryTranslation.Instance.OverlayFactory<IBiomeObjectPackInTargetGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        #region Unknown
-        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x4).ToArray();
-        protected int UnknownEndingPos;
-        #endregion
+        public UInt32 Unknown1 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public Single Unknown2 => _structData.Slice(0x8, 0x4).Float();
+        public Single Unknown3 => _structData.Slice(0xC, 0x4).Float();
+        public Single Unknown4 => _structData.Slice(0x10, 0x4).Float();
+        public Single Unknown5 => _structData.Slice(0x14, 0x4).Float();
+        public Single Unknown6 => _structData.Slice(0x18, 0x4).Float();
+        public Single Unknown7 => _structData.Slice(0x1C, 0x4).Float();
+        public Single Unknown8 => _structData.Slice(0x20, 0x4).Float();
+        public Single Unknown9 => _structData.Slice(0x24, 0x4).Float();
+        public Single Unknown10 => _structData.Slice(0x28, 0x4).Float();
+        public Single Unknown11 => _structData.Slice(0x2C, 0x4).Float();
+        public Single Unknown12 => _structData.Slice(0x30, 0x4).Float();
+        public Single Unknown13 => _structData.Slice(0x34, 0x4).Float();
+        public Single Unknown14 => _structData.Slice(0x38, 0x4).Float();
+        public Single Unknown15 => _structData.Slice(0x3C, 0x4).Float();
+        public Single Unknown16 => _structData.Slice(0x40, 0x4).Float();
+        public Single Unknown17 => _structData.Slice(0x44, 0x4).Float();
+        public Single Unknown18 => _structData.Slice(0x48, 0x4).Float();
+        public Single Unknown19 => _structData.Slice(0x4C, 0x4).Float();
+        public UInt32 Unknown20 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x50, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1192,12 +2279,13 @@ namespace Mutagen.Bethesda.Starfield
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
+                length: 0x54,
                 memoryPair: out var memoryPair,
-                offset: out var offset,
-                finalPos: out var finalPos);
+                offset: out var offset);
             var ret = new BiomeObjectBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
+            stream.Position += 0x54 + package.MetaData.Constants.SubConstants.HeaderLength;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

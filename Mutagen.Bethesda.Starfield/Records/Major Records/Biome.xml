@@ -38,8 +38,8 @@
       <RefList name="MarkerObjectKeywords" refName="BiomeMarkerType" />
       <RefList name="Terrain" refName="BiomeTerrain" />
       <String name="GroundLayerNormal" recordType="TX16" />
-      <ByteArray name="BTPS" recordType="BTPS" refName="BiomeBTPS" unknown="true" />
-      <ByteArray name="DistantView" recordType="BDFS" refName="BiomeDistantView" nullable="False" />
+      <RefDirect name="BTPS" recordType="BTPS" refName="BiomeBTPS" unknown="true" />
+      <RefDirect name="DistantView" recordType="BDFS" refName="BiomeDistantView" nullable="False" />
       <String name="GlobalLayerMaterial" recordType="EFSD" />
       <FormLink name="BlockDensityMultGlobal" recordType="NAM2" refName="Global" />
       <FormLink name="CellDensityMultGlobal" recordType="NAM3" refName="Global" />
@@ -51,7 +51,27 @@
       <FormLink name="PackIn" >
         <Interface>IBiomeObjectPackInTarget</Interface>
       </FormLink>
-      <ByteArray name="Unknown" />
+      <!-- Split of official's 80-byte Unknown -->
+      <UInt32 name="Unknown1" />
+      <Float name="Unknown2" />
+      <Float name="Unknown3" />
+      <Float name="Unknown4" />
+      <Float name="Unknown5" />
+      <Float name="Unknown6" />
+      <Float name="Unknown7" />
+      <Float name="Unknown8" />
+      <Float name="Unknown9" />
+      <Float name="Unknown10" />
+      <Float name="Unknown11" />
+      <Float name="Unknown12" />
+      <Float name="Unknown13" />
+      <Float name="Unknown14" />
+      <Float name="Unknown15" />
+      <Float name="Unknown16" />
+      <Float name="Unknown17" />
+      <Float name="Unknown18" />
+      <Float name="Unknown19" />
+      <UInt32 name="Unknown20" />
     </Fields>
   </Object>
   <Object name="BiomeWaterData" objType="Subrecord" >
