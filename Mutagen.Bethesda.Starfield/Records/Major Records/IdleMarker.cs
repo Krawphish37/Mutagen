@@ -39,6 +39,7 @@ partial class IdleMarkerBinaryCreateTranslation
     {
         var at = ValuePositionRecorder.Here(stream);
         var subFrame = stream.ReadSubrecord();
+        if (at >= 0) at += subFrame.HeaderLength;
         var ret = new ExtendedList<IFormLinkGetter<IIdleAnimationGetter>>();
         int pos = 0;
         while (pos < subFrame.Content.Length)
