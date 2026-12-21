@@ -212,7 +212,8 @@
       <Float name="VolumetricIntensity" />
       <UInt32 name="Unknown1" />
       <Break />
-      <UInt32 name="Unknown2" />
+      <Bool name="Unknown2" byteLength="1" />
+      <ByteArray name="Unknown3" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="TeleportDestination" objType="Subrecord" recordType="XTEL">
