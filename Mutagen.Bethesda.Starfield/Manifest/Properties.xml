@@ -8173,7 +8173,7 @@
     <Property name="ChargenAndSkintones" type="IGenderedItem&lt;ChargenAndSkintones?&gt;" field="Gendered" nullable="true" binary="Normal" subrecords="MNAM,FNAM" />
     <Property name="ArmorRace" type="IFormLinkNullable&lt;IRaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RNAM" />
     <Property name="SubgraphTemplateRace" type="IFormLinkNullable&lt;IRaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SRAC" />
-    <Property name="Subgraphs" type="ExtendedList&lt;Subgraph&gt;" field="List" nullable="false" binary="Normal" subrecords="SADD,SAKD,SGNM,SAPT,STKD,SRAF" />
+    <Property name="Subgraphs" type="ExtendedList&lt;Subgraph&gt;" field="List" nullable="false" binary="Normal" subrecords="SADD,SAKD,STKD,SGNM,SAPT,SRAF" />
     <Property name="IdleChatterTimeMin" type="Single" field="Float" nullable="true" binary="Normal" subrecords="PTOP" />
     <Property name="IdleChatterTimeMax" type="Single" field="Float" nullable="true" binary="Normal" subrecords="NTOP" />
     <Property name="DialogueQuest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QSTI" />
@@ -8901,12 +8901,12 @@
     <Property name="HoursUntilReset" type="Single" field="Float" nullable="true" binary="Normal" subrecords="HNAM" />
     <Property name="Quests" type="ExtendedList&lt;StoryManagerQuest&gt;" field="List" nullable="false" binary="Normal" subrecords="NNAM,RNAM,QNAM" />
   </Object>
-  <Object name="Subgraph" objType="Subrecord" recordTypes="SADD,SAKD,SGNM,SAPT,STKD,SRAF">
+  <Object name="Subgraph" objType="Subrecord" recordTypes="SADD,SAKD,STKD,SGNM,SAPT,SRAF">
     <Property name="Race" type="IFormLinkNullable&lt;IRaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SADD" />
     <Property name="ActorKeywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="SAKD" />
+    <Property name="TargetKeywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="STKD" />
     <Property name="BehaviorGraph" type="String" field="String" nullable="true" binary="Normal" subrecords="SGNM" />
     <Property name="AnimationPaths" type="ExtendedList&lt;String&gt;" field="List" nullable="false" binary="Normal" subrecords="SAPT" />
-    <Property name="TargetKeywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="STKD" />
     <Property name="Role" type="Subgraph.SubgraphRole" field="Enum" nullable="false" binary="Custom" subrecords="SRAF" reader="Role" />
     <Property name="Perspective" type="Perspective" field="Enum" nullable="false" binary="NoGeneration" />
   </Object>
