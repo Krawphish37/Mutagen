@@ -63,6 +63,11 @@ namespace Mutagen.Bethesda.Starfield
         #region PerkConditionTabCount
         public Byte PerkConditionTabCount { get; set; } = default(Byte);
         #endregion
+        #region PerkEntryID
+        public UInt16? PerkEntryID { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        UInt16? IAPerkEntryPointEffectGetter.PerkEntryID => this.PerkEntryID;
+        #endregion
 
         #region To String
 
@@ -106,27 +111,24 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.EntryPoint = initialValue;
                 this.PerkConditionTabCount = initialValue;
+                this.PerkEntryID = initialValue;
             }
 
             public Mask(
                 TItem Rank,
                 TItem Priority,
                 TItem Conditions,
-                TItem PerkEntryID,
-                TItem ButtonLabel,
-                TItem Flags,
                 TItem EntryPoint,
-                TItem PerkConditionTabCount)
+                TItem PerkConditionTabCount,
+                TItem PerkEntryID)
             : base(
                 Rank: Rank,
                 Priority: Priority,
-                Conditions: Conditions,
-                PerkEntryID: PerkEntryID,
-                ButtonLabel: ButtonLabel,
-                Flags: Flags)
+                Conditions: Conditions)
             {
                 this.EntryPoint = EntryPoint;
                 this.PerkConditionTabCount = PerkConditionTabCount;
+                this.PerkEntryID = PerkEntryID;
             }
 
             #pragma warning disable CS8618
@@ -140,6 +142,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem EntryPoint;
             public TItem PerkConditionTabCount;
+            public TItem PerkEntryID;
             #endregion
 
             #region Equals
@@ -155,6 +158,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.EntryPoint, rhs.EntryPoint)) return false;
                 if (!object.Equals(this.PerkConditionTabCount, rhs.PerkConditionTabCount)) return false;
+                if (!object.Equals(this.PerkEntryID, rhs.PerkEntryID)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -162,6 +166,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.EntryPoint);
                 hash.Add(this.PerkConditionTabCount);
+                hash.Add(this.PerkEntryID);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -174,6 +179,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.All(eval)) return false;
                 if (!eval(this.EntryPoint)) return false;
                 if (!eval(this.PerkConditionTabCount)) return false;
+                if (!eval(this.PerkEntryID)) return false;
                 return true;
             }
             #endregion
@@ -184,6 +190,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (base.Any(eval)) return true;
                 if (eval(this.EntryPoint)) return true;
                 if (eval(this.PerkConditionTabCount)) return true;
+                if (eval(this.PerkEntryID)) return true;
                 return false;
             }
             #endregion
@@ -201,6 +208,7 @@ namespace Mutagen.Bethesda.Starfield
                 base.Translate_InternalFill(obj, eval);
                 obj.EntryPoint = eval(this.EntryPoint);
                 obj.PerkConditionTabCount = eval(this.PerkConditionTabCount);
+                obj.PerkEntryID = eval(this.PerkEntryID);
             }
             #endregion
 
@@ -227,6 +235,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(PerkConditionTabCount, "PerkConditionTabCount");
                     }
+                    if (printMask?.PerkEntryID ?? true)
+                    {
+                        sb.AppendItem(PerkEntryID, "PerkEntryID");
+                    }
                 }
             }
             #endregion
@@ -240,6 +252,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public Exception? EntryPoint;
             public Exception? PerkConditionTabCount;
+            public Exception? PerkEntryID;
             #endregion
 
             #region IErrorMask
@@ -252,6 +265,8 @@ namespace Mutagen.Bethesda.Starfield
                         return EntryPoint;
                     case APerkEntryPointEffect_FieldIndex.PerkConditionTabCount:
                         return PerkConditionTabCount;
+                    case APerkEntryPointEffect_FieldIndex.PerkEntryID:
+                        return PerkEntryID;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -267,6 +282,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case APerkEntryPointEffect_FieldIndex.PerkConditionTabCount:
                         this.PerkConditionTabCount = ex;
+                        break;
+                    case APerkEntryPointEffect_FieldIndex.PerkEntryID:
+                        this.PerkEntryID = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -285,6 +303,9 @@ namespace Mutagen.Bethesda.Starfield
                     case APerkEntryPointEffect_FieldIndex.PerkConditionTabCount:
                         this.PerkConditionTabCount = (Exception?)obj;
                         break;
+                    case APerkEntryPointEffect_FieldIndex.PerkEntryID:
+                        this.PerkEntryID = (Exception?)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -296,6 +317,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (EntryPoint != null) return true;
                 if (PerkConditionTabCount != null) return true;
+                if (PerkEntryID != null) return true;
                 return false;
             }
             #endregion
@@ -328,6 +350,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(PerkConditionTabCount, "PerkConditionTabCount");
                 }
+                {
+                    sb.AppendItem(PerkEntryID, "PerkEntryID");
+                }
             }
             #endregion
 
@@ -338,6 +363,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.EntryPoint = this.EntryPoint.Combine(rhs.EntryPoint);
                 ret.PerkConditionTabCount = this.PerkConditionTabCount.Combine(rhs.PerkConditionTabCount);
+                ret.PerkEntryID = this.PerkEntryID.Combine(rhs.PerkEntryID);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -362,6 +388,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public bool EntryPoint;
             public bool PerkConditionTabCount;
+            public bool PerkEntryID;
             #endregion
 
             #region Ctors
@@ -372,6 +399,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.EntryPoint = defaultOn;
                 this.PerkConditionTabCount = defaultOn;
+                this.PerkEntryID = defaultOn;
             }
 
             #endregion
@@ -381,6 +409,7 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((EntryPoint, null));
                 ret.Add((PerkConditionTabCount, null));
+                ret.Add((PerkEntryID, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -437,6 +466,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new APerkEntryPointEffect.EntryType EntryPoint { get; set; }
         new Byte PerkConditionTabCount { get; set; }
+        new UInt16? PerkEntryID { get; set; }
     }
 
     /// <summary>
@@ -451,6 +481,7 @@ namespace Mutagen.Bethesda.Starfield
         static new ILoquiRegistration StaticRegistration => APerkEntryPointEffect_Registration.Instance;
         APerkEntryPointEffect.EntryType EntryPoint { get; }
         Byte PerkConditionTabCount { get; }
+        UInt16? PerkEntryID { get; }
 
     }
 
@@ -598,11 +629,9 @@ namespace Mutagen.Bethesda.Starfield
         Rank = 0,
         Priority = 1,
         Conditions = 2,
-        PerkEntryID = 3,
-        ButtonLabel = 4,
-        Flags = 5,
-        EntryPoint = 6,
-        PerkConditionTabCount = 7,
+        EntryPoint = 3,
+        PerkConditionTabCount = 4,
+        PerkEntryID = 5,
     }
     #endregion
 
@@ -613,9 +642,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 8;
+        public const ushort FieldCount = 6;
 
         public static readonly Type MaskType = typeof(APerkEntryPointEffect.Mask<>);
 
@@ -645,8 +674,13 @@ namespace Mutagen.Bethesda.Starfield
         public static RecordTriggerSpecs TriggerSpecs => _recordSpecs.Value;
         private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
         {
-            var all = RecordCollection.Factory(RecordTypes.PRKE);
-            return new RecordTriggerSpecs(allRecordTypes: all);
+            var triggers = RecordCollection.Factory(RecordTypes.PRKE);
+            var all = RecordCollection.Factory(
+                RecordTypes.PRKE,
+                RecordTypes.EPFB);
+            return new RecordTriggerSpecs(
+                allRecordTypes: all,
+                triggeringRecordTypes: triggers);
         });
         public static readonly Type BinaryWriteTranslation = typeof(APerkEntryPointEffectBinaryWriteTranslation);
         #region Interface
@@ -690,6 +724,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.EntryPoint = default(APerkEntryPointEffect.EntryType);
             item.PerkConditionTabCount = default(Byte);
+            item.PerkEntryID = default;
             base.Clear(item);
         }
         
@@ -760,6 +795,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.EntryPoint = item.EntryPoint == rhs.EntryPoint;
             ret.PerkConditionTabCount = item.PerkConditionTabCount == rhs.PerkConditionTabCount;
+            ret.PerkEntryID = item.PerkEntryID == rhs.PerkEntryID;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -817,6 +853,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.PerkConditionTabCount, "PerkConditionTabCount");
             }
+            if ((printMask?.PerkEntryID ?? true)
+                && item.PerkEntryID is {} PerkEntryIDItem)
+            {
+                sb.AppendItem(PerkEntryIDItem, "PerkEntryID");
+            }
         }
         
         public static APerkEntryPointEffect_FieldIndex ConvertFieldIndex(APerkEffect_FieldIndex index)
@@ -828,12 +869,6 @@ namespace Mutagen.Bethesda.Starfield
                 case APerkEffect_FieldIndex.Priority:
                     return (APerkEntryPointEffect_FieldIndex)((int)index);
                 case APerkEffect_FieldIndex.Conditions:
-                    return (APerkEntryPointEffect_FieldIndex)((int)index);
-                case APerkEffect_FieldIndex.PerkEntryID:
-                    return (APerkEntryPointEffect_FieldIndex)((int)index);
-                case APerkEffect_FieldIndex.ButtonLabel:
-                    return (APerkEntryPointEffect_FieldIndex)((int)index);
-                case APerkEffect_FieldIndex.Flags:
                     return (APerkEntryPointEffect_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -856,6 +891,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.PerkConditionTabCount != rhs.PerkConditionTabCount) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)APerkEntryPointEffect_FieldIndex.PerkEntryID) ?? true))
+            {
+                if (lhs.PerkEntryID != rhs.PerkEntryID) return false;
+            }
             return true;
         }
         
@@ -875,6 +914,10 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.EntryPoint);
             hash.Add(item.PerkConditionTabCount);
+            if (item.PerkEntryID is {} PerkEntryIDitem)
+            {
+                hash.Add(PerkEntryIDitem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -930,6 +973,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)APerkEntryPointEffect_FieldIndex.PerkConditionTabCount) ?? true))
             {
                 item.PerkConditionTabCount = rhs.PerkConditionTabCount;
+            }
+            if ((copyMask?.GetShouldTranslate((int)APerkEntryPointEffect_FieldIndex.PerkEntryID) ?? true))
+            {
+                item.PerkEntryID = rhs.PerkEntryID;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1069,6 +1116,21 @@ namespace Mutagen.Bethesda.Starfield
             writer.Write(item.PerkConditionTabCount);
         }
 
+        public static void WriteRecordTypes(
+            IAPerkEntryPointEffectGetter item,
+            MutagenWriter writer,
+            TypedWriteParams translationParams)
+        {
+            APerkEffectBinaryWriteTranslation.WriteRecordTypes(
+                item: item,
+                writer: writer,
+                translationParams: translationParams);
+            UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.PerkEntryID,
+                header: translationParams.ConvertToCustom(RecordTypes.EPFB));
+        }
+
         public virtual void Write(
             MutagenWriter writer,
             IAPerkEntryPointEffectGetter item,
@@ -1077,7 +1139,7 @@ namespace Mutagen.Bethesda.Starfield
             WriteEmbedded(
                 item: item,
                 writer: writer);
-            APerkEffectBinaryWriteTranslation.WriteRecordTypes(
+            WriteRecordTypes(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1124,6 +1186,38 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PerkConditionTabCount");
             item.PerkConditionTabCount = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        }
+
+        public static ParseResult FillBinaryRecordTypes(
+            IAPerkEntryPointEffect item,
+            MutagenFrame frame,
+            PreviousParse lastParsed,
+            Dictionary<RecordType, int>? recordParseCount,
+            RecordType nextRecordType,
+            int contentLength,
+            TypedParseParams translationParams = default)
+        {
+            nextRecordType = translationParams.ConvertToStandard(nextRecordType);
+            switch (nextRecordType.TypeInt)
+            {
+                case RecordTypeInts.EPFB:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PerkEntryID");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.PerkEntryID = frame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)APerkEntryPointEffect_FieldIndex.PerkEntryID;
+                }
+                default:
+                    return APerkEffectBinaryCreateTranslation.FillBinaryRecordTypes(
+                        item: item,
+                        frame: frame,
+                        lastParsed: lastParsed,
+                        recordParseCount: recordParseCount,
+                        nextRecordType: nextRecordType,
+                        contentLength: contentLength,
+                        translationParams: translationParams.WithNoConverter());
+            }
         }
 
     }
@@ -1173,6 +1267,10 @@ namespace Mutagen.Bethesda.Starfield
 
         public APerkEntryPointEffect.EntryType EntryPoint => (APerkEntryPointEffect.EntryType)_structData.Span.Slice(0x0, 0x1)[0];
         public Byte PerkConditionTabCount => _structData.Span[0x1];
+        #region PerkEntryID
+        private int? _PerkEntryIDLocation;
+        public UInt16? PerkEntryID => _PerkEntryIDLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _PerkEntryIDLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
+        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1190,6 +1288,34 @@ namespace Mutagen.Bethesda.Starfield
         }
 
 
+        public override ParseResult FillRecordType(
+            OverlayStream stream,
+            int finalPos,
+            int offset,
+            RecordType type,
+            PreviousParse lastParsed,
+            Dictionary<RecordType, int>? recordParseCount,
+            TypedParseParams translationParams = default)
+        {
+            type = translationParams.ConvertToStandard(type);
+            switch (type.TypeInt)
+            {
+                case RecordTypeInts.EPFB:
+                {
+                    _PerkEntryIDLocation = (stream.Position - offset);
+                    return (int)APerkEntryPointEffect_FieldIndex.PerkEntryID;
+                }
+                default:
+                    return base.FillRecordType(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset,
+                        type: type,
+                        lastParsed: lastParsed,
+                        recordParseCount: recordParseCount,
+                        translationParams: translationParams.WithNoConverter());
+            }
+        }
         #region To String
 
         public override void Print(

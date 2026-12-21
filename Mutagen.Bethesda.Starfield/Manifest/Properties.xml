@@ -55,13 +55,11 @@
     <Property name="Priority" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" data="PRKE" />
     <Property name="Conditions" type="ExtendedList&lt;PerkCondition&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="PRKC" />
     <Step name="FunctionParameters" subrecords="EPFT" />
-    <Property name="PerkEntryID" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="EPFB" />
-    <Property name="ButtonLabel" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="EPF2" />
-    <Property name="Flags" type="APerkEffect.Flag" field="Enum" nullable="true" binary="Normal" subrecords="EPF3" />
   </Object>
   <Object name="APerkEntryPointEffect" baseClass="APerkEffect" objType="Subrecord" abstract="true" recordTypes="PRKE">
     <Property name="EntryPoint" type="APerkEntryPointEffect.EntryType" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
     <Property name="PerkConditionTabCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" />
+    <Property name="PerkEntryID" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="EPFB" />
   </Object>
   <Object name="APlacedTrap" baseClass="StarfieldMajorRecord" objType="Record" abstract="true" recordTypes="VMAD,NAME,XEMI,XRGD,XRFG,XPCS,XIS2,XRNK,XLKR,XLKT,XOWN,XEZN,XLYR,XHTW,XLRT,XESP,XATP,XSCL,DATA">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
@@ -7373,6 +7371,8 @@
   </Object>
   <Object name="PerkEntryPointAddActivateChoice" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
     <Property name="Spell" type="IFormLinkNullable&lt;ISpellGetter&gt;" field="FormLink" nullable="true" binary="Normal" offset="2" length="4" />
+    <Property name="ButtonLabel" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="EPF2" />
+    <Property name="Flags" type="APerkEffect.Flag" field="Enum" nullable="true" binary="Normal" subrecords="EPF3" />
   </Object>
   <Object name="PerkEntryPointAddLeveledItem" baseClass="APerkEntryPointEffect" objType="Subrecord" recordTypes="PRKE">
     <Property name="Item" type="IFormLink&lt;ILeveledItemGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="2" length="4" />
