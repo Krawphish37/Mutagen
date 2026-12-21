@@ -95,6 +95,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Region
 ### IExplodeSpawn
 - Activator
+- Explosion
 - MiscItem
 - MoveableStatic
 - PackIn
@@ -328,6 +329,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IStaticTarget
 ### Explosion
 - IBaseObject
+- IExplodeSpawn
 ### Faction
 - IAliasVoiceType
 - ILocationOwner
