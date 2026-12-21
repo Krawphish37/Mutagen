@@ -447,6 +447,9 @@ public static class ValuePositionMixIn
 
             var start = n.Start - recordStart;
             var end = (n.End < 0 ? n.Start : n.End) - recordStart;
+            // An empty hand-written step notes nothing, wherever it stands (past the content of a compressed record
+            // whose stored data is longer than its inflated data, too)
+            if (n.Kind == ValuePositionRecorder.NodeKind.HandRead && end == start && !n.HasChildren) continue;
             if (start < 0 || end > bytes.Length || end < start)
             {
                 unplaced.Add(path);
