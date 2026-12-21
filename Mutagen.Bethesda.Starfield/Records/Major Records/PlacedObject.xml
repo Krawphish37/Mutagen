@@ -84,7 +84,7 @@
       <RefDirect name="ExternalEmittance" refName="ExternalEmittance" />
       <Float name="HeadTrackingWeight" recordType="XHTW" />
       <RefDirect name="Spline" refName="PlacedObjectSpline" />
-      <RefDirect name="XNSE" refName="Reflection" overflowRecordType="XXXX">
+      <RefDirect name="XNSE" refName="Reflection" overflowRecordType="XXXX" unknown="true">
         <RecordTypeOverrides>
           <Mapping From="REFL" To="XNSE" />
         </RecordTypeOverrides>
