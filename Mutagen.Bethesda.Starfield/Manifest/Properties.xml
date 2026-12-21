@@ -6764,7 +6764,7 @@
     <Step name="TypeParse" fills="Data" subrecords="DNAM" />
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
-    <Step name="DataParse" fills="Data.Sound,Data.Scene,Data.File,Data.Terminal" subrecords="SNAM,PNAM" />
+    <Step name="DataParse" fills="Data.Scene,Data.File,Data.Terminal" subrecords="SNAM,PNAM" />
     <Property name="Data" type="ANoteData" field="Loqui" nullable="false" binary="NoGeneration" filledBy="TypeParse" />
   </Object>
   <Object name="NoteProgram" baseClass="ANoteData" objType="Subrecord" enteredBy="Note.TypeParse">
