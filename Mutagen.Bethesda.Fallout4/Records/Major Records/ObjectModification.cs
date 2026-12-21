@@ -344,6 +344,8 @@ partial class AObjectModificationBinaryOverlay
         TypedParseParams translationParams)
     {
         var majorRec = stream.GetMajorRecord();
+        // The type is in DATA: a compressed record is looked into once inflated (the factories below inflate it again)
+        if (majorRec.IsCompressed) majorRec = majorRec.Decompress(out _);
         if (!majorRec.TryFindSubrecord(RecordTypes.DATA, out var data))
         {
             var unknown = (UnknownObjectModificationBinaryOverlay)UnknownObjectModificationBinaryOverlay.UnknownObjectModificationFactory(stream, package);
