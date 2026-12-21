@@ -72,10 +72,12 @@ partial class MagicEffectBinaryCreateTranslation
         // Jump back and read in association FormKey
         var curPos = frame.Position;
         frame.Position -= 80;
+        var associationAt = ValuePositionRecorder.Here(frame);
         FormKey associatedItemKey = FormKeyBinaryTranslation.Instance.Parse(frame);
         frame.Position = curPos;
 
         // Finish reading archetype
+        var typeAt = ValuePositionRecorder.Here(frame);
         MagicEffectArchetype.TypeEnum archetypeEnum = (MagicEffectArchetype.TypeEnum)frame.ReadInt32();
         AMagicEffectArchetype archetype;
         switch (archetypeEnum)
@@ -186,6 +188,11 @@ partial class MagicEffectBinaryCreateTranslation
                     Association = associatedItemKey.ToLink<IStarfieldMajorRecordGetter>()
                 };
                 break;
+        }
+        if (typeAt >= 0)
+        {
+            if (archetype is MagicEffectArchetype) ValuePositionRecorder.At("Archetype.Type", typeAt, 4);
+            ValuePositionRecorder.At("Archetype.Association", associationAt, 4);
         }
         return archetype;
     }
