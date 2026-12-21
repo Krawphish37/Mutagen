@@ -235,9 +235,9 @@
   </Object>
   <Object name="GetItemCountConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex name="FirstParameter">
+      <FormLink name="FirstParameter">
         <Interface>IPlaceableObject</Interface>
-      </FormLinkOrIndex>
+      </FormLink>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -269,7 +269,7 @@
   </Object>
   <Object name="GetQuestRunningConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Quest" name="FirstParameter" />
+      <FormLink refName="Quest" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -277,7 +277,7 @@
   </Object>
   <Object name="GetStageConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Quest" name="FirstParameter" />
+      <FormLink refName="Quest" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -285,7 +285,7 @@
   </Object>
   <Object name="GetStageDoneConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Quest" name="FirstParameter" />
+      <FormLink refName="Quest" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -293,7 +293,7 @@
   </Object>
   <Object name="GetFactionRankDifferenceConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <FormLinkOrIndex refName="PlacedNpc" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -349,7 +349,7 @@
   </Object>
   <Object name="GetInCellConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Cell" name="FirstParameter" />
+      <FormLink refName="Cell" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -357,7 +357,7 @@
   </Object>
   <Object name="GetIsClassConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Class" name="FirstParameter" />
+      <FormLink refName="Class" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -365,7 +365,7 @@
   </Object>
   <Object name="GetIsRaceConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Race" name="FirstParameter" />
+      <FormLink refName="Race" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -381,7 +381,7 @@
   </Object>
   <Object name="GetInFactionConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -389,9 +389,9 @@
   </Object>
   <Object name="GetIsIDConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex name="FirstParameter">
+      <FormLink name="FirstParameter">
         <Interface>IPlaceableObject</Interface>
-      </FormLinkOrIndex>
+      </FormLink>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -399,7 +399,7 @@
   </Object>
   <Object name="GetFactionRankConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -407,7 +407,7 @@
   </Object>
   <Object name="GetGlobalValueConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Global" name="FirstParameter" />
+      <FormLink refName="Global" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -457,7 +457,7 @@
   </Object>
   <Object name="GetDeadCountConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Npc" name="FirstParameter" />
+      <FormLink refName="Npc" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -547,7 +547,7 @@
   </Object>
   <Object name="GetDistanceFromCelestialBodyConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Planet" name="FirstParameter" />
+      <FormLink refName="Planet" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -579,7 +579,7 @@
   </Object>
   <Object name="IsPlayerInRegionConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Region" name="FirstParameter" />
+      <FormLink refName="Region" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -643,7 +643,7 @@
   </Object>
   <Object name="GetSceneActionPercentConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Scene" name="FirstParameter" />
+      <FormLink refName="Scene" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -703,9 +703,9 @@
   </Object>
   <Object name="GetComponentCountConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex name="FirstParameter">
+      <FormLink name="FirstParameter">
         <Interface>IPlaceableObject</Interface>
-      </FormLinkOrIndex>
+      </FormLink>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -761,7 +761,7 @@
   </Object>
   <Object name="GetIsCurrentWeatherConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Weather" name="FirstParameter" />
+      <FormLink refName="Weather" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -777,7 +777,7 @@
   </Object>
   <Object name="GetIsCrimeFactionConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -835,7 +835,7 @@
   </Object>
   <Object name="IsCurrentFurnitureObjConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Furniture" name="FirstParameter" />
+      <FormLink refName="Furniture" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -879,7 +879,7 @@
         <Interface>IPlacedSimple</Interface>
       </FormLinkOrIndex>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="Keyword" name="SecondParameter" />
+      <FormLink refName="Keyword" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -887,15 +887,15 @@
     <Fields>
       <Int32 name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="Keyword" name="SecondParameter" />
+      <FormLink refName="Keyword" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="GetEquippedConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex name="FirstParameter">
+      <FormLink name="FirstParameter">
         <Interface>IPlaceableObject</Interface>
-      </FormLinkOrIndex>
+      </FormLink>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -927,7 +927,7 @@
   </Object>
   <Object name="GetPCExpelledConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -935,7 +935,7 @@
   </Object>
   <Object name="GetPCFactionMurderConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -943,7 +943,7 @@
   </Object>
   <Object name="GetPCEnemyofFactionConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -951,7 +951,7 @@
   </Object>
   <Object name="GetPCFactionAttackConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -967,7 +967,7 @@
   </Object>
   <Object name="HasMagicEffectConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="MagicEffect" name="FirstParameter" />
+      <FormLink refName="MagicEffect" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -983,7 +983,7 @@
   </Object>
   <Object name="IsSpellTargetConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Spell" name="FirstParameter" />
+      <FormLink refName="Spell" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1023,7 +1023,7 @@
   </Object>
   <Object name="GetIsClassDefaultConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Class" name="FirstParameter" />
+      <FormLink refName="Class" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1039,7 +1039,7 @@
   </Object>
   <Object name="GetInCellParamConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Cell" name="FirstParameter" />
+      <FormLink refName="Cell" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <FormLinkOrIndex name="SecondParameter">
         <Interface>IPlacedSimple</Interface>
@@ -1089,9 +1089,9 @@
   </Object>
   <Object name="GetIsUsedItemConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex name="FirstParameter">
+      <FormLink name="FirstParameter">
         <Interface>IPlaceableObject</Interface>
-      </FormLinkOrIndex>
+      </FormLink>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1107,7 +1107,7 @@
   </Object>
   <Object name="IsScenePlayingConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Scene" name="FirstParameter" />
+      <FormLink refName="Scene" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1123,7 +1123,7 @@
   </Object>
   <Object name="GetLocationExploredConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Location" name="FirstParameter" />
+      <FormLink refName="Location" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1149,7 +1149,7 @@
     <Fields>
       <FormLinkOrIndex refName="PlacedNpc" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="StarfieldMajorRecord" name="SecondParameter" />
+      <FormLink refName="StarfieldMajorRecord" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -1171,7 +1171,7 @@
   </Object>
   <Object name="IsWarningAboutConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="FormList" name="FirstParameter" />
+      <FormLink refName="FormList" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1187,7 +1187,7 @@
   </Object>
   <Object name="HasSpellConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Spell" name="FirstParameter" />
+      <FormLink refName="Spell" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1227,7 +1227,7 @@
   </Object>
   <Object name="AnimAction_EffectHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1243,9 +1243,9 @@
   </Object>
   <Object name="IsOwnerConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex name="FirstParameter">
+      <FormLink name="FirstParameter">
         <Interface>IOwner</Interface>
-      </FormLinkOrIndex>
+      </FormLink>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1253,11 +1253,11 @@
   </Object>
   <Object name="IsCellOwnerConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Cell" name="FirstParameter" />
+      <FormLink refName="Cell" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex name="SecondParameter">
+      <FormLink name="SecondParameter">
         <Interface>IOwner</Interface>
-      </FormLinkOrIndex>
+      </FormLink>
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -1351,7 +1351,7 @@
   </Object>
   <Object name="GetInWorldspaceConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Worldspace" name="FirstParameter" />
+      <FormLink refName="Worldspace" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1487,7 +1487,7 @@
   </Object>
   <Object name="GetIsCurrentLocationConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Location" name="FirstParameter" />
+      <FormLink refName="Location" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1511,7 +1511,7 @@
   </Object>
   <Object name="HasLinkedRefConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1527,7 +1527,7 @@
   </Object>
   <Object name="GetStolenItemValueNoCrimeConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1559,7 +1559,7 @@
   </Object>
   <Object name="IsInListConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="FormList" name="FirstParameter" />
+      <FormLink refName="FormList" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1567,7 +1567,7 @@
   </Object>
   <Object name="GetStolenItemValueConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1575,7 +1575,7 @@
   </Object>
   <Object name="GetCrimeGoldViolentConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1583,7 +1583,7 @@
   </Object>
   <Object name="GetCrimeGoldNonviolentConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1639,7 +1639,7 @@
   </Object>
   <Object name="IsWeaponInListConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="FormList" name="FirstParameter" />
+      <FormLink refName="FormList" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1663,7 +1663,7 @@
   </Object>
   <Object name="GetStrongestEnemyHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1695,9 +1695,9 @@
   </Object>
   <Object name="GetFactionCombatReactionConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="Faction" name="SecondParameter" />
+      <FormLink refName="Faction" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -1737,9 +1737,9 @@
   </Object>
   <Object name="GetIsVoiceTypeConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex name="VoiceTypeOrList">
+      <FormLink name="VoiceTypeOrList">
         <Interface>IVoiceTypeOrList</Interface>
-      </FormLinkOrIndex>
+      </FormLink>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1829,7 +1829,7 @@
   </Object>
   <Object name="GetInCurrentLocationFormListConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="FormList" name="FirstParameter" />
+      <FormLink refName="FormList" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1837,7 +1837,7 @@
   </Object>
   <Object name="GetInZoneConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Location" name="FirstParameter" />
+      <FormLink refName="Location" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1861,7 +1861,7 @@
   </Object>
   <Object name="HasPerkConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Perk" name="FirstParameter" />
+      <FormLink refName="Perk" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1877,7 +1877,7 @@
   </Object>
   <Object name="IsLastIdlePlayedConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="IdleAnimation" name="FirstParameter" />
+      <FormLink refName="IdleAnimation" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1909,7 +1909,7 @@
   </Object>
   <Object name="GetCrimeGoldConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -1927,7 +1927,7 @@
   </Object>
   <Object name="GetKeywordItemCountConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2023,9 +2023,9 @@
   </Object>
   <Object name="PlayerKnowsConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex name="FirstParameter">
+      <FormLink name="FirstParameter">
         <Interface>IPlaceableObject</Interface>
-      </FormLinkOrIndex>
+      </FormLink>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2049,7 +2049,7 @@
   </Object>
   <Object name="CanPayCrimeGoldConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2073,7 +2073,7 @@
   </Object>
   <Object name="EPAlchemyEffectHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2089,7 +2089,7 @@
   </Object>
   <Object name="GetPerkRankConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Perk" name="FirstParameter" />
+      <FormLink refName="Perk" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2243,7 +2243,7 @@
   </Object>
   <Object name="GetInfamyConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2251,7 +2251,7 @@
   </Object>
   <Object name="GetInfamyViolentConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2259,7 +2259,7 @@
   </Object>
   <Object name="GetInfamyNonViolentConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2275,7 +2275,7 @@
   </Object>
   <Object name="GetQuestCompletedConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Quest" name="FirstParameter" />
+      <FormLink refName="Quest" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2299,7 +2299,7 @@
   </Object>
   <Object name="IsSceneActionCompleteConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Scene" name="FirstParameter" />
+      <FormLink refName="Scene" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2323,7 +2323,7 @@
   </Object>
   <Object name="HasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2331,7 +2331,7 @@
   </Object>
   <Object name="HasRefTypeConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="LocationReferenceType" name="FirstParameter" />
+      <FormLink refName="LocationReferenceType" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2339,7 +2339,7 @@
   </Object>
   <Object name="LocationHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2347,7 +2347,7 @@
   </Object>
   <Object name="LocationHasRefTypeConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="LocationReferenceType" name="FirstParameter" />
+      <FormLink refName="LocationReferenceType" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2355,7 +2355,7 @@
   </Object>
   <Object name="GetIsEditorLocationConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Location" name="FirstParameter" />
+      <FormLink refName="Location" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2481,17 +2481,17 @@
   </Object>
   <Object name="GetRefTypeDeadCountConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Location" name="FirstParameter" />
+      <FormLink refName="Location" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="LocationReferenceType" name="SecondParameter" />
+      <FormLink refName="LocationReferenceType" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="GetRefTypeAliveCountConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Location" name="FirstParameter" />
+      <FormLink refName="Location" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="LocationReferenceType" name="SecondParameter" />
+      <FormLink refName="LocationReferenceType" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -2505,7 +2505,7 @@
   </Object>
   <Object name="IsCurrentSpellConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Spell" name="FirstParameter" />
+      <FormLink refName="Spell" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2515,7 +2515,7 @@
     <Fields>
       <Int32 name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="Keyword" name="SecondParameter" />
+      <FormLink refName="Keyword" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -2539,7 +2539,7 @@
     <Fields>
       <Int32 name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="LocationReferenceType" name="SecondParameter" />
+      <FormLink refName="LocationReferenceType" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -2547,7 +2547,7 @@
     <Fields>
       <Int32 name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="LocationReferenceType" name="SecondParameter" />
+      <FormLink refName="LocationReferenceType" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -2565,7 +2565,7 @@
         <Interface>IPlacedSimple</Interface>
       </FormLinkOrIndex>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="Keyword" name="SecondParameter" />
+      <FormLink refName="Keyword" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -2573,7 +2573,7 @@
     <Fields>
       <Int32 name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="Keyword" name="SecondParameter" />
+      <FormLink refName="Keyword" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -2581,15 +2581,15 @@
     <Fields>
       <Int32 name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="Location" name="SecondParameter" />
+      <FormLink refName="Location" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="GetKeywordDataForLocationConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Location" name="FirstParameter" />
+      <FormLink refName="Location" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="Keyword" name="SecondParameter" />
+      <FormLink refName="Keyword" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -2597,7 +2597,7 @@
     <Fields>
       <Int32 name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="Keyword" name="SecondParameter" />
+      <FormLink refName="Keyword" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -2605,7 +2605,7 @@
     <Fields>
       <Int32 name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="Keyword" name="SecondParameter" />
+      <FormLink refName="Keyword" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -2659,7 +2659,7 @@
   </Object>
   <Object name="HasAssociationTypeAnyConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="StarfieldMajorRecord" name="FirstParameter" />
+      <FormLink refName="StarfieldMajorRecord" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2725,7 +2725,7 @@
   </Object>
   <Object name="IsLocationLoadedConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Location" name="FirstParameter" />
+      <FormLink refName="Location" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2749,7 +2749,7 @@
   </Object>
   <Object name="GetVMQuestVariableConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Quest" name="FirstParameter" />
+      <FormLink refName="Quest" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondUnusedIntParameter" />
       <String nullable="true" binary="NoGeneration" name="SecondParameter" />
@@ -2891,13 +2891,13 @@
         <Interface>IPlacedSimple</Interface>
       </FormLinkOrIndex>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="Keyword" name="SecondParameter" />
+      <FormLink refName="Keyword" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="GetKeywordDataForCurrentLocationConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2971,7 +2971,7 @@
   </Object>
   <Object name="HasValidRumorTopicConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Quest" name="FirstParameter" />
+      <FormLink refName="Quest" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3035,7 +3035,7 @@
   </Object>
   <Object name="SSLPI_ReplacePayloadHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3043,7 +3043,7 @@
   </Object>
   <Object name="WornHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3067,9 +3067,9 @@
   </Object>
   <Object name="GetWorkshopObjectCountConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex name="FirstParameter">
+      <FormLink name="FirstParameter">
         <Interface>IPlaceableObject</Interface>
-      </FormLinkOrIndex>
+      </FormLink>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3077,7 +3077,7 @@
   </Object>
   <Object name="EPMagic_SpellHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3101,7 +3101,7 @@
   </Object>
   <Object name="IsAttackTypeConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3117,7 +3117,7 @@
   </Object>
   <Object name="HasMagicEffectOrSpellKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3181,7 +3181,7 @@
   </Object>
   <Object name="GetCombatTargetHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3213,7 +3213,7 @@
   </Object>
   <Object name="SpellHasCastingPerkConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Perk" name="FirstParameter" />
+      <FormLink refName="Perk" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3279,7 +3279,7 @@
   </Object>
   <Object name="WornApparelHasKeywordCountConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3335,7 +3335,7 @@
   </Object>
   <Object name="SpeechScenarioHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3359,7 +3359,7 @@
   </Object>
   <Object name="EPIsDamageTypeConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="DamageType" name="FirstParameter" />
+      <FormLink refName="DamageType" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3367,7 +3367,7 @@
   </Object>
   <Object name="IsCurrentSpeechChallengeObjectConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="SpeechChallenge" name="FirstParameter" />
+      <FormLink refName="SpeechChallenge" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3391,7 +3391,7 @@
   </Object>
   <Object name="ObjectTemplateItem_HasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3399,7 +3399,7 @@
   </Object>
   <Object name="ObjectTemplateItem_HasUniqueKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3455,7 +3455,7 @@
   </Object>
   <Object name="ModdedItemHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3575,7 +3575,7 @@
   </Object>
   <Object name="CurrentFurnitureHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -3707,7 +3707,7 @@
   </Object>
   <Object name="IsSeatOccupiedConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4003,7 +4003,7 @@
   </Object>
   <Object name="GetLastDialogueCameraHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4011,7 +4011,7 @@
   </Object>
   <Object name="GetActionDataFormConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="StarfieldMajorRecord" name="FirstParameter" />
+      <FormLink refName="StarfieldMajorRecord" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4089,7 +4089,7 @@
   </Object>
   <Object name="GetInAcousticSpaceConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="AcousticSpace" name="FirstParameter" />
+      <FormLink refName="AcousticSpace" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4145,7 +4145,7 @@
   </Object>
   <Object name="IsTrueForConditionFormConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="ConditionRecord" name="FirstParameter" />
+      <FormLink refName="ConditionRecord" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4161,7 +4161,7 @@
   </Object>
   <Object name="GetCurrentWeatherHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4173,13 +4173,13 @@
         <Interface>IPlacedSimple</Interface>
       </FormLinkOrIndex>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <FormLinkOrIndex refName="SnapTemplateNode" name="SecondParameter" />
+      <FormLink refName="SnapTemplateNode" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="HasKeywordOnNodeConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4187,7 +4187,7 @@
   </Object>
   <Object name="HasKeywordOnStackedConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4259,7 +4259,7 @@
   </Object>
   <Object name="GetIsCurrentLocationExactConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Location" name="FirstParameter" />
+      <FormLink refName="Location" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4267,7 +4267,7 @@
   </Object>
   <Object name="GetIsEditorLocationExactConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Location" name="FirstParameter" />
+      <FormLink refName="Location" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4283,7 +4283,7 @@
   </Object>
   <Object name="IsInsidePrimitiveConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4315,7 +4315,7 @@
   </Object>
   <Object name="BodyHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4323,7 +4323,7 @@
   </Object>
   <Object name="BiomeHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4331,7 +4331,7 @@
   </Object>
   <Object name="SystemHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4339,7 +4339,7 @@
   </Object>
   <Object name="GetDistanceFromLocationWithKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4363,7 +4363,7 @@
   </Object>
   <Object name="SpeechChallengePreviousSceneHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4379,7 +4379,7 @@
   </Object>
   <Object name="BodyIsTypeConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4387,7 +4387,7 @@
   </Object>
   <Object name="BodyIsAtmosphereTypeConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4395,7 +4395,7 @@
   </Object>
   <Object name="BodyIsTemperatureTypeConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4443,7 +4443,7 @@
   </Object>
   <Object name="IsResearchCompleteConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="ResearchProject" name="FirstParameter" />
+      <FormLink refName="ResearchProject" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4451,7 +4451,7 @@
   </Object>
   <Object name="BodyIsPlanetTraitKnownConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4491,7 +4491,7 @@
   </Object>
   <Object name="IsScannableKeywordRevealedConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4547,7 +4547,7 @@
   </Object>
   <Object name="BiomeHasWeatherConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Weather" name="FirstParameter" />
+      <FormLink refName="Weather" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4563,7 +4563,7 @@
   </Object>
   <Object name="SystemBodyHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4619,7 +4619,7 @@
   </Object>
   <Object name="GetGroupMembersInRadiusCountConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Global" name="FirstParameter" />
+      <FormLink refName="Global" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4653,7 +4653,7 @@
   </Object>
   <Object name="IsInsidePrimitiveTopAndBottomConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4661,7 +4661,7 @@
   </Object>
   <Object name="GetPlayerBountyCrimeFactionConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Faction" name="FirstParameter" />
+      <FormLink refName="Faction" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4677,7 +4677,7 @@
   </Object>
   <Object name="LocationOrParentHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4701,7 +4701,7 @@
   </Object>
   <Object name="BiomeSupportsCreatureConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Npc" name="FirstParameter" />
+      <FormLink refName="Npc" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4709,7 +4709,7 @@
   </Object>
   <Object name="EPMagic_SpellHasMagicEffectConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="MagicEffect" name="FirstParameter" />
+      <FormLink refName="MagicEffect" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4793,7 +4793,7 @@
   </Object>
   <Object name="IsEditorLocationInsidePrimitiveConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4835,7 +4835,7 @@
   </Object>
   <Object name="EPMagic_EffectHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4843,7 +4843,7 @@
   </Object>
   <Object name="EPMagic_SpellIsConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Spell" name="FirstParameter" />
+      <FormLink refName="Spell" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4859,7 +4859,7 @@
   </Object>
   <Object name="ResourceVeinHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4875,7 +4875,7 @@
   </Object>
   <Object name="GetCurrentAndLastWeatherHaveKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4939,7 +4939,7 @@
   </Object>
   <Object name="BodyHasResourceConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Resource" name="FirstParameter" />
+      <FormLink refName="Resource" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4963,7 +4963,7 @@
   </Object>
   <Object name="GetQuestStartingConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Quest" name="FirstParameter" />
+      <FormLink refName="Quest" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4971,7 +4971,7 @@
   </Object>
   <Object name="BodyHasResourceWithKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -4987,7 +4987,7 @@
   </Object>
   <Object name="ShipReactorHasClassKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <FormLinkOrIndex refName="Keyword" name="FirstParameter" />
+      <FormLink refName="Keyword" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />

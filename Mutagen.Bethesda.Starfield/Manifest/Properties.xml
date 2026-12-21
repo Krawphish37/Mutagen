@@ -380,7 +380,7 @@
     <Property name="MajorFlags" type="Ammunition.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="AnimAction_EffectHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -684,13 +684,13 @@
     <Property name="Small" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
   <Object name="BiomeHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="BiomeHasWeatherConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IWeatherGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IWeatherGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -750,7 +750,7 @@
     <Property name="Footprints" type="BiomeFootprints" field="Loqui" nullable="false" binary="Normal" subrecords="DNAM" />
   </Object>
   <Object name="BiomeSupportsCreatureConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;INpcGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;INpcGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -830,43 +830,43 @@
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
   </Object>
   <Object name="BodyHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="BodyHasResourceConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IResourceGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IResourceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="BodyHasResourceWithKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="BodyIsAtmosphereTypeConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="BodyIsPlanetTraitKnownConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="BodyIsTemperatureTypeConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="BodyIsTypeConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -1043,7 +1043,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="CanPayCrimeGoldConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -1556,7 +1556,7 @@
     <Property name="FLTV" type="Single" field="Float" nullable="true" binary="Normal" subrecords="FLTV" />
   </Object>
   <Object name="CurrentFurnitureHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -1778,7 +1778,7 @@
     <Property name="Door" type="IFormLink&lt;IPlacedObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="6" length="4" />
   </Object>
   <Object name="EPAlchemyEffectHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -1814,7 +1814,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="EPIsDamageTypeConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IDamageTypeGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IDamageTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -1832,7 +1832,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="EPMagic_EffectHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -1844,13 +1844,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="EPMagic_SpellHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="EPMagic_SpellHasMagicEffectConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IMagicEffectGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IMagicEffectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -1862,7 +1862,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="EPMagic_SpellIsConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ISpellGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2334,7 +2334,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetActionDataFormConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IStarfieldMajorRecordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2580,7 +2580,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetCombatTargetHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2604,7 +2604,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetComponentCountConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlaceableObjectGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IPlaceableObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2622,19 +2622,19 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetCrimeGoldConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetCrimeGoldNonviolentConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetCrimeGoldViolentConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2646,7 +2646,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetCurrentAndLastWeatherHaveKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2676,7 +2676,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetCurrentWeatherHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2706,7 +2706,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetDeadCountConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;INpcGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;INpcGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2772,13 +2772,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetDistanceFromCelestialBodyConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlanetGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IPlanetGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetDistanceFromLocationWithKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2814,7 +2814,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetEquippedConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlaceableObjectGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IPlaceableObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2833,19 +2833,19 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetFactionCombatReactionConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetFactionRankConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetFactionRankDifferenceConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IPlacedNpcGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2875,7 +2875,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetGlobalValueConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IGlobalGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2905,7 +2905,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetGroupMembersInRadiusCountConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IGlobalGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2959,19 +2959,19 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetInAcousticSpaceConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IAcousticSpaceGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IAcousticSpaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetInCellConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ICellGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ICellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetInCellParamConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ICellGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ICellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IPlacedSimpleGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -2983,13 +2983,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetInCurrentLocationFormListConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFormListGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFormListGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetInFactionConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3013,31 +3013,31 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetInWorldspaceConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IWorldspaceGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IWorldspaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetInZoneConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ILocationGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetInfamyConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetInfamyNonViolentConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetInfamyViolentConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3079,13 +3079,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsClassConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IClassGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IClassGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsClassDefaultConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IClassGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IClassGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3109,7 +3109,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsCrimeFactionConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3127,13 +3127,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsCurrentLocationConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ILocationGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsCurrentLocationExactConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ILocationGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3145,7 +3145,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsCurrentWeatherConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IWeatherGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IWeatherGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3157,13 +3157,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsEditorLocationConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ILocationGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsEditorLocationExactConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ILocationGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3193,7 +3193,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsIDConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlaceableObjectGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IPlaceableObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3229,7 +3229,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsRaceConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IRaceGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IRaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3247,7 +3247,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsUsedItemConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlaceableObjectGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IPlaceableObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3265,13 +3265,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsVoiceTypeConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="VoiceTypeOrList" type="IFormLinkOrIndex&lt;IVoiceTypeOrListGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="VoiceTypeOrList" type="IFormLink&lt;IVoiceTypeOrListGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetItemCountConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlaceableObjectGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IPlaceableObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3285,23 +3285,23 @@
   <Object name="GetKeywordDataForAliasConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetKeywordDataForCurrentLocationConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetKeywordDataForLocationConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ILocationGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetKeywordItemCountConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3331,7 +3331,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetLastDialogueCameraHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3381,17 +3381,17 @@
   <Object name="GetLocationAliasRefTypeAliveCountConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;ILocationReferenceTypeGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;ILocationReferenceTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetLocationAliasRefTypeDeadCountConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;ILocationReferenceTypeGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;ILocationReferenceTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetLocationExploredConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ILocationGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3487,25 +3487,25 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetPCEnemyofFactionConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetPCExpelledConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetPCFactionAttackConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetPCFactionMurderConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3571,7 +3571,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetPerkRankConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPerkGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IPerkGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3613,7 +3613,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetPlayerBountyCrimeFactionConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3667,19 +3667,19 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetQuestCompletedConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IQuestGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IQuestGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetQuestRunningConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IQuestGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IQuestGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetQuestStartingConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IQuestGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IQuestGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3703,15 +3703,15 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetRefTypeAliveCountConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ILocationGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;ILocationReferenceTypeGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;ILocationReferenceTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetRefTypeDeadCountConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ILocationGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;ILocationReferenceTypeGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;ILocationReferenceTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetRelationshipRankConditionData" baseClass="ConditionData" objType="Subrecord">
@@ -3745,7 +3745,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetSceneActionPercentConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ISceneGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ISceneGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3823,13 +3823,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetStageConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IQuestGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IQuestGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetStageDoneConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IQuestGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IQuestGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -3853,19 +3853,19 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetStolenItemValueConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetStolenItemValueNoCrimeConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFactionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFactionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetStrongestEnemyHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4051,7 +4051,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetVMQuestVariableConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IQuestGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IQuestGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondUnusedIntParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4153,7 +4153,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetWorkshopObjectCountConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlaceableObjectGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IPlaceableObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4227,7 +4227,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasAssociationTypeAnyConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IStarfieldMajorRecordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4235,7 +4235,7 @@
   <Object name="HasAssociationTypeConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlacedNpcGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IStarfieldMajorRecordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasBeenReadConditionData" baseClass="ConditionData" objType="Subrecord">
@@ -4287,25 +4287,25 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasKeywordOnNodeConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasKeywordOnStackedConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasLinkedRefConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4317,13 +4317,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasMagicEffectConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IMagicEffectGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IMagicEffectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasMagicEffectOrSpellKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4341,7 +4341,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasPerkConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPerkGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IPerkGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4353,7 +4353,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasRefTypeConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ILocationReferenceTypeGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ILocationReferenceTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4361,13 +4361,13 @@
   <Object name="HasSameEditorLocationAsRefAliasConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasSameEditorLocationAsRefConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlacedSimpleGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasScopeWeaponEquippedConditionData" baseClass="ConditionData" objType="Subrecord">
@@ -4389,7 +4389,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasSpellConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ISpellGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4407,7 +4407,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HasValidRumorTopicConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IQuestGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IQuestGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4620,7 +4620,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsAttackTypeConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4692,9 +4692,9 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsCellOwnerConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ICellGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ICellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IOwnerGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;IOwnerGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsChildConditionData" baseClass="ConditionData" objType="Subrecord">
@@ -4734,7 +4734,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsCurrentFurnitureObjConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFurnitureGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFurnitureGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4746,13 +4746,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsCurrentSpeechChallengeObjectConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ISpeechChallengeGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ISpeechChallengeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsCurrentSpellConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ISpellGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4782,7 +4782,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsEditorLocationInsidePrimitiveConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4926,7 +4926,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsInListConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFormListGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFormListGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -4940,13 +4940,13 @@
   <Object name="IsInSameCurrentLocationAsAliasConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsInSameCurrentLocationAsRefConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlacedSimpleGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsInSameGroupConditionData" baseClass="ConditionData" objType="Subrecord">
@@ -4998,13 +4998,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsInsidePrimitiveConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsInsidePrimitiveTopAndBottomConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -5040,7 +5040,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsLastIdlePlayedConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IIdleAnimationGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IIdleAnimationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -5054,7 +5054,7 @@
   <Object name="IsLinkedToConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlacedSimpleGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsLocalDayConditionData" baseClass="ConditionData" objType="Subrecord">
@@ -5070,7 +5070,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsLocationLoadedConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ILocationGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -5142,7 +5142,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsOwnerConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IOwnerGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IOwnerGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -5202,7 +5202,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsPlayerInRegionConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IRegionGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IRegionGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -5316,7 +5316,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsResearchCompleteConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IResearchProjectGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IResearchProjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -5346,7 +5346,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsScannableKeywordRevealedConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -5358,7 +5358,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsSceneActionCompleteConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ISceneGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ISceneGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -5370,13 +5370,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsScenePlayingConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ISceneGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ISceneGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsSeatOccupiedConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -5402,7 +5402,7 @@
   <Object name="IsSnappedToConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlacedSimpleGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;ISnapTemplateNodeGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;ISnapTemplateNodeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsSneakingConditionData" baseClass="ConditionData" objType="Subrecord">
@@ -5442,7 +5442,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsSpellTargetConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ISpellGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -5562,7 +5562,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsTrueForConditionFormConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IConditionRecordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IConditionRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -5616,7 +5616,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsWarningAboutConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFormListGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFormListGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -5640,7 +5640,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="IsWeaponInListConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IFormListGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IFormListGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -6142,13 +6142,13 @@
   <Object name="LocationAliasHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="LocationAliasIsLocationConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;ILocationGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="LocationAliasReference" objType="Subrecord" recordTypes="ALFA,KNAM,ALRT">
@@ -6197,7 +6197,7 @@
     <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="LocationHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -6209,7 +6209,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="LocationHasRefTypeConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;ILocationReferenceTypeGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;ILocationReferenceTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -6224,7 +6224,7 @@
     <Property name="Type" type="TargetObjectType" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
   </Object>
   <Object name="LocationOrParentHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -6466,7 +6466,7 @@
     <Property name="NextFormID" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="ModdedItemHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -7060,13 +7060,13 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="ObjectTemplateItem_HasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="ObjectTemplateItem_HasUniqueKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -7874,7 +7874,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="PlayerKnowsConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPlaceableObjectGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IPlaceableObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -8347,7 +8347,7 @@
     <Property name="Floats" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" subrecords="DNAM" />
   </Object>
   <Object name="ResourceVeinHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -8358,7 +8358,7 @@
     <Property name="ReverbClass" type="ReverbParameters.Class" field="Enum" nullable="false" binary="Normal" subrecords="ANAM" />
   </Object>
   <Object name="SSLPI_ReplacePayloadHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -8614,7 +8614,7 @@
   </Object>
   <Object name="ShipManagementComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB" />
   <Object name="ShipReactorHasClassKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -8764,13 +8764,13 @@
     <Property name="DIFF" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DIFF" />
   </Object>
   <Object name="SpeechChallengePreviousSceneHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="SpeechScenarioHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -8799,7 +8799,7 @@
     <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFID,EFIT,CTDA,MNAM,ANAM,ZNAM,MAGF,EFIF,MUID" />
   </Object>
   <Object name="SpellHasCastingPerkConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IPerkGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IPerkGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -8807,7 +8807,7 @@
   <Object name="SpellHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="SecondParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SecondParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="Star" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="STDT">
@@ -9033,13 +9033,13 @@
     <Property name="Unknown" type="SByte" field="Int8" nullable="false" binary="Normal" offset="4" length="1" />
   </Object>
   <Object name="SystemBodyHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="SystemHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -9979,7 +9979,7 @@
     <Property name="WorldMapCellOffset" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="4" length="12" />
   </Object>
   <Object name="WornApparelHasKeywordCountConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
@@ -9991,7 +9991,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="WornHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLinkOrIndex&lt;IKeywordGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
