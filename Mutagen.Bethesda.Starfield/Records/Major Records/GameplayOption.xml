@@ -4,7 +4,7 @@
     <Fields>
       <String name="Name" recordType="NNAM" translated="Normal" />
       <String name="Description" recordType="DNAM" translated="Normal" />
-      <RefDirect name="Data" refName="AGameplayOptionData" recordType="TNAM" binary="Custom" />
+      <RefDirect name="Data" refName="AGameplayOptionData" recordType="TNAM" binary="Custom" selectedBy="subrecord:TNAM:UInt8" fills="Data" />
       <RefList name="Rewards" refName="GameplayOptionReward" />
       <List name="Keywords" counterRecType="KSIZ" recordType="KWDA">
         <FormLink refName="Keyword" />
@@ -12,13 +12,13 @@
     </Fields>
   </Object>
   <Object name="AGameplayOptionData" objType="Subrecord" />
-  <Object name="BoolGameplayOptionData" objType="Subrecord" baseClass="AGameplayOptionData" >
+  <Object name="BoolGameplayOptionData" objType="Subrecord" baseClass="AGameplayOptionData" selectorValue="0" >
     <Fields>
       <Bool name="Value1" byteLength="1" recordType="VNAM" />
       <Bool name="Value2" byteLength="1" recordType="WNAM" />
     </Fields>
   </Object>
-  <Object name="FloatGameplayOptionData" objType="Subrecord" baseClass="AGameplayOptionData" >
+  <Object name="FloatGameplayOptionData" objType="Subrecord" baseClass="AGameplayOptionData" selectorValue="1" >
     <Fields>
       <Float name="Value1" recordType="VNAM" />
       <Float name="Value2" recordType="WNAM" />

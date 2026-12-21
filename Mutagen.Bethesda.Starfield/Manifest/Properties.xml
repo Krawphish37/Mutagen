@@ -2300,7 +2300,7 @@
   <Object name="GameplayOption" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="GPOF">
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DNAM" />
-    <Property name="Data" type="AGameplayOptionData" field="Loqui" nullable="true" binary="Custom" subrecords="TNAM" reader="Data" />
+    <Property name="Data" type="AGameplayOptionData" field="Loqui" nullable="true" binary="Custom" subrecords="TNAM" reader="Data" fills="Data" />
     <Property name="Rewards" type="ExtendedList&lt;GameplayOptionReward&gt;" field="List" nullable="false" binary="Normal" subrecords="VOVS,VORV,RESN,VORN" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
   </Object>
