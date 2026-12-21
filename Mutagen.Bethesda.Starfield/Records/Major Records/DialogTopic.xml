@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="DialogTopic" recordType="DIAL" objType="Record" majorFlag="true" partialForm="true" baseClass="StarfieldMajorRecord" customBinaryEnd="Normal" >
+  <Object name="DialogTopic" recordType="DIAL" objType="Record" majorFlag="true" partialForm="true" baseClass="StarfieldMajorRecord" customBinaryEnd="Normal" customBinaryEndFills="Responses,Timestamp,Unknown" >
     <Fields>
       <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
@@ -20,10 +20,10 @@
       <List name="TopicInfoList" recordType="TIFL" >
         <FormLink refName="DialogResponses" />
       </List>
-      <CustomLogic name="InfoListCount" recordType="TIFC" />
-      <Int32 name="Timestamp" binary="NoGeneration" />
-      <Int32 name="Unknown" binary="NoGeneration" />
-      <RefList name="Responses" binary="NoGeneration" refName="DialogResponses" />
+      <CustomLogic name="InfoListCount" recordType="TIFC" writtenFrom="count:TopicInfoList" fills="" />
+      <Int32 name="Timestamp" binary="NoGeneration" layoutGroup="TopicChildren" layoutOffset="16" />
+      <Int32 name="Unknown" binary="NoGeneration" layoutGroup="TopicChildren" layoutOffset="20" />
+      <RefList name="Responses" binary="NoGeneration" refName="DialogResponses" layoutGroup="TopicChildren" />
     </Fields>
     <AdditionalContainedRecordType>ACAC</AdditionalContainedRecordType>
     <AdditionalContainedRecordType>ACYI</AdditionalContainedRecordType>

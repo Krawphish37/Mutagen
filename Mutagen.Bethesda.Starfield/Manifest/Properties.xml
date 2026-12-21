@@ -1712,7 +1712,7 @@
     <Property name="OnBegin" type="Int16" field="Int16" nullable="false" binary="Normal" offset="0" length="2" />
     <Property name="OnEnd" type="Int16" field="Int16" nullable="false" binary="Normal" offset="2" length="2" />
   </Object>
-  <Object name="DialogTopic" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="DIAL" customBinaryEnd="Normal">
+  <Object name="DialogTopic" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="DIAL" customBinaryEnd="Normal" customBinaryEndFills="Responses,Timestamp,Unknown">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Priority" type="Single" field="Float" nullable="false" binary="Normal" subrecords="PNAM" />
@@ -1725,7 +1725,7 @@
     <Property name="Subtype" type="DialogTopic.SubtypeEnum" field="Enum" nullable="false" binary="Normal" data="DATA" offset="2" length="2" />
     <Property name="SubtypeName" type="DialogTopic.SubtypeNameEnum" field="Enum" nullable="false" binary="Normal" subrecords="SNAM" />
     <Property name="TopicInfoList" type="ExtendedList&lt;IFormLinkGetter&lt;IDialogResponsesGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="TIFL" />
-    <Step name="InfoListCount" subrecords="TIFC" />
+    <Step name="InfoListCount" fills="" writtenFrom="count:TopicInfoList" subrecords="TIFC" />
     <Property name="Timestamp" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="Responses" type="ExtendedList&lt;DialogResponses&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="INFO" />
