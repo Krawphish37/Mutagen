@@ -35,7 +35,8 @@
           <UInt32 name="PbrLuminousPowerLm" />
           <Enum name="Type" enumName="Light.LightType" byteLength="1" />
           <Enum name="FlickerEffect" enumName="Light.FlickerEffectOption" byteLength="1" />
-          <Bool name="UseAdaptiveLighting" byteLength="2" importantByteLength="1" />
+          <Bool name="UseAdaptiveLighting" byteLength="1" />
+          <UInt8 name="Unknown" />
           <Float name="AdaptiveLightEc" />
           <Float name="AdaptiveLightEv100Min" />
           <Float name="AdaptiveLightEv100Max" />
@@ -55,6 +56,7 @@
     <LinkInterface>IEmittance</LinkInterface>
     <LinkInterface>IBaseObject</LinkInterface>
     <LinkInterface>IResearchResourceTarget</LinkInterface>
+    <LinkInterface>IPlaceableObject</LinkInterface>
   </Object>
   <Object name="LightBarndoors" objType="Subrecord" recordType="FLBD" >
     <Fields>
@@ -100,7 +102,8 @@
       <Float name="WaveScrollAmountU" />
       <Float name="WaveScrollAmountV" />
       <Float name="RandomTimeOffsetRange" />
-      <Bool name="IsAnimated" byteLength="4" importantByteLength="1" />
+      <Bool name="IsAnimated" byteLength="1" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="AreaLight" objType="Subrecord"  >
@@ -110,7 +113,8 @@
       <Float name="Radius" />
       <Enum name="Type" enumName="AreaLight.TypeOption" byteLength="1" />
       <Bool name="IsDiffuse" byteLength="1" />
-      <UInt16 name="Unused" />
+      <!-- Holds half-precision floats: 0x3E00 = 1.5 on 3,101 REFR XALD in Starfield.esm, also 0x3F00, 0x3D00 and sign-flipped values -->
+      <Half name="Unused" />
     </Fields>
   </Object>
 </Loqui>

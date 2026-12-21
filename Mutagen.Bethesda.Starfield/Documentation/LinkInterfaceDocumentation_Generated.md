@@ -161,6 +161,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Furniture
 - Key
 - LeveledItem
+- Light
 - MoveableStatic
 - PackIn
 - Static
@@ -374,6 +375,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### Light
 - IBaseObject
 - IEmittance
+- IPlaceableObject
 - IResearchResourceTarget
 ### LocationReferenceType
 - ILocationRecord

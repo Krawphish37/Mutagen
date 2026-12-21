@@ -441,7 +441,7 @@
     <Property name="Radius" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Type" type="AreaLight.TypeOption" field="Enum" nullable="false" binary="Normal" offset="12" length="1" />
     <Property name="IsDiffuse" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="13" length="1" />
-    <Property name="Unused" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="14" length="2" />
+    <Property name="Unused" type="Half" field="Half" nullable="false" binary="Normal" offset="14" length="2" />
   </Object>
   <Object name="Armor" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="ARMO">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
@@ -5964,7 +5964,8 @@
     <Property name="PbrLuminousPowerLm" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DAT2" offset="52" length="4" />
     <Property name="Type" type="Light.LightType" field="Enum" nullable="false" binary="Normal" data="DAT2" offset="56" length="1" />
     <Property name="FlickerEffect" type="Light.FlickerEffectOption" field="Enum" nullable="false" binary="Normal" data="DAT2" offset="57" length="1" />
-    <Property name="UseAdaptiveLighting" type="Boolean" field="Bool" nullable="false" binary="Normal" data="DAT2" offset="58" length="2" />
+    <Property name="UseAdaptiveLighting" type="Boolean" field="Bool" nullable="false" binary="Normal" data="DAT2" offset="58" length="1" />
+    <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DAT2" offset="59" length="1" />
     <Property name="AdaptiveLightEc" type="Single" field="Float" nullable="false" binary="Normal" data="DAT2" offset="60" length="4" />
     <Property name="AdaptiveLightEv100Min" type="Single" field="Float" nullable="false" binary="Normal" data="DAT2" offset="64" length="4" />
     <Property name="AdaptiveLightEv100Max" type="Single" field="Float" nullable="false" binary="Normal" data="DAT2" offset="68" length="4" />
@@ -6018,7 +6019,8 @@
     <Property name="WaveScrollAmountU" type="Single" field="Float" nullable="false" binary="Normal" offset="72" length="4" />
     <Property name="WaveScrollAmountV" type="Single" field="Float" nullable="false" binary="Normal" offset="76" length="4" />
     <Property name="RandomTimeOffsetRange" type="Single" field="Float" nullable="false" binary="Normal" offset="80" length="4" />
-    <Property name="IsAnimated" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="84" length="4" />
+    <Property name="IsAnimated" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="84" length="1" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="85" length="3" />
   </Object>
   <Object name="LightRoundness" objType="Subrecord">
     <Property name="Width" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />

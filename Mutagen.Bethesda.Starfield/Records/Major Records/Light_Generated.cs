@@ -314,6 +314,9 @@ namespace Mutagen.Bethesda.Starfield
         #region UseAdaptiveLighting
         public Boolean UseAdaptiveLighting { get; set; } = default(Boolean);
         #endregion
+        #region Unknown
+        public Byte Unknown { get; set; } = default(Byte);
+        #endregion
         #region AdaptiveLightEc
         public Single AdaptiveLightEc { get; set; } = default(Single);
         #endregion
@@ -435,6 +438,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Type = initialValue;
                 this.FlickerEffect = initialValue;
                 this.UseAdaptiveLighting = initialValue;
+                this.Unknown = initialValue;
                 this.AdaptiveLightEc = initialValue;
                 this.AdaptiveLightEv100Min = initialValue;
                 this.AdaptiveLightEv100Max = initialValue;
@@ -490,6 +494,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Type,
                 TItem FlickerEffect,
                 TItem UseAdaptiveLighting,
+                TItem Unknown,
                 TItem AdaptiveLightEc,
                 TItem AdaptiveLightEv100Min,
                 TItem AdaptiveLightEv100Max,
@@ -544,6 +549,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Type = Type;
                 this.FlickerEffect = FlickerEffect;
                 this.UseAdaptiveLighting = UseAdaptiveLighting;
+                this.Unknown = Unknown;
                 this.AdaptiveLightEc = AdaptiveLightEc;
                 this.AdaptiveLightEv100Min = AdaptiveLightEv100Min;
                 this.AdaptiveLightEv100Max = AdaptiveLightEv100Max;
@@ -598,6 +604,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Type;
             public TItem FlickerEffect;
             public TItem UseAdaptiveLighting;
+            public TItem Unknown;
             public TItem AdaptiveLightEc;
             public TItem AdaptiveLightEv100Min;
             public TItem AdaptiveLightEv100Max;
@@ -654,6 +661,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Type, rhs.Type)) return false;
                 if (!object.Equals(this.FlickerEffect, rhs.FlickerEffect)) return false;
                 if (!object.Equals(this.UseAdaptiveLighting, rhs.UseAdaptiveLighting)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.AdaptiveLightEc, rhs.AdaptiveLightEc)) return false;
                 if (!object.Equals(this.AdaptiveLightEv100Min, rhs.AdaptiveLightEv100Min)) return false;
                 if (!object.Equals(this.AdaptiveLightEv100Max, rhs.AdaptiveLightEv100Max)) return false;
@@ -702,6 +710,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Type);
                 hash.Add(this.FlickerEffect);
                 hash.Add(this.UseAdaptiveLighting);
+                hash.Add(this.Unknown);
                 hash.Add(this.AdaptiveLightEc);
                 hash.Add(this.AdaptiveLightEv100Min);
                 hash.Add(this.AdaptiveLightEv100Max);
@@ -811,6 +820,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Type)) return false;
                 if (!eval(this.FlickerEffect)) return false;
                 if (!eval(this.UseAdaptiveLighting)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.AdaptiveLightEc)) return false;
                 if (!eval(this.AdaptiveLightEv100Min)) return false;
                 if (!eval(this.AdaptiveLightEv100Max)) return false;
@@ -938,6 +948,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Type)) return true;
                 if (eval(this.FlickerEffect)) return true;
                 if (eval(this.UseAdaptiveLighting)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.AdaptiveLightEc)) return true;
                 if (eval(this.AdaptiveLightEv100Min)) return true;
                 if (eval(this.AdaptiveLightEv100Max)) return true;
@@ -1057,6 +1068,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Type = eval(this.Type);
                 obj.FlickerEffect = eval(this.FlickerEffect);
                 obj.UseAdaptiveLighting = eval(this.UseAdaptiveLighting);
+                obj.Unknown = eval(this.Unknown);
                 obj.AdaptiveLightEc = eval(this.AdaptiveLightEc);
                 obj.AdaptiveLightEv100Min = eval(this.AdaptiveLightEv100Min);
                 obj.AdaptiveLightEv100Max = eval(this.AdaptiveLightEv100Max);
@@ -1255,6 +1267,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(UseAdaptiveLighting, "UseAdaptiveLighting");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                     if (printMask?.AdaptiveLightEc ?? true)
                     {
                         sb.AppendItem(AdaptiveLightEc, "AdaptiveLightEc");
@@ -1348,6 +1364,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Type;
             public Exception? FlickerEffect;
             public Exception? UseAdaptiveLighting;
+            public Exception? Unknown;
             public Exception? AdaptiveLightEc;
             public Exception? AdaptiveLightEv100Min;
             public Exception? AdaptiveLightEv100Max;
@@ -1429,6 +1446,8 @@ namespace Mutagen.Bethesda.Starfield
                         return FlickerEffect;
                     case Light_FieldIndex.UseAdaptiveLighting:
                         return UseAdaptiveLighting;
+                    case Light_FieldIndex.Unknown:
+                        return Unknown;
                     case Light_FieldIndex.AdaptiveLightEc:
                         return AdaptiveLightEc;
                     case Light_FieldIndex.AdaptiveLightEv100Min:
@@ -1554,6 +1573,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Light_FieldIndex.UseAdaptiveLighting:
                         this.UseAdaptiveLighting = ex;
+                        break;
+                    case Light_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case Light_FieldIndex.AdaptiveLightEc:
                         this.AdaptiveLightEc = ex;
@@ -1695,6 +1717,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Light_FieldIndex.UseAdaptiveLighting:
                         this.UseAdaptiveLighting = (Exception?)obj;
                         break;
+                    case Light_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case Light_FieldIndex.AdaptiveLightEc:
                         this.AdaptiveLightEc = (Exception?)obj;
                         break;
@@ -1773,6 +1798,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Type != null) return true;
                 if (FlickerEffect != null) return true;
                 if (UseAdaptiveLighting != null) return true;
+                if (Unknown != null) return true;
                 if (AdaptiveLightEc != null) return true;
                 if (AdaptiveLightEv100Min != null) return true;
                 if (AdaptiveLightEv100Max != null) return true;
@@ -1938,6 +1964,9 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(UseAdaptiveLighting, "UseAdaptiveLighting");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(AdaptiveLightEc, "AdaptiveLightEc");
                 }
                 {
@@ -2004,6 +2033,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Type = this.Type.Combine(rhs.Type);
                 ret.FlickerEffect = this.FlickerEffect.Combine(rhs.FlickerEffect);
                 ret.UseAdaptiveLighting = this.UseAdaptiveLighting.Combine(rhs.UseAdaptiveLighting);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.AdaptiveLightEc = this.AdaptiveLightEc.Combine(rhs.AdaptiveLightEc);
                 ret.AdaptiveLightEv100Min = this.AdaptiveLightEv100Min.Combine(rhs.AdaptiveLightEv100Min);
                 ret.AdaptiveLightEv100Max = this.AdaptiveLightEv100Max.Combine(rhs.AdaptiveLightEv100Max);
@@ -2069,6 +2099,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Type;
             public bool FlickerEffect;
             public bool UseAdaptiveLighting;
+            public bool Unknown;
             public bool AdaptiveLightEc;
             public bool AdaptiveLightEv100Min;
             public bool AdaptiveLightEv100Max;
@@ -2112,6 +2143,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Type = defaultOn;
                 this.FlickerEffect = defaultOn;
                 this.UseAdaptiveLighting = defaultOn;
+                this.Unknown = defaultOn;
                 this.AdaptiveLightEc = defaultOn;
                 this.AdaptiveLightEv100Min = defaultOn;
                 this.AdaptiveLightEv100Max = defaultOn;
@@ -2157,6 +2189,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Type, null));
                 ret.Add((FlickerEffect, null));
                 ret.Add((UseAdaptiveLighting, null));
+                ret.Add((Unknown, null));
                 ret.Add((AdaptiveLightEc, null));
                 ret.Add((AdaptiveLightEv100Min, null));
                 ret.Add((AdaptiveLightEv100Max, null));
@@ -2334,6 +2367,7 @@ namespace Mutagen.Bethesda.Starfield
         INamed,
         INamedRequired,
         IObjectBounded,
+        IPlaceableObject,
         IResearchResourceTarget,
         IScripted,
         IStarfieldMajorRecordInternal,
@@ -2388,6 +2422,7 @@ namespace Mutagen.Bethesda.Starfield
         new Light.LightType Type { get; set; }
         new Light.FlickerEffectOption FlickerEffect { get; set; }
         new Boolean UseAdaptiveLighting { get; set; }
+        new Byte Unknown { get; set; }
         new Single AdaptiveLightEc { get; set; }
         new Single AdaptiveLightEv100Min { get; set; }
         new Single AdaptiveLightEv100Max { get; set; }
@@ -2431,6 +2466,7 @@ namespace Mutagen.Bethesda.Starfield
         INamedGetter,
         INamedRequiredGetter,
         IObjectBoundedGetter,
+        IPlaceableObjectGetter,
         IResearchResourceTargetGetter,
         IScriptedGetter,
         ITranslatedNamedGetter,
@@ -2497,6 +2533,7 @@ namespace Mutagen.Bethesda.Starfield
         Light.LightType Type { get; }
         Light.FlickerEffectOption FlickerEffect { get; }
         Boolean UseAdaptiveLighting { get; }
+        Byte Unknown { get; }
         Single AdaptiveLightEc { get; }
         Single AdaptiveLightEv100Min { get; }
         Single AdaptiveLightEv100Max { get; }
@@ -2722,19 +2759,20 @@ namespace Mutagen.Bethesda.Starfield
         Type = 36,
         FlickerEffect = 37,
         UseAdaptiveLighting = 38,
-        AdaptiveLightEc = 39,
-        AdaptiveLightEv100Min = 40,
-        AdaptiveLightEv100Max = 41,
-        RadiusFalloutExponent = 42,
-        Gobo = 43,
-        SoundReference = 44,
-        Lens = 45,
-        Barndoors = 46,
-        Roundness = 47,
-        GoboData = 48,
-        Layer = 49,
-        AreaLight = 50,
-        VolumetricLightIntensityScale = 51,
+        Unknown = 39,
+        AdaptiveLightEc = 40,
+        AdaptiveLightEv100Min = 41,
+        AdaptiveLightEv100Max = 42,
+        RadiusFalloutExponent = 43,
+        Gobo = 44,
+        SoundReference = 45,
+        Lens = 46,
+        Barndoors = 47,
+        Roundness = 48,
+        GoboData = 49,
+        Layer = 50,
+        AreaLight = 51,
+        VolumetricLightIntensityScale = 52,
     }
     #endregion
 
@@ -2745,9 +2783,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 43;
+        public const ushort AdditionalFieldCount = 44;
 
-        public const ushort FieldCount = 52;
+        public const ushort FieldCount = 53;
 
         public static readonly Type MaskType = typeof(Light.Mask<>);
 
@@ -2889,6 +2927,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Type = default(Light.LightType);
             item.FlickerEffect = default(Light.FlickerEffectOption);
             item.UseAdaptiveLighting = default(Boolean);
+            item.Unknown = default(Byte);
             item.AdaptiveLightEc = default(Single);
             item.AdaptiveLightEv100Min = default(Single);
             item.AdaptiveLightEv100Max = default(Single);
@@ -3095,6 +3134,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Type = item.Type == rhs.Type;
             ret.FlickerEffect = item.FlickerEffect == rhs.FlickerEffect;
             ret.UseAdaptiveLighting = item.UseAdaptiveLighting == rhs.UseAdaptiveLighting;
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.AdaptiveLightEc = item.AdaptiveLightEc.EqualsWithin(rhs.AdaptiveLightEc);
             ret.AdaptiveLightEv100Min = item.AdaptiveLightEv100Min.EqualsWithin(rhs.AdaptiveLightEv100Min);
             ret.AdaptiveLightEv100Max = item.AdaptiveLightEv100Max.EqualsWithin(rhs.AdaptiveLightEv100Max);
@@ -3319,6 +3359,10 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.UseAdaptiveLighting ?? true)
             {
                 sb.AppendItem(item.UseAdaptiveLighting, "UseAdaptiveLighting");
+            }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendItem(item.Unknown, "Unknown");
             }
             if (printMask?.AdaptiveLightEc ?? true)
             {
@@ -3577,6 +3621,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.UseAdaptiveLighting != rhs.UseAdaptiveLighting) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Light_FieldIndex.Unknown) ?? true))
+            {
+                if (lhs.Unknown != rhs.Unknown) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Light_FieldIndex.AdaptiveLightEc) ?? true))
             {
                 if (!lhs.AdaptiveLightEc.EqualsWithin(rhs.AdaptiveLightEc)) return false;
@@ -3743,6 +3791,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Type);
             hash.Add(item.FlickerEffect);
             hash.Add(item.UseAdaptiveLighting);
+            hash.Add(item.Unknown);
             hash.Add(item.AdaptiveLightEc);
             hash.Add(item.AdaptiveLightEv100Min);
             hash.Add(item.AdaptiveLightEv100Max);
@@ -4299,6 +4348,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.UseAdaptiveLighting = rhs.UseAdaptiveLighting;
             }
+            if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown;
+            }
             if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.AdaptiveLightEc) ?? true))
             {
                 item.AdaptiveLightEc = rhs.AdaptiveLightEc;
@@ -4774,7 +4827,8 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.FlickerEffect,
                     length: 1);
-                writer.Write(item.UseAdaptiveLighting, length: 2);
+                writer.Write(item.UseAdaptiveLighting);
+                writer.Write(item.Unknown);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.AdaptiveLightEc);
@@ -5120,12 +5174,13 @@ namespace Mutagen.Bethesda.Starfield
                         reader: dataFrame,
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 2) return null;
+                    if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UseAdaptiveLighting");
-                    item.UseAdaptiveLighting = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
-                        reader: dataFrame,
-                        byteLength: 2,
-                        importantByteLength: 1);
+                    item.UseAdaptiveLighting = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 1) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
+                    item.Unknown = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AdaptiveLightEc");
@@ -5421,8 +5476,13 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region UseAdaptiveLighting
         private int _UseAdaptiveLightingLocation => _DAT2Location!.Value.Min + 0x3A;
-        private bool _UseAdaptiveLighting_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UseAdaptiveLightingLocation + 1 >= 2;
-        public Boolean UseAdaptiveLighting => _UseAdaptiveLighting_IsSet ? _recordData.Slice(_UseAdaptiveLightingLocation, 2)[0] >= 1 : default(Boolean);
+        private bool _UseAdaptiveLighting_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UseAdaptiveLightingLocation + 1 >= 1;
+        public Boolean UseAdaptiveLighting => _UseAdaptiveLighting_IsSet ? _recordData.Slice(_UseAdaptiveLightingLocation, 1)[0] >= 1 : default(Boolean);
+        #endregion
+        #region Unknown
+        private int _UnknownLocation => _DAT2Location!.Value.Min + 0x3B;
+        private bool _Unknown_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownLocation + 1 >= 1;
+        public Byte Unknown => _Unknown_IsSet ? _recordData.Span[_UnknownLocation] : default(Byte);
         #endregion
         #region AdaptiveLightEc
         private int _AdaptiveLightEcLocation => _DAT2Location!.Value.Min + 0x3C;
