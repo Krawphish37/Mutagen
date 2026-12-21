@@ -20,8 +20,7 @@
       <Break />
       <Enum name="RunOnType" enumName="Condition.RunOn" byteLength="4" />
       <Break />
-      <Int32 name="ReferenceUnknown" binary="NoGeneration" />
-      <FormLink name="Reference" binary="Custom" byteLength="4">
+      <FormLink name="Reference">
         <Interface>IPlaced</Interface>
       </FormLink>
     </Fields>

@@ -559,8 +559,7 @@
     <Break />
     <Property name="RunOnType" type="Condition.RunOn" field="Enum" nullable="false" binary="Normal" offset="20" length="4" />
     <Break />
-    <Property name="ReferenceUnknown" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
-    <Property name="Reference" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Custom" offset="24" length="4" reader="Reference" />
+    <Property name="Reference" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="24" length="4" />
   </Object>
   <Object name="ConstructibleObject" baseClass="Fallout3MajorRecord" objType="Record" recordTypes="COBJ">
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="true" binary="Normal" subrecords="OBND" />
