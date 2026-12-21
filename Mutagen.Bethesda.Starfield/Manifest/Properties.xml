@@ -4547,6 +4547,7 @@
     <Property name="ImpactSoundDefault" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="IDSH" />
     <Property name="ImpactSoundPlayerFirstShooter" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="IDP1" />
     <Property name="ImpactSoundPlayerThirdTarget" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="IDP3" />
+    <Property name="NAM3" type="IFormLinkNullable&lt;IExplosionGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM3" />
     <Property name="FootstepParticleMaxDist" type="Single" field="Float" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="DecalLifetime" type="Single" field="Float" nullable="true" binary="Normal" subrecords="INAM" />
   </Object>
