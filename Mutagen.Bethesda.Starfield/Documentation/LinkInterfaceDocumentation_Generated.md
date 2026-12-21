@@ -162,6 +162,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Armor
 - BiomeMarker
 - Container
+- Flora
 - Furniture
 - IdleMarker
 - Key
@@ -325,6 +326,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### Flora
 - IBaseObject
 - IItem
+- IPlaceableObject
 - IStaticTarget
 ### FormList
 - IBaseObject

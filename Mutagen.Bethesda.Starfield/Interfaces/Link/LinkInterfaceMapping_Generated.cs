@@ -373,6 +373,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 Armor_Registration.Instance,
                 BiomeMarker_Registration.Instance,
                 Container_Registration.Instance,
+                Flora_Registration.Instance,
                 Furniture_Registration.Instance,
                 IdleMarker_Registration.Instance,
                 Key_Registration.Instance,
