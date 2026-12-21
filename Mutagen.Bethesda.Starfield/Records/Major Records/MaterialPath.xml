@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="MaterialPath" recordType="MTPT" objType="Record" baseClass="StarfieldMajorRecord">
+  <Object name="MaterialPath" recordType="MTPT" objType="Record" baseClass="StarfieldMajorRecord" engineClass="BGSMaterialPathForm" ckName="Material Path Form">
     <Fields>
       <RefDirect name="Reflection" refName="Reflection" overflowRecordType="XXXX" />
     </Fields>
