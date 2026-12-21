@@ -52,9 +52,16 @@ public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPe
             // A stored value past the size's range (a Small plugin storing the CK's FF001000): start after the highest
             // ID in use, or at 0x800 when there is none
             long highest = _highestGiven;
-            foreach (var rec in Mod.EnumerateMajorRecords())
+            if (Mod is AMod && HeldFormKeyLookup.OwnMax(Mod) is { } own)
             {
-                if (rec.FormKey.ModKey == Mod.ModKey) highest = Math.Max(highest, rec.FormKey.ID);
+                highest = Math.Max(highest, own);
+            }
+            else
+            {
+                foreach (var rec in Mod.EnumerateMajorRecords())
+                {
+                    if (rec.FormKey.ModKey == Mod.ModKey) highest = Math.Max(highest, rec.FormKey.ID);
+                }
             }
             id = highest >= 0 ? highest + 1 : 0x800;
         }

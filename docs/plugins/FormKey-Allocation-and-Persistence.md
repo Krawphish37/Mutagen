@@ -52,7 +52,7 @@ The ID stays within the mod's size: up to `0xFFF` for a Small master and `0xFFFF
 
 This means blind allocations will automatically skip over any FormIDs that were previously assigned to EditorID-based records. There is no risk of a blind allocation "stealing" a FormKey that the allocator had reserved for a specific EditorID.
 
-A record that is made with an ID of its own after the allocator gave that ID to another one is refused when it is put into a top-level group: `Set` throws and the first record stays. A copy of the first record, or one with the same EditorID, replaces it as usual. To replace it with something else, remove the first one and add the other.
+A record that is made with an ID of its own after the allocator gave that ID to another one is refused when it is put into a top-level group after the first one: `Set` throws and the record already in the group stays (if the record with its own ID went in first, it is the one that stays and the allocator's record is refused). A copy of the first record, or one with the same EditorID, replaces it as usual. To replace it with something else, remove the first one and add the other.
 
 ### Example Scenario
 Consider this workflow:

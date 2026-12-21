@@ -70,8 +70,6 @@ internal static class AssignedFormKeys
     [ThreadStatic] private static ModType _lastType;
     [ThreadStatic] private static Plugin? _lastPlugin;
 
-    private static volatile bool _anyListedAsNull;
-
     /// <summary>
     /// The set of a plugin name, made if there is none. Whoever needs it to last holds it
     /// </summary>
@@ -80,7 +78,6 @@ internal static class AssignedFormKeys
         if (_plugins.TryGetValue(modKey, out var weak) && weak.TryGetTarget(out var plugin)) return plugin;
         lock (_lock)
         {
-            if (_plugins.TryGetValue(modKey, out weak) && weak.TryGetTarget(out plugin)) return plugin;
             if (_plugins.Count >= _pruneAt)
             {
                 foreach (var entry in _plugins)
@@ -89,6 +86,8 @@ internal static class AssignedFormKeys
                 }
                 _pruneAt = Math.Max(256, _plugins.Count * 2);
             }
+            // Looked up after the pruning, which takes out a name whose set is gone
+            if (_plugins.TryGetValue(modKey, out weak) && weak.TryGetTarget(out plugin)) return plugin;
             plugin = new Plugin();
             if (weak != null) weak.SetTarget(plugin);
             else _plugins[modKey] = new WeakReference<Plugin>(plugin);
@@ -101,26 +100,21 @@ internal static class AssignedFormKeys
         return _plugins.TryGetValue(modKey, out var weak) && weak.TryGetTarget(out var plugin) ? plugin : null;
     }
 
-    public static bool AreCachesRight(FormKey formKey) => !_anyListedAsNull && Find(formKey.ModKey)?.Changed?.Contains(formKey.ID) != true;
-
     /// <summary>
-    /// A record was put in a group without a FormKey, or its FormKey was taken away. The next one it gets looks like its
-    /// first, so no group's cache is relied on from here on
+    /// Whether every record with this FormKey is listed under it in the cache of the group it is in
     /// </summary>
-    public static void NoteListedAsNull() => _anyListedAsNull = true;
+    public static bool AreCachesRight(FormKey formKey) => Find(formKey.ModKey)?.Changed?.Contains(formKey.ID) != true;
 
     /// <summary>
     /// A record is given a FormKey
     /// </summary>
+    /// <param name="assigned">The FormKey</param>
+    /// <param name="mayBeListedElsewhere">Whether a group may list the record under another FormKey</param>
     /// <returns>The set of its plugin name, for the record to hold</returns>
-    public static Plugin? Note(FormKey old, FormKey assigned)
+    public static Plugin? Note(FormKey assigned, bool mayBeListedElsewhere)
     {
         var name = assigned.ModKey.Name;
-        if (name.Length == 0)
-        {
-            if (old.ModKey.Name.Length != 0) NoteListedAsNull();
-            return null;
-        }
+        if (name.Length == 0) return null;
         if (!ReferenceEquals(name, _lastName) || assigned.ModKey.Type != _lastType || _lastPlugin is not { } plugin)
         {
             plugin = For(assigned.ModKey);
@@ -129,7 +123,7 @@ internal static class AssignedFormKeys
             _lastPlugin = plugin;
         }
         plugin.Given.Add(assigned.ID);
-        if (old.ModKey.Name.Length != 0 && old != assigned) plugin.NoteChanged(assigned.ID);
+        if (mayBeListedElsewhere) plugin.NoteChanged(assigned.ID);
         return plugin;
     }
 

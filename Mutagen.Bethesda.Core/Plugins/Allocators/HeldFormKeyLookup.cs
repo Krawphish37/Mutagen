@@ -10,7 +10,10 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// Answers whether any record in a mod, nested ones included, holds a FormKey. A group whose records hold no other
 /// records is asked through its cache; the others (cells, worldspaces, topics, quests) are walked, going only where
 /// records can sit. The same records as EnumerateMajorRecords visits, about five times faster.
-/// Other threads may add records meanwhile: those are seen or not, as when they come a moment later.
+/// Other threads may add records meanwhile: those are seen or not, as when they come a moment later. A top-level group
+/// whose records change while it is asked for a FormKey is asked again. A nested list that has one record taken out and
+/// another put in while it is looked at can have one record missed; the allocator then does what it did before this
+/// lookup existed.
 /// </summary>
 internal static class HeldFormKeyLookup
 {
@@ -41,18 +44,79 @@ internal static class HeldFormKeyLookup
     /// The object IDs of all the mod's own records, nested ones included. Null if it can't be told, as other threads kept
     /// changing the mod
     /// </summary>
-    public static HashSet<uint>? OwnIds(IMod mod)
+    public static HashSet<uint>? OwnIds(IMod mod) => Own(mod, new OwnRecords(collectIds: true))?.Ids;
+
+    /// <summary>
+    /// The highest object ID of the mod's own records, nested ones included; -1 when it has none. Null if it can't be
+    /// told, as other threads kept changing the mod
+    /// </summary>
+    public static long? OwnMax(IMod mod) => Own(mod, new OwnRecords(collectIds: false))?.Max;
+
+    private static OwnRecords? Own(IMod mod, OwnRecords own)
     {
-        Try(() =>
+        return Try(() =>
         {
-            var ids = new HashSet<uint>();
+            own.Clear();
             foreach (var slot in GetSlots(mod.GetType()))
             {
-                if (slot.Get(mod) is IGroupCommonGetter group) Walk(group.Records, new FormKey(mod.ModKey, 0), ids);
+                if (slot.Get(mod) is IGroupCommonGetter group) Walk(group.Records, new FormKey(mod.ModKey, 0), own);
             }
-            return ids;
-        }, out var ret);
-        return ret;
+            return own;
+        }, out var ret) ? ret : null;
+    }
+
+    // What a walk gathers of the mod's own records
+    private sealed class OwnRecords
+    {
+        public readonly HashSet<uint>? Ids;
+        public long Max = -1;
+
+        public OwnRecords(bool collectIds) => Ids = collectIds ? new HashSet<uint>() : null;
+
+        public void Add(uint id)
+        {
+            Ids?.Add(id);
+            if (id > Max) Max = id;
+        }
+
+        public void Clear()
+        {
+            Ids?.Clear();
+            Max = -1;
+        }
+    }
+
+    // How often a group is asked for a FormKey while other threads keep changing it
+    private const int GroupTries = 1000;
+
+    // The record a top-level group lists under a FormKey. A dictionary being grown can answer "not there" without an
+    // error, so the group is asked again until it held still while asked
+    private static IMajorRecordGetter? Listed(IGroupGetter group, FormKey formKey)
+    {
+        if (group.RecordCache is not IChangeCounted counted)
+        {
+            return group.ContainsKey(formKey) ? group[formKey] : null;
+        }
+        var wait = new SpinWait();
+        for (var i = 0; i < GroupTries; i++)
+        {
+            var changes = counted.Changes;
+            if ((changes & 1) == 0)
+            {
+                try
+                {
+                    var listed = group.ContainsKey(formKey) ? group[formKey] : null;
+                    // The count is read again only after everything the lookup read
+                    Interlocked.MemoryBarrier();
+                    if (counted.Changes == changes) return listed;
+                }
+                catch (Exception) when (counted.Changes != changes)
+                {
+                }
+            }
+            wait.SpinOnce(sleep1Threshold: -1);
+        }
+        throw new InvalidOperationException("The group kept changing during the lookup");
     }
 
     // A walk only reads properties and lists: it fails when another thread changes one of them meanwhile
@@ -83,8 +147,9 @@ internal static class HeldFormKeyLookup
             {
                 case IGroupGetter group:
                     if (group.Count == 0) continue;
-                    if (group.ContainsKey(formKey)) return group[formKey];
+                    if (Listed(group, formKey) is { } listed) return listed;
                     if (slot.IsFlatGroup && trustCaches) continue;
+                    // The copy of its records that the walk takes isn't disturbed by records being added
                     if (Walk(group.Records, formKey) is { } inGroup) return inGroup;
                     break;
                 case IGroupCommonGetter list:
@@ -95,8 +160,8 @@ internal static class HeldFormKeyLookup
         return null;
     }
 
-    // The record with the FormKey; or null, with the IDs of all records of its ModKey put into ownIds when that is given
-    private static IMajorRecordGetter? Walk(IEnumerable<object> items, FormKey formKey, HashSet<uint>? ownIds = null)
+    // The record with the FormKey; or null, with all records of its ModKey put into own when that is given
+    private static IMajorRecordGetter? Walk(IEnumerable<object> items, FormKey formKey, OwnRecords? own = null)
     {
         Type? type = null;
         Slot[] slots = [];
@@ -106,7 +171,7 @@ internal static class HeldFormKeyLookup
                 var count = list.Count;
                 for (var i = 0; i < list.Count; i++)
                 {
-                    if (Look(list[i], formKey, ownIds, ref type, ref slots) is { } found) return found;
+                    if (Look(list[i], formKey, own, ref type, ref slots) is { } found) return found;
                 }
                 // With one taken out, another may have moved past the loop
                 if (list.Count < count) throw new InvalidOperationException("The list was changed during the lookup");
@@ -120,7 +185,7 @@ internal static class HeldFormKeyLookup
                     collection.CopyTo(copy, 0);
                     foreach (var item in copy)
                     {
-                        if (Look(item, formKey, ownIds, ref type, ref slots) is { } found) return found;
+                        if (Look(item, formKey, own, ref type, ref slots) is { } found) return found;
                     }
                     return null;
                 }
@@ -131,25 +196,25 @@ internal static class HeldFormKeyLookup
             default:
                 foreach (var item in items)
                 {
-                    if (Look(item, formKey, ownIds, ref type, ref slots) is { } found) return found;
+                    if (Look(item, formKey, own, ref type, ref slots) is { } found) return found;
                 }
                 return null;
         }
     }
 
     // type and slots: the last item's, as neighbours are mostly of one type
-    private static IMajorRecordGetter? Look(object? item, FormKey formKey, HashSet<uint>? ownIds, ref Type? type, ref Slot[] slots)
+    private static IMajorRecordGetter? Look(object? item, FormKey formKey, OwnRecords? own, ref Type? type, ref Slot[] slots)
     {
         if (item == null) return null;
         if (item is MajorRecord record)
         {
-            if (ownIds == null)
+            if (own == null)
             {
                 if (record.FormKey.ID == formKey.ID && record.FormKey == formKey) return record;
             }
             else if (record.FormKey.ModKey == formKey.ModKey)
             {
-                ownIds.Add(record.FormKey.ID);
+                own.Add(record.FormKey.ID);
             }
         }
         if (item.GetType() != type)
@@ -164,12 +229,12 @@ internal static class HeldFormKeyLookup
                 case null:
                     break;
                 case IEnumerable<object> nested when slot.IsList:
-                    if (Walk(nested, formKey, ownIds) is { } inNested) return inNested;
+                    if (Walk(nested, formKey, own) is { } inNested) return inNested;
                     break;
                 case { } single:
                     Type? singleType = null;
                     Slot[] singleSlots = [];
-                    if (Look(single, formKey, ownIds, ref singleType, ref singleSlots) is { } inSingle) return inSingle;
+                    if (Look(single, formKey, own, ref singleType, ref singleSlots) is { } inSingle) return inSingle;
                     break;
             }
         }

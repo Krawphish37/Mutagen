@@ -14,10 +14,12 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// record in this process was ever given it (AssignedFormKeys); if one was, the mod is asked first (HeldFormKeyLookup).
 /// When the end of the mod's size is reached, the free IDs below are used (FreeIdSearch), a removed record's among them.
 /// Other threads may add records to the mod meanwhile. An ID that can't be told free because they keep changing the mod is
-/// left out.
+/// left out. See HeldFormKeyLookup for what is not covered when they also take records out.
 /// A record that isn't in the mod yet when its ID is handed out, and goes in later:
-/// In a top-level group, Add, Set, RecordCache.Set and AddRecords refuse it, and the record that got the ID stays
-/// (GroupRecordCache says what Set still replaces). GetOrAddAsOverride returns the record that got the ID.
+/// In a top-level group, Add, Set, RecordCache.Set and AddRecords refuse the one that comes second, and the record
+/// already in the group stays, whichever of the two got the ID (GroupRecordCache says what Set still replaces).
+/// GetOrAddAsOverride returns the record already in the group. A record from another mod object is refused only when the
+/// allocator gave it its ID; two mod objects of the same name each hand out their IDs from 0x800 on.
 /// Nested in another record, both stay in the mod. Writing the mod refuses the duplicate with "Two records with the same
 /// FormKey were encountered", naming the FormKey and both records, as long as the write's uniqueness check is on, which is
 /// the default. With it turned off (NoFormIDUniquenessCheck, or FormIDUniqueness = NoCheck), both records are written
@@ -74,6 +76,8 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
 
     private long WalkMaxOwn()
     {
+        // The quick walk, which bears records being added meanwhile; a mod of another kind is enumerated
+        if (Mod is AMod && HeldFormKeyLookup.OwnMax(Mod) is { } own) return own;
         long max = -1;
         foreach (var rec in Mod.EnumerateMajorRecords())
         {
