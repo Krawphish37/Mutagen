@@ -147,7 +147,14 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IStarfieldMajorRecordGetter> INpcRDSAGetter.UnknownLink7 => this.UnknownLink7;
         #endregion
         #region UnknownInt4
-        public Int32 UnknownInt4 { get; set; } = default(Int32);
+        private readonly IFormLink<IPlacedGetter> _UnknownInt4 = new FormLink<IPlacedGetter>();
+        public IFormLink<IPlacedGetter> UnknownInt4
+        {
+            get => _UnknownInt4;
+            set => _UnknownInt4.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IPlacedGetter> INpcRDSAGetter.UnknownInt4 => this.UnknownInt4;
         #endregion
         #region UnknownLink8
         private readonly IFormLink<IStarfieldMajorRecordGetter> _UnknownLink8 = new FormLink<IStarfieldMajorRecordGetter>();
@@ -1126,7 +1133,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single UnknownFloat4 { get; set; }
         new Single UnknownFloat5 { get; set; }
         new IFormLink<IStarfieldMajorRecordGetter> UnknownLink7 { get; set; }
-        new Int32 UnknownInt4 { get; set; }
+        new IFormLink<IPlacedGetter> UnknownInt4 { get; set; }
         new IFormLink<IStarfieldMajorRecordGetter> UnknownLink8 { get; set; }
         new Single UnknownFloat6 { get; set; }
         new Int32 UnknownInt5 { get; set; }
@@ -1161,7 +1168,7 @@ namespace Mutagen.Bethesda.Starfield
         Single UnknownFloat4 { get; }
         Single UnknownFloat5 { get; }
         IFormLinkGetter<IStarfieldMajorRecordGetter> UnknownLink7 { get; }
-        Int32 UnknownInt4 { get; }
+        IFormLinkGetter<IPlacedGetter> UnknownInt4 { get; }
         IFormLinkGetter<IStarfieldMajorRecordGetter> UnknownLink8 { get; }
         Single UnknownFloat6 { get; }
         Int32 UnknownInt5 { get; }
@@ -1448,7 +1455,7 @@ namespace Mutagen.Bethesda.Starfield
             item.UnknownFloat4 = default(Single);
             item.UnknownFloat5 = default(Single);
             item.UnknownLink7.Clear();
-            item.UnknownInt4 = default(Int32);
+            item.UnknownInt4.Clear();
             item.UnknownLink8.Clear();
             item.UnknownFloat6 = default(Single);
             item.UnknownInt5 = default(Int32);
@@ -1465,6 +1472,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.UnknownLink5.Relink(mapping);
             obj.UnknownLink6.Relink(mapping);
             obj.UnknownLink7.Relink(mapping);
+            obj.UnknownInt4.Relink(mapping);
             obj.UnknownLink8.Relink(mapping);
             obj.UnknownLink9.Relink(mapping);
         }
@@ -1526,7 +1534,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.UnknownFloat4 = item.UnknownFloat4.EqualsWithin(rhs.UnknownFloat4);
             ret.UnknownFloat5 = item.UnknownFloat5.EqualsWithin(rhs.UnknownFloat5);
             ret.UnknownLink7 = item.UnknownLink7.Equals(rhs.UnknownLink7);
-            ret.UnknownInt4 = item.UnknownInt4 == rhs.UnknownInt4;
+            ret.UnknownInt4 = item.UnknownInt4.Equals(rhs.UnknownInt4);
             ret.UnknownLink8 = item.UnknownLink8.Equals(rhs.UnknownLink8);
             ret.UnknownFloat6 = item.UnknownFloat6.EqualsWithin(rhs.UnknownFloat6);
             ret.UnknownInt5 = item.UnknownInt5 == rhs.UnknownInt5;
@@ -1637,7 +1645,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (printMask?.UnknownInt4 ?? true)
             {
-                sb.AppendItem(item.UnknownInt4, "UnknownInt4");
+                sb.AppendItem(item.UnknownInt4.FormKey, "UnknownInt4");
             }
             if (printMask?.UnknownLink8 ?? true)
             {
@@ -1726,7 +1734,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownInt4) ?? true))
             {
-                if (lhs.UnknownInt4 != rhs.UnknownInt4) return false;
+                if (!lhs.UnknownInt4.Equals(rhs.UnknownInt4)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink8) ?? true))
             {
@@ -1791,6 +1799,7 @@ namespace Mutagen.Bethesda.Starfield
             yield return FormLinkInformation.Factory(obj.UnknownLink5);
             yield return FormLinkInformation.Factory(obj.UnknownLink6);
             yield return FormLinkInformation.Factory(obj.UnknownLink7);
+            yield return FormLinkInformation.Factory(obj.UnknownInt4);
             yield return FormLinkInformation.Factory(obj.UnknownLink8);
             yield return FormLinkInformation.Factory(obj.UnknownLink9);
             yield break;
@@ -1873,7 +1882,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownInt4) ?? true))
             {
-                item.UnknownInt4 = rhs.UnknownInt4;
+                item.UnknownInt4.SetTo(rhs.UnknownInt4.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)NpcRDSA_FieldIndex.UnknownLink8) ?? true))
             {
@@ -2052,7 +2061,9 @@ namespace Mutagen.Bethesda.Starfield
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.UnknownLink7);
-            writer.Write(item.UnknownInt4);
+            FormLinkBinaryTranslation.Instance.Write(
+                writer: writer,
+                item: item.UnknownInt4);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.UnknownLink8);
@@ -2142,7 +2153,7 @@ namespace Mutagen.Bethesda.Starfield
             item.UnknownLink7.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt4");
-            item.UnknownInt4 = frame.ReadInt32();
+            item.UnknownInt4.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownLink8");
             item.UnknownLink8.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -2237,7 +2248,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single UnknownFloat4 => _structData.Slice(0x30, 0x4).Float();
         public Single UnknownFloat5 => _structData.Slice(0x34, 0x4).Float();
         public IFormLinkGetter<IStarfieldMajorRecordGetter> UnknownLink7 => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x38, 0x4));
-        public Int32 UnknownInt4 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x3C, 0x4));
+        public IFormLinkGetter<IPlacedGetter> UnknownInt4 => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x3C, 0x4));
         public IFormLinkGetter<IStarfieldMajorRecordGetter> UnknownLink8 => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x40, 0x4));
         public Single UnknownFloat6 => _structData.Slice(0x44, 0x4).Float();
         public Int32 UnknownInt5 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x48, 0x4));

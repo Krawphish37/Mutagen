@@ -6847,7 +6847,7 @@
     <Property name="UnknownFloat4" type="Single" field="Float" nullable="false" binary="Normal" offset="48" length="4" />
     <Property name="UnknownFloat5" type="Single" field="Float" nullable="false" binary="Normal" offset="52" length="4" />
     <Property name="UnknownLink7" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="56" length="4" />
-    <Property name="UnknownInt4" type="Int32" field="Int32" nullable="false" binary="Normal" offset="60" length="4" />
+    <Property name="UnknownInt4" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="60" length="4" />
     <Property name="UnknownLink8" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="64" length="4" />
     <Property name="UnknownFloat6" type="Single" field="Float" nullable="false" binary="Normal" offset="68" length="4" />
     <Property name="UnknownInt5" type="Int32" field="Int32" nullable="false" binary="Normal" offset="72" length="4" />

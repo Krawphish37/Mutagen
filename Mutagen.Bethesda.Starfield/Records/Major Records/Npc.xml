@@ -240,7 +240,9 @@
       <Float name="UnknownFloat4" />
       <Float name="UnknownFloat5" />
       <FormLink name="UnknownLink7" refName="StarfieldMajorRecord" />
-      <Int32 name="UnknownInt4" />
+      <FormLink name="UnknownInt4">
+        <Interface>IPlaced</Interface>
+      </FormLink>
       <FormLink name="UnknownLink8" refName="StarfieldMajorRecord" />
       <Float name="UnknownFloat6" />
       <Int32 name="UnknownInt5" />
