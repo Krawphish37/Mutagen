@@ -118,6 +118,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Records\Major Records\TalkingActivator.cs">
+      <DependentUpon>TalkingActivator.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Common Subrecords\ReflectionData.cs">
       <DependentUpon>Reflection.xml</DependentUpon>
     </Compile>
@@ -6909,6 +6912,9 @@
     </Compile>
     <Compile Include="Records\Common Subrecords\Reflection_Generated.cs">
       <DependentUpon>Reflection.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\TalkingActivator_Generated.cs">
+      <DependentUpon>TalkingActivator.xml</DependentUpon>
     </Compile>
   </ItemGroup>
 </Project>

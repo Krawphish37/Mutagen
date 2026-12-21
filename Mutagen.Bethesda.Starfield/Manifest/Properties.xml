@@ -8974,6 +8974,17 @@
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
+  <Object name="TalkingActivator" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="TACT">
+    <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
+    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
+    <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
+    <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
+    <Property name="MarkerColor" type="Color" field="Color" nullable="true" binary="Normal" subrecords="PNAM" />
+    <Property name="FNAM" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="ActivationAngle" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="JNAM" />
+    <Property name="Voice" type="IFormLinkNullable&lt;IVoiceTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="VNAM" />
+  </Object>
   <Object name="TeleportDestination" objType="Subrecord" recordTypes="XTEL">
     <Property name="Door" type="IFormLink&lt;IPlacedObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Position" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="4" length="12" />

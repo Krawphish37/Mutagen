@@ -25,6 +25,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - Spell
 ### IHasVoiceType
 - Npc
+- TalkingActivator
 ### IHaveVirtualMachineAdapter
 - AcousticSpace
 - ActionRecord
@@ -182,6 +183,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - SpeechChallenge
 - Spell
 - Star
+- TalkingActivator
 - Terminal
 - Weapon
 - Weather
@@ -235,6 +237,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - SnapTemplateNode
 - Static
 - StaticCollection
+- TalkingActivator
 - Terminal
 - UnknownObjectModification
 - Weapon
@@ -354,6 +357,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - StartSceneAction
 - Static
 - StaticCollection
+- TalkingActivator
 - Terminal
 - TerminalMenu
 - TimelineSceneAction
@@ -405,6 +409,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - Spell
 - Static
 - StaticCollection
+- TalkingActivator
 - Terminal
 - TextureSet
 - Weapon
@@ -1213,6 +1218,12 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IScripted
 ### StaticPlacement
 - IPositionRotation
+### TalkingActivator
+- IHasVoiceType
+- IKeyworded
+- IModeled
+- INamed
+- IObjectBounded
 ### TeleportDestination
 - IPositionRotation
 ### Terminal

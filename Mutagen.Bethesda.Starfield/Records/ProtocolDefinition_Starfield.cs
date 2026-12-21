@@ -1305,6 +1305,7 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             SurfaceTreePatternSwapInfoItem_Registration.Instance,
             SystemBodyHasKeywordConditionData_Registration.Instance,
             SystemHasKeywordConditionData_Registration.Instance,
+            TalkingActivator_Registration.Instance,
             TeleportDestination_Registration.Instance,
             TemplateActors_Registration.Instance,
             Terminal_Registration.Instance,

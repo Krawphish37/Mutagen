@@ -55,6 +55,7 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     private MergedGroup<IObjectEffectGetter>? _objectEffects;
     private MergedGroup<ISpellGetter>? _spells;
     private MergedGroup<IActivatorGetter>? _activators;
+    private MergedGroup<ITalkingActivatorGetter>? _talkingActivators;
     private MergedGroup<ICurveTableGetter>? _curveTables;
     private MergedGroup<ICurve3DGetter>? _curve3Ds;
     private MergedGroup<IArmorGetter>? _armors;
@@ -317,6 +318,9 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     public IStarfieldGroupGetter<IActivatorGetter> Activators =>
         _activators ??= new MergedGroup<IActivatorGetter>(
             _sourceMods.Select(m => m.Activators));
+    public IStarfieldGroupGetter<ITalkingActivatorGetter> TalkingActivators =>
+        _talkingActivators ??= new MergedGroup<ITalkingActivatorGetter>(
+            _sourceMods.Select(m => m.TalkingActivators));
     public IStarfieldGroupGetter<ICurveTableGetter> CurveTables =>
         _curveTables ??= new MergedGroup<ICurveTableGetter>(
             _sourceMods.Select(m => m.CurveTables));

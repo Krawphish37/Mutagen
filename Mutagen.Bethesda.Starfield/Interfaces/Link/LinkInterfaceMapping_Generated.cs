@@ -364,6 +364,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             true,
             new ILoquiRegistration[]
             {
+                TalkingActivator_Registration.Instance,
                 TextureSet_Registration.Instance,
             },
             new InterfaceMappingTypes(

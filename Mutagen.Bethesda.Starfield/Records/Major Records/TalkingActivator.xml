@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
+  <Object name="TalkingActivator" recordType="TACT" objType="Record" baseClass="StarfieldMajorRecord">
+    <!-- One record in any plugin: kgcShip_TACT_MQ05_HeimdallMainframe (0BB237:kinggathcreations_spaceship.esm). Only the subrecords it holds are defined; VNAM points at a VoiceType. -->
+    <Fields>
+      <RefDirect name="ObjectBounds" refName="ObjectBounds" nullable="False" />
+      <Percent name="DirtinessScale" recordType="ODTY" nullable="False" />
+      <String name="Name" recordType="FULL" translated="Normal" />
+      <RefDirect name="Model" refName="Model" />
+      <List name="Keywords" counterRecType="KSIZ" recordType="KWDA">
+        <FormLink refName="Keyword" />
+      </List>
+      <Color name="MarkerColor" recordType="PNAM" />
+      <UInt16 name="FNAM" recordType="FNAM" unknown="true" />
+      <UInt16 name="ActivationAngle" recordType="JNAM" />
+      <FormLink name="Voice" recordType="VNAM" refName="VoiceType" />
+    </Fields>
+    <LinkInterface>IPlaceableObject</LinkInterface>
+  </Object>
+</Loqui>
