@@ -8649,7 +8649,7 @@
   <Object name="SoundKeywordMapping" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="KSSM">
     <Property name="WED0" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="WED0" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="KNAM" />
-    <Property name="Items" type="ExtendedList&lt;SoundKeywordMappingItem&gt;" field="List" nullable="false" binary="Normal" subrecords="RSMC,RSMH" />
+    <Property name="Items" type="ExtendedList&lt;SoundKeywordMappingItem&gt;" field="List" nullable="false" binary="Normal" subrecords="RSMC" />
   </Object>
   <Object name="SoundKeywordMappingItem" objType="Subrecord" recordTypes="RSMC,RSMH">
     <Property name="RSMC" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="RSMC" />

@@ -1754,9 +1754,11 @@ namespace Mutagen.Bethesda.Starfield
                         item: subItem,
                         header: translationParams.ConvertToCustom(RecordTypes.KNAM));
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ISoundKeywordMappingItemGetter>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ISoundKeywordMappingItemGetter>.Instance.WriteWithCounter(
                 writer: writer,
                 items: item.Items,
+                counterType: RecordTypes.RSMC,
+                counterLength: 4,
                 transl: (MutagenWriter subWriter, ISoundKeywordMappingItemGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
@@ -1853,12 +1855,13 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)SoundKeywordMapping_FieldIndex.Keywords;
                 }
                 case RecordTypeInts.RSMC:
-                case RecordTypeInts.RSMH:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
                     item.Items.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<SoundKeywordMappingItem>.Instance.Parse(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<SoundKeywordMappingItem>.Instance.ParsePerItem(
                             reader: frame,
+                            countLengthLength: 4,
+                            countRecord: RecordTypes.RSMC,
                             triggeringRecord: SoundKeywordMappingItem_Registration.TriggerSpecs,
                             translationParams: translationParams,
                             transl: SoundKeywordMappingItem.TryCreateFromBinary));
@@ -2023,13 +2026,16 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)SoundKeywordMapping_FieldIndex.Keywords;
                 }
                 case RecordTypeInts.RSMC:
-                case RecordTypeInts.RSMH:
                 {
-                    this.Items = this.ParseRepeatedTypelessSubrecord<ISoundKeywordMappingItemGetter>(
+                    this.Items = BinaryOverlayList.FactoryByCountPerItem<ISoundKeywordMappingItemGetter>(
                         stream: stream,
-                        translationParams: translationParams,
+                        package: _package,
+                        countLength: 4,
                         trigger: SoundKeywordMappingItem_Registration.TriggerSpecs,
-                        factory: SoundKeywordMappingItemBinaryOverlay.SoundKeywordMappingItemFactory);
+                        countType: RecordTypes.RSMC,
+                        translationParams: translationParams,
+                        getter: (s, p, recConv) => SoundKeywordMappingItemBinaryOverlay.SoundKeywordMappingItemFactory(new OverlayStream(s, p), p, recConv),
+                        skipHeader: false);
                     return (int)SoundKeywordMapping_FieldIndex.Items;
                 }
                 default:

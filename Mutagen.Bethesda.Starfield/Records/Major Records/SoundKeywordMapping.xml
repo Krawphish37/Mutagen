@@ -6,7 +6,7 @@
       <List name="Keywords" >
         <FormLink refName="Keyword" recordType="KNAM" />
       </List>
-      <RefList name="Items" refName="SoundKeywordMappingItem" />
+      <RefList name="Items" refName="SoundKeywordMappingItem" counterRecType="RSMC" allowNoCounter="false" nullable="false" />
     </Fields>
   </Object>
   <Object name="SoundKeywordMappingItem" objType="Subrecord" >
