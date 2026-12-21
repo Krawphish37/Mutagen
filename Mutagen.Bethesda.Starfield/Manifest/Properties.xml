@@ -14,7 +14,7 @@
   <Object name="AGameplayOptionsNode" objType="Subrecord" abstract="true" />
   <Object name="AInstanceNamingRules" objType="Subrecord" abstract="true" />
   <Object name="ALocationTarget" objType="Subrecord" abstract="true" enteredBy="LocationTargetRadius.Target" />
-  <Object name="AMagicEffectArchetype" objType="Subrecord" abstract="true" />
+  <Object name="AMagicEffectArchetype" objType="Subrecord" abstract="true" enteredBy="MagicEffect.Archetype" />
   <Object name="ANavmeshParent" objType="Subrecord" abstract="true" enteredBy="NavmeshGeometry.Parent" />
   <Object name="ANoteData" objType="Subrecord" abstract="true" />
   <Object name="ANpcLevel" objType="Subrecord" abstract="true" />
@@ -6306,7 +6306,7 @@
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="MenuDisplayObject" type="IFormLinkNullable&lt;IStaticGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="MDOB" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
-    <Step name="AssociatedItem" data="DATA" offset="0" length="4" />
+    <Step name="AssociatedItem" fills="" writtenFrom="field:Archetype" data="DATA" offset="0" length="4" />
     <Property name="MagicSkill" type="IFormLink&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
     <Property name="CastingArt" type="IFormLink&lt;IArtObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="8" length="4" />
     <Property name="MovementType" type="IFormLink&lt;IMovementTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="12" length="4" />
@@ -6326,7 +6326,7 @@
     <Property name="ThirdActorValue" type="IFormLink&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="68" length="4" />
     <Property name="ScriptEffectAIDelayTime" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="72" length="4" />
     <Property name="ScriptEffectAIScore" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="76" length="4" />
-    <Property name="Archetype" type="AMagicEffectArchetype" field="Loqui" nullable="false" binary="Custom" data="DATA" offset="80" length="4" reader="Archetype" />
+    <Property name="Archetype" type="AMagicEffectArchetype" field="Loqui" nullable="false" binary="Custom" data="DATA" offset="80" length="4" reader="Archetype" fills="Archetype" />
     <Property name="SpellmakingArea" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="84" length="4" />
     <Property name="SpellmakingCastingTime" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="88" length="4" />
     <Property name="BaseCost" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="92" length="4" />
@@ -6350,36 +6350,36 @@
     <Property name="DATADataTypeState" type="MagicEffect.DATADataType" field="Enum" nullable="false" derived="DataType" from="DATA" />
     <Property name="MajorFlags" type="MagicEffect.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
-  <Object name="MagicEffectArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Type" type="MagicEffectArchetype.TypeEnum" field="Enum" nullable="false" binary="NoGeneration" />
-    <Property name="Association" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Type" type="MagicEffectArchetype.TypeEnum" field="Enum" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
+    <Property name="Association" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
-  <Object name="MagicEffectBoundArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Association" type="IFormLink&lt;IBindableEquipmentGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectBoundArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Association" type="IFormLink&lt;IBindableEquipmentGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
-  <Object name="MagicEffectCloakArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Association" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectCloakArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Association" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
-  <Object name="MagicEffectDamageTypeModArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Association" type="IFormLink&lt;IDamageTypeGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectDamageTypeModArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Association" type="IFormLink&lt;IDamageTypeGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
-  <Object name="MagicEffectEnhanceWeaponArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Association" type="IFormLink&lt;IObjectEffectGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectEnhanceWeaponArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Association" type="IFormLink&lt;IObjectEffectGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
-  <Object name="MagicEffectGravityWielderArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Association" type="IFormLink&lt;IGravityWielderEffectDataGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectGravityWielderArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Association" type="IFormLink&lt;IGravityWielderEffectDataGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
-  <Object name="MagicEffectGuideArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Association" type="IFormLink&lt;IHazardGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectGuideArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Association" type="IFormLink&lt;IHazardGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
-  <Object name="MagicEffectImmunityModArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Association" type="IFormLink&lt;IDamageTypeGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectImmunityModArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Association" type="IFormLink&lt;IDamageTypeGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
-  <Object name="MagicEffectLightArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Association" type="IFormLink&lt;ILightGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectLightArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Association" type="IFormLink&lt;ILightGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
-  <Object name="MagicEffectPeakValueModArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Association" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectPeakValueModArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Association" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
   <Object name="MagicEffectSound" objType="Subrecord" recordTypes="ESSH">
     <Property name="Versioning" type="MagicEffectSound.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
@@ -6388,14 +6388,14 @@
     <Break />
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" />
   </Object>
-  <Object name="MagicEffectSpawnHazardArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Association" type="IFormLink&lt;IHazardGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectSpawnHazardArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Association" type="IFormLink&lt;IHazardGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
-  <Object name="MagicEffectSummonCreatureArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Association" type="IFormLink&lt;INpcGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectSummonCreatureArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Association" type="IFormLink&lt;INpcGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
-  <Object name="MagicEffectSummonDuplicateArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord">
-    <Property name="Association" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="MagicEffectSummonDuplicateArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
+    <Property name="Association" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
   </Object>
   <Object name="MagicTargetFormComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB" />
   <Object name="MannequinSkinSwap" objType="Subrecord" recordTypes="MSSS,MSSI,MSSA">
