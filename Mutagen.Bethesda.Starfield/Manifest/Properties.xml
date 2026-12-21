@@ -4478,9 +4478,9 @@
     <Property name="MajorFlags" type="IdleMarker.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="ImageSpace" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="IMGS">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
-    <Property name="ReflectionParent" type="IFormLinkNullable&lt;IWeatherSettingGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RFDP" />
-    <Property name="ReflectionDiff" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="RDIF" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="ReflectionParent" type="IFormLinkNullable&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RFDP" />
+    <Property name="ReflectionDiff" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="RDIF,REFL" />
   </Object>
   <Object name="ImageSpaceAdapter" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="IMAD">
     <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
