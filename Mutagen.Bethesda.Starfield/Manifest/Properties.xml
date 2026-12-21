@@ -102,7 +102,7 @@
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA,CITC" />
   </Object>
   <Object name="ATerminalMenuItemTarget" objType="Subrecord" abstract="true" />
-  <Object name="ATopicReference" objType="Subrecord" abstract="true" recordTypes="PDTO" />
+  <Object name="ATopicReference" objType="Subrecord" abstract="true" recordTypes="PDTO" enteredBy="ATopicReference.Factory" />
   <Object name="AVirtualMachineAdapter" objType="Subrecord" abstract="true" recordTypes="VMAD">
     <Property name="Version" type="Int16" field="Int16" nullable="false" binary="Normal" offset="0" length="2" />
     <Property name="ObjectFormat" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="2" length="2" />
@@ -9247,11 +9247,11 @@
     <Property name="SCQS" type="Int16" field="Int16" nullable="true" binary="Normal" subrecords="SCQS" />
     <Property name="INTV" type="Int16" field="Int16" nullable="true" binary="Normal" subrecords="INTV" />
   </Object>
-  <Object name="TopicReference" baseClass="ATopicReference" objType="Subrecord" recordTypes="PDTO">
-    <Property name="Reference" type="IFormLink&lt;IDialogTopicGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="TopicReference" baseClass="ATopicReference" objType="Subrecord" recordTypes="PDTO" enteredBy="ATopicReference.Factory">
+    <Property name="Reference" type="IFormLink&lt;IDialogTopicGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="ATopicReference.Factory" />
   </Object>
-  <Object name="TopicReferenceSubtype" baseClass="ATopicReference" objType="Subrecord" recordTypes="PDTO">
-    <Property name="Subtype" type="RecordType" field="Record" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="TopicReferenceSubtype" baseClass="ATopicReference" objType="Subrecord" recordTypes="PDTO" enteredBy="ATopicReference.Factory">
+    <Property name="Subtype" type="RecordType" field="Record" nullable="false" binary="Normal" filledBy="ATopicReference.Factory" />
   </Object>
   <Object name="Transform" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="TRNS">
     <Property name="Position" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="DATA" offset="0" length="12" />
