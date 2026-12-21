@@ -638,11 +638,11 @@
   </Object>
   <Object name="AdaptiveTriggerDataComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSAdaptiveTriggerData_Component">
     <Fields>
-      <RefDirect name="WFIR" refName="AdaptiveTriggerEffect" recordType="WFIR" unknown="true" />
-      <RefDirect name="WAIM" refName="AdaptiveTriggerEffect" recordType="WAIM" unknown="true" />
+      <RefDirect name="WFIR" refName="AdaptiveTriggerWfirWaimEntry" recordType="WFIR" unknown="true" />
+      <RefDirect name="WAIM" refName="AdaptiveTriggerWfirWaimEntry" recordType="WAIM" unknown="true" />
     </Fields>
   </Object>
-  <Object name="AdaptiveTriggerEffect" objType="Subrecord">
+  <Object name="AdaptiveTriggerWfirWaimEntry" objType="Subrecord">
     <Fields>
       <UInt8 name="Unknown1" />
       <UInt8 name="Unknown2" />

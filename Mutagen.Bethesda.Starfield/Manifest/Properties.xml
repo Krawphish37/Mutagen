@@ -229,10 +229,10 @@
     <Property name="Color" type="Color" field="Color" nullable="true" binary="Normal" subrecords="NNAM" />
   </Object>
   <Object name="AdaptiveTriggerDataComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="WFIR" type="AdaptiveTriggerEffect" field="Loqui" nullable="true" binary="Normal" subrecords="WFIR" />
-    <Property name="WAIM" type="AdaptiveTriggerEffect" field="Loqui" nullable="true" binary="Normal" subrecords="WAIM" />
+    <Property name="WFIR" type="AdaptiveTriggerWfirWaimEntry" field="Loqui" nullable="true" binary="Normal" subrecords="WFIR" />
+    <Property name="WAIM" type="AdaptiveTriggerWfirWaimEntry" field="Loqui" nullable="true" binary="Normal" subrecords="WAIM" />
   </Object>
-  <Object name="AdaptiveTriggerEffect" objType="Subrecord">
+  <Object name="AdaptiveTriggerWfirWaimEntry" objType="Subrecord">
     <Property name="Unknown1" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />
     <Property name="Unknown2" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" />
     <Property name="Unknown3" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="2" length="1" />

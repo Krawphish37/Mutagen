@@ -55,25 +55,25 @@ namespace Mutagen.Bethesda.Starfield
 
         #region WFIR
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private AdaptiveTriggerEffect? _WFIR;
-        public AdaptiveTriggerEffect? WFIR
+        private AdaptiveTriggerWfirWaimEntry? _WFIR;
+        public AdaptiveTriggerWfirWaimEntry? WFIR
         {
             get => _WFIR;
             set => _WFIR = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IAdaptiveTriggerEffectGetter? IAdaptiveTriggerDataComponentGetter.WFIR => this.WFIR;
+        IAdaptiveTriggerWfirWaimEntryGetter? IAdaptiveTriggerDataComponentGetter.WFIR => this.WFIR;
         #endregion
         #region WAIM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private AdaptiveTriggerEffect? _WAIM;
-        public AdaptiveTriggerEffect? WAIM
+        private AdaptiveTriggerWfirWaimEntry? _WAIM;
+        public AdaptiveTriggerWfirWaimEntry? WAIM
         {
             get => _WAIM;
             set => _WAIM = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IAdaptiveTriggerEffectGetter? IAdaptiveTriggerDataComponentGetter.WAIM => this.WAIM;
+        IAdaptiveTriggerWfirWaimEntryGetter? IAdaptiveTriggerDataComponentGetter.WAIM => this.WAIM;
         #endregion
 
         #region To String
@@ -116,8 +116,8 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.WFIR = new MaskItem<TItem, AdaptiveTriggerEffect.Mask<TItem>?>(initialValue, new AdaptiveTriggerEffect.Mask<TItem>(initialValue));
-                this.WAIM = new MaskItem<TItem, AdaptiveTriggerEffect.Mask<TItem>?>(initialValue, new AdaptiveTriggerEffect.Mask<TItem>(initialValue));
+                this.WFIR = new MaskItem<TItem, AdaptiveTriggerWfirWaimEntry.Mask<TItem>?>(initialValue, new AdaptiveTriggerWfirWaimEntry.Mask<TItem>(initialValue));
+                this.WAIM = new MaskItem<TItem, AdaptiveTriggerWfirWaimEntry.Mask<TItem>?>(initialValue, new AdaptiveTriggerWfirWaimEntry.Mask<TItem>(initialValue));
             }
 
             public Mask(
@@ -125,8 +125,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem WAIM)
             : base()
             {
-                this.WFIR = new MaskItem<TItem, AdaptiveTriggerEffect.Mask<TItem>?>(WFIR, new AdaptiveTriggerEffect.Mask<TItem>(WFIR));
-                this.WAIM = new MaskItem<TItem, AdaptiveTriggerEffect.Mask<TItem>?>(WAIM, new AdaptiveTriggerEffect.Mask<TItem>(WAIM));
+                this.WFIR = new MaskItem<TItem, AdaptiveTriggerWfirWaimEntry.Mask<TItem>?>(WFIR, new AdaptiveTriggerWfirWaimEntry.Mask<TItem>(WFIR));
+                this.WAIM = new MaskItem<TItem, AdaptiveTriggerWfirWaimEntry.Mask<TItem>?>(WAIM, new AdaptiveTriggerWfirWaimEntry.Mask<TItem>(WAIM));
             }
 
             #pragma warning disable CS8618
@@ -138,8 +138,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public MaskItem<TItem, AdaptiveTriggerEffect.Mask<TItem>?>? WFIR { get; set; }
-            public MaskItem<TItem, AdaptiveTriggerEffect.Mask<TItem>?>? WAIM { get; set; }
+            public MaskItem<TItem, AdaptiveTriggerWfirWaimEntry.Mask<TItem>?>? WFIR { get; set; }
+            public MaskItem<TItem, AdaptiveTriggerWfirWaimEntry.Mask<TItem>?>? WAIM { get; set; }
             #endregion
 
             #region Equals
@@ -215,8 +215,8 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.WFIR = this.WFIR == null ? null : new MaskItem<R, AdaptiveTriggerEffect.Mask<R>?>(eval(this.WFIR.Overall), this.WFIR.Specific?.Translate(eval));
-                obj.WAIM = this.WAIM == null ? null : new MaskItem<R, AdaptiveTriggerEffect.Mask<R>?>(eval(this.WAIM.Overall), this.WAIM.Specific?.Translate(eval));
+                obj.WFIR = this.WFIR == null ? null : new MaskItem<R, AdaptiveTriggerWfirWaimEntry.Mask<R>?>(eval(this.WFIR.Overall), this.WFIR.Specific?.Translate(eval));
+                obj.WAIM = this.WAIM == null ? null : new MaskItem<R, AdaptiveTriggerWfirWaimEntry.Mask<R>?>(eval(this.WAIM.Overall), this.WAIM.Specific?.Translate(eval));
             }
             #endregion
 
@@ -254,8 +254,8 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public MaskItem<Exception?, AdaptiveTriggerEffect.ErrorMask?>? WFIR;
-            public MaskItem<Exception?, AdaptiveTriggerEffect.ErrorMask?>? WAIM;
+            public MaskItem<Exception?, AdaptiveTriggerWfirWaimEntry.ErrorMask?>? WFIR;
+            public MaskItem<Exception?, AdaptiveTriggerWfirWaimEntry.ErrorMask?>? WAIM;
             #endregion
 
             #region IErrorMask
@@ -279,10 +279,10 @@ namespace Mutagen.Bethesda.Starfield
                 switch (enu)
                 {
                     case AdaptiveTriggerDataComponent_FieldIndex.WFIR:
-                        this.WFIR = new MaskItem<Exception?, AdaptiveTriggerEffect.ErrorMask?>(ex, null);
+                        this.WFIR = new MaskItem<Exception?, AdaptiveTriggerWfirWaimEntry.ErrorMask?>(ex, null);
                         break;
                     case AdaptiveTriggerDataComponent_FieldIndex.WAIM:
-                        this.WAIM = new MaskItem<Exception?, AdaptiveTriggerEffect.ErrorMask?>(ex, null);
+                        this.WAIM = new MaskItem<Exception?, AdaptiveTriggerWfirWaimEntry.ErrorMask?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -296,10 +296,10 @@ namespace Mutagen.Bethesda.Starfield
                 switch (enu)
                 {
                     case AdaptiveTriggerDataComponent_FieldIndex.WFIR:
-                        this.WFIR = (MaskItem<Exception?, AdaptiveTriggerEffect.ErrorMask?>?)obj;
+                        this.WFIR = (MaskItem<Exception?, AdaptiveTriggerWfirWaimEntry.ErrorMask?>?)obj;
                         break;
                     case AdaptiveTriggerDataComponent_FieldIndex.WAIM:
-                        this.WAIM = (MaskItem<Exception?, AdaptiveTriggerEffect.ErrorMask?>?)obj;
+                        this.WAIM = (MaskItem<Exception?, AdaptiveTriggerWfirWaimEntry.ErrorMask?>?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -372,8 +372,8 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public AdaptiveTriggerEffect.TranslationMask? WFIR;
-            public AdaptiveTriggerEffect.TranslationMask? WAIM;
+            public AdaptiveTriggerWfirWaimEntry.TranslationMask? WFIR;
+            public AdaptiveTriggerWfirWaimEntry.TranslationMask? WAIM;
             #endregion
 
             #region Ctors
@@ -462,8 +462,8 @@ namespace Mutagen.Bethesda.Starfield
         IAdaptiveTriggerDataComponentGetter,
         ILoquiObjectSetter<IAdaptiveTriggerDataComponent>
     {
-        new AdaptiveTriggerEffect? WFIR { get; set; }
-        new AdaptiveTriggerEffect? WAIM { get; set; }
+        new AdaptiveTriggerWfirWaimEntry? WFIR { get; set; }
+        new AdaptiveTriggerWfirWaimEntry? WAIM { get; set; }
     }
 
     public partial interface IAdaptiveTriggerDataComponentGetter :
@@ -472,8 +472,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IAdaptiveTriggerDataComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => AdaptiveTriggerDataComponent_Registration.Instance;
-        IAdaptiveTriggerEffectGetter? WFIR { get; }
-        IAdaptiveTriggerEffectGetter? WAIM { get; }
+        IAdaptiveTriggerWfirWaimEntryGetter? WFIR { get; }
+        IAdaptiveTriggerWfirWaimEntryGetter? WAIM { get; }
 
     }
 
@@ -872,7 +872,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (EqualsMaskHelper.RefEquality(lhs.WFIR, rhs.WFIR, out var lhsWFIR, out var rhsWFIR, out var isWFIREqual))
                 {
-                    if (!((AdaptiveTriggerEffectCommon)((IAdaptiveTriggerEffectGetter)lhsWFIR).CommonInstance()!).Equals(lhsWFIR, rhsWFIR, equalsMask?.GetSubCrystal((int)AdaptiveTriggerDataComponent_FieldIndex.WFIR))) return false;
+                    if (!((AdaptiveTriggerWfirWaimEntryCommon)((IAdaptiveTriggerWfirWaimEntryGetter)lhsWFIR).CommonInstance()!).Equals(lhsWFIR, rhsWFIR, equalsMask?.GetSubCrystal((int)AdaptiveTriggerDataComponent_FieldIndex.WFIR))) return false;
                 }
                 else if (!isWFIREqual) return false;
             }
@@ -880,7 +880,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (EqualsMaskHelper.RefEquality(lhs.WAIM, rhs.WAIM, out var lhsWAIM, out var rhsWAIM, out var isWAIMEqual))
                 {
-                    if (!((AdaptiveTriggerEffectCommon)((IAdaptiveTriggerEffectGetter)lhsWAIM).CommonInstance()!).Equals(lhsWAIM, rhsWAIM, equalsMask?.GetSubCrystal((int)AdaptiveTriggerDataComponent_FieldIndex.WAIM))) return false;
+                    if (!((AdaptiveTriggerWfirWaimEntryCommon)((IAdaptiveTriggerWfirWaimEntryGetter)lhsWAIM).CommonInstance()!).Equals(lhsWAIM, rhsWAIM, equalsMask?.GetSubCrystal((int)AdaptiveTriggerDataComponent_FieldIndex.WAIM))) return false;
                 }
                 else if (!isWAIMEqual) return false;
             }
@@ -1154,7 +1154,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.WFIR))
                 {
-                    ((AdaptiveTriggerEffectBinaryWriteTranslation)((IBinaryItem)WFIRItem).BinaryWriteTranslator).Write(
+                    ((AdaptiveTriggerWfirWaimEntryBinaryWriteTranslation)((IBinaryItem)WFIRItem).BinaryWriteTranslator).Write(
                         item: WFIRItem,
                         writer: writer,
                         translationParams: translationParams);
@@ -1164,7 +1164,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.WAIM))
                 {
-                    ((AdaptiveTriggerEffectBinaryWriteTranslation)((IBinaryItem)WAIMItem).BinaryWriteTranslator).Write(
+                    ((AdaptiveTriggerWfirWaimEntryBinaryWriteTranslation)((IBinaryItem)WAIMItem).BinaryWriteTranslator).Write(
                         item: WAIMItem,
                         writer: writer,
                         translationParams: translationParams);
@@ -1228,7 +1228,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WFIR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.WFIR = Mutagen.Bethesda.Starfield.AdaptiveTriggerEffect.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.WFIR = Mutagen.Bethesda.Starfield.AdaptiveTriggerWfirWaimEntry.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AdaptiveTriggerDataComponent_FieldIndex.WFIR;
                 }
@@ -1236,7 +1236,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WAIM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.WAIM = Mutagen.Bethesda.Starfield.AdaptiveTriggerEffect.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    item.WAIM = Mutagen.Bethesda.Starfield.AdaptiveTriggerWfirWaimEntry.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AdaptiveTriggerDataComponent_FieldIndex.WAIM;
                 }
@@ -1296,8 +1296,8 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public IAdaptiveTriggerEffectGetter? WFIR { get; private set; }
-        public IAdaptiveTriggerEffectGetter? WAIM { get; private set; }
+        public IAdaptiveTriggerWfirWaimEntryGetter? WFIR { get; private set; }
+        public IAdaptiveTriggerWfirWaimEntryGetter? WAIM { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1364,7 +1364,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WFIR:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.WFIR = AdaptiveTriggerEffectBinaryOverlay.AdaptiveTriggerEffectFactory(
+                    this.WFIR = AdaptiveTriggerWfirWaimEntryBinaryOverlay.AdaptiveTriggerWfirWaimEntryFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
@@ -1373,7 +1373,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WAIM:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this.WAIM = AdaptiveTriggerEffectBinaryOverlay.AdaptiveTriggerEffectFactory(
+                    this.WAIM = AdaptiveTriggerWfirWaimEntryBinaryOverlay.AdaptiveTriggerWfirWaimEntryFactory(
                         stream: stream,
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
