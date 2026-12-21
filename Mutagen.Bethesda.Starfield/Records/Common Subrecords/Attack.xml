@@ -22,7 +22,7 @@
       <Float name="RecoveryTime" />
       <Float name="ActionPointsMult" />
       <Int32 name="StaggerOffset" />
-      <Int32 name="Unknown" />
+      <Float name="Unknown" />
     </Fields>
   </Object>
 </Loqui>

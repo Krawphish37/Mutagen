@@ -93,7 +93,7 @@ namespace Mutagen.Bethesda.Starfield
         public Int32 StaggerOffset { get; set; } = default(Int32);
         #endregion
         #region Unknown
-        public Int32 Unknown { get; set; } = default(Int32);
+        public Single Unknown { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -802,7 +802,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single RecoveryTime { get; set; }
         new Single ActionPointsMult { get; set; }
         new Int32 StaggerOffset { get; set; }
-        new Int32 Unknown { get; set; }
+        new Single Unknown { get; set; }
     }
 
     public partial interface IAttackDataGetter :
@@ -829,7 +829,7 @@ namespace Mutagen.Bethesda.Starfield
         Single RecoveryTime { get; }
         Single ActionPointsMult { get; }
         Int32 StaggerOffset { get; }
-        Int32 Unknown { get; }
+        Single Unknown { get; }
 
     }
 
@@ -1107,7 +1107,7 @@ namespace Mutagen.Bethesda.Starfield
             item.RecoveryTime = default(Single);
             item.ActionPointsMult = default(Single);
             item.StaggerOffset = default(Int32);
-            item.Unknown = default(Int32);
+            item.Unknown = default(Single);
         }
         
         #region Mutagen
@@ -1173,7 +1173,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.RecoveryTime = item.RecoveryTime.EqualsWithin(rhs.RecoveryTime);
             ret.ActionPointsMult = item.ActionPointsMult.EqualsWithin(rhs.ActionPointsMult);
             ret.StaggerOffset = item.StaggerOffset == rhs.StaggerOffset;
-            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
         }
         
         public string Print(
@@ -1321,7 +1321,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)AttackData_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (!lhs.Unknown.EqualsWithin(rhs.Unknown)) return false;
             }
             return true;
         }
@@ -1578,7 +1578,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.ActionPointsMult);
             writer.Write(item.StaggerOffset);
-            writer.Write(item.Unknown);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
         }
 
         public void Write(
@@ -1655,7 +1657,7 @@ namespace Mutagen.Bethesda.Starfield
             item.StaggerOffset = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = frame.ReadInt32();
+            item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1734,7 +1736,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single RecoveryTime => _structData.Slice(0x20, 0x4).Float();
         public Single ActionPointsMult => _structData.Slice(0x24, 0x4).Float();
         public Int32 StaggerOffset => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x28, 0x4));
-        public Int32 Unknown => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x2C, 0x4));
+        public Single Unknown => _structData.Slice(0x2C, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

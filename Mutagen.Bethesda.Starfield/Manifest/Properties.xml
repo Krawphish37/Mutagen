@@ -580,7 +580,7 @@
     <Property name="RecoveryTime" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
     <Property name="ActionPointsMult" type="Single" field="Float" nullable="false" binary="Normal" offset="36" length="4" />
     <Property name="StaggerOffset" type="Int32" field="Int32" nullable="false" binary="Normal" offset="40" length="4" />
-    <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" offset="44" length="4" />
+    <Property name="Unknown" type="Single" field="Float" nullable="false" binary="Normal" offset="44" length="4" />
   </Object>
   <Object name="AttractionRule" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="AORU">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
