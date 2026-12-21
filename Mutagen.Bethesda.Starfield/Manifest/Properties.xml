@@ -1523,7 +1523,7 @@
     <Property name="Escape" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="16" length="2" />
     <Property name="Piracy" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="18" length="2" />
     <Break />
-    <Property name="SmuggleMultiplier" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="20" length="4" />
+    <Property name="SmuggleMultiplier" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
   </Object>
   <Object name="CrowdComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="CDND" type="Single" field="Float" nullable="true" binary="Normal" subrecords="CDND" />

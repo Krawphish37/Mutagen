@@ -51,7 +51,7 @@
       <UInt16 name="Escape" />
       <UInt16 name="Piracy" />
       <Break />
-      <UInt32 name="SmuggleMultiplier" />
+      <Float name="SmuggleMultiplier" />
     </Fields>
   </Object>
   <Object name="VendorValues" objType="Subrecord" recordType="VENV">

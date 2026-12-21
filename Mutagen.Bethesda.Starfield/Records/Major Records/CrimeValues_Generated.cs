@@ -85,7 +85,7 @@ namespace Mutagen.Bethesda.Starfield
         public UInt16 Piracy { get; set; } = default(UInt16);
         #endregion
         #region SmuggleMultiplier
-        public UInt32 SmuggleMultiplier { get; set; } = default(UInt32);
+        public Single SmuggleMultiplier { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -796,7 +796,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single StealMultiplier { get; set; }
         new UInt16 Escape { get; set; }
         new UInt16 Piracy { get; set; }
-        new UInt32 SmuggleMultiplier { get; set; }
+        new Single SmuggleMultiplier { get; set; }
     }
 
     public partial interface ICrimeValuesGetter :
@@ -822,7 +822,7 @@ namespace Mutagen.Bethesda.Starfield
         Single StealMultiplier { get; }
         UInt16 Escape { get; }
         UInt16 Piracy { get; }
-        UInt32 SmuggleMultiplier { get; }
+        Single SmuggleMultiplier { get; }
 
     }
 
@@ -1100,7 +1100,7 @@ namespace Mutagen.Bethesda.Starfield
             item.StealMultiplier = default(Single);
             item.Escape = default(UInt16);
             item.Piracy = default(UInt16);
-            item.SmuggleMultiplier = default(UInt32);
+            item.SmuggleMultiplier = default(Single);
         }
         
         #region Mutagen
@@ -1165,7 +1165,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.StealMultiplier = item.StealMultiplier.EqualsWithin(rhs.StealMultiplier);
             ret.Escape = item.Escape == rhs.Escape;
             ret.Piracy = item.Piracy == rhs.Piracy;
-            ret.SmuggleMultiplier = item.SmuggleMultiplier == rhs.SmuggleMultiplier;
+            ret.SmuggleMultiplier = item.SmuggleMultiplier.EqualsWithin(rhs.SmuggleMultiplier);
         }
         
         public string Print(
@@ -1313,7 +1313,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)CrimeValues_FieldIndex.SmuggleMultiplier) ?? true))
             {
-                if (lhs.SmuggleMultiplier != rhs.SmuggleMultiplier) return false;
+                if (!lhs.SmuggleMultiplier.EqualsWithin(rhs.SmuggleMultiplier)) return false;
             }
             return true;
         }
@@ -1552,7 +1552,9 @@ namespace Mutagen.Bethesda.Starfield
             writer.Write(item.Piracy);
             if (!item.Versioning.HasFlag(CrimeValues.VersioningBreaks.Break0))
             {
-                writer.Write(item.SmuggleMultiplier);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.SmuggleMultiplier);
             }
         }
 
@@ -1630,7 +1632,7 @@ namespace Mutagen.Bethesda.Starfield
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SmuggleMultiplier");
-            item.SmuggleMultiplier = frame.ReadUInt32();
+            item.SmuggleMultiplier = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1708,7 +1710,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single StealMultiplier => _structData.Slice(0xC, 0x4).Float();
         public UInt16 Escape => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x10, 0x2));
         public UInt16 Piracy => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x12, 0x2));
-        public UInt32 SmuggleMultiplier => _structData.Length <= 0x14 ? default(UInt32) : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x14, 0x4));
+        public Single SmuggleMultiplier => _structData.Length <= 0x14 ? default(Single) : _structData.Slice(0x14, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
