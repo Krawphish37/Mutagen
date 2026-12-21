@@ -31,6 +31,8 @@ partial class AObjectModification
         var majorMeta = frame.GetMajorRecord();
         try
         {
+            // The type is in DATA: a compressed record is looked into once inflated, as the overlay does
+            if (majorMeta.IsCompressed) majorMeta = majorMeta.Decompress(out _);
             if (!majorMeta.TryFindSubrecord(RecordTypes.DATA, out var data))
             {
                 // No DATA, deleted or not: read as unknown with no target, like the overlay
