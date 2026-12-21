@@ -526,7 +526,7 @@
   </Object>
   <Object name="SurfaceTreePatternSwapInfoComponentData" objType="Subrecord" recordType="DAT2" >
     <Fields>
-      <CustomLogic name="DataLogic" />
+      <CustomLogic name="DataLogic" fills="Data" />
       <List name="Data" binary="NoGeneration">
         <Ref>
           <Direct refName="SurfaceTreePatternSwapInfoItem" />
@@ -535,7 +535,7 @@
       <ByteArray name="Unknown" />
     </Fields>
   </Object>
-  <Object name="SurfaceTreePatternSwapInfoItem" objType="Subrecord" >
+  <Object name="SurfaceTreePatternSwapInfoItem" objType="Subrecord" enteredBy="SurfaceTreePatternSwapInfoComponentData.DataLogic" >
     <Fields>
       <FormLink name="SurfacePattern" refName="SurfacePattern" />
       <Int8 name="Unknown" />

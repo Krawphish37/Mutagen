@@ -9094,14 +9094,14 @@
     <Property name="Data" type="SurfaceTreePatternSwapInfoComponentData" field="Loqui" nullable="true" binary="Normal" subrecords="DAT2" />
   </Object>
   <Object name="SurfaceTreePatternSwapInfoComponentData" objType="Subrecord" recordTypes="DAT2">
-    <Step name="DataLogic" offset="0" />
-    <Property name="Data" type="ExtendedList&lt;SurfaceTreePatternSwapInfoItem&gt;" field="List" nullable="false" binary="NoGeneration" />
+    <Step name="DataLogic" fills="Data" offset="0" />
+    <Property name="Data" type="ExtendedList&lt;SurfaceTreePatternSwapInfoItem&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="DataLogic" />
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" />
   </Object>
-  <Object name="SurfaceTreePatternSwapInfoItem" objType="Subrecord">
-    <Property name="SurfacePattern" type="IFormLink&lt;ISurfacePatternGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown" type="SByte" field="Int8" nullable="false" binary="Normal" offset="4" length="1" />
-    <Property name="Unknown2" type="UInt32" field="UInt32" nullable="true" binary="NoGeneration" />
+  <Object name="SurfaceTreePatternSwapInfoItem" objType="Subrecord" enteredBy="SurfaceTreePatternSwapInfoComponentData.DataLogic">
+    <Property name="SurfacePattern" type="IFormLink&lt;ISurfacePatternGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="SurfaceTreePatternSwapInfoComponentData.DataLogic" />
+    <Property name="Unknown" type="SByte" field="Int8" nullable="false" binary="Normal" filledBy="SurfaceTreePatternSwapInfoComponentData.DataLogic" />
+    <Property name="Unknown2" type="UInt32" field="UInt32" nullable="true" binary="NoGeneration" filledBy="SurfaceTreePatternSwapInfoComponentData.DataLogic" />
   </Object>
   <Object name="SystemBodyHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
