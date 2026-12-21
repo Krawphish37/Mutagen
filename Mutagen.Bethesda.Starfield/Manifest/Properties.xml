@@ -106,7 +106,7 @@
   <Object name="AVirtualMachineAdapter" objType="Subrecord" abstract="true" recordTypes="VMAD">
     <Property name="Version" type="Int16" field="Int16" nullable="false" binary="Normal" offset="0" length="2" />
     <Property name="ObjectFormat" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="2" length="2" />
-    <Property name="Scripts" type="ExtendedList&lt;ScriptEntry&gt;" field="List" nullable="false" binary="Custom" offset="4" reader="Scripts" />
+    <Property name="Scripts" type="ExtendedList&lt;ScriptEntry&gt;" field="List" nullable="false" binary="Custom" offset="4" reader="Scripts" fills="Scripts" />
   </Object>
   <Object name="AVolumesUnknownEnder" objType="Subrecord" abstract="true" enteredBy="VolumesComponentItem.TypeParse,VolumesComponentItem.Ender" />
   <Object name="AcousticSpace" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="ASPC">
@@ -8539,32 +8539,32 @@
     <Property name="ScriptName" type="String" field="String" nullable="false" binary="Normal" offset="6" />
     <Property name="FragmentName" type="String" field="String" nullable="false" binary="Normal" />
   </Object>
-  <Object name="SceneScriptFragments" baseClass="ScriptFragments" objType="Subrecord">
-    <Property name="PhaseFragments" type="ExtendedList&lt;ScenePhaseFragment&gt;" field="List" nullable="false" binary="Normal" offset="1" />
+  <Object name="SceneScriptFragments" baseClass="ScriptFragments" objType="Subrecord" enteredBy="ScriptFragments.ReadFragments">
+    <Property name="PhaseFragments" type="ExtendedList&lt;ScenePhaseFragment&gt;" field="List" nullable="false" binary="Normal" filledBy="ScriptFragments.ReadFragments" />
   </Object>
   <Object name="SceneSetParentQuestStage" objType="Subrecord" recordTypes="SCQS">
     <Property name="OnBegin" type="Int16" field="Int16" nullable="false" binary="Normal" offset="0" length="2" />
     <Property name="OnEnd" type="Int16" field="Int16" nullable="false" binary="Normal" offset="2" length="2" />
   </Object>
-  <Object name="ScriptBoolListProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Data" type="ExtendedList&lt;Boolean&gt;" field="List" nullable="false" binary="Normal" offset="0" />
+  <Object name="ScriptBoolListProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Data" type="ExtendedList&lt;Boolean&gt;" field="List" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptBoolProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Data" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="0" length="1" />
+  <Object name="ScriptBoolProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Data" type="Boolean" field="Bool" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptEntry" objType="Subrecord">
-    <Property name="Name" type="String" field="String" nullable="false" binary="NoGeneration" />
-    <Property name="Flags" type="ScriptEntry.Flag" field="Enum" nullable="false" binary="NoGeneration" />
-    <Property name="Properties" type="ExtendedList&lt;ScriptProperty&gt;" field="List" nullable="false" binary="NoGeneration" />
+  <Object name="ScriptEntry" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ReadEntry">
+    <Property name="Name" type="String" field="String" nullable="false" binary="NoGeneration" filledBy="AVirtualMachineAdapter.ReadEntry" />
+    <Property name="Flags" type="ScriptEntry.Flag" field="Enum" nullable="false" binary="NoGeneration" filledBy="AVirtualMachineAdapter.ReadEntry" />
+    <Property name="Properties" type="ExtendedList&lt;ScriptProperty&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="AVirtualMachineAdapter.ReadEntry" />
   </Object>
-  <Object name="ScriptEntryStructs" objType="Subrecord">
-    <Property name="Members" type="ExtendedList&lt;ScriptProperty&gt;" field="List" nullable="false" binary="Normal" offset="0" />
+  <Object name="ScriptEntryStructs" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Members" type="ExtendedList&lt;ScriptProperty&gt;" field="List" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptFloatListProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Data" type="ExtendedList&lt;Single&gt;" field="List" nullable="false" binary="Normal" offset="0" />
+  <Object name="ScriptFloatListProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Data" type="ExtendedList&lt;Single&gt;" field="List" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptFloatProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Data" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="ScriptFloatProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Data" type="Single" field="Float" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
   <Object name="ScriptFragment" objType="Subrecord">
     <Property name="ExtraBindDataVersion" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />
@@ -8578,52 +8578,52 @@
     <Property name="ScriptName" type="String" field="String" nullable="false" binary="Normal" offset="5" />
     <Property name="FragmentName" type="String" field="String" nullable="false" binary="Normal" />
   </Object>
-  <Object name="ScriptFragments" objType="Subrecord">
-    <Property name="ExtraBindDataVersion" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />
-    <Property name="Script" type="ScriptEntry" field="Loqui" nullable="false" binary="NoGeneration" />
-    <Property name="OnBegin" type="ScriptFragment" field="Loqui" nullable="true" binary="NoGeneration" />
-    <Property name="OnEnd" type="ScriptFragment" field="Loqui" nullable="true" binary="NoGeneration" />
+  <Object name="ScriptFragments" objType="Subrecord" enteredBy="ScriptFragments.ReadFragments">
+    <Property name="ExtraBindDataVersion" type="Byte" field="UInt8" nullable="false" binary="Normal" filledBy="ScriptFragments.ReadFragments" />
+    <Property name="Script" type="ScriptEntry" field="Loqui" nullable="false" binary="NoGeneration" filledBy="ScriptFragments.ReadFragments" />
+    <Property name="OnBegin" type="ScriptFragment" field="Loqui" nullable="true" binary="NoGeneration" filledBy="ScriptFragments.ReadFragments" />
+    <Property name="OnEnd" type="ScriptFragment" field="Loqui" nullable="true" binary="NoGeneration" filledBy="ScriptFragments.ReadFragments" />
   </Object>
-  <Object name="ScriptFragmentsIndexed" objType="Subrecord">
-    <Property name="ExtraBindDataVersion" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" />
-    <Property name="Script" type="ScriptEntry" field="Loqui" nullable="false" binary="NoGeneration" />
-    <Property name="Fragments" type="ExtendedList&lt;ScriptFragmentIndexed&gt;" field="List" nullable="false" binary="NoGeneration" />
+  <Object name="ScriptFragmentsIndexed" objType="Subrecord" enteredBy="VirtualMachineAdapterIndexed.ParseScriptFragments">
+    <Property name="ExtraBindDataVersion" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="VirtualMachineAdapterIndexed.ParseScriptFragments" />
+    <Property name="Script" type="ScriptEntry" field="Loqui" nullable="false" binary="NoGeneration" filledBy="VirtualMachineAdapterIndexed.ParseScriptFragments" />
+    <Property name="Fragments" type="ExtendedList&lt;ScriptFragmentIndexed&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="VirtualMachineAdapterIndexed.ParseScriptFragments" />
   </Object>
-  <Object name="ScriptIntListProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Data" type="ExtendedList&lt;Int32&gt;" field="List" nullable="false" binary="Normal" offset="0" />
+  <Object name="ScriptIntListProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Data" type="ExtendedList&lt;Int32&gt;" field="List" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptIntProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="ScriptIntProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptObjectListProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Objects" type="ExtendedList&lt;ScriptObjectProperty&gt;" field="List" nullable="false" binary="Normal" offset="0" />
+  <Object name="ScriptObjectListProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Objects" type="ExtendedList&lt;ScriptObjectProperty&gt;" field="List" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptObjectProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Object" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Alias" type="Int16" field="Int16" nullable="false" binary="Normal" offset="4" length="2" />
-    <Property name="Unused" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="6" length="2" />
+  <Object name="ScriptObjectProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Object" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
+    <Property name="Alias" type="Int16" field="Int16" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
+    <Property name="Unused" type="UInt16" field="UInt16" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptProperty" objType="Subrecord">
-    <Property name="Name" type="String" field="String" nullable="false" binary="NoGeneration" />
-    <Property name="Flags" type="ScriptProperty.Flag" field="Enum" nullable="false" binary="NoGeneration" />
+  <Object name="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Name" type="String" field="String" nullable="false" binary="NoGeneration" filledBy="AVirtualMachineAdapter.ParseProperty" />
+    <Property name="Flags" type="ScriptProperty.Flag" field="Enum" nullable="false" binary="NoGeneration" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptStringListProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Data" type="ExtendedList&lt;String&gt;" field="List" nullable="false" binary="Normal" offset="0" />
+  <Object name="ScriptStringListProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Data" type="ExtendedList&lt;String&gt;" field="List" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptStringProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Data" type="String" field="String" nullable="false" binary="Normal" offset="0" />
+  <Object name="ScriptStringProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Data" type="String" field="String" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptStructListProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Structs" type="ExtendedList&lt;ScriptEntryStructs&gt;" field="List" nullable="false" binary="Normal" offset="0" />
+  <Object name="ScriptStructListProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Structs" type="ExtendedList&lt;ScriptEntryStructs&gt;" field="List" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptStructProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Members" type="ExtendedList&lt;ScriptEntry&gt;" field="List" nullable="false" binary="Normal" offset="0" />
+  <Object name="ScriptStructProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Members" type="ExtendedList&lt;ScriptEntry&gt;" field="List" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptVariableListProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Data" type="ExtendedList&lt;Int32&gt;" field="List" nullable="false" binary="Normal" offset="0" />
+  <Object name="ScriptVariableListProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Data" type="ExtendedList&lt;Int32&gt;" field="List" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
-  <Object name="ScriptVariableProperty" baseClass="ScriptProperty" objType="Subrecord">
-    <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="ScriptVariableProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
+    <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
   </Object>
   <Object name="SeasonalIngredientProduction" objType="Subrecord" recordTypes="PFPC">
     <Property name="Spring" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />
@@ -9531,7 +9531,7 @@
   </Object>
   <Object name="VirtualMachineAdapter" baseClass="AVirtualMachineAdapter" objType="Subrecord" recordTypes="VMAD" />
   <Object name="VirtualMachineAdapterIndexed" baseClass="AVirtualMachineAdapter" objType="Subrecord" recordTypes="VMAD">
-    <Property name="ScriptFragments" type="ScriptFragmentsIndexed" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" />
+    <Property name="ScriptFragments" type="ScriptFragmentsIndexed" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" fills="ScriptFragments" />
   </Object>
   <Object name="VoiceType" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="VTYP">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
