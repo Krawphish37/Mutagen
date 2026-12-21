@@ -8811,7 +8811,7 @@
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="SnapTemplate" type="IFormLinkNullable&lt;ISnapTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNTP" />
-    <Property name="SnapBehavior" type="IFormLinkNullable&lt;ISnapTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNBH" />
+    <Property name="SnapBehavior" type="IFormLinkNullable&lt;ISnapTemplateBehaviorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNBH" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="DefaultLayer" type="IFormLinkNullable&lt;ILayerGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DEFL" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
@@ -8826,6 +8826,7 @@
     <Property name="AmbientSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="STLS" />
     <Property name="NavmeshGeometry" type="NavmeshGeometry" field="Loqui" nullable="true" binary="Normal" subrecords="NVNM" />
     <Property name="DNAMDataTypeState" type="Static.DNAMDataType" field="Enum" nullable="false" derived="DataType" from="DNAM" />
+    <Property name="MajorFlags" type="Static.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="StaticCollection" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="SCOL">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />

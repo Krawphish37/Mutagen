@@ -158,6 +158,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Activator
 - Container
 - MoveableStatic
+- Static
 - TalkingActivator
 - TextureSet
 ### IPlaced
@@ -441,6 +442,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IBaseObject
 - IConstructibleObjectTarget
 - IItem
+- IPlaceableObject
 - IStaticTarget
 ### StaticCollection
 - IBaseObject
