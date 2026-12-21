@@ -33,30 +33,46 @@ partial class Worldspace
     }
 }
 
+internal static class WorldspaceStoredBounds
+{
+    // The lengths every file holds (739 plugins of the Fallout 4 data folder, 424 WRLD each: NAM0 and NAM9 8 bytes,
+    // ONAM 16). Any other length is refused, as official refused a short one (it read past the end).
+    internal static ReadOnlyMemorySlice<byte> Exact(ReadOnlyMemorySlice<byte> content, string type, int length)
+    {
+        if (content.Length != length)
+        {
+            throw new MalformedDataException($"WRLD {type} of {content.Length} bytes: files hold {length}");
+        }
+        return content;
+    }
+
+    internal static ReadOnlySpan<byte> Exact(ReadOnlySpan<byte> content, string type, int length)
+    {
+        if (content.Length != length)
+        {
+            throw new MalformedDataException($"WRLD {type} of {content.Length} bytes: files hold {length}");
+        }
+        return content;
+    }
+}
+
 partial class WorldspaceBinaryCreateTranslation
 {
     // ONAM holds both world map offset fields. It is read and written by hand so that it can be absent: a partial form
     // (record flag 0x4000) holds only what it changes (AmericaRising2.esm, WRLD 00003C and 000F94 have no ONAM).
     public static partial void FillBinaryWorldMapOffsetScaleCustom(MutagenFrame frame, IWorldspaceInternal item, PreviousParse lastParsed)
     {
-        var content = frame.ReadSubrecord().Content;
-        if (content.Length >= 4)
-        {
-            item.WorldMapOffsetScale = BinaryPrimitives.ReadSingleLittleEndian(content);
-        }
-        if (content.Length >= 16)
-        {
-            item.WorldMapCellOffset = new P3Float(
-                BinaryPrimitives.ReadSingleLittleEndian(content.Slice(4)),
-                BinaryPrimitives.ReadSingleLittleEndian(content.Slice(8)),
-                BinaryPrimitives.ReadSingleLittleEndian(content.Slice(12)));
-        }
+        var content = WorldspaceStoredBounds.Exact(frame.ReadSubrecord().Content, "ONAM", 16);
+        item.WorldMapOffsetScale = BinaryPrimitives.ReadSingleLittleEndian(content);
+        item.WorldMapCellOffset = new P3Float(
+            BinaryPrimitives.ReadSingleLittleEndian(content.Slice(4)),
+            BinaryPrimitives.ReadSingleLittleEndian(content.Slice(8)),
+            BinaryPrimitives.ReadSingleLittleEndian(content.Slice(12)));
     }
 
     public static partial void FillBinaryObjectBoundsMinCustom(MutagenFrame frame, IWorldspaceInternal item, PreviousParse lastParsed)
     {
-        var content = frame.ReadSubrecord().Content;
-        if (content.Length < 8) return;
+        var content = WorldspaceStoredBounds.Exact(frame.ReadSubrecord().Content, "NAM0", 8);
         item.ObjectBoundsMin = new P2Float(
             BinaryPrimitives.ReadSingleLittleEndian(content) / 4096f,
             BinaryPrimitives.ReadSingleLittleEndian(content.Slice(4)) / 4096f);
@@ -64,8 +80,7 @@ partial class WorldspaceBinaryCreateTranslation
 
     public static partial void FillBinaryObjectBoundsMaxCustom(MutagenFrame frame, IWorldspaceInternal item, PreviousParse lastParsed)
     {
-        var content = frame.ReadSubrecord().Content;
-        if (content.Length < 8) return;
+        var content = WorldspaceStoredBounds.Exact(frame.ReadSubrecord().Content, "NAM9", 8);
         item.ObjectBoundsMax = new P2Float(
             BinaryPrimitives.ReadSingleLittleEndian(content) / 4096f,
             BinaryPrimitives.ReadSingleLittleEndian(content.Slice(4)) / 4096f);
@@ -213,14 +228,14 @@ partial class WorldspaceBinaryOverlay
     private int? _onamLocation;
 
     private ReadOnlyMemorySlice<byte>? OnamContent => _onamLocation is { } loc
-        ? HeaderTranslation.ExtractSubrecordMemory(_recordData, loc, _package.MetaData.Constants)
+        ? WorldspaceStoredBounds.Exact(HeaderTranslation.ExtractSubrecordMemory(_recordData, loc, _package.MetaData.Constants), "ONAM", 16)
         : default(ReadOnlyMemorySlice<byte>?);
 
-    public partial Single? GetWorldMapOffsetScaleCustom() => OnamContent is { Length: >= 4 } c
+    public partial Single? GetWorldMapOffsetScaleCustom() => OnamContent is { } c
         ? BinaryPrimitives.ReadSingleLittleEndian(c)
         : null;
 
-    public P3Float? WorldMapCellOffset => OnamContent is { Length: >= 16 } c
+    public P3Float? WorldMapCellOffset => OnamContent is { } c
         ? new P3Float(
             BinaryPrimitives.ReadSingleLittleEndian(c.Slice(4)),
             BinaryPrimitives.ReadSingleLittleEndian(c.Slice(8)),
@@ -235,7 +250,7 @@ partial class WorldspaceBinaryOverlay
     private int? _boundsMinLocation;
 
     public partial P2Float? GetObjectBoundsMinCustom() => _boundsMinLocation is { } loc
-        && HeaderTranslation.ExtractSubrecordMemory(_recordData, loc, _package.MetaData.Constants) is { Length: >= 8 } c
+        && WorldspaceStoredBounds.Exact(HeaderTranslation.ExtractSubrecordMemory(_recordData, loc, _package.MetaData.Constants), "NAM0", 8) is var c
         ? new P2Float(
             BinaryPrimitives.ReadSingleLittleEndian(c) / 4096f,
             BinaryPrimitives.ReadSingleLittleEndian(c.Slice(4)) / 4096f)
@@ -249,7 +264,7 @@ partial class WorldspaceBinaryOverlay
     private int? _boundsMaxLocation;
 
     public partial P2Float? GetObjectBoundsMaxCustom() => _boundsMaxLocation is { } loc
-        && HeaderTranslation.ExtractSubrecordMemory(_recordData, loc, _package.MetaData.Constants) is { Length: >= 8 } c
+        && WorldspaceStoredBounds.Exact(HeaderTranslation.ExtractSubrecordMemory(_recordData, loc, _package.MetaData.Constants), "NAM9", 8) is var c
         ? new P2Float(
             BinaryPrimitives.ReadSingleLittleEndian(c) / 4096f,
             BinaryPrimitives.ReadSingleLittleEndian(c.Slice(4)) / 4096f)
