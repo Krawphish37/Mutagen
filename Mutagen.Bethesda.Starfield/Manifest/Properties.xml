@@ -113,7 +113,7 @@
   <Object name="AcousticSpace" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="ASPC">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="LoopingSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="ASLS" />
     <Property name="InteriorSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="WED0" />
@@ -142,7 +142,7 @@
   <Object name="Activator" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="ACTI">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="SnapTemplate" type="IFormLinkNullable&lt;ISnapTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNTP" />
@@ -241,7 +241,7 @@
   <Object name="AddonNode" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="ADDN">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="NodeIndex" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="DATA" />
@@ -360,7 +360,7 @@
   <Object name="Ammunition" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="AMMO">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
@@ -446,7 +446,7 @@
   <Object name="Armor" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="ARMO">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -536,7 +536,7 @@
   <Object name="ArtObject" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="ARTO">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
@@ -593,14 +593,14 @@
   </Object>
   <Object name="AudioOcclusionPrimitive" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="AOPF">
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Obstruction" type="Single" field="Float" nullable="true" binary="Normal" subrecords="OBSV" />
     <Property name="Occlusion" type="Single" field="Float" nullable="true" binary="Normal" subrecords="OCCV" />
   </Object>
   <Object name="BendableSpline" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="BNDS">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="true" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="DefaultNumberOfTiles" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="0" length="4" />
     <Property name="DefaultNumberOfSlices" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DNAM" offset="4" length="2" />
@@ -698,7 +698,7 @@
   <Object name="BiomeMarker" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="BMMO">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
@@ -920,7 +920,7 @@
   <Object name="Book" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="BOOK">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="DefaultLayer" type="IFormLinkNullable&lt;ILayerGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DEFL" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
@@ -1454,7 +1454,7 @@
   <Object name="Container" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CONT">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
@@ -1730,7 +1730,7 @@
   <Object name="Door" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="DOOR">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="SnapTemplate" type="IFormLinkNullable&lt;ISnapTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNTP" />
@@ -1937,7 +1937,7 @@
   </Object>
   <Object name="Explosion" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="EXPL">
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="DefaultLayer" type="IFormLinkNullable&lt;ILayerGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DEFL" />
@@ -2086,7 +2086,7 @@
   <Object name="Flora" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="FLOR">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
@@ -2170,7 +2170,7 @@
   <Object name="Furniture" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="FURN">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="SnapTemplate" type="IFormLinkNullable&lt;ISnapTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNTP" />
@@ -2282,7 +2282,7 @@
   <Object name="GenericBaseForm" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="GBFM">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Filter" type="String" field="String" nullable="true" binary="Normal" subrecords="FLTR" />
@@ -4159,7 +4159,7 @@
   </Object>
   <Object name="Grass" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="GRAS">
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
@@ -4402,7 +4402,7 @@
   <Object name="Hazard" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="HAZD">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -4465,7 +4465,7 @@
   <Object name="IdleMarker" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="IDLM">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
     <Property name="Flags" type="IdleMarker.Flag" field="Enum" nullable="true" binary="Normal" subrecords="IDLF" />
     <Step name="AnimationCount" subrecords="IDLC" />
@@ -4519,7 +4519,7 @@
   <Object name="Ingestible" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="ALCH">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
@@ -5664,7 +5664,7 @@
   <Object name="Key" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="KEYM">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
@@ -5732,7 +5732,7 @@
   <Object name="LegendaryItem" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="LGDI">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="true" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="FLLD" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="FLLD" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
@@ -5803,7 +5803,7 @@
   <Object name="LeveledBaseForm" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="LVLB">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
@@ -5830,7 +5830,7 @@
   <Object name="LeveledItem" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="LVLI">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
@@ -5864,7 +5864,7 @@
   <Object name="LeveledNpc" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="LVLN">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
@@ -5892,7 +5892,7 @@
   <Object name="LeveledPackIn" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="LVLP">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
@@ -5936,7 +5936,7 @@
   <Object name="Light" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="LIGH">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="DefaultLayer" type="IFormLinkNullable&lt;ILayerGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DEFL" />
@@ -6396,7 +6396,7 @@
   <Object name="MiscItem" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="MISC">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
@@ -6463,7 +6463,7 @@
   <Object name="MoveableStatic" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="MSTT">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="SnapTemplate" type="IFormLinkNullable&lt;ISnapTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNTP" />
@@ -6629,7 +6629,7 @@
   <Object name="Note" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="NOTE">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -6654,7 +6654,7 @@
   <Object name="Npc" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="NPC_">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
@@ -6896,7 +6896,7 @@
   <Object name="ObjectEffect" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="ENCH">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="MAGF" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="MAGF" />
@@ -7105,7 +7105,7 @@
   <Object name="PackIn" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PKIN">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="SnapTemplate" type="IFormLinkNullable&lt;ISnapTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNTP" />
@@ -7856,7 +7856,7 @@
   <Object name="ProjectedDecal" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PDCL">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
@@ -7874,7 +7874,7 @@
   <Object name="Projectile" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PROJ">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
@@ -8608,7 +8608,7 @@
   <Object name="SnapTemplateNode" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="STND">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
@@ -8626,7 +8626,7 @@
   <Object name="SoundEchoMarker" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="SECH">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="Description" type="String" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="Markers" type="ExtendedList&lt;EchoMarker&gt;" field="List" nullable="false" binary="Normal" subrecords="ECHO,ECHE" />
@@ -8644,7 +8644,7 @@
   <Object name="SoundMarker" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="SOUN">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
     <Property name="SMLS" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="SMLS" />
@@ -8710,7 +8710,7 @@
   <Object name="Spell" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="SPEL">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
     <Property name="EquipmentType" type="IFormLinkNullable&lt;IEquipTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ETYP" />
@@ -8803,7 +8803,7 @@
   <Object name="Static" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="STAT">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="PTTA" type="PTTA" field="Loqui" nullable="true" binary="Normal" subrecords="PTTA" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
@@ -8827,7 +8827,7 @@
   <Object name="StaticCollection" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="SCOL">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="SnapTemplate" type="IFormLinkNullable&lt;ISnapTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNTP" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
@@ -8976,7 +8976,7 @@
   </Object>
   <Object name="TalkingActivator" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="TACT">
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
@@ -9012,7 +9012,7 @@
   <Object name="Terminal" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="TERM">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapterIndexed" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="SnapTemplate" type="IFormLinkNullable&lt;ISnapTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNTP" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
@@ -9497,7 +9497,7 @@
   <Object name="Weapon" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="WEAP">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
-    <Property name="DirtinessScale" type="Percent" field="Percent" nullable="false" binary="Normal" subrecords="ODTY" />
+    <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />

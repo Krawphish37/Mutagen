@@ -4,7 +4,7 @@
     <!-- One record in any plugin: kgcShip_TACT_MQ05_HeimdallMainframe (0BB237:kinggathcreations_spaceship.esm). Only the subrecords it holds are defined; VNAM points at a VoiceType. -->
     <Fields>
       <RefDirect name="ObjectBounds" refName="ObjectBounds" nullable="False" />
-      <Percent name="DirtinessScale" recordType="ODTY" nullable="False" />
+      <Float name="DirtinessScale" recordType="ODTY" nullable="False" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <RefDirect name="Model" refName="Model" />
       <List name="Keywords" counterRecType="KSIZ" recordType="KWDA">
