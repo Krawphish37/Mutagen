@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="FormFolderKeywordList" recordType="FFKW" objType="Record" baseClass="StarfieldMajorRecord">
+  <Object name="FormFolderKeywordList" recordType="FFKW" objType="Record" baseClass="StarfieldMajorRecord" engineClass="BGSFormFolderKeywordList" ckName="Form Folder Keywords">
     <Fields>
       <RefDirect name="Reflection" refName="Reflection" overflowRecordType="XXXX" />
     </Fields>
