@@ -165,7 +165,9 @@
   </Object>
   <Object name="ExternalEmittance" objType="Subrecord" recordType="XEED" >
     <Fields>
-      <ByteArray name="Data" byteLength="8" nullable="false" />
+      <Float name="Unknown1" />
+      <UInt8 name="Unknown2" />
+      <ByteArray name="Unknown3" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="VolumeReflectionProbeOffsetIntensity" objType="Subrecord" recordType="XVOI" >

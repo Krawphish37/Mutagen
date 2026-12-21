@@ -2015,7 +2015,9 @@
     <Property name="EXBS" type="String" field="String" nullable="false" binary="Normal" subrecords="EXBS" />
   </Object>
   <Object name="ExternalEmittance" objType="Subrecord" recordTypes="XEED">
-    <Property name="Data" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="0" length="8" />
+    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Unknown2" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="4" length="1" />
+    <Property name="Unknown3" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="5" length="3" />
   </Object>
   <Object name="ExtraData" objType="Subrecord" recordTypes="COED">
     <Property name="Owner" type="OwnerTarget" field="Loqui" nullable="false" binary="Custom" offset="0" length="8" reader="Owner" classMember="handWritten" />
