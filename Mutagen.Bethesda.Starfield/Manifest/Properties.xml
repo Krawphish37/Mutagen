@@ -2160,12 +2160,12 @@
   </Object>
   <Object name="FootstepSet" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="FSTS">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
-    <Step name="Count" subrecords="XCNT" />
-    <Property name="WalkFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
-    <Property name="RunFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
-    <Property name="SprintFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
-    <Property name="SneakFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
-    <Property name="SwimFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
+    <Step name="Count" fills="WalkFootsteps,RunFootsteps,SprintFootsteps,SneakFootsteps,SwimFootsteps" subrecords="XCNT" />
+    <Property name="WalkFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="Count" />
+    <Property name="RunFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="Count" />
+    <Property name="SprintFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="Count" />
+    <Property name="SneakFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="Count" />
+    <Property name="SwimFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="Count" />
   </Object>
   <Object name="ForceData" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="FORC">
     <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />

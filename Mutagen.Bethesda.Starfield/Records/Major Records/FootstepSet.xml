@@ -3,7 +3,7 @@
   <Object name="FootstepSet" recordType="FSTS" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
-      <CustomLogic name="Count" recordType="XCNT" />
+      <CustomLogic name="Count" recordType="XCNT" fills="WalkFootsteps,RunFootsteps,SprintFootsteps,SneakFootsteps,SwimFootsteps" />
       <List name="WalkFootsteps" binary="NoGeneration">
         <FormLink refName="Footstep" />
       </List>
