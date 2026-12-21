@@ -787,7 +787,9 @@
     <Property name="Conditions" type="IFormLink&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="Race.BipedObjects" />
   </Object>
   <Object name="BlockCellHeightGridComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="DATA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DATA" />
+    <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
+    <Property name="Unknown2" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
+    <Property name="Unknown3" type="ExtendedList&lt;Single&gt;" field="List" nullable="false" binary="Normal" data="DATA" offset="8" />
   </Object>
   <Object name="BlockEditorMetaDataComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="UnknownString1" type="String" field="String" nullable="false" binary="Normal" data="DAT2" offset="0" />

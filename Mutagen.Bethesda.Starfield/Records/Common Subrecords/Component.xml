@@ -498,7 +498,15 @@
   </Object>
   <Object name="BlockCellHeightGridComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSBlockCellHeighGrid_Component">
     <Fields>
-      <ByteArray name="DATA" recordType="DATA" />
+      <Data recordType="DATA">
+        <Fields>
+          <UInt32 name="Unknown1" />
+          <UInt32 name="Unknown2" />
+          <List name="Unknown3" counterLength="4">
+            <Float />
+          </List>
+        </Fields>
+      </Data>
     </Fields>
   </Object>
   <Object name="BlockHeightAdjustmentComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BlockHeightAdjustment_Component">
