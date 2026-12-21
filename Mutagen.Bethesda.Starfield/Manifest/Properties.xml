@@ -6139,7 +6139,8 @@
   <Object name="LocationCellEnablePoint" objType="Subrecord">
     <Property name="Actor" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Ref" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="SetEnableStateToOppositeOfParent" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="SetEnableStateToOppositeOfParent" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="8" length="1" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
   </Object>
   <Object name="LocationCellStaticReference" objType="Subrecord">
     <Property name="LocationRefType" type="IFormLink&lt;ILocationReferenceTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />

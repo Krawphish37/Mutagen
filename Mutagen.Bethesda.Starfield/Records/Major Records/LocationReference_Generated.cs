@@ -76,7 +76,8 @@ namespace Mutagen.Bethesda.Starfield
         public P2Int16 Grid { get; set; } = default(P2Int16);
         #endregion
         #region Unknown
-        public Int32 Unknown { get; set; } = default(Int32);
+        public static readonly Int32 UnknownDefault = -1;
+        public Int32 Unknown { get; set; } = UnknownDefault;
         #endregion
 
         #region To String
@@ -811,7 +812,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Actor.Clear();
             item.Location.Clear();
             item.Grid = default(P2Int16);
-            item.Unknown = default(Int32);
+            item.Unknown = LocationReference.UnknownDefault;
         }
         
         #region Mutagen

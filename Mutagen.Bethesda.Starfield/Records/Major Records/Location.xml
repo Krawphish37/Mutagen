@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="Location" recordType="LCTN" objType="Record" baseClass="StarfieldMajorRecord" majorFlag="true" >
+  <Object name="Location" recordType="LCTN" objType="Record" baseClass="StarfieldMajorRecord" majorFlag="true" partialForm="true" >
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <RefList name="Properties" refName="ObjectProperty" recordType="PRPS" />
@@ -83,7 +83,8 @@
         <Interface>IComplexLocation</Interface>
       </FormLink>
       <P2Int16 name="Grid" swapCoords="true" />
-      <Int32 name="Unknown" />
+      <!-- -1 on every entry in the plugins in Data -->
+      <Int32 name="Unknown" default="-1" />
     </Fields>
   </Object>
   <Object name="LocationCellUniqueReference" objType="Subrecord">
@@ -131,7 +132,8 @@
       <FormLink name="Ref">
         <Interface>IPlaced</Interface>
       </FormLink>
-      <Bool name="SetEnableStateToOppositeOfParent" byteLength="4" importantByteLength="1" />
+      <Bool name="SetEnableStateToOppositeOfParent" byteLength="1" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
 </Loqui>
