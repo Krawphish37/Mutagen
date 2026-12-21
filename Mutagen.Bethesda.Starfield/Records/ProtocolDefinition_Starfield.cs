@@ -922,6 +922,7 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             LocationReferenceType_Registration.Instance,
             LocationTarget_Registration.Instance,
             LocationTargetRadius_Registration.Instance,
+            LocationUnknownKeyword_Registration.Instance,
             LockData_Registration.Instance,
             LodOwnerComponent_Registration.Instance,
             MagicEffect_Registration.Instance,

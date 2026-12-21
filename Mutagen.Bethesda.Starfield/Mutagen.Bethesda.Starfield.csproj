@@ -6925,5 +6925,8 @@
     <Compile Include="Records\Major Records\LegendaryItemQualityCost_Generated.cs">
       <DependentUpon>LegendaryItem.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\LocationUnknownKeyword_Generated.cs">
+      <DependentUpon>LocationTargetRadius.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

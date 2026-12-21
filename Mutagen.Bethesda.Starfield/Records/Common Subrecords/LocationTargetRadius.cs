@@ -35,6 +35,9 @@ public partial class LocationTargetRadius
     
 partial class LocationTargetRadiusBinaryCreateTranslation
 {
+    // Location type 16: read with a keyword into LocationUnknownKeyword; not named
+    public const int UnknownKeywordType = 16;
+
     public static ALocationTarget GetLocationTarget(MutagenFrame frame)
     {
         var type = (LocationTargetRadius.LocationType)frame.ReadInt32();
@@ -62,6 +65,11 @@ partial class LocationTargetRadiusBinaryCreateTranslation
                 };
             case LocationTargetRadius.LocationType.LinkedReference:
                 return new LocationKeyword()
+                {
+                    Link = FormKeyBinaryTranslation.Instance.Parse(frame).ToLink<IKeywordGetter>()
+                };
+            case (LocationTargetRadius.LocationType)UnknownKeywordType:
+                return new LocationUnknownKeyword()
                 {
                     Link = FormKeyBinaryTranslation.Instance.Parse(frame).ToLink<IKeywordGetter>()
                 };
@@ -106,6 +114,10 @@ partial class LocationTargetRadiusBinaryWriteTranslation
             case LocationKeyword keyw:
                 writer.Write((int)LocationTargetRadius.LocationType.LinkedReference);
                 FormKeyBinaryTranslation.Instance.Write(writer, keyw.Link);
+                break;
+            case LocationUnknownKeyword unknownKeyword:
+                writer.Write(LocationTargetRadiusBinaryCreateTranslation.UnknownKeywordType);
+                FormKeyBinaryTranslation.Instance.Write(writer, unknownKeyword.Link);
                 break;
             case LocationFallback fallback:
                 writer.Write((int)fallback.Type);

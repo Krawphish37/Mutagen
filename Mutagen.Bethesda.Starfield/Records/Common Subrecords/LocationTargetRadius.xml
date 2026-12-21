@@ -38,6 +38,12 @@
       <FormLink name="Link" refName="Keyword" />
     </Fields>
   </Object>
+  <!-- Type 16: its value is a keyword (DefaultPackageTemplate_Sandbox 0301C6:Starfield.esm -> DMP_Room_SandboxKeyword) -->
+  <Object name="LocationUnknownKeyword" baseClass="ALocationTarget" objType="Subrecord">
+    <Fields>
+      <FormLink name="Link" refName="Keyword" />
+    </Fields>
+  </Object>
   <Object name="LocationFallback" baseClass="ALocationTarget" objType="Subrecord">
     <Fields>
       <Enum name="Type" enumName="LocationTargetRadius.LocationType" byteLength="4" />

@@ -6240,6 +6240,9 @@
     <Break />
     <Property name="CollectionIndex" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
+  <Object name="LocationUnknownKeyword" baseClass="ALocationTarget" objType="Subrecord">
+    <Property name="Link" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+  </Object>
   <Object name="LockData" objType="Subrecord" recordTypes="XLOC">
     <Property name="Versioning" type="LockData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="Level" type="LockLevel" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
