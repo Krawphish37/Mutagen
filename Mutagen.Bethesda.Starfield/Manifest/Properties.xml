@@ -6735,6 +6735,7 @@
     <Property name="TemplateActors" type="TemplateActors" field="Loqui" nullable="true" binary="Normal" subrecords="TPTA" />
     <Property name="Race" type="IFormLink&lt;IRaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="RNAM" />
     <Property name="ActorEffect" type="ExtendedList&lt;IFormLinkGetter&lt;ISpellRecordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="SPLO" />
+    <Property name="Destructible" type="Destructible" field="Loqui" nullable="true" binary="Normal" subrecords="DEST,DAMC,DSDL,DSTD" />
     <Property name="Skin" type="IFormLinkNullable&lt;IArmorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="WNAM" />
     <Property name="AttackRace" type="IFormLinkNullable&lt;IRaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ATKR" />
     <Property name="Attacks" type="ExtendedList&lt;Attack&gt;" field="List" nullable="false" binary="Normal" subrecords="ATKD,ATKE,ATKW,ATKS,ATKT" />

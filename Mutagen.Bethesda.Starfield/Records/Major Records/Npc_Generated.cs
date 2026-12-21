@@ -270,6 +270,24 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
+        #region Destructible
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Destructible? _Destructible;
+        /// <summary>
+        /// Aspects: IHasDestructible
+        /// </summary>
+        public Destructible? Destructible
+        {
+            get => _Destructible;
+            set => _Destructible = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IDestructibleGetter? INpcGetter.Destructible => this.Destructible;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IDestructibleGetter? IHasDestructibleGetter.Destructible => this.Destructible;
+        #endregion
+        #endregion
         #region Skin
         private readonly IFormLinkNullable<IArmorGetter> _Skin = new FormLinkNullable<IArmorGetter>();
         public IFormLinkNullable<IArmorGetter> Skin
@@ -906,6 +924,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.TemplateActors = new MaskItem<TItem, TemplateActors.Mask<TItem>?>(initialValue, new TemplateActors.Mask<TItem>(initialValue));
                 this.Race = initialValue;
                 this.ActorEffect = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(initialValue, new Destructible.Mask<TItem>(initialValue));
                 this.Skin = initialValue;
                 this.AttackRace = initialValue;
                 this.Attacks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Attack.Mask<TItem>?>>?>(initialValue, []);
@@ -1008,6 +1027,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem TemplateActors,
                 TItem Race,
                 TItem ActorEffect,
+                TItem Destructible,
                 TItem Skin,
                 TItem AttackRace,
                 TItem Attacks,
@@ -1109,6 +1129,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.TemplateActors = new MaskItem<TItem, TemplateActors.Mask<TItem>?>(TemplateActors, new TemplateActors.Mask<TItem>(TemplateActors));
                 this.Race = Race;
                 this.ActorEffect = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ActorEffect, []);
+                this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(Destructible, new Destructible.Mask<TItem>(Destructible));
                 this.Skin = Skin;
                 this.AttackRace = AttackRace;
                 this.Attacks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Attack.Mask<TItem>?>>?>(Attacks, []);
@@ -1210,6 +1231,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, TemplateActors.Mask<TItem>?>? TemplateActors { get; set; }
             public TItem Race;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ActorEffect;
+            public MaskItem<TItem, Destructible.Mask<TItem>?>? Destructible { get; set; }
             public TItem Skin;
             public TItem AttackRace;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Attack.Mask<TItem>?>>?>? Attacks;
@@ -1313,6 +1335,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.TemplateActors, rhs.TemplateActors)) return false;
                 if (!object.Equals(this.Race, rhs.Race)) return false;
                 if (!object.Equals(this.ActorEffect, rhs.ActorEffect)) return false;
+                if (!object.Equals(this.Destructible, rhs.Destructible)) return false;
                 if (!object.Equals(this.Skin, rhs.Skin)) return false;
                 if (!object.Equals(this.AttackRace, rhs.AttackRace)) return false;
                 if (!object.Equals(this.Attacks, rhs.Attacks)) return false;
@@ -1408,6 +1431,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.TemplateActors);
                 hash.Add(this.Race);
                 hash.Add(this.ActorEffect);
+                hash.Add(this.Destructible);
                 hash.Add(this.Skin);
                 hash.Add(this.AttackRace);
                 hash.Add(this.Attacks);
@@ -1563,6 +1587,11 @@ namespace Mutagen.Bethesda.Starfield
                             if (!eval(item.Value)) return false;
                         }
                     }
+                }
+                if (Destructible != null)
+                {
+                    if (!eval(this.Destructible.Overall)) return false;
+                    if (this.Destructible.Specific != null && !this.Destructible.Specific.All(eval)) return false;
                 }
                 if (!eval(this.Skin)) return false;
                 if (!eval(this.AttackRace)) return false;
@@ -1905,6 +1934,11 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (Destructible != null)
+                {
+                    if (eval(this.Destructible.Overall)) return true;
+                    if (this.Destructible.Specific != null && this.Destructible.Specific.Any(eval)) return true;
+                }
                 if (eval(this.Skin)) return true;
                 if (eval(this.AttackRace)) return true;
                 if (this.Attacks != null)
@@ -2238,6 +2272,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                obj.Destructible = this.Destructible == null ? null : new MaskItem<R, Destructible.Mask<R>?>(eval(this.Destructible.Overall), this.Destructible.Specific?.Translate(eval));
                 obj.Skin = eval(this.Skin);
                 obj.AttackRace = eval(this.AttackRace);
                 if (Attacks != null)
@@ -2683,6 +2718,10 @@ namespace Mutagen.Bethesda.Starfield
                                 }
                             }
                         }
+                    }
+                    if (printMask?.Destructible?.Overall ?? true)
+                    {
+                        Destructible?.Print(sb);
                     }
                     if (printMask?.Skin ?? true)
                     {
@@ -3233,6 +3272,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, TemplateActors.ErrorMask?>? TemplateActors;
             public Exception? Race;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ActorEffect;
+            public MaskItem<Exception?, Destructible.ErrorMask?>? Destructible;
             public Exception? Skin;
             public Exception? AttackRace;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Attack.ErrorMask?>>?>? Attacks;
@@ -3355,6 +3395,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Race;
                     case Npc_FieldIndex.ActorEffect:
                         return ActorEffect;
+                    case Npc_FieldIndex.Destructible:
+                        return Destructible;
                     case Npc_FieldIndex.Skin:
                         return Skin;
                     case Npc_FieldIndex.AttackRace:
@@ -3568,6 +3610,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Npc_FieldIndex.ActorEffect:
                         this.ActorEffect = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                        break;
+                    case Npc_FieldIndex.Destructible:
+                        this.Destructible = new MaskItem<Exception?, Destructible.ErrorMask?>(ex, null);
                         break;
                     case Npc_FieldIndex.Skin:
                         this.Skin = ex;
@@ -3850,6 +3895,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Npc_FieldIndex.ActorEffect:
                         this.ActorEffect = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
+                    case Npc_FieldIndex.Destructible:
+                        this.Destructible = (MaskItem<Exception?, Destructible.ErrorMask?>?)obj;
+                        break;
                     case Npc_FieldIndex.Skin:
                         this.Skin = (Exception?)obj;
                         break;
@@ -4081,6 +4129,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (TemplateActors != null) return true;
                 if (Race != null) return true;
                 if (ActorEffect != null) return true;
+                if (Destructible != null) return true;
                 if (Skin != null) return true;
                 if (AttackRace != null) return true;
                 if (Attacks != null) return true;
@@ -4280,6 +4329,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                Destructible?.Print(sb);
                 {
                     sb.AppendItem(Skin, "Skin");
                 }
@@ -4752,6 +4802,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.TemplateActors = this.TemplateActors.Combine(rhs.TemplateActors, (l, r) => l.Combine(r));
                 ret.Race = this.Race.Combine(rhs.Race);
                 ret.ActorEffect = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ActorEffect?.Overall, rhs.ActorEffect?.Overall), Noggog.ExceptionExt.Combine(this.ActorEffect?.Specific, rhs.ActorEffect?.Specific));
+                ret.Destructible = this.Destructible.Combine(rhs.Destructible, (l, r) => l.Combine(r));
                 ret.Skin = this.Skin.Combine(rhs.Skin);
                 ret.AttackRace = this.AttackRace.Combine(rhs.AttackRace);
                 ret.Attacks = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Attack.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Attacks?.Overall, rhs.Attacks?.Overall), Noggog.ExceptionExt.Combine(this.Attacks?.Specific, rhs.Attacks?.Specific));
@@ -4864,6 +4915,7 @@ namespace Mutagen.Bethesda.Starfield
             public TemplateActors.TranslationMask? TemplateActors;
             public bool Race;
             public bool ActorEffect;
+            public Destructible.TranslationMask? Destructible;
             public bool Skin;
             public bool AttackRace;
             public Attack.TranslationMask? Attacks;
@@ -5036,6 +5088,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((TemplateActors != null ? TemplateActors.OnOverall : DefaultOn, TemplateActors?.GetCrystal()));
                 ret.Add((Race, null));
                 ret.Add((ActorEffect, null));
+                ret.Add((Destructible != null ? Destructible.OnOverall : DefaultOn, Destructible?.GetCrystal()));
                 ret.Add((Skin, null));
                 ret.Add((AttackRace, null));
                 ret.Add((Attacks == null ? DefaultOn : !Attacks.GetCrystal().CopyNothing, Attacks?.GetCrystal()));
@@ -5258,6 +5311,7 @@ namespace Mutagen.Bethesda.Starfield
         IBaseObject,
         IConstructibleObjectTarget,
         IFormLinkContainer,
+        IHasDestructible,
         IHasVoiceType,
         IHaveVirtualMachineAdapter,
         IKeyworded<IKeywordGetter>,
@@ -5305,6 +5359,10 @@ namespace Mutagen.Bethesda.Starfield
         new TemplateActors? TemplateActors { get; set; }
         new IFormLink<IRaceGetter> Race { get; set; }
         new ExtendedList<IFormLinkGetter<ISpellRecordGetter>> ActorEffect { get; }
+        /// <summary>
+        /// Aspects: IHasDestructible
+        /// </summary>
+        new Destructible? Destructible { get; set; }
         new IFormLinkNullable<IArmorGetter> Skin { get; set; }
         new IFormLinkNullable<IRaceGetter> AttackRace { get; set; }
         new ExtendedList<Attack> Attacks { get; }
@@ -5399,6 +5457,7 @@ namespace Mutagen.Bethesda.Starfield
         IBinaryItem,
         IConstructibleObjectTargetGetter,
         IFormLinkContainerGetter,
+        IHasDestructibleGetter,
         IHasVoiceTypeGetter,
         IHaveVirtualMachineAdapterGetter,
         IKeywordedGetter<IKeywordGetter>,
@@ -5450,6 +5509,12 @@ namespace Mutagen.Bethesda.Starfield
         ITemplateActorsGetter? TemplateActors { get; }
         IFormLinkGetter<IRaceGetter> Race { get; }
         IReadOnlyList<IFormLinkGetter<ISpellRecordGetter>> ActorEffect { get; }
+        #region Destructible
+        /// <summary>
+        /// Aspects: IHasDestructibleGetter
+        /// </summary>
+        IDestructibleGetter? Destructible { get; }
+        #endregion
         IFormLinkNullableGetter<IArmorGetter> Skin { get; }
         IFormLinkNullableGetter<IRaceGetter> AttackRace { get; }
         IReadOnlyList<IAttackGetter> Attacks { get; }
@@ -5732,72 +5797,73 @@ namespace Mutagen.Bethesda.Starfield
         TemplateActors = 30,
         Race = 31,
         ActorEffect = 32,
-        Skin = 33,
-        AttackRace = 34,
-        Attacks = 35,
-        SpectatorOverridePackageList = 36,
-        CombatOverridePackageList = 37,
-        Perks = 38,
-        Properties = 39,
-        ForcedLocations = 40,
-        NativeTerminal = 41,
-        Items = 42,
-        Aggression = 43,
-        Confidence = 44,
-        EnergyLevel = 45,
-        Responsibility = 46,
-        Mood = 47,
-        Assistance = 48,
-        UnknownAIDT = 49,
-        Packages = 50,
-        FLEE = 51,
-        RDSAs = 52,
-        Keywords = 53,
-        AttachParentSlots = 54,
-        ObjectTemplates = 55,
-        STOPMarker = 56,
-        Class = 57,
-        Name = 58,
-        ShortName = 59,
-        LongName = 60,
-        CalculatedHealth = 61,
-        CalculatedActionPoints = 62,
-        FarAwayModelDistance = 63,
-        GearedUpWeapons = 64,
-        Unused = 65,
-        HCLR = 66,
-        BCLR = 67,
-        HeadParts = 68,
-        CombatStyle = 69,
-        NAM5 = 70,
-        HeightMin = 71,
-        HeightMax = 72,
-        Weight = 73,
-        Sounds = 74,
-        InheritsSoundsFrom = 75,
-        CompanionInfoQuest = 76,
-        CompanionInfoDialogue = 77,
-        DefaultOutfit = 78,
-        SpaceOutfit = 79,
-        DefaultPackageList = 80,
-        CrimeFaction = 81,
-        FormationFaction = 82,
-        Tints = 83,
-        BodyMorphRegionValues = 84,
-        FaceDialPositions = 85,
-        FaceMorphs = 86,
-        MorphBlends = 87,
-        ActivateTextOverride = 88,
-        SkinToneIndex = 89,
-        EYEC = 90,
-        HairColor = 91,
-        FacialHairColor = 92,
-        EyebrowColor = 93,
-        EyeColor = 94,
-        JewelryColor = 95,
-        TeethColor = 96,
-        Pronoun = 97,
-        ONA2 = 98,
+        Destructible = 33,
+        Skin = 34,
+        AttackRace = 35,
+        Attacks = 36,
+        SpectatorOverridePackageList = 37,
+        CombatOverridePackageList = 38,
+        Perks = 39,
+        Properties = 40,
+        ForcedLocations = 41,
+        NativeTerminal = 42,
+        Items = 43,
+        Aggression = 44,
+        Confidence = 45,
+        EnergyLevel = 46,
+        Responsibility = 47,
+        Mood = 48,
+        Assistance = 49,
+        UnknownAIDT = 50,
+        Packages = 51,
+        FLEE = 52,
+        RDSAs = 53,
+        Keywords = 54,
+        AttachParentSlots = 55,
+        ObjectTemplates = 56,
+        STOPMarker = 57,
+        Class = 58,
+        Name = 59,
+        ShortName = 60,
+        LongName = 61,
+        CalculatedHealth = 62,
+        CalculatedActionPoints = 63,
+        FarAwayModelDistance = 64,
+        GearedUpWeapons = 65,
+        Unused = 66,
+        HCLR = 67,
+        BCLR = 68,
+        HeadParts = 69,
+        CombatStyle = 70,
+        NAM5 = 71,
+        HeightMin = 72,
+        HeightMax = 73,
+        Weight = 74,
+        Sounds = 75,
+        InheritsSoundsFrom = 76,
+        CompanionInfoQuest = 77,
+        CompanionInfoDialogue = 78,
+        DefaultOutfit = 79,
+        SpaceOutfit = 80,
+        DefaultPackageList = 81,
+        CrimeFaction = 82,
+        FormationFaction = 83,
+        Tints = 84,
+        BodyMorphRegionValues = 85,
+        FaceDialPositions = 86,
+        FaceMorphs = 87,
+        MorphBlends = 88,
+        ActivateTextOverride = 89,
+        SkinToneIndex = 90,
+        EYEC = 91,
+        HairColor = 92,
+        FacialHairColor = 93,
+        EyebrowColor = 94,
+        EyeColor = 95,
+        JewelryColor = 96,
+        TeethColor = 97,
+        Pronoun = 98,
+        ONA2 = 99,
     }
     #endregion
 
@@ -5808,9 +5874,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 90;
+        public const ushort AdditionalFieldCount = 91;
 
-        public const ushort FieldCount = 99;
+        public const ushort FieldCount = 100;
 
         public static readonly Type MaskType = typeof(Npc.Mask<>);
 
@@ -5863,6 +5929,10 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.TPTA,
                 RecordTypes.RNAM,
                 RecordTypes.SPLO,
+                RecordTypes.DEST,
+                RecordTypes.DAMC,
+                RecordTypes.DSDL,
+                RecordTypes.DSTD,
                 RecordTypes.WNAM,
                 RecordTypes.ATKR,
                 RecordTypes.ATKD,
@@ -6010,6 +6080,7 @@ namespace Mutagen.Bethesda.Starfield
             item.TemplateActors = null;
             item.Race.Clear();
             item.ActorEffect.Clear();
+            item.Destructible = null;
             item.Skin.Clear();
             item.AttackRace.Clear();
             item.Attacks.Clear();
@@ -6106,6 +6177,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.TemplateActors?.RemapLinks(mapping);
             obj.Race.Relink(mapping);
             obj.ActorEffect.RemapLinks(mapping);
+            obj.Destructible?.RemapLinks(mapping);
             obj.Skin.Relink(mapping);
             obj.AttackRace.Relink(mapping);
             obj.Attacks.RemapLinks(mapping);
@@ -6148,6 +6220,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
+            if (obj.Destructible is {} DestructibleItems)
+            {
+                foreach (var item in DestructibleItems.EnumerateListedAssetLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
             yield break;
         }
         
@@ -6159,6 +6238,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
             obj.Components.ForEach(x => x.RemapAssetLinks(mapping, queryCategories, linkCache));
+            obj.Destructible?.RemapAssetLinks(mapping, queryCategories, linkCache);
         }
         
         #endregion
@@ -6274,6 +6354,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.ActorEffect = item.ActorEffect.CollectionEqualsHelper(
                 rhs.ActorEffect,
                 (l, r) => object.Equals(l, r),
+                include);
+            ret.Destructible = EqualsMaskHelper.EqualsHelper(
+                item.Destructible,
+                rhs.Destructible,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.Skin = item.Skin.Equals(rhs.Skin);
             ret.AttackRace = item.AttackRace.Equals(rhs.AttackRace);
@@ -6584,6 +6669,11 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+            }
+            if ((printMask?.Destructible?.Overall ?? true)
+                && item.Destructible is {} DestructibleItem)
+            {
+                DestructibleItem?.Print(sb, "Destructible");
             }
             if (printMask?.Skin ?? true)
             {
@@ -7217,6 +7307,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ActorEffect.SequenceEqual(rhs.ActorEffect, (l, r) => object.Equals(l, r))) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Destructible) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.Destructible, rhs.Destructible, out var lhsDestructible, out var rhsDestructible, out var isDestructibleEqual))
+                {
+                    if (!((DestructibleCommon)((IDestructibleGetter)lhsDestructible).CommonInstance()!).Equals(lhsDestructible, rhsDestructible, equalsMask?.GetSubCrystal((int)Npc_FieldIndex.Destructible))) return false;
+                }
+                else if (!isDestructibleEqual) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Skin) ?? true))
             {
                 if (!lhs.Skin.Equals(rhs.Skin)) return false;
@@ -7573,6 +7671,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
+            if (item.Destructible is {} Destructibleitem)
+            {
+                hash.Add(Destructibleitem);
+            }
             hash.Add(item.Skin);
             hash.Add(item.AttackRace);
             foreach (var subItem in item.Attacks)
@@ -7865,6 +7967,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return FormLinkInformation.Factory(item);
             }
+            if (obj.Destructible is {} DestructibleItems)
+            {
+                foreach (var item in DestructibleItems.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
             if (FormLinkInformation.TryFactory(obj.Skin, out var SkinInfo))
             {
                 yield return SkinInfo;
@@ -8028,6 +8137,13 @@ namespace Mutagen.Bethesda.Starfield
                 .SelectMany((f) => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
             {
                 yield return item;
+            }
+            if (obj.Destructible is {} DestructibleItems)
+            {
+                foreach (var item in DestructibleItems.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
+                {
+                    yield return item;
+                }
             }
             yield break;
         }
@@ -8389,6 +8505,32 @@ namespace Mutagen.Bethesda.Starfield
                     item.ActorEffect.SetTo(
                         rhs.ActorEffect
                             .Select(b => (IFormLinkGetter<ISpellRecordGetter>)new FormLink<ISpellRecordGetter>(b.FormKey)));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Destructible) ?? true))
+            {
+                errorMask?.PushIndex((int)Npc_FieldIndex.Destructible);
+                try
+                {
+                    if(rhs.Destructible is {} rhsDestructible)
+                    {
+                        item.Destructible = rhsDestructible.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)Npc_FieldIndex.Destructible));
+                    }
+                    else
+                    {
+                        item.Destructible = default;
+                    }
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -9441,6 +9583,13 @@ namespace Mutagen.Bethesda.Starfield
                         item: subItem,
                         header: translationParams.ConvertToCustom(RecordTypes.SPLO));
                 });
+            if (item.Destructible is {} DestructibleItem)
+            {
+                ((DestructibleBinaryWriteTranslation)((IBinaryItem)DestructibleItem).BinaryWriteTranslator).Write(
+                    item: DestructibleItem,
+                    writer: writer,
+                    translationParams: translationParams);
+            }
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Skin,
@@ -10118,6 +10267,18 @@ namespace Mutagen.Bethesda.Starfield
                             transl: FormLinkBinaryTranslation.Instance.Parse));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Npc_FieldIndex.ActorEffect;
+                }
+                case RecordTypeInts.DEST:
+                case RecordTypeInts.DAMC:
+                case RecordTypeInts.DSDL:
+                case RecordTypeInts.DSTD:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Destructible");
+                    item.Destructible = Mutagen.Bethesda.Starfield.Destructible.CreateFromBinary(
+                        frame: frame,
+                        translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Npc_FieldIndex.Destructible;
                 }
                 case RecordTypeInts.WNAM:
                 {
@@ -10920,6 +11081,7 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkGetter<IRaceGetter> Race => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IRaceGetter>(_package, _recordData, _RaceLocation);
         #endregion
         public IReadOnlyList<IFormLinkGetter<ISpellRecordGetter>> ActorEffect { get; private set; } = [];
+        public IDestructibleGetter? Destructible { get; private set; }
         #region Skin
         private int? _SkinLocation;
         public IFormLinkNullableGetter<IArmorGetter> Skin => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IArmorGetter>(_package, _recordData, _SkinLocation);
@@ -11344,6 +11506,17 @@ namespace Mutagen.Bethesda.Starfield
                             skipHeader: true,
                             translationParams: translationParams));
                     return (int)Npc_FieldIndex.ActorEffect;
+                }
+                case RecordTypeInts.DEST:
+                case RecordTypeInts.DAMC:
+                case RecordTypeInts.DSDL:
+                case RecordTypeInts.DSTD:
+                {
+                    this.Destructible = DestructibleBinaryOverlay.DestructibleFactory(
+                        stream: stream,
+                        package: _package,
+                        translationParams: translationParams.DoNotShortCircuit());
+                    return (int)Npc_FieldIndex.Destructible;
                 }
                 case RecordTypeInts.WNAM:
                 {

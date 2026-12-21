@@ -38,6 +38,7 @@
           <Interface>ISpellRecord</Interface>
         </FormLink>
       </List>
+      <RefDirect name="Destructible" refName="Destructible" />
       <FormLink name="Skin" refName="Armor" recordType="WNAM" />
       <FormLink name="AttackRace" refName="Race" recordType="ATKR" />
       <RefList name="Attacks" refName="Attack" />
