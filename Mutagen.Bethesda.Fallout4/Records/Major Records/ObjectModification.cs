@@ -137,6 +137,8 @@ partial class AObjectModificationBinaryWriteTranslation
         MutagenWriter writer,
         IAObjectModificationGetter item)
     {
+        // Read without DATA (deleted or not): an unknown modification with no type, so none is written back
+        if (item is IUnknownObjectModificationGetter unknownMod && unknownMod.ModificationType == RecordType.Null) return;
         using var header = HeaderExport.Subrecord(writer, RecordTypes.DATA);
         var includes = item.Includes;
         PluginUtilityTranslation.BinaryMasterWriteDelegate<IBinaryItem> export;
