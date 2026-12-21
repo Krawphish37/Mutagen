@@ -1098,7 +1098,8 @@
   </Object>
   <Object name="CellGrid" objType="Subrecord" recordTypes="XCLC">
     <Property name="Point" type="P2Int" field="P2Int32" nullable="false" binary="Normal" offset="0" length="8" />
-    <Property name="Flags" type="CellGrid.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Flags" type="CellGrid.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
   </Object>
   <Object name="CellLightLayer" objType="Subrecord" recordTypes="XCLA,XCLD">
     <Property name="Number" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="XCLA" />
