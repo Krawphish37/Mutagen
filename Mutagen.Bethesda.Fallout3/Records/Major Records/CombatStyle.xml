@@ -5,8 +5,8 @@
     <Fields>
       <Data recordType="CSTD">
         <Fields>
-          <Percent name="StandardManeuverDecisionDodgeChance" integerType="Byte" />
-          <Percent name="StandardManeuverDecisionLeftRightChance" integerType="Byte" />
+          <UInt8 name="StandardManeuverDecisionDodgeChance" />
+          <UInt8 name="StandardManeuverDecisionLeftRightChance" />
           <ByteArray name="StandardUnused1" byteLength="2" nullable="False" />
           <Float name="StandardManeuverDecisionDodgeLRTimerMin" />
           <Float name="StandardManeuverDecisionDodgeLRTimerMax" />
@@ -16,13 +16,13 @@
           <Float name="StandardManeuverDecisionDodgeBackTimerMax" />
           <Float name="StandardManeuverDecisionIdleTimerMin" />
           <Float name="StandardManeuverDecisionIdleTimerMax" />
-          <Percent name="StandardMeleeDecisionBlockChance" integerType="Byte" />
-          <Percent name="StandardMeleeDecisionAttackChance" integerType="Byte" />
+          <UInt8 name="StandardMeleeDecisionBlockChance" />
+          <UInt8 name="StandardMeleeDecisionAttackChance" />
           <ByteArray name="StandardUnused2" byteLength="2" nullable="False" />
           <Float name="StandardMeleeDecisionRecoilStaggerBonusToAttack" />
           <Float name="StandardMeleeDecisionUnconsciousBonusToAttack" />
           <Float name="StandardMeleeDecisionHandToHandBonusToAttack" />
-          <Percent name="StandardMeleeDecisionPowerAttackChance" integerType="Byte" />
+          <UInt8 name="StandardMeleeDecisionPowerAttackChance" />
           <ByteArray name="StandardUnused3" byteLength="3" nullable="False" />
           <Float name="StandardMeleeDecisionRecoilStaggerBonusToPowerAttack" />
           <Float name="StandardMeleeDecisionUnconsciousBonusToPowerAttack" />
@@ -36,8 +36,8 @@
           <Float name="StandardMeleeDecisionHoldTimerMax" />
           <Enum name="StandardFlags" enumName="CombatStyle.Flag" byteLength="2" />
           <ByteArray name="StandardUnused5" byteLength="2" nullable="False" />
-          <Percent name="StandardMeleeDecisionAcrobaticDodgeChance" integerType="Byte" />
-          <Percent name="StandardMeleeDecisionRushingAttackChance" integerType="Byte" />
+          <UInt8 name="StandardMeleeDecisionAcrobaticDodgeChance" />
+          <UInt8 name="StandardMeleeDecisionRushingAttackChance" />
           <ByteArray name="StandardUnused6" byteLength="2" nullable="False" />
           <Float name="StandardMeleeDecisionRushingAttackDistanceMult" />
         </Fields>

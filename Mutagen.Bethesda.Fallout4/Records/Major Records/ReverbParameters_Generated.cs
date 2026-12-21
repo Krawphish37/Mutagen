@@ -82,10 +82,10 @@ namespace Mutagen.Bethesda.Fallout4
         public Byte ReverbDelayMS { get; set; } = default(Byte);
         #endregion
         #region DiffusionPercent
-        public Percent DiffusionPercent { get; set; } = default(Percent);
+        public Byte DiffusionPercent { get; set; } = default(Byte);
         #endregion
         #region DensityPercent
-        public Percent DensityPercent { get; set; } = default(Percent);
+        public Byte DensityPercent { get; set; } = default(Byte);
         #endregion
         #region Unknown
         public Byte Unknown { get; set; } = default(Byte);
@@ -884,8 +884,8 @@ namespace Mutagen.Bethesda.Fallout4
         new Single DecayHfRatio { get; set; }
         new Byte ReflectDelayMS { get; set; }
         new Byte ReverbDelayMS { get; set; }
-        new Percent DiffusionPercent { get; set; }
-        new Percent DensityPercent { get; set; }
+        new Byte DiffusionPercent { get; set; }
+        new Byte DensityPercent { get; set; }
         new Byte Unknown { get; set; }
         new ReverbClass ReverbClass { get; set; }
     }
@@ -914,8 +914,8 @@ namespace Mutagen.Bethesda.Fallout4
         Single DecayHfRatio { get; }
         Byte ReflectDelayMS { get; }
         Byte ReverbDelayMS { get; }
-        Percent DiffusionPercent { get; }
-        Percent DensityPercent { get; }
+        Byte DiffusionPercent { get; }
+        Byte DensityPercent { get; }
         Byte Unknown { get; }
         ReverbClass ReverbClass { get; }
 
@@ -1209,8 +1209,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.DecayHfRatio = default(Single);
             item.ReflectDelayMS = default(Byte);
             item.ReverbDelayMS = default(Byte);
-            item.DiffusionPercent = default(Percent);
-            item.DensityPercent = default(Percent);
+            item.DiffusionPercent = default(Byte);
+            item.DensityPercent = default(Byte);
             item.Unknown = default(Byte);
             item.ReverbClass = default(ReverbClass);
             base.Clear(item);
@@ -1306,8 +1306,8 @@ namespace Mutagen.Bethesda.Fallout4
             ret.DecayHfRatio = item.DecayHfRatio.EqualsWithin(rhs.DecayHfRatio);
             ret.ReflectDelayMS = item.ReflectDelayMS == rhs.ReflectDelayMS;
             ret.ReverbDelayMS = item.ReverbDelayMS == rhs.ReverbDelayMS;
-            ret.DiffusionPercent = item.DiffusionPercent.Equals(rhs.DiffusionPercent);
-            ret.DensityPercent = item.DensityPercent.Equals(rhs.DensityPercent);
+            ret.DiffusionPercent = item.DiffusionPercent == rhs.DiffusionPercent;
+            ret.DensityPercent = item.DensityPercent == rhs.DensityPercent;
             ret.Unknown = item.Unknown == rhs.Unknown;
             ret.ReverbClass = item.ReverbClass == rhs.ReverbClass;
             base.FillEqualsMask(item, rhs, ret, include);
@@ -1507,11 +1507,11 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)ReverbParameters_FieldIndex.DiffusionPercent) ?? true))
             {
-                if (!lhs.DiffusionPercent.Equals(rhs.DiffusionPercent)) return false;
+                if (lhs.DiffusionPercent != rhs.DiffusionPercent) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ReverbParameters_FieldIndex.DensityPercent) ?? true))
             {
-                if (!lhs.DensityPercent.Equals(rhs.DensityPercent)) return false;
+                if (lhs.DensityPercent != rhs.DensityPercent) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ReverbParameters_FieldIndex.Unknown) ?? true))
             {
@@ -1944,14 +1944,8 @@ namespace Mutagen.Bethesda.Fallout4
                     divisor: null);
                 writer.Write(item.ReflectDelayMS);
                 writer.Write(item.ReverbDelayMS);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.DiffusionPercent,
-                    integerType: FloatIntegerType.Byte);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.DensityPercent,
-                    integerType: FloatIntegerType.Byte);
+                writer.Write(item.DiffusionPercent);
+                writer.Write(item.DensityPercent);
                 writer.Write(item.Unknown);
             }
             EnumBinaryTranslation<ReverbClass, MutagenFrame, MutagenWriter>.Instance.Write(
@@ -2072,16 +2066,12 @@ namespace Mutagen.Bethesda.Fallout4
                     item.ReverbDelayMS = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DiffusionPercent", true);
-                    item.DiffusionPercent = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DiffusionPercent");
+                    item.DiffusionPercent = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DensityPercent", true);
-                    item.DensityPercent = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DensityPercent");
+                    item.DensityPercent = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
@@ -2206,12 +2196,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region DiffusionPercent
         private int _DiffusionPercentLocation => _DATALocation!.Value.Min + 0xB;
         private bool _DiffusionPercent_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DiffusionPercentLocation + 1 >= 1;
-        public Percent DiffusionPercent => _DiffusionPercent_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_DiffusionPercentLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Byte DiffusionPercent => _DiffusionPercent_IsSet ? _recordData.Span[_DiffusionPercentLocation] : default(Byte);
         #endregion
         #region DensityPercent
         private int _DensityPercentLocation => _DATALocation!.Value.Min + 0xC;
         private bool _DensityPercent_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DensityPercentLocation + 1 >= 1;
-        public Percent DensityPercent => _DensityPercent_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_DensityPercentLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Byte DensityPercent => _DensityPercent_IsSet ? _recordData.Span[_DensityPercentLocation] : default(Byte);
         #endregion
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min + 0xD;

@@ -106,7 +106,7 @@ namespace Mutagen.Bethesda.Starfield
         public BodyPart.PartType Type { get; set; } = default(BodyPart.PartType);
         #endregion
         #region HealthPercent
-        public Percent HealthPercent { get; set; } = default(Percent);
+        public Byte HealthPercent { get; set; } = default(Byte);
         #endregion
         #region ActorValue
         private readonly IFormLink<IActorValueInformationGetter> _ActorValue = new FormLink<IActorValueInformationGetter>();
@@ -119,7 +119,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IActorValueInformationGetter> IBodyPartGetter.ActorValue => this.ActorValue;
         #endregion
         #region ToHitChance
-        public Percent ToHitChance { get; set; } = default(Percent);
+        public Byte ToHitChance { get; set; } = default(Byte);
         #endregion
         #region OnCrippleArtObject
         private readonly IFormLink<IArtObjectGetter> _OnCrippleArtObject = new FormLink<IArtObjectGetter>();
@@ -1217,9 +1217,9 @@ namespace Mutagen.Bethesda.Starfield
         new Single DamageMult { get; set; }
         new BodyPart.Flag Flags { get; set; }
         new BodyPart.PartType Type { get; set; }
-        new Percent HealthPercent { get; set; }
+        new Byte HealthPercent { get; set; }
         new IFormLink<IActorValueInformationGetter> ActorValue { get; set; }
-        new Percent ToHitChance { get; set; }
+        new Byte ToHitChance { get; set; }
         new IFormLink<IArtObjectGetter> OnCrippleArtObject { get; set; }
         new IFormLink<IDebrisGetter> OnCrippleDebris { get; set; }
         new IFormLink<IExplosionGetter> OnCrippleExplosion { get; set; }
@@ -1263,9 +1263,9 @@ namespace Mutagen.Bethesda.Starfield
         Single DamageMult { get; }
         BodyPart.Flag Flags { get; }
         BodyPart.PartType Type { get; }
-        Percent HealthPercent { get; }
+        Byte HealthPercent { get; }
         IFormLinkGetter<IActorValueInformationGetter> ActorValue { get; }
-        Percent ToHitChance { get; }
+        Byte ToHitChance { get; }
         IFormLinkGetter<IArtObjectGetter> OnCrippleArtObject { get; }
         IFormLinkGetter<IDebrisGetter> OnCrippleDebris { get; }
         IFormLinkGetter<IExplosionGetter> OnCrippleExplosion { get; }
@@ -1575,9 +1575,9 @@ namespace Mutagen.Bethesda.Starfield
             item.DamageMult = default(Single);
             item.Flags = default(BodyPart.Flag);
             item.Type = default(BodyPart.PartType);
-            item.HealthPercent = default(Percent);
+            item.HealthPercent = default(Byte);
             item.ActorValue.Clear();
-            item.ToHitChance = default(Percent);
+            item.ToHitChance = default(Byte);
             item.OnCrippleArtObject.Clear();
             item.OnCrippleDebris.Clear();
             item.OnCrippleExplosion.Clear();
@@ -1653,9 +1653,9 @@ namespace Mutagen.Bethesda.Starfield
             ret.DamageMult = item.DamageMult.EqualsWithin(rhs.DamageMult);
             ret.Flags = item.Flags == rhs.Flags;
             ret.Type = item.Type == rhs.Type;
-            ret.HealthPercent = item.HealthPercent.Equals(rhs.HealthPercent);
+            ret.HealthPercent = item.HealthPercent == rhs.HealthPercent;
             ret.ActorValue = item.ActorValue.Equals(rhs.ActorValue);
-            ret.ToHitChance = item.ToHitChance.Equals(rhs.ToHitChance);
+            ret.ToHitChance = item.ToHitChance == rhs.ToHitChance;
             ret.OnCrippleArtObject = item.OnCrippleArtObject.Equals(rhs.OnCrippleArtObject);
             ret.OnCrippleDebris = item.OnCrippleDebris.Equals(rhs.OnCrippleDebris);
             ret.OnCrippleExplosion = item.OnCrippleExplosion.Equals(rhs.OnCrippleExplosion);
@@ -1840,7 +1840,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)BodyPart_FieldIndex.HealthPercent) ?? true))
             {
-                if (!lhs.HealthPercent.Equals(rhs.HealthPercent)) return false;
+                if (lhs.HealthPercent != rhs.HealthPercent) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BodyPart_FieldIndex.ActorValue) ?? true))
             {
@@ -1848,7 +1848,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)BodyPart_FieldIndex.ToHitChance) ?? true))
             {
-                if (!lhs.ToHitChance.Equals(rhs.ToHitChance)) return false;
+                if (lhs.ToHitChance != rhs.ToHitChance) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BodyPart_FieldIndex.OnCrippleArtObject) ?? true))
             {
@@ -2227,17 +2227,11 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.Type,
                     length: 1);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.HealthPercent,
-                    integerType: FloatIntegerType.Byte);
+                writer.Write(item.HealthPercent);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.ActorValue);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.ToHitChance,
-                    integerType: FloatIntegerType.Byte);
+                writer.Write(item.ToHitChance);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.OnCrippleArtObject);
@@ -2384,20 +2378,16 @@ namespace Mutagen.Bethesda.Starfield
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HealthPercent", true);
-                    item.HealthPercent = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HealthPercent");
+                    item.HealthPercent = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ActorValue");
                     item.ActorValue.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ToHitChance", true);
-                    item.ToHitChance = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ToHitChance");
+                    item.ToHitChance = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OnCrippleArtObject");
@@ -2597,7 +2587,7 @@ namespace Mutagen.Bethesda.Starfield
         #region HealthPercent
         private int _HealthPercentLocation => _BPD2Location!.Value.Min + 0x6;
         private bool _HealthPercent_IsSet => _BPD2Location.HasValue && _BPD2Location!.Value.Max - _HealthPercentLocation + 1 >= 1;
-        public Percent HealthPercent => _HealthPercent_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_HealthPercentLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Byte HealthPercent => _HealthPercent_IsSet ? _recordData.Span[_HealthPercentLocation] : default(Byte);
         #endregion
         #region ActorValue
         private int _ActorValueLocation => _BPD2Location!.Value.Min + 0x7;
@@ -2607,7 +2597,7 @@ namespace Mutagen.Bethesda.Starfield
         #region ToHitChance
         private int _ToHitChanceLocation => _BPD2Location!.Value.Min + 0xB;
         private bool _ToHitChance_IsSet => _BPD2Location.HasValue && _BPD2Location!.Value.Max - _ToHitChanceLocation + 1 >= 1;
-        public Percent ToHitChance => _ToHitChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ToHitChanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Byte ToHitChance => _ToHitChance_IsSet ? _recordData.Span[_ToHitChanceLocation] : default(Byte);
         #endregion
         #region OnCrippleArtObject
         private int _OnCrippleArtObjectLocation => _BPD2Location!.Value.Min + 0xC;

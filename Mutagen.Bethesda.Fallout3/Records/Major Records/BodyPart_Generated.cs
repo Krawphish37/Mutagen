@@ -90,16 +90,16 @@ namespace Mutagen.Bethesda.Fallout3
         public BodyPart.PartType Type { get; set; } = default(BodyPart.PartType);
         #endregion
         #region HealthPercent
-        public Percent HealthPercent { get; set; } = default(Percent);
+        public Byte HealthPercent { get; set; } = default(Byte);
         #endregion
         #region ActorValue
         public ActorValue ActorValue { get; set; } = default(ActorValue);
         #endregion
         #region ToHitChance
-        public Percent ToHitChance { get; set; } = default(Percent);
+        public Byte ToHitChance { get; set; } = default(Byte);
         #endregion
         #region ExplosionChance
-        public Percent ExplosionChance { get; set; } = default(Percent);
+        public Byte ExplosionChance { get; set; } = default(Byte);
         #endregion
         #region DebrisCount
         public UInt16 DebrisCount { get; set; } = default(UInt16);
@@ -1489,10 +1489,10 @@ namespace Mutagen.Bethesda.Fallout3
         new Single DamageMult { get; set; }
         new BodyPart.Flag Flags { get; set; }
         new BodyPart.PartType Type { get; set; }
-        new Percent HealthPercent { get; set; }
+        new Byte HealthPercent { get; set; }
         new ActorValue ActorValue { get; set; }
-        new Percent ToHitChance { get; set; }
-        new Percent ExplosionChance { get; set; }
+        new Byte ToHitChance { get; set; }
+        new Byte ExplosionChance { get; set; }
         new UInt16 DebrisCount { get; set; }
         new IFormLink<IDebrisGetter> Debris { get; set; }
         new IFormLink<IExplosionGetter> Explosion { get; set; }
@@ -1542,10 +1542,10 @@ namespace Mutagen.Bethesda.Fallout3
         Single DamageMult { get; }
         BodyPart.Flag Flags { get; }
         BodyPart.PartType Type { get; }
-        Percent HealthPercent { get; }
+        Byte HealthPercent { get; }
         ActorValue ActorValue { get; }
-        Percent ToHitChance { get; }
-        Percent ExplosionChance { get; }
+        Byte ToHitChance { get; }
+        Byte ExplosionChance { get; }
         UInt16 DebrisCount { get; }
         IFormLinkGetter<IDebrisGetter> Debris { get; }
         IFormLinkGetter<IExplosionGetter> Explosion { get; }
@@ -1870,10 +1870,10 @@ namespace Mutagen.Bethesda.Fallout3
             item.DamageMult = default(Single);
             item.Flags = default(BodyPart.Flag);
             item.Type = default(BodyPart.PartType);
-            item.HealthPercent = default(Percent);
+            item.HealthPercent = default(Byte);
             item.ActorValue = default(ActorValue);
-            item.ToHitChance = default(Percent);
-            item.ExplosionChance = default(Percent);
+            item.ToHitChance = default(Byte);
+            item.ExplosionChance = default(Byte);
             item.DebrisCount = default(UInt16);
             item.Debris.Clear();
             item.Explosion.Clear();
@@ -1956,10 +1956,10 @@ namespace Mutagen.Bethesda.Fallout3
             ret.DamageMult = item.DamageMult.EqualsWithin(rhs.DamageMult);
             ret.Flags = item.Flags == rhs.Flags;
             ret.Type = item.Type == rhs.Type;
-            ret.HealthPercent = item.HealthPercent.Equals(rhs.HealthPercent);
+            ret.HealthPercent = item.HealthPercent == rhs.HealthPercent;
             ret.ActorValue = item.ActorValue == rhs.ActorValue;
-            ret.ToHitChance = item.ToHitChance.Equals(rhs.ToHitChance);
-            ret.ExplosionChance = item.ExplosionChance.Equals(rhs.ExplosionChance);
+            ret.ToHitChance = item.ToHitChance == rhs.ToHitChance;
+            ret.ExplosionChance = item.ExplosionChance == rhs.ExplosionChance;
             ret.DebrisCount = item.DebrisCount == rhs.DebrisCount;
             ret.Debris = item.Debris.Equals(rhs.Debris);
             ret.Explosion = item.Explosion.Equals(rhs.Explosion);
@@ -2189,7 +2189,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)BodyPart_FieldIndex.HealthPercent) ?? true))
             {
-                if (!lhs.HealthPercent.Equals(rhs.HealthPercent)) return false;
+                if (lhs.HealthPercent != rhs.HealthPercent) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BodyPart_FieldIndex.ActorValue) ?? true))
             {
@@ -2197,11 +2197,11 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)BodyPart_FieldIndex.ToHitChance) ?? true))
             {
-                if (!lhs.ToHitChance.Equals(rhs.ToHitChance)) return false;
+                if (lhs.ToHitChance != rhs.ToHitChance) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BodyPart_FieldIndex.ExplosionChance) ?? true))
             {
-                if (!lhs.ExplosionChance.Equals(rhs.ExplosionChance)) return false;
+                if (lhs.ExplosionChance != rhs.ExplosionChance) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BodyPart_FieldIndex.DebrisCount) ?? true))
             {
@@ -2651,22 +2651,13 @@ namespace Mutagen.Bethesda.Fallout3
                     writer,
                     item.Type,
                     length: 1);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.HealthPercent,
-                    integerType: FloatIntegerType.Byte);
+                writer.Write(item.HealthPercent);
                 EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.ActorValue,
                     length: 1);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.ToHitChance,
-                    integerType: FloatIntegerType.ByteHundred);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.ExplosionChance,
-                    integerType: FloatIntegerType.ByteHundred);
+                writer.Write(item.ToHitChance);
+                writer.Write(item.ExplosionChance);
                 writer.Write(item.DebrisCount);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
@@ -2832,10 +2823,8 @@ namespace Mutagen.Bethesda.Fallout3
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HealthPercent", true);
-                    item.HealthPercent = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HealthPercent");
+                    item.HealthPercent = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ActorValue");
@@ -2844,16 +2833,12 @@ namespace Mutagen.Bethesda.Fallout3
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ToHitChance", true);
-                    item.ToHitChance = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.ByteHundred);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ToHitChance");
+                    item.ToHitChance = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ExplosionChance", true);
-                    item.ExplosionChance = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.ByteHundred);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ExplosionChance");
+                    item.ExplosionChance = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DebrisCount");
@@ -3063,7 +3048,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region HealthPercent
         private int _HealthPercentLocation => _BPNDLocation!.Value.Min + 0x6;
         private bool _HealthPercent_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _HealthPercentLocation + 1 >= 1;
-        public Percent HealthPercent => _HealthPercent_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_HealthPercentLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Byte HealthPercent => _HealthPercent_IsSet ? _recordData.Span[_HealthPercentLocation] : default(Byte);
         #endregion
         #region ActorValue
         private int _ActorValueLocation => _BPNDLocation!.Value.Min + 0x7;
@@ -3073,12 +3058,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region ToHitChance
         private int _ToHitChanceLocation => _BPNDLocation!.Value.Min + 0x8;
         private bool _ToHitChance_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _ToHitChanceLocation + 1 >= 1;
-        public Percent ToHitChance => _ToHitChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ToHitChanceLocation, 1), FloatIntegerType.ByteHundred) : default(Percent);
+        public Byte ToHitChance => _ToHitChance_IsSet ? _recordData.Span[_ToHitChanceLocation] : default(Byte);
         #endregion
         #region ExplosionChance
         private int _ExplosionChanceLocation => _BPNDLocation!.Value.Min + 0x9;
         private bool _ExplosionChance_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _ExplosionChanceLocation + 1 >= 1;
-        public Percent ExplosionChance => _ExplosionChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ExplosionChanceLocation, 1), FloatIntegerType.ByteHundred) : default(Percent);
+        public Byte ExplosionChance => _ExplosionChance_IsSet ? _recordData.Span[_ExplosionChanceLocation] : default(Byte);
         #endregion
         #region DebrisCount
         private int _DebrisCountLocation => _BPNDLocation!.Value.Min + 0xA;

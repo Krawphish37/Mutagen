@@ -19,10 +19,10 @@
           <Float name="DamageMult" />
           <Enum name="Flags" enumName="BodyPart.Flag" byteLength="1" />
           <Enum name="Type" enumName="BodyPart.PartType" byteLength="1" />
-          <Percent name="HealthPercent" integerType="Byte" />
+          <UInt8 name="HealthPercent" />
           <Enum name="ActorValue" enumName="ActorValue" byteLength="1" />
-          <Percent name="ToHitChance" integerType="ByteHundred" />
-          <Percent name="ExplosionChance" integerType="ByteHundred" />
+          <UInt8 name="ToHitChance" />
+          <UInt8 name="ExplosionChance" />
           <UInt16 name="DebrisCount" />
           <FormLink name="Debris" refName="Debris" />
           <FormLink name="Explosion" refName="Explosion" />

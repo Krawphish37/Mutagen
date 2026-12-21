@@ -58,7 +58,7 @@ namespace Mutagen.Bethesda.Skyrim
         public UInt16 Unknown { get; set; } = default(UInt16);
         #endregion
         #region ReverbSendPercent
-        public Percent ReverbSendPercent { get; set; } = default(Percent);
+        public Byte ReverbSendPercent { get; set; } = default(Byte);
         #endregion
 
         #region To String
@@ -482,7 +482,7 @@ namespace Mutagen.Bethesda.Skyrim
     {
         new SoundOutputModel.Flag Flags { get; set; }
         new UInt16 Unknown { get; set; }
-        new Percent ReverbSendPercent { get; set; }
+        new Byte ReverbSendPercent { get; set; }
     }
 
     public partial interface ISoundOutputDataGetter :
@@ -499,7 +499,7 @@ namespace Mutagen.Bethesda.Skyrim
         static ILoquiRegistration StaticRegistration => SoundOutputData_Registration.Instance;
         SoundOutputModel.Flag Flags { get; }
         UInt16 Unknown { get; }
-        Percent ReverbSendPercent { get; }
+        Byte ReverbSendPercent { get; }
 
     }
 
@@ -759,7 +759,7 @@ namespace Mutagen.Bethesda.Skyrim
             ClearPartial();
             item.Flags = default(SoundOutputModel.Flag);
             item.Unknown = default(UInt16);
-            item.ReverbSendPercent = default(Percent);
+            item.ReverbSendPercent = default(Byte);
         }
         
         #region Mutagen
@@ -815,7 +815,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ret.Flags = item.Flags == rhs.Flags;
             ret.Unknown = item.Unknown == rhs.Unknown;
-            ret.ReverbSendPercent = item.ReverbSendPercent.Equals(rhs.ReverbSendPercent);
+            ret.ReverbSendPercent = item.ReverbSendPercent == rhs.ReverbSendPercent;
         }
         
         public string Print(
@@ -891,7 +891,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)SoundOutputData_FieldIndex.ReverbSendPercent) ?? true))
             {
-                if (!lhs.ReverbSendPercent.Equals(rhs.ReverbSendPercent)) return false;
+                if (lhs.ReverbSendPercent != rhs.ReverbSendPercent) return false;
             }
             return true;
         }
@@ -1075,10 +1075,7 @@ namespace Mutagen.Bethesda.Skyrim
                 item.Flags,
                 length: 1);
             writer.Write(item.Unknown);
-            PercentBinaryTranslation.Write(
-                writer: writer,
-                item: item.ReverbSendPercent,
-                integerType: FloatIntegerType.Byte);
+            writer.Write(item.ReverbSendPercent);
         }
 
         public void Write(
@@ -1127,10 +1124,8 @@ namespace Mutagen.Bethesda.Skyrim
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = frame.ReadUInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReverbSendPercent", true);
-            item.ReverbSendPercent = PercentBinaryTranslation.Parse(
-                reader: frame,
-                integerType: FloatIntegerType.Byte);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReverbSendPercent");
+            item.ReverbSendPercent = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1199,7 +1194,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         public SoundOutputModel.Flag Flags => (SoundOutputModel.Flag)_structData.Span.Slice(0x0, 0x1)[0];
         public UInt16 Unknown => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x1, 0x2));
-        public Percent ReverbSendPercent => PercentBinaryTranslation.GetPercent(_structData.Slice(0x3, 0x1), FloatIntegerType.Byte);
+        public Byte ReverbSendPercent => _structData.Span[0x3];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

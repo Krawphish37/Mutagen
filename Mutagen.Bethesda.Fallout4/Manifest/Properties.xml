@@ -410,11 +410,11 @@
     <Property name="ExplodableLimbReplacementScale" type="Single" field="Float" nullable="false" binary="Normal" data="BPND" offset="60" length="4" />
     <Property name="Flags" type="BodyPart.Flag" field="Enum" nullable="false" binary="Normal" data="BPND" offset="64" length="1" />
     <Property name="Type" type="BodyPart.PartType" field="Enum" nullable="false" binary="Normal" data="BPND" offset="65" length="1" />
-    <Property name="HealthPercent" type="Percent" field="Percent" nullable="false" binary="Normal" data="BPND" offset="66" length="1" />
+    <Property name="HealthPercent" type="Byte" field="UInt8" nullable="false" binary="Normal" data="BPND" offset="66" length="1" />
     <Property name="ActorValue" type="IFormLink&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="BPND" offset="67" length="4" />
-    <Property name="ToHitChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="BPND" offset="71" length="1" />
-    <Property name="ExplosionChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="BPND" offset="72" length="1" />
-    <Property name="NonLethalDismembermentChance" type="Percent" field="Percent" nullable="false" binary="Normal" data="BPND" offset="73" length="1" />
+    <Property name="ToHitChance" type="Byte" field="UInt8" nullable="false" binary="Normal" data="BPND" offset="71" length="1" />
+    <Property name="ExplosionChance" type="Byte" field="UInt8" nullable="false" binary="Normal" data="BPND" offset="72" length="1" />
+    <Property name="NonLethalDismembermentChance" type="Byte" field="UInt8" nullable="false" binary="Normal" data="BPND" offset="73" length="1" />
     <Property name="SeverableDebrisCount" type="Byte" field="UInt8" nullable="false" binary="Normal" data="BPND" offset="74" length="1" />
     <Property name="ExplodableDebrisCount" type="Byte" field="UInt8" nullable="false" binary="Normal" data="BPND" offset="75" length="1" />
     <Property name="SeverableDecalCount" type="Byte" field="UInt8" nullable="false" binary="Normal" data="BPND" offset="76" length="1" />
@@ -3534,8 +3534,8 @@
     <Property name="DecayHfRatio" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="8" length="1" />
     <Property name="ReflectDelayMS" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="9" length="1" />
     <Property name="ReverbDelayMS" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="10" length="1" />
-    <Property name="DiffusionPercent" type="Percent" field="Percent" nullable="false" binary="Normal" data="DATA" offset="11" length="1" />
-    <Property name="DensityPercent" type="Percent" field="Percent" nullable="false" binary="Normal" data="DATA" offset="12" length="1" />
+    <Property name="DiffusionPercent" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="11" length="1" />
+    <Property name="DensityPercent" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="12" length="1" />
     <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="13" length="1" />
     <Property name="ReverbClass" type="ReverbClass" field="Enum" nullable="false" binary="Normal" subrecords="ANAM" />
   </Object>
@@ -3856,7 +3856,7 @@
   <Object name="SoundOutputData" objType="Subrecord" recordTypes="NAM1">
     <Property name="Flags" type="SoundOutputModel.Flag" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
     <Property name="Unknown" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="1" length="2" />
-    <Property name="ReverbSendPercent" type="Percent" field="Percent" nullable="false" binary="Normal" offset="3" length="1" />
+    <Property name="ReverbSendPercent" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="3" length="1" />
   </Object>
   <Object name="SoundOutputModel" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="SOPM">
     <Property name="Data" type="SoundOutputData" field="Loqui" nullable="true" binary="Normal" subrecords="NAM1" />

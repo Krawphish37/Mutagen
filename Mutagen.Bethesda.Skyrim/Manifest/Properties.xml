@@ -5261,8 +5261,8 @@
     <Property name="DecayHfRatio" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="8" length="1" />
     <Property name="ReflectDelayMS" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="9" length="1" />
     <Property name="ReverbDelayMS" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="10" length="1" />
-    <Property name="DiffusionPercent" type="Percent" field="Percent" nullable="false" binary="Normal" data="DATA" offset="11" length="1" />
-    <Property name="DensityPercent" type="Percent" field="Percent" nullable="false" binary="Normal" data="DATA" offset="12" length="1" />
+    <Property name="DiffusionPercent" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="11" length="1" />
+    <Property name="DensityPercent" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="12" length="1" />
     <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="13" length="1" />
   </Object>
   <Object name="SameFactionAsPCConditionData" baseClass="ConditionData" objType="Subrecord">
@@ -5590,7 +5590,7 @@
   <Object name="SoundOutputData" objType="Subrecord" recordTypes="NAM1">
     <Property name="Flags" type="SoundOutputModel.Flag" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
     <Property name="Unknown" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="1" length="2" />
-    <Property name="ReverbSendPercent" type="Percent" field="Percent" nullable="false" binary="Normal" offset="3" length="1" />
+    <Property name="ReverbSendPercent" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="3" length="1" />
   </Object>
   <Object name="SoundOutputModel" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="SOPM">
     <Property name="Data" type="SoundOutputData" field="Loqui" nullable="true" binary="Normal" subrecords="NAM1" />

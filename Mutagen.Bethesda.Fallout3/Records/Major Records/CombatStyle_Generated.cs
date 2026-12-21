@@ -55,10 +55,10 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region StandardManeuverDecisionDodgeChance
-        public Percent StandardManeuverDecisionDodgeChance { get; set; } = default(Percent);
+        public Byte StandardManeuverDecisionDodgeChance { get; set; } = default(Byte);
         #endregion
         #region StandardManeuverDecisionLeftRightChance
-        public Percent StandardManeuverDecisionLeftRightChance { get; set; } = default(Percent);
+        public Byte StandardManeuverDecisionLeftRightChance { get; set; } = default(Byte);
         #endregion
         #region StandardUnused1
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -96,10 +96,10 @@ namespace Mutagen.Bethesda.Fallout3
         public Single StandardManeuverDecisionIdleTimerMax { get; set; } = default(Single);
         #endregion
         #region StandardMeleeDecisionBlockChance
-        public Percent StandardMeleeDecisionBlockChance { get; set; } = default(Percent);
+        public Byte StandardMeleeDecisionBlockChance { get; set; } = default(Byte);
         #endregion
         #region StandardMeleeDecisionAttackChance
-        public Percent StandardMeleeDecisionAttackChance { get; set; } = default(Percent);
+        public Byte StandardMeleeDecisionAttackChance { get; set; } = default(Byte);
         #endregion
         #region StandardUnused2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -122,7 +122,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Single StandardMeleeDecisionHandToHandBonusToAttack { get; set; } = default(Single);
         #endregion
         #region StandardMeleeDecisionPowerAttackChance
-        public Percent StandardMeleeDecisionPowerAttackChance { get; set; } = default(Percent);
+        public Byte StandardMeleeDecisionPowerAttackChance { get; set; } = default(Byte);
         #endregion
         #region StandardUnused3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -188,10 +188,10 @@ namespace Mutagen.Bethesda.Fallout3
         ReadOnlyMemorySlice<Byte> ICombatStyleGetter.StandardUnused5 => this.StandardUnused5;
         #endregion
         #region StandardMeleeDecisionAcrobaticDodgeChance
-        public Percent StandardMeleeDecisionAcrobaticDodgeChance { get; set; } = default(Percent);
+        public Byte StandardMeleeDecisionAcrobaticDodgeChance { get; set; } = default(Byte);
         #endregion
         #region StandardMeleeDecisionRushingAttackChance
-        public Percent StandardMeleeDecisionRushingAttackChance { get; set; } = default(Percent);
+        public Byte StandardMeleeDecisionRushingAttackChance { get; set; } = default(Byte);
         #endregion
         #region StandardUnused6
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -2867,8 +2867,8 @@ namespace Mutagen.Bethesda.Fallout3
         IFallout3MajorRecordInternal,
         ILoquiObjectSetter<ICombatStyleInternal>
     {
-        new Percent StandardManeuverDecisionDodgeChance { get; set; }
-        new Percent StandardManeuverDecisionLeftRightChance { get; set; }
+        new Byte StandardManeuverDecisionDodgeChance { get; set; }
+        new Byte StandardManeuverDecisionLeftRightChance { get; set; }
         new MemorySlice<Byte> StandardUnused1 { get; set; }
         new Single StandardManeuverDecisionDodgeLRTimerMin { get; set; }
         new Single StandardManeuverDecisionDodgeLRTimerMax { get; set; }
@@ -2878,13 +2878,13 @@ namespace Mutagen.Bethesda.Fallout3
         new Single StandardManeuverDecisionDodgeBackTimerMax { get; set; }
         new Single StandardManeuverDecisionIdleTimerMin { get; set; }
         new Single StandardManeuverDecisionIdleTimerMax { get; set; }
-        new Percent StandardMeleeDecisionBlockChance { get; set; }
-        new Percent StandardMeleeDecisionAttackChance { get; set; }
+        new Byte StandardMeleeDecisionBlockChance { get; set; }
+        new Byte StandardMeleeDecisionAttackChance { get; set; }
         new MemorySlice<Byte> StandardUnused2 { get; set; }
         new Single StandardMeleeDecisionRecoilStaggerBonusToAttack { get; set; }
         new Single StandardMeleeDecisionUnconsciousBonusToAttack { get; set; }
         new Single StandardMeleeDecisionHandToHandBonusToAttack { get; set; }
-        new Percent StandardMeleeDecisionPowerAttackChance { get; set; }
+        new Byte StandardMeleeDecisionPowerAttackChance { get; set; }
         new MemorySlice<Byte> StandardUnused3 { get; set; }
         new Single StandardMeleeDecisionRecoilStaggerBonusToPowerAttack { get; set; }
         new Single StandardMeleeDecisionUnconsciousBonusToPowerAttack { get; set; }
@@ -2898,8 +2898,8 @@ namespace Mutagen.Bethesda.Fallout3
         new Single StandardMeleeDecisionHoldTimerMax { get; set; }
         new CombatStyle.Flag StandardFlags { get; set; }
         new MemorySlice<Byte> StandardUnused5 { get; set; }
-        new Percent StandardMeleeDecisionAcrobaticDodgeChance { get; set; }
-        new Percent StandardMeleeDecisionRushingAttackChance { get; set; }
+        new Byte StandardMeleeDecisionAcrobaticDodgeChance { get; set; }
+        new Byte StandardMeleeDecisionRushingAttackChance { get; set; }
         new MemorySlice<Byte> StandardUnused6 { get; set; }
         new Single StandardMeleeDecisionRushingAttackDistanceMult { get; set; }
         new Single AdvancedDodgeFatigueModMult { get; set; }
@@ -2956,8 +2956,8 @@ namespace Mutagen.Bethesda.Fallout3
         IMapsToGetter<ICombatStyleGetter>
     {
         static new ILoquiRegistration StaticRegistration => CombatStyle_Registration.Instance;
-        Percent StandardManeuverDecisionDodgeChance { get; }
-        Percent StandardManeuverDecisionLeftRightChance { get; }
+        Byte StandardManeuverDecisionDodgeChance { get; }
+        Byte StandardManeuverDecisionLeftRightChance { get; }
         ReadOnlyMemorySlice<Byte> StandardUnused1 { get; }
         Single StandardManeuverDecisionDodgeLRTimerMin { get; }
         Single StandardManeuverDecisionDodgeLRTimerMax { get; }
@@ -2967,13 +2967,13 @@ namespace Mutagen.Bethesda.Fallout3
         Single StandardManeuverDecisionDodgeBackTimerMax { get; }
         Single StandardManeuverDecisionIdleTimerMin { get; }
         Single StandardManeuverDecisionIdleTimerMax { get; }
-        Percent StandardMeleeDecisionBlockChance { get; }
-        Percent StandardMeleeDecisionAttackChance { get; }
+        Byte StandardMeleeDecisionBlockChance { get; }
+        Byte StandardMeleeDecisionAttackChance { get; }
         ReadOnlyMemorySlice<Byte> StandardUnused2 { get; }
         Single StandardMeleeDecisionRecoilStaggerBonusToAttack { get; }
         Single StandardMeleeDecisionUnconsciousBonusToAttack { get; }
         Single StandardMeleeDecisionHandToHandBonusToAttack { get; }
-        Percent StandardMeleeDecisionPowerAttackChance { get; }
+        Byte StandardMeleeDecisionPowerAttackChance { get; }
         ReadOnlyMemorySlice<Byte> StandardUnused3 { get; }
         Single StandardMeleeDecisionRecoilStaggerBonusToPowerAttack { get; }
         Single StandardMeleeDecisionUnconsciousBonusToPowerAttack { get; }
@@ -2987,8 +2987,8 @@ namespace Mutagen.Bethesda.Fallout3
         Single StandardMeleeDecisionHoldTimerMax { get; }
         CombatStyle.Flag StandardFlags { get; }
         ReadOnlyMemorySlice<Byte> StandardUnused5 { get; }
-        Percent StandardMeleeDecisionAcrobaticDodgeChance { get; }
-        Percent StandardMeleeDecisionRushingAttackChance { get; }
+        Byte StandardMeleeDecisionAcrobaticDodgeChance { get; }
+        Byte StandardMeleeDecisionRushingAttackChance { get; }
         ReadOnlyMemorySlice<Byte> StandardUnused6 { get; }
         Single StandardMeleeDecisionRushingAttackDistanceMult { get; }
         Single AdvancedDodgeFatigueModMult { get; }
@@ -3370,8 +3370,8 @@ namespace Mutagen.Bethesda.Fallout3
         public void Clear(ICombatStyleInternal item)
         {
             ClearPartial();
-            item.StandardManeuverDecisionDodgeChance = default(Percent);
-            item.StandardManeuverDecisionLeftRightChance = default(Percent);
+            item.StandardManeuverDecisionDodgeChance = default(Byte);
+            item.StandardManeuverDecisionLeftRightChance = default(Byte);
             item.StandardUnused1 = new byte[2];
             item.StandardManeuverDecisionDodgeLRTimerMin = default(Single);
             item.StandardManeuverDecisionDodgeLRTimerMax = default(Single);
@@ -3381,13 +3381,13 @@ namespace Mutagen.Bethesda.Fallout3
             item.StandardManeuverDecisionDodgeBackTimerMax = default(Single);
             item.StandardManeuverDecisionIdleTimerMin = default(Single);
             item.StandardManeuverDecisionIdleTimerMax = default(Single);
-            item.StandardMeleeDecisionBlockChance = default(Percent);
-            item.StandardMeleeDecisionAttackChance = default(Percent);
+            item.StandardMeleeDecisionBlockChance = default(Byte);
+            item.StandardMeleeDecisionAttackChance = default(Byte);
             item.StandardUnused2 = new byte[2];
             item.StandardMeleeDecisionRecoilStaggerBonusToAttack = default(Single);
             item.StandardMeleeDecisionUnconsciousBonusToAttack = default(Single);
             item.StandardMeleeDecisionHandToHandBonusToAttack = default(Single);
-            item.StandardMeleeDecisionPowerAttackChance = default(Percent);
+            item.StandardMeleeDecisionPowerAttackChance = default(Byte);
             item.StandardUnused3 = new byte[3];
             item.StandardMeleeDecisionRecoilStaggerBonusToPowerAttack = default(Single);
             item.StandardMeleeDecisionUnconsciousBonusToPowerAttack = default(Single);
@@ -3401,8 +3401,8 @@ namespace Mutagen.Bethesda.Fallout3
             item.StandardMeleeDecisionHoldTimerMax = default(Single);
             item.StandardFlags = default(CombatStyle.Flag);
             item.StandardUnused5 = new byte[2];
-            item.StandardMeleeDecisionAcrobaticDodgeChance = default(Percent);
-            item.StandardMeleeDecisionRushingAttackChance = default(Percent);
+            item.StandardMeleeDecisionAcrobaticDodgeChance = default(Byte);
+            item.StandardMeleeDecisionRushingAttackChance = default(Byte);
             item.StandardUnused6 = new byte[2];
             item.StandardMeleeDecisionRushingAttackDistanceMult = default(Single);
             item.AdvancedDodgeFatigueModMult = default(Single);
@@ -3526,8 +3526,8 @@ namespace Mutagen.Bethesda.Fallout3
             CombatStyle.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.StandardManeuverDecisionDodgeChance = item.StandardManeuverDecisionDodgeChance.Equals(rhs.StandardManeuverDecisionDodgeChance);
-            ret.StandardManeuverDecisionLeftRightChance = item.StandardManeuverDecisionLeftRightChance.Equals(rhs.StandardManeuverDecisionLeftRightChance);
+            ret.StandardManeuverDecisionDodgeChance = item.StandardManeuverDecisionDodgeChance == rhs.StandardManeuverDecisionDodgeChance;
+            ret.StandardManeuverDecisionLeftRightChance = item.StandardManeuverDecisionLeftRightChance == rhs.StandardManeuverDecisionLeftRightChance;
             ret.StandardUnused1 = MemoryExtensions.SequenceEqual(item.StandardUnused1.Span, rhs.StandardUnused1.Span);
             ret.StandardManeuverDecisionDodgeLRTimerMin = item.StandardManeuverDecisionDodgeLRTimerMin.EqualsWithin(rhs.StandardManeuverDecisionDodgeLRTimerMin);
             ret.StandardManeuverDecisionDodgeLRTimerMax = item.StandardManeuverDecisionDodgeLRTimerMax.EqualsWithin(rhs.StandardManeuverDecisionDodgeLRTimerMax);
@@ -3537,13 +3537,13 @@ namespace Mutagen.Bethesda.Fallout3
             ret.StandardManeuverDecisionDodgeBackTimerMax = item.StandardManeuverDecisionDodgeBackTimerMax.EqualsWithin(rhs.StandardManeuverDecisionDodgeBackTimerMax);
             ret.StandardManeuverDecisionIdleTimerMin = item.StandardManeuverDecisionIdleTimerMin.EqualsWithin(rhs.StandardManeuverDecisionIdleTimerMin);
             ret.StandardManeuverDecisionIdleTimerMax = item.StandardManeuverDecisionIdleTimerMax.EqualsWithin(rhs.StandardManeuverDecisionIdleTimerMax);
-            ret.StandardMeleeDecisionBlockChance = item.StandardMeleeDecisionBlockChance.Equals(rhs.StandardMeleeDecisionBlockChance);
-            ret.StandardMeleeDecisionAttackChance = item.StandardMeleeDecisionAttackChance.Equals(rhs.StandardMeleeDecisionAttackChance);
+            ret.StandardMeleeDecisionBlockChance = item.StandardMeleeDecisionBlockChance == rhs.StandardMeleeDecisionBlockChance;
+            ret.StandardMeleeDecisionAttackChance = item.StandardMeleeDecisionAttackChance == rhs.StandardMeleeDecisionAttackChance;
             ret.StandardUnused2 = MemoryExtensions.SequenceEqual(item.StandardUnused2.Span, rhs.StandardUnused2.Span);
             ret.StandardMeleeDecisionRecoilStaggerBonusToAttack = item.StandardMeleeDecisionRecoilStaggerBonusToAttack.EqualsWithin(rhs.StandardMeleeDecisionRecoilStaggerBonusToAttack);
             ret.StandardMeleeDecisionUnconsciousBonusToAttack = item.StandardMeleeDecisionUnconsciousBonusToAttack.EqualsWithin(rhs.StandardMeleeDecisionUnconsciousBonusToAttack);
             ret.StandardMeleeDecisionHandToHandBonusToAttack = item.StandardMeleeDecisionHandToHandBonusToAttack.EqualsWithin(rhs.StandardMeleeDecisionHandToHandBonusToAttack);
-            ret.StandardMeleeDecisionPowerAttackChance = item.StandardMeleeDecisionPowerAttackChance.Equals(rhs.StandardMeleeDecisionPowerAttackChance);
+            ret.StandardMeleeDecisionPowerAttackChance = item.StandardMeleeDecisionPowerAttackChance == rhs.StandardMeleeDecisionPowerAttackChance;
             ret.StandardUnused3 = MemoryExtensions.SequenceEqual(item.StandardUnused3.Span, rhs.StandardUnused3.Span);
             ret.StandardMeleeDecisionRecoilStaggerBonusToPowerAttack = item.StandardMeleeDecisionRecoilStaggerBonusToPowerAttack.EqualsWithin(rhs.StandardMeleeDecisionRecoilStaggerBonusToPowerAttack);
             ret.StandardMeleeDecisionUnconsciousBonusToPowerAttack = item.StandardMeleeDecisionUnconsciousBonusToPowerAttack.EqualsWithin(rhs.StandardMeleeDecisionUnconsciousBonusToPowerAttack);
@@ -3557,8 +3557,8 @@ namespace Mutagen.Bethesda.Fallout3
             ret.StandardMeleeDecisionHoldTimerMax = item.StandardMeleeDecisionHoldTimerMax.EqualsWithin(rhs.StandardMeleeDecisionHoldTimerMax);
             ret.StandardFlags = item.StandardFlags == rhs.StandardFlags;
             ret.StandardUnused5 = MemoryExtensions.SequenceEqual(item.StandardUnused5.Span, rhs.StandardUnused5.Span);
-            ret.StandardMeleeDecisionAcrobaticDodgeChance = item.StandardMeleeDecisionAcrobaticDodgeChance.Equals(rhs.StandardMeleeDecisionAcrobaticDodgeChance);
-            ret.StandardMeleeDecisionRushingAttackChance = item.StandardMeleeDecisionRushingAttackChance.Equals(rhs.StandardMeleeDecisionRushingAttackChance);
+            ret.StandardMeleeDecisionAcrobaticDodgeChance = item.StandardMeleeDecisionAcrobaticDodgeChance == rhs.StandardMeleeDecisionAcrobaticDodgeChance;
+            ret.StandardMeleeDecisionRushingAttackChance = item.StandardMeleeDecisionRushingAttackChance == rhs.StandardMeleeDecisionRushingAttackChance;
             ret.StandardUnused6 = MemoryExtensions.SequenceEqual(item.StandardUnused6.Span, rhs.StandardUnused6.Span);
             ret.StandardMeleeDecisionRushingAttackDistanceMult = item.StandardMeleeDecisionRushingAttackDistanceMult.EqualsWithin(rhs.StandardMeleeDecisionRushingAttackDistanceMult);
             ret.AdvancedDodgeFatigueModMult = item.AdvancedDodgeFatigueModMult.EqualsWithin(rhs.AdvancedDodgeFatigueModMult);
@@ -3995,11 +3995,11 @@ namespace Mutagen.Bethesda.Fallout3
             if (!base.Equals((IFallout3MajorRecordGetter)lhs, (IFallout3MajorRecordGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.StandardManeuverDecisionDodgeChance) ?? true))
             {
-                if (!lhs.StandardManeuverDecisionDodgeChance.Equals(rhs.StandardManeuverDecisionDodgeChance)) return false;
+                if (lhs.StandardManeuverDecisionDodgeChance != rhs.StandardManeuverDecisionDodgeChance) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.StandardManeuverDecisionLeftRightChance) ?? true))
             {
-                if (!lhs.StandardManeuverDecisionLeftRightChance.Equals(rhs.StandardManeuverDecisionLeftRightChance)) return false;
+                if (lhs.StandardManeuverDecisionLeftRightChance != rhs.StandardManeuverDecisionLeftRightChance) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.StandardUnused1) ?? true))
             {
@@ -4039,11 +4039,11 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.StandardMeleeDecisionBlockChance) ?? true))
             {
-                if (!lhs.StandardMeleeDecisionBlockChance.Equals(rhs.StandardMeleeDecisionBlockChance)) return false;
+                if (lhs.StandardMeleeDecisionBlockChance != rhs.StandardMeleeDecisionBlockChance) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.StandardMeleeDecisionAttackChance) ?? true))
             {
-                if (!lhs.StandardMeleeDecisionAttackChance.Equals(rhs.StandardMeleeDecisionAttackChance)) return false;
+                if (lhs.StandardMeleeDecisionAttackChance != rhs.StandardMeleeDecisionAttackChance) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.StandardUnused2) ?? true))
             {
@@ -4063,7 +4063,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.StandardMeleeDecisionPowerAttackChance) ?? true))
             {
-                if (!lhs.StandardMeleeDecisionPowerAttackChance.Equals(rhs.StandardMeleeDecisionPowerAttackChance)) return false;
+                if (lhs.StandardMeleeDecisionPowerAttackChance != rhs.StandardMeleeDecisionPowerAttackChance) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.StandardUnused3) ?? true))
             {
@@ -4119,11 +4119,11 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.StandardMeleeDecisionAcrobaticDodgeChance) ?? true))
             {
-                if (!lhs.StandardMeleeDecisionAcrobaticDodgeChance.Equals(rhs.StandardMeleeDecisionAcrobaticDodgeChance)) return false;
+                if (lhs.StandardMeleeDecisionAcrobaticDodgeChance != rhs.StandardMeleeDecisionAcrobaticDodgeChance) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.StandardMeleeDecisionRushingAttackChance) ?? true))
             {
-                if (!lhs.StandardMeleeDecisionRushingAttackChance.Equals(rhs.StandardMeleeDecisionRushingAttackChance)) return false;
+                if (lhs.StandardMeleeDecisionRushingAttackChance != rhs.StandardMeleeDecisionRushingAttackChance) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.StandardUnused6) ?? true))
             {
@@ -4985,14 +4985,8 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.CSTD)))
             {
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.StandardManeuverDecisionDodgeChance,
-                    integerType: FloatIntegerType.Byte);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.StandardManeuverDecisionLeftRightChance,
-                    integerType: FloatIntegerType.Byte);
+                writer.Write(item.StandardManeuverDecisionDodgeChance);
+                writer.Write(item.StandardManeuverDecisionLeftRightChance);
                 ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.StandardUnused1);
@@ -5020,14 +5014,8 @@ namespace Mutagen.Bethesda.Fallout3
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.StandardManeuverDecisionIdleTimerMax);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.StandardMeleeDecisionBlockChance,
-                    integerType: FloatIntegerType.Byte);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.StandardMeleeDecisionAttackChance,
-                    integerType: FloatIntegerType.Byte);
+                writer.Write(item.StandardMeleeDecisionBlockChance);
+                writer.Write(item.StandardMeleeDecisionAttackChance);
                 ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.StandardUnused2);
@@ -5040,10 +5028,7 @@ namespace Mutagen.Bethesda.Fallout3
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.StandardMeleeDecisionHandToHandBonusToAttack);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.StandardMeleeDecisionPowerAttackChance,
-                    integerType: FloatIntegerType.Byte);
+                writer.Write(item.StandardMeleeDecisionPowerAttackChance);
                 ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.StandardUnused3);
@@ -5074,14 +5059,8 @@ namespace Mutagen.Bethesda.Fallout3
                 ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.StandardUnused5);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.StandardMeleeDecisionAcrobaticDodgeChance,
-                    integerType: FloatIntegerType.Byte);
-                PercentBinaryTranslation.Write(
-                    writer: writer,
-                    item: item.StandardMeleeDecisionRushingAttackChance,
-                    integerType: FloatIntegerType.Byte);
+                writer.Write(item.StandardMeleeDecisionAcrobaticDodgeChance);
+                writer.Write(item.StandardMeleeDecisionRushingAttackChance);
                 ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.StandardUnused6);
@@ -5280,16 +5259,12 @@ namespace Mutagen.Bethesda.Fallout3
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardManeuverDecisionDodgeChance", true);
-                    item.StandardManeuverDecisionDodgeChance = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardManeuverDecisionDodgeChance");
+                    item.StandardManeuverDecisionDodgeChance = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardManeuverDecisionLeftRightChance", true);
-                    item.StandardManeuverDecisionLeftRightChance = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardManeuverDecisionLeftRightChance");
+                    item.StandardManeuverDecisionLeftRightChance = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardUnused1");
                     item.StandardUnused1 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(2));
@@ -5327,16 +5302,12 @@ namespace Mutagen.Bethesda.Fallout3
                     item.StandardManeuverDecisionIdleTimerMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardMeleeDecisionBlockChance", true);
-                    item.StandardMeleeDecisionBlockChance = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardMeleeDecisionBlockChance");
+                    item.StandardMeleeDecisionBlockChance = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardMeleeDecisionAttackChance", true);
-                    item.StandardMeleeDecisionAttackChance = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardMeleeDecisionAttackChance");
+                    item.StandardMeleeDecisionAttackChance = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardUnused2");
                     item.StandardUnused2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(2));
@@ -5354,10 +5325,8 @@ namespace Mutagen.Bethesda.Fallout3
                     item.StandardMeleeDecisionHandToHandBonusToAttack = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardMeleeDecisionPowerAttackChance", true);
-                    item.StandardMeleeDecisionPowerAttackChance = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardMeleeDecisionPowerAttackChance");
+                    item.StandardMeleeDecisionPowerAttackChance = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardUnused3");
                     item.StandardUnused3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
@@ -5411,16 +5380,12 @@ namespace Mutagen.Bethesda.Fallout3
                     item.StandardUnused5 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(2));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardMeleeDecisionAcrobaticDodgeChance", true);
-                    item.StandardMeleeDecisionAcrobaticDodgeChance = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardMeleeDecisionAcrobaticDodgeChance");
+                    item.StandardMeleeDecisionAcrobaticDodgeChance = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardMeleeDecisionRushingAttackChance", true);
-                    item.StandardMeleeDecisionRushingAttackChance = PercentBinaryTranslation.Parse(
-                        reader: dataFrame,
-                        integerType: FloatIntegerType.Byte);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardMeleeDecisionRushingAttackChance");
+                    item.StandardMeleeDecisionRushingAttackChance = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StandardUnused6");
                     item.StandardUnused6 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(2));
@@ -5654,12 +5619,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region StandardManeuverDecisionDodgeChance
         private int _StandardManeuverDecisionDodgeChanceLocation => _CSTDLocation!.Value.Min;
         private bool _StandardManeuverDecisionDodgeChance_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardManeuverDecisionDodgeChanceLocation + 1 >= 1;
-        public Percent StandardManeuverDecisionDodgeChance => _StandardManeuverDecisionDodgeChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_StandardManeuverDecisionDodgeChanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Byte StandardManeuverDecisionDodgeChance => _StandardManeuverDecisionDodgeChance_IsSet ? _recordData.Span[_StandardManeuverDecisionDodgeChanceLocation] : default(Byte);
         #endregion
         #region StandardManeuverDecisionLeftRightChance
         private int _StandardManeuverDecisionLeftRightChanceLocation => _CSTDLocation!.Value.Min + 0x1;
         private bool _StandardManeuverDecisionLeftRightChance_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardManeuverDecisionLeftRightChanceLocation + 1 >= 1;
-        public Percent StandardManeuverDecisionLeftRightChance => _StandardManeuverDecisionLeftRightChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_StandardManeuverDecisionLeftRightChanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Byte StandardManeuverDecisionLeftRightChance => _StandardManeuverDecisionLeftRightChance_IsSet ? _recordData.Span[_StandardManeuverDecisionLeftRightChanceLocation] : default(Byte);
         #endregion
         #region StandardUnused1
         private int _StandardUnused1Location => _CSTDLocation!.Value.Min + 0x2;
@@ -5709,12 +5674,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region StandardMeleeDecisionBlockChance
         private int _StandardMeleeDecisionBlockChanceLocation => _CSTDLocation!.Value.Min + 0x24;
         private bool _StandardMeleeDecisionBlockChance_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionBlockChanceLocation + 1 >= 1;
-        public Percent StandardMeleeDecisionBlockChance => _StandardMeleeDecisionBlockChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_StandardMeleeDecisionBlockChanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Byte StandardMeleeDecisionBlockChance => _StandardMeleeDecisionBlockChance_IsSet ? _recordData.Span[_StandardMeleeDecisionBlockChanceLocation] : default(Byte);
         #endregion
         #region StandardMeleeDecisionAttackChance
         private int _StandardMeleeDecisionAttackChanceLocation => _CSTDLocation!.Value.Min + 0x25;
         private bool _StandardMeleeDecisionAttackChance_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionAttackChanceLocation + 1 >= 1;
-        public Percent StandardMeleeDecisionAttackChance => _StandardMeleeDecisionAttackChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_StandardMeleeDecisionAttackChanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Byte StandardMeleeDecisionAttackChance => _StandardMeleeDecisionAttackChance_IsSet ? _recordData.Span[_StandardMeleeDecisionAttackChanceLocation] : default(Byte);
         #endregion
         #region StandardUnused2
         private int _StandardUnused2Location => _CSTDLocation!.Value.Min + 0x26;
@@ -5739,7 +5704,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region StandardMeleeDecisionPowerAttackChance
         private int _StandardMeleeDecisionPowerAttackChanceLocation => _CSTDLocation!.Value.Min + 0x34;
         private bool _StandardMeleeDecisionPowerAttackChance_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionPowerAttackChanceLocation + 1 >= 1;
-        public Percent StandardMeleeDecisionPowerAttackChance => _StandardMeleeDecisionPowerAttackChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_StandardMeleeDecisionPowerAttackChanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Byte StandardMeleeDecisionPowerAttackChance => _StandardMeleeDecisionPowerAttackChance_IsSet ? _recordData.Span[_StandardMeleeDecisionPowerAttackChanceLocation] : default(Byte);
         #endregion
         #region StandardUnused3
         private int _StandardUnused3Location => _CSTDLocation!.Value.Min + 0x35;
@@ -5809,12 +5774,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region StandardMeleeDecisionAcrobaticDodgeChance
         private int _StandardMeleeDecisionAcrobaticDodgeChanceLocation => _CSTDLocation!.Value.Min + 0x54;
         private bool _StandardMeleeDecisionAcrobaticDodgeChance_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionAcrobaticDodgeChanceLocation + 1 >= 1;
-        public Percent StandardMeleeDecisionAcrobaticDodgeChance => _StandardMeleeDecisionAcrobaticDodgeChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_StandardMeleeDecisionAcrobaticDodgeChanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Byte StandardMeleeDecisionAcrobaticDodgeChance => _StandardMeleeDecisionAcrobaticDodgeChance_IsSet ? _recordData.Span[_StandardMeleeDecisionAcrobaticDodgeChanceLocation] : default(Byte);
         #endregion
         #region StandardMeleeDecisionRushingAttackChance
         private int _StandardMeleeDecisionRushingAttackChanceLocation => _CSTDLocation!.Value.Min + 0x55;
         private bool _StandardMeleeDecisionRushingAttackChance_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionRushingAttackChanceLocation + 1 >= 1;
-        public Percent StandardMeleeDecisionRushingAttackChance => _StandardMeleeDecisionRushingAttackChance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_StandardMeleeDecisionRushingAttackChanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Byte StandardMeleeDecisionRushingAttackChance => _StandardMeleeDecisionRushingAttackChance_IsSet ? _recordData.Span[_StandardMeleeDecisionRushingAttackChanceLocation] : default(Byte);
         #endregion
         #region StandardUnused6
         private int _StandardUnused6Location => _CSTDLocation!.Value.Min + 0x56;
