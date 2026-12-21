@@ -583,6 +583,8 @@ partial class CellBinaryOverlay
                         var subStartPos = stream.Position;
                         var endPos = stream.Position + subGroupMeta.ContentLength;
                         var contentSpan = stream.GetMemory(checked((int)subGroupMeta.ContentLength));
+                        // Navmeshes can sit anywhere among the temporaries: each one is read, as the full read does
+                        var navLocs = new List<int>();
                         while (stream.Position < endPos)
                         {
                             var majorMeta = stream.GetMajorRecordHeader();
@@ -597,20 +599,21 @@ partial class CellBinaryOverlay
                                 switch (recType.TypeInt)
                                 {
                                     case RecordTypeInts.NAVM:
-                                        this.NavigationMeshes = BinaryOverlayList.FactoryByArray<INavigationMeshGetter>(
-                                            mem: stream.RemainingMemory,
-                                            package: _package,
-                                            getter: (s, p) => NavigationMeshBinaryOverlay.NavigationMeshFactory(s, p),
-                                            locs: ParseRecordLocations(
-                                                stream: stream,
-                                                constants: _package.MetaData.Constants.MajorConstants,
-                                                trigger: recType,
-                                                skipHeader: false));
+                                        navLocs.Add(checked((int)(stream.Position - subStartPos)));
+                                        stream.Position += (int)majorMeta.TotalLength;
                                         break;
                                     default:
                                         throw new NotImplementedException();
                                 }
                             }
+                        }
+                        if (navLocs.Count > 0)
+                        {
+                            this.NavigationMeshes = BinaryOverlayList.FactoryByArray<INavigationMeshGetter>(
+                                mem: contentSpan,
+                                package: _package,
+                                getter: (s, p) => NavigationMeshBinaryOverlay.NavigationMeshFactory(s, p),
+                                locs: navLocs.ToArray());
                         }
                         this.Temporary = BinaryOverlayList.FactoryByArray<IPlacedGetter>(
                             contentSpan,
