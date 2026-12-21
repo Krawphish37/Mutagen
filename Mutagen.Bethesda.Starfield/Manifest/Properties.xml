@@ -8204,7 +8204,7 @@
     <Property name="Reference" type="IFormLinkNullable&lt;IPlacedGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RNAM" />
     <Property name="PackIn" type="IFormLinkNullable&lt;IPackInGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PNAM" />
     <Property name="LNAM" type="IFormLinkNullable&lt;IPlacedGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="LNAM" />
-    <Property name="MNAM" type="ExtendedList&lt;UInt32&gt;" field="List" nullable="true" binary="Normal" subrecords="MNAM" />
+    <Property name="MNAM" type="P3Float" field="P3Float" nullable="true" binary="Normal" subrecords="MNAM" />
   </Object>
   <Object name="Reflection" objType="Subrecord" recordTypes="REFL" customBinaryEnd="Normal" customBinaryEndFills="FormLinks">
     <Property name="Data" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="0" />
