@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="Worldspace" recordType="WRLD" objType="Record" customBinaryEnd="Normal" baseClass="StarfieldMajorRecord" majorFlag="true" partialForm="true" >
+  <Object name="Worldspace" recordType="WRLD" objType="Record" customBinaryEnd="Normal" baseClass="StarfieldMajorRecord" majorFlag="true" partialForm="true" customBinaryEndFills="TopCell,SubCells,SubCellsTimestamp,SubCellsUnknown" >
     <Fields>
       <RefList name="Components" refName="AComponent" />
       <RefList name="LargeReferences" refName="WorldspaceGridReference" />
@@ -22,12 +22,12 @@
       <ByteArray name="FNAM" recordType="FNAM" unknown="true" />
       <Data recordType="NAM0">
         <Fields>
-          <P2Float name="ObjectBoundsMin" binary="Custom" />
+          <P2Float name="ObjectBoundsMin" binary="Custom" layoutEncoding="float/100" fills="ObjectBoundsMin" />
         </Fields>
       </Data>
       <Data recordType="NAM9">
         <Fields>
-          <P2Float name="ObjectBoundsMax" binary="Custom" />
+          <P2Float name="ObjectBoundsMax" binary="Custom" layoutEncoding="float/100" fills="ObjectBoundsMax" />
         </Fields>
       </Data>
       <FormLink name="Music" refName="MusicType" recordType="ZNAM" />
@@ -52,10 +52,10 @@
       <List name="CellSizeData" recordType="CLSZ" overflowRecordType="XXXX">
         <UInt32 />
       </List>
-      <RefDirect name="TopCell" refName="Cell" binary="NoGeneration" />
-      <Int32 name="SubCellsTimestamp" binary="NoGeneration" />
-      <Int32 name="SubCellsUnknown" binary="NoGeneration" />
-      <RefList name="SubCells" refName="WorldspaceBlock" binary="NoGeneration" thread="true" />
+      <RefDirect name="TopCell" refName="Cell" binary="NoGeneration" layoutGroup="WorldChildren" />
+      <Int32 name="SubCellsTimestamp" binary="NoGeneration" layoutGroup="WorldChildren" layoutOffset="16" />
+      <Int32 name="SubCellsUnknown" binary="NoGeneration" layoutGroup="WorldChildren" layoutOffset="20" />
+      <RefList name="SubCells" refName="WorldspaceBlock" binary="NoGeneration" thread="true" layoutGroup="WorldChildren/ExteriorCellBlock" />
     </Fields>
     <LinkInterface>IComplexLocation</LinkInterface>
     <LinkInterface>IPlanetContentTarget</LinkInterface>

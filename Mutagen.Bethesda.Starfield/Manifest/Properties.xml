@@ -9981,7 +9981,7 @@
     <Property name="PNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="PNAM" />
     <Property name="SurfaceBlock" type="IFormLinkNullable&lt;ISurfaceBlockGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="BNAM" />
   </Object>
-  <Object name="Worldspace" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="WRLD" customBinaryEnd="Normal">
+  <Object name="Worldspace" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="WRLD" customBinaryEnd="Normal" customBinaryEndFills="TopCell,SubCells,SubCellsTimestamp,SubCellsUnknown">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="LargeReferences" type="ExtendedList&lt;WorldspaceGridReference&gt;" field="List" nullable="false" binary="Normal" subrecords="RNAM" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -10000,8 +10000,8 @@
     <Property name="DistantLodMultiplier" type="Single" field="Float" nullable="true" binary="Normal" subrecords="NAMA" />
     <Property name="Flags" type="Worldspace.Flag" field="Enum" nullable="true" binary="Normal" subrecords="DATA" />
     <Property name="FNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="FNAM" />
-    <Property name="ObjectBoundsMin" type="P2Float" field="P2Float" nullable="false" binary="Custom" data="NAM0" offset="0" reader="ObjectBoundsMin" />
-    <Property name="ObjectBoundsMax" type="P2Float" field="P2Float" nullable="false" binary="Custom" data="NAM9" offset="0" reader="ObjectBoundsMax" />
+    <Property name="ObjectBoundsMin" type="P2Float" field="P2Float" nullable="false" binary="Custom" data="NAM0" offset="0" reader="ObjectBoundsMin" fills="ObjectBoundsMin" />
+    <Property name="ObjectBoundsMax" type="P2Float" field="P2Float" nullable="false" binary="Custom" data="NAM9" offset="0" reader="ObjectBoundsMax" fills="ObjectBoundsMax" />
     <Property name="Music" type="IFormLinkNullable&lt;IMusicTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ZNAM" />
     <Property name="AmbienceSet" type="IFormLinkNullable&lt;IAmbienceSetGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="WAMB" />
     <Property name="EnvironmentMap" type="String" field="String" nullable="true" binary="Normal" subrecords="XEMP" />
