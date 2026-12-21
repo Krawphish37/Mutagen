@@ -1200,10 +1200,10 @@
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="Weathers" type="ExtendedList&lt;WeatherType&gt;" field="List" nullable="true" binary="Normal" subrecords="WLST" />
     <Property name="WeatherSettings" type="ExtendedList&lt;ClimateWeatherSettings&gt;" field="List" nullable="true" binary="Normal" subrecords="WSLT" />
-    <Property name="SunriseBegin" type="TimeOnly" field="TimeOnly" nullable="false" binary="Custom" data="TNAM" offset="0" length="1" reader="SunriseBegin" />
-    <Property name="SunriseEnd" type="TimeOnly" field="TimeOnly" nullable="false" binary="Custom" data="TNAM" offset="1" length="1" reader="SunriseEnd" />
-    <Property name="SunsetBegin" type="TimeOnly" field="TimeOnly" nullable="false" binary="Custom" data="TNAM" offset="2" length="1" reader="SunsetBegin" />
-    <Property name="SunsetEnd" type="TimeOnly" field="TimeOnly" nullable="false" binary="Custom" data="TNAM" offset="3" length="1" reader="SunsetEnd" />
+    <Property name="SunriseBegin" type="TimeOnly" field="TimeOnly" nullable="false" binary="Custom" data="TNAM" offset="0" length="1" reader="SunriseBegin" fills="SunriseBegin" />
+    <Property name="SunriseEnd" type="TimeOnly" field="TimeOnly" nullable="false" binary="Custom" data="TNAM" offset="1" length="1" reader="SunriseEnd" fills="SunriseEnd" />
+    <Property name="SunsetBegin" type="TimeOnly" field="TimeOnly" nullable="false" binary="Custom" data="TNAM" offset="2" length="1" reader="SunsetBegin" fills="SunsetBegin" />
+    <Property name="SunsetEnd" type="TimeOnly" field="TimeOnly" nullable="false" binary="Custom" data="TNAM" offset="3" length="1" reader="SunsetEnd" fills="SunsetEnd" />
     <Property name="Volatility" type="Byte" field="UInt8" nullable="false" binary="Normal" data="TNAM" offset="4" length="1" />
   </Object>
   <Object name="ClimateWeatherSettings" objType="Subrecord">

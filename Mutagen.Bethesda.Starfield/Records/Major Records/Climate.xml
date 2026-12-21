@@ -7,10 +7,10 @@
       <RefList name="WeatherSettings" refName="ClimateWeatherSettings" recordType="WSLT" />
       <Data recordType="TNAM">
         <Fields>
-          <TimeOnly name="SunriseBegin" binary="Custom" byteLength="1" />
-          <TimeOnly name="SunriseEnd" binary="Custom" byteLength="1" />
-          <TimeOnly name="SunsetBegin" binary="Custom" byteLength="1" />
-          <TimeOnly name="SunsetEnd" binary="Custom" byteLength="1" />
+          <TimeOnly name="SunriseBegin" binary="Custom" byteLength="1" layoutEncoding="uint8*10min" layoutOffset="0" fills="SunriseBegin" />
+          <TimeOnly name="SunriseEnd" binary="Custom" byteLength="1" layoutEncoding="uint8*10min" layoutOffset="1" fills="SunriseEnd" />
+          <TimeOnly name="SunsetBegin" binary="Custom" byteLength="1" layoutEncoding="uint8*10min" layoutOffset="2" fills="SunsetBegin" />
+          <TimeOnly name="SunsetEnd" binary="Custom" byteLength="1" layoutEncoding="uint8*10min" layoutOffset="3" fills="SunsetEnd" />
           <UInt8 name="Volatility" />
         </Fields>
       </Data>
