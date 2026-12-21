@@ -657,34 +657,14 @@ internal static class PluginUtilityTranslation
         if (OrphanedSubgroupStandIns.IsStandIn(item)) return;
         try
         {
-            var headerPos = writer.Position;
             using (HeaderExport.Record(
                        writer: writer,
                        record: translationParams.ConvertToCustom(type)))
             {
                 writeEmbedded(item, writer);
-                // Starfield and Skyrim keep what a deleted record holds. Writing the header only would lose it:
-                // a placed reference's base object, a global's value, a cell's data. (Skyrim's own plugins hold
-                // deleted placed references with their base object: Update.esm, Dawnguard.esm, HearthFires.esm.)
-                if (item.IsDeleted
-                    && writer.MetaData.Constants.Release.ToCategory() is not (GameCategory.Starfield or GameCategory.Skyrim))
-                {
-                    if (item.IsCompressed)
-                    {
-                        // Deleted records are written without content, so there is nothing to compress.
-                        // Leaving the flag on would mark an empty body as compressed, which cannot be read back
-                        ClearCompressedFlag(writer, headerPos, item.MajorRecordFlagsRaw);
-                    }
-                    // The other games write a deleted record without its content, but its EditorID is kept: files hold
-                    // deleted records with one (New Vegas, Walking_Inertia.esm: a deleted SCPT holding only its EDID).
-                    StringBinaryTranslation.Instance.WriteNullable(
-                        writer: writer,
-                        item: item.EditorID,
-                        header: translationParams.ConvertToCustom(RecordTypes.EDID),
-                        binaryType: StringBinaryType.NullTerminate);
-                    return;
-                }
-
+                // A deleted record keeps what it holds, in every game: files hold deleted records with content, e.g.
+                // Skyrim's Update.esm (placed references with their base object) and Fallout 4's DLCCoast.esm
+                // (REFR 1DFB9E:Fallout4.esm, flags 0x20000020, NAME 8D0E06). Official wrote the header only.
                 writer.MetaData.FormVersion = item.FormVersion;
                 using (CompressionExport.Compression(item.IsCompressed, writer, out var writerToUse))
                 {
@@ -702,13 +682,5 @@ internal static class PluginUtilityTranslation
             RecordException.EnrichAndThrow(ex, item);
             throw;
         }
-    }
-
-    private static void ClearCompressedFlag(MutagenWriter writer, long headerPos, int flags)
-    {
-        var endPos = writer.Position;
-        writer.Position = headerPos + writer.MetaData.Constants.MajorConstants.FlagLocationOffset;
-        writer.Write(flags & ~Constants.CompressedFlag);
-        writer.Position = endPos;
     }
 }
