@@ -10,7 +10,7 @@ using Mutagen.Bethesda;
 namespace Mutagen.Bethesda.Starfield
 {
     /// <summary>
-    /// Implemented by: [AcousticSpace, Activator, Ammunition, Armor, AudioOcclusionPrimitive, BendableSpline, BiomeMarker, Container, Door, Flora, FormList, Furniture, IdleMarker, Ingestible, Key, LeveledItem, LeveledPackIn, Light, MiscItem, MoveableStatic, PackIn, SoundEchoMarker, SoundMarker, Static, StaticCollection, TalkingActivator, Terminal, TextureSet, Weapon]
+    /// Implemented by: [AcousticSpace, Activator, Ammunition, Armor, AudioOcclusionPrimitive, BendableSpline, BiomeMarker, Container, Door, Flora, FormList, Furniture, GenericBaseForm, IdleMarker, Ingestible, Key, LeveledItem, LeveledPackIn, Light, MiscItem, MoveableStatic, PackIn, SoundEchoMarker, SoundMarker, Static, StaticCollection, TalkingActivator, Terminal, TextureSet, Weapon]
     /// </summary>
     public partial interface IPlaceableObject :
         IPlaceableObjectGetter,
@@ -19,7 +19,7 @@ namespace Mutagen.Bethesda.Starfield
     }
 
     /// <summary>
-    /// Implemented by: [AcousticSpace, Activator, Ammunition, Armor, AudioOcclusionPrimitive, BendableSpline, BiomeMarker, Container, Door, Flora, FormList, Furniture, IdleMarker, Ingestible, Key, LeveledItem, LeveledPackIn, Light, MiscItem, MoveableStatic, PackIn, SoundEchoMarker, SoundMarker, Static, StaticCollection, TalkingActivator, Terminal, TextureSet, Weapon]
+    /// Implemented by: [AcousticSpace, Activator, Ammunition, Armor, AudioOcclusionPrimitive, BendableSpline, BiomeMarker, Container, Door, Flora, FormList, Furniture, GenericBaseForm, IdleMarker, Ingestible, Key, LeveledItem, LeveledPackIn, Light, MiscItem, MoveableStatic, PackIn, SoundEchoMarker, SoundMarker, Static, StaticCollection, TalkingActivator, Terminal, TextureSet, Weapon]
     /// </summary>
     public partial interface IPlaceableObjectGetter : IStarfieldMajorRecordGetter
     {

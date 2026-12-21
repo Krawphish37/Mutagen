@@ -173,6 +173,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Flora
 - FormList
 - Furniture
+- GenericBaseForm
 - IdleMarker
 - Ingestible
 - Key
@@ -361,6 +362,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IConstructibleObjectTarget
 - IExternalBaseTemplate
 - ILeveledBaseFormTarget
+- IPlaceableObject
 ### Grass
 - IBaseObject
 ### Hazard
