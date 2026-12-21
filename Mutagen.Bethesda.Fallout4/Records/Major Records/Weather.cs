@@ -166,8 +166,9 @@ partial class WeatherBinaryCreateTranslation
     {
         AmbientColors Parse()
         {
-            var subMeta = frame.GetSubrecordHeader();
-            if (subMeta.RecordType != RecordTypes.DALC)
+            // An old weather stores 4 of the 8, and nothing may follow them. Asked of the reader: the frame ends with the
+            // first DALC in the full read
+            if (!frame.Reader.TryGetSubrecordHeader(RecordTypes.DALC, out var subMeta))
             {
                 return new AmbientColors();
             }
