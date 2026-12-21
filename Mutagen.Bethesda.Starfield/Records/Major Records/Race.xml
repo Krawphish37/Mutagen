@@ -48,8 +48,8 @@
           <ByteArray name="DAT2Unknown3" byteLength="61" nullable="false" unknown="true" />
         </Fields>
       </Data>
-      <CustomLogic name="MNAMLogic" recordType="MNAM" />
-      <CustomLogic name="FNAMLogic" recordType="FNAM" />
+      <CustomLogic name="MNAMLogic" recordType="MNAM" fills="SkeletalModel" />
+      <CustomLogic name="FNAMLogic" recordType="FNAM" fills="SkeletalModel" />
       <Gendered name="SkeletalModel" binary="CustomWrite">
         <Fields>
           <RefDirect refName="SkeletalModel" />
@@ -72,11 +72,11 @@
         </Fields>
       </Gendered>
       <FormLink name="AimAssistPose" recordType="ENAM" refName="AimAssistPose" />
-      <CustomLogic name="NAM3" recordType="NAM3" />
+      <CustomLogic name="NAM3" recordType="NAM3" writtenFrom="marker" fills="" />
       <FormLink name="ImpactMaterialType" recordType="NAM4" refName="MaterialType" />
       <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
       <RefDirect name="WED1" recordType="WED1" unknown="true" refName="SoundReference" />
-      <Dict name="BipedObjects" binary="Custom" recordType="NAME">
+      <Dict name="BipedObjects" binary="Custom" recordType="NAME" fills="BipedObjects">
         <Key>
           <Enum enumName="BipedObject" />
         </Key>
@@ -158,7 +158,7 @@
       <String name="Animations" recordType="DNAM" />
     </Fields>
   </Object>
-  <Object name="BipedObjectData" objType="Subrecord">
+  <Object name="BipedObjectData" objType="Subrecord" enteredBy="Race.BipedObjects">
     <Fields>
       <String name="Name" binary="NoGeneration" />
       <FormLink name="Conditions" refName="ActorValueInformation" binary="NoGeneration" />
@@ -177,8 +177,8 @@
       <List name="AnimationPaths">
         <String recordType="SAPT" />
       </List>
-      <Enum name="Role" enumName="Subgraph.SubgraphRole" binary="Custom" recordType="SRAF" nullable="False" />
-      <Enum name="Perspective" enumName="Perspective" binary="NoGeneration" />
+      <Enum name="Role" enumName="Subgraph.SubgraphRole" binary="Custom" recordType="SRAF" nullable="False" layoutEncoding="uint16" layoutOffset="0" fills="Role,Perspective" />
+      <Enum name="Perspective" enumName="Perspective" binary="NoGeneration" layoutEncoding="uint16" layoutSubrecord="SRAF" layoutOffset="2" />
     </Fields>
   </Object>
   <Object name="HeadPartsAndBoneModifiers" objType="Subrecord">

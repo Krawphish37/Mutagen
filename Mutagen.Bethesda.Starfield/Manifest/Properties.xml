@@ -775,9 +775,9 @@
     <Property name="Water" type="IFormLinkNullable&lt;IWaterGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="INAM" />
     <Property name="WaterMaterial" type="String" field="String" nullable="true" binary="Normal" subrecords="JNAM" />
   </Object>
-  <Object name="BipedObjectData" objType="Subrecord">
-    <Property name="Name" type="String" field="String" nullable="false" binary="NoGeneration" />
-    <Property name="Conditions" type="IFormLink&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+  <Object name="BipedObjectData" objType="Subrecord" enteredBy="Race.BipedObjects">
+    <Property name="Name" type="String" field="String" nullable="false" binary="NoGeneration" filledBy="Race.BipedObjects" />
+    <Property name="Conditions" type="IFormLink&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="Race.BipedObjects" />
   </Object>
   <Object name="BlockCellHeightGridComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="DATA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DATA" />
@@ -8250,9 +8250,9 @@
     <Property name="OrientationLimitsPitch" type="Single" field="Float" nullable="false" binary="Normal" data="DAT2" offset="152" length="4" />
     <Property name="OrientationLimitsRoll" type="Single" field="Float" nullable="false" binary="Normal" data="DAT2" offset="156" length="4" />
     <Property name="DAT2Unknown3" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DAT2" offset="160" length="61" />
-    <Step name="MNAMLogic" subrecords="MNAM" />
-    <Step name="FNAMLogic" subrecords="FNAM" />
-    <Property name="SkeletalModel" type="IGenderedItem&lt;SkeletalModel?&gt;" field="Gendered" nullable="true" binary="CustomWrite" subrecords="ANAM,MODT,MOLM,FLLD,XFLG,MODC,MODF,NAM5,NAM6,DNAM" />
+    <Step name="MNAMLogic" fills="SkeletalModel" subrecords="MNAM" />
+    <Step name="FNAMLogic" fills="SkeletalModel" subrecords="FNAM" />
+    <Property name="SkeletalModel" type="IGenderedItem&lt;SkeletalModel?&gt;" field="Gendered" nullable="true" binary="CustomWrite" subrecords="ANAM,MODT,MOLM,FLLD,XFLG,MODC,MODF,NAM5,NAM6,DNAM" filledBy="MNAMLogic" />
     <Property name="MovementTypeNames" type="ExtendedList&lt;String&gt;" field="List" nullable="false" binary="Normal" subrecords="MTNM" />
     <Property name="Voices" type="IGenderedItem&lt;IFormLinkGetter&lt;IVoiceTypeGetter&gt;&gt;" field="Gendered" nullable="false" binary="Normal" subrecords="VTCK" />
     <Property name="FacegenMainClamp" type="Single" field="Float" nullable="false" binary="Normal" subrecords="PNAM" />
@@ -8260,11 +8260,11 @@
     <Property name="Attacks" type="ExtendedList&lt;Attack&gt;" field="List" nullable="false" binary="Normal" subrecords="ATKD,ATKE,ATKW,ATKS,ATKT" />
     <Property name="BodyData" type="IGenderedItem&lt;BodyData?&gt;" field="Gendered" nullable="false" binary="Normal" subrecords="NAM1" />
     <Property name="AimAssistPose" type="IFormLinkNullable&lt;IAimAssistPoseGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ENAM" />
-    <Step name="NAM3" subrecords="NAM3" />
+    <Step name="NAM3" fills="" writtenFrom="marker" subrecords="NAM3" />
     <Property name="ImpactMaterialType" type="IFormLinkNullable&lt;IMaterialTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM4" />
     <Property name="WED0" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="WED0" />
     <Property name="WED1" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="WED1" />
-    <Property name="BipedObjects" type="Dictionary&lt;BipedObject, BipedObjectData&gt;" field="Dict" nullable="true" binary="Custom" subrecords="NAME" reader="BipedObjects" />
+    <Property name="BipedObjects" type="Dictionary&lt;BipedObject, BipedObjectData&gt;" field="Dict" nullable="true" binary="Custom" subrecords="NAME" reader="BipedObjects" fills="BipedObjects" />
     <Property name="MovementDataOverrides" type="ExtendedList&lt;MovementDataOverride&gt;" field="List" nullable="false" binary="Normal" subrecords="MTYP,SPED" />
     <Property name="EquipmentFlags" type="EquipTypeFlag" field="Enum" nullable="true" binary="Normal" subrecords="VNAM" />
     <Property name="EquipmentSlots" type="ExtendedList&lt;EquipmentSlot&gt;" field="List" nullable="false" binary="Normal" subrecords="QNAM,ZNAM" />
@@ -9020,8 +9020,8 @@
     <Property name="TargetKeywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="STKD" />
     <Property name="BehaviorGraph" type="String" field="String" nullable="true" binary="Normal" subrecords="SGNM" />
     <Property name="AnimationPaths" type="ExtendedList&lt;String&gt;" field="List" nullable="false" binary="Normal" subrecords="SAPT" />
-    <Property name="Role" type="Subgraph.SubgraphRole" field="Enum" nullable="false" binary="Custom" subrecords="SRAF" reader="Role" />
-    <Property name="Perspective" type="Perspective" field="Enum" nullable="false" binary="NoGeneration" />
+    <Property name="Role" type="Subgraph.SubgraphRole" field="Enum" nullable="false" binary="Custom" subrecords="SRAF" reader="Role" fills="Role,Perspective" />
+    <Property name="Perspective" type="Perspective" field="Enum" nullable="false" binary="NoGeneration" filledBy="Role" />
   </Object>
   <Object name="SunPreset" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="SUNP">
     <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
