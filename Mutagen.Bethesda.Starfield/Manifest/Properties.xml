@@ -5933,7 +5933,7 @@
     <Property name="Flags" type="LeveledSpaceCell.Flag" field="Enum" nullable="false" binary="Normal" subrecords="LVLF" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="UseGlobal" type="IFormLinkNullable&lt;IGlobalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="LVLG" />
-    <Property name="Entries" type="ExtendedList&lt;LeveledNpcEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="LVLO,LLCT" />
+    <Property name="Entries" type="ExtendedList&lt;LeveledSpaceCellEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="LVLO,LLCT" />
   </Object>
   <Object name="LeveledSpaceCellEntry" objType="Subrecord" recordTypes="LVLO">
     <Property name="Level" type="Int16" field="Int16" nullable="false" binary="Normal" data="LVLO" offset="0" length="2" />
