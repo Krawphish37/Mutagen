@@ -5751,7 +5751,7 @@
     <Property name="MaterialType" type="IFormLink&lt;IMaterialTypeGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="MNAM" />
     <Property name="HavokFriction" type="Byte" field="UInt8" nullable="false" binary="Normal" data="HNAM" offset="0" length="1" />
     <Property name="HavokRestitution" type="Byte" field="UInt8" nullable="false" binary="Normal" data="HNAM" offset="1" length="1" />
-    <Property name="Dirtiness" type="Percent" field="Percent" nullable="true" binary="Normal" subrecords="QNAM" />
+    <Property name="Dirtiness" type="Single" field="Float" nullable="true" binary="Normal" subrecords="QNAM" />
   </Object>
   <Object name="LastCrippledConditionConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="IFormLink&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
