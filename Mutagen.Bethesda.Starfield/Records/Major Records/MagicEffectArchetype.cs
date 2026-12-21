@@ -42,6 +42,7 @@ public partial class MagicEffectArchetype
         Stagger = 33,
         PeakValueModifier = 34,
         Cloak = 35,
+        Command = 36,
         SlowTime = 37,
         Rally = 38,
         EnhanceWeapon = 39,
@@ -55,6 +56,8 @@ public partial class MagicEffectArchetype
         PermanentReanimate = 47,
         Jetpack = 48,
         Chameleon = 49,
+        ResetFlora = 51,
+        Antigravity = 53,
         GravityWielder = 55,
     }
 
