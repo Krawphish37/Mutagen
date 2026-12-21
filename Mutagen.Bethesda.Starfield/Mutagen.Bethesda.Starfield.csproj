@@ -6955,5 +6955,8 @@
     <Compile Include="Records\Common Subrecords\ConditionDatas\Function966ConditionData_Generated.cs">
       <DependentUpon>ConditionDatas.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\SpaceshipModification_Generated.cs">
+      <DependentUpon>ObjectModification.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

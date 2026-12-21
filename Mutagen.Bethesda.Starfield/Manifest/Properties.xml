@@ -8763,6 +8763,9 @@
   <Object name="SpaceshipHullCodeComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="HullCode" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="HULL" />
   </Object>
+  <Object name="SpaceshipModification" baseClass="AObjectModification" objType="Record" recordTypes="OMOD">
+    <Property name="Properties" type="ExtendedList&lt;AObjectModProperty&lt;SpaceshipModification.Property&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
+  </Object>
   <Object name="SpaceshipWeaponBindingsComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Slot1" type="Int32" field="Int32" nullable="false" binary="Normal" data="SHWB" offset="0" length="4" />
     <Property name="Slot2" type="Int32" field="Int32" nullable="false" binary="Normal" data="SHWB" offset="4" length="4" />

@@ -66,6 +66,8 @@ partial class AObjectModification
                     return NpcModification.CreateFromBinary(frame);
                 case Flora.ObjectModificationName:
                     return FloraModification.CreateFromBinary(frame);
+                case AObjectModification.StarshipObjectModificationName:
+                    return SpaceshipModification.CreateFromBinary(frame);
                 case AObjectModification.NoneObjectModificationName:
                     return ObjectModification.CreateFromBinary(frame);
                 default:
@@ -135,6 +137,10 @@ partial class AObjectModificationBinaryCreateTranslation
                 floraMod.Properties.SetTo(
                     ObjectTemplateBinaryCreateTranslation<Flora.Property>.ReadProperties(frame, propertyCount));
                 break;
+            case ISpaceshipModificationInternal spaceshipMod:
+                spaceshipMod.Properties.SetTo(
+                    ObjectTemplateBinaryCreateTranslation<SpaceshipModification.Property>.ReadProperties(frame, propertyCount));
+                break;
             case IObjectModificationInternal objMod:
                 objMod.Properties.SetTo(
                     ObjectTemplateBinaryCreateTranslation<AObjectModification.NoneProperty>.ReadProperties(frame, propertyCount));
@@ -203,6 +209,14 @@ partial class AObjectModificationBinaryWriteTranslation
                         writer,
                         (IAObjectModPropertyGetter<Flora.Property>)item);
                 dataName = Flora.ObjectModificationName;
+                break;
+            case ISpaceshipModificationGetter spaceshipMod:
+                properties = spaceshipMod.Properties;
+                export = (subFrame, item, _) => 
+                    ObjectTemplateBinaryWriteTranslation.WriteProperty<SpaceshipModification.Property>(
+                        writer,
+                        (IAObjectModPropertyGetter<SpaceshipModification.Property>)item);
+                dataName = AObjectModification.StarshipObjectModificationName;
                 break;
             case IObjectModificationGetter objMod:
                 properties = objMod.Properties;
@@ -343,6 +357,14 @@ partial class AObjectModificationBinaryOverlay
                     count: propertyCount,
                     getter: (s, p) => ObjectTemplateBinaryCreateTranslation<Flora.Property>.ReadProperty(stream.MetaData.MasterReferences, s));
                 break;
+            case SpaceshipModificationBinaryOverlay spaceship:
+                spaceship.Properties = BinaryOverlayList.FactoryByCount(
+                    _dataBytes.Slice(includesEndingPos, checked((int)(24 * propertyCount))),
+                    _package,
+                    itemLength: 24,
+                    count: propertyCount,
+                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<SpaceshipModification.Property>.ReadProperty(stream.MetaData.MasterReferences, s));
+                break;
             case ObjectModificationBinaryOverlay obj:
                 obj.Properties = BinaryOverlayList.FactoryByCount(
                     _dataBytes.Slice(includesEndingPos, checked((int)(24 * propertyCount))),
@@ -391,6 +413,8 @@ partial class AObjectModificationBinaryOverlay
                 return NpcModificationBinaryOverlay.NpcModificationFactory(stream, package);
             case Flora.ObjectModificationName:
                 return FloraModificationBinaryOverlay.FloraModificationFactory(stream, package);
+            case AObjectModification.StarshipObjectModificationName:
+                return SpaceshipModificationBinaryOverlay.SpaceshipModificationFactory(stream, package);
             case AObjectModification.NoneObjectModificationName:
                 return ObjectModificationBinaryOverlay.ObjectModificationFactory(stream, package);
             default:
@@ -421,6 +445,19 @@ partial class WeaponModificationBinaryOverlay
 partial class NpcModificationBinaryOverlay
 {
     public IReadOnlyList<IAObjectModPropertyGetter<Npc.Property>> Properties { get; internal set; } = Array.Empty<IAObjectModPropertyGetter<Npc.Property>>();
+}
+
+partial class SpaceshipModification
+{
+    // The property codes of a Spaceship_InstanceData mod have no names (none proven): they read as numbers
+    public enum Property
+    {
+    }
+}
+
+partial class SpaceshipModificationBinaryOverlay
+{
+    public IReadOnlyList<IAObjectModPropertyGetter<SpaceshipModification.Property>> Properties { get; internal set; } = Array.Empty<IAObjectModPropertyGetter<SpaceshipModification.Property>>();
 }
 
 partial class FloraModificationBinaryOverlay

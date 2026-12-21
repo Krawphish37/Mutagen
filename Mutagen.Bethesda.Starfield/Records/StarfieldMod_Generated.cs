@@ -11250,6 +11250,10 @@ namespace Mutagen.Bethesda.Starfield
                 case "IArmorModificationGetter":
                 case "IArmorModification":
                 case "IArmorModificationInternal":
+                case "SpaceshipModification":
+                case "ISpaceshipModificationGetter":
+                case "ISpaceshipModification":
+                case "ISpaceshipModificationInternal":
                 case "FloraModification":
                 case "IFloraModificationGetter":
                 case "IFloraModification":
@@ -17028,6 +17032,10 @@ namespace Mutagen.Bethesda.Starfield
                 case "IArmorModificationGetter":
                 case "IArmorModification":
                 case "IArmorModificationInternal":
+                case "SpaceshipModification":
+                case "ISpaceshipModificationGetter":
+                case "ISpaceshipModification":
+                case "ISpaceshipModificationInternal":
                 case "FloraModification":
                 case "IFloraModificationGetter":
                 case "IFloraModification":
@@ -19642,6 +19650,7 @@ namespace Mutagen.Bethesda.Starfield
                 case "IAObjectModificationInternal":
                 case "WeaponModification":
                 case "ArmorModification":
+                case "SpaceshipModification":
                 case "FloraModification":
                 case "NpcModification":
                 case "ContainerModification":
@@ -23130,6 +23139,7 @@ namespace Mutagen.Bethesda.Starfield
                 case "IAObjectModificationInternal":
                 case "WeaponModification":
                 case "ArmorModification":
+                case "SpaceshipModification":
                 case "FloraModification":
                 case "NpcModification":
                 case "ContainerModification":
