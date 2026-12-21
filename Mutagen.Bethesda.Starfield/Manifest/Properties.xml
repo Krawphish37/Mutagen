@@ -1211,12 +1211,12 @@
     <Property name="Chance" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Global" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
-  <Object name="CloudLayer" objType="Subrecord">
-    <Property name="Enabled" type="Boolean" field="Bool" nullable="true" binary="NoGeneration" />
-    <Property name="XSpeed" type="Single" field="Float" nullable="true" binary="NoGeneration" />
-    <Property name="YSpeed" type="Single" field="Float" nullable="true" binary="NoGeneration" />
-    <Property name="Colors" type="WeatherColor" field="Loqui" nullable="true" binary="NoGeneration" />
-    <Property name="Alphas" type="WeatherAlpha" field="Loqui" nullable="true" binary="NoGeneration" />
+  <Object name="CloudLayer" objType="Subrecord" enteredBy="Weather.Clouds,Weather.CloudColors,Weather.CloudAlphas,Weather.DisabledCloudLayers">
+    <Property name="Enabled" type="Boolean" field="Bool" nullable="true" binary="NoGeneration" filledBy="Weather.Clouds,Weather.CloudColors,Weather.CloudAlphas,Weather.DisabledCloudLayers" />
+    <Property name="XSpeed" type="Single" field="Float" nullable="true" binary="NoGeneration" filledBy="Weather.Clouds,Weather.CloudColors,Weather.CloudAlphas,Weather.DisabledCloudLayers" />
+    <Property name="YSpeed" type="Single" field="Float" nullable="true" binary="NoGeneration" filledBy="Weather.Clouds,Weather.CloudColors,Weather.CloudAlphas,Weather.DisabledCloudLayers" />
+    <Property name="Colors" type="WeatherColor" field="Loqui" nullable="true" binary="NoGeneration" filledBy="Weather.Clouds,Weather.CloudColors,Weather.CloudAlphas,Weather.DisabledCloudLayers" />
+    <Property name="Alphas" type="WeatherAlpha" field="Loqui" nullable="true" binary="NoGeneration" filledBy="Weather.Clouds,Weather.CloudColors,Weather.CloudAlphas,Weather.DisabledCloudLayers" />
   </Object>
   <Object name="Clouds" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CLDF">
     <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
@@ -9832,10 +9832,10 @@
     <Property name="Precipitation" type="IFormLinkNullable&lt;IShaderParticleGeometryGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="MNAM" />
     <Property name="CameraEffect" type="IFormLinkNullable&lt;IArtObjectGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="CLDC" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="CLDC" />
-    <Property name="Clouds" type="CloudLayer[]" field="Array" nullable="false" binary="Custom" subrecords="RNAM" reader="Clouds" />
-    <Step name="CloudXSpeeds" subrecords="QNAM" />
-    <Step name="CloudColors" subrecords="PNAM" />
-    <Step name="CloudAlphas" subrecords="JNAM" />
+    <Property name="Clouds" type="CloudLayer[]" field="Array" nullable="false" binary="Custom" subrecords="RNAM" reader="Clouds" fills="Clouds.YSpeed" />
+    <Step name="CloudXSpeeds" fills="Clouds.XSpeed" subrecords="QNAM" />
+    <Step name="CloudColors" fills="Clouds.Colors" subrecords="PNAM" />
+    <Step name="CloudAlphas" fills="Clouds.Alphas" subrecords="JNAM" />
     <Property name="SkyUpperColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="0" length="32" />
     <Property name="FogNearColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="32" length="32" />
     <Property name="UnknownColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="64" length="32" />
@@ -9891,7 +9891,7 @@
     <Property name="WindDirection" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="17" length="1" />
     <Property name="WindDirectionRange" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="18" length="1" />
     <Property name="WindTurbulance" type="Percent" field="Percent" nullable="false" binary="Normal" data="DATA" offset="19" length="1" />
-    <Step name="DisabledCloudLayers" subrecords="NAM1" />
+    <Step name="DisabledCloudLayers" fills="Clouds.Enabled" subrecords="NAM1" />
     <Property name="SkyStatics" type="ExtendedList&lt;IFormLinkGetter&lt;IStaticGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="TNAM" />
     <Property name="ImageSpaceSunrise" type="IFormLink&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="IMSP" offset="0" length="4" />
     <Property name="ImageSpaceDay" type="IFormLink&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="IMSP" offset="4" length="4" />
@@ -9902,32 +9902,32 @@
     <Property name="ImageSpaceEarlySunset" type="IFormLink&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="IMSP" offset="24" length="4" />
     <Property name="ImageSpaceLateSunset" type="IFormLink&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="IMSP" offset="28" length="4" />
     <Property name="HNAM" type="WeatherHNAM" field="Loqui" nullable="true" binary="Normal" subrecords="HNAM" />
-    <Property name="DirectionalAmbientLightingColors" type="WeatherAmbientColorSet" field="Loqui" nullable="true" binary="Custom" subrecords="DALC" reader="DirectionalAmbientLightingColors" />
+    <Property name="DirectionalAmbientLightingColors" type="WeatherAmbientColorSet" field="Loqui" nullable="true" binary="Custom" subrecords="DALC" reader="DirectionalAmbientLightingColors" fills="DirectionalAmbientLightingColors" />
     <Property name="Aurora" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="SunGlareLensFlare" type="IFormLinkNullable&lt;ILensFlareGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="GNAM" />
     <Property name="Magic" type="WeatherMagic" field="Loqui" nullable="true" binary="Normal" subrecords="UNAM" />
     <Property name="VolatilityMult" type="Single" field="Float" nullable="true" binary="Normal" subrecords="VNAM" />
     <Property name="VisibilityMult" type="Single" field="Float" nullable="true" binary="Normal" subrecords="WNAM" />
   </Object>
-  <Object name="WeatherAlpha" objType="Subrecord">
-    <Property name="Sunrise" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Day" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Sunset" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="Night" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="EarlySunrise" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="LateSunrise" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="EarlySunset" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
-    <Property name="LateSunset" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
+  <Object name="WeatherAlpha" objType="Subrecord" enteredBy="Weather.CloudAlphas">
+    <Property name="Sunrise" type="Single" field="Float" nullable="false" binary="Normal" filledBy="Weather.CloudAlphas" />
+    <Property name="Day" type="Single" field="Float" nullable="false" binary="Normal" filledBy="Weather.CloudAlphas" />
+    <Property name="Sunset" type="Single" field="Float" nullable="false" binary="Normal" filledBy="Weather.CloudAlphas" />
+    <Property name="Night" type="Single" field="Float" nullable="false" binary="Normal" filledBy="Weather.CloudAlphas" />
+    <Property name="EarlySunrise" type="Single" field="Float" nullable="false" binary="Normal" filledBy="Weather.CloudAlphas" />
+    <Property name="LateSunrise" type="Single" field="Float" nullable="false" binary="Normal" filledBy="Weather.CloudAlphas" />
+    <Property name="EarlySunset" type="Single" field="Float" nullable="false" binary="Normal" filledBy="Weather.CloudAlphas" />
+    <Property name="LateSunset" type="Single" field="Float" nullable="false" binary="Normal" filledBy="Weather.CloudAlphas" />
   </Object>
-  <Object name="WeatherAmbientColorSet" objType="Subrecord">
-    <Property name="Sunrise" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" />
-    <Property name="Day" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" />
-    <Property name="Sunset" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" />
-    <Property name="Night" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" />
-    <Property name="EarlySunrise" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" />
-    <Property name="LateSunrise" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" />
-    <Property name="EarlySunset" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" />
-    <Property name="LateSunset" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" />
+  <Object name="WeatherAmbientColorSet" objType="Subrecord" enteredBy="Weather.DirectionalAmbientLightingColors">
+    <Property name="Sunrise" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" filledBy="Weather.DirectionalAmbientLightingColors" />
+    <Property name="Day" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" filledBy="Weather.DirectionalAmbientLightingColors" />
+    <Property name="Sunset" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" filledBy="Weather.DirectionalAmbientLightingColors" />
+    <Property name="Night" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" filledBy="Weather.DirectionalAmbientLightingColors" />
+    <Property name="EarlySunrise" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" filledBy="Weather.DirectionalAmbientLightingColors" />
+    <Property name="LateSunrise" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" filledBy="Weather.DirectionalAmbientLightingColors" />
+    <Property name="EarlySunset" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" filledBy="Weather.DirectionalAmbientLightingColors" />
+    <Property name="LateSunset" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" filledBy="Weather.DirectionalAmbientLightingColors" />
   </Object>
   <Object name="WeatherColor" objType="Subrecord">
     <Property name="Versioning" type="WeatherColor.VersioningBreaks" field="Enum" nullable="false" derived="Break" />

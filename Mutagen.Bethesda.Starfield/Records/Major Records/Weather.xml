@@ -9,12 +9,12 @@
       <FormLink name="Precipitation" recordType="MNAM" refName="ShaderParticleGeometry" nullable="true" />
       <FormLink name="CameraEffect" recordType="NNAM" refName="ArtObject" nullable="true" />
       <ByteArray name="CLDC" recordType="CLDC" unknown="true" />
-      <Array name="Clouds" fixedSize="32" binary="Custom" recordType="RNAM" nullable="False">
+      <Array name="Clouds" fixedSize="32" binary="Custom" recordType="RNAM" nullable="False" fills="Clouds.YSpeed">
         <RefDirect refName="CloudLayer" />
       </Array>
-      <CustomLogic name="CloudXSpeeds" recordType="QNAM" />
-      <CustomLogic name="CloudColors" recordType="PNAM" />
-      <CustomLogic name="CloudAlphas" recordType="JNAM" />
+      <CustomLogic name="CloudXSpeeds" recordType="QNAM" fills="Clouds.XSpeed" />
+      <CustomLogic name="CloudColors" recordType="PNAM" fills="Clouds.Colors" />
+      <CustomLogic name="CloudAlphas" recordType="JNAM" fills="Clouds.Alphas" />
       <Data recordType="NAM0">
         <Fields>
           <RefDirect name="SkyUpperColor" refName="WeatherColor" />
@@ -84,7 +84,7 @@
           <Percent name="WindTurbulance" integerType="Byte" />
         </Fields>
       </Data>
-      <CustomLogic name="DisabledCloudLayers" recordType="NAM1" />
+      <CustomLogic name="DisabledCloudLayers" recordType="NAM1" fills="Clouds.Enabled" />
       <List name="SkyStatics">
         <FormLink refName="Static" recordType="TNAM" />
       </List>
@@ -101,7 +101,7 @@
         </Fields>
       </Data>
       <RefDirect name="HNAM" refName="WeatherHNAM" unknown="true" />
-      <RefDirect name="DirectionalAmbientLightingColors" refName="WeatherAmbientColorSet" recordType="DALC" binary="Custom" />
+      <RefDirect name="DirectionalAmbientLightingColors" refName="WeatherAmbientColorSet" recordType="DALC" binary="Custom" fills="DirectionalAmbientLightingColors" />
       <RefDirect name="Aurora" refName="Model" />
       <FormLink name="SunGlareLensFlare" recordType="GNAM" refName="LensFlare" />
       <RefDirect name="Magic" refName="WeatherMagic" />
@@ -109,7 +109,7 @@
       <Float name="VisibilityMult" recordType="WNAM" />
     </Fields>
   </Object>
-  <Object name="CloudLayer" objType="Subrecord">
+  <Object name="CloudLayer" objType="Subrecord" enteredBy="Weather.Clouds,Weather.CloudColors,Weather.CloudAlphas,Weather.DisabledCloudLayers">
     <Fields>
       <Bool name="Enabled" nullable="True" binary="NoGeneration" />
       <Float name="XSpeed" nullable="True" binary="NoGeneration" />
@@ -131,7 +131,7 @@
       <Color name="LateSunset" binaryType="Alpha" />
     </Fields>
   </Object>
-  <Object name="WeatherAlpha" objType="Subrecord">
+  <Object name="WeatherAlpha" objType="Subrecord" enteredBy="Weather.CloudAlphas">
     <Fields>
       <Float name="Sunrise" default="1f" />
       <Float name="Day" default="1f" />
@@ -143,7 +143,7 @@
       <Float name="LateSunset" default="1f" />
     </Fields>
   </Object>
-  <Object name="WeatherAmbientColorSet" objType="Subrecord">
+  <Object name="WeatherAmbientColorSet" objType="Subrecord" enteredBy="Weather.DirectionalAmbientLightingColors">
     <Fields>
       <RefDirect name="Sunrise" refName="AmbientColors" binary="NoGeneration" />
       <RefDirect name="Day" refName="AmbientColors" binary="NoGeneration" />
