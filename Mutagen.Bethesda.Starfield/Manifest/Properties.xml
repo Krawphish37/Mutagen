@@ -7083,7 +7083,8 @@
   <Object name="Ownership" objType="Subrecord" recordTypes="XOWN">
     <Property name="Owner" type="IFormLink&lt;IOwnerGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="XOWN" offset="0" length="4" />
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" data="XOWN" offset="4" length="4" />
-    <Property name="NoCrime" type="Boolean" field="Bool" nullable="false" binary="Normal" data="XOWN" offset="8" length="4" />
+    <Property name="NoCrime" type="Boolean" field="Bool" nullable="false" binary="Normal" data="XOWN" offset="8" length="1" />
+    <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="XOWN" offset="9" length="3" />
   </Object>
   <Object name="PERS" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PERS">
     <Property name="EntryCount" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="DATA" />
