@@ -1405,12 +1405,12 @@
     <Property name="SpaceManeuverTypes" type="IFormLink&lt;ICombatStyleGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="64" length="4" />
   </Object>
   <Object name="Condition" objType="Subrecord" abstract="true" recordTypes="CTDA">
-    <Property name="CompareOperator" type="CompareOperator" field="Enum" nullable="false" binary="NoGeneration" />
-    <Property name="Flags" type="Condition.Flag" field="Enum" nullable="false" binary="Custom" offset="0" length="1" reader="Flags" />
+    <Property name="CompareOperator" type="CompareOperator" field="Enum" nullable="false" binary="NoGeneration" filledBy="Flags" />
+    <Property name="Flags" type="Condition.Flag" field="Enum" nullable="false" binary="Custom" offset="0" length="1" reader="Flags" fills="Flags,CompareOperator" />
     <Property name="Unknown1" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="1" length="3" />
-    <Step name="FunctionParse" offset="4" />
-    <Property name="Unknown2" type="UInt16" field="UInt16" nullable="false" binary="NoGeneration" />
-    <Property name="Data" type="ConditionData" field="Loqui" nullable="false" binary="NoGeneration" classMember="handWritten" />
+    <Step name="FunctionParse" fills="ComparisonValue,Unknown2,Data" offset="4" />
+    <Property name="Unknown2" type="UInt16" field="UInt16" nullable="false" binary="NoGeneration" filledBy="FunctionParse" />
+    <Property name="Data" type="ConditionData" field="Loqui" nullable="false" binary="NoGeneration" filledBy="FunctionParse" classMember="handWritten" />
   </Object>
   <Object name="ConditionData" objType="Subrecord" abstract="true">
     <Property name="RunOnType" type="Condition.RunOnType" field="Enum" nullable="false" binary="NoGeneration" />
@@ -1420,10 +1420,10 @@
     <Property name="UseAliases" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" />
     <Property name="UsePackageData" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" />
   </Object>
-  <Object name="ConditionFloat" baseClass="Condition" objType="Subrecord" recordTypes="CTDA" customBinaryEnd="Normal">
+  <Object name="ConditionFloat" baseClass="Condition" objType="Subrecord" recordTypes="CTDA" customBinaryEnd="Normal" customBinaryEndFills="Data.StringParameter1,Data.StringParameter2">
     <Property name="ComparisonValue" type="Single" field="Float" nullable="false" binary="NoGeneration" />
   </Object>
-  <Object name="ConditionGlobal" baseClass="Condition" objType="Subrecord" recordTypes="CTDA" customBinaryEnd="Normal">
+  <Object name="ConditionGlobal" baseClass="Condition" objType="Subrecord" recordTypes="CTDA" customBinaryEnd="Normal" customBinaryEndFills="Data.StringParameter1,Data.StringParameter2">
     <Property name="ComparisonValue" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="ConditionRecord" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CNDF">

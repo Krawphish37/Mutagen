@@ -1,26 +1,26 @@
 ﻿<?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="Condition" objType="Subrecord" abstract="true" recordType="CTDA">
+  <Object name="Condition" objType="Subrecord" abstract="true" recordType="CTDA" selectedBy="field:Flags:bit=2">
     <Fields>
-      <Enum name="CompareOperator" enumName="CompareOperator" binary="NoGeneration" />
-      <Enum name="Flags" enumName="Condition.Flag" binary="Custom" byteLength="1" />
+      <Enum name="CompareOperator" enumName="CompareOperator" binary="NoGeneration" layoutOffset="0" layoutBits="5-7" />
+      <Enum name="Flags" enumName="Condition.Flag" binary="Custom" byteLength="1" layoutOffset="0" fills="Flags,CompareOperator" layoutBits="0-4" layoutDroppedBits="1-3" />
       <ByteArray name="Unknown1" byteLength="3" nullable="False" />
-      <CustomLogic name="FunctionParse" />
-      <UInt16 name="Unknown2" binary="NoGeneration" />
-      <RefDirect name="Data" binary="NoGeneration" refName="ConditionData" generateClassMembers="false" />
+      <CustomLogic name="FunctionParse" layoutEncoding="uint16" layoutOffset="8" fills="ComparisonValue,Unknown2,Data" />
+      <UInt16 name="Unknown2" binary="NoGeneration" layoutOffset="10" />
+      <RefDirect name="Data" binary="NoGeneration" refName="ConditionData" generateClassMembers="false" layoutOffset="12" />
     </Fields>
     <AdditionalContainedRecordType>CITC</AdditionalContainedRecordType>
     <AdditionalContainedRecordType>CIS1</AdditionalContainedRecordType>
     <AdditionalContainedRecordType>CIS2</AdditionalContainedRecordType>
   </Object>
-  <Object name="ConditionGlobal" objType="Subrecord" baseClass="Condition" recordType="CTDA" customBinaryEnd="Normal">
+  <Object name="ConditionGlobal" objType="Subrecord" baseClass="Condition" recordType="CTDA" customBinaryEnd="Normal" selectorValue="1" customBinaryEndFills="Data.StringParameter1,Data.StringParameter2">
     <Fields>
-      <FormLink name="ComparisonValue" refName="Global" binary="NoGeneration" />
+      <FormLink name="ComparisonValue" refName="Global" binary="NoGeneration" layoutOffset="4" />
     </Fields>
   </Object>
-  <Object name="ConditionFloat" objType="Subrecord" baseClass="Condition" recordType="CTDA" customBinaryEnd="Normal">
+  <Object name="ConditionFloat" objType="Subrecord" baseClass="Condition" recordType="CTDA" customBinaryEnd="Normal" selectorValue="0" customBinaryEndFills="Data.StringParameter1,Data.StringParameter2">
     <Fields>
-      <Float name="ComparisonValue" binary="NoGeneration" />
+      <Float name="ComparisonValue" binary="NoGeneration" layoutOffset="4" />
     </Fields>
   </Object>
 </Loqui>
