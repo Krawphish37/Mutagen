@@ -115,6 +115,14 @@ public abstract class AMod : IMod
         if (_allocator is SimpleFormKeyAllocator simple) simple.NoteOwnId(id);
     }
 
+    /// <summary>
+    /// The mod's own records were renumbered (compaction): the default allocator measures them again
+    /// </summary>
+    internal void ResetOwnIds()
+    {
+        if (_allocator is SimpleFormKeyAllocator simple) simple.ResetOwnIds();
+    }
+
     /// <inheritdoc />
     public FormKey GetNextFormKey(string? editorID)
     {

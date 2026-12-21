@@ -217,6 +217,8 @@ public class ModCompactor : IModCompactor
                 ((IMajorRecordInternal)dup).DeepCopyIn(rec.Record);
             }
         }
+        // The allocator's measured highest own ID is from before the renumbering
+        (mod as AMod)?.ResetOwnIds();
 
         return remapped;
     }

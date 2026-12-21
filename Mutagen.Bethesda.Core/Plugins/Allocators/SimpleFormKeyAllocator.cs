@@ -25,7 +25,9 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
 
     // The highest object ID among the mod's own records: walked once at the first allocation (every record, nested ones
     // included), then raised by each allocation and by own records added to a top-level group (AGroup tells the mod).
-    // Null until the first allocation; -1 when the mod has no own records.
+    // Null until the first allocation (and again after compaction renumbers the records); -1 when the mod has no own
+    // records. An own record with an explicit ID added inside another record (a cell's placed objects, a topic's
+    // responses) after the first allocation is not seen: walking the mod at every allocation would cost too much.
     private long? _maxOwn;
 
     /// <summary>
@@ -36,6 +38,18 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
         lock (Mod)
         {
             if (_maxOwn is { } known && id > known) _maxOwn = id;
+        }
+    }
+
+    /// <summary>
+    /// Forgets the measured highest own object ID, so the next allocation walks the mod again (after its records were
+    /// renumbered, as compaction does)
+    /// </summary>
+    internal void ResetOwnIds()
+    {
+        lock (Mod)
+        {
+            _maxOwn = null;
         }
     }
 
