@@ -26,6 +26,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             new ILoquiRegistration[]
             {
                 Faction_Registration.Instance,
+                FormList_Registration.Instance,
             },
             new InterfaceMappingTypes(
                 Setter: typeof(IAliasVoiceType),
@@ -379,6 +380,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 Container_Registration.Instance,
                 Door_Registration.Instance,
                 Flora_Registration.Instance,
+                FormList_Registration.Instance,
                 Furniture_Registration.Instance,
                 IdleMarker_Registration.Instance,
                 Ingestible_Registration.Instance,
