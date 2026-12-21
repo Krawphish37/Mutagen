@@ -605,6 +605,7 @@ namespace Mutagen.Bethesda.Starfield
         IBaseObject,
         ILoquiObjectSetter<IAudioOcclusionPrimitiveInternal>,
         IObjectBounded,
+        IPlaceableObject,
         IStarfieldMajorRecordInternal
     {
         /// <summary>
@@ -630,7 +631,8 @@ namespace Mutagen.Bethesda.Starfield
         IBinaryItem,
         ILoquiObject<IAudioOcclusionPrimitiveGetter>,
         IMapsToGetter<IAudioOcclusionPrimitiveGetter>,
-        IObjectBoundedGetter
+        IObjectBoundedGetter,
+        IPlaceableObjectGetter
     {
         static new ILoquiRegistration StaticRegistration => AudioOcclusionPrimitive_Registration.Instance;
         #region ObjectBounds

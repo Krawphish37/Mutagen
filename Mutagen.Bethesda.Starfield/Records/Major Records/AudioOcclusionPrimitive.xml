@@ -8,5 +8,6 @@
       <Float name="Occlusion" recordType="OCCV" />
     </Fields>
     <LinkInterface>IBaseObject</LinkInterface>
+    <LinkInterface>IPlaceableObject</LinkInterface>
   </Object>
 </Loqui>

@@ -160,6 +160,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Activator
 - Ammunition
 - Armor
+- AudioOcclusionPrimitive
 - BiomeMarker
 - Container
 - Flora
@@ -285,6 +286,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IBaseObject
 ### AudioOcclusionPrimitive
 - IBaseObject
+- IPlaceableObject
 ### BendableSpline
 - IBaseObject
 ### BiomeMarker
