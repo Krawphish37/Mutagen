@@ -7643,7 +7643,8 @@
     <Property name="WaveScrollAmountU" type="Single" field="Float" nullable="false" binary="Normal" offset="72" length="4" />
     <Property name="WaveScrollAmountV" type="Single" field="Float" nullable="false" binary="Normal" offset="76" length="4" />
     <Property name="RandomTimeOffsetRange" type="Single" field="Float" nullable="false" binary="Normal" offset="80" length="4" />
-    <Property name="IsAnimated" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="84" length="4" />
+    <Property name="IsAnimated" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="84" length="1" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="85" length="3" />
   </Object>
   <Object name="PlacedObjectLightBarndoorData" objType="Subrecord" recordTypes="XLBD">
     <Property name="Bottom" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />

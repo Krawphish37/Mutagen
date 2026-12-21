@@ -331,7 +331,8 @@
       <Float name="WaveScrollAmountU" />
       <Float name="WaveScrollAmountV" />
       <Float name="RandomTimeOffsetRange" />
-      <Bool name="IsAnimated" byteLength="4" importantByteLength="1" />
+      <Bool name="IsAnimated" byteLength="1" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="PlacedObjectXCZRXCZA" objType="Subrecord" >
