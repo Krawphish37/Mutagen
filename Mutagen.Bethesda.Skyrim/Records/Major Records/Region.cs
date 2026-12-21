@@ -69,11 +69,10 @@ partial class RegionBinaryCreateTranslation
             var recType = subMeta.RecordType;
             if (recType == RecordTypes.ICON)
             {
+                // Nothing needs to follow the icon: it can be the last subrecord of the region
                 len += subMeta.TotalLength;
-                // Skip icon subrecord for now
-                subMeta = frame.Reader.GetSubrecordHeader(offset: rdatFrame.TotalLength + subMeta.TotalLength);
             }
-            if (IsExpected(dataType, recType))
+            else if (IsExpected(dataType, recType))
             {
                 len += subMeta.TotalLength;
             }
@@ -171,11 +170,9 @@ partial class RegionBinaryOverlay
             var recType = contentMeta.RecordType;
             if (recType == RecordTypes.ICON)
             {
-                var totalLen = contentMeta.TotalLength;
-                len += totalLen;
-                // Skip icon subrecord for now
-                contentMeta = stream.GetSubrecordHeader(offset: rdatFrame.TotalLength + totalLen);
-                stream.ReadSubrecord();
+                // Nothing needs to follow the icon: it can be the last subrecord of the region
+                len += contentMeta.TotalLength;
+                stream.Position += contentMeta.TotalLength;
             }
             else if (RegionBinaryCreateTranslation.IsExpected(dataType, contentMeta.RecordType))
             {
