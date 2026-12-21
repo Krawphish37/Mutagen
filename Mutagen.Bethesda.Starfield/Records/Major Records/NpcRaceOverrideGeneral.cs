@@ -2,6 +2,7 @@
 
 partial class NpcRaceOverrideGeneral
 {
+    [Flags]
     public enum ActiveOverride
     {
         Size = 0x0000_0001,

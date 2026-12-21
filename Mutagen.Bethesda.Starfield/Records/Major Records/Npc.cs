@@ -113,6 +113,7 @@ public partial class Npc
         HelpsFriendsAndAllies,
     }
 
+    [Flags]
     public enum TemplateActorType
     {
         Traits = 0x1,
