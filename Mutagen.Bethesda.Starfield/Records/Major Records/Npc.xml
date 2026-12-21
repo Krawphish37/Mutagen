@@ -131,7 +131,7 @@
       <String name="JewelryColor" recordType="JCOL" />
       <String name="TeethColor" recordType="TETC" />
       <Enum name="Pronoun" enumName="Pronoun" byteLength="1" recordType="PRON" />
-      <RefDirect name="ONA2" refName="NpcRaceOverride" unknown="true" />
+      <RefDirect name="ONA2" refName="NpcRaceOverride" />
       <!-- Finish parsing ONA2 -->
 <!--      <RefDirect name="RaceOverrides" refName="NpcRaceOverride" />-->
     </Fields>

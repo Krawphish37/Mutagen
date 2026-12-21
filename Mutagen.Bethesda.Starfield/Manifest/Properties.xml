@@ -2184,7 +2184,7 @@
   </Object>
   <Object name="FootstepSet" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="FSTS">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
-    <Step name="Count" fills="WalkFootsteps,RunFootsteps,SprintFootsteps,SneakFootsteps,SwimFootsteps" subrecords="XCNT" />
+    <Step name="Count" fills="WalkFootsteps,RunFootsteps,SprintFootsteps,SneakFootsteps,SwimFootsteps" subrecords="XCNT,DATA" />
     <Property name="WalkFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="Count" />
     <Property name="RunFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="Count" />
     <Property name="SprintFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="Count" />
@@ -6669,11 +6669,11 @@
     <Property name="Unknown3" type="ExtendedList&lt;P3Int16&gt;" field="List" nullable="false" binary="Normal" offset="24" />
     <Property name="Unknown4" type="ExtendedList&lt;P3Float&gt;" field="List" nullable="false" binary="Normal" />
   </Object>
-  <Object name="NavigationMapInfoUnknown4" objType="Subrecord">
-    <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown2" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Unknown3" type="IFormLink&lt;ICellGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
-    <Property name="Unknown4" type="P2Int16" field="P2Int16" nullable="false" binary="NoGeneration" />
+  <Object name="NavigationMapInfoUnknown4" objType="Subrecord" enteredBy="NavigationMapInfo.TailParse">
+    <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="NavigationMapInfo.TailParse" />
+    <Property name="Unknown2" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="NavigationMapInfo.TailParse" />
+    <Property name="Unknown3" type="IFormLink&lt;ICellGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="NavigationMapInfo.TailParse" />
+    <Property name="Unknown4" type="P2Int16" field="P2Int16" nullable="false" binary="NoGeneration" filledBy="NavigationMapInfo.TailParse" />
   </Object>
   <Object name="NavigationMesh" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="NAVM">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />

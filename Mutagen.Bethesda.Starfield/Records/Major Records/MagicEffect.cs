@@ -191,7 +191,7 @@ partial class MagicEffectBinaryCreateTranslation
         }
         if (typeAt >= 0)
         {
-            if (archetype is MagicEffectArchetype) ValuePositionRecorder.At("Archetype.Type", typeAt, 4);
+            ValuePositionRecorder.At("Archetype.Type", typeAt, 4);
             ValuePositionRecorder.At("Archetype.Association", associationAt, 4);
         }
         return archetype;

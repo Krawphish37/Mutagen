@@ -1334,7 +1334,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.FSTS,
                 RecordTypes.VMAD,
                 RecordTypes.XXXX,
-                RecordTypes.XCNT);
+                RecordTypes.XCNT,
+                RecordTypes.DATA);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -2343,6 +2344,7 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)FootstepSet_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.XCNT:
+                case RecordTypeInts.DATA:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Count");
                     return FootstepSetBinaryCreateTranslation.FillBinaryCountCustom(
@@ -2512,6 +2514,7 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)FootstepSet_FieldIndex.VirtualMachineAdapter;
                 }
                 case RecordTypeInts.XCNT:
+                case RecordTypeInts.DATA:
                 {
                     return CountCustomParse(
                         stream,

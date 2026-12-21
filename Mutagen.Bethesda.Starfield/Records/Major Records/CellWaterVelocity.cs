@@ -71,16 +71,18 @@ partial class CellWaterVelocityBinaryCreateTranslation
     /// Reads XWCN (the number of rows) and XWCU (the entries), from whichever of the two the reader is at; the reader
     /// is left after them. In every file XWCU follows XWCN directly.
     /// </summary>
-    internal static ExtendedList<CellWaterVelocity> ReadList(MutagenFrame frame)
+    internal static ExtendedList<CellWaterVelocity> ReadList(MutagenFrame frame, string name)
     {
         frame = frame.SpawnAll();
         var ret = new ExtendedList<CellWaterVelocity>();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, name);
         if (!frame.TryGetSubrecordHeader(RecordTypes.XWCN, out var count))
         {
             throw new MalformedDataException("XWCU without an XWCN before it");
         }
         var rows = CellWaterVelocity.RowCount(frame.GetSpan(count.TotalLength).Slice(count.HeaderLength));
         frame.Position += count.TotalLength;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Count(frame, frame.PositionWithOffset - count.TotalLength);
         if (frame.Complete || !frame.TryGetSubrecordHeader(RecordTypes.XWCU, out var entries))
         {
             throw new MalformedDataException("XWCN without an XWCU after it");
@@ -88,8 +90,11 @@ partial class CellWaterVelocityBinaryCreateTranslation
         frame.Position += entries.HeaderLength;
         foreach (var length in CellWaterVelocity.EntryLengths(frame.GetSpan(entries.ContentLength), rows))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(frame, ret.Count);
             ret.Add(CellWaterVelocity.CreateFromBinary(frame.SpawnWithLength(length)));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return ret;
     }
 }
@@ -159,7 +164,7 @@ partial class CellBinaryCreateTranslation
 {
     public static partial ParseResult FillBinaryWaterVelocitiesParseCustom(MutagenFrame frame, ICellInternal item, PreviousParse lastParsed)
     {
-        item.WaterVelocities.SetTo(CellWaterVelocityBinaryCreateTranslation.ReadList(frame));
+        item.WaterVelocities.SetTo(CellWaterVelocityBinaryCreateTranslation.ReadList(frame, nameof(item.WaterVelocities)));
         return (int)Cell_FieldIndex.WaterVelocities;
     }
 }
@@ -187,7 +192,7 @@ partial class PlacedObjectBinaryCreateTranslation
 {
     public static partial ParseResult FillBinaryWaterVelocitiesParseCustom(MutagenFrame frame, IPlacedObjectInternal item, PreviousParse lastParsed)
     {
-        item.WaterVelocities.SetTo(CellWaterVelocityBinaryCreateTranslation.ReadList(frame));
+        item.WaterVelocities.SetTo(CellWaterVelocityBinaryCreateTranslation.ReadList(frame, nameof(item.WaterVelocities)));
         return (int)PlacedObject_FieldIndex.WaterVelocities;
     }
 }

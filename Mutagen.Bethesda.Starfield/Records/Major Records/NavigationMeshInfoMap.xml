@@ -53,14 +53,14 @@
       </List>
     </Fields>
   </Object>
-  <Object name="NavigationMapInfoUnknown4" objType="Subrecord">
+  <Object name="NavigationMapInfoUnknown4" enteredBy="NavigationMapInfo.TailParse" objType="Subrecord">
     <Fields>
       <UInt32 name="Unknown1" />
       <FormLink name="Unknown2" refName="StarfieldMajorRecord" />
       <!-- One of these follows Unknown2: Unknown3 when Unknown2 is null, else Unknown4. Read and written by
            NavigationMapInfo. -->
-      <FormLink name="Unknown3" refName="Cell" binary="NoGeneration" />
-      <P2Int16 name="Unknown4" binary="NoGeneration" />
+      <FormLink name="Unknown3" refName="Cell" binary="NoGeneration" layoutOffset="8" layoutPresentWhen="field:Unknown2:null" />
+      <P2Int16 name="Unknown4" binary="NoGeneration" layoutOffset="8" layoutPresentWhen="field:Unknown2:notnull" />
     </Fields>
   </Object>
   <Object name="LinkedDoor" objType="Subrecord">

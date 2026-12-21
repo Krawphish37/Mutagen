@@ -32,7 +32,7 @@
       <FormLink name="Biome" refName="Biome" />
       <Float name="Chance" />
       <Int32 name="Unknown2" unknown="true" />
-      <FormLink name="ResourceGeneration" refName="ResourceGenerationData" unknown="true" />
+      <FormLink name="ResourceGeneration" refName="ResourceGenerationData" />
       <List name="Fauna" counterLength="4">
         <FormLink refName="Npc" />
       </List>
