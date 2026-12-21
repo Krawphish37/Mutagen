@@ -55,16 +55,59 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region UnknownString1
-        public String UnknownString1 { get; set; } = string.Empty;
+        public static readonly String UnknownString1Default = string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private String _UnknownString1 = UnknownString1Default;
+        public String UnknownString1
+        {
+            get => this._UnknownString1;
+            set
+            {
+                this.DAT2DataTypeState &= ~DAT2DataType.Absent;
+                this._UnknownString1 = value;
+            }
+        }
         #endregion
         #region UnknownByte
-        public Byte UnknownByte { get; set; } = default(Byte);
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Byte _UnknownByte;
+        public Byte UnknownByte
+        {
+            get => this._UnknownByte;
+            set
+            {
+                this.DAT2DataTypeState &= ~DAT2DataType.Absent;
+                this._UnknownByte = value;
+            }
+        }
         #endregion
         #region UnknownString2
-        public String UnknownString2 { get; set; } = string.Empty;
+        public static readonly String UnknownString2Default = string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private String _UnknownString2 = UnknownString2Default;
+        public String UnknownString2
+        {
+            get => this._UnknownString2;
+            set
+            {
+                this.DAT2DataTypeState &= ~DAT2DataType.Absent;
+                this._UnknownString2 = value;
+            }
+        }
         #endregion
         #region UnknownString3
-        public String UnknownString3 { get; set; } = string.Empty;
+        public static readonly String UnknownString3Default = string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private String _UnknownString3 = UnknownString3Default;
+        public String UnknownString3
+        {
+            get => this._UnknownString3;
+            set
+            {
+                this.DAT2DataTypeState &= ~DAT2DataType.Absent;
+                this._UnknownString3 = value;
+            }
+        }
         #endregion
         #region UnknownItems
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -81,16 +124,56 @@ namespace Mutagen.Bethesda.Starfield
 
         #endregion
         #region UnknownInt1
-        public Int32 UnknownInt1 { get; set; } = default(Int32);
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Int32 _UnknownInt1;
+        public Int32 UnknownInt1
+        {
+            get => this._UnknownInt1;
+            set
+            {
+                this.DAT2DataTypeState &= ~DAT2DataType.Absent;
+                this._UnknownInt1 = value;
+            }
+        }
         #endregion
         #region UnknownInt2
-        public Int32 UnknownInt2 { get; set; } = default(Int32);
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Int32 _UnknownInt2;
+        public Int32 UnknownInt2
+        {
+            get => this._UnknownInt2;
+            set
+            {
+                this.DAT2DataTypeState &= ~DAT2DataType.Absent;
+                this._UnknownInt2 = value;
+            }
+        }
         #endregion
         #region UnknownInt3
-        public Int32 UnknownInt3 { get; set; } = default(Int32);
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Int32 _UnknownInt3;
+        public Int32 UnknownInt3
+        {
+            get => this._UnknownInt3;
+            set
+            {
+                this.DAT2DataTypeState &= ~DAT2DataType.Absent;
+                this._UnknownInt3 = value;
+            }
+        }
         #endregion
         #region UnknownInt4
-        public Int32 UnknownInt4 { get; set; } = default(Int32);
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Int32 _UnknownInt4;
+        public Int32 UnknownInt4
+        {
+            get => this._UnknownInt4;
+            set
+            {
+                this.DAT2DataTypeState &= ~DAT2DataType.Absent;
+                this._UnknownInt4 = value;
+            }
+        }
         #endregion
         #region UnknownEnding
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1105,10 +1188,10 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IBlockEditorMetaDataComponent item)
         {
             ClearPartial();
-            item.UnknownString1 = string.Empty;
+            item.UnknownString1 = BlockEditorMetaDataComponent.UnknownString1Default;
             item.UnknownByte = default(Byte);
-            item.UnknownString2 = string.Empty;
-            item.UnknownString3 = string.Empty;
+            item.UnknownString2 = BlockEditorMetaDataComponent.UnknownString2Default;
+            item.UnknownString3 = BlockEditorMetaDataComponent.UnknownString3Default;
             item.UnknownItems.Clear();
             item.UnknownInt1 = default(Int32);
             item.UnknownInt2 = default(Int32);
@@ -1885,7 +1968,7 @@ namespace Mutagen.Bethesda.Starfield
         #region UnknownString1
         private int _UnknownString1Location => _DAT2Location!.Value.Min;
         private bool _UnknownString1_IsSet => _DAT2Location.HasValue;
-        public String UnknownString1 => _UnknownString1_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_UnknownString1Location), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        public String UnknownString1 => _UnknownString1_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_UnknownString1Location), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : BlockEditorMetaDataComponent.UnknownString1Default;
         protected int UnknownString1EndingPos;
         #endregion
         #region UnknownByte
@@ -1896,13 +1979,13 @@ namespace Mutagen.Bethesda.Starfield
         #region UnknownString2
         private int _UnknownString2Location => UnknownString1EndingPos + 0x1;
         private bool _UnknownString2_IsSet => _DAT2Location.HasValue;
-        public String UnknownString2 => _UnknownString2_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_UnknownString2Location), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        public String UnknownString2 => _UnknownString2_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_UnknownString2Location), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : BlockEditorMetaDataComponent.UnknownString2Default;
         protected int UnknownString2EndingPos;
         #endregion
         #region UnknownString3
         private int _UnknownString3Location => UnknownString2EndingPos;
         private bool _UnknownString3_IsSet => _DAT2Location.HasValue;
-        public String UnknownString3 => _UnknownString3_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_UnknownString3Location), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        public String UnknownString3 => _UnknownString3_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_UnknownString3Location), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : BlockEditorMetaDataComponent.UnknownString3Default;
         protected int UnknownString3EndingPos;
         #endregion
         #region UnknownItems

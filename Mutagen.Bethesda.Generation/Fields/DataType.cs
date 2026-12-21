@@ -108,8 +108,19 @@ public class DataType : SetMarkerType
             {
                 if (subField.Field is TypicalTypeGeneration typical)
                 {
+                    // The setter hook needs a backing field, which Loqui starts at the field's default only when one is
+                    // given: a string keeps its string.Empty
+                    if (this.Optional && typical is StringType { Translated: null } && !typical.HasDefault)
+                    {
+                        typical.DefaultValue = "string.Empty";
+                    }
                     typical.PreSetEvent += (sb) =>
                     {
+                        // A value set on a record read without the subrecord: it is written again
+                        if (this.Optional)
+                        {
+                            sb.AppendLine($"this.{this.StateName} &= ~{this.EnumName}.Absent;");
+                        }
                         foreach (var b in subField.EncounteredBreaks)
                         {
                             sb.AppendLine($"this.{this.StateName} &= ~{this.EnumName}.Break{b};");
