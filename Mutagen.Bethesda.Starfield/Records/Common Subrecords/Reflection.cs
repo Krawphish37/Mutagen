@@ -107,7 +107,7 @@ partial class ReflectionBinaryWriteTranslation
     /// master: FD0076CA; sfta04.esm, one Medium master: FD0152D9). The game reading the full-index form inside
     /// reflection data is not shown, so this form is kept. The size and index come from the plugin being written.
     /// </summary>
-    private static uint? OwnSizeForm(MutagenWriter writer, FormKey formKey)
+    internal static uint? OwnSizeForm(MutagenWriter writer, FormKey formKey)
     {
         if (writer.MetaData.SeparatedMasterPackage is not SeparatedMasterPackage masters) return null;
         if (formKey.ModKey != masters.CurrentMod || masters.OwnHeaderStyle == MasterStyle.Full) return null;

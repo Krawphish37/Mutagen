@@ -127,6 +127,9 @@
     <Compile Include="Records\Common Subrecords\Reflection.cs">
       <DependentUpon>Reflection.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\Activity.cs">
+      <DependentUpon>Activity.xml</DependentUpon>
+    </Compile>
     <Compile Include="Assets\StarfieldAnimationTextAssetType.cs" />
     <Compile Include="Assets\StarfieldMaterialAssetType.cs" />
     <Compile Include="Assets\StarfieldModelAssetType.cs" />

@@ -7,7 +7,13 @@
       <String name="Description" recordType="DESC" translated="DL" nullable="False" />
       <RefList name="ProgressionEvalutor" refName="ProgressionEvaluatorArgument" />
       <String name="ANAM" recordType="ANAM" nullable="false" unknown="true" />
-      <String name="Configuration" recordType="ATAV" nullable="false" binaryType="Plain" />
+      <!-- ATAV: JSON text. Its root "Stream" array holds FormIDs as decimal text ("4076550" = 0x3E3406, a MGEF in
+           Skill_BoostAssaultTraining 08C3EE:Starfield.esm); they are ConfigurationLinks, read as FormKeys and written
+           back with the writer's master list -->
+      <String name="Configuration" recordType="ATAV" nullable="false" binaryType="Plain" binary="Custom" fills="Configuration,ConfigurationLinks" />
+      <List name="ConfigurationLinks" binary="NoGeneration">
+        <FormLink refName="StarfieldMajorRecord" />
+      </List>
     </Fields>
   </Object>
   <Object name="ProgressionEvaluatorArgument" objType="Subrecord">

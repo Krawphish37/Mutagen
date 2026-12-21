@@ -176,7 +176,8 @@
     <Property name="Description" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="DESC" />
     <Property name="ProgressionEvalutor" type="ExtendedList&lt;ProgressionEvaluatorArgument&gt;" field="List" nullable="false" binary="Normal" subrecords="DNAM,CTDA,CITC" />
     <Property name="ANAM" type="String" field="String" nullable="false" binary="Normal" subrecords="ANAM" />
-    <Property name="Configuration" type="String" field="String" nullable="false" binary="Normal" subrecords="ATAV" />
+    <Property name="Configuration" type="String" field="String" nullable="false" binary="Custom" subrecords="ATAV" reader="Configuration" fills="Configuration,ConfigurationLinks" />
+    <Property name="ConfigurationLinks" type="ExtendedList&lt;IFormLinkGetter&lt;IStarfieldMajorRecordGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="Configuration" />
   </Object>
   <Object name="ActivityTrackerComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Activities" type="ExtendedList&lt;Activity&gt;" field="List" nullable="true" binary="Normal" subrecords="ATAN,ATCP" />
