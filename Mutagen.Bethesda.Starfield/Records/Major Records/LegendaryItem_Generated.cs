@@ -101,15 +101,9 @@ namespace Mutagen.Bethesda.Starfield
         public Single DirtinessScale { get; set; } = default(Single);
         #endregion
         #region FLLD
+        public Light.LightLayer? FLLD { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _FLLD;
-        public MemorySlice<Byte>? FLLD
-        {
-            get => this._FLLD;
-            set => this._FLLD = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ILegendaryItemGetter.FLLD => this.FLLD;
+        Light.LightLayer? ILegendaryItemGetter.FLLD => this.FLLD;
         #endregion
         #region Name
         /// <summary>
@@ -294,25 +288,31 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region FNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _FNAM;
-        public MemorySlice<Byte>? FNAM
+        private ExtendedList<LegendaryItemRankCost>? _FNAM;
+        public ExtendedList<LegendaryItemRankCost>? FNAM
         {
             get => this._FNAM;
             set => this._FNAM = value;
         }
+        #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ILegendaryItemGetter.FNAM => this.FNAM;
+        IReadOnlyList<ILegendaryItemRankCostGetter>? ILegendaryItemGetter.FNAM => _FNAM;
+        #endregion
+
         #endregion
         #region KNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _KNAM;
-        public MemorySlice<Byte>? KNAM
+        private ExtendedList<LegendaryItemRankCost>? _KNAM;
+        public ExtendedList<LegendaryItemRankCost>? KNAM
         {
             get => this._KNAM;
             set => this._KNAM = value;
         }
+        #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ILegendaryItemGetter.KNAM => this.KNAM;
+        IReadOnlyList<ILegendaryItemRankCostGetter>? ILegendaryItemGetter.KNAM => _KNAM;
+        #endregion
+
         #endregion
         #region GNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -344,14 +344,17 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region JNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _JNAM;
-        public MemorySlice<Byte>? JNAM
+        private ExtendedList<LegendaryItemQualityCost>? _JNAM;
+        public ExtendedList<LegendaryItemQualityCost>? JNAM
         {
             get => this._JNAM;
             set => this._JNAM = value;
         }
+        #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ILegendaryItemGetter.JNAM => this.JNAM;
+        IReadOnlyList<ILegendaryItemQualityCostGetter>? ILegendaryItemGetter.JNAM => _JNAM;
+        #endregion
+
         #endregion
 
         #region To String
@@ -395,11 +398,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.LnamEntries = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemLnamEntry.Mask<TItem>?>>?>(initialValue, []);
                 this.IncludeFilters = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryFilter.Mask<TItem>?>>?>(initialValue, []);
                 this.ExcludeFilters = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryFilter.Mask<TItem>?>>?>(initialValue, []);
-                this.FNAM = initialValue;
-                this.KNAM = initialValue;
+                this.FNAM = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemRankCost.Mask<TItem>?>>?>(initialValue, []);
+                this.KNAM = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemRankCost.Mask<TItem>?>>?>(initialValue, []);
                 this.GNAM = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryMod.Mask<TItem>?>>?>(initialValue, []);
                 this.HNAM = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemHNAMEntry.Mask<TItem>?>>?>(initialValue, []);
-                this.JNAM = initialValue;
+                this.JNAM = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemQualityCost.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
@@ -462,11 +465,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.LnamEntries = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemLnamEntry.Mask<TItem>?>>?>(LnamEntries, []);
                 this.IncludeFilters = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryFilter.Mask<TItem>?>>?>(IncludeFilters, []);
                 this.ExcludeFilters = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryFilter.Mask<TItem>?>>?>(ExcludeFilters, []);
-                this.FNAM = FNAM;
-                this.KNAM = KNAM;
+                this.FNAM = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemRankCost.Mask<TItem>?>>?>(FNAM, []);
+                this.KNAM = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemRankCost.Mask<TItem>?>>?>(KNAM, []);
                 this.GNAM = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryMod.Mask<TItem>?>>?>(GNAM, []);
                 this.HNAM = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemHNAMEntry.Mask<TItem>?>>?>(HNAM, []);
-                this.JNAM = JNAM;
+                this.JNAM = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemQualityCost.Mask<TItem>?>>?>(JNAM, []);
             }
 
             #pragma warning disable CS8618
@@ -495,11 +498,11 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemLnamEntry.Mask<TItem>?>>?>? LnamEntries;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryFilter.Mask<TItem>?>>?>? IncludeFilters;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryFilter.Mask<TItem>?>>?>? ExcludeFilters;
-            public TItem FNAM;
-            public TItem KNAM;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemRankCost.Mask<TItem>?>>?>? FNAM;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemRankCost.Mask<TItem>?>>?>? KNAM;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryMod.Mask<TItem>?>>?>? GNAM;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemHNAMEntry.Mask<TItem>?>>?>? HNAM;
-            public TItem JNAM;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LegendaryItemQualityCost.Mask<TItem>?>>?>? JNAM;
             #endregion
 
             #region Equals
@@ -664,8 +667,30 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.FNAM)) return false;
-                if (!eval(this.KNAM)) return false;
+                if (this.FNAM != null)
+                {
+                    if (!eval(this.FNAM.Overall)) return false;
+                    if (this.FNAM.Specific != null)
+                    {
+                        foreach (var item in this.FNAM.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
+                if (this.KNAM != null)
+                {
+                    if (!eval(this.KNAM.Overall)) return false;
+                    if (this.KNAM.Specific != null)
+                    {
+                        foreach (var item in this.KNAM.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (this.GNAM != null)
                 {
                     if (!eval(this.GNAM.Overall)) return false;
@@ -690,7 +715,18 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.JNAM)) return false;
+                if (this.JNAM != null)
+                {
+                    if (!eval(this.JNAM.Overall)) return false;
+                    if (this.JNAM.Specific != null)
+                    {
+                        foreach (var item in this.JNAM.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 return true;
             }
             #endregion
@@ -791,8 +827,30 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.FNAM)) return true;
-                if (eval(this.KNAM)) return true;
+                if (this.FNAM != null)
+                {
+                    if (eval(this.FNAM.Overall)) return true;
+                    if (this.FNAM.Specific != null)
+                    {
+                        foreach (var item in this.FNAM.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
+                if (this.KNAM != null)
+                {
+                    if (eval(this.KNAM.Overall)) return true;
+                    if (this.KNAM.Specific != null)
+                    {
+                        foreach (var item in this.KNAM.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (this.GNAM != null)
                 {
                     if (eval(this.GNAM.Overall)) return true;
@@ -817,7 +875,18 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.JNAM)) return true;
+                if (this.JNAM != null)
+                {
+                    if (eval(this.JNAM.Overall)) return true;
+                    if (this.JNAM.Specific != null)
+                    {
+                        foreach (var item in this.JNAM.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 return false;
             }
             #endregion
@@ -920,8 +989,36 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.FNAM = eval(this.FNAM);
-                obj.KNAM = eval(this.KNAM);
+                if (FNAM != null)
+                {
+                    obj.FNAM = new MaskItem<R, IEnumerable<MaskItemIndexed<R, LegendaryItemRankCost.Mask<R>?>>?>(eval(this.FNAM.Overall), []);
+                    if (FNAM.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, LegendaryItemRankCost.Mask<R>?>>();
+                        obj.FNAM.Specific = l;
+                        foreach (var item in FNAM.Specific)
+                        {
+                            MaskItemIndexed<R, LegendaryItemRankCost.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, LegendaryItemRankCost.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
+                if (KNAM != null)
+                {
+                    obj.KNAM = new MaskItem<R, IEnumerable<MaskItemIndexed<R, LegendaryItemRankCost.Mask<R>?>>?>(eval(this.KNAM.Overall), []);
+                    if (KNAM.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, LegendaryItemRankCost.Mask<R>?>>();
+                        obj.KNAM.Specific = l;
+                        foreach (var item in KNAM.Specific)
+                        {
+                            MaskItemIndexed<R, LegendaryItemRankCost.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, LegendaryItemRankCost.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
                 if (GNAM != null)
                 {
                     obj.GNAM = new MaskItem<R, IEnumerable<MaskItemIndexed<R, LegendaryMod.Mask<R>?>>?>(eval(this.GNAM.Overall), []);
@@ -952,7 +1049,21 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.JNAM = eval(this.JNAM);
+                if (JNAM != null)
+                {
+                    obj.JNAM = new MaskItem<R, IEnumerable<MaskItemIndexed<R, LegendaryItemQualityCost.Mask<R>?>>?>(eval(this.JNAM.Overall), []);
+                    if (JNAM.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, LegendaryItemQualityCost.Mask<R>?>>();
+                        obj.JNAM.Specific = l;
+                        foreach (var item in JNAM.Specific)
+                        {
+                            MaskItemIndexed<R, LegendaryItemQualityCost.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, LegendaryItemQualityCost.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -1114,13 +1225,43 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.FNAM ?? true)
+                    if ((printMask?.FNAM?.Overall ?? true)
+                        && FNAM is {} FNAMItem)
                     {
-                        sb.AppendItem(FNAM, "FNAM");
+                        sb.AppendLine("FNAM =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(FNAMItem.Overall);
+                            if (FNAMItem.Specific != null)
+                            {
+                                foreach (var subItem in FNAMItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
                     }
-                    if (printMask?.KNAM ?? true)
+                    if ((printMask?.KNAM?.Overall ?? true)
+                        && KNAM is {} KNAMItem)
                     {
-                        sb.AppendItem(KNAM, "KNAM");
+                        sb.AppendLine("KNAM =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(KNAMItem.Overall);
+                            if (KNAMItem.Specific != null)
+                            {
+                                foreach (var subItem in KNAMItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
                     }
                     if ((printMask?.GNAM?.Overall ?? true)
                         && GNAM is {} GNAMItem)
@@ -1160,9 +1301,24 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.JNAM ?? true)
+                    if ((printMask?.JNAM?.Overall ?? true)
+                        && JNAM is {} JNAMItem)
                     {
-                        sb.AppendItem(JNAM, "JNAM");
+                        sb.AppendLine("JNAM =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(JNAMItem.Overall);
+                            if (JNAMItem.Specific != null)
+                            {
+                                foreach (var subItem in JNAMItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -1192,11 +1348,11 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemLnamEntry.ErrorMask?>>?>? LnamEntries;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryFilter.ErrorMask?>>?>? IncludeFilters;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryFilter.ErrorMask?>>?>? ExcludeFilters;
-            public Exception? FNAM;
-            public Exception? KNAM;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemRankCost.ErrorMask?>>?>? FNAM;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemRankCost.ErrorMask?>>?>? KNAM;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryMod.ErrorMask?>>?>? GNAM;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemHNAMEntry.ErrorMask?>>?>? HNAM;
-            public Exception? JNAM;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemQualityCost.ErrorMask?>>?>? JNAM;
             #endregion
 
             #region IErrorMask
@@ -1311,10 +1467,10 @@ namespace Mutagen.Bethesda.Starfield
                         this.ExcludeFilters = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryFilter.ErrorMask?>>?>(ex, null);
                         break;
                     case LegendaryItem_FieldIndex.FNAM:
-                        this.FNAM = ex;
+                        this.FNAM = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemRankCost.ErrorMask?>>?>(ex, null);
                         break;
                     case LegendaryItem_FieldIndex.KNAM:
-                        this.KNAM = ex;
+                        this.KNAM = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemRankCost.ErrorMask?>>?>(ex, null);
                         break;
                     case LegendaryItem_FieldIndex.GNAM:
                         this.GNAM = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryMod.ErrorMask?>>?>(ex, null);
@@ -1323,7 +1479,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.HNAM = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemHNAMEntry.ErrorMask?>>?>(ex, null);
                         break;
                     case LegendaryItem_FieldIndex.JNAM:
-                        this.JNAM = ex;
+                        this.JNAM = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemQualityCost.ErrorMask?>>?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -1388,10 +1544,10 @@ namespace Mutagen.Bethesda.Starfield
                         this.ExcludeFilters = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryFilter.ErrorMask?>>?>)obj;
                         break;
                     case LegendaryItem_FieldIndex.FNAM:
-                        this.FNAM = (Exception?)obj;
+                        this.FNAM = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemRankCost.ErrorMask?>>?>)obj;
                         break;
                     case LegendaryItem_FieldIndex.KNAM:
-                        this.KNAM = (Exception?)obj;
+                        this.KNAM = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemRankCost.ErrorMask?>>?>)obj;
                         break;
                     case LegendaryItem_FieldIndex.GNAM:
                         this.GNAM = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryMod.ErrorMask?>>?>)obj;
@@ -1400,7 +1556,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.HNAM = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemHNAMEntry.ErrorMask?>>?>)obj;
                         break;
                     case LegendaryItem_FieldIndex.JNAM:
-                        this.JNAM = (Exception?)obj;
+                        this.JNAM = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemQualityCost.ErrorMask?>>?>)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -1575,11 +1731,41 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (FNAM is {} FNAMItem)
                 {
-                    sb.AppendItem(FNAM, "FNAM");
+                    sb.AppendLine("FNAM =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(FNAMItem.Overall);
+                        if (FNAMItem.Specific != null)
+                        {
+                            foreach (var subItem in FNAMItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
                 }
+                if (KNAM is {} KNAMItem)
                 {
-                    sb.AppendItem(KNAM, "KNAM");
+                    sb.AppendLine("KNAM =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(KNAMItem.Overall);
+                        if (KNAMItem.Specific != null)
+                        {
+                            foreach (var subItem in KNAMItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
                 }
                 if (GNAM is {} GNAMItem)
                 {
@@ -1617,8 +1803,23 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (JNAM is {} JNAMItem)
                 {
-                    sb.AppendItem(JNAM, "JNAM");
+                    sb.AppendLine("JNAM =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(JNAMItem.Overall);
+                        if (JNAMItem.Specific != null)
+                        {
+                            foreach (var subItem in JNAMItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
                 }
             }
             #endregion
@@ -1645,11 +1846,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.LnamEntries = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemLnamEntry.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.LnamEntries?.Overall, rhs.LnamEntries?.Overall), Noggog.ExceptionExt.Combine(this.LnamEntries?.Specific, rhs.LnamEntries?.Specific));
                 ret.IncludeFilters = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryFilter.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.IncludeFilters?.Overall, rhs.IncludeFilters?.Overall), Noggog.ExceptionExt.Combine(this.IncludeFilters?.Specific, rhs.IncludeFilters?.Specific));
                 ret.ExcludeFilters = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryFilter.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ExcludeFilters?.Overall, rhs.ExcludeFilters?.Overall), Noggog.ExceptionExt.Combine(this.ExcludeFilters?.Specific, rhs.ExcludeFilters?.Specific));
-                ret.FNAM = this.FNAM.Combine(rhs.FNAM);
-                ret.KNAM = this.KNAM.Combine(rhs.KNAM);
+                ret.FNAM = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemRankCost.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.FNAM?.Overall, rhs.FNAM?.Overall), Noggog.ExceptionExt.Combine(this.FNAM?.Specific, rhs.FNAM?.Specific));
+                ret.KNAM = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemRankCost.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.KNAM?.Overall, rhs.KNAM?.Overall), Noggog.ExceptionExt.Combine(this.KNAM?.Specific, rhs.KNAM?.Specific));
                 ret.GNAM = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryMod.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.GNAM?.Overall, rhs.GNAM?.Overall), Noggog.ExceptionExt.Combine(this.GNAM?.Specific, rhs.GNAM?.Specific));
                 ret.HNAM = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemHNAMEntry.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.HNAM?.Overall, rhs.HNAM?.Overall), Noggog.ExceptionExt.Combine(this.HNAM?.Specific, rhs.HNAM?.Specific));
-                ret.JNAM = this.JNAM.Combine(rhs.JNAM);
+                ret.JNAM = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LegendaryItemQualityCost.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.JNAM?.Overall, rhs.JNAM?.Overall), Noggog.ExceptionExt.Combine(this.JNAM?.Specific, rhs.JNAM?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -1689,11 +1890,11 @@ namespace Mutagen.Bethesda.Starfield
             public LegendaryItemLnamEntry.TranslationMask? LnamEntries;
             public LegendaryFilter.TranslationMask? IncludeFilters;
             public LegendaryFilter.TranslationMask? ExcludeFilters;
-            public bool FNAM;
-            public bool KNAM;
+            public LegendaryItemRankCost.TranslationMask? FNAM;
+            public LegendaryItemRankCost.TranslationMask? KNAM;
             public LegendaryMod.TranslationMask? GNAM;
             public LegendaryItemHNAMEntry.TranslationMask? HNAM;
-            public bool JNAM;
+            public LegendaryItemQualityCost.TranslationMask? JNAM;
             #endregion
 
             #region Ctors
@@ -1709,9 +1910,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.BaseObjectList = defaultOn;
                 this.RankTemplate = defaultOn;
                 this.MNAM = defaultOn;
-                this.FNAM = defaultOn;
-                this.KNAM = defaultOn;
-                this.JNAM = defaultOn;
             }
 
             #endregion
@@ -1736,11 +1934,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((LnamEntries == null ? DefaultOn : !LnamEntries.GetCrystal().CopyNothing, LnamEntries?.GetCrystal()));
                 ret.Add((IncludeFilters == null ? DefaultOn : !IncludeFilters.GetCrystal().CopyNothing, IncludeFilters?.GetCrystal()));
                 ret.Add((ExcludeFilters == null ? DefaultOn : !ExcludeFilters.GetCrystal().CopyNothing, ExcludeFilters?.GetCrystal()));
-                ret.Add((FNAM, null));
-                ret.Add((KNAM, null));
+                ret.Add((FNAM == null ? DefaultOn : !FNAM.GetCrystal().CopyNothing, FNAM?.GetCrystal()));
+                ret.Add((KNAM == null ? DefaultOn : !KNAM.GetCrystal().CopyNothing, KNAM?.GetCrystal()));
                 ret.Add((GNAM == null ? DefaultOn : !GNAM.GetCrystal().CopyNothing, GNAM?.GetCrystal()));
                 ret.Add((HNAM == null ? DefaultOn : !HNAM.GetCrystal().CopyNothing, HNAM?.GetCrystal()));
-                ret.Add((JNAM, null));
+                ret.Add((JNAM == null ? DefaultOn : !JNAM.GetCrystal().CopyNothing, JNAM?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1912,7 +2110,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new ObjectBounds? ObjectBounds { get; set; }
         new Single DirtinessScale { get; set; }
-        new MemorySlice<Byte>? FLLD { get; set; }
+        new Light.LightLayer? FLLD { get; set; }
         /// <summary>
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
@@ -1932,11 +2130,11 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<LegendaryItemLnamEntry>? LnamEntries { get; set; }
         new ExtendedList<LegendaryFilter>? IncludeFilters { get; set; }
         new ExtendedList<LegendaryFilter>? ExcludeFilters { get; set; }
-        new MemorySlice<Byte>? FNAM { get; set; }
-        new MemorySlice<Byte>? KNAM { get; set; }
+        new ExtendedList<LegendaryItemRankCost>? FNAM { get; set; }
+        new ExtendedList<LegendaryItemRankCost>? KNAM { get; set; }
         new ExtendedList<LegendaryMod>? GNAM { get; set; }
         new ExtendedList<LegendaryItemHNAMEntry>? HNAM { get; set; }
-        new MemorySlice<Byte>? JNAM { get; set; }
+        new ExtendedList<LegendaryItemQualityCost>? JNAM { get; set; }
     }
 
     public partial interface ILegendaryItemInternal :
@@ -1979,7 +2177,7 @@ namespace Mutagen.Bethesda.Starfield
         IObjectBoundsGetter? ObjectBounds { get; }
         #endregion
         Single DirtinessScale { get; }
-        ReadOnlyMemorySlice<Byte>? FLLD { get; }
+        Light.LightLayer? FLLD { get; }
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
@@ -2003,11 +2201,11 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<ILegendaryItemLnamEntryGetter>? LnamEntries { get; }
         IReadOnlyList<ILegendaryFilterGetter>? IncludeFilters { get; }
         IReadOnlyList<ILegendaryFilterGetter>? ExcludeFilters { get; }
-        ReadOnlyMemorySlice<Byte>? FNAM { get; }
-        ReadOnlyMemorySlice<Byte>? KNAM { get; }
+        IReadOnlyList<ILegendaryItemRankCostGetter>? FNAM { get; }
+        IReadOnlyList<ILegendaryItemRankCostGetter>? KNAM { get; }
         IReadOnlyList<ILegendaryModGetter>? GNAM { get; }
         IReadOnlyList<ILegendaryItemHNAMEntryGetter>? HNAM { get; }
-        ReadOnlyMemorySlice<Byte>? JNAM { get; }
+        IReadOnlyList<ILegendaryItemQualityCostGetter>? JNAM { get; }
 
     }
 
@@ -2348,11 +2546,11 @@ namespace Mutagen.Bethesda.Starfield
             item.LnamEntries = null;
             item.IncludeFilters = null;
             item.ExcludeFilters = null;
-            item.FNAM = default;
-            item.KNAM = default;
+            item.FNAM = null;
+            item.KNAM = null;
             item.GNAM = null;
             item.HNAM = null;
-            item.JNAM = default;
+            item.JNAM = null;
             base.Clear(item);
         }
         
@@ -2381,8 +2579,11 @@ namespace Mutagen.Bethesda.Starfield
             obj.LnamEntries?.RemapLinks(mapping);
             obj.IncludeFilters?.RemapLinks(mapping);
             obj.ExcludeFilters?.RemapLinks(mapping);
+            obj.FNAM?.RemapLinks(mapping);
+            obj.KNAM?.RemapLinks(mapping);
             obj.GNAM?.RemapLinks(mapping);
             obj.HNAM?.RemapLinks(mapping);
+            obj.JNAM?.RemapLinks(mapping);
         }
         
         public IEnumerable<IAssetLink> EnumerateListedAssetLinks(ILegendaryItem obj, bool iterateNestedRecords = true)
@@ -2493,7 +2694,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.DirtinessScale = item.DirtinessScale.EqualsWithin(rhs.DirtinessScale);
-            ret.FLLD = MemorySliceExt.SequenceEqual(item.FLLD, rhs.FLLD);
+            ret.FLLD = item.FLLD == rhs.FLLD;
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.ObjectPaletteDefaults = EqualsMaskHelper.EqualsHelper(
                 item.ObjectPaletteDefaults,
@@ -2534,8 +2735,14 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.ExcludeFilters,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.FNAM = MemorySliceExt.SequenceEqual(item.FNAM, rhs.FNAM);
-            ret.KNAM = MemorySliceExt.SequenceEqual(item.KNAM, rhs.KNAM);
+            ret.FNAM = item.FNAM.CollectionEqualsHelper(
+                rhs.FNAM,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
+            ret.KNAM = item.KNAM.CollectionEqualsHelper(
+                rhs.KNAM,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             ret.GNAM = item.GNAM.CollectionEqualsHelper(
                 rhs.GNAM,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -2544,7 +2751,10 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.HNAM,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.JNAM = MemorySliceExt.SequenceEqual(item.JNAM, rhs.JNAM);
+            ret.JNAM = item.JNAM.CollectionEqualsHelper(
+                rhs.JNAM,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -2611,7 +2821,7 @@ namespace Mutagen.Bethesda.Starfield
             if ((printMask?.FLLD ?? true)
                 && item.FLLD is {} FLLDItem)
             {
-                sb.AppendLine($"FLLD => {SpanExt.ToHexString(FLLDItem)}");
+                sb.AppendItem(FLLDItem, "FLLD");
             }
             if ((printMask?.Name ?? true)
                 && item.Name is {} NameItem)
@@ -2724,15 +2934,35 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.FNAM ?? true)
+            if ((printMask?.FNAM?.Overall ?? true)
                 && item.FNAM is {} FNAMItem)
             {
-                sb.AppendLine($"FNAM => {SpanExt.ToHexString(FNAMItem)}");
+                sb.AppendLine("FNAM =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in FNAMItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
-            if ((printMask?.KNAM ?? true)
+            if ((printMask?.KNAM?.Overall ?? true)
                 && item.KNAM is {} KNAMItem)
             {
-                sb.AppendLine($"KNAM => {SpanExt.ToHexString(KNAMItem)}");
+                sb.AppendLine("KNAM =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in KNAMItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
             if ((printMask?.GNAM?.Overall ?? true)
                 && item.GNAM is {} GNAMItem)
@@ -2764,10 +2994,20 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.JNAM ?? true)
+            if ((printMask?.JNAM?.Overall ?? true)
                 && item.JNAM is {} JNAMItem)
             {
-                sb.AppendLine($"JNAM => {SpanExt.ToHexString(JNAMItem)}");
+                sb.AppendLine("JNAM =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in JNAMItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
         }
         
@@ -2849,7 +3089,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)LegendaryItem_FieldIndex.FLLD) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.FLLD, rhs.FLLD)) return false;
+                if (lhs.FLLD != rhs.FLLD) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LegendaryItem_FieldIndex.Name) ?? true))
             {
@@ -2917,11 +3157,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)LegendaryItem_FieldIndex.FNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.FNAM, rhs.FNAM)) return false;
+                if (!lhs.FNAM.SequenceEqualNullable(rhs.FNAM, (l, r) => ((LegendaryItemRankCostCommon)((ILegendaryItemRankCostGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)LegendaryItem_FieldIndex.FNAM)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LegendaryItem_FieldIndex.KNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.KNAM, rhs.KNAM)) return false;
+                if (!lhs.KNAM.SequenceEqualNullable(rhs.KNAM, (l, r) => ((LegendaryItemRankCostCommon)((ILegendaryItemRankCostGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)LegendaryItem_FieldIndex.KNAM)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LegendaryItem_FieldIndex.GNAM) ?? true))
             {
@@ -2933,7 +3173,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)LegendaryItem_FieldIndex.JNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.JNAM, rhs.JNAM)) return false;
+                if (!lhs.JNAM.SequenceEqualNullable(rhs.JNAM, (l, r) => ((LegendaryItemQualityCostCommon)((ILegendaryItemQualityCostGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)LegendaryItem_FieldIndex.JNAM)))) return false;
             }
             return true;
         }
@@ -2972,9 +3212,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(ObjectBoundsitem);
             }
             hash.Add(item.DirtinessScale);
-            if (item.FLLD is {} FLLDItem)
+            if (item.FLLD is {} FLLDitem)
             {
-                hash.AddBytes(FLLDItem);
+                hash.Add(FLLDitem);
             }
             if (item.Name is {} Nameitem)
             {
@@ -3031,13 +3271,19 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.FNAM is {} FNAMItem)
+            if (item.FNAM is {} FNAMitem)
             {
-                hash.AddBytes(FNAMItem);
+                foreach (var subItem in FNAMitem)
+                {
+                    hash.Add(subItem);
+                }
             }
-            if (item.KNAM is {} KNAMItem)
+            if (item.KNAM is {} KNAMitem)
             {
-                hash.AddBytes(KNAMItem);
+                foreach (var subItem in KNAMitem)
+                {
+                    hash.Add(subItem);
+                }
             }
             if (item.GNAM is {} GNAMitem)
             {
@@ -3053,9 +3299,12 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.JNAM is {} JNAMItem)
+            if (item.JNAM is {} JNAMitem)
             {
-                hash.AddBytes(JNAMItem);
+                foreach (var subItem in JNAMitem)
+                {
+                    hash.Add(subItem);
+                }
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -3152,6 +3401,20 @@ namespace Mutagen.Bethesda.Starfield
                     yield return FormLinkInformation.Factory(item);
                 }
             }
+            if (obj.FNAM is {} FNAMItem)
+            {
+                foreach (var item in FNAMItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+                {
+                    yield return FormLinkInformation.Factory(item);
+                }
+            }
+            if (obj.KNAM is {} KNAMItem)
+            {
+                foreach (var item in KNAMItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+                {
+                    yield return FormLinkInformation.Factory(item);
+                }
+            }
             if (obj.GNAM is {} GNAMItem)
             {
                 foreach (var item in GNAMItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
@@ -3162,6 +3425,13 @@ namespace Mutagen.Bethesda.Starfield
             if (obj.HNAM is {} HNAMItem)
             {
                 foreach (var item in HNAMItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+                {
+                    yield return FormLinkInformation.Factory(item);
+                }
+            }
+            if (obj.JNAM is {} JNAMItem)
+            {
+                foreach (var item in JNAMItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -3341,14 +3611,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)LegendaryItem_FieldIndex.FLLD) ?? true))
             {
-                if(rhs.FLLD is {} FLLDrhs)
-                {
-                    item.FLLD = FLLDrhs.ToArray();
-                }
-                else
-                {
-                    item.FLLD = default;
-                }
+                item.FLLD = rhs.FLLD;
             }
             if ((copyMask?.GetShouldTranslate((int)LegendaryItem_FieldIndex.Name) ?? true))
             {
@@ -3602,24 +3865,66 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)LegendaryItem_FieldIndex.FNAM) ?? true))
             {
-                if(rhs.FNAM is {} FNAMrhs)
+                errorMask?.PushIndex((int)LegendaryItem_FieldIndex.FNAM);
+                try
                 {
-                    item.FNAM = FNAMrhs.ToArray();
+                    if ((rhs.FNAM != null))
+                    {
+                        item.FNAM = 
+                            rhs.FNAM
+                            .Select(r =>
+                            {
+                                return r.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                            })
+                            .ToExtendedList<LegendaryItemRankCost>();
+                    }
+                    else
+                    {
+                        item.FNAM = null;
+                    }
                 }
-                else
+                catch (Exception ex)
+                when (errorMask != null)
                 {
-                    item.FNAM = default;
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)LegendaryItem_FieldIndex.KNAM) ?? true))
             {
-                if(rhs.KNAM is {} KNAMrhs)
+                errorMask?.PushIndex((int)LegendaryItem_FieldIndex.KNAM);
+                try
                 {
-                    item.KNAM = KNAMrhs.ToArray();
+                    if ((rhs.KNAM != null))
+                    {
+                        item.KNAM = 
+                            rhs.KNAM
+                            .Select(r =>
+                            {
+                                return r.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                            })
+                            .ToExtendedList<LegendaryItemRankCost>();
+                    }
+                    else
+                    {
+                        item.KNAM = null;
+                    }
                 }
-                else
+                catch (Exception ex)
+                when (errorMask != null)
                 {
-                    item.KNAM = default;
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)LegendaryItem_FieldIndex.GNAM) ?? true))
@@ -3688,13 +3993,34 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)LegendaryItem_FieldIndex.JNAM) ?? true))
             {
-                if(rhs.JNAM is {} JNAMrhs)
+                errorMask?.PushIndex((int)LegendaryItem_FieldIndex.JNAM);
+                try
                 {
-                    item.JNAM = JNAMrhs.ToArray();
+                    if ((rhs.JNAM != null))
+                    {
+                        item.JNAM = 
+                            rhs.JNAM
+                            .Select(r =>
+                            {
+                                return r.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                            })
+                            .ToExtendedList<LegendaryItemQualityCost>();
+                    }
+                    else
+                    {
+                        item.JNAM = null;
+                    }
                 }
-                else
+                catch (Exception ex)
+                when (errorMask != null)
                 {
-                    item.JNAM = default;
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
                 }
             }
             DeepCopyInCustom(
@@ -3904,9 +4230,10 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.DirtinessScale,
                 header: translationParams.ConvertToCustom(RecordTypes.ODTY));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.FLLD,
+            EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer,
+                item.FLLD,
+                length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.FLLD));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -4002,14 +4329,30 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ILegendaryItemRankCostGetter>.Instance.Write(
                 writer: writer,
-                item: item.FNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.FNAM));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                items: item.FNAM,
+                recordType: translationParams.ConvertToCustom(RecordTypes.FNAM),
+                transl: (MutagenWriter subWriter, ILegendaryItemRankCostGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((LegendaryItemRankCostBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ILegendaryItemRankCostGetter>.Instance.Write(
                 writer: writer,
-                item: item.KNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.KNAM));
+                items: item.KNAM,
+                recordType: translationParams.ConvertToCustom(RecordTypes.KNAM),
+                transl: (MutagenWriter subWriter, ILegendaryItemRankCostGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((LegendaryItemRankCostBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ILegendaryModGetter>.Instance.Write(
                 writer: writer,
                 items: item.GNAM,
@@ -4034,10 +4377,18 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ILegendaryItemQualityCostGetter>.Instance.Write(
                 writer: writer,
-                item: item.JNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.JNAM));
+                items: item.JNAM,
+                recordType: translationParams.ConvertToCustom(RecordTypes.JNAM),
+                transl: (MutagenWriter subWriter, ILegendaryItemQualityCostGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((LegendaryItemQualityCostBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
         }
 
         public static partial void WriteBinaryLnamEntriesCustom(
@@ -4150,7 +4501,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLLD");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.FLLD = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                        item.FLLD = EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: frame,
+                            length: contentLength);
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)LegendaryItem_FieldIndex.FLLD, nextRecordType);
                     }
@@ -4170,7 +4523,9 @@ namespace Mutagen.Bethesda.Starfield
                             case 0:
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FLLD");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.FLLD = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                                item.FLLD = EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.Parse(
+                                    reader: frame,
+                                    length: contentLength);
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)LegendaryItem_FieldIndex.FLLD, nextRecordType);
                             case 1:
@@ -4323,17 +4678,25 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "FNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.FNAM = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LegendaryItemRankCost>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: LegendaryItemRankCost.TryCreateFromBinary)
+                        .CastExtendedList<LegendaryItemRankCost>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.KNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "KNAM");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "KNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.KNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.KNAM = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LegendaryItemRankCost>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: LegendaryItemRankCost.TryCreateFromBinary)
+                        .CastExtendedList<LegendaryItemRankCost>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.KNAM;
                 }
@@ -4363,9 +4726,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.JNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JNAM");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "JNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.JNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.JNAM = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<LegendaryItemQualityCost>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: LegendaryItemQualityCost.TryCreateFromBinary)
+                        .CastExtendedList<LegendaryItemQualityCost>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LegendaryItem_FieldIndex.JNAM;
                 }
@@ -4455,7 +4822,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region FLLD
         private int? _FLLDLocation;
-        public ReadOnlyMemorySlice<Byte>? FLLD => _FLLDLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FLLDLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public Light.LightLayer? FLLD => EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FLLDLocation, _recordData, _package, 4);
         #endregion
         #region Name
         private int? _NameLocation;
@@ -4506,20 +4873,11 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         public IReadOnlyList<ILegendaryFilterGetter>? IncludeFilters { get; private set; }
         public IReadOnlyList<ILegendaryFilterGetter>? ExcludeFilters { get; private set; }
-        #region FNAM
-        private int? _FNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? FNAM => _FNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
-        #region KNAM
-        private int? _KNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? KNAM => _KNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _KNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
+        public IReadOnlyList<ILegendaryItemRankCostGetter>? FNAM { get; private set; }
+        public IReadOnlyList<ILegendaryItemRankCostGetter>? KNAM { get; private set; }
         public IReadOnlyList<ILegendaryModGetter>? GNAM { get; private set; }
         public IReadOnlyList<ILegendaryItemHNAMEntryGetter>? HNAM { get; private set; }
-        #region JNAM
-        private int? _JNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? JNAM => _JNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _JNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
+        public IReadOnlyList<ILegendaryItemQualityCostGetter>? JNAM { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -4751,12 +5109,22 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    _FNAMLocation = (stream.Position - offset);
+                    this.FNAM = BinaryOverlayList.FactoryByStartIndexWithTrigger<ILegendaryItemRankCostGetter>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 12,
+                        getter: (s, p) => LegendaryItemRankCostBinaryOverlay.LegendaryItemRankCostFactory(s, p));
                     return (int)LegendaryItem_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.KNAM:
                 {
-                    _KNAMLocation = (stream.Position - offset);
+                    this.KNAM = BinaryOverlayList.FactoryByStartIndexWithTrigger<ILegendaryItemRankCostGetter>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 12,
+                        getter: (s, p) => LegendaryItemRankCostBinaryOverlay.LegendaryItemRankCostFactory(s, p));
                     return (int)LegendaryItem_FieldIndex.KNAM;
                 }
                 case RecordTypeInts.GNAM:
@@ -4781,7 +5149,12 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.JNAM:
                 {
-                    _JNAMLocation = (stream.Position - offset);
+                    this.JNAM = BinaryOverlayList.FactoryByStartIndexWithTrigger<ILegendaryItemQualityCostGetter>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 12,
+                        getter: (s, p) => LegendaryItemQualityCostBinaryOverlay.LegendaryItemQualityCostFactory(s, p));
                     return (int)LegendaryItem_FieldIndex.JNAM;
                 }
                 case RecordTypeInts.XXXX:

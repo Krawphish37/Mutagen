@@ -56,14 +56,7 @@ namespace Mutagen.Bethesda.Starfield
         public LegendaryItem.StarSlot Slot { get; set; } = default(LegendaryItem.StarSlot);
         #endregion
         #region ReferencedMod
-        private readonly IFormLink<IObjectModificationGetter> _ReferencedMod = new FormLink<IObjectModificationGetter>();
-        public IFormLink<IObjectModificationGetter> ReferencedMod
-        {
-            get => _ReferencedMod;
-            set => _ReferencedMod.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IObjectModificationGetter> ILegendaryFilterGetter.ReferencedMod => this.ReferencedMod;
+        public UInt32 ReferencedMod { get; set; } = default(UInt32);
         #endregion
         #region Keyword
         private readonly IFormLink<IKeywordGetter> _Keyword = new FormLink<IKeywordGetter>();
@@ -502,7 +495,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ILegendaryFilter>
     {
         new LegendaryItem.StarSlot Slot { get; set; }
-        new IFormLink<IObjectModificationGetter> ReferencedMod { get; set; }
+        new UInt32 ReferencedMod { get; set; }
         new IFormLink<IKeywordGetter> Keyword { get; set; }
     }
 
@@ -520,7 +513,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => LegendaryFilter_Registration.Instance;
         LegendaryItem.StarSlot Slot { get; }
-        IFormLinkGetter<IObjectModificationGetter> ReferencedMod { get; }
+        UInt32 ReferencedMod { get; }
         IFormLinkGetter<IKeywordGetter> Keyword { get; }
 
     }
@@ -773,14 +766,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Slot = default(LegendaryItem.StarSlot);
-            item.ReferencedMod.Clear();
+            item.ReferencedMod = default(UInt32);
             item.Keyword.Clear();
         }
         
         #region Mutagen
         public void RemapLinks(ILegendaryFilter obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.ReferencedMod.Relink(mapping);
             obj.Keyword.Relink(mapping);
         }
         
@@ -827,7 +819,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Slot = item.Slot == rhs.Slot;
-            ret.ReferencedMod = item.ReferencedMod.Equals(rhs.ReferencedMod);
+            ret.ReferencedMod = item.ReferencedMod == rhs.ReferencedMod;
             ret.Keyword = item.Keyword.Equals(rhs.Keyword);
         }
         
@@ -879,7 +871,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (printMask?.ReferencedMod ?? true)
             {
-                sb.AppendItem(item.ReferencedMod.FormKey, "ReferencedMod");
+                sb.AppendItem(item.ReferencedMod, "ReferencedMod");
             }
             if (printMask?.Keyword ?? true)
             {
@@ -900,7 +892,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)LegendaryFilter_FieldIndex.ReferencedMod) ?? true))
             {
-                if (!lhs.ReferencedMod.Equals(rhs.ReferencedMod)) return false;
+                if (lhs.ReferencedMod != rhs.ReferencedMod) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LegendaryFilter_FieldIndex.Keyword) ?? true))
             {
@@ -929,7 +921,6 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(ILegendaryFilterGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.ReferencedMod);
             yield return FormLinkInformation.Factory(obj.Keyword);
             yield break;
         }
@@ -955,7 +946,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)LegendaryFilter_FieldIndex.ReferencedMod) ?? true))
             {
-                item.ReferencedMod.SetTo(rhs.ReferencedMod.FormKey);
+                item.ReferencedMod = rhs.ReferencedMod;
             }
             if ((copyMask?.GetShouldTranslate((int)LegendaryFilter_FieldIndex.Keyword) ?? true))
             {
@@ -1087,9 +1078,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer,
                 item.Slot,
                 length: 4);
-            FormLinkBinaryTranslation.Instance.Write(
-                writer: writer,
-                item: item.ReferencedMod);
+            writer.Write(item.ReferencedMod);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Keyword);
@@ -1132,7 +1121,7 @@ namespace Mutagen.Bethesda.Starfield
                 length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReferencedMod");
-            item.ReferencedMod.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            item.ReferencedMod = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Keyword");
             item.Keyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -1204,7 +1193,7 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public LegendaryItem.StarSlot Slot => (LegendaryItem.StarSlot)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
-        public IFormLinkGetter<IObjectModificationGetter> ReferencedMod => FormLinkBinaryTranslation.Instance.OverlayFactory<IObjectModificationGetter>(_package, _structData.Span.Slice(0x4, 0x4));
+        public UInt32 ReferencedMod => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public IFormLinkGetter<IKeywordGetter> Keyword => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x8, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

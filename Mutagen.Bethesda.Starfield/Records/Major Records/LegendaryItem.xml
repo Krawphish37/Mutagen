@@ -5,7 +5,7 @@
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <RefDirect name="ObjectBounds" refName="ObjectBounds" />
       <Float name="DirtinessScale" recordType="ODTY" nullable="False" />
-      <ByteArray name="FLLD" recordType="FLLD" unknown="true" />
+      <Enum name="FLLD" enumName="Light.LightLayer" byteLength="4" recordType="FLLD" unknown="true" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <RefDirect name="ObjectPaletteDefaults" refName="ObjectPaletteDefaults" />
       <RefDirect name="Transforms" refName="Transforms" />
@@ -20,11 +20,11 @@
       <RefList name="LnamEntries" refName="LegendaryItemLnamEntry" recordType="LNAM" binary="Custom" />
       <RefList name="IncludeFilters" refName="LegendaryFilter" recordType="CNAM" />
       <RefList name="ExcludeFilters" refName="LegendaryFilter" recordType="DNAM" />
-      <ByteArray name="FNAM" recordType="FNAM" unknown="true" />
-      <ByteArray name="KNAM" recordType="KNAM" unknown="true" />
+      <RefList name="FNAM" refName="LegendaryItemRankCost" recordType="FNAM" unknown="true" />
+      <RefList name="KNAM" refName="LegendaryItemRankCost" recordType="KNAM" unknown="true" />
       <RefList name="GNAM" refName="LegendaryMod" recordType="GNAM" unknown="true" />
       <RefList name="HNAM" refName="LegendaryItemHNAMEntry" recordType="HNAM" unknown="true" />
-      <ByteArray name="JNAM" recordType="JNAM" unknown="true" />
+      <RefList name="JNAM" refName="LegendaryItemQualityCost" recordType="JNAM" unknown="true" />
     </Fields>
     <LinkInterface>IItem</LinkInterface>
     <LinkInterface>IBaseObject</LinkInterface>
@@ -57,8 +57,26 @@
   <Object name="LegendaryFilter" objType="Subrecord">
     <Fields>
       <Enum name="Slot" enumName="LegendaryItem.StarSlot" />
-      <FormLink name="ReferencedMod" refName="ObjectModification" />
+      <UInt32 name="ReferencedMod" />
       <FormLink name="Keyword" refName="Keyword" />
+    </Fields>
+  </Object>
+  <Object name="LegendaryItemRankCost" objType="Subrecord">
+    <Fields>
+      <UInt32 name="Unknown1" />
+      <UInt32 name="Unknown2" />
+      <FormLink name="Unknown3">
+        <Interface>IItem</Interface>
+      </FormLink>
+    </Fields>
+  </Object>
+  <Object name="LegendaryItemQualityCost" objType="Subrecord">
+    <Fields>
+      <UInt32 name="Unknown1" />
+      <UInt32 name="Unknown2" />
+      <FormLink name="Unknown3">
+        <Interface>IItem</Interface>
+      </FormLink>
     </Fields>
   </Object>
 </Loqui>

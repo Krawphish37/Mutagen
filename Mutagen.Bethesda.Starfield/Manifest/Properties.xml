@@ -5727,14 +5727,14 @@
   </Object>
   <Object name="LegendaryFilter" objType="Subrecord">
     <Property name="Slot" type="LegendaryItem.StarSlot" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="ReferencedMod" type="IFormLink&lt;IObjectModificationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="ReferencedMod" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Keyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="LegendaryItem" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="LGDI">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="true" binary="Normal" subrecords="OBND" />
     <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
-    <Property name="FLLD" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="FLLD" />
+    <Property name="FLLD" type="Light.LightLayer" field="Enum" nullable="true" binary="Normal" subrecords="FLLD" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="ObjectPaletteDefaults" type="ObjectPaletteDefaults" field="Loqui" nullable="true" binary="Normal" subrecords="OPDS" />
     <Property name="Transforms" type="Transforms" field="Loqui" nullable="true" binary="Normal" subrecords="PTT2" />
@@ -5749,11 +5749,11 @@
     <Property name="LnamEntries" type="ExtendedList&lt;LegendaryItemLnamEntry&gt;" field="List" nullable="true" binary="Custom" subrecords="LNAM" reader="LnamEntries" />
     <Property name="IncludeFilters" type="ExtendedList&lt;LegendaryFilter&gt;" field="List" nullable="true" binary="Normal" subrecords="CNAM" />
     <Property name="ExcludeFilters" type="ExtendedList&lt;LegendaryFilter&gt;" field="List" nullable="true" binary="Normal" subrecords="DNAM" />
-    <Property name="FNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="FNAM" />
-    <Property name="KNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="KNAM" />
+    <Property name="FNAM" type="ExtendedList&lt;LegendaryItemRankCost&gt;" field="List" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="KNAM" type="ExtendedList&lt;LegendaryItemRankCost&gt;" field="List" nullable="true" binary="Normal" subrecords="KNAM" />
     <Property name="GNAM" type="ExtendedList&lt;LegendaryMod&gt;" field="List" nullable="true" binary="Normal" subrecords="GNAM" />
     <Property name="HNAM" type="ExtendedList&lt;LegendaryItemHNAMEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="HNAM" />
-    <Property name="JNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="JNAM" />
+    <Property name="JNAM" type="ExtendedList&lt;LegendaryItemQualityCost&gt;" field="List" nullable="true" binary="Normal" subrecords="JNAM" />
   </Object>
   <Object name="LegendaryItemHNAMEntry" objType="Subrecord">
     <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
@@ -5764,6 +5764,16 @@
     <Property name="Slot" type="LegendaryItem.StarSlot" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Unknown" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="Normal" subrecords="CTDA,CITC" />
+  </Object>
+  <Object name="LegendaryItemQualityCost" objType="Subrecord">
+    <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Unknown2" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Unknown3" type="IFormLink&lt;IItemGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
+  </Object>
+  <Object name="LegendaryItemRankCost" objType="Subrecord">
+    <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Unknown2" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Unknown3" type="IFormLink&lt;IItemGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="LegendaryMod" objType="Subrecord">
     <Property name="Slot" type="LegendaryItem.StarSlot" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
