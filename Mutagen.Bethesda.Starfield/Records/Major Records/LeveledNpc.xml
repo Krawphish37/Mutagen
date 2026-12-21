@@ -8,7 +8,7 @@
       <RefDirect name="ObjectPaletteDefaults" refName="ObjectPaletteDefaults" />
       <RefList name="Components" refName="AComponent" />
       <UInt64 name="XALG" recordType="XALG" unknown="true" />
-      <Float name="ChanceNone" recordType="LVLD" nullable="False" binary="Custom" />
+      <Float name="ChanceNone" recordType="LVLD" nullable="False" binary="Custom" layoutEncoding="formVersion&lt;510:uint8;float" fills="ChanceNone" />
       <UInt8 name="MaxCount" recordType="LVLM" nullable="False" />
       <Enum name="Flags" recordType="LVLF" nullable="False" enumName="LeveledNpc.Flag" byteLength="2" />
       <RefList name="Conditions" refName="Condition" />
