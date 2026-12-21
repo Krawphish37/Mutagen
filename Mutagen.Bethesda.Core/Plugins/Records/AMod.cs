@@ -21,6 +21,16 @@ public abstract class AMod : IMod
     internal void SetModKey(ModKey modKey)
     {
         _modKey = modKey;
+        _ownIds = HoldOwnIds(modKey);
+    }
+
+    // What the register knows of this mod's own IDs, kept while the mod lives: a record in one of its groups can be listed
+    // under an ID it no longer has, and only this tells the allocator to look
+    private AssignedFormKeys.Plugin? _ownIds;
+
+    private static AssignedFormKeys.Plugin? HoldOwnIds(ModKey modKey)
+    {
+        return modKey.Name.Length == 0 ? null : AssignedFormKeys.For(modKey);
     }
     
     /// <inheritdoc />
@@ -41,6 +51,7 @@ public abstract class AMod : IMod
     public AMod(ModKey modKey)
     {
         _modKey = modKey;
+        _ownIds = HoldOwnIds(modKey);
         _allocator = new SimpleFormKeyAllocator(this);
     }
 

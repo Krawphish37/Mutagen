@@ -75,13 +75,16 @@ public partial class MajorRecord : IFormLinkContainer
 
     #region FormKey
     private FormKey _formKey = FormKey.Null;
+
+    // Keeps what the register knows of the plugin's IDs while this record lives
+    private AssignedFormKeys.Plugin? _ids;
     public FormKey FormKey
     {
         get => _formKey;
         protected set
         {
             // Every record is given its FormKey here, so the allocator can know which IDs may be taken
-            AssignedFormKeys.Note(_formKey, value);
+            _ids = AssignedFormKeys.Note(_formKey, value);
             _formKey = value;
         }
     }

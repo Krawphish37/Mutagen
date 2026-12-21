@@ -8,6 +8,9 @@ namespace Mutagen.Bethesda.Plugins.Records;
 /// An ID that is here may be: only the mod can tell.
 /// Thread safe, and without locks once a plugin's set exists. A plugin's set costs 1.6 KB plus 0.5 KB for each 4,096 IDs
 /// it uses, 2.1 MB at most.
+/// A plugin's set lives as long as a record with one of its FormKeys or a mod of its name does: each holds it. Here it is
+/// only weakly held, so a long-running program that makes and drops mods doesn't keep their sets. Each thread keeps the
+/// last set it used at hand.
 /// </summary>
 internal static class AssignedFormKeys
 {
@@ -38,21 +41,67 @@ internal static class AssignedFormKeys
         }
     }
 
-    private static readonly ConcurrentDictionary<ModKey, IdSet> _sets = new();
+    /// <summary>
+    /// What is known of one plugin name's IDs
+    /// </summary>
+    internal sealed class Plugin
+    {
+        public readonly IdSet Given = new();
+
+        // The IDs records were given in place of another FormKey: a group's cache may list such a record under its old one
+        private IdSet? _changed;
+
+        public IdSet? Changed => Volatile.Read(ref _changed);
+
+        public void NoteChanged(uint id)
+        {
+            (_changed ?? Interlocked.CompareExchange(ref _changed, new IdSet(), null) ?? _changed)!.Add(id);
+        }
+    }
+
+    private static readonly ConcurrentDictionary<ModKey, WeakReference<Plugin>> _plugins = new();
+    private static readonly object _lock = new();
+
+    // Names whose sets are gone are taken out when the list has grown this far
+    private static int _pruneAt = 256;
 
     // Records are made in long runs for one plugin: its set is kept at hand. ModKey names are interned
     [ThreadStatic] private static string? _lastName;
     [ThreadStatic] private static ModType _lastType;
-    [ThreadStatic] private static IdSet? _lastSet;
+    [ThreadStatic] private static Plugin? _lastPlugin;
 
-    // The FormKeys records were given in place of another one: a group's cache may list such a record under its old one
-    private static readonly ConcurrentDictionary<ModKey, IdSet> _changed = new();
     private static volatile bool _anyListedAsNull;
 
     /// <summary>
-    /// Whether every record with this FormKey is listed under it in the cache of the group it is in
+    /// The set of a plugin name, made if there is none. Whoever needs it to last holds it
     /// </summary>
-    public static bool AreCachesRight(FormKey formKey) => !_anyListedAsNull && !Has(_changed, formKey);
+    public static Plugin For(ModKey modKey)
+    {
+        if (_plugins.TryGetValue(modKey, out var weak) && weak.TryGetTarget(out var plugin)) return plugin;
+        lock (_lock)
+        {
+            if (_plugins.TryGetValue(modKey, out weak) && weak.TryGetTarget(out plugin)) return plugin;
+            if (_plugins.Count >= _pruneAt)
+            {
+                foreach (var entry in _plugins)
+                {
+                    if (!entry.Value.TryGetTarget(out _)) _plugins.TryRemove(entry);
+                }
+                _pruneAt = Math.Max(256, _plugins.Count * 2);
+            }
+            plugin = new Plugin();
+            if (weak != null) weak.SetTarget(plugin);
+            else _plugins[modKey] = new WeakReference<Plugin>(plugin);
+            return plugin;
+        }
+    }
+
+    private static Plugin? Find(ModKey modKey)
+    {
+        return _plugins.TryGetValue(modKey, out var weak) && weak.TryGetTarget(out var plugin) ? plugin : null;
+    }
+
+    public static bool AreCachesRight(FormKey formKey) => !_anyListedAsNull && Find(formKey.ModKey)?.Changed?.Contains(formKey.ID) != true;
 
     /// <summary>
     /// A record was put in a group without a FormKey, or its FormKey was taken away. The next one it gets looks like its
@@ -60,32 +109,32 @@ internal static class AssignedFormKeys
     /// </summary>
     public static void NoteListedAsNull() => _anyListedAsNull = true;
 
-    public static void Note(FormKey old, FormKey assigned)
+    /// <summary>
+    /// A record is given a FormKey
+    /// </summary>
+    /// <returns>The set of its plugin name, for the record to hold</returns>
+    public static Plugin? Note(FormKey old, FormKey assigned)
     {
         var name = assigned.ModKey.Name;
-        if (old.ModKey.Name.Length != 0 && old != assigned)
+        if (name.Length == 0)
         {
-            if (name.Length == 0) NoteListedAsNull();
-            else _changed.GetOrAdd(assigned.ModKey, static _ => new IdSet()).Add(assigned.ID);
+            if (old.ModKey.Name.Length != 0) NoteListedAsNull();
+            return null;
         }
-        if (name.Length == 0) return;
-        if (!ReferenceEquals(name, _lastName) || assigned.ModKey.Type != _lastType || _lastSet is not { } set)
+        if (!ReferenceEquals(name, _lastName) || assigned.ModKey.Type != _lastType || _lastPlugin is not { } plugin)
         {
-            set = _sets.GetOrAdd(assigned.ModKey, static _ => new IdSet());
+            plugin = For(assigned.ModKey);
             _lastName = name;
             _lastType = assigned.ModKey.Type;
-            _lastSet = set;
+            _lastPlugin = plugin;
         }
-        set.Add(assigned.ID);
+        plugin.Given.Add(assigned.ID);
+        if (old.ModKey.Name.Length != 0 && old != assigned) plugin.NoteChanged(assigned.ID);
+        return plugin;
     }
 
     /// <summary>
     /// Whether some record was given this FormKey, in any mod object or in none
     /// </summary>
-    public static bool Contains(FormKey formKey) => Has(_sets, formKey);
-
-    private static bool Has(ConcurrentDictionary<ModKey, IdSet> sets, FormKey formKey)
-    {
-        return sets.TryGetValue(formKey.ModKey, out var set) && set.Contains(formKey.ID);
-    }
+    public static bool Contains(FormKey formKey) => Find(formKey.ModKey)?.Given.Contains(formKey.ID) == true;
 }
