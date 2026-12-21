@@ -905,7 +905,7 @@
   </Object>
   <Object name="BoneModifier" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="BMOD">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
-    <Property name="Data" type="ABoneModifierData" field="Loqui" nullable="true" binary="Custom" subrecords="DATA" reader="Data" />
+    <Property name="Data" type="ABoneModifierData" field="Loqui" nullable="true" binary="Custom" subrecords="DATA" reader="Data" fills="Data" />
   </Object>
   <Object name="BoneModifierLookAtChainData" baseClass="ABoneModifierData" objType="Subrecord">
     <Property name="ChainEnd" type="String" field="String" nullable="false" binary="Normal" />
