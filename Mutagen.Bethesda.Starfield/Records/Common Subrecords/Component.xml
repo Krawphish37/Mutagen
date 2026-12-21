@@ -156,7 +156,7 @@
   <Object name="DisplayCaseComponentItem" objType="Subrecord" >
     <Fields>
       <FormLink name="DisplayFilter" refName="FormList" />
-      <UInt32 name="Unknown1" />
+      <FormLink name="Unknown1" refName="StarfieldMajorRecord" />
       <UInt32 name="Index" />
       <UInt32 name="Unknown2" />
     </Fields>

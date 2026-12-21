@@ -1757,7 +1757,7 @@
   </Object>
   <Object name="DisplayCaseComponentItem" objType="Subrecord">
     <Property name="DisplayFilter" type="IFormLink&lt;IFormListGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Unknown1" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Index" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Unknown2" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>

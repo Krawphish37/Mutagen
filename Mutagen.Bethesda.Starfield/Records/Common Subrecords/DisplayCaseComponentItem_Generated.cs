@@ -63,7 +63,14 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IFormListGetter> IDisplayCaseComponentItemGetter.DisplayFilter => this.DisplayFilter;
         #endregion
         #region Unknown1
-        public UInt32 Unknown1 { get; set; } = default(UInt32);
+        private readonly IFormLink<IStarfieldMajorRecordGetter> _Unknown1 = new FormLink<IStarfieldMajorRecordGetter>();
+        public IFormLink<IStarfieldMajorRecordGetter> Unknown1
+        {
+            get => _Unknown1;
+            set => _Unknown1.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IStarfieldMajorRecordGetter> IDisplayCaseComponentItemGetter.Unknown1 => this.Unknown1;
         #endregion
         #region Index
         public UInt32 Index { get; set; } = default(UInt32);
@@ -528,7 +535,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IDisplayCaseComponentItem>
     {
         new IFormLink<IFormListGetter> DisplayFilter { get; set; }
-        new UInt32 Unknown1 { get; set; }
+        new IFormLink<IStarfieldMajorRecordGetter> Unknown1 { get; set; }
         new UInt32 Index { get; set; }
         new UInt32 Unknown2 { get; set; }
     }
@@ -547,7 +554,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => DisplayCaseComponentItem_Registration.Instance;
         IFormLinkGetter<IFormListGetter> DisplayFilter { get; }
-        UInt32 Unknown1 { get; }
+        IFormLinkGetter<IStarfieldMajorRecordGetter> Unknown1 { get; }
         UInt32 Index { get; }
         UInt32 Unknown2 { get; }
 
@@ -802,7 +809,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.DisplayFilter.Clear();
-            item.Unknown1 = default(UInt32);
+            item.Unknown1.Clear();
             item.Index = default(UInt32);
             item.Unknown2 = default(UInt32);
         }
@@ -811,6 +818,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IDisplayCaseComponentItem obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.DisplayFilter.Relink(mapping);
+            obj.Unknown1.Relink(mapping);
         }
         
         #endregion
@@ -856,7 +864,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.DisplayFilter = item.DisplayFilter.Equals(rhs.DisplayFilter);
-            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
+            ret.Unknown1 = item.Unknown1.Equals(rhs.Unknown1);
             ret.Index = item.Index == rhs.Index;
             ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
         }
@@ -909,7 +917,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
+                sb.AppendItem(item.Unknown1.FormKey, "Unknown1");
             }
             if (printMask?.Index ?? true)
             {
@@ -934,7 +942,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.Unknown1) ?? true))
             {
-                if (lhs.Unknown1 != rhs.Unknown1) return false;
+                if (!lhs.Unknown1.Equals(rhs.Unknown1)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.Index) ?? true))
             {
@@ -969,6 +977,7 @@ namespace Mutagen.Bethesda.Starfield
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IDisplayCaseComponentItemGetter obj, bool iterateNestedRecords = true)
         {
             yield return FormLinkInformation.Factory(obj.DisplayFilter);
+            yield return FormLinkInformation.Factory(obj.Unknown1);
             yield break;
         }
         
@@ -993,7 +1002,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.Unknown1) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
+                item.Unknown1.SetTo(rhs.Unknown1.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)DisplayCaseComponentItem_FieldIndex.Index) ?? true))
             {
@@ -1128,7 +1137,9 @@ namespace Mutagen.Bethesda.Starfield
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.DisplayFilter);
-            writer.Write(item.Unknown1);
+            FormLinkBinaryTranslation.Instance.Write(
+                writer: writer,
+                item: item.Unknown1);
             writer.Write(item.Index);
             writer.Write(item.Unknown2);
         }
@@ -1168,7 +1179,7 @@ namespace Mutagen.Bethesda.Starfield
             item.DisplayFilter.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = frame.ReadUInt32();
+            item.Unknown1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Index");
             item.Index = frame.ReadUInt32();
@@ -1243,7 +1254,7 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public IFormLinkGetter<IFormListGetter> DisplayFilter => FormLinkBinaryTranslation.Instance.OverlayFactory<IFormListGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public UInt32 Unknown1 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public IFormLinkGetter<IStarfieldMajorRecordGetter> Unknown1 => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public UInt32 Index => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4));
         public UInt32 Unknown2 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4));
         partial void CustomFactoryEnd(
