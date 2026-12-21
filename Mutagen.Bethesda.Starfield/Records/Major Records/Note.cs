@@ -48,16 +48,19 @@ partial class NoteBinaryCreateTranslation
         switch (sub.RecordTypeInt)
         {
             case RecordTypeInts.SNAM:
+                var snamAt = ValuePositionRecorder.Here(frame);
                 switch (item.Data)
                 {
                     case NoteVoice voice:
                         voice.Scene.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
+                        ValuePositionRecorder.Value(frame, "Data.Scene", snamAt);
                         break;
                     case NoteProgram _:
                         // Discard
                         break;
                     case NoteTerminal term:
                         term.Terminal.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
+                        ValuePositionRecorder.Value(frame, "Data.Terminal", snamAt);
                         break;
                     default:
                         throw SubrecordException.Enrich(
@@ -69,7 +72,9 @@ partial class NoteBinaryCreateTranslation
                 switch (item.Data)
                 {
                     case NoteProgram prog:
+                        var pnamAt = ValuePositionRecorder.Here(frame);
                         prog.File = StringBinaryTranslation.Instance.Parse(frame, StringBinaryType.NullTerminate, parseWhole: true);
+                        ValuePositionRecorder.Value(frame, "Data.File", pnamAt);
                         break;
                     case NoteVoice _:
                     case NoteTerminal _:
