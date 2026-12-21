@@ -10787,6 +10787,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.FogVolumes.RemapLinks(mapping);
             obj.WWiseKeywordMappings.RemapLinks(mapping);
             obj.LegendaryItems.RemapLinks(mapping);
+            obj.ParticleSystemDefineCollections.RemapLinks(mapping);
             obj.SunPresets.RemapLinks(mapping);
             obj.PhotoModeFeatures.RemapLinks(mapping);
             obj.GameplayOptions.RemapLinks(mapping);
@@ -18564,6 +18565,10 @@ namespace Mutagen.Bethesda.Starfield
                 yield return item;
             }
             foreach (var item in obj.LegendaryItems.EnumerateFormLinks(iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.ParticleSystemDefineCollections.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }

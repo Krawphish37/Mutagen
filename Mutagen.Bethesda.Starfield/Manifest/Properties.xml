@@ -7267,7 +7267,7 @@
     <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="PTCL" />
   </Object>
   <Object name="ParticleSystemDefineCollection" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PSDC">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="PathingDataComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB" />
   <Object name="Patrol" objType="Subrecord" recordTypes="XPRD">
