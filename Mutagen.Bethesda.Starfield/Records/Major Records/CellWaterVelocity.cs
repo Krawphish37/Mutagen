@@ -1,5 +1,6 @@
 using System.Buffers.Binary;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
+using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
@@ -22,6 +23,46 @@ public partial class CellWaterVelocity
     /// (64 bytes, XWCN 4); that 0 takes three and 2 four is a lead (field-leads.md)
     /// </summary>
     public static int Rows(uint unknown4) => unknown4 >= 2 ? 4 : 3;
+
+    /// <summary>
+    /// The length of each entry of an XWCU, whose XWCN gave <paramref name="rows"/>. Throws, as official does for a
+    /// subrecord it can't read, on any layout no file holds: an entry cut short, bytes left over, or rows that don't
+    /// add up to XWCN.
+    /// </summary>
+    internal static List<int> EntryLengths(ReadOnlySpan<byte> content, uint rows)
+    {
+        var ret = new List<int>();
+        long seen = 0;
+        var at = 0;
+        while (at < content.Length)
+        {
+            if (content.Length - at < 3 * RowLength)
+            {
+                throw new MalformedDataException($"XWCU: {content.Length - at} bytes left at {at}, less than an entry's three rows");
+            }
+            var entryRows = Rows(BinaryPrimitives.ReadUInt32LittleEndian(content.Slice(at + Unknown4Offset)));
+            var length = entryRows * RowLength;
+            if (content.Length - at < length)
+            {
+                throw new MalformedDataException($"XWCU: an entry of {entryRows} rows at {at}, but only {content.Length - at} bytes left");
+            }
+            ret.Add(length);
+            seen += entryRows;
+            at += length;
+        }
+        if (seen != rows)
+        {
+            throw new MalformedDataException($"XWCN says {rows} rows, XWCU holds {seen}");
+        }
+        return ret;
+    }
+
+    /// <summary>The row count an XWCN holds; it is 4 bytes, else a throw</summary>
+    internal static uint RowCount(ReadOnlySpan<byte> content)
+    {
+        if (content.Length != 4) throw new MalformedDataException($"XWCN of {content.Length} bytes; it is 4");
+        return BinaryPrimitives.ReadUInt32LittleEndian(content);
+    }
 }
 
 partial class CellWaterVelocityBinaryCreateTranslation
@@ -34,22 +75,20 @@ partial class CellWaterVelocityBinaryCreateTranslation
     {
         frame = frame.SpawnAll();
         var ret = new ExtendedList<CellWaterVelocity>();
-        if (frame.TryGetSubrecordHeader(RecordTypes.XWCN, out var count))
+        if (!frame.TryGetSubrecordHeader(RecordTypes.XWCN, out var count))
         {
-            frame.Position += count.TotalLength;
+            throw new MalformedDataException("XWCU without an XWCN before it");
         }
-        if (!frame.Complete && frame.TryGetSubrecordHeader(RecordTypes.XWCU, out var entries))
+        var rows = CellWaterVelocity.RowCount(frame.GetSpan(count.TotalLength).Slice(count.HeaderLength));
+        frame.Position += count.TotalLength;
+        if (frame.Complete || !frame.TryGetSubrecordHeader(RecordTypes.XWCU, out var entries))
         {
-            frame.Position += entries.HeaderLength;
-            var end = frame.Position + entries.ContentLength;
-            const int shortest = 3 * CellWaterVelocity.RowLength;
-            while (end - frame.Position >= shortest)
-            {
-                var unknown4 = BinaryPrimitives.ReadUInt32LittleEndian(frame.GetSpan(shortest).Slice(CellWaterVelocity.Unknown4Offset));
-                var length = Math.Min(CellWaterVelocity.Rows(unknown4) * CellWaterVelocity.RowLength, checked((int)(end - frame.Position)));
-                ret.Add(CellWaterVelocity.CreateFromBinary(frame.SpawnWithLength(length)));
-            }
-            frame.Position = end;
+            throw new MalformedDataException("XWCN without an XWCU after it");
+        }
+        frame.Position += entries.HeaderLength;
+        foreach (var length in CellWaterVelocity.EntryLengths(frame.GetSpan(entries.ContentLength), rows))
+        {
+            ret.Add(CellWaterVelocity.CreateFromBinary(frame.SpawnWithLength(length)));
         }
         return ret;
     }
@@ -96,21 +135,18 @@ partial class CellWaterVelocityBinaryOverlay
     {
         var constants = package.MetaData.Constants;
         var ret = new List<ICellWaterVelocityGetter>();
-        if (stream.Remaining >= constants.SubConstants.HeaderLength)
-        {
-            var count = constants.Subrecord(stream.RemainingMemory);
-            if (count.RecordType == RecordTypes.XWCN) stream.Position += count.TotalLength;
-        }
-        if (stream.Remaining < constants.SubConstants.HeaderLength) return ret;
+        if (stream.Remaining < constants.SubConstants.HeaderLength) throw new MalformedDataException("XWCU without an XWCN before it");
+        var count = constants.Subrecord(stream.RemainingMemory);
+        if (count.RecordType != RecordTypes.XWCN) throw new MalformedDataException("XWCU without an XWCN before it");
+        var rows = CellWaterVelocity.RowCount(count.Content.Span);
+        stream.Position += count.TotalLength;
+        if (stream.Remaining < constants.SubConstants.HeaderLength) throw new MalformedDataException("XWCN without an XWCU after it");
         var entries = constants.Subrecord(stream.RemainingMemory);
-        if (entries.RecordType != RecordTypes.XWCU) return ret;
+        if (entries.RecordType != RecordTypes.XWCU) throw new MalformedDataException("XWCN without an XWCU after it");
         var mem = stream.RemainingMemory.Slice(entries.HeaderLength, entries.ContentLength);
-        const int shortest = 3 * CellWaterVelocity.RowLength;
         var at = 0;
-        while (mem.Length - at >= shortest)
+        foreach (var length in CellWaterVelocity.EntryLengths(mem.Span, rows))
         {
-            var unknown4 = BinaryPrimitives.ReadUInt32LittleEndian(mem.Span.Slice(at + CellWaterVelocity.Unknown4Offset));
-            var length = Math.Min(CellWaterVelocity.Rows(unknown4) * CellWaterVelocity.RowLength, mem.Length - at);
             ret.Add(CellWaterVelocityFactory(mem.Slice(at, length), package));
             at += length;
         }
