@@ -1454,7 +1454,7 @@
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DESC" />
     <Property name="WorkbenchKeyword" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="BNAM" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
-    <Property name="ConstructableComponents" type="ExtendedList&lt;ConstructibleObjectComponent&gt;" field="List" nullable="true" binary="Normal" subrecords="FVPA" />
+    <Property name="ConstructibleComponents" type="ExtendedList&lt;ConstructibleObjectComponent&gt;" field="List" nullable="true" binary="Normal" subrecords="FVPA" />
     <Property name="RequiredPerks" type="ExtendedList&lt;ConstructibleRequiredPerk&gt;" field="List" nullable="true" binary="Normal" subrecords="RQPK" />
     <Property name="CreatedObject" type="IFormLinkNullable&lt;IConstructibleObjectTargetGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CNAM" />
     <Property name="AmountProduced" type="UInt16" field="UInt16" nullable="false" binary="Normal" subrecords="NNAM" />
