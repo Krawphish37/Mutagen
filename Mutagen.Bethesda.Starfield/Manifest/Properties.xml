@@ -6,7 +6,7 @@
     <Property name="Target" type="String" field="String" nullable="false" binary="Normal" />
     <Property name="MaxAnimationDistance" type="Single" field="Float" nullable="false" binary="Normal" />
   </Object>
-  <Object name="AColorRecordData" objType="Subrecord" abstract="true" />
+  <Object name="AColorRecordData" objType="Subrecord" abstract="true" enteredBy="ColorRecord.Data" />
   <Object name="AComponent" objType="Subrecord" abstract="true" recordTypes="BFCB">
     <Step name="BFCBString" fills="" writtenFrom="class" subrecords="BFCB" />
   </Object>
@@ -1237,18 +1237,18 @@
     <Property name="Name" type="String" field="String" nullable="false" binary="Normal" subrecords="MNAM" />
     <Property name="CollidesWith" type="ExtendedList&lt;IFormLinkGetter&lt;ICollisionLayerGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="CNAM" />
   </Object>
-  <Object name="ColorData" baseClass="AColorRecordData" objType="Subrecord">
-    <Property name="Color" type="Color" field="Color" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="ColorData" baseClass="AColorRecordData" objType="Subrecord" enteredBy="ColorRecord.Data">
+    <Property name="Color" type="Color" field="Color" nullable="false" binary="Normal" filledBy="ColorRecord.Data" />
   </Object>
   <Object name="ColorRecord" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CLFM">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
-    <Property name="Data" type="AColorRecordData" field="Loqui" nullable="false" binary="Custom" subrecords="CNAM" reader="Data" />
-    <Property name="Flags" type="ColorRecord.Flag" field="Enum" nullable="false" binary="Custom" subrecords="FNAM" reader="Flags" />
+    <Property name="Data" type="AColorRecordData" field="Loqui" nullable="false" binary="Custom" subrecords="CNAM" reader="Data" fills="Data" />
+    <Property name="Flags" type="ColorRecord.Flag" field="Enum" nullable="false" binary="Custom" subrecords="FNAM" reader="Flags" fills="Flags" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="MajorFlags" type="ColorRecord.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
-  <Object name="ColorRemappingIndex" baseClass="AColorRecordData" objType="Subrecord">
-    <Property name="Index" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
+  <Object name="ColorRemappingIndex" baseClass="AColorRecordData" objType="Subrecord" enteredBy="ColorRecord.Data">
+    <Property name="Index" type="Single" field="Float" nullable="false" binary="Normal" filledBy="ColorRecord.Data" />
   </Object>
   <Object name="CombatStyle" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="CSTY">
     <Property name="OffensiveMult" type="Single" field="Float" nullable="false" binary="Normal" data="CSGD" offset="0" length="4" />
