@@ -8838,6 +8838,7 @@
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Filter" type="String" field="String" nullable="true" binary="Normal" subrecords="FLTR" />
     <Property name="Parts" type="ExtendedList&lt;StaticPart&gt;" field="List" nullable="false" binary="Normal" subrecords="ONAM" />
+    <Property name="MajorFlags" type="StaticCollection.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="StaticPart" objType="Subrecord" recordTypes="ONAM">
     <Property name="Static" type="IFormLink&lt;IStaticTargetGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="ONAM" offset="0" length="4" />

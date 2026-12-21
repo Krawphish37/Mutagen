@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="StaticCollection" recordType="SCOL" objType="Record" baseClass="StarfieldMajorRecord" majorFlags="true">
+  <Object name="StaticCollection" recordType="SCOL" objType="Record" baseClass="StarfieldMajorRecord" majorFlag="true">
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <RefDirect name="ObjectBounds" refName="ObjectBounds" nullable="False" />
@@ -13,6 +13,7 @@
       <RefList name="Parts" refName="StaticPart" />
     </Fields>
     <LinkInterface>IBaseObject</LinkInterface>
+    <LinkInterface>IPlaceableObject</LinkInterface>
   </Object>
   <Object name="StaticPart" objType="Subrecord">
     <Fields>

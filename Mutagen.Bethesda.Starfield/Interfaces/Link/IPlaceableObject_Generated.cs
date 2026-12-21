@@ -10,7 +10,7 @@ using Mutagen.Bethesda;
 namespace Mutagen.Bethesda.Starfield
 {
     /// <summary>
-    /// Implemented by: [Activator, Container, Furniture, MoveableStatic, PackIn, Static, TalkingActivator, TextureSet]
+    /// Implemented by: [Activator, Container, Furniture, MoveableStatic, PackIn, Static, StaticCollection, TalkingActivator, TextureSet]
     /// </summary>
     public partial interface IPlaceableObject :
         IPlaceableObjectGetter,
@@ -19,7 +19,7 @@ namespace Mutagen.Bethesda.Starfield
     }
 
     /// <summary>
-    /// Implemented by: [Activator, Container, Furniture, MoveableStatic, PackIn, Static, TalkingActivator, TextureSet]
+    /// Implemented by: [Activator, Container, Furniture, MoveableStatic, PackIn, Static, StaticCollection, TalkingActivator, TextureSet]
     /// </summary>
     public partial interface IPlaceableObjectGetter : IStarfieldMajorRecordGetter
     {
