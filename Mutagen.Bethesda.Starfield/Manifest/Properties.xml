@@ -233,8 +233,8 @@
     <Property name="Item" type="IFormLinkNullable&lt;ILeveledItemGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="INAM" />
   </Object>
   <Object name="AddedWorldspace" objType="Subrecord">
-    <Property name="Longitude" type="Double" field="Double" nullable="false" binary="Normal" offset="0" length="8" />
-    <Property name="Latitude" type="Double" field="Double" nullable="false" binary="Normal" offset="8" length="8" />
+    <Property name="Latitude" type="Double" field="Double" nullable="false" binary="Normal" offset="0" length="8" />
+    <Property name="Longitude" type="Double" field="Double" nullable="false" binary="Normal" offset="8" length="8" />
     <Property name="Worldspace" type="IFormLink&lt;IWorldspaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="16" length="4" />
     <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="20" length="1" />
   </Object>
@@ -6382,8 +6382,8 @@
     <Property name="MaterialSwap" type="IFormLinkNullable&lt;ILayeredMaterialSwapGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="MSSA" />
   </Object>
   <Object name="MasterWorldspace" objType="Subrecord">
-    <Property name="Longitude" type="Double" field="Double" nullable="false" binary="Normal" offset="0" length="8" />
-    <Property name="Latitude" type="Double" field="Double" nullable="false" binary="Normal" offset="8" length="8" />
+    <Property name="Latitude" type="Double" field="Double" nullable="false" binary="Normal" offset="0" length="8" />
+    <Property name="Longitude" type="Double" field="Double" nullable="false" binary="Normal" offset="8" length="8" />
     <Property name="Worldspace" type="IFormLink&lt;IWorldspaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="16" length="4" />
   </Object>
   <Object name="MaterialPath" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="MTPT">
@@ -7739,17 +7739,15 @@
     <Property name="Biome" type="IFormLink&lt;IBiomeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Chance" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Unknown2" type="Int32" field="Int32" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="ResourceGeneration" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="ResourceGeneration" type="IFormLink&lt;IResourceGenerationDataGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="12" length="4" />
     <Property name="Fauna" type="ExtendedList&lt;IFormLinkGetter&lt;INpcGetter&gt;&gt;" field="List" nullable="false" binary="Normal" offset="16" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="Flora" type="ExtendedList&lt;PlanetFlora&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="UnknownItems" type="ExtendedList&lt;PlanetBiomeUnknownItem&gt;" field="List" nullable="false" binary="Normal" />
   </Object>
   <Object name="PlanetBiomeUnknownItem" objType="Subrecord">
-    <Property name="Unknown1" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown2" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Unknown3" type="Int32" field="Int32" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="Unknown4" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Unknown1" type="Double" field="Double" nullable="false" binary="Normal" offset="0" length="8" />
+    <Property name="Unknown2" type="Double" field="Double" nullable="false" binary="Normal" offset="8" length="8" />
   </Object>
   <Object name="PlanetContentManagerBranchNode" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PCBN">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
