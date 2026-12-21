@@ -3,7 +3,7 @@
 <Manifest protocol="Bethesda" namespace="Mutagen.Bethesda.Plugins.Records">
   <Object name="MajorRecord" objType="Record" abstract="true">
     <Property name="MajorRecordFlagsRaw" type="Int32" field="Int32" nullable="false" binary="Normal" />
-    <Property name="FormKey" type="FormKey" field="FormKey" nullable="false" binary="Normal" />
+    <Property name="FormKey" type="FormKey" field="FormKey" nullable="false" binary="Normal" classMember="handWritten" />
     <Property name="VersionControl" type="UInt32" field="UInt32" nullable="false" binary="Normal" />
     <Property name="EditorID" type="String" field="String" nullable="true" binary="Normal" subrecords="EDID" classMember="handWritten" />
     <Property name="UnknownSubrecords" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="NoGeneration" />

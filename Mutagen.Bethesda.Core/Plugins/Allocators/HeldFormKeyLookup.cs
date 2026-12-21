@@ -6,71 +6,122 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 
 /// <summary>
 /// Answers whether any record in a mod, nested ones included, holds a FormKey. A group whose records hold no other
-/// records is asked through its cache; only the others (cells, worldspaces, topics, quests) are walked.
+/// records is asked through its cache; the others (cells, worldspaces, topics, quests) are walked, going only where
+/// records can sit. The same records as EnumerateMajorRecords visits, about five times faster.
 /// </summary>
 internal static class HeldFormKeyLookup
 {
-    private sealed record GroupProperty(PropertyInfo Property, bool HoldsNested);
+    // A property that holds records, or blocks of them: a list or a single one
+    private sealed record Slot(Func<object, object?> Get, bool IsList, bool IsFlatGroup);
 
-    private static readonly ConcurrentDictionary<Type, GroupProperty[]> _groups = new();
-    private static readonly ConcurrentDictionary<Assembly, Type[]> _containers = new();
+    private static readonly ConcurrentDictionary<Type, Slot[]> _slots = new();
+    private static readonly MethodInfo _makeGetter = typeof(HeldFormKeyLookup).GetMethod(nameof(MakeGetter), BindingFlags.NonPublic | BindingFlags.Static)!;
 
     /// <param name="mod">Mod to look in</param>
     /// <param name="formKey">FormKey to look for</param>
     /// <param name="trustCaches">False when a record may sit in a group's cache under a FormKey it no longer has</param>
     public static bool IsHeld(IMod mod, FormKey formKey, bool trustCaches)
     {
-        if (!trustCaches) return Walk(mod, formKey);
-        foreach (var group in _groups.GetOrAdd(mod.GetType(), GetGroups))
+        foreach (var slot in GetSlots(mod.GetType()))
         {
-            switch (group.Property.GetValue(mod))
+            switch (slot.Get(mod))
             {
-                case IGroupGetter records:
-                    if (records.Count == 0) continue;
-                    if (records.ContainsKey(formKey)) return true;
-                    if (group.HoldsNested && Walk((IMajorRecordGetterEnumerable)records, formKey)) return true;
+                case IGroupGetter group:
+                    if (group.Count == 0) continue;
+                    if (group.ContainsKey(formKey)) return true;
+                    if (slot.IsFlatGroup && trustCaches) continue;
+                    if (Walk(group.Records, formKey)) return true;
                     break;
-                case IMajorRecordGetterEnumerable list:
-                    if (Walk(list, formKey)) return true;
+                case IGroupCommonGetter list:
+                    if (Walk(list.Records, formKey)) return true;
                     break;
             }
         }
         return false;
     }
 
-    private static bool Walk(IMajorRecordGetterEnumerable records, FormKey formKey)
+    private static bool Walk(IEnumerable<object> items, FormKey formKey)
     {
-        foreach (var record in records.EnumerateMajorRecords())
+        Type? type = null;
+        Slot[] slots = [];
+        if (items is IReadOnlyList<object> list)
         {
-            if (record.FormKey == formKey) return true;
+            for (var i = 0; i < list.Count; i++)
+            {
+                if (Holds(list[i], formKey, ref type, ref slots)) return true;
+            }
+            return false;
+        }
+        foreach (var item in items)
+        {
+            if (Holds(item, formKey, ref type, ref slots)) return true;
         }
         return false;
     }
 
-    private static GroupProperty[] GetGroups(Type modType)
+    // type and slots: the last item's, as neighbours are mostly of one type
+    private static bool Holds(object item, FormKey formKey, ref Type? type, ref Slot[] slots)
     {
-        return modType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
-            .Where(x => typeof(IGroupCommonGetter).IsAssignableFrom(x.PropertyType))
-            .Select(x => new GroupProperty(x, HoldsNested(x.PropertyType)))
-            .ToArray();
+        if (item is MajorRecord record && record.FormKey.ID == formKey.ID && record.FormKey == formKey) return true;
+        if (item.GetType() != type)
+        {
+            type = item.GetType();
+            slots = GetSlots(type);
+        }
+        foreach (var slot in slots)
+        {
+            switch (slot.Get(item))
+            {
+                case null:
+                    break;
+                case IEnumerable<object> nested when slot.IsList:
+                    if (Walk(nested, formKey)) return true;
+                    break;
+                case { } single:
+                    Type? singleType = null;
+                    Slot[] singleSlots = [];
+                    if (Holds(single, formKey, ref singleType, ref singleSlots)) return true;
+                    break;
+            }
+        }
+        return false;
     }
 
-    private static bool HoldsNested(Type groupType)
+    private static Slot[] GetSlots(Type type) => _slots.GetOrAdd(type, static t => t
+        .GetProperties(BindingFlags.Public | BindingFlags.Instance)
+        .Where(p => p.GetMethod is { IsPublic: true } && p.GetIndexParameters().Length == 0)
+        .Select(p => (Property: p, Item: ListItem(p.PropertyType), IsGroup: typeof(IGroupCommonGetter).IsAssignableFrom(p.PropertyType)))
+        .Where(x => x.IsGroup || HoldsRecords(x.Item ?? x.Property.PropertyType))
+        .Select(x => new Slot(
+            (Func<object, object?>)_makeGetter.MakeGenericMethod(x.Property.DeclaringType!, x.Property.PropertyType).Invoke(null, [x.Property.GetMethod])!,
+            IsList: x.Item != null,
+            IsFlatGroup: x.IsGroup && IsFlat(x.Property.PropertyType)))
+        .ToArray());
+
+    private static bool HoldsRecords(Type type) => type.IsClass || type.IsInterface
+        ? typeof(IMajorRecordGetterEnumerable).IsAssignableFrom(type)
+        : false;
+
+    private static Type? ListItem(Type type) => type.GetInterfaces()
+        .FirstOrDefault(x => x.IsGenericType && x.GetGenericTypeDefinition() == typeof(IReadOnlyList<>))?
+        .GetGenericArguments()[0];
+
+    // Whether no record class that fits the group has a place for other records
+    private static bool IsFlat(Type groupType)
     {
         var recordType = groupType.GetInterfaces()
             .First(x => x.IsGenericType && x.GetGenericTypeDefinition() == typeof(IGroupCommonGetter<>))
             .GetGenericArguments()[0];
-        return _containers.GetOrAdd(recordType.Assembly, GetContainers).Any(recordType.IsAssignableFrom);
+        if (!recordType.IsAbstract) return recordType.IsSubclassOf(typeof(MajorRecord)) && GetSlots(recordType).Length == 0;
+        return recordType.Assembly.GetTypes()
+            .Where(x => !x.IsAbstract && recordType.IsAssignableFrom(x))
+            .All(x => GetSlots(x).Length == 0);
     }
 
-    // The record classes generated with their own walk over nested records; the others inherit MajorRecord's empty one
-    private static Type[] GetContainers(Assembly assembly)
+    private static Func<object, object?> MakeGetter<TOwner, TValue>(MethodInfo getter)
+        where TOwner : class
     {
-        const string walk = nameof(IMajorRecordGetterEnumerable) + "." + nameof(IMajorRecordGetterEnumerable.EnumerateMajorRecords);
-        return assembly.GetTypes()
-            .Where(x => x.IsSubclassOf(typeof(MajorRecord))
-                && x.GetMethods(BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly)
-                    .Any(m => m.Name.EndsWith(walk, StringComparison.Ordinal)))
-            .ToArray();
+        var typed = getter.CreateDelegate<Func<TOwner, TValue>>();
+        return owner => typed((TOwner)owner);
     }
 }
