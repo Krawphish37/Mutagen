@@ -636,7 +636,7 @@
   <Object name="QualityUpgradeComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSQualityUpgrade_Component">
     <Fields>
       <List name="QualityMods" recordType="QUPA">
-        <FormLink refName="ObjectModification" />
+        <FormLink refName="AObjectModification" />
       </List>
     </Fields>
   </Object>

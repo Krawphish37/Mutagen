@@ -8056,7 +8056,7 @@
     <Property name="Properties" type="ExtendedList&lt;ObjectProperty&gt;" field="List" nullable="true" binary="Normal" subrecords="PRPS" />
   </Object>
   <Object name="QualityUpgradeComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="QualityMods" type="ExtendedList&lt;IFormLinkGetter&lt;IObjectModificationGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="QUPA" />
+    <Property name="QualityMods" type="ExtendedList&lt;IFormLinkGetter&lt;IAObjectModificationGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="QUPA" />
   </Object>
   <Object name="Quest" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="QUST">
     <Property name="VirtualMachineAdapter" type="QuestAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
