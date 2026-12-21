@@ -95,6 +95,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Region
 ### IExplodeSpawn
 - Activator
+- MoveableStatic
 - TextureSet
 ### IExternalBaseTemplate
 - GenericBaseForm
@@ -156,6 +157,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### IPlaceableObject
 - Activator
 - Container
+- MoveableStatic
 - TalkingActivator
 - TextureSet
 ### IPlaced
@@ -375,7 +377,9 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### MoveableStatic
 - IBaseObject
 - IConstructibleObjectTarget
+- IExplodeSpawn
 - IItem
+- IPlaceableObject
 - IStaticTarget
 ### Npc
 - IBaseObject
