@@ -10778,6 +10778,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.AimOpticalSightMarkers.RemapLinks(mapping);
             obj.AmbienceSets.RemapLinks(mapping);
             obj.LayeredMaterialSwaps.RemapLinks(mapping);
+            obj.ForceDatas.RemapLinks(mapping);
             obj.TerminalMenus.RemapLinks(mapping);
             obj.EffectSequences.RemapLinks(mapping);
             obj.SecondaryDamageLists.RemapLinks(mapping);
@@ -18487,6 +18488,10 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     yield return item;
                 }
+            }
+            foreach (var item in obj.ForceDatas.EnumerateFormLinks(iterateNestedRecords))
+            {
+                yield return item;
             }
             if (obj.TerminalMenus is IFormLinkContainerGetter TerminalMenuslinkCont)
             {

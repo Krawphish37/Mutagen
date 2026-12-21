@@ -2138,7 +2138,7 @@
     <Property name="SwimFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="ForceData" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="FORC">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="ForcedLocRefTypeComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="ForcedLocations" type="ExtendedList&lt;IFormLinkGetter&lt;ILocationReferenceTypeGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="FTYP" />
