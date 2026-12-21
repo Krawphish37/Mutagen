@@ -58,6 +58,7 @@ internal sealed class GroupRecordCache<T> : Cache<T, FormKey>, ICache<T, FormKey
     private void Note(T item)
     {
         if (item is not MajorRecord record) return;
+        if (record.FormKey.ModKey.Name.Length == 0) AssignedFormKeys.NoteListedAsNull();
         if (!record.HasAllocatedId)
         {
             if (_mod == null || !_mod.WasAllocated(record.FormKey)) return;

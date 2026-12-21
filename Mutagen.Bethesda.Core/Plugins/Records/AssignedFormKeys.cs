@@ -45,18 +45,30 @@ internal static class AssignedFormKeys
     [ThreadStatic] private static ModType _lastType;
     [ThreadStatic] private static IdSet? _lastSet;
 
-    private static volatile bool _anyChanged;
+    // The FormKeys records were given in place of another one: a group's cache may list such a record under its old one
+    private static readonly ConcurrentDictionary<ModKey, IdSet> _changed = new();
+    private static volatile bool _anyListedAsNull;
 
     /// <summary>
-    /// True once any record was given a second, different FormKey: a group's cache may then list one under its old FormKey
+    /// Whether every record with this FormKey is listed under it in the cache of the group it is in
     /// </summary>
-    public static bool AnyChanged => _anyChanged;
+    public static bool AreCachesRight(FormKey formKey) => !_anyListedAsNull && !Has(_changed, formKey);
+
+    /// <summary>
+    /// A record was put in a group without a FormKey, or its FormKey was taken away. The next one it gets looks like its
+    /// first, so no group's cache is relied on from here on
+    /// </summary>
+    public static void NoteListedAsNull() => _anyListedAsNull = true;
 
     public static void Note(FormKey old, FormKey assigned)
     {
         var name = assigned.ModKey.Name;
+        if (old.ModKey.Name.Length != 0 && old != assigned)
+        {
+            if (name.Length == 0) NoteListedAsNull();
+            else _changed.GetOrAdd(assigned.ModKey, static _ => new IdSet()).Add(assigned.ID);
+        }
         if (name.Length == 0) return;
-        if (old.ModKey.Name.Length != 0 && !_anyChanged && old != assigned) _anyChanged = true;
         if (!ReferenceEquals(name, _lastName) || assigned.ModKey.Type != _lastType || _lastSet is not { } set)
         {
             set = _sets.GetOrAdd(assigned.ModKey, static _ => new IdSet());
@@ -70,5 +82,10 @@ internal static class AssignedFormKeys
     /// <summary>
     /// Whether some record was given this FormKey, in any mod object or in none
     /// </summary>
-    public static bool Contains(FormKey formKey) => _sets.TryGetValue(formKey.ModKey, out var set) && set.Contains(formKey.ID);
+    public static bool Contains(FormKey formKey) => Has(_sets, formKey);
+
+    private static bool Has(ConcurrentDictionary<ModKey, IdSet> sets, FormKey formKey)
+    {
+        return sets.TryGetValue(formKey.ModKey, out var set) && set.Contains(formKey.ID);
+    }
 }

@@ -1,3 +1,5 @@
+using System.Buffers;
+using System.Collections;
 using System.Collections.Concurrent;
 using System.Reflection;
 using Mutagen.Bethesda.Plugins.Records;
@@ -8,6 +10,7 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// Answers whether any record in a mod, nested ones included, holds a FormKey. A group whose records hold no other
 /// records is asked through its cache; the others (cells, worldspaces, topics, quests) are walked, going only where
 /// records can sit. The same records as EnumerateMajorRecords visits, about five times faster.
+/// Other threads may add records meanwhile: those are seen or not, as when they come a moment later.
 /// </summary>
 internal static class HeldFormKeyLookup
 {
@@ -17,17 +20,60 @@ internal static class HeldFormKeyLookup
     private static readonly ConcurrentDictionary<Type, Slot[]> _slots = new();
     private static readonly MethodInfo _makeGetter = typeof(HeldFormKeyLookup).GetMethod(nameof(MakeGetter), BindingFlags.NonPublic | BindingFlags.Static)!;
 
-    /// <param name="mod">Mod to look in</param>
-    /// <param name="formKey">FormKey to look for</param>
-    /// <param name="trustCaches">False when a record may sit in a group's cache under a FormKey it no longer has</param>
-    public static bool IsHeld(IMod mod, FormKey formKey, bool trustCaches) => Find(mod, formKey, trustCaches) != null;
+    // How often a lookup is tried that another thread's change to the mod broke off
+    private const int Tries = 10;
 
     /// <summary>
-    /// The record in the mod that holds a FormKey, or null. The mod is only asked when some record was ever given it
+    /// Looks for the record in the mod that holds a FormKey. The mod is only asked when some record was ever given it
     /// </summary>
-    public static IMajorRecordGetter? Holder(IMod mod, FormKey formKey) => AssignedFormKeys.Contains(formKey)
-        ? Find(mod, formKey, trustCaches: !AssignedFormKeys.AnyChanged)
-        : null;
+    /// <param name="mod">Mod to look in</param>
+    /// <param name="formKey">FormKey to look for</param>
+    /// <param name="holder">The record, or null when none holds it</param>
+    /// <returns>False if it can't be told, as other threads kept changing the mod</returns>
+    public static bool TryFind(IMod mod, FormKey formKey, out IMajorRecordGetter? holder)
+    {
+        holder = null;
+        if (!AssignedFormKeys.Contains(formKey)) return true;
+        return Try(() => Find(mod, formKey, trustCaches: AssignedFormKeys.AreCachesRight(formKey)), out holder);
+    }
+
+    /// <summary>
+    /// The object IDs of all the mod's own records, nested ones included. Null if it can't be told, as other threads kept
+    /// changing the mod
+    /// </summary>
+    public static HashSet<uint>? OwnIds(IMod mod)
+    {
+        Try(() =>
+        {
+            var ids = new HashSet<uint>();
+            foreach (var slot in GetSlots(mod.GetType()))
+            {
+                if (slot.Get(mod) is IGroupCommonGetter group) Walk(group.Records, new FormKey(mod.ModKey, 0), ids);
+            }
+            return ids;
+        }, out var ret);
+        return ret;
+    }
+
+    // A walk only reads properties and lists: it fails when another thread changes one of them meanwhile
+    private static bool Try<T>(Func<T> walk, out T? result)
+    {
+        var wait = new SpinWait();
+        for (var i = 0; i < Tries; i++)
+        {
+            try
+            {
+                result = walk();
+                return true;
+            }
+            catch (Exception)
+            {
+                wait.SpinOnce();
+            }
+        }
+        result = default;
+        return false;
+    }
 
     private static IMajorRecordGetter? Find(IMod mod, FormKey formKey, bool trustCaches)
     {
@@ -49,29 +95,63 @@ internal static class HeldFormKeyLookup
         return null;
     }
 
-    private static IMajorRecordGetter? Walk(IEnumerable<object> items, FormKey formKey)
+    // The record with the FormKey; or null, with the IDs of all records of its ModKey put into ownIds when that is given
+    private static IMajorRecordGetter? Walk(IEnumerable<object> items, FormKey formKey, HashSet<uint>? ownIds = null)
     {
         Type? type = null;
         Slot[] slots = [];
-        if (items is IReadOnlyList<object> list)
+        switch (items)
         {
-            for (var i = 0; i < list.Count; i++)
-            {
-                if (Look(list[i], formKey, ref type, ref slots) is { } found) return found;
-            }
-            return null;
+            case IReadOnlyList<object> list:
+                var count = list.Count;
+                for (var i = 0; i < list.Count; i++)
+                {
+                    if (Look(list[i], formKey, ownIds, ref type, ref slots) is { } found) return found;
+                }
+                // With one taken out, another may have moved past the loop
+                if (list.Count < count) throw new InvalidOperationException("The list was changed during the lookup");
+                return null;
+            case ICollection collection:
+                // A group's records: going through them directly would throw as soon as another thread adds one
+                var copy = ArrayPool<object?>.Shared.Rent(collection.Count + 256);
+                try
+                {
+                    Array.Clear(copy);
+                    collection.CopyTo(copy, 0);
+                    foreach (var item in copy)
+                    {
+                        if (Look(item, formKey, ownIds, ref type, ref slots) is { } found) return found;
+                    }
+                    return null;
+                }
+                finally
+                {
+                    ArrayPool<object?>.Shared.Return(copy, clearArray: true);
+                }
+            default:
+                foreach (var item in items)
+                {
+                    if (Look(item, formKey, ownIds, ref type, ref slots) is { } found) return found;
+                }
+                return null;
         }
-        foreach (var item in items)
-        {
-            if (Look(item, formKey, ref type, ref slots) is { } found) return found;
-        }
-        return null;
     }
 
     // type and slots: the last item's, as neighbours are mostly of one type
-    private static IMajorRecordGetter? Look(object item, FormKey formKey, ref Type? type, ref Slot[] slots)
+    private static IMajorRecordGetter? Look(object? item, FormKey formKey, HashSet<uint>? ownIds, ref Type? type, ref Slot[] slots)
     {
-        if (item is MajorRecord record && record.FormKey.ID == formKey.ID && record.FormKey == formKey) return record;
+        if (item == null) return null;
+        if (item is MajorRecord record)
+        {
+            if (ownIds == null)
+            {
+                if (record.FormKey.ID == formKey.ID && record.FormKey == formKey) return record;
+            }
+            else if (record.FormKey.ModKey == formKey.ModKey)
+            {
+                ownIds.Add(record.FormKey.ID);
+            }
+        }
         if (item.GetType() != type)
         {
             type = item.GetType();
@@ -84,12 +164,12 @@ internal static class HeldFormKeyLookup
                 case null:
                     break;
                 case IEnumerable<object> nested when slot.IsList:
-                    if (Walk(nested, formKey) is { } inNested) return inNested;
+                    if (Walk(nested, formKey, ownIds) is { } inNested) return inNested;
                     break;
                 case { } single:
                     Type? singleType = null;
                     Slot[] singleSlots = [];
-                    if (Look(single, formKey, ref singleType, ref singleSlots) is { } inSingle) return inSingle;
+                    if (Look(single, formKey, ownIds, ref singleType, ref singleSlots) is { } inSingle) return inSingle;
                     break;
             }
         }

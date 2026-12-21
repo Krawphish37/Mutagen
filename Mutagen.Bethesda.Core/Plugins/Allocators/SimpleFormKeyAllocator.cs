@@ -12,6 +12,9 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// It never hands out an object ID that a record in the mod holds, nested ones included, whatever way the record came in.
 /// The first allocation walks the mod and starts above its highest own ID. After that an ID is handed out at once when no
 /// record in this process was ever given it (AssignedFormKeys); if one was, the mod is asked first (HeldFormKeyLookup).
+/// When the end of the mod's size is reached, the free IDs below are used (FreeIdSearch), a removed record's among them.
+/// Other threads may add records to the mod meanwhile. An ID that can't be told free because they keep changing the mod is
+/// left out.
 /// A record that isn't in the mod yet when its ID is handed out, and goes in later:
 /// In a top-level group, Add, Set, RecordCache.Set and AddRecords refuse it, and the record that got the ID stays
 /// (GroupRecordCache says what Set still replaces). GetOrAddAsOverride returns the record that got the ID.
@@ -34,12 +37,15 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
     public SimpleFormKeyAllocator(IMod mod)
     {
         Mod = mod;
+        _freeIds = new FreeIdSearch(mod);
     }
+
+    private readonly FreeIdSearch _freeIds;
 
     // The highest object ID among the mod's own records: walked once at the first allocation (every record, nested ones
     // included), then raised by each allocation and by own records added to a top-level group (AGroup tells the mod).
     // Null until the first allocation (and again after compaction renumbers the records); -1 when the mod has no own
-    // records. The limit this leaves is stated on the class.
+    // records.
     private long? _maxOwn;
 
     /// <summary>
@@ -62,6 +68,7 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
         lock (Mod)
         {
             _maxOwn = null;
+            _freeIds.Reset();
         }
     }
 
@@ -75,33 +82,10 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
         return max;
     }
 
-    // The ID after the highest one the mod's own records hold, so a run of taken IDs costs one walk; the first free one
-    // from here on when the size's range ends before that
-    private uint NextFree(long taken, uint limit)
-    {
-        var held = Mod.EnumerateMajorRecords()
-            .Where(x => x.FormKey.ModKey == Mod.ModKey)
-            .Select(x => x.FormKey.ID)
-            .ToHashSet();
-        long id = held.Max() + 1L;
-        if (id > limit)
-        {
-            id = taken + 1;
-            while (id <= limit && held.Contains((uint)id)) id++;
-        }
-        if (id > limit)
-        {
-            throw new InvalidOperationException(
-                $"{Mod.ModKey} is a {Mod.GetMasterStyle()} master and its object IDs are used up to 0x{limit:X}: " +
-                $"no new FormKey fits its range. Write it as a larger master to add more records.");
-        }
-        return (uint)id;
-    }
-
     /// <summary> 
     /// Returns a FormKey with the next listed ID in the Mod's header, moved up past any object ID the mod's own records
     /// already use, and kept within the mod's size (a Small master's object IDs end at 0xFFF, a Medium master's at
-    /// 0xFFFF).
+    /// 0xFFFF). Once that end is reached, the IDs below that no record holds and that weren't given out are used.
     /// 
     /// The Mod's header will be incremented to mark the allocated key as "used". 
     /// </summary> 
@@ -118,37 +102,33 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
             // FormKey replaces it. The stored high byte is kept; a mod with nothing added is written back as read.
             _maxOwn ??= WalkMaxOwn();
             var next = Mod.NextFormID;
-            long id = next & FormID.FullIdMask;
-            if (id <= _maxOwn.Value) id = _maxOwn.Value + 1;
+            var stored = next & FormID.FullIdMask;
             var limit = Mod.GetMasterStyle() switch
             {
                 MasterStyle.Small => FormID.SmallIdMask,
                 MasterStyle.Medium => FormID.MediumIdMask,
                 _ => FormID.FullIdMask,
             };
-            if (id > limit)
+            long id = stored;
+            if (!_freeIds.StartedOver(limit))
             {
+                if (id <= _maxOwn.Value) id = _maxOwn.Value + 1;
                 // A stored value past the size's range (a Small plugin storing the CK's FF001000): start after the
                 // highest own ID, or at 0x800 when there is none
-                id = _maxOwn.Value >= 0 ? _maxOwn.Value + 1 : 0x800;
-                if (id > limit)
-                {
-                    throw new InvalidOperationException(
-                        $"{Mod.ModKey} is a {Mod.GetMasterStyle()} master and its object IDs are used up to 0x{_maxOwn.Value:X}: " +
-                        $"no new FormKey fits its range (up to 0x{limit:X}). Write it as a larger master to add more records.");
-                }
+                if (id > limit) id = _maxOwn.Value >= 0 ? _maxOwn.Value + 1 : 0x800;
             }
             // A record nested in another one can have been given this ID after the walk; nothing tells the mod about it. An
             // ID no record was ever given is free; otherwise the mod is asked
-            var candidate = new FormKey(Mod.ModKey, (uint)id);
-            if (AssignedFormKeys.Contains(candidate)
-                && HeldFormKeyLookup.IsHeld(Mod, candidate, trustCaches: !AssignedFormKeys.AnyChanged))
+            id = _freeIds.Next(id, limit, stored);
+            if (id > limit)
             {
-                id = NextFree(id, limit);
+                throw new InvalidOperationException(
+                    $"{Mod.ModKey} is a {Mod.GetMasterStyle()} master and its object IDs are used up to 0x{limit:X}: " +
+                    $"no new FormKey fits its range. Write it as a larger master to add more records.");
             }
             var formId = (next & ~FormID.FullIdMask) | (uint)id;
             Mod.NextFormID = checked(formId + 1);
-            _maxOwn = id;
+            _maxOwn = Math.Max(_maxOwn.Value, id);
             var given = new FormKey(Mod.ModKey, formId);
             (Mod as AMod)?.NoteAllocated(given);
             return given;

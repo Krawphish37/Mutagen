@@ -14,33 +14,20 @@ public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPe
     protected BasePersistentFormKeyAllocator(IMod mod, string saveLocation) : base(mod)
     {
         _saveLocation = Path.GetFullPath(saveLocation);
+        _freeIds = new FreeIdSearch(mod);
     }
 
-    // The IDs the mod's own records held when one was last found in the way, so a run of them costs one walk
-    private HashSet<uint>? _heldIds;
-
-    /// <summary>
-    /// Whether a record in the mod, nested ones included, holds this ID. The saved list knows only IDs given for an
-    /// EditorID, not those of records the mod was read with or that were given an ID of their own.
-    /// Called with the mod locked.
-    /// </summary>
-    private protected bool IsHeld(uint id)
-    {
-        if (_heldIds != null && _heldIds.Contains(id)) return true;
-        if (HeldFormKeyLookup.Holder(Mod, new FormKey(Mod.ModKey, id)) == null) return false;
-        _heldIds = Mod.EnumerateMajorRecords()
-            .Where(x => x.FormKey.ModKey == Mod.ModKey)
-            .Select(x => x.FormKey.ID)
-            .ToHashSet();
-        return true;
-    }
+    // The saved list knows only IDs given for an EditorID, not those of records the mod was read with or that were given
+    // an ID of their own
+    private readonly FreeIdSearch _freeIds;
 
     // The highest object ID given without a restart from the save; -1 before the first
     private long _highestGiven = -1;
 
     /// <summary>
     /// The next FormKey from the mod's header on that is neither saved nor held by a record in the mod, within the mod's
-    /// size (a Small master's object IDs end at 0xFFF, a Medium master's at 0xFFFF). The header is moved past it.
+    /// size (a Small master's object IDs end at 0xFFF, a Medium master's at 0xFFFF). The header is moved past it. Once that
+    /// end is reached, the IDs below that are free and weren't given out are used.
     /// The Creation Kit stores the next ID with the load-order byte (03000800): the byte is kept in the header and left
     /// out of the ID, as SimpleFormKeyAllocator does.
     /// Called with the mod locked.
@@ -50,7 +37,8 @@ public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPe
     private protected FormKey NextFormKey(Func<uint, bool> isSaved)
     {
         var next = Mod.NextFormID;
-        long id = next & FormID.FullIdMask;
+        var stored = next & FormID.FullIdMask;
+        long id = stored;
         var limit = Mod.GetMasterStyle() switch
         {
             MasterStyle.Small => FormID.SmallIdMask,
@@ -70,7 +58,7 @@ public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPe
             }
             id = highest >= 0 ? highest + 1 : 0x800;
         }
-        while (id <= limit && (IsHeld((uint)id) || isSaved((uint)id))) id++;
+        id = _freeIds.Next(id, limit, stored, isSaved);
         if (id > limit)
         {
             var message = $"{Mod.ModKey} is a {Mod.GetMasterStyle()} master and its object IDs are used up to 0x{limit:X}: " +
@@ -89,7 +77,11 @@ public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPe
     /// <summary>
     /// The last committed state is back: IDs given since then may be given again
     /// </summary>
-    private protected void ForgetGiven() => _highestGiven = -1;
+    private protected void ForgetGiven()
+    {
+        _highestGiven = -1;
+        _freeIds.Reset();
+    }
 
     /// <summary>
     /// Returns the FormKey saved for an EditorID, unless another record in the mod already holds it: two records would
@@ -101,7 +93,8 @@ public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPe
     {
         lock (Mod)
         {
-            if (HeldFormKeyLookup.Holder(Mod, saved) is { } holder
+            if (HeldFormKeyLookup.TryFind(Mod, saved, out var holder)
+                && holder != null
                 && !string.Equals(holder.EditorID, editorID, StringComparison.OrdinalIgnoreCase))
             {
                 throw new ConstraintException(

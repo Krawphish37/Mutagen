@@ -48,7 +48,7 @@ Persistent allocators (`TextFileFormKeyAllocator`, `TextFileSharedFormKeyAllocat
 3. If in use, increments and checks again until finding an unused FormID
 4. Returns the unused FormID
 
-The ID stays within the mod's size: up to `0xFFF` for a Small master and `0xFFFF` for a Medium one. When the range is used up, the allocator throws. A load-order byte in the stored `NextFormID`, as the Creation Kit writes it (`03000800`), is kept there and left out of the count.
+The ID stays within the mod's size: up to `0xFFF` for a Small master and `0xFFFF` for a Medium one. When the end is reached, the free IDs below it are used, and only when there are none left the allocator throws. A load-order byte in the stored `NextFormID`, as the Creation Kit writes it (`03000800`), is kept there and left out of the count.
 
 This means blind allocations will automatically skip over any FormIDs that were previously assigned to EditorID-based records. There is no risk of a blind allocation "stealing" a FormKey that the allocator had reserved for a specific EditorID.
 
