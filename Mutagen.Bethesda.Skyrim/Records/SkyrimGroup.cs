@@ -16,6 +16,7 @@ public partial class SkyrimGroup<T> : AGroup<T>
 
     public SkyrimGroup(IMod mod) : base(mod)
     {
+        _RecordCache = new GroupRecordCache<T>(mod);
     }
 
     protected override ICache<T, FormKey> ProtectedCache => this.RecordCache;

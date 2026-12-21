@@ -8,6 +8,8 @@ using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Masters;
+using ErrorMaskBuilder = Loqui.Internal.ErrorMaskBuilder;
+using TranslationCrystal = Loqui.Internal.TranslationCrystal;
 
 namespace Mutagen.Bethesda.Plugins.Records;
 
@@ -91,6 +93,52 @@ public partial class MajorRecord : IFormLinkContainer
     }
     #endregion
 
+    #region Origin
+    // Which record this is, whatever is changed in it later: a copy under the same FormKey has the same number. 0 until
+    // it is copied or its ID turns out to be an allocator's. The lowest bit says the ID came from an allocator
+    private long _origin;
+
+    private static long _lastBlock;
+    [ThreadStatic] private static long _nextOrigin;
+
+    private long EnsureOrigin()
+    {
+        var origin = Volatile.Read(ref _origin);
+        if (origin != 0) return origin;
+        // Each thread takes 4,096 numbers at a time, so copying on many threads doesn't wait
+        if ((_nextOrigin & 0xFFF) == 0) _nextOrigin = Interlocked.Increment(ref _lastBlock) << 12;
+        origin = ++_nextOrigin << 1;
+        if ((_nextOrigin & 0xFFF) == 0xFFF) _nextOrigin = 0;
+        var there = Interlocked.CompareExchange(ref _origin, origin, 0);
+        return there == 0 ? origin : there;
+    }
+
+    /// <summary>
+    /// Whether an allocator gave this record its object ID (known once it is in a top-level group)
+    /// </summary>
+    internal bool HasAllocatedId => (_origin & 1) != 0;
+
+    internal void MarkAllocatedId()
+    {
+        EnsureOrigin();
+        Interlocked.Or(ref _origin, 1);
+    }
+
+    /// <summary>
+    /// Whether both are the same record: one a copy of the other, or both of a third
+    /// </summary>
+    internal bool IsCopyOf(MajorRecord other) => _origin >> 1 != 0 && _origin >> 1 == other._origin >> 1;
+
+    /// <summary>
+    /// This record was made a copy of another one. Under another FormKey it is a record of its own
+    /// </summary>
+    internal void NoteCopiedFrom(MajorRecord source)
+    {
+        if (ReferenceEquals(this, source) || _formKey != source._formKey) return;
+        _origin = source.EnsureOrigin() | (_origin & 1);
+    }
+    #endregion
+
     /// <summary>
     /// A convenience property to print "EditorID - FormKey"
     /// </summary>
@@ -147,6 +195,20 @@ public partial class MajorRecord : IFormLinkContainer
 
     Type ILinkIdentifier.Type => LinkType;
     protected abstract Type LinkType { get; }
+}
+
+internal partial class MajorRecordSetterTranslationCommon
+{
+    partial void DeepCopyInCustom(
+        IMajorRecord item,
+        IMajorRecordGetter rhs,
+        ErrorMaskBuilder? errorMask,
+        TranslationCrystal? copyMask,
+        bool deepCopy)
+    {
+        // Every copy of a record comes through here: DeepCopy, Duplicate, GetOrAddAsOverride, DeepCopyIn
+        if (item is MajorRecord copy && rhs is MajorRecord source) copy.NoteCopiedFrom(source);
+    }
 }
 
 public static class IMajorRecordGetterExt

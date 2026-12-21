@@ -104,7 +104,30 @@ public abstract class AMod : IMod
     /// <inheritdoc />
     public FormKey GetNextFormKey()
     {
-        return _allocator.GetNextFormKey();
+        var formKey = _allocator.GetNextFormKey();
+        NoteAllocated(formKey);
+        return formKey;
+    }
+
+    // The object IDs an allocator gave out for this mod: a group won't let another record replace one that has such an ID
+    private AssignedFormKeys.IdSet? _allocated;
+
+    /// <summary>
+    /// An allocator gave this FormKey out. Mutagen's own allocators say so themselves, for when they are asked directly
+    /// </summary>
+    internal void NoteAllocated(FormKey formKey)
+    {
+        if (formKey.ModKey != _modKey) return;
+        var allocated = _allocated ?? Interlocked.CompareExchange(ref _allocated, new AssignedFormKeys.IdSet(), null) ?? _allocated;
+        allocated!.Add(formKey.ID);
+    }
+
+    /// <summary>
+    /// Whether an allocator gave this FormKey out for this mod object
+    /// </summary>
+    internal bool WasAllocated(FormKey formKey)
+    {
+        return _allocated is { } allocated && allocated.Contains(formKey.ID) && formKey.ModKey == _modKey;
     }
 
     /// <summary>
@@ -127,7 +150,9 @@ public abstract class AMod : IMod
     public FormKey GetNextFormKey(string? editorID)
     {
         if (editorID == null) return GetNextFormKey();
-        return _allocator.GetNextFormKey(editorID);
+        var formKey = _allocator.GetNextFormKey(editorID);
+        NoteAllocated(formKey);
+        return formKey;
     }
 
     /// <inheritdoc />

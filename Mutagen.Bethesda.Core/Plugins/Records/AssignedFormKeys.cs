@@ -12,7 +12,7 @@ namespace Mutagen.Bethesda.Plugins.Records;
 internal static class AssignedFormKeys
 {
     // The 24 bits of an object ID, split 6/6/12: 64 x 64 pages of 4,096 bits
-    private sealed class IdSet
+    internal sealed class IdSet
     {
         private readonly ulong[]?[]?[] _pages = new ulong[]?[]?[64];
 

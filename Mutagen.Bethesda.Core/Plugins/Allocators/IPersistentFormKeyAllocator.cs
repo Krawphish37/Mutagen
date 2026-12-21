@@ -81,7 +81,9 @@ public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPe
         // The last ID of a Full master moves the header to the next byte's 0, which the check above knows as used up
         Mod.NextFormID = checked(((next & ~FormID.FullIdMask) | (uint)id) + 1);
         _highestGiven = Math.Max(_highestGiven, id);
-        return new FormKey(Mod.ModKey, (uint)id);
+        var given = new FormKey(Mod.ModKey, (uint)id);
+        (Mod as AMod)?.NoteAllocated(given);
+        return given;
     }
 
     /// <summary>
@@ -107,6 +109,7 @@ public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPe
                     $"{holder.Registration.ClassType.Name} {holder.EditorID ?? "(no EditorID)"}. " +
                     $"Give that record another FormKey or remove it. If it is {editorID} from an earlier run, remove it or give it that EditorID first.");
             }
+            (Mod as AMod)?.NoteAllocated(saved);
             return saved;
         }
     }
