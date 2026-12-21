@@ -8764,6 +8764,7 @@
     <Property name="DirtinessScale" type="Single" field="Float" nullable="false" binary="Normal" subrecords="ODTY" />
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="Description" type="String" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
+    <Property name="ECHL" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="ECHL" />
     <Property name="Markers" type="ExtendedList&lt;EchoMarker&gt;" field="List" nullable="false" binary="Normal" subrecords="ECHO,ECHE" />
     <Property name="DefaultStartMarker" type="EchoMarker" field="Loqui" nullable="true" binary="Normal" subrecords="ECHD" />
   </Object>
