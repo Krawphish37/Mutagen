@@ -194,6 +194,8 @@ partial class AObjectModificationBinaryWriteTranslation
         MutagenWriter writer,
         IAObjectModificationGetter item)
     {
+        // A null target name means the record had no DATA, so write none back
+        if (item is IUnknownObjectModificationGetter { ObjectModificationTargetName: null }) return;
         using var header = HeaderExport.Subrecord(writer, RecordTypes.DATA);
         var includes = item.Includes;
         PluginUtilityTranslation.BinaryMasterWriteDelegate<IBinaryItem> export;
@@ -300,13 +302,15 @@ partial class AObjectModificationBinaryWriteTranslation
 partial class AObjectModificationBinaryOverlay
 {
     private ReadOnlyMemorySlice<byte> _dataBytes;
+    // False when the record has no DATA; the DATA fields then read as defaults
+    private bool HasData => _dataBytes.Length > 0;
 
     private int StringLen => BinaryPrimitives.ReadInt32LittleEndian(_dataBytes.Slice(10));
     private int StringEnd => StringLen + 14;
     private int AttachSlotsStart => StringEnd + 6;
     private int AttachSlotsEnd => 4 + AttachSlotsStart + AttachParentSlots.Count * 4;
-    public ushort Unknown => BinaryPrimitives.ReadUInt16LittleEndian(_dataBytes.Slice(0x8, 2));
-    public ushort Unknown2 => BinaryPrimitives.ReadUInt16LittleEndian(_dataBytes.Slice(StringEnd));
+    public ushort Unknown => HasData ? BinaryPrimitives.ReadUInt16LittleEndian(_dataBytes.Slice(0x8, 2)) : default;
+    public ushort Unknown2 => HasData ? BinaryPrimitives.ReadUInt16LittleEndian(_dataBytes.Slice(StringEnd)) : default;
     public string DataName => StringBinaryTranslation.Instance.Parse(_dataBytes.Slice(10, StringLen), 
         _package.MetaData.Encodings.NonTranslated, parseWhole: true);
 
@@ -314,10 +318,12 @@ partial class AObjectModificationBinaryOverlay
 
     public byte LevelTierScaledOffset => _dataBytes[0xF];
 
-    public IFormLinkGetter<IKeywordGetter> AttachPoint => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _dataBytes.Slice(StringEnd + 2, 0x4));
+    public IFormLinkGetter<IKeywordGetter> AttachPoint => HasData
+        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _dataBytes.Slice(StringEnd + 2, 0x4))
+        : FormLink<IKeywordGetter>.Null;
 
     public IReadOnlyList<IFormLinkGetter<IKeywordGetter>> AttachParentSlots { get; private set; } = Array.Empty<IFormLinkGetter<IKeywordGetter>>();
-    public uint Unknown3 => BinaryPrimitives.ReadUInt32LittleEndian(_dataBytes.Slice(AttachSlotsEnd));
+    public uint Unknown3 => HasData ? BinaryPrimitives.ReadUInt32LittleEndian(_dataBytes.Slice(AttachSlotsEnd)) : default;
 
     public IReadOnlyList<IObjectModIncludeGetter> Includes { get; private set; } = [];
 
