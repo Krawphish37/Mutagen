@@ -185,7 +185,6 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Light
 - MiscItem
 - MoveableStatic
-- Npc
 - PackIn
 - ProjectedDecal
 - Resource
@@ -450,7 +449,6 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - INpcSpawn
 - INpcTemplateTarget
 - IOwner
-- IPlaceableObject
 ### ObjectEffect
 - IBaseObject
 - IEffectRecord

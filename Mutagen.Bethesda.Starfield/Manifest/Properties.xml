@@ -3207,7 +3207,7 @@
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetIsIDConditionData" baseClass="ConditionData" objType="Subrecord">
-    <Property name="FirstParameter" type="IFormLink&lt;IPlaceableObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FirstParameter" type="IFormLink&lt;IBaseObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
     <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />

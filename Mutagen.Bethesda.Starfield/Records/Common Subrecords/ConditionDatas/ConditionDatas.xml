@@ -392,7 +392,7 @@
   <Object name="GetIsIDConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
       <FormLink name="FirstParameter">
-        <Interface>IPlaceableObject</Interface>
+        <Interface>IBaseObject</Interface>
       </FormLink>
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />

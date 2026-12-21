@@ -55,14 +55,14 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region FirstParameter
-        private readonly IFormLink<IPlaceableObjectGetter> _FirstParameter = new FormLink<IPlaceableObjectGetter>();
-        public IFormLink<IPlaceableObjectGetter> FirstParameter
+        private readonly IFormLink<IBaseObjectGetter> _FirstParameter = new FormLink<IBaseObjectGetter>();
+        public IFormLink<IBaseObjectGetter> FirstParameter
         {
             get => _FirstParameter;
             set => _FirstParameter.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IPlaceableObjectGetter> IGetIsIDConditionDataGetter.FirstParameter => this.FirstParameter;
+        IFormLinkGetter<IBaseObjectGetter> IGetIsIDConditionDataGetter.FirstParameter => this.FirstParameter;
         #endregion
         #region FirstUnusedStringParameter
         public String? FirstUnusedStringParameter { get; set; }
@@ -471,7 +471,7 @@ namespace Mutagen.Bethesda.Starfield
         object? IConditionParameters.Parameter1
         {
             get => FirstParameter;
-            set => FirstParameter = (value is IFormLink<IPlaceableObjectGetter> v ? v : throw new ArgumentException());
+            set => FirstParameter = (value is IFormLink<IBaseObjectGetter> v ? v : throw new ArgumentException());
         }
         object? IConditionParametersGetter.Parameter1
         {
@@ -479,7 +479,7 @@ namespace Mutagen.Bethesda.Starfield
         }
         Type? IConditionParametersGetter.Parameter1Type
         {
-            get => typeof(IFormLinkGetter<IPlaceableObjectGetter>);
+            get => typeof(IFormLinkGetter<IBaseObjectGetter>);
         }
         object? IConditionParameters.Parameter2
         {
@@ -558,7 +558,7 @@ namespace Mutagen.Bethesda.Starfield
         IGetIsIDConditionDataGetter,
         ILoquiObjectSetter<IGetIsIDConditionData>
     {
-        new IFormLink<IPlaceableObjectGetter> FirstParameter { get; set; }
+        new IFormLink<IBaseObjectGetter> FirstParameter { get; set; }
         new String? FirstUnusedStringParameter { get; set; }
         new Int32 SecondParameter { get; set; }
         new String? SecondUnusedStringParameter { get; set; }
@@ -571,7 +571,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IGetIsIDConditionDataGetter>
     {
         static new ILoquiRegistration StaticRegistration => GetIsIDConditionData_Registration.Instance;
-        IFormLinkGetter<IPlaceableObjectGetter> FirstParameter { get; }
+        IFormLinkGetter<IBaseObjectGetter> FirstParameter { get; }
         String? FirstUnusedStringParameter { get; }
         Int32 SecondParameter { get; }
         String? SecondUnusedStringParameter { get; }

@@ -396,7 +396,6 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 Light_Registration.Instance,
                 MiscItem_Registration.Instance,
                 MoveableStatic_Registration.Instance,
-                Npc_Registration.Instance,
                 PackIn_Registration.Instance,
                 ProjectedDecal_Registration.Instance,
                 Resource_Registration.Instance,

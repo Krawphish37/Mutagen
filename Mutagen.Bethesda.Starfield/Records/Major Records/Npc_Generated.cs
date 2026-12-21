@@ -5270,7 +5270,6 @@ namespace Mutagen.Bethesda.Starfield
         INpcTemplateTarget,
         IObjectBounded,
         IOwner,
-        IPlaceableObject,
         IScripted,
         IStarfieldMajorRecordInternal,
         ITranslatedNamed,
@@ -5412,7 +5411,6 @@ namespace Mutagen.Bethesda.Starfield
         INpcTemplateTargetGetter,
         IObjectBoundedGetter,
         IOwnerGetter,
-        IPlaceableObjectGetter,
         IScriptedGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
