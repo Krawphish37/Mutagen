@@ -75,6 +75,29 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
         return max;
     }
 
+    // The ID after the highest one the mod's own records hold, so a run of taken IDs costs one walk; the first free one
+    // from here on when the size's range ends before that
+    private uint NextFree(long taken, uint limit)
+    {
+        var held = Mod.EnumerateMajorRecords()
+            .Where(x => x.FormKey.ModKey == Mod.ModKey)
+            .Select(x => x.FormKey.ID)
+            .ToHashSet();
+        long id = held.Max() + 1L;
+        if (id > limit)
+        {
+            id = taken + 1;
+            while (id <= limit && held.Contains((uint)id)) id++;
+        }
+        if (id > limit)
+        {
+            throw new InvalidOperationException(
+                $"{Mod.ModKey} is a {Mod.GetMasterStyle()} master and its object IDs are used up to 0x{limit:X}: " +
+                $"no new FormKey fits its range. Write it as a larger master to add more records.");
+        }
+        return (uint)id;
+    }
+
     /// <summary> 
     /// Returns a FormKey with the next listed ID in the Mod's header, moved up past any object ID the mod's own records
     /// already use, and kept within the mod's size (a Small master's object IDs end at 0xFFF, a Medium master's at
@@ -114,6 +137,11 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
                         $"{Mod.ModKey} is a {Mod.GetMasterStyle()} master and its object IDs are used up to 0x{_maxOwn.Value:X}: " +
                         $"no new FormKey fits its range (up to 0x{limit:X}). Write it as a larger master to add more records.");
                 }
+            }
+            // A record nested in another one can have been given this ID after the walk; nothing tells the mod about it
+            if (HeldFormKeyLookup.IsHeld(Mod, new FormKey(Mod.ModKey, (uint)id), trustCaches: true))
+            {
+                id = NextFree(id, limit);
             }
             var formId = (next & ~FormID.FullIdMask) | (uint)id;
             Mod.NextFormID = checked(formId + 1);
