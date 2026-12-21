@@ -380,6 +380,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 AudioOcclusionPrimitive_Registration.Instance,
                 BendableSpline_Registration.Instance,
                 BiomeMarker_Registration.Instance,
+                Book_Registration.Instance,
                 Container_Registration.Instance,
                 Door_Registration.Instance,
                 Flora_Registration.Instance,

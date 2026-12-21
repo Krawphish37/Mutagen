@@ -12,7 +12,9 @@ public partial class Book
     [Flags]
     public enum Flag
     {
-        CantBeTaken = 0x02
+        CantBeTaken = 0x02,
+        // On 1,296 of the 1,449 books in the official plugins
+        Unknown5 = 0x20,
     }
     
     public enum DataSlateTypeEnum
@@ -167,13 +169,13 @@ partial class BookBinaryOverlay
 {
     public partial Book.Flag GetFlagsCustom()
     {
-        if (!_DATALocation.HasValue) return default;
+        if (!_DNAMLocation.HasValue) return default;
         return (Book.Flag)_recordData[_FlagsLocation];
     }
     
     public partial IBookTeachTargetGetter? GetTeachesCustom()
     {
-        if (!_DATALocation.HasValue) return default;
+        if (!_DNAMLocation.HasValue) return default;
 
         switch (BookBinaryCreateTranslation.GetTeachingOption((int)this.Flags))
         {
