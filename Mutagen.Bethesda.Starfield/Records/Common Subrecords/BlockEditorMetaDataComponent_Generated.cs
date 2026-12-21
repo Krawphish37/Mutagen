@@ -14,6 +14,7 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -65,17 +66,17 @@ namespace Mutagen.Bethesda.Starfield
         #region UnknownString3
         public String UnknownString3 { get; set; } = string.Empty;
         #endregion
-        #region UnknownInts
+        #region UnknownItems
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<Int32> _UnknownInts = new ExtendedList<Int32>();
-        public ExtendedList<Int32> UnknownInts
+        private ExtendedList<BlockEditorMetaDataItem> _UnknownItems = new ExtendedList<BlockEditorMetaDataItem>();
+        public ExtendedList<BlockEditorMetaDataItem> UnknownItems
         {
-            get => this._UnknownInts;
-            init => this._UnknownInts = value;
+            get => this._UnknownItems;
+            init => this._UnknownItems = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<Int32> IBlockEditorMetaDataComponentGetter.UnknownInts => _UnknownInts;
+        IReadOnlyList<IBlockEditorMetaDataItemGetter> IBlockEditorMetaDataComponentGetter.UnknownItems => _UnknownItems;
         #endregion
 
         #endregion
@@ -101,6 +102,9 @@ namespace Mutagen.Bethesda.Starfield
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ReadOnlyMemorySlice<Byte> IBlockEditorMetaDataComponentGetter.UnknownEnding => this.UnknownEnding;
+        #endregion
+        #region DAT2DataTypeState
+        public BlockEditorMetaDataComponent.DAT2DataType DAT2DataTypeState { get; set; } = default(BlockEditorMetaDataComponent.DAT2DataType);
         #endregion
 
         #region To String
@@ -147,12 +151,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnknownByte = initialValue;
                 this.UnknownString2 = initialValue;
                 this.UnknownString3 = initialValue;
-                this.UnknownInts = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.UnknownItems = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlockEditorMetaDataItem.Mask<TItem>?>>?>(initialValue, []);
                 this.UnknownInt1 = initialValue;
                 this.UnknownInt2 = initialValue;
                 this.UnknownInt3 = initialValue;
                 this.UnknownInt4 = initialValue;
                 this.UnknownEnding = initialValue;
+                this.DAT2DataTypeState = initialValue;
             }
 
             public Mask(
@@ -160,24 +165,26 @@ namespace Mutagen.Bethesda.Starfield
                 TItem UnknownByte,
                 TItem UnknownString2,
                 TItem UnknownString3,
-                TItem UnknownInts,
+                TItem UnknownItems,
                 TItem UnknownInt1,
                 TItem UnknownInt2,
                 TItem UnknownInt3,
                 TItem UnknownInt4,
-                TItem UnknownEnding)
+                TItem UnknownEnding,
+                TItem DAT2DataTypeState)
             : base()
             {
                 this.UnknownString1 = UnknownString1;
                 this.UnknownByte = UnknownByte;
                 this.UnknownString2 = UnknownString2;
                 this.UnknownString3 = UnknownString3;
-                this.UnknownInts = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(UnknownInts, []);
+                this.UnknownItems = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlockEditorMetaDataItem.Mask<TItem>?>>?>(UnknownItems, []);
                 this.UnknownInt1 = UnknownInt1;
                 this.UnknownInt2 = UnknownInt2;
                 this.UnknownInt3 = UnknownInt3;
                 this.UnknownInt4 = UnknownInt4;
                 this.UnknownEnding = UnknownEnding;
+                this.DAT2DataTypeState = DAT2DataTypeState;
             }
 
             #pragma warning disable CS8618
@@ -193,12 +200,13 @@ namespace Mutagen.Bethesda.Starfield
             public TItem UnknownByte;
             public TItem UnknownString2;
             public TItem UnknownString3;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? UnknownInts;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlockEditorMetaDataItem.Mask<TItem>?>>?>? UnknownItems;
             public TItem UnknownInt1;
             public TItem UnknownInt2;
             public TItem UnknownInt3;
             public TItem UnknownInt4;
             public TItem UnknownEnding;
+            public TItem DAT2DataTypeState;
             #endregion
 
             #region Equals
@@ -216,12 +224,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.UnknownByte, rhs.UnknownByte)) return false;
                 if (!object.Equals(this.UnknownString2, rhs.UnknownString2)) return false;
                 if (!object.Equals(this.UnknownString3, rhs.UnknownString3)) return false;
-                if (!object.Equals(this.UnknownInts, rhs.UnknownInts)) return false;
+                if (!object.Equals(this.UnknownItems, rhs.UnknownItems)) return false;
                 if (!object.Equals(this.UnknownInt1, rhs.UnknownInt1)) return false;
                 if (!object.Equals(this.UnknownInt2, rhs.UnknownInt2)) return false;
                 if (!object.Equals(this.UnknownInt3, rhs.UnknownInt3)) return false;
                 if (!object.Equals(this.UnknownInt4, rhs.UnknownInt4)) return false;
                 if (!object.Equals(this.UnknownEnding, rhs.UnknownEnding)) return false;
+                if (!object.Equals(this.DAT2DataTypeState, rhs.DAT2DataTypeState)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -231,12 +240,13 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.UnknownByte);
                 hash.Add(this.UnknownString2);
                 hash.Add(this.UnknownString3);
-                hash.Add(this.UnknownInts);
+                hash.Add(this.UnknownItems);
                 hash.Add(this.UnknownInt1);
                 hash.Add(this.UnknownInt2);
                 hash.Add(this.UnknownInt3);
                 hash.Add(this.UnknownInt4);
                 hash.Add(this.UnknownEnding);
+                hash.Add(this.DAT2DataTypeState);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -251,14 +261,15 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.UnknownByte)) return false;
                 if (!eval(this.UnknownString2)) return false;
                 if (!eval(this.UnknownString3)) return false;
-                if (this.UnknownInts != null)
+                if (this.UnknownItems != null)
                 {
-                    if (!eval(this.UnknownInts.Overall)) return false;
-                    if (this.UnknownInts.Specific != null)
+                    if (!eval(this.UnknownItems.Overall)) return false;
+                    if (this.UnknownItems.Specific != null)
                     {
-                        foreach (var item in this.UnknownInts.Specific)
+                        foreach (var item in this.UnknownItems.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -267,6 +278,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.UnknownInt3)) return false;
                 if (!eval(this.UnknownInt4)) return false;
                 if (!eval(this.UnknownEnding)) return false;
+                if (!eval(this.DAT2DataTypeState)) return false;
                 return true;
             }
             #endregion
@@ -279,14 +291,15 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.UnknownByte)) return true;
                 if (eval(this.UnknownString2)) return true;
                 if (eval(this.UnknownString3)) return true;
-                if (this.UnknownInts != null)
+                if (this.UnknownItems != null)
                 {
-                    if (eval(this.UnknownInts.Overall)) return true;
-                    if (this.UnknownInts.Specific != null)
+                    if (eval(this.UnknownItems.Overall)) return true;
+                    if (this.UnknownItems.Specific != null)
                     {
-                        foreach (var item in this.UnknownInts.Specific)
+                        foreach (var item in this.UnknownItems.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -295,6 +308,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.UnknownInt3)) return true;
                 if (eval(this.UnknownInt4)) return true;
                 if (eval(this.UnknownEnding)) return true;
+                if (eval(this.DAT2DataTypeState)) return true;
                 return false;
             }
             #endregion
@@ -314,17 +328,18 @@ namespace Mutagen.Bethesda.Starfield
                 obj.UnknownByte = eval(this.UnknownByte);
                 obj.UnknownString2 = eval(this.UnknownString2);
                 obj.UnknownString3 = eval(this.UnknownString3);
-                if (UnknownInts != null)
+                if (UnknownItems != null)
                 {
-                    obj.UnknownInts = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.UnknownInts.Overall), []);
-                    if (UnknownInts.Specific != null)
+                    obj.UnknownItems = new MaskItem<R, IEnumerable<MaskItemIndexed<R, BlockEditorMetaDataItem.Mask<R>?>>?>(eval(this.UnknownItems.Overall), []);
+                    if (UnknownItems.Specific != null)
                     {
-                        var l = new List<(int Index, R Item)>();
-                        obj.UnknownInts.Specific = l;
-                        foreach (var item in UnknownInts.Specific)
+                        var l = new List<MaskItemIndexed<R, BlockEditorMetaDataItem.Mask<R>?>>();
+                        obj.UnknownItems.Specific = l;
+                        foreach (var item in UnknownItems.Specific)
                         {
-                            R mask = eval(item.Value);
-                            l.Add((item.Index, mask));
+                            MaskItemIndexed<R, BlockEditorMetaDataItem.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, BlockEditorMetaDataItem.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
                         }
                     }
                 }
@@ -333,6 +348,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.UnknownInt3 = eval(this.UnknownInt3);
                 obj.UnknownInt4 = eval(this.UnknownInt4);
                 obj.UnknownEnding = eval(this.UnknownEnding);
+                obj.DAT2DataTypeState = eval(this.DAT2DataTypeState);
             }
             #endregion
 
@@ -367,22 +383,20 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(UnknownString3, "UnknownString3");
                     }
-                    if ((printMask?.UnknownInts?.Overall ?? true)
-                        && UnknownInts is {} UnknownIntsItem)
+                    if ((printMask?.UnknownItems?.Overall ?? true)
+                        && UnknownItems is {} UnknownItemsItem)
                     {
-                        sb.AppendLine("UnknownInts =>");
+                        sb.AppendLine("UnknownItems =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(UnknownIntsItem.Overall);
-                            if (UnknownIntsItem.Specific != null)
+                            sb.AppendItem(UnknownItemsItem.Overall);
+                            if (UnknownItemsItem.Specific != null)
                             {
-                                foreach (var subItem in UnknownIntsItem.Specific)
+                                foreach (var subItem in UnknownItemsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
-                                        {
-                                            sb.AppendItem(subItem);
-                                        }
+                                        subItem?.Print(sb);
                                     }
                                 }
                             }
@@ -408,6 +422,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(UnknownEnding, "UnknownEnding");
                     }
+                    if (printMask?.DAT2DataTypeState ?? true)
+                    {
+                        sb.AppendItem(DAT2DataTypeState, "DAT2DataTypeState");
+                    }
                 }
             }
             #endregion
@@ -423,12 +441,13 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? UnknownByte;
             public Exception? UnknownString2;
             public Exception? UnknownString3;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? UnknownInts;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlockEditorMetaDataItem.ErrorMask?>>?>? UnknownItems;
             public Exception? UnknownInt1;
             public Exception? UnknownInt2;
             public Exception? UnknownInt3;
             public Exception? UnknownInt4;
             public Exception? UnknownEnding;
+            public Exception? DAT2DataTypeState;
             #endregion
 
             #region IErrorMask
@@ -445,8 +464,8 @@ namespace Mutagen.Bethesda.Starfield
                         return UnknownString2;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownString3:
                         return UnknownString3;
-                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInts:
-                        return UnknownInts;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownItems:
+                        return UnknownItems;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownInt1:
                         return UnknownInt1;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownInt2:
@@ -457,6 +476,8 @@ namespace Mutagen.Bethesda.Starfield
                         return UnknownInt4;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownEnding:
                         return UnknownEnding;
+                    case BlockEditorMetaDataComponent_FieldIndex.DAT2DataTypeState:
+                        return DAT2DataTypeState;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -479,8 +500,8 @@ namespace Mutagen.Bethesda.Starfield
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownString3:
                         this.UnknownString3 = ex;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInts:
-                        this.UnknownInts = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownItems:
+                        this.UnknownItems = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlockEditorMetaDataItem.ErrorMask?>>?>(ex, null);
                         break;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownInt1:
                         this.UnknownInt1 = ex;
@@ -496,6 +517,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownEnding:
                         this.UnknownEnding = ex;
+                        break;
+                    case BlockEditorMetaDataComponent_FieldIndex.DAT2DataTypeState:
+                        this.DAT2DataTypeState = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -520,8 +544,8 @@ namespace Mutagen.Bethesda.Starfield
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownString3:
                         this.UnknownString3 = (Exception?)obj;
                         break;
-                    case BlockEditorMetaDataComponent_FieldIndex.UnknownInts:
-                        this.UnknownInts = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case BlockEditorMetaDataComponent_FieldIndex.UnknownItems:
+                        this.UnknownItems = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlockEditorMetaDataItem.ErrorMask?>>?>)obj;
                         break;
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownInt1:
                         this.UnknownInt1 = (Exception?)obj;
@@ -538,6 +562,9 @@ namespace Mutagen.Bethesda.Starfield
                     case BlockEditorMetaDataComponent_FieldIndex.UnknownEnding:
                         this.UnknownEnding = (Exception?)obj;
                         break;
+                    case BlockEditorMetaDataComponent_FieldIndex.DAT2DataTypeState:
+                        this.DAT2DataTypeState = (Exception?)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -551,12 +578,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (UnknownByte != null) return true;
                 if (UnknownString2 != null) return true;
                 if (UnknownString3 != null) return true;
-                if (UnknownInts != null) return true;
+                if (UnknownItems != null) return true;
                 if (UnknownInt1 != null) return true;
                 if (UnknownInt2 != null) return true;
                 if (UnknownInt3 != null) return true;
                 if (UnknownInt4 != null) return true;
                 if (UnknownEnding != null) return true;
+                if (DAT2DataTypeState != null) return true;
                 return false;
             }
             #endregion
@@ -595,21 +623,19 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(UnknownString3, "UnknownString3");
                 }
-                if (UnknownInts is {} UnknownIntsItem)
+                if (UnknownItems is {} UnknownItemsItem)
                 {
-                    sb.AppendLine("UnknownInts =>");
+                    sb.AppendLine("UnknownItems =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(UnknownIntsItem.Overall);
-                        if (UnknownIntsItem.Specific != null)
+                        sb.AppendItem(UnknownItemsItem.Overall);
+                        if (UnknownItemsItem.Specific != null)
                         {
-                            foreach (var subItem in UnknownIntsItem.Specific)
+                            foreach (var subItem in UnknownItemsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
-                                    {
-                                        sb.AppendItem(subItem);
-                                    }
+                                    subItem?.Print(sb);
                                 }
                             }
                         }
@@ -630,6 +656,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(UnknownEnding, "UnknownEnding");
                 }
+                {
+                    sb.AppendItem(DAT2DataTypeState, "DAT2DataTypeState");
+                }
             }
             #endregion
 
@@ -642,12 +671,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.UnknownByte = this.UnknownByte.Combine(rhs.UnknownByte);
                 ret.UnknownString2 = this.UnknownString2.Combine(rhs.UnknownString2);
                 ret.UnknownString3 = this.UnknownString3.Combine(rhs.UnknownString3);
-                ret.UnknownInts = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.UnknownInts?.Overall, rhs.UnknownInts?.Overall), Noggog.ExceptionExt.Combine(this.UnknownInts?.Specific, rhs.UnknownInts?.Specific));
+                ret.UnknownItems = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlockEditorMetaDataItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.UnknownItems?.Overall, rhs.UnknownItems?.Overall), Noggog.ExceptionExt.Combine(this.UnknownItems?.Specific, rhs.UnknownItems?.Specific));
                 ret.UnknownInt1 = this.UnknownInt1.Combine(rhs.UnknownInt1);
                 ret.UnknownInt2 = this.UnknownInt2.Combine(rhs.UnknownInt2);
                 ret.UnknownInt3 = this.UnknownInt3.Combine(rhs.UnknownInt3);
                 ret.UnknownInt4 = this.UnknownInt4.Combine(rhs.UnknownInt4);
                 ret.UnknownEnding = this.UnknownEnding.Combine(rhs.UnknownEnding);
+                ret.DAT2DataTypeState = this.DAT2DataTypeState.Combine(rhs.DAT2DataTypeState);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -674,12 +704,13 @@ namespace Mutagen.Bethesda.Starfield
             public bool UnknownByte;
             public bool UnknownString2;
             public bool UnknownString3;
-            public bool UnknownInts;
+            public BlockEditorMetaDataItem.TranslationMask? UnknownItems;
             public bool UnknownInt1;
             public bool UnknownInt2;
             public bool UnknownInt3;
             public bool UnknownInt4;
             public bool UnknownEnding;
+            public bool DAT2DataTypeState;
             #endregion
 
             #region Ctors
@@ -692,12 +723,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnknownByte = defaultOn;
                 this.UnknownString2 = defaultOn;
                 this.UnknownString3 = defaultOn;
-                this.UnknownInts = defaultOn;
                 this.UnknownInt1 = defaultOn;
                 this.UnknownInt2 = defaultOn;
                 this.UnknownInt3 = defaultOn;
                 this.UnknownInt4 = defaultOn;
                 this.UnknownEnding = defaultOn;
+                this.DAT2DataTypeState = defaultOn;
             }
 
             #endregion
@@ -709,12 +740,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((UnknownByte, null));
                 ret.Add((UnknownString2, null));
                 ret.Add((UnknownString3, null));
-                ret.Add((UnknownInts, null));
+                ret.Add((UnknownItems == null ? DefaultOn : !UnknownItems.GetCrystal().CopyNothing, UnknownItems?.GetCrystal()));
                 ret.Add((UnknownInt1, null));
                 ret.Add((UnknownInt2, null));
                 ret.Add((UnknownInt3, null));
                 ret.Add((UnknownInt4, null));
                 ret.Add((UnknownEnding, null));
+                ret.Add((DAT2DataTypeState, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -722,6 +754,16 @@ namespace Mutagen.Bethesda.Starfield
                 return new TranslationMask(defaultOn: defaultOn, onOverall: defaultOn);
             }
 
+        }
+        #endregion
+
+        #region Mutagen
+        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => BlockEditorMetaDataComponentCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => BlockEditorMetaDataComponentSetterCommon.Instance.RemapLinks(this, mapping);
+        [Flags]
+        public enum DAT2DataType
+        {
+            Absent = 1
         }
         #endregion
 
@@ -784,23 +826,26 @@ namespace Mutagen.Bethesda.Starfield
     public partial interface IBlockEditorMetaDataComponent :
         IAComponent,
         IBlockEditorMetaDataComponentGetter,
+        IFormLinkContainer,
         ILoquiObjectSetter<IBlockEditorMetaDataComponent>
     {
         new String UnknownString1 { get; set; }
         new Byte UnknownByte { get; set; }
         new String UnknownString2 { get; set; }
         new String UnknownString3 { get; set; }
-        new ExtendedList<Int32> UnknownInts { get; }
+        new ExtendedList<BlockEditorMetaDataItem> UnknownItems { get; }
         new Int32 UnknownInt1 { get; set; }
         new Int32 UnknownInt2 { get; set; }
         new Int32 UnknownInt3 { get; set; }
         new Int32 UnknownInt4 { get; set; }
         new MemorySlice<Byte> UnknownEnding { get; set; }
+        new BlockEditorMetaDataComponent.DAT2DataType DAT2DataTypeState { get; set; }
     }
 
     public partial interface IBlockEditorMetaDataComponentGetter :
         IAComponentGetter,
         IBinaryItem,
+        IFormLinkContainerGetter,
         ILoquiObject<IBlockEditorMetaDataComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => BlockEditorMetaDataComponent_Registration.Instance;
@@ -808,12 +853,13 @@ namespace Mutagen.Bethesda.Starfield
         Byte UnknownByte { get; }
         String UnknownString2 { get; }
         String UnknownString3 { get; }
-        IReadOnlyList<Int32> UnknownInts { get; }
+        IReadOnlyList<IBlockEditorMetaDataItemGetter> UnknownItems { get; }
         Int32 UnknownInt1 { get; }
         Int32 UnknownInt2 { get; }
         Int32 UnknownInt3 { get; }
         Int32 UnknownInt4 { get; }
         ReadOnlyMemorySlice<Byte> UnknownEnding { get; }
+        BlockEditorMetaDataComponent.DAT2DataType DAT2DataTypeState { get; }
 
     }
 
@@ -962,12 +1008,13 @@ namespace Mutagen.Bethesda.Starfield
         UnknownByte = 1,
         UnknownString2 = 2,
         UnknownString3 = 3,
-        UnknownInts = 4,
+        UnknownItems = 4,
         UnknownInt1 = 5,
         UnknownInt2 = 6,
         UnknownInt3 = 7,
         UnknownInt4 = 8,
         UnknownEnding = 9,
+        DAT2DataTypeState = 10,
     }
     #endregion
 
@@ -978,9 +1025,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 10;
+        public const ushort AdditionalFieldCount = 11;
 
-        public const ushort FieldCount = 10;
+        public const ushort FieldCount = 11;
 
         public static readonly Type MaskType = typeof(BlockEditorMetaDataComponent.Mask<>);
 
@@ -1062,12 +1109,13 @@ namespace Mutagen.Bethesda.Starfield
             item.UnknownByte = default(Byte);
             item.UnknownString2 = string.Empty;
             item.UnknownString3 = string.Empty;
-            item.UnknownInts.Clear();
+            item.UnknownItems.Clear();
             item.UnknownInt1 = default(Int32);
             item.UnknownInt2 = default(Int32);
             item.UnknownInt3 = default(Int32);
             item.UnknownInt4 = default(Int32);
             item.UnknownEnding = [];
+            item.DAT2DataTypeState = default(BlockEditorMetaDataComponent.DAT2DataType);
             base.Clear(item);
         }
         
@@ -1080,6 +1128,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IBlockEditorMetaDataComponent obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
+            obj.UnknownItems.RemapLinks(mapping);
         }
         
         #endregion
@@ -1090,10 +1139,12 @@ namespace Mutagen.Bethesda.Starfield
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
+            item.DAT2DataTypeState |= BlockEditorMetaDataComponent.DAT2DataType.Absent;
             PluginUtilityTranslation.SubrecordParse(
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
+                fillStructs: BlockEditorMetaDataComponentBinaryCreateTranslation.FillBinaryStructs,
                 fillTyped: BlockEditorMetaDataComponentBinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
@@ -1139,15 +1190,16 @@ namespace Mutagen.Bethesda.Starfield
             ret.UnknownByte = item.UnknownByte == rhs.UnknownByte;
             ret.UnknownString2 = string.Equals(item.UnknownString2, rhs.UnknownString2);
             ret.UnknownString3 = string.Equals(item.UnknownString3, rhs.UnknownString3);
-            ret.UnknownInts = item.UnknownInts.CollectionEqualsHelper(
-                rhs.UnknownInts,
-                (l, r) => l == r,
+            ret.UnknownItems = item.UnknownItems.CollectionEqualsHelper(
+                rhs.UnknownItems,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.UnknownInt1 = item.UnknownInt1 == rhs.UnknownInt1;
             ret.UnknownInt2 = item.UnknownInt2 == rhs.UnknownInt2;
             ret.UnknownInt3 = item.UnknownInt3 == rhs.UnknownInt3;
             ret.UnknownInt4 = item.UnknownInt4 == rhs.UnknownInt4;
             ret.UnknownEnding = MemoryExtensions.SequenceEqual(item.UnknownEnding.Span, rhs.UnknownEnding.Span);
+            ret.DAT2DataTypeState = item.DAT2DataTypeState == rhs.DAT2DataTypeState;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1213,16 +1265,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.UnknownString3, "UnknownString3");
             }
-            if (printMask?.UnknownInts?.Overall ?? true)
+            if (printMask?.UnknownItems?.Overall ?? true)
             {
-                sb.AppendLine("UnknownInts =>");
+                sb.AppendLine("UnknownItems =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.UnknownInts)
+                    foreach (var subItem in item.UnknownItems)
                     {
                         using (sb.Brace())
                         {
-                            sb.AppendItem(subItem);
+                            subItem?.Print(sb, "Item");
                         }
                     }
                 }
@@ -1246,6 +1298,10 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.UnknownEnding ?? true)
             {
                 sb.AppendLine($"UnknownEnding => {SpanExt.ToHexString(item.UnknownEnding)}");
+            }
+            if (printMask?.DAT2DataTypeState ?? true)
+            {
+                sb.AppendItem(item.DAT2DataTypeState, "DAT2DataTypeState");
             }
         }
         
@@ -1282,9 +1338,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.UnknownString3, rhs.UnknownString3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInts) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownItems) ?? true))
             {
-                if (!lhs.UnknownInts.SequenceEqual(rhs.UnknownInts, (l, r) => l == r)) return false;
+                if (!lhs.UnknownItems.SequenceEqual(rhs.UnknownItems, (l, r) => ((BlockEditorMetaDataItemCommon)((IBlockEditorMetaDataItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)BlockEditorMetaDataComponent_FieldIndex.UnknownItems)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInt1) ?? true))
             {
@@ -1305,6 +1361,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownEnding) ?? true))
             {
                 if (!MemoryExtensions.SequenceEqual(lhs.UnknownEnding.Span, rhs.UnknownEnding.Span)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.DAT2DataTypeState) ?? true))
+            {
+                if (lhs.DAT2DataTypeState != rhs.DAT2DataTypeState) return false;
             }
             return true;
         }
@@ -1327,7 +1387,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.UnknownByte);
             hash.Add(item.UnknownString2);
             hash.Add(item.UnknownString3);
-            foreach (var subItem in item.UnknownInts)
+            foreach (var subItem in item.UnknownItems)
             {
                 hash.Add(subItem);
             }
@@ -1336,6 +1396,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.UnknownInt3);
             hash.Add(item.UnknownInt4);
             hash.AddBytes(item.UnknownEnding);
+            hash.Add(item.DAT2DataTypeState);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1359,6 +1420,10 @@ namespace Mutagen.Bethesda.Starfield
             foreach (var item in base.EnumerateFormLinks(obj, iterateNestedRecords))
             {
                 yield return item;
+            }
+            foreach (var item in obj.UnknownItems.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
             }
             yield break;
         }
@@ -1400,12 +1465,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.UnknownString3 = rhs.UnknownString3;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInts) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownItems) ?? true))
             {
-                errorMask?.PushIndex((int)BlockEditorMetaDataComponent_FieldIndex.UnknownInts);
+                errorMask?.PushIndex((int)BlockEditorMetaDataComponent_FieldIndex.UnknownItems);
                 try
                 {
-                    item.UnknownInts.SetTo(rhs.UnknownInts);
+                    item.UnknownItems.SetTo(
+                        rhs.UnknownItems
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -1436,6 +1508,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.UnknownEnding) ?? true))
             {
                 item.UnknownEnding = rhs.UnknownEnding.ToArray();
+            }
+            if ((copyMask?.GetShouldTranslate((int)BlockEditorMetaDataComponent_FieldIndex.DAT2DataTypeState) ?? true))
+            {
+                item.DAT2DataTypeState = rhs.DAT2DataTypeState;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1569,6 +1645,12 @@ namespace Mutagen.Bethesda.Starfield
     {
         public new static readonly BlockEditorMetaDataComponentBinaryWriteTranslation Instance = new();
 
+        public static void WriteEmbedded(
+            IBlockEditorMetaDataComponentGetter item,
+            MutagenWriter writer)
+        {
+        }
+
         public static void WriteRecordTypes(
             IBlockEditorMetaDataComponentGetter item,
             MutagenWriter writer,
@@ -1578,38 +1660,48 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(writer.MetaData.FormVersion!.Value switch
+            if (!item.DAT2DataTypeState.HasFlag(BlockEditorMetaDataComponent.DAT2DataType.Absent))
             {
-                <= 558 => RecordTypes.DATA,
-                _ => RecordTypes.DAT2
-            }
-            )))
-            {
-                StringBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.UnknownString1,
-                    binaryType: StringBinaryType.PrependLength);
-                writer.Write(item.UnknownByte);
-                StringBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.UnknownString2,
-                    binaryType: StringBinaryType.PrependLength);
-                StringBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.UnknownString3,
-                    binaryType: StringBinaryType.PrependLength);
-                Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int32>.Instance.Write(
-                    writer: writer,
-                    items: item.UnknownInts,
-                    countLengthLength: 4,
-                    transl: Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
-                writer.Write(item.UnknownInt1);
-                writer.Write(item.UnknownInt2);
-                writer.Write(item.UnknownInt3);
-                writer.Write(item.UnknownInt4);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.UnknownEnding);
+                using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(writer.MetaData.FormVersion!.Value switch
+                {
+                    <= 558 => RecordTypes.DATA,
+                    _ => RecordTypes.DAT2
+                }
+                )))
+                {
+                    StringBinaryTranslation.Instance.Write(
+                        writer: writer,
+                        item: item.UnknownString1,
+                        binaryType: StringBinaryType.PrependLength);
+                    writer.Write(item.UnknownByte);
+                    StringBinaryTranslation.Instance.Write(
+                        writer: writer,
+                        item: item.UnknownString2,
+                        binaryType: StringBinaryType.PrependLength);
+                    StringBinaryTranslation.Instance.Write(
+                        writer: writer,
+                        item: item.UnknownString3,
+                        binaryType: StringBinaryType.PrependLength);
+                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IBlockEditorMetaDataItemGetter>.Instance.Write(
+                        writer: writer,
+                        items: item.UnknownItems,
+                        countLengthLength: 4,
+                        transl: (MutagenWriter subWriter, IBlockEditorMetaDataItemGetter subItem, TypedWriteParams conv) =>
+                        {
+                            var Item = subItem;
+                            ((BlockEditorMetaDataItemBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                                item: Item,
+                                writer: subWriter,
+                                translationParams: conv);
+                        });
+                    writer.Write(item.UnknownInt1);
+                    writer.Write(item.UnknownInt2);
+                    writer.Write(item.UnknownInt3);
+                    writer.Write(item.UnknownInt4);
+                    ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.UnknownEnding);
+                }
             }
         }
 
@@ -1618,6 +1710,9 @@ namespace Mutagen.Bethesda.Starfield
             IBlockEditorMetaDataComponentGetter item,
             TypedWriteParams translationParams)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer);
             WriteRecordTypes(
                 item: item,
                 writer: writer,
@@ -1653,6 +1748,12 @@ namespace Mutagen.Bethesda.Starfield
     {
         public new static readonly BlockEditorMetaDataComponentBinaryCreateTranslation Instance = new BlockEditorMetaDataComponentBinaryCreateTranslation();
 
+        public static void FillBinaryStructs(
+            IBlockEditorMetaDataComponent item,
+            MutagenFrame frame)
+        {
+        }
+
         public static ParseResult FillBinaryRecordTypes(
             IBlockEditorMetaDataComponent item,
             MutagenFrame frame,
@@ -1671,6 +1772,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
+                    item.DAT2DataTypeState &= ~BlockEditorMetaDataComponent.DAT2DataType.Absent;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownString1");
                     item.UnknownString1 = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
@@ -1693,12 +1795,12 @@ namespace Mutagen.Bethesda.Starfield
                         stringBinaryType: StringBinaryType.PrependLength,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(dataFrame, "UnknownInts");
-                    item.UnknownInts.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int32>.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(dataFrame, "UnknownItems");
+                    item.UnknownItems.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<BlockEditorMetaDataItem>.Instance.Parse(
                             amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                             reader: frame,
-                            transl: Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+                            transl: BlockEditorMetaDataItem.TryCreateFromBinary));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownInt1");
@@ -1765,6 +1867,7 @@ namespace Mutagen.Bethesda.Starfield
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
+        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => BlockEditorMetaDataComponentCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected override object BinaryWriteTranslator => BlockEditorMetaDataComponentBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
@@ -1778,6 +1881,7 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         private RangeInt32? _DAT2Location;
+        public BlockEditorMetaDataComponent.DAT2DataType DAT2DataTypeState { get; private set; } = BlockEditorMetaDataComponent.DAT2DataType.Absent;
         #region UnknownString1
         private int _UnknownString1Location => _DAT2Location!.Value.Min;
         private bool _UnknownString1_IsSet => _DAT2Location.HasValue;
@@ -1801,32 +1905,32 @@ namespace Mutagen.Bethesda.Starfield
         public String UnknownString3 => _UnknownString3_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_UnknownString3Location), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
         protected int UnknownString3EndingPos;
         #endregion
-        #region UnknownInts
-        public IReadOnlyList<Int32> UnknownInts => _DAT2Location.HasValue ? BinaryOverlayList.FactoryByCountLength<Int32>(_recordData.Slice(UnknownString3EndingPos), _package, 4, countLength: 4, (s, p) => BinaryPrimitives.ReadInt32LittleEndian(s)) : Array.Empty<Int32>();
-        protected int UnknownIntsEndingPos;
+        #region UnknownItems
+        public IReadOnlyList<IBlockEditorMetaDataItemGetter> UnknownItems => _DAT2Location.HasValue ? BinaryOverlayList.FactoryByCountLength<IBlockEditorMetaDataItemGetter>(_recordData.Slice(UnknownString3EndingPos), _package, 5, countLength: 4, (s, p) => BlockEditorMetaDataItemBinaryOverlay.BlockEditorMetaDataItemFactory(s, p)) : Array.Empty<IBlockEditorMetaDataItemGetter>();
+        protected int UnknownItemsEndingPos;
         #endregion
         #region UnknownInt1
-        private int _UnknownInt1Location => UnknownIntsEndingPos;
+        private int _UnknownInt1Location => UnknownItemsEndingPos;
         private bool _UnknownInt1_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt1Location + 1 >= 4;
         public Int32 UnknownInt1 => _UnknownInt1_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt1Location, 4)) : default(Int32);
         #endregion
         #region UnknownInt2
-        private int _UnknownInt2Location => UnknownIntsEndingPos + 0x4;
+        private int _UnknownInt2Location => UnknownItemsEndingPos + 0x4;
         private bool _UnknownInt2_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt2Location + 1 >= 4;
         public Int32 UnknownInt2 => _UnknownInt2_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt2Location, 4)) : default(Int32);
         #endregion
         #region UnknownInt3
-        private int _UnknownInt3Location => UnknownIntsEndingPos + 0x8;
+        private int _UnknownInt3Location => UnknownItemsEndingPos + 0x8;
         private bool _UnknownInt3_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt3Location + 1 >= 4;
         public Int32 UnknownInt3 => _UnknownInt3_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt3Location, 4)) : default(Int32);
         #endregion
         #region UnknownInt4
-        private int _UnknownInt4Location => UnknownIntsEndingPos + 0xC;
+        private int _UnknownInt4Location => UnknownItemsEndingPos + 0xC;
         private bool _UnknownInt4_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _UnknownInt4Location + 1 >= 4;
         public Int32 UnknownInt4 => _UnknownInt4_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownInt4Location, 4)) : default(Int32);
         #endregion
         #region UnknownEnding
-        private int _UnknownEndingLocation => UnknownIntsEndingPos + 0x10;
+        private int _UnknownEndingLocation => UnknownItemsEndingPos + 0x10;
         private bool _UnknownEnding_IsSet => _DAT2Location.HasValue;
         public ReadOnlyMemorySlice<Byte> UnknownEnding => _UnknownEnding_IsSet ? _recordData.Span.Slice(_UnknownEndingLocation, _DAT2Location!.Value.Max - _UnknownEndingLocation + 1).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
         protected int UnknownEndingEndingPos;
@@ -1873,7 +1977,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.UnknownString1EndingPos = ret._DAT2Location!.Value.Min + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret._DAT2Location!.Value.Min)) + 4;
                 ret.UnknownString2EndingPos = ret.UnknownString1EndingPos + 0x1 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString1EndingPos + 0x1)) + 4;
                 ret.UnknownString3EndingPos = ret.UnknownString2EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString2EndingPos)) + 4;
-                ret.UnknownIntsEndingPos = ret.UnknownString3EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString3EndingPos)) * 4 + 4;
+                ret.UnknownItemsEndingPos = ret.UnknownString3EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret.UnknownString3EndingPos)) * 5 + 4;
             }
             return ret;
         }
@@ -1906,6 +2010,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DAT2:
                 {
                     _DAT2Location = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
+                    this.DAT2DataTypeState &= ~BlockEditorMetaDataComponent.DAT2DataType.Absent;
                     return (int)BlockEditorMetaDataComponent_FieldIndex.UnknownEnding;
                 }
                 default:

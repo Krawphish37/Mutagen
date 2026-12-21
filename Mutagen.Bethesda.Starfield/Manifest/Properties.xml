@@ -788,12 +788,17 @@
     <Property name="UnknownByte" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DAT2" />
     <Property name="UnknownString2" type="String" field="String" nullable="false" binary="Normal" data="DAT2" />
     <Property name="UnknownString3" type="String" field="String" nullable="false" binary="Normal" data="DAT2" />
-    <Property name="UnknownInts" type="ExtendedList&lt;Int32&gt;" field="List" nullable="false" binary="Normal" data="DAT2" />
+    <Property name="UnknownItems" type="ExtendedList&lt;BlockEditorMetaDataItem&gt;" field="List" nullable="false" binary="Normal" data="DAT2" />
     <Property name="UnknownInt1" type="Int32" field="Int32" nullable="false" binary="Normal" data="DAT2" />
     <Property name="UnknownInt2" type="Int32" field="Int32" nullable="false" binary="Normal" data="DAT2" />
     <Property name="UnknownInt3" type="Int32" field="Int32" nullable="false" binary="Normal" data="DAT2" />
     <Property name="UnknownInt4" type="Int32" field="Int32" nullable="false" binary="Normal" data="DAT2" />
     <Property name="UnknownEnding" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DAT2" />
+    <Property name="DAT2DataTypeState" type="BlockEditorMetaDataComponent.DAT2DataType" field="Enum" nullable="false" derived="DataType" from="DAT2" />
+  </Object>
+  <Object name="BlockEditorMetaDataItem" objType="Subrecord">
+    <Property name="Unknown1" type="IFormLink&lt;ISurfaceBlockGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Unknown2" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="4" length="1" />
   </Object>
   <Object name="BlockHeightAdjustmentComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="SurfaceBlocks" type="IArray2d&lt;BlockHeightAdjustmentComponentItem&gt;" field="Array2d" nullable="false" binary="Normal" subrecords="DAT2" />
