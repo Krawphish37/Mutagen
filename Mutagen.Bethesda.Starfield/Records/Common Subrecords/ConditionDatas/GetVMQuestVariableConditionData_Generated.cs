@@ -483,19 +483,16 @@ namespace Mutagen.Bethesda.Starfield
         }
         object? IConditionParameters.Parameter2
         {
-            get => null;
-            set
-            {
-
-            }
+            get => SecondParameter;
+            set => SecondParameter = value is null or string ? (string?)value : throw new ArgumentException("Parameter2 is a string");
         }
         object? IConditionParametersGetter.Parameter2
         {
-            get => null;
+            get => SecondParameter;
         }
         Type? IConditionParametersGetter.Parameter2Type
         {
-            get => null;
+            get => typeof(string);
         }
         #endregion
 
@@ -774,7 +771,9 @@ namespace Mutagen.Bethesda.Starfield
         private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
         {
             var triggers = RecordCollection.Factory();
-            var all = RecordCollection.Factory(RecordTypes.CIS1);
+            var all = RecordCollection.Factory(
+                RecordTypes.CIS1,
+                RecordTypes.CIS2);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);

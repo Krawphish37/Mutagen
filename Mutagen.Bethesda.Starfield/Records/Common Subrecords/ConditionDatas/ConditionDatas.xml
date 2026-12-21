@@ -1856,7 +1856,7 @@
   <Object name="GetGraphVariableFloatConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration" conditionFunction="447">
     <Fields>
       <Int32 name="FirstUnusedIntParameter" />
-      <String nullable="true" binary="NoGeneration" name="FirstParameter" />
+      <String nullable="true" binary="NoGeneration" recordType="CIS1" name="FirstParameter" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" recordType="CIS2" />
     </Fields>
@@ -2754,7 +2754,7 @@
       <FormLink refName="Quest" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" recordType="CIS1" />
       <Int32 name="SecondUnusedIntParameter" />
-      <String nullable="true" binary="NoGeneration" name="SecondParameter" />
+      <String nullable="true" binary="NoGeneration" recordType="CIS2" name="SecondParameter" />
     </Fields>
   </Object>
   <Object name="GetCombatAudioDetectionConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration" conditionFunction="630">
@@ -2950,7 +2950,7 @@
   <Object name="HasVMScriptConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration" conditionFunction="659">
     <Fields>
       <Int32 name="FirstUnusedIntParameter" />
-      <String nullable="true" binary="NoGeneration" name="FirstParameter" />
+      <String nullable="true" binary="NoGeneration" recordType="CIS1" name="FirstParameter" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" recordType="CIS2" />
     </Fields>
@@ -2958,9 +2958,9 @@
   <Object name="GetVMScriptVariableConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration" conditionFunction="660">
     <Fields>
       <Int32 name="FirstUnusedIntParameter" />
-      <String nullable="true" binary="NoGeneration" name="FirstParameter" />
+      <String nullable="true" binary="NoGeneration" recordType="CIS1" name="FirstParameter" />
       <Int32 name="SecondUnusedIntParameter" />
-      <String nullable="true" binary="NoGeneration" name="SecondParameter" />
+      <String nullable="true" binary="NoGeneration" recordType="CIS2" name="SecondParameter" />
     </Fields>
   </Object>
   <Object name="GetWorkshopResourceDamageConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration" conditionFunction="661">
@@ -3006,7 +3006,7 @@
   <Object name="GetGraphVariableIntConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration" conditionFunction="675">
     <Fields>
       <Int32 name="FirstUnusedIntParameter" />
-      <String nullable="true" binary="NoGeneration" name="FirstParameter" />
+      <String nullable="true" binary="NoGeneration" recordType="CIS1" name="FirstParameter" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" recordType="CIS2" />
     </Fields>
