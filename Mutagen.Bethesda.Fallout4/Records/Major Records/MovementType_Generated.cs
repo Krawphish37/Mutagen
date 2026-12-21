@@ -3541,6 +3541,8 @@ namespace Mutagen.Bethesda.Fallout4
                     if (dataFrame.Complete)
                     {
                         item.SPEDDataTypeState |= MovementType.SPEDDataType.Break0;
+                        item.SPEDDataTypeState |= MovementType.SPEDDataType.Break1;
+                        item.SPEDDataTypeState |= MovementType.SPEDDataType.Break2;
                         return (int)MovementType_FieldIndex.ForwardWalk;
                     }
                     if (dataFrame.Remaining < 4) return null;
@@ -3550,6 +3552,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (dataFrame.Complete)
                     {
                         item.SPEDDataTypeState |= MovementType.SPEDDataType.Break1;
+                        item.SPEDDataTypeState |= MovementType.SPEDDataType.Break2;
                         return (int)MovementType_FieldIndex.ForwardRun;
                     }
                     if (dataFrame.Remaining < 4) return null;

@@ -2584,6 +2584,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (dataFrame.Complete)
                     {
                         item.CSGDDataTypeState |= CombatStyle.CSGDDataType.Break0;
+                        item.CSGDDataTypeState |= CombatStyle.CSGDDataType.Break1;
                         return (int)CombatStyle_FieldIndex.DefensiveMult;
                     }
                     if (dataFrame.Remaining < 4) return null;

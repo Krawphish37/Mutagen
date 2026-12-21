@@ -10451,6 +10451,13 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         item.PowerAttackAnimationOverride = Weapon.PowerAttackAnimationOverrideDefault;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break0;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break1;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break2;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break3;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break4;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break5;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break6;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break7;
                         return (int)Weapon_FieldIndex.LimbDamageMult;
                     }
                     if (dataFrame.Remaining < 4) return null;
@@ -10461,6 +10468,12 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         item.PowerAttackAnimationOverride = Weapon.PowerAttackAnimationOverrideDefault;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break1;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break2;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break3;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break4;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break5;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break6;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break7;
                         return (int)Weapon_FieldIndex.ResistType;
                     }
                     if (dataFrame.Remaining < 4) return null;
@@ -10479,6 +10492,11 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         item.PowerAttackAnimationOverride = Weapon.PowerAttackAnimationOverrideDefault;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break2;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break3;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break4;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break5;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break6;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break7;
                         return (int)Weapon_FieldIndex.SemiAutomaticFireDelayMax;
                     }
                     if (dataFrame.Remaining < 4) return null;
@@ -10519,6 +10537,10 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         item.PowerAttackAnimationOverride = Weapon.PowerAttackAnimationOverrideDefault;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break3;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break4;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break5;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break6;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break7;
                         return (int)Weapon_FieldIndex.ValueAMod3;
                     }
                     if (dataFrame.Remaining < 4) return null;
@@ -10534,6 +10556,9 @@ namespace Mutagen.Bethesda.Fallout3
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break4;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break5;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break6;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break7;
                         return (int)Weapon_FieldIndex.StrengthReq;
                     }
                     if (dataFrame.Remaining < 1) return null;
@@ -10557,6 +10582,8 @@ namespace Mutagen.Bethesda.Fallout3
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break5;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break6;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break7;
                         return (int)Weapon_FieldIndex.RegenRate;
                     }
                     if (dataFrame.Remaining < 4) return null;
@@ -10578,6 +10605,7 @@ namespace Mutagen.Bethesda.Fallout3
                     if (dataFrame.Complete)
                     {
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break6;
+                        item.DNAMDataTypeState |= Weapon.DNAMDataType.Break7;
                         return (int)Weapon_FieldIndex.ValueBMod3;
                     }
                     if (dataFrame.Remaining < 4) return null;

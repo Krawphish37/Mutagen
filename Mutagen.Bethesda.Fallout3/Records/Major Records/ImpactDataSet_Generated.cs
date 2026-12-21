@@ -2213,6 +2213,8 @@ namespace Mutagen.Bethesda.Fallout3
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= ImpactDataSet.DATADataType.Break0;
+                        item.DATADataTypeState |= ImpactDataSet.DATADataType.Break1;
+                        item.DATADataTypeState |= ImpactDataSet.DATADataType.Break2;
                         return (int)ImpactDataSet_FieldIndex.Water;
                     }
                     if (dataFrame.Remaining < 4) return null;
@@ -2222,6 +2224,7 @@ namespace Mutagen.Bethesda.Fallout3
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= ImpactDataSet.DATADataType.Break1;
+                        item.DATADataTypeState |= ImpactDataSet.DATADataType.Break2;
                         return (int)ImpactDataSet_FieldIndex.HollowMetal;
                     }
                     if (dataFrame.Remaining < 4) return null;

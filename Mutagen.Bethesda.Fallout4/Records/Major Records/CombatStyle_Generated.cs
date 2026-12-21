@@ -4469,6 +4469,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (dataFrame.Complete)
                     {
                         item.CSLRDataTypeState |= CombatStyle.CSLRDataType.Break0;
+                        item.CSLRDataTypeState |= CombatStyle.CSLRDataType.Break1;
                         return (int)CombatStyle_FieldIndex.LongRangeCrouchMult;
                     }
                     if (dataFrame.Remaining < 4) return null;

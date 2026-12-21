@@ -6432,6 +6432,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (dataFrame.Complete)
                     {
                         item.NAM0DataTypeState |= Weather.NAM0DataType.Break0;
+                        item.NAM0DataTypeState |= Weather.NAM0DataType.Break1;
                         return (int)Weather_FieldIndex.FogFarColor;
                     }
                     if (dataFrame.Complete) return null;

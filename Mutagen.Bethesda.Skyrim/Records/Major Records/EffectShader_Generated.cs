@@ -7923,6 +7923,9 @@ namespace Mutagen.Bethesda.Skyrim
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= EffectShader.DATADataType.Break0;
+                        item.DATADataTypeState |= EffectShader.DATADataType.Break1;
+                        item.DATADataTypeState |= EffectShader.DATADataType.Break2;
+                        item.DATADataTypeState |= EffectShader.DATADataType.Break3;
                         return (int)EffectShader_FieldIndex.AddonModelsScaleOutTime;
                     }
                     if (dataFrame.Remaining < 4) return null;
@@ -7932,6 +7935,8 @@ namespace Mutagen.Bethesda.Skyrim
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= EffectShader.DATADataType.Break1;
+                        item.DATADataTypeState |= EffectShader.DATADataType.Break2;
+                        item.DATADataTypeState |= EffectShader.DATADataType.Break3;
                         return (int)EffectShader_FieldIndex.AmbientSound;
                     }
                     if (dataFrame.Remaining < 4) return null;
@@ -7969,6 +7974,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= EffectShader.DATADataType.Break2;
+                        item.DATADataTypeState |= EffectShader.DATADataType.Break3;
                         return (int)EffectShader_FieldIndex.FillColorKey3Time;
                     }
                     if (dataFrame.Remaining < 4) return null;

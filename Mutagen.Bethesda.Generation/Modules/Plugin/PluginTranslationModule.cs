@@ -1517,7 +1517,11 @@ public class PluginTranslationModule : BinaryTranslationModule
                             if (!typical.Enabled || !typical.IntegrateField) continue;
                             sb.AppendLine($"item.{typical.Name} = {obj.ObjectName}.{typical.DefaultValueMemberName};");
                         }
-                        sb.AppendLine($"item.{set.StateName} |= {obj.ObjectName}.{set.EnumName}.Break{subField.BreakIndex};");
+                        // Every break from this one on, as the overlay sets them from the subrecord's length
+                        for (int b = subField.BreakIndex; b < set.BreakIndices.Count; b++)
+                        {
+                            sb.AppendLine($"item.{set.StateName} |= {obj.ObjectName}.{set.EnumName}.Break{b};");
+                        }
                         string enumName = null;
                         for (int i = subField.FieldIndex - 1; i >= 0; i--)
                         {

@@ -7792,6 +7792,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (dataFrame.Complete)
                     {
                         item.NAM0DataTypeState |= Weather.NAM0DataType.Break0;
+                        item.NAM0DataTypeState |= Weather.NAM0DataType.Break1;
                         return (int)Weather_FieldIndex.HorizonColor;
                     }
                     if (dataFrame.Complete) return null;
@@ -7899,6 +7900,7 @@ namespace Mutagen.Bethesda.Fallout4
                         item.FogDistanceNightFarHeightMid = Weather.FogDistanceNightFarHeightMidDefault;
                         item.FogDistanceNightFarHeightRange = Weather.FogDistanceNightFarHeightRangeDefault;
                         item.FNAMDataTypeState |= Weather.FNAMDataType.Break0;
+                        item.FNAMDataTypeState |= Weather.FNAMDataType.Break1;
                         return (int)Weather_FieldIndex.FogDistanceNightMax;
                     }
                     if (dataFrame.Remaining < 4) return null;

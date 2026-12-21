@@ -3258,6 +3258,8 @@ namespace Mutagen.Bethesda.Skyrim
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= Explosion.DATADataType.Break0;
+                        item.DATADataTypeState |= Explosion.DATADataType.Break1;
+                        item.DATADataTypeState |= Explosion.DATADataType.Break2;
                         return (int)Explosion_FieldIndex.ISRadius;
                     }
                     if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "VerticalOffsetMult");
@@ -3268,6 +3270,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= Explosion.DATADataType.Break1;
+                        item.DATADataTypeState |= Explosion.DATADataType.Break2;
                         return (int)Explosion_FieldIndex.VerticalOffsetMult;
                     }
                     if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Flags");

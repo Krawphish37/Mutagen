@@ -3694,6 +3694,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= Projectile.DATADataType.Break0;
+                        item.DATADataTypeState |= Projectile.DATADataType.Break1;
                         return (int)Projectile_FieldIndex.RelaunchInterval;
                     }
                     if (dataFrame.Remaining < 4) return null;
