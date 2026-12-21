@@ -6934,5 +6934,8 @@
     <Compile Include="Records\Major Records\MagicEffectGravityWielderArchetype_Generated.cs">
       <DependentUpon>MagicEffect.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\Relationship_Generated.cs">
+      <DependentUpon>Relationship.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
+  <Object name="Relationship" objType="Record" recordType="RELA" baseClass="StarfieldMajorRecord">
+    <Fields>
+      <Data>
+        <Fields>
+          <FormLink name="Parent" refName="Npc" />
+          <FormLink name="Child" refName="Npc" />
+          <UInt16 name="Rank" />
+          <UInt8 name="Unknown1" />
+          <UInt8 name="Unknown2" />
+          <UInt32 name="Unknown3" />
+        </Fields>
+      </Data>
+    </Fields>
+  </Object>
+</Loqui>

@@ -8287,6 +8287,14 @@
     <Property name="Modifier" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Reaction" type="CombatReaction" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
+  <Object name="Relationship" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="RELA">
+    <Property name="Parent" type="IFormLink&lt;INpcGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
+    <Property name="Child" type="IFormLink&lt;INpcGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
+    <Property name="Rank" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DATA" offset="8" length="2" />
+    <Property name="Unknown1" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="10" length="1" />
+    <Property name="Unknown2" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="11" length="1" />
+    <Property name="Unknown3" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="12" length="4" />
+  </Object>
   <Object name="ResearchProject" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="RSPJ">
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DESC" />
