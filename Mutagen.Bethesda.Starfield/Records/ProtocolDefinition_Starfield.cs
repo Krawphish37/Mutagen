@@ -1369,6 +1369,7 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             WeatherAlpha_Registration.Instance,
             WeatherAmbientColorSet_Registration.Instance,
             WeatherColor_Registration.Instance,
+            WeatherHNAM_Registration.Instance,
             WeatherMagic_Registration.Instance,
             WeatherSetting_Registration.Instance,
             WeatherType_Registration.Instance,

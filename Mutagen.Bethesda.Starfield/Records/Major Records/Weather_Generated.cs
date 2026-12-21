@@ -81,15 +81,9 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #endregion
         #region LNAM
+        public UInt32? LNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _LNAM;
-        public MemorySlice<Byte>? LNAM
-        {
-            get => this._LNAM;
-            set => this._LNAM = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IWeatherGetter.LNAM => this.LNAM;
+        UInt32? IWeatherGetter.LNAM => this.LNAM;
         #endregion
         #region Precipitation
         private readonly IFormLinkNullable<IShaderParticleGeometryGetter> _Precipitation = new FormLinkNullable<IShaderParticleGeometryGetter>();
@@ -459,14 +453,14 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region HNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _HNAM;
-        public MemorySlice<Byte>? HNAM
+        private WeatherHNAM? _HNAM;
+        public WeatherHNAM? HNAM
         {
-            get => this._HNAM;
-            set => this._HNAM = value;
+            get => _HNAM;
+            set => _HNAM = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IWeatherGetter.HNAM => this.HNAM;
+        IWeatherHNAMGetter? IWeatherGetter.HNAM => this.HNAM;
         #endregion
         #region DirectionalAmbientLightingColors
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -616,7 +610,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ImageSpaceLateSunrise = initialValue;
                 this.ImageSpaceEarlySunset = initialValue;
                 this.ImageSpaceLateSunset = initialValue;
-                this.HNAM = initialValue;
+                this.HNAM = new MaskItem<TItem, WeatherHNAM.Mask<TItem>?>(initialValue, new WeatherHNAM.Mask<TItem>(initialValue));
                 this.DirectionalAmbientLightingColors = new MaskItem<TItem, WeatherAmbientColorSet.Mask<TItem>?>(initialValue, new WeatherAmbientColorSet.Mask<TItem>(initialValue));
                 this.Aurora = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
                 this.SunGlareLensFlare = initialValue;
@@ -793,7 +787,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ImageSpaceLateSunrise = ImageSpaceLateSunrise;
                 this.ImageSpaceEarlySunset = ImageSpaceEarlySunset;
                 this.ImageSpaceLateSunset = ImageSpaceLateSunset;
-                this.HNAM = HNAM;
+                this.HNAM = new MaskItem<TItem, WeatherHNAM.Mask<TItem>?>(HNAM, new WeatherHNAM.Mask<TItem>(HNAM));
                 this.DirectionalAmbientLightingColors = new MaskItem<TItem, WeatherAmbientColorSet.Mask<TItem>?>(DirectionalAmbientLightingColors, new WeatherAmbientColorSet.Mask<TItem>(DirectionalAmbientLightingColors));
                 this.Aurora = new MaskItem<TItem, Model.Mask<TItem>?>(Aurora, new Model.Mask<TItem>(Aurora));
                 this.SunGlareLensFlare = SunGlareLensFlare;
@@ -881,7 +875,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ImageSpaceLateSunrise;
             public TItem ImageSpaceEarlySunset;
             public TItem ImageSpaceLateSunset;
-            public TItem HNAM;
+            public MaskItem<TItem, WeatherHNAM.Mask<TItem>?>? HNAM { get; set; }
             public MaskItem<TItem, WeatherAmbientColorSet.Mask<TItem>?>? DirectionalAmbientLightingColors { get; set; }
             public MaskItem<TItem, Model.Mask<TItem>?>? Aurora { get; set; }
             public TItem SunGlareLensFlare;
@@ -1257,7 +1251,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ImageSpaceLateSunrise)) return false;
                 if (!eval(this.ImageSpaceEarlySunset)) return false;
                 if (!eval(this.ImageSpaceLateSunset)) return false;
-                if (!eval(this.HNAM)) return false;
+                if (HNAM != null)
+                {
+                    if (!eval(this.HNAM.Overall)) return false;
+                    if (this.HNAM.Specific != null && !this.HNAM.Specific.All(eval)) return false;
+                }
                 if (DirectionalAmbientLightingColors != null)
                 {
                     if (!eval(this.DirectionalAmbientLightingColors.Overall)) return false;
@@ -1471,7 +1469,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ImageSpaceLateSunrise)) return true;
                 if (eval(this.ImageSpaceEarlySunset)) return true;
                 if (eval(this.ImageSpaceLateSunset)) return true;
-                if (eval(this.HNAM)) return true;
+                if (HNAM != null)
+                {
+                    if (eval(this.HNAM.Overall)) return true;
+                    if (this.HNAM.Specific != null && this.HNAM.Specific.Any(eval)) return true;
+                }
                 if (DirectionalAmbientLightingColors != null)
                 {
                     if (eval(this.DirectionalAmbientLightingColors.Overall)) return true;
@@ -1628,7 +1630,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ImageSpaceLateSunrise = eval(this.ImageSpaceLateSunrise);
                 obj.ImageSpaceEarlySunset = eval(this.ImageSpaceEarlySunset);
                 obj.ImageSpaceLateSunset = eval(this.ImageSpaceLateSunset);
-                obj.HNAM = eval(this.HNAM);
+                obj.HNAM = this.HNAM == null ? null : new MaskItem<R, WeatherHNAM.Mask<R>?>(eval(this.HNAM.Overall), this.HNAM.Specific?.Translate(eval));
                 obj.DirectionalAmbientLightingColors = this.DirectionalAmbientLightingColors == null ? null : new MaskItem<R, WeatherAmbientColorSet.Mask<R>?>(eval(this.DirectionalAmbientLightingColors.Overall), this.DirectionalAmbientLightingColors.Specific?.Translate(eval));
                 obj.Aurora = this.Aurora == null ? null : new MaskItem<R, Model.Mask<R>?>(eval(this.Aurora.Overall), this.Aurora.Specific?.Translate(eval));
                 obj.SunGlareLensFlare = eval(this.SunGlareLensFlare);
@@ -1999,9 +2001,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ImageSpaceLateSunset, "ImageSpaceLateSunset");
                     }
-                    if (printMask?.HNAM ?? true)
+                    if (printMask?.HNAM?.Overall ?? true)
                     {
-                        sb.AppendItem(HNAM, "HNAM");
+                        HNAM?.Print(sb);
                     }
                     if (printMask?.DirectionalAmbientLightingColors?.Overall ?? true)
                     {
@@ -2108,7 +2110,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ImageSpaceLateSunrise;
             public Exception? ImageSpaceEarlySunset;
             public Exception? ImageSpaceLateSunset;
-            public Exception? HNAM;
+            public MaskItem<Exception?, WeatherHNAM.ErrorMask?>? HNAM;
             public MaskItem<Exception?, WeatherAmbientColorSet.ErrorMask?>? DirectionalAmbientLightingColors;
             public MaskItem<Exception?, Model.ErrorMask?>? Aurora;
             public Exception? SunGlareLensFlare;
@@ -2498,7 +2500,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.ImageSpaceLateSunset = ex;
                         break;
                     case Weather_FieldIndex.HNAM:
-                        this.HNAM = ex;
+                        this.HNAM = new MaskItem<Exception?, WeatherHNAM.ErrorMask?>(ex, null);
                         break;
                     case Weather_FieldIndex.DirectionalAmbientLightingColors:
                         this.DirectionalAmbientLightingColors = new MaskItem<Exception?, WeatherAmbientColorSet.ErrorMask?>(ex, null);
@@ -2740,7 +2742,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.ImageSpaceLateSunset = (Exception?)obj;
                         break;
                     case Weather_FieldIndex.HNAM:
-                        this.HNAM = (Exception?)obj;
+                        this.HNAM = (MaskItem<Exception?, WeatherHNAM.ErrorMask?>?)obj;
                         break;
                     case Weather_FieldIndex.DirectionalAmbientLightingColors:
                         this.DirectionalAmbientLightingColors = (MaskItem<Exception?, WeatherAmbientColorSet.ErrorMask?>?)obj;
@@ -3110,9 +3112,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(ImageSpaceLateSunset, "ImageSpaceLateSunset");
                 }
-                {
-                    sb.AppendItem(HNAM, "HNAM");
-                }
+                HNAM?.Print(sb);
                 DirectionalAmbientLightingColors?.Print(sb);
                 Aurora?.Print(sb);
                 {
@@ -3203,7 +3203,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ImageSpaceLateSunrise = this.ImageSpaceLateSunrise.Combine(rhs.ImageSpaceLateSunrise);
                 ret.ImageSpaceEarlySunset = this.ImageSpaceEarlySunset.Combine(rhs.ImageSpaceEarlySunset);
                 ret.ImageSpaceLateSunset = this.ImageSpaceLateSunset.Combine(rhs.ImageSpaceLateSunset);
-                ret.HNAM = this.HNAM.Combine(rhs.HNAM);
+                ret.HNAM = this.HNAM.Combine(rhs.HNAM, (l, r) => l.Combine(r));
                 ret.DirectionalAmbientLightingColors = this.DirectionalAmbientLightingColors.Combine(rhs.DirectionalAmbientLightingColors, (l, r) => l.Combine(r));
                 ret.Aurora = this.Aurora.Combine(rhs.Aurora, (l, r) => l.Combine(r));
                 ret.SunGlareLensFlare = this.SunGlareLensFlare.Combine(rhs.SunGlareLensFlare);
@@ -3302,7 +3302,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool ImageSpaceLateSunrise;
             public bool ImageSpaceEarlySunset;
             public bool ImageSpaceLateSunset;
-            public bool HNAM;
+            public WeatherHNAM.TranslationMask? HNAM;
             public WeatherAmbientColorSet.TranslationMask? DirectionalAmbientLightingColors;
             public Model.TranslationMask? Aurora;
             public bool SunGlareLensFlare;
@@ -3367,7 +3367,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.ImageSpaceLateSunrise = defaultOn;
                 this.ImageSpaceEarlySunset = defaultOn;
                 this.ImageSpaceLateSunset = defaultOn;
-                this.HNAM = defaultOn;
                 this.SunGlareLensFlare = defaultOn;
                 this.VolatilityMult = defaultOn;
                 this.VisibilityMult = defaultOn;
@@ -3448,7 +3447,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ImageSpaceLateSunrise, null));
                 ret.Add((ImageSpaceEarlySunset, null));
                 ret.Add((ImageSpaceLateSunset, null));
-                ret.Add((HNAM, null));
+                ret.Add((HNAM != null ? HNAM.OnOverall : DefaultOn, HNAM?.GetCrystal()));
                 ret.Add((DirectionalAmbientLightingColors != null ? DirectionalAmbientLightingColors.OnOverall : DefaultOn, DirectionalAmbientLightingColors?.GetCrystal()));
                 ret.Add((Aurora != null ? Aurora.OnOverall : DefaultOn, Aurora?.GetCrystal()));
                 ret.Add((SunGlareLensFlare, null));
@@ -3612,7 +3611,7 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IKeyworded&lt;IKeywordGetter&gt;
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
-        new MemorySlice<Byte>? LNAM { get; set; }
+        new UInt32? LNAM { get; set; }
         new IFormLinkNullable<IShaderParticleGeometryGetter> Precipitation { get; set; }
         new IFormLinkNullable<IArtObjectGetter> CameraEffect { get; set; }
         new MemorySlice<Byte>? CLDC { get; set; }
@@ -3681,7 +3680,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<IImageSpaceGetter> ImageSpaceLateSunrise { get; set; }
         new IFormLink<IImageSpaceGetter> ImageSpaceEarlySunset { get; set; }
         new IFormLink<IImageSpaceGetter> ImageSpaceLateSunset { get; set; }
-        new MemorySlice<Byte>? HNAM { get; set; }
+        new WeatherHNAM? HNAM { get; set; }
         new WeatherAmbientColorSet? DirectionalAmbientLightingColors { get; set; }
         new Model? Aurora { get; set; }
         new IFormLinkNullable<ILensFlareGetter> SunGlareLensFlare { get; set; }
@@ -3714,7 +3713,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
-        ReadOnlyMemorySlice<Byte>? LNAM { get; }
+        UInt32? LNAM { get; }
         IFormLinkNullableGetter<IShaderParticleGeometryGetter> Precipitation { get; }
         IFormLinkNullableGetter<IArtObjectGetter> CameraEffect { get; }
         ReadOnlyMemorySlice<Byte>? CLDC { get; }
@@ -3783,7 +3782,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IImageSpaceGetter> ImageSpaceLateSunrise { get; }
         IFormLinkGetter<IImageSpaceGetter> ImageSpaceEarlySunset { get; }
         IFormLinkGetter<IImageSpaceGetter> ImageSpaceLateSunset { get; }
-        ReadOnlyMemorySlice<Byte>? HNAM { get; }
+        IWeatherHNAMGetter? HNAM { get; }
         IWeatherAmbientColorSetGetter? DirectionalAmbientLightingColors { get; }
         IModelGetter? Aurora { get; }
         IFormLinkNullableGetter<ILensFlareGetter> SunGlareLensFlare { get; }
@@ -4234,7 +4233,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ImageSpaceLateSunrise.Clear();
             item.ImageSpaceEarlySunset.Clear();
             item.ImageSpaceLateSunset.Clear();
-            item.HNAM = default;
+            item.HNAM = null;
             item.DirectionalAmbientLightingColors = null;
             item.Aurora = null;
             item.SunGlareLensFlare.Clear();
@@ -4270,6 +4269,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.ImageSpaceLateSunrise.Relink(mapping);
             obj.ImageSpaceEarlySunset.Relink(mapping);
             obj.ImageSpaceLateSunset.Relink(mapping);
+            obj.HNAM?.RemapLinks(mapping);
             obj.Aurora?.RemapLinks(mapping);
             obj.SunGlareLensFlare.Relink(mapping);
             obj.Magic?.RemapLinks(mapping);
@@ -4370,7 +4370,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Keywords,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.LNAM = MemorySliceExt.SequenceEqual(item.LNAM, rhs.LNAM);
+            ret.LNAM = item.LNAM == rhs.LNAM;
             ret.Precipitation = item.Precipitation.Equals(rhs.Precipitation);
             ret.CameraEffect = item.CameraEffect.Equals(rhs.CameraEffect);
             ret.CLDC = MemorySliceExt.SequenceEqual(item.CLDC, rhs.CLDC);
@@ -4449,7 +4449,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.ImageSpaceLateSunrise = item.ImageSpaceLateSunrise.Equals(rhs.ImageSpaceLateSunrise);
             ret.ImageSpaceEarlySunset = item.ImageSpaceEarlySunset.Equals(rhs.ImageSpaceEarlySunset);
             ret.ImageSpaceLateSunset = item.ImageSpaceLateSunset.Equals(rhs.ImageSpaceLateSunset);
-            ret.HNAM = MemorySliceExt.SequenceEqual(item.HNAM, rhs.HNAM);
+            ret.HNAM = EqualsMaskHelper.EqualsHelper(
+                item.HNAM,
+                rhs.HNAM,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
             ret.DirectionalAmbientLightingColors = EqualsMaskHelper.EqualsHelper(
                 item.DirectionalAmbientLightingColors,
                 rhs.DirectionalAmbientLightingColors,
@@ -4535,7 +4539,7 @@ namespace Mutagen.Bethesda.Starfield
             if ((printMask?.LNAM ?? true)
                 && item.LNAM is {} LNAMItem)
             {
-                sb.AppendLine($"LNAM => {SpanExt.ToHexString(LNAMItem)}");
+                sb.AppendItem(LNAMItem, "LNAM");
             }
             if (printMask?.Precipitation ?? true)
             {
@@ -4841,10 +4845,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ImageSpaceLateSunset.FormKey, "ImageSpaceLateSunset");
             }
-            if ((printMask?.HNAM ?? true)
+            if ((printMask?.HNAM?.Overall ?? true)
                 && item.HNAM is {} HNAMItem)
             {
-                sb.AppendLine($"HNAM => {SpanExt.ToHexString(HNAMItem)}");
+                HNAMItem?.Print(sb, "HNAM");
             }
             if ((printMask?.DirectionalAmbientLightingColors?.Overall ?? true)
                 && item.DirectionalAmbientLightingColors is {} DirectionalAmbientLightingColorsItem)
@@ -4939,7 +4943,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.LNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.LNAM, rhs.LNAM)) return false;
+                if (lhs.LNAM != rhs.LNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.Precipitation) ?? true))
             {
@@ -5291,7 +5295,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.HNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.HNAM, rhs.HNAM)) return false;
+                if (EqualsMaskHelper.RefEquality(lhs.HNAM, rhs.HNAM, out var lhsHNAM, out var rhsHNAM, out var isHNAMEqual))
+                {
+                    if (!((WeatherHNAMCommon)((IWeatherHNAMGetter)lhsHNAM).CommonInstance()!).Equals(lhsHNAM, rhsHNAM, equalsMask?.GetSubCrystal((int)Weather_FieldIndex.HNAM))) return false;
+                }
+                else if (!isHNAMEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.DirectionalAmbientLightingColors) ?? true))
             {
@@ -5364,9 +5372,9 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.LNAM is {} LNAMItem)
+            if (item.LNAM is {} LNAMitem)
             {
-                hash.AddBytes(LNAMItem);
+                hash.Add(LNAMitem);
             }
             hash.Add(item.Precipitation);
             hash.Add(item.CameraEffect);
@@ -5451,9 +5459,9 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ImageSpaceLateSunrise);
             hash.Add(item.ImageSpaceEarlySunset);
             hash.Add(item.ImageSpaceLateSunset);
-            if (item.HNAM is {} HNAMItem)
+            if (item.HNAM is {} HNAMitem)
             {
-                hash.AddBytes(HNAMItem);
+                hash.Add(HNAMitem);
             }
             if (item.DirectionalAmbientLightingColors is {} DirectionalAmbientLightingColorsitem)
             {
@@ -5532,6 +5540,13 @@ namespace Mutagen.Bethesda.Starfield
             yield return FormLinkInformation.Factory(obj.ImageSpaceLateSunrise);
             yield return FormLinkInformation.Factory(obj.ImageSpaceEarlySunset);
             yield return FormLinkInformation.Factory(obj.ImageSpaceLateSunset);
+            if (obj.HNAM is {} HNAMItems)
+            {
+                foreach (var item in HNAMItems.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
             if (obj.Aurora is {} AuroraItems)
             {
                 foreach (var item in AuroraItems.EnumerateFormLinks(iterateNestedRecords))
@@ -5691,14 +5706,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.LNAM) ?? true))
             {
-                if(rhs.LNAM is {} LNAMrhs)
-                {
-                    item.LNAM = LNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.LNAM = default;
-                }
+                item.LNAM = rhs.LNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.Precipitation) ?? true))
             {
@@ -6345,13 +6353,28 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.HNAM) ?? true))
             {
-                if(rhs.HNAM is {} HNAMrhs)
+                errorMask?.PushIndex((int)Weather_FieldIndex.HNAM);
+                try
                 {
-                    item.HNAM = HNAMrhs.ToArray();
+                    if(rhs.HNAM is {} rhsHNAM)
+                    {
+                        item.HNAM = rhsHNAM.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)Weather_FieldIndex.HNAM));
+                    }
+                    else
+                    {
+                        item.HNAM = default;
+                    }
                 }
-                else
+                catch (Exception ex)
+                when (errorMask != null)
                 {
-                    item.HNAM = default;
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.DirectionalAmbientLightingColors) ?? true))
@@ -6645,7 +6668,7 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.LNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.LNAM));
@@ -6947,10 +6970,13 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     item: item.ImageSpaceLateSunset);
             }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.HNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.HNAM));
+            if (item.HNAM is {} HNAMItem)
+            {
+                ((WeatherHNAMBinaryWriteTranslation)((IBinaryItem)HNAMItem).BinaryWriteTranslator).Write(
+                    item: HNAMItem,
+                    writer: writer,
+                    translationParams: translationParams);
+            }
             WeatherBinaryWriteTranslation.WriteBinaryDirectionalAmbientLightingColors(
                 writer: writer,
                 item: item);
@@ -7145,7 +7171,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.LNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.LNAM = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.LNAM;
                 }
@@ -7550,8 +7576,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.HNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.HNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.HNAM = Mutagen.Bethesda.Starfield.WeatherHNAM.CreateFromBinary(frame: frame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.HNAM;
                 }
@@ -7707,7 +7732,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region LNAM
         private int? _LNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? LNAM => _LNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _LNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public UInt32? LNAM => _LNAMLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _LNAMLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         #region Precipitation
         private int? _PrecipitationLocation;
@@ -8092,8 +8117,8 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkGetter<IImageSpaceGetter> ImageSpaceLateSunset => _ImageSpaceLateSunset_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceGetter>(_package, _recordData.Span.Slice(_ImageSpaceLateSunsetLocation, 0x4), isSet: _ImageSpaceLateSunset_IsSet) : FormLink<IImageSpaceGetter>.Null;
         #endregion
         #region HNAM
-        private int? _HNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? HNAM => _HNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        private RangeInt32? _HNAMLocation;
+        public IWeatherHNAMGetter? HNAM => _HNAMLocation.HasValue ? WeatherHNAMBinaryOverlay.WeatherHNAMFactory(_recordData.Slice(_HNAMLocation!.Value.Min), _package) : default;
         #endregion
         #region DirectionalAmbientLightingColors
         partial void DirectionalAmbientLightingColorsCustomParse(
@@ -8301,7 +8326,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    _HNAMLocation = (stream.Position - offset);
+                    _HNAMLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
                     return (int)Weather_FieldIndex.HNAM;
                 }
                 case RecordTypeInts.DALC:

@@ -6916,5 +6916,8 @@
     <Compile Include="Records\Major Records\TalkingActivator_Generated.cs">
       <DependentUpon>TalkingActivator.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\WeatherHNAM_Generated.cs">
+      <DependentUpon>Weather.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

@@ -9701,7 +9701,7 @@
   </Object>
   <Object name="Weather" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="WTHR">
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
-    <Property name="LNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="LNAM" />
+    <Property name="LNAM" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="Precipitation" type="IFormLinkNullable&lt;IShaderParticleGeometryGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="MNAM" />
     <Property name="CameraEffect" type="IFormLinkNullable&lt;IArtObjectGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="CLDC" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="CLDC" />
@@ -9774,7 +9774,7 @@
     <Property name="ImageSpaceLateSunrise" type="IFormLink&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="IMSP" offset="20" length="4" />
     <Property name="ImageSpaceEarlySunset" type="IFormLink&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="IMSP" offset="24" length="4" />
     <Property name="ImageSpaceLateSunset" type="IFormLink&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="IMSP" offset="28" length="4" />
-    <Property name="HNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="HNAM" />
+    <Property name="HNAM" type="WeatherHNAM" field="Loqui" nullable="true" binary="Normal" subrecords="HNAM" />
     <Property name="DirectionalAmbientLightingColors" type="WeatherAmbientColorSet" field="Loqui" nullable="true" binary="Custom" subrecords="DALC" reader="DirectionalAmbientLightingColors" />
     <Property name="Aurora" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="SunGlareLensFlare" type="IFormLinkNullable&lt;ILensFlareGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="GNAM" />
@@ -9813,6 +9813,16 @@
     <Property name="LateSunrise" type="Color" field="Color" nullable="false" binary="Normal" offset="20" length="4" />
     <Property name="EarlySunset" type="Color" field="Color" nullable="false" binary="Normal" offset="24" length="4" />
     <Property name="LateSunset" type="Color" field="Color" nullable="false" binary="Normal" offset="28" length="4" />
+  </Object>
+  <Object name="WeatherHNAM" objType="Subrecord" recordTypes="HNAM">
+    <Property name="Unknown1" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Unknown2" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Unknown3" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Unknown4" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Unknown5" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="16" length="4" />
+    <Property name="Unknown6" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="20" length="4" />
+    <Property name="Unknown7" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="24" length="4" />
+    <Property name="Unknown8" type="IFormLink&lt;IVolumetricLightingGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="28" length="4" />
   </Object>
   <Object name="WeatherMagic" objType="Subrecord" recordTypes="UNAM">
     <Property name="Versioning" type="WeatherMagic.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
