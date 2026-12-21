@@ -10,7 +10,7 @@ using Mutagen.Bethesda;
 namespace Mutagen.Bethesda.Starfield
 {
     /// <summary>
-    /// Implemented by: [Activator, Explosion, MiscItem, MoveableStatic, PackIn, TextureSet]
+    /// Implemented by: [Activator, Explosion, Hazard, MiscItem, MoveableStatic, PackIn, TextureSet]
     /// </summary>
     public partial interface IExplodeSpawn :
         IExplodeSpawnGetter,
@@ -19,7 +19,7 @@ namespace Mutagen.Bethesda.Starfield
     }
 
     /// <summary>
-    /// Implemented by: [Activator, Explosion, MiscItem, MoveableStatic, PackIn, TextureSet]
+    /// Implemented by: [Activator, Explosion, Hazard, MiscItem, MoveableStatic, PackIn, TextureSet]
     /// </summary>
     public partial interface IExplodeSpawnGetter : IStarfieldMajorRecordGetter
     {

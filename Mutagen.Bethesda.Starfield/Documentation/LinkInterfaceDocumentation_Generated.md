@@ -99,6 +99,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### IExplodeSpawn
 - Activator
 - Explosion
+- Hazard
 - MiscItem
 - MoveableStatic
 - PackIn
@@ -373,6 +374,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IBaseObject
 ### Hazard
 - IBaseObject
+- IExplodeSpawn
 ### IdleAnimation
 - IIdleRelation
 ### IdleMarker
