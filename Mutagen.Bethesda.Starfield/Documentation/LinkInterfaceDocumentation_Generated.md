@@ -160,6 +160,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Container
 - Furniture
 - Key
+- LeveledItem
 - MoveableStatic
 - PackIn
 - Static
@@ -356,6 +357,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IHarvestTarget
 - IItem
 - IOutfitTarget
+- IPlaceableObject
 - IResearchResourceTarget
 - IResourceTarget
 ### LeveledNpc

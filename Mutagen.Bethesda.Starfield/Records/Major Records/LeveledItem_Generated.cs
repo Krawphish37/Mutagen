@@ -1661,6 +1661,7 @@ namespace Mutagen.Bethesda.Starfield
         IModeled,
         IObjectBounded,
         IOutfitTarget,
+        IPlaceableObject,
         IResearchResourceTarget,
         IResourceTarget,
         IScripted,
@@ -1725,6 +1726,7 @@ namespace Mutagen.Bethesda.Starfield
         IModeledGetter,
         IObjectBoundedGetter,
         IOutfitTargetGetter,
+        IPlaceableObjectGetter,
         IResearchResourceTargetGetter,
         IResourceTargetGetter,
         IScriptedGetter
