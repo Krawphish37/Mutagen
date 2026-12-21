@@ -4605,8 +4605,8 @@
   </Object>
   <Object name="InstanceNamingRules" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="INNR">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
-    <Step name="RuleSetParser" subrecords="UNAM" />
-    <Property name="Rules" type="AInstanceNamingRules" field="Loqui" nullable="true" binary="NoGeneration" />
+    <Step name="RuleSetParser" fills="Rules" subrecords="UNAM" />
+    <Property name="Rules" type="AInstanceNamingRules" field="Loqui" nullable="true" binary="NoGeneration" filledBy="RuleSetParser" />
   </Object>
   <Object name="IsActorAVictimConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
