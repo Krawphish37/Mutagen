@@ -20,5 +20,6 @@
       <FormLink name="AnimationArchetype" refName="Keyword" recordType="PNAM" />
     </Fields>
     <LinkInterface>IBaseObject</LinkInterface>
+    <LinkInterface>IPlaceableObject</LinkInterface>
   </Object>
 </Loqui>

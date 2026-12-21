@@ -1081,6 +1081,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IIdleMarkerInternal>,
         IModeled,
         IObjectBounded,
+        IPlaceableObject,
         IScripted,
         IStarfieldMajorRecordInternal
     {
@@ -1133,6 +1134,7 @@ namespace Mutagen.Bethesda.Starfield
         IMapsToGetter<IIdleMarkerGetter>,
         IModeledGetter,
         IObjectBoundedGetter,
+        IPlaceableObjectGetter,
         IScriptedGetter
     {
         static new ILoquiRegistration StaticRegistration => IdleMarker_Registration.Instance;
