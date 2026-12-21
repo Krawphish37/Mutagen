@@ -526,7 +526,9 @@
         <U8 field="Value" encoding="bool" /><Bytes length="3" expect="000000" />
         <U8 field="Value2" encoding="bool" /><Bytes length="3" expect="000000" />
       </Case>
-      <Case value="3" type="ObjectModStringProperty`1"><I32String field="Value" /></Case>
+      <!-- ObjectTemplateBinaryCreateTranslation.ReadProperty: Value is these 4 bytes' span as text (its type name, not
+           its content), and the writer writes Value's first 4 characters; no plugin holds a string property -->
+      <Case value="3" type="ObjectModStringProperty`1"><Bytes length="4" why="Value is read as the span's type name, not these bytes" /><U32 field="Unused" /></Case>
       <Case value="4" type="ObjectModFormLinkIntProperty`1"><FormID field="Record" /><U32 field="Value" /></Case>
       <Case value="5" type="ObjectModEnumProperty`1"><U32 field="EnumIntValue" /><U32 field="Unused" /></Case>
       <Case value="6" type="ObjectModFormLinkFloatProperty`1"><FormID field="Record" /><F32 field="Value" /></Case>
@@ -651,7 +653,6 @@
         <Case value="TESObjectARMOR_InstanceData" type="ArmorModification" />
         <Case value="TESNPC_InstanceData" type="NpcModification" />
         <Case value="TESFlora_InstanceData" type="FloraModification" />
-        <Case value="Container_InstanceData" type="ContainerModification" />
         <Case value="Spaceship_InstanceData" type="SpaceshipModification" />
         <Case value=" NONE" type="ObjectModification" />
         <Default type="UnknownObjectModification"><Const field="ObjectModificationTargetName" value="$target" /></Default>
