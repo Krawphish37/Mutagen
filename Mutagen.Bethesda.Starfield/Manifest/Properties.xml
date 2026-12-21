@@ -9874,8 +9874,8 @@
     <Property name="CellWaterHeightLocations" type="ExtendedList&lt;P2Int16&gt;" field="List" nullable="true" binary="Normal" subrecords="XCLW" />
     <Property name="WaterHeights" type="ExtendedList&lt;Single&gt;" field="List" nullable="true" binary="Normal" subrecords="WHGT" />
     <Property name="HNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="HNAM" />
-    <Property name="OffsetData" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="OFST" />
-    <Property name="CellSizeData" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="CLSZ" />
+    <Property name="OffsetData" type="ExtendedList&lt;UInt32&gt;" field="List" nullable="true" binary="Normal" subrecords="OFST" />
+    <Property name="CellSizeData" type="ExtendedList&lt;UInt32&gt;" field="List" nullable="true" binary="Normal" subrecords="CLSZ" />
     <Property name="TopCell" type="Cell" field="Loqui" nullable="true" binary="NoGeneration" subrecords="CELL" />
     <Property name="SubCellsTimestamp" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="SubCellsUnknown" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
