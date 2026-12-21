@@ -5972,7 +5972,7 @@
   </Object>
   <Object name="LeveledSpaceCell" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="LVSC">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
-    <Property name="ChanceNone" type="Single" field="Float" nullable="false" binary="Custom" subrecords="LVLD" reader="ChanceNone" />
+    <Property name="ChanceNone" type="Single" field="Float" nullable="false" binary="Custom" subrecords="LVLD" reader="ChanceNone" fills="ChanceNone" />
     <Property name="MaxCount" type="Byte" field="UInt8" nullable="false" binary="Normal" subrecords="LVLM" />
     <Property name="Flags" type="LeveledSpaceCell.Flag" field="Enum" nullable="false" binary="Normal" subrecords="LVLF" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
