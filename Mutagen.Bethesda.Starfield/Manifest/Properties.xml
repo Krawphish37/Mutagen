@@ -7701,8 +7701,8 @@
   </Object>
   <Object name="PlacedObjectVolumeData" objType="Subrecord" recordTypes="XVL2">
     <Property name="Versioning" type="PlacedObjectVolumeData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
-    <Property name="Unknown1" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown2" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Unknown1" type="IFormLink&lt;IImageSpaceAdapterGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Unknown2" type="IFormLink&lt;IForceDataGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="ImageSpace" type="IFormLink&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="FogVolume" type="IFormLink&lt;IFogVolumeGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="12" length="4" />
     <Property name="Unknown3" type="Int32" field="Int32" nullable="false" binary="Normal" offset="16" length="4" />

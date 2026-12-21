@@ -133,8 +133,8 @@
   </Object>
   <Object name="PlacedObjectVolumeData" objType="Subrecord" recordType="XVL2" >
     <Fields>
-      <Int32 name="Unknown1" />
-      <Int32 name="Unknown2" />
+      <FormLink name="Unknown1" refName="ImageSpaceAdapter" />
+      <FormLink name="Unknown2" refName="ForceData" />
       <FormLink name="ImageSpace" refName="ImageSpace" />
       <FormLink name="FogVolume" refName="FogVolume" />
       <Int32 name="Unknown3" />

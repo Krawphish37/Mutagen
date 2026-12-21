@@ -56,10 +56,24 @@ namespace Mutagen.Bethesda.Starfield
         public PlacedObjectVolumeData.VersioningBreaks Versioning { get; set; } = default(PlacedObjectVolumeData.VersioningBreaks);
         #endregion
         #region Unknown1
-        public Int32 Unknown1 { get; set; } = default(Int32);
+        private readonly IFormLink<IImageSpaceAdapterGetter> _Unknown1 = new FormLink<IImageSpaceAdapterGetter>();
+        public IFormLink<IImageSpaceAdapterGetter> Unknown1
+        {
+            get => _Unknown1;
+            set => _Unknown1.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IImageSpaceAdapterGetter> IPlacedObjectVolumeDataGetter.Unknown1 => this.Unknown1;
         #endregion
         #region Unknown2
-        public Int32 Unknown2 { get; set; } = default(Int32);
+        private readonly IFormLink<IForceDataGetter> _Unknown2 = new FormLink<IForceDataGetter>();
+        public IFormLink<IForceDataGetter> Unknown2
+        {
+            get => _Unknown2;
+            set => _Unknown2.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IForceDataGetter> IPlacedObjectVolumeDataGetter.Unknown2 => this.Unknown2;
         #endregion
         #region ImageSpace
         private readonly IFormLink<IImageSpaceGetter> _ImageSpace = new FormLink<IImageSpaceGetter>();
@@ -1167,8 +1181,8 @@ namespace Mutagen.Bethesda.Starfield
         IPlacedObjectVolumeDataGetter
     {
         new PlacedObjectVolumeData.VersioningBreaks Versioning { get; set; }
-        new Int32 Unknown1 { get; set; }
-        new Int32 Unknown2 { get; set; }
+        new IFormLink<IImageSpaceAdapterGetter> Unknown1 { get; set; }
+        new IFormLink<IForceDataGetter> Unknown2 { get; set; }
         new IFormLink<IImageSpaceGetter> ImageSpace { get; set; }
         new IFormLink<IFogVolumeGetter> FogVolume { get; set; }
         new Int32 Unknown3 { get; set; }
@@ -1205,8 +1219,8 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PlacedObjectVolumeData_Registration.Instance;
         PlacedObjectVolumeData.VersioningBreaks Versioning { get; }
-        Int32 Unknown1 { get; }
-        Int32 Unknown2 { get; }
+        IFormLinkGetter<IImageSpaceAdapterGetter> Unknown1 { get; }
+        IFormLinkGetter<IForceDataGetter> Unknown2 { get; }
         IFormLinkGetter<IImageSpaceGetter> ImageSpace { get; }
         IFormLinkGetter<IFogVolumeGetter> FogVolume { get; }
         Int32 Unknown3 { get; }
@@ -1505,8 +1519,8 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Versioning = default(PlacedObjectVolumeData.VersioningBreaks);
-            item.Unknown1 = default(Int32);
-            item.Unknown2 = default(Int32);
+            item.Unknown1.Clear();
+            item.Unknown2.Clear();
             item.ImageSpace.Clear();
             item.FogVolume.Clear();
             item.Unknown3 = default(Int32);
@@ -1532,6 +1546,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public void RemapLinks(IPlacedObjectVolumeData obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            obj.Unknown1.Relink(mapping);
+            obj.Unknown2.Relink(mapping);
             obj.ImageSpace.Relink(mapping);
             obj.FogVolume.Relink(mapping);
         }
@@ -1583,8 +1599,8 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Versioning = item.Versioning == rhs.Versioning;
-            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
-            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
+            ret.Unknown1 = item.Unknown1.Equals(rhs.Unknown1);
+            ret.Unknown2 = item.Unknown2.Equals(rhs.Unknown2);
             ret.ImageSpace = item.ImageSpace.Equals(rhs.ImageSpace);
             ret.FogVolume = item.FogVolume.Equals(rhs.FogVolume);
             ret.Unknown3 = item.Unknown3 == rhs.Unknown3;
@@ -1655,11 +1671,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (printMask?.Unknown1 ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
+                sb.AppendItem(item.Unknown1.FormKey, "Unknown1");
             }
             if (printMask?.Unknown2 ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.Unknown2.FormKey, "Unknown2");
             }
             if (printMask?.ImageSpace ?? true)
             {
@@ -1756,11 +1772,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown1) ?? true))
             {
-                if (lhs.Unknown1 != rhs.Unknown1) return false;
+                if (!lhs.Unknown1.Equals(rhs.Unknown1)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown2) ?? true))
             {
-                if (lhs.Unknown2 != rhs.Unknown2) return false;
+                if (!lhs.Unknown2.Equals(rhs.Unknown2)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ImageSpace) ?? true))
             {
@@ -1885,6 +1901,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IPlacedObjectVolumeDataGetter obj, bool iterateNestedRecords = true)
         {
+            yield return FormLinkInformation.Factory(obj.Unknown1);
+            yield return FormLinkInformation.Factory(obj.Unknown2);
             yield return FormLinkInformation.Factory(obj.ImageSpace);
             yield return FormLinkInformation.Factory(obj.FogVolume);
             yield break;
@@ -1911,11 +1929,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown1) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
+                item.Unknown1.SetTo(rhs.Unknown1.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown2) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.Unknown2.SetTo(rhs.Unknown2.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.ImageSpace) ?? true))
             {
@@ -2122,8 +2140,12 @@ namespace Mutagen.Bethesda.Starfield
             IPlacedObjectVolumeDataGetter item,
             MutagenWriter writer)
         {
-            writer.Write(item.Unknown1);
-            writer.Write(item.Unknown2);
+            FormLinkBinaryTranslation.Instance.Write(
+                writer: writer,
+                item: item.Unknown1);
+            FormLinkBinaryTranslation.Instance.Write(
+                writer: writer,
+                item: item.Unknown2);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.ImageSpace);
@@ -2220,10 +2242,10 @@ namespace Mutagen.Bethesda.Starfield
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = frame.ReadInt32();
+            item.Unknown1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = frame.ReadInt32();
+            item.Unknown2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ImageSpace");
             item.ImageSpace.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -2357,8 +2379,8 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public PlacedObjectVolumeData.VersioningBreaks Versioning { get; private set; }
-        public Int32 Unknown1 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
-        public Int32 Unknown2 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public IFormLinkGetter<IImageSpaceAdapterGetter> Unknown1 => FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceAdapterGetter>(_package, _structData.Span.Slice(0x0, 0x4));
+        public IFormLinkGetter<IForceDataGetter> Unknown2 => FormLinkBinaryTranslation.Instance.OverlayFactory<IForceDataGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public IFormLinkGetter<IImageSpaceGetter> ImageSpace => FormLinkBinaryTranslation.Instance.OverlayFactory<IImageSpaceGetter>(_package, _structData.Span.Slice(0x8, 0x4));
         public IFormLinkGetter<IFogVolumeGetter> FogVolume => FormLinkBinaryTranslation.Instance.OverlayFactory<IFogVolumeGetter>(_package, _structData.Span.Slice(0xC, 0x4));
         public Int32 Unknown3 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x10, 0x4));
