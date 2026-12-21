@@ -60,9 +60,9 @@ namespace Mutagen.Bethesda.Starfield
         Int32? ITimelineSceneActionGetter.TNAM => this.TNAM;
         #endregion
         #region SNAM
-        public Int32? SNAM { get; set; }
+        public Single? SNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? ITimelineSceneActionGetter.SNAM => this.SNAM;
+        Single? ITimelineSceneActionGetter.SNAM => this.SNAM;
         #endregion
         #region UNAM
         public Int32? UNAM { get; set; }
@@ -562,7 +562,7 @@ namespace Mutagen.Bethesda.Starfield
         ITimelineSceneActionGetter
     {
         new Int32? TNAM { get; set; }
-        new Int32? SNAM { get; set; }
+        new Single? SNAM { get; set; }
         new Int32? UNAM { get; set; }
         new Int32? LNAM { get; set; }
         new Int32? CNAM { get; set; }
@@ -576,7 +576,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => TimelineSceneAction_Registration.Instance;
         Int32? TNAM { get; }
-        Int32? SNAM { get; }
+        Single? SNAM { get; }
         Int32? UNAM { get; }
         Int32? LNAM { get; }
         Int32? CNAM { get; }
@@ -903,7 +903,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.TNAM = item.TNAM == rhs.TNAM;
-            ret.SNAM = item.SNAM == rhs.SNAM;
+            ret.SNAM = item.SNAM.EqualsWithin(rhs.SNAM);
             ret.UNAM = item.UNAM == rhs.UNAM;
             ret.LNAM = item.LNAM == rhs.LNAM;
             ret.CNAM = item.CNAM == rhs.CNAM;
@@ -1020,7 +1020,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.SNAM) ?? true))
             {
-                if (lhs.SNAM != rhs.SNAM) return false;
+                if (!lhs.SNAM.EqualsWithin(rhs.SNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)TimelineSceneAction_FieldIndex.UNAM) ?? true))
             {
@@ -1284,7 +1284,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.TNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.TNAM));
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.SNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.SNAM));
@@ -1379,7 +1379,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SNAM");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.SNAM = frame.ReadInt32();
+                        item.SNAM = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)TimelineSceneAction_FieldIndex.SNAM, nextRecordType);
                     }
@@ -1399,7 +1399,7 @@ namespace Mutagen.Bethesda.Starfield
                             case 1:
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SNAM");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.SNAM = frame.ReadInt32();
+                                item.SNAM = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                                 return new ParseResult((int)TimelineSceneAction_FieldIndex.SNAM, nextRecordType);
                             default:
@@ -1493,7 +1493,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region SNAM
         private int? _SNAMLocation;
-        public Int32? SNAM => _SNAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SNAMLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        public Single? SNAM => _SNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _SNAMLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         #region UNAM
         private int? _UNAMLocation;

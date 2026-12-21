@@ -72,7 +72,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single VCLR { get; set; } = default(Single);
         #endregion
         #region BTXT
-        public Int32 BTXT { get; set; } = default(Int32);
+        public Single BTXT { get; set; } = default(Single);
         #endregion
         #region FLMV
         public Int32 FLMV { get; set; } = default(Int32);
@@ -798,7 +798,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<IImageSpaceAdapterGetter> REPL { get; set; }
         new Single HNAM { get; set; }
         new Single VCLR { get; set; }
-        new Int32 BTXT { get; set; }
+        new Single BTXT { get; set; }
         new Int32 FLMV { get; set; }
         new SoundReference? WED0 { get; set; }
         new ExtendedList<Condition> Conditions { get; }
@@ -817,7 +817,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IImageSpaceAdapterGetter> REPL { get; }
         Single HNAM { get; }
         Single VCLR { get; }
-        Int32 BTXT { get; }
+        Single BTXT { get; }
         Int32 FLMV { get; }
         ISoundReferenceGetter? WED0 { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
@@ -1087,7 +1087,7 @@ namespace Mutagen.Bethesda.Starfield
             item.REPL.Clear();
             item.HNAM = default(Single);
             item.VCLR = default(Single);
-            item.BTXT = default(Int32);
+            item.BTXT = default(Single);
             item.FLMV = default(Int32);
             item.WED0 = null;
             item.Conditions.Clear();
@@ -1167,7 +1167,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.REPL = item.REPL.Equals(rhs.REPL);
             ret.HNAM = item.HNAM.EqualsWithin(rhs.HNAM);
             ret.VCLR = item.VCLR.EqualsWithin(rhs.VCLR);
-            ret.BTXT = item.BTXT == rhs.BTXT;
+            ret.BTXT = item.BTXT.EqualsWithin(rhs.BTXT);
             ret.FLMV = item.FLMV == rhs.FLMV;
             ret.WED0 = EqualsMaskHelper.EqualsHelper(
                 item.WED0,
@@ -1324,7 +1324,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.BTXT) ?? true))
             {
-                if (lhs.BTXT != rhs.BTXT) return false;
+                if (!lhs.BTXT.EqualsWithin(rhs.BTXT)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)FxSceneAction_FieldIndex.FLMV) ?? true))
             {
@@ -1677,7 +1677,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.VCLR,
                 header: translationParams.ConvertToCustom(RecordTypes.VCLR));
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.BTXT,
                 header: translationParams.ConvertToCustom(RecordTypes.BTXT));
@@ -1795,7 +1795,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BTXT");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.BTXT = frame.ReadInt32();
+                    item.BTXT = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)FxSceneAction_FieldIndex.BTXT;
                 }
@@ -1914,7 +1914,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region BTXT
         private int? _BTXTLocation;
-        public Int32 BTXT => _BTXTLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _BTXTLocation.Value, _package.MetaData.Constants)) : default(Int32);
+        public Single BTXT => _BTXTLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _BTXTLocation.Value, _package.MetaData.Constants).Float() : default(Single);
         #endregion
         #region FLMV
         private int? _FLMVLocation;

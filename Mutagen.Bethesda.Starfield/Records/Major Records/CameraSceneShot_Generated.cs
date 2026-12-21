@@ -64,7 +64,14 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<ICameraShotGetter> ICameraSceneShotGetter.CameraShot => this.CameraShot;
         #endregion
         #region ALLA
-        public Int32 ALLA { get; set; } = default(Int32);
+        private readonly IFormLink<IPlacedGetter> _ALLA = new FormLink<IPlacedGetter>();
+        public IFormLink<IPlacedGetter> ALLA
+        {
+            get => _ALLA;
+            set => _ALLA.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IPlacedGetter> ICameraSceneShotGetter.ALLA => this.ALLA;
         #endregion
         #region REPL
         private readonly IFormLink<IPlacedGetter> _REPL = new FormLink<IPlacedGetter>();
@@ -83,7 +90,7 @@ namespace Mutagen.Bethesda.Starfield
         public Int32 VCLR { get; set; } = default(Int32);
         #endregion
         #region LVCR
-        public Int32 LVCR { get; set; } = default(Int32);
+        public Single LVCR { get; set; } = default(Single);
         #endregion
         #region BTXT
         public Boolean BTXT { get; set; } = default(Boolean);
@@ -909,11 +916,11 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ICameraSceneShot>
     {
         new IFormLinkNullable<ICameraShotGetter> CameraShot { get; set; }
-        new Int32 ALLA { get; set; }
+        new IFormLink<IPlacedGetter> ALLA { get; set; }
         new IFormLink<IPlacedGetter> REPL { get; set; }
         new Int32 HNAM { get; set; }
         new Int32 VCLR { get; set; }
-        new Int32 LVCR { get; set; }
+        new Single LVCR { get; set; }
         new Boolean BTXT { get; set; }
         new Boolean ATXT { get; set; }
         new Boolean VTXT { get; set; }
@@ -937,11 +944,11 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => CameraSceneShot_Registration.Instance;
         IFormLinkNullableGetter<ICameraShotGetter> CameraShot { get; }
-        Int32 ALLA { get; }
+        IFormLinkGetter<IPlacedGetter> ALLA { get; }
         IFormLinkGetter<IPlacedGetter> REPL { get; }
         Int32 HNAM { get; }
         Int32 VCLR { get; }
-        Int32 LVCR { get; }
+        Single LVCR { get; }
         Boolean BTXT { get; }
         Boolean ATXT { get; }
         Boolean VTXT { get; }
@@ -1240,11 +1247,11 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.CameraShot.Clear();
-            item.ALLA = default(Int32);
+            item.ALLA.Clear();
             item.REPL.Clear();
             item.HNAM = default(Int32);
             item.VCLR = default(Int32);
-            item.LVCR = default(Int32);
+            item.LVCR = default(Single);
             item.BTXT = default(Boolean);
             item.ATXT = default(Boolean);
             item.VTXT = default(Boolean);
@@ -1258,6 +1265,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(ICameraSceneShot obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.CameraShot.Relink(mapping);
+            obj.ALLA.Relink(mapping);
             obj.REPL.Relink(mapping);
             obj.Conditions.RemapLinks(mapping);
         }
@@ -1305,11 +1313,11 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.CameraShot = item.CameraShot.Equals(rhs.CameraShot);
-            ret.ALLA = item.ALLA == rhs.ALLA;
+            ret.ALLA = item.ALLA.Equals(rhs.ALLA);
             ret.REPL = item.REPL.Equals(rhs.REPL);
             ret.HNAM = item.HNAM == rhs.HNAM;
             ret.VCLR = item.VCLR == rhs.VCLR;
-            ret.LVCR = item.LVCR == rhs.LVCR;
+            ret.LVCR = item.LVCR.EqualsWithin(rhs.LVCR);
             ret.BTXT = item.BTXT == rhs.BTXT;
             ret.ATXT = item.ATXT == rhs.ATXT;
             ret.VTXT = item.VTXT == rhs.VTXT;
@@ -1370,7 +1378,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (printMask?.ALLA ?? true)
             {
-                sb.AppendItem(item.ALLA, "ALLA");
+                sb.AppendItem(item.ALLA.FormKey, "ALLA");
             }
             if (printMask?.REPL ?? true)
             {
@@ -1441,7 +1449,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.ALLA) ?? true))
             {
-                if (lhs.ALLA != rhs.ALLA) return false;
+                if (!lhs.ALLA.Equals(rhs.ALLA)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.REPL) ?? true))
             {
@@ -1457,7 +1465,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.LVCR) ?? true))
             {
-                if (lhs.LVCR != rhs.LVCR) return false;
+                if (!lhs.LVCR.EqualsWithin(rhs.LVCR)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.BTXT) ?? true))
             {
@@ -1527,6 +1535,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return CameraShotInfo;
             }
+            yield return FormLinkInformation.Factory(obj.ALLA);
             yield return FormLinkInformation.Factory(obj.REPL);
             foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
@@ -1556,7 +1565,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.ALLA) ?? true))
             {
-                item.ALLA = rhs.ALLA;
+                item.ALLA.SetTo(rhs.ALLA.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)CameraSceneShot_FieldIndex.REPL) ?? true))
             {
@@ -1749,7 +1758,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.CameraShot,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.ALLA,
                 header: translationParams.ConvertToCustom(RecordTypes.ALLA));
@@ -1765,7 +1774,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.VCLR,
                 header: translationParams.ConvertToCustom(RecordTypes.VCLR));
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.LVCR,
                 header: translationParams.ConvertToCustom(RecordTypes.LVCR));
@@ -1861,7 +1870,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (lastParsed.ShortCircuit((int)CameraSceneShot_FieldIndex.ALLA, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ALLA");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ALLA = frame.ReadInt32();
+                    item.ALLA.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.ALLA;
                 }
@@ -1893,7 +1902,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LVCR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.LVCR = frame.ReadInt32();
+                    item.LVCR = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CameraSceneShot_FieldIndex.LVCR;
                 }
@@ -2031,7 +2040,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region ALLA
         private int? _ALLALocation;
-        public Int32 ALLA => _ALLALocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ALLALocation.Value, _package.MetaData.Constants)) : default(Int32);
+        public IFormLinkGetter<IPlacedGetter> ALLA => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedGetter>(_package, _recordData, _ALLALocation);
         #endregion
         #region REPL
         private int? _REPLLocation;
@@ -2047,7 +2056,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region LVCR
         private int? _LVCRLocation;
-        public Int32 LVCR => _LVCRLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _LVCRLocation.Value, _package.MetaData.Constants)) : default(Int32);
+        public Single LVCR => _LVCRLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _LVCRLocation.Value, _package.MetaData.Constants).Float() : default(Single);
         #endregion
         #region BTXT
         private int? _BTXTLocation;

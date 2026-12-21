@@ -9,11 +9,22 @@
       <RefList name="Actions" refName="ASceneAction" recordType="ANAM" binary="Custom" />
       <FormLink name="Quest" refName="Quest" recordType="PNAM" />
       <UInt32 name="LastActionIndex" recordType="INAM" />
-      <ByteArray name="VNAM" recordType="VNAM" unknown="true" />
+      <!-- Five 4-byte values; 5 scenes in the official plugins store an empty VNAM -->
+      <Data recordType="VNAM">
+        <Fields>
+          <Break />
+          <Int32 name="VNAM1" />
+          <Int32 name="VNAM2" />
+          <Int32 name="VNAM3" />
+          <Int32 name="VNAM4" />
+          <Int32 name="VNAM5" />
+        </Fields>
+      </Data>
       <RefList name="Conditions" refName="Condition" />
       <RefDirect name="SetParentQuestStage" refName="SceneSetParentQuestStage" />
       <String name="Notes" recordType="NNAM" />
       <FormLink name="Template" refName="Scene" recordType="TNAM" />
+      <!-- BOLV: always empty; in Starfield.esm on exactly the scenes without DEVT (7,376 + 237 = 7,613) -->
       <ByteArray name="BOLV" recordType="BOLV" unknown="true" />
       <UInt32 name="Index" recordType="XNAM" />
       <ByteArray name="SCPI" recordType="SCPI" unknown="true" />
@@ -30,6 +41,7 @@
       <ByteArray name="SPRW" recordType="SPRW" unknown="true" />
       <Bool name="SPRP" recordType="SPRP" boolAsMarker="True" unknown="true" />
       <Bool name="SPDF" recordType="SPDF" boolAsMarker="True" unknown="true" />
+      <!-- SPPQ: on every scene with speech challenge data (993 of 993 SCSP scenes in Starfield.esm) -->
       <Bool name="SPPQ" recordType="SPPQ" boolAsMarker="True" unknown="true" />
       <List name="SPKW" recordType="SPKW" unknown="true" >
         <FormLink refName="Keyword" />
@@ -193,13 +205,15 @@
   <Object name="CameraSceneShot" objType="Subrecord" endMarkerType="XNAM">
     <Fields>
       <FormLink name="CameraShot" refName="CameraShot" recordType="CNAM" />
-      <Int32 name="ALLA" recordType="ALLA" unknown="true" nullable="false" />
+      <FormLink name="ALLA" recordType="ALLA" unknown="true" nullable="False" >
+        <Interface>IPlaced</Interface>
+      </FormLink>
       <FormLink name="REPL" recordType="REPL" unknown="true" nullable="False" >
         <Interface>IPlaced</Interface>
       </FormLink>
       <Int32 name="HNAM" recordType="HNAM" nullable="false" />
       <Int32 name="VCLR" recordType="VCLR" nullable="false" />
-      <Int32 name="LVCR" recordType="LVCR" nullable="false" />
+      <Float name="LVCR" recordType="LVCR" nullable="false" />
       <Bool name="BTXT" recordType="BTXT" boolAsMarker="True" unknown="true" />
       <Bool name="ATXT" recordType="ATXT" boolAsMarker="True" unknown="true" />
       <Bool name="VTXT" recordType="VTXT" boolAsMarker="True" unknown="true" />
@@ -214,7 +228,7 @@
       <FormLink name="REPL" refName="ImageSpaceAdapter" recordType="REPL" nullable="false" />
       <Float name="HNAM" recordType="HNAM" nullable="false" />
       <Float name="VCLR" recordType="VCLR" nullable="false" />
-      <Int32 name="BTXT" recordType="BTXT" nullable="false" />
+      <Float name="BTXT" recordType="BTXT" nullable="false" />
       <Int32 name="FLMV" recordType="FLMV" nullable="false" />
       <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
       <RefList name="Conditions" refName="Condition" />
@@ -230,7 +244,7 @@
   <Object name="TimelineSceneAction" objType="Subrecord" baseClass="ASceneAction">
     <Fields>
       <Int32 name="TNAM" recordType="TNAM" unknown="true" />
-      <Int32 name="SNAM" recordType="SNAM" unknown="true" />
+      <Float name="SNAM" recordType="SNAM" unknown="true" />
       <Int32 name="UNAM" recordType="UNAM" unknown="true" />
       <Int32 name="LNAM" recordType="LNAM" unknown="true" />
       <Int32 name="CNAM" recordType="CNAM" unknown="true" />

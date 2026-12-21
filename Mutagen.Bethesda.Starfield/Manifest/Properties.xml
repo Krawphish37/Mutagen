@@ -975,11 +975,11 @@
   </Object>
   <Object name="CameraSceneShot" objType="Subrecord" recordTypes="CNAM,ALLA">
     <Property name="CameraShot" type="IFormLinkNullable&lt;ICameraShotGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CNAM" />
-    <Property name="ALLA" type="Int32" field="Int32" nullable="false" binary="Normal" subrecords="ALLA" />
+    <Property name="ALLA" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="ALLA" />
     <Property name="REPL" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="REPL" />
     <Property name="HNAM" type="Int32" field="Int32" nullable="false" binary="Normal" subrecords="HNAM" />
     <Property name="VCLR" type="Int32" field="Int32" nullable="false" binary="Normal" subrecords="VCLR" />
-    <Property name="LVCR" type="Int32" field="Int32" nullable="false" binary="Normal" subrecords="LVCR" />
+    <Property name="LVCR" type="Single" field="Float" nullable="false" binary="Normal" subrecords="LVCR" />
     <Property name="BTXT" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="BTXT" />
     <Property name="ATXT" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="ATXT" />
     <Property name="VTXT" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="VTXT" />
@@ -2225,7 +2225,7 @@
     <Property name="REPL" type="IFormLink&lt;IImageSpaceAdapterGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="REPL" />
     <Property name="HNAM" type="Single" field="Float" nullable="false" binary="Normal" subrecords="HNAM" />
     <Property name="VCLR" type="Single" field="Float" nullable="false" binary="Normal" subrecords="VCLR" />
-    <Property name="BTXT" type="Int32" field="Int32" nullable="false" binary="Normal" subrecords="BTXT" />
+    <Property name="BTXT" type="Single" field="Float" nullable="false" binary="Normal" subrecords="BTXT" />
     <Property name="FLMV" type="Int32" field="Int32" nullable="false" binary="Normal" subrecords="FLMV" />
     <Property name="WED0" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="WED0" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
@@ -8354,7 +8354,11 @@
     <Property name="Actions" type="ExtendedList&lt;ASceneAction&gt;" field="List" nullable="true" binary="Custom" subrecords="ANAM" reader="Actions" />
     <Property name="Quest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PNAM" />
     <Property name="LastActionIndex" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="INAM" />
-    <Property name="VNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="VNAM" />
+    <Property name="VNAM1" type="Int32" field="Int32" nullable="false" binary="Normal" data="VNAM" offset="0" length="4" />
+    <Property name="VNAM2" type="Int32" field="Int32" nullable="false" binary="Normal" data="VNAM" offset="4" length="4" />
+    <Property name="VNAM3" type="Int32" field="Int32" nullable="false" binary="Normal" data="VNAM" offset="8" length="4" />
+    <Property name="VNAM4" type="Int32" field="Int32" nullable="false" binary="Normal" data="VNAM" offset="12" length="4" />
+    <Property name="VNAM5" type="Int32" field="Int32" nullable="false" binary="Normal" data="VNAM" offset="16" length="4" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="SetParentQuestStage" type="SceneSetParentQuestStage" field="Loqui" nullable="true" binary="Normal" subrecords="SCQS" />
     <Property name="Notes" type="String" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
@@ -8376,6 +8380,7 @@
     <Property name="SPPK" type="ExtendedList&lt;IFormLinkGetter&lt;IPerkGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="SPPK" />
     <Property name="SPKY" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="SPKY" />
     <Property name="DEVT" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="DEVT" />
+    <Property name="VNAMDataTypeState" type="Scene.VNAMDataType" field="Enum" nullable="false" derived="DataType" from="VNAM" />
   </Object>
   <Object name="SceneActor" objType="Subrecord" recordTypes="ALID">
     <Property name="ID" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="ALID" />
@@ -9107,7 +9112,7 @@
   </Object>
   <Object name="TimelineSceneAction" baseClass="ASceneAction" objType="Subrecord" recordTypes="NAM0">
     <Property name="TNAM" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="TNAM" />
-    <Property name="SNAM" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="SNAM" />
+    <Property name="SNAM" type="Single" field="Float" nullable="true" binary="Normal" subrecords="SNAM" />
     <Property name="UNAM" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="UNAM" />
     <Property name="LNAM" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="CNAM" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="CNAM" />
