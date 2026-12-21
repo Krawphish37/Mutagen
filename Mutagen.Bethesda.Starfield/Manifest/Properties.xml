@@ -7859,8 +7859,8 @@
     <Property name="NAM3" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="NAM3" />
     <Property name="NAM4" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="NAM4" />
     <Property name="NAM5" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="NAM5" />
-    <Property name="NAM6" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="NAM6" />
-    <Property name="NAM7" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="NAM7" />
+    <Property name="NAM6" type="IFormLinkNullable&lt;ICurveTableGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM6" />
+    <Property name="NAM7" type="IFormLinkNullable&lt;ICurveTableGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM7" />
     <Property name="NAM8" type="Byte" field="UInt8" nullable="true" binary="Normal" subrecords="NAM8" />
     <Property name="NAM9" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="NAM9" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="Normal" subrecords="CTDA,CITC" />

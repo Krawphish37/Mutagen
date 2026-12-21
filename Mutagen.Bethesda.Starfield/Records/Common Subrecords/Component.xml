@@ -231,8 +231,8 @@
       <UInt32 name="NAM3" recordType="NAM3" unknown="true" />
       <ByteArray name="NAM4" recordType="NAM4" unknown="true" />
       <UInt32 name="NAM5" recordType="NAM5" unknown="true" />
-      <UInt32 name="NAM6" recordType="NAM6" unknown="true" />
-      <UInt32 name="NAM7" recordType="NAM7" unknown="true" />
+      <FormLink name="NAM6" recordType="NAM6" refName="CurveTable" unknown="true" />
+      <FormLink name="NAM7" recordType="NAM7" refName="CurveTable" unknown="true" />
       <UInt8 name="NAM8" recordType="NAM8" unknown="true" />
       <UInt32 name="NAM9" recordType="NAM9" unknown="true" />
       <RefList name="Conditions" refName="Condition" counterRecType="CITC" />

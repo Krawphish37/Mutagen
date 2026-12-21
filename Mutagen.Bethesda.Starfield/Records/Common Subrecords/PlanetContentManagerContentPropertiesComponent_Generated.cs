@@ -121,14 +121,24 @@ namespace Mutagen.Bethesda.Starfield
         UInt32? IPlanetContentManagerContentPropertiesComponentGetter.NAM5 => this.NAM5;
         #endregion
         #region NAM6
-        public UInt32? NAM6 { get; set; }
+        private readonly IFormLinkNullable<ICurveTableGetter> _NAM6 = new FormLinkNullable<ICurveTableGetter>();
+        public IFormLinkNullable<ICurveTableGetter> NAM6
+        {
+            get => _NAM6;
+            set => _NAM6.SetTo(value);
+        }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPlanetContentManagerContentPropertiesComponentGetter.NAM6 => this.NAM6;
+        IFormLinkNullableGetter<ICurveTableGetter> IPlanetContentManagerContentPropertiesComponentGetter.NAM6 => this.NAM6;
         #endregion
         #region NAM7
-        public UInt32? NAM7 { get; set; }
+        private readonly IFormLinkNullable<ICurveTableGetter> _NAM7 = new FormLinkNullable<ICurveTableGetter>();
+        public IFormLinkNullable<ICurveTableGetter> NAM7
+        {
+            get => _NAM7;
+            set => _NAM7.SetTo(value);
+        }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPlanetContentManagerContentPropertiesComponentGetter.NAM7 => this.NAM7;
+        IFormLinkNullableGetter<ICurveTableGetter> IPlanetContentManagerContentPropertiesComponentGetter.NAM7 => this.NAM7;
         #endregion
         #region NAM8
         public Byte? NAM8 { get; set; }
@@ -1033,8 +1043,8 @@ namespace Mutagen.Bethesda.Starfield
         new UInt32? NAM3 { get; set; }
         new MemorySlice<Byte>? NAM4 { get; set; }
         new UInt32? NAM5 { get; set; }
-        new UInt32? NAM6 { get; set; }
-        new UInt32? NAM7 { get; set; }
+        new IFormLinkNullable<ICurveTableGetter> NAM6 { get; set; }
+        new IFormLinkNullable<ICurveTableGetter> NAM7 { get; set; }
         new Byte? NAM8 { get; set; }
         new UInt32? NAM9 { get; set; }
         new ExtendedList<Condition>? Conditions { get; set; }
@@ -1058,8 +1068,8 @@ namespace Mutagen.Bethesda.Starfield
         UInt32? NAM3 { get; }
         ReadOnlyMemorySlice<Byte>? NAM4 { get; }
         UInt32? NAM5 { get; }
-        UInt32? NAM6 { get; }
-        UInt32? NAM7 { get; }
+        IFormLinkNullableGetter<ICurveTableGetter> NAM6 { get; }
+        IFormLinkNullableGetter<ICurveTableGetter> NAM7 { get; }
         Byte? NAM8 { get; }
         UInt32? NAM9 { get; }
         IReadOnlyList<IConditionGetter>? Conditions { get; }
@@ -1342,8 +1352,8 @@ namespace Mutagen.Bethesda.Starfield
             item.NAM3 = default;
             item.NAM4 = default;
             item.NAM5 = default;
-            item.NAM6 = default;
-            item.NAM7 = default;
+            item.NAM6.Clear();
+            item.NAM7.Clear();
             item.NAM8 = default;
             item.NAM9 = default;
             item.Conditions = null;
@@ -1360,6 +1370,8 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.Global.Relink(mapping);
+            obj.NAM6.Relink(mapping);
+            obj.NAM7.Relink(mapping);
             obj.Conditions?.RemapLinks(mapping);
         }
         
@@ -1427,8 +1439,8 @@ namespace Mutagen.Bethesda.Starfield
             ret.NAM3 = item.NAM3 == rhs.NAM3;
             ret.NAM4 = MemorySliceExt.SequenceEqual(item.NAM4, rhs.NAM4);
             ret.NAM5 = item.NAM5 == rhs.NAM5;
-            ret.NAM6 = item.NAM6 == rhs.NAM6;
-            ret.NAM7 = item.NAM7 == rhs.NAM7;
+            ret.NAM6 = item.NAM6.Equals(rhs.NAM6);
+            ret.NAM7 = item.NAM7.Equals(rhs.NAM7);
             ret.NAM8 = item.NAM8 == rhs.NAM8;
             ret.NAM9 = item.NAM9 == rhs.NAM9;
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
@@ -1538,15 +1550,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(NAM5Item, "NAM5");
             }
-            if ((printMask?.NAM6 ?? true)
-                && item.NAM6 is {} NAM6Item)
+            if (printMask?.NAM6 ?? true)
             {
-                sb.AppendItem(NAM6Item, "NAM6");
+                sb.AppendItem(item.NAM6.FormKeyNullable, "NAM6");
             }
-            if ((printMask?.NAM7 ?? true)
-                && item.NAM7 is {} NAM7Item)
+            if (printMask?.NAM7 ?? true)
             {
-                sb.AppendItem(NAM7Item, "NAM7");
+                sb.AppendItem(item.NAM7.FormKeyNullable, "NAM7");
             }
             if ((printMask?.NAM8 ?? true)
                 && item.NAM8 is {} NAM8Item)
@@ -1638,11 +1648,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM6) ?? true))
             {
-                if (lhs.NAM6 != rhs.NAM6) return false;
+                if (!lhs.NAM6.Equals(rhs.NAM6)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM7) ?? true))
             {
-                if (lhs.NAM7 != rhs.NAM7) return false;
+                if (!lhs.NAM7.Equals(rhs.NAM7)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM8) ?? true))
             {
@@ -1714,14 +1724,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(NAM5item);
             }
-            if (item.NAM6 is {} NAM6item)
-            {
-                hash.Add(NAM6item);
-            }
-            if (item.NAM7 is {} NAM7item)
-            {
-                hash.Add(NAM7item);
-            }
+            hash.Add(item.NAM6);
+            hash.Add(item.NAM7);
             if (item.NAM8 is {} NAM8item)
             {
                 hash.Add(NAM8item);
@@ -1764,6 +1768,14 @@ namespace Mutagen.Bethesda.Starfield
             if (FormLinkInformation.TryFactory(obj.Global, out var GlobalInfo))
             {
                 yield return GlobalInfo;
+            }
+            if (FormLinkInformation.TryFactory(obj.NAM6, out var NAM6Info))
+            {
+                yield return NAM6Info;
+            }
+            if (FormLinkInformation.TryFactory(obj.NAM7, out var NAM7Info))
+            {
+                yield return NAM7Info;
             }
             if (obj.Conditions is {} ConditionsItem)
             {
@@ -1849,11 +1861,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM6) ?? true))
             {
-                item.NAM6 = rhs.NAM6;
+                item.NAM6.SetTo(rhs.NAM6.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM7) ?? true))
             {
-                item.NAM7 = rhs.NAM7;
+                item.NAM7.SetTo(rhs.NAM7.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM8) ?? true))
             {
@@ -2080,11 +2092,11 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.NAM5,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM5));
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.NAM6,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM6));
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.NAM7,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM7));
@@ -2255,7 +2267,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM6");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NAM6 = frame.ReadUInt32();
+                    item.NAM6.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM6;
                 }
@@ -2263,7 +2275,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM7");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NAM7 = frame.ReadUInt32();
+                    item.NAM7.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlanetContentManagerContentPropertiesComponent_FieldIndex.NAM7;
                 }
@@ -2402,11 +2414,11 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region NAM6
         private int? _NAM6Location;
-        public UInt32? NAM6 => _NAM6Location.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM6Location.Value, _package.MetaData.Constants)) : default(UInt32?);
+        public IFormLinkNullableGetter<ICurveTableGetter> NAM6 => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICurveTableGetter>(_package, _recordData, _NAM6Location);
         #endregion
         #region NAM7
         private int? _NAM7Location;
-        public UInt32? NAM7 => _NAM7Location.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM7Location.Value, _package.MetaData.Constants)) : default(UInt32?);
+        public IFormLinkNullableGetter<ICurveTableGetter> NAM7 => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICurveTableGetter>(_package, _recordData, _NAM7Location);
         #endregion
         #region NAM8
         private int? _NAM8Location;
