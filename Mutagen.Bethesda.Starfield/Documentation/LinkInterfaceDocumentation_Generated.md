@@ -95,6 +95,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Region
 ### IExplodeSpawn
 - Activator
+- MiscItem
 - MoveableStatic
 - PackIn
 - TextureSet
@@ -173,6 +174,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - LeveledItem
 - LeveledPackIn
 - Light
+- MiscItem
 - MoveableStatic
 - PackIn
 - SoundEchoMarker
@@ -408,8 +410,10 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### MiscItem
 - IBaseObject
 - IConstructibleObjectTarget
+- IExplodeSpawn
 - IHarvestTarget
 - IItem
+- IPlaceableObject
 - IResearchResourceTarget
 - IStaticTarget
 ### MoveableStatic

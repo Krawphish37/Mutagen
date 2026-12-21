@@ -186,6 +186,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             new ILoquiRegistration[]
             {
                 Activator_Registration.Instance,
+                MiscItem_Registration.Instance,
                 MoveableStatic_Registration.Instance,
                 PackIn_Registration.Instance,
                 TextureSet_Registration.Instance,
@@ -384,6 +385,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 LeveledItem_Registration.Instance,
                 LeveledPackIn_Registration.Instance,
                 Light_Registration.Instance,
+                MiscItem_Registration.Instance,
                 MoveableStatic_Registration.Instance,
                 PackIn_Registration.Instance,
                 SoundEchoMarker_Registration.Instance,
