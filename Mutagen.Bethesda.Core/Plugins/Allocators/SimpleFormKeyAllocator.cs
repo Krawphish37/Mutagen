@@ -8,6 +8,17 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// 
 /// This class is thread safe. 
 /// </summary> 
+/// <remarks>
+/// It never hands out an object ID that one of the mod's own records already uses, with one exception.
+/// What it sees: every record in the mod at its first allocation (nested records included), every ID it hands out, and
+/// every own record added to a top-level group later (Add, AddReturn, Set).
+/// What it does not see: an own record given an explicit ID and added inside another record after allocation started
+/// (a placed object put in a cell's list, a response in a topic). If that ID is one the allocator reaches later, it is
+/// handed out again. Official's allocator has the same gap; watching nested lists would mean walking the mod at every
+/// allocation (about a thousand times slower) or changing their types. Nothing is lost silently: writing the mod
+/// refuses it with "Two records with the same FormKey were encountered", naming the FormKey and both records.
+/// To avoid it, add such records before the first allocation, or give them IDs from this allocator.
+/// </remarks>
 public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
 {
     /// <summary> 
@@ -26,8 +37,7 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
     // The highest object ID among the mod's own records: walked once at the first allocation (every record, nested ones
     // included), then raised by each allocation and by own records added to a top-level group (AGroup tells the mod).
     // Null until the first allocation (and again after compaction renumbers the records); -1 when the mod has no own
-    // records. An own record with an explicit ID added inside another record (a cell's placed objects, a topic's
-    // responses) after the first allocation is not seen: walking the mod at every allocation would cost too much.
+    // records. The limit this leaves is stated on the class.
     private long? _maxOwn;
 
     /// <summary>

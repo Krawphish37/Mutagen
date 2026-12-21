@@ -337,13 +337,34 @@ internal sealed class ModHeaderWriteLogic
                 {
                     if (!_formKeyUniqueness.Add(maj.FormKey))
                     {
-                        throw new ArgumentException($"Two records with the same FormKey were encountered: {maj.FormKey}");
+                        throw new ArgumentException(
+                            $"Two records with the same FormKey were encountered: {maj.FormKey}: {DescribeHolders(maj.FormKey)}");
                     }
                 });
                 break;
             default:
                 throw new NotImplementedException();
         }
+    }
+
+    // The records that hold a FormKey, each with the record it sits in (a placed object's cell), so the caller can see
+    // what clashed. Looked up only when a clash is found: the uniqueness check itself keeps FormKeys only.
+    private string DescribeHolders(FormKey formKey)
+    {
+        var holders = new List<string>();
+        foreach (var context in _mod.EnumerateMajorRecordSimpleContexts())
+        {
+            if (context.Record.FormKey != formKey) continue;
+            var text = Describe(context.Record);
+            if (context.Parent?.Record is IMajorRecordGetter parent) text += $" in {Describe(parent)} {parent.FormKey}";
+            holders.Add(text);
+        }
+        return string.Join(" and ", holders);
+    }
+
+    private static string Describe(IMajorRecordGetter record)
+    {
+        return $"{record.Registration.ClassType.Name} {record.EditorID ?? "(no EditorID)"}";
     }
     #endregion
 
