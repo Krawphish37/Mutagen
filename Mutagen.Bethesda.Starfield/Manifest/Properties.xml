@@ -1887,7 +1887,7 @@
   </Object>
   <Object name="EdgeLink" objType="Subrecord">
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Mesh" type="IFormLink&lt;INavigationMeshGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Mesh" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="TriangleIndex" type="Int16" field="Int16" nullable="false" binary="Normal" offset="8" length="2" />
     <Property name="Unknown2" type="SByte" field="Int8" nullable="false" binary="Normal" offset="10" length="1" />
   </Object>
