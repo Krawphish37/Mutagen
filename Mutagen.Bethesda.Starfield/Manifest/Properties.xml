@@ -1565,10 +1565,15 @@
     <Property name="Items" type="ExtendedList&lt;CrowdComponentItem&gt;" field="List" nullable="false" binary="Normal" subrecords="PRPS,CTDA,CITC,STRV,FLTV" />
   </Object>
   <Object name="CrowdComponentItem" objType="Subrecord" recordTypes="PRPS,CTDA,CITC,STRV,FLTV">
-    <Property name="Properties" type="ExtendedList&lt;ObjectProperty&gt;" field="List" nullable="true" binary="Normal" subrecords="PRPS" />
+    <Property name="Properties" type="ExtendedList&lt;CrowdComponentProperty&gt;" field="List" nullable="true" binary="Normal" subrecords="PRPS" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="Normal" subrecords="CTDA,CITC" />
     <Property name="STRV" type="String" field="String" nullable="true" binary="Normal" subrecords="STRV" />
     <Property name="FLTV" type="Single" field="Float" nullable="true" binary="Normal" subrecords="FLTV" />
+  </Object>
+  <Object name="CrowdComponentProperty" objType="Subrecord">
+    <Property name="Npc" type="IFormLink&lt;INpcGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Value" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="CurveTable" type="IFormLink&lt;ICurveTableGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="CurrentFurnitureHasKeywordConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
