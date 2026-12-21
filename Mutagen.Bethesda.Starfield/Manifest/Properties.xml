@@ -1884,7 +1884,7 @@
     <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="EffectSequenceComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="EffectShader" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="EFSH">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
@@ -4450,7 +4450,7 @@
     <Property name="ForceRotateMustComplete" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="PNAM" />
   </Object>
   <Object name="HoudiniDataComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="PCCC" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="PCCC,REFL" />
   </Object>
   <Object name="IdleAnimation" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="IDLE">
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
@@ -5779,7 +5779,7 @@
     <Property name="Sprites" type="ExtendedList&lt;LensFlareSprite&gt;" field="List" nullable="true" binary="Normal" subrecords="LFSP" />
   </Object>
   <Object name="LensFlareAttachmentFormComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="LensFlareSprite" objType="Subrecord" recordTypes="DNAM,FNAM,LFSD">
     <Property name="LensFlareSpriteId" type="String" field="String" nullable="true" binary="Normal" subrecords="DNAM" />
@@ -5982,10 +5982,10 @@
     <Property name="MajorFlags" type="Light.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="LightAnimFormComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="PTCL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="PTCL,REFL" />
   </Object>
   <Object name="LightAttachmentFormComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="LightBarndoors" objType="Subrecord" recordTypes="FLBD">
     <Property name="Left" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
@@ -6241,7 +6241,7 @@
     <Property name="Unused" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
   <Object name="LodOwnerComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="MagicEffect" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="MGEF">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
@@ -6352,7 +6352,7 @@
     <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="MaterialPropertyComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="MaterialType" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="MATT">
     <Property name="Parent" type="IFormLinkNullable&lt;IMaterialTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PNAM" />
@@ -7264,7 +7264,7 @@
   </Object>
   <Object name="PapyrusScriptsComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB" />
   <Object name="ParticleSystemComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="PTCL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="PTCL,REFL" />
   </Object>
   <Object name="ParticleSystemDefineCollection" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="PSDC">
     <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
@@ -8214,7 +8214,7 @@
     <Property name="FormLinks" type="ExtendedList&lt;IFormLinkGetter&lt;IStarfieldMajorRecordGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="ReflectionProbesComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="Region" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="REGN">
     <Property name="MapColor" type="Color" field="Color" nullable="false" binary="Normal" subrecords="RCLR" />
@@ -8679,7 +8679,7 @@
     <Property name="IsUnique" type="Boolean" field="Bool" nullable="false" binary="Normal" />
   </Object>
   <Object name="SpacePhysicsComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="Reflection" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="REFL" />
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
   </Object>
   <Object name="SpaceshipAIActorComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="SpaceshipAIActor" type="IFormLinkNullable&lt;INpcGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SAIA" />
