@@ -375,6 +375,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 BendableSpline_Registration.Instance,
                 BiomeMarker_Registration.Instance,
                 Container_Registration.Instance,
+                Door_Registration.Instance,
                 Flora_Registration.Instance,
                 Furniture_Registration.Instance,
                 IdleMarker_Registration.Instance,
