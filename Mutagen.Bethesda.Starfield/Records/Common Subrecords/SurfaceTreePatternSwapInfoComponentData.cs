@@ -5,8 +5,8 @@ using Mutagen.Bethesda.Plugins.Binary.Translations;
 namespace Mutagen.Bethesda.Starfield;
 
 // The surface tree pattern swap list (DAT2): a UInt32 count, then for each item a surface pattern link and one byte,
-// and on every item but the last 4 more bytes (Unknown2). Unknown2 is read when present and written back only when
-// set, so the stored layout round-trips.
+// and on every item but the last 4 more bytes (Unknown2). Both read and write go by position: Unknown2 (0 when not
+// set) on every item but the last, none on the last, so a list with items added or removed reads back as written.
 partial class SurfaceTreePatternSwapInfoComponentDataBinaryCreateTranslation
 {
     public static partial void FillBinaryDataLogicCustom(MutagenFrame frame, ISurfaceTreePatternSwapInfoComponentData item)
@@ -42,14 +42,16 @@ partial class SurfaceTreePatternSwapInfoComponentDataBinaryWriteTranslation
 {
     public static partial void WriteBinaryDataLogicCustom(MutagenWriter writer, ISurfaceTreePatternSwapInfoComponentDataGetter item)
     {
-        writer.Write(item.Data.Count);
-        foreach (var entry in item.Data)
+        var count = item.Data.Count;
+        writer.Write(count);
+        for (int i = 0; i < count; i++)
         {
+            var entry = item.Data[i];
             FormLinkBinaryTranslation.Instance.Write(writer, entry.SurfacePattern);
             writer.Write(entry.Unknown);
-            if (entry.Unknown2 is { } unknown2)
+            if (i < count - 1)
             {
-                writer.Write(unknown2);
+                writer.Write(entry.Unknown2 ?? 0);
             }
         }
     }
