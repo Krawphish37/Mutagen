@@ -599,7 +599,7 @@
     <Fields>
       <FormLinkOrIndex refName="PlacedNpc" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <Int32 name="SecondParameter" />
+      <Enum name="SecondParameter" enumName="CrimeType" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
@@ -1633,7 +1633,7 @@
   </Object>
   <Object name="GetCauseofDeathConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <Int32 name="FirstParameter" />
+      <Enum name="FirstParameter" enumName="DamageCauseType" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2413,7 +2413,7 @@
   </Object>
   <Object name="GetCurrentDeliveryTypeConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <Int32 name="FirstParameter" />
+      <Enum name="FirstParameter" enumName="CastSource" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
@@ -2509,13 +2509,13 @@
     <Fields>
       <FormLink refName="Spell" name="FirstParameter" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
-      <Int32 name="SecondParameter" />
+      <Enum name="SecondParameter" enumName="CastSource" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="SpellHasKeywordConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration">
     <Fields>
-      <Int32 name="FirstParameter" />
+      <Enum name="FirstParameter" enumName="CastSource" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" />
       <FormLink refName="Keyword" name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" />

@@ -150,6 +150,9 @@
     <Compile Include="Enums\Perspective.cs" />
     <Compile Include="Enums\Pronoun.cs" />
     <Compile Include="Enums\Size.cs" />
+    <Compile Include="Enums\CrimeType.cs" />
+    <Compile Include="Enums\DamageCauseType.cs" />
+    <Compile Include="Enums\CastSource.cs" />
     <Compile Include="Enums\Skill.cs" />
     <Compile Include="Enums\SoundLevel.cs" />
     <Compile Include="Enums\Stagger.cs" />
