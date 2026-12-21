@@ -10777,6 +10777,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.AmbienceSets.RemapLinks(mapping);
             obj.LayeredMaterialSwaps.RemapLinks(mapping);
             obj.TerminalMenus.RemapLinks(mapping);
+            obj.EffectSequences.RemapLinks(mapping);
             obj.SecondaryDamageLists.RemapLinks(mapping);
             obj.Clouds.RemapLinks(mapping);
             obj.FogVolumes.RemapLinks(mapping);
@@ -18482,6 +18483,10 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     yield return item;
                 }
+            }
+            foreach (var item in obj.EffectSequences.EnumerateFormLinks(iterateNestedRecords))
+            {
+                yield return item;
             }
             foreach (var item in obj.SecondaryDamageLists.EnumerateFormLinks(iterateNestedRecords))
             {
