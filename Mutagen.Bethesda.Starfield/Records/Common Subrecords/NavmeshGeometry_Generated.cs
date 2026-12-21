@@ -2844,17 +2844,9 @@ namespace Mutagen.Bethesda.Starfield
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.GridMax);
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<INavmeshGridArrayGetter>.Instance.Write(
+            NavmeshGeometryBinaryWriteTranslation.WriteBinaryGridArrays(
                 writer: writer,
-                items: item.GridArrays,
-                transl: (MutagenWriter subWriter, INavmeshGridArrayGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((NavmeshGridArrayBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
+                item: item);
             if (!item.Versioning.HasFlag(NavmeshGeometry.VersioningBreaks.Break0))
             {
                 writer.Write(item.Unknown3);
@@ -2870,6 +2862,19 @@ namespace Mutagen.Bethesda.Starfield
             INavmeshGeometryGetter item)
         {
             WriteBinaryParentCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryGridArraysCustom(
+            MutagenWriter writer,
+            INavmeshGeometryGetter item);
+
+        public static void WriteBinaryGridArrays(
+            MutagenWriter writer,
+            INavmeshGeometryGetter item)
+        {
+            WriteBinaryGridArraysCustom(
                 writer: writer,
                 item: item);
         }
@@ -2984,11 +2989,10 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridMax");
             item.GridMax = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "GridArrays");
-            item.GridArrays.SetTo(
-                Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<NavmeshGridArray>.Instance.Parse(
-                    reader: frame,
-                    transl: NavmeshGridArray.TryCreateFromBinary));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "GridArrays");
+            NavmeshGeometryBinaryCreateTranslation.FillBinaryGridArraysCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
@@ -3001,6 +3005,10 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static partial void FillBinaryParentCustom(
+            MutagenFrame frame,
+            INavmeshGeometry item);
+
+        public static partial void FillBinaryGridArraysCustom(
             MutagenFrame frame,
             INavmeshGeometry item);
 
@@ -3117,8 +3125,8 @@ namespace Mutagen.Bethesda.Starfield
         public P3Float GridMin => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(WaypointsEndingPos + 0xC, 0xC));
         public P3Float GridMax => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(WaypointsEndingPos + 0x18, 0xC));
         #region GridArrays
-        public IReadOnlyList<INavmeshGridArrayGetter> GridArrays => BinaryOverlayList.FactoryByLazyParse<INavmeshGridArrayGetter>(_structData.Slice(WaypointsEndingPos + 0x24), _package, (s, p) => NavmeshGridArrayBinaryOverlay.NavmeshGridArrayFactory(s, p));
         protected int GridArraysEndingPos;
+        partial void CustomGridArraysEndPos();
         #endregion
         public Int32 Unknown3 => _structData.Length <= GridArraysEndingPos + 0x0 ? default(Int32) : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(GridArraysEndingPos + 0x0, 0x4));
         partial void CustomFactoryEnd(
@@ -3148,7 +3156,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.CoverEndingPos = ret.DoorTrianglesEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.DoorTrianglesEndingPos)) * 12 + 4;
             ret.CoverTriangleMappingsEndingPos = ret.CoverEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.CoverEndingPos)) * 4 + 4;
             ret.WaypointsEndingPos = ret.CoverTriangleMappingsEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.CoverTriangleMappingsEndingPos)) * 18 + 4;
-            ret.GridArraysEndingPos = ret._structData.Length;
+            ret.CustomGridArraysEndPos();
         }
 
         public static INavmeshGeometryGetter NavmeshGeometryFactory(

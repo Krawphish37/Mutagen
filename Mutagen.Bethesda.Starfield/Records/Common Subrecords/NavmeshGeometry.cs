@@ -18,6 +18,23 @@ public partial class NavmeshGeometry
     
 partial class NavmeshGeometryBinaryCreateTranslation
 {
+    /// <summary>
+    /// GridSize x GridSize arrays, each a 4-byte count and that many Int16. Unknown3 follows them, so the arrays
+    /// can't be read to the end of the subrecord.
+    /// </summary>
+    public static partial void FillBinaryGridArraysCustom(MutagenFrame frame, INavmeshGeometry item)
+    {
+        long arrays = (long)item.GridSize * item.GridSize;
+        for (long i = 0; i < arrays; i++)
+        {
+            // A whole array must be left (as the overlay checks): its count, then that many Int16
+            if (frame.Remaining < 4) break;
+            int count = frame.GetInt32();
+            if (count < 0 || count > (frame.Remaining - 4) / 2) break;
+            item.GridArrays.Add(NavmeshGridArray.CreateFromBinary(frame));
+        }
+    }
+
     public static partial void FillBinaryParentCustom(MutagenFrame frame, INavmeshGeometry item)
     {
         item.Parent = GetBinaryParent(frame);
@@ -46,6 +63,14 @@ partial class NavmeshGeometryBinaryCreateTranslation
 
 partial class NavmeshGeometryBinaryWriteTranslation
 {
+    public static partial void WriteBinaryGridArraysCustom(MutagenWriter writer, INavmeshGeometryGetter item)
+    {
+        foreach (var array in item.GridArrays)
+        {
+            array.WriteToBinary(writer);
+        }
+    }
+
     public static partial void WriteBinaryParentCustom(MutagenWriter writer, INavmeshGeometryGetter item)
     {
         item.Parent.WriteToBinary(writer);
@@ -59,6 +84,44 @@ partial class NavmeshGeometryBinaryOverlay
             _structData,
             _package,
             trianglesStartPos: VerticesEndingPos);
+
+    private IReadOnlyList<INavmeshGridArrayGetter>? _gridArrays;
+    public IReadOnlyList<INavmeshGridArrayGetter> GridArrays => _gridArrays ??= ReadGridArrays();
+
+    /// <summary>Whether a whole grid array (its 4-byte count and that many Int16) lies at <paramref name="pos"/></summary>
+    internal static bool HoldsGridArray(ReadOnlyMemorySlice<byte> data, int pos, out int length)
+    {
+        length = 0;
+        if (data.Length - pos < 4) return false;
+        int count = BinaryPrimitives.ReadInt32LittleEndian(data.Slice(pos));
+        if (count < 0 || count > (data.Length - pos - 4) / 2) return false;
+        length = 4 + count * 2;
+        return true;
+    }
+
+    private IReadOnlyList<INavmeshGridArrayGetter> ReadGridArrays()
+    {
+        var ret = new List<INavmeshGridArrayGetter>();
+        int pos = WaypointsEndingPos + 0x24;
+        long arrays = (long)GridSize * GridSize;
+        for (long i = 0; i < arrays && HoldsGridArray(_structData, pos, out var length); i++)
+        {
+            ret.Add(NavmeshGridArrayBinaryOverlay.NavmeshGridArrayFactory(_structData.Slice(pos, length), _package));
+            pos += length;
+        }
+        return ret;
+    }
+
+    partial void CustomGridArraysEndPos()
+    {
+        int pos = WaypointsEndingPos + 0x24;
+        long arrays = (long)GridSize * GridSize;
+        for (long i = 0; i < arrays && HoldsGridArray(_structData, pos, out var length); i++)
+        {
+            pos += length;
+        }
+        GridArraysEndingPos = pos;
+    }
 
     public partial IANavmeshParentGetter GetParentCustom(int location)
     {

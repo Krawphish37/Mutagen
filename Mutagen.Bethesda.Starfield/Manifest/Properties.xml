@@ -6658,7 +6658,7 @@
     <Property name="GridMaxDistance" type="P2Float" field="P2Float" nullable="false" binary="Normal" />
     <Property name="GridMin" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
     <Property name="GridMax" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
-    <Property name="GridArrays" type="ExtendedList&lt;NavmeshGridArray&gt;" field="List" nullable="false" binary="Normal" />
+    <Property name="GridArrays" type="ExtendedList&lt;NavmeshGridArray&gt;" field="List" nullable="false" binary="Custom" reader="GridArrays" />
     <Break />
     <Property name="Unknown3" type="Int32" field="Int32" nullable="false" binary="Normal" />
   </Object>
