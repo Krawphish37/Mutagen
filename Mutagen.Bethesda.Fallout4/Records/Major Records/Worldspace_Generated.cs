@@ -4754,20 +4754,13 @@ namespace Mutagen.Bethesda.Fallout4
         }
         
         #region Duplicate
-        private static readonly Worldspace.TranslationMask DuplicateMask = new(defaultOn: true)
-        {
-            TopCell = false,
-            SubCells = false,
-        };
-        private static readonly TranslationCrystal DuplicateCrystal = DuplicateMask.GetCrystal();
-        
         public Worldspace Duplicate(
             IWorldspaceGetter item,
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
             var newRec = new Worldspace(formKey, item.FormVersion);
-            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask ?? DuplicateCrystal);
+            newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask);
             return newRec;
         }
         
