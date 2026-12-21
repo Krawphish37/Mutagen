@@ -2283,7 +2283,7 @@
     <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
   </Object>
   <Object name="GameSettingBool" baseClass="GameSetting" objType="Record" recordTypes="GMST">
-    <Property name="Data" type="Boolean" field="Bool" nullable="true" binary="Custom" subrecords="DATA" reader="Data" />
+    <Property name="Data" type="Boolean" field="Bool" nullable="true" binary="Custom" subrecords="DATA" reader="Data" fills="Data" />
   </Object>
   <Object name="GameSettingFloat" baseClass="GameSetting" objType="Record" recordTypes="GMST">
     <Property name="Data" type="Single" field="Float" nullable="true" binary="Normal" subrecords="DATA" />
