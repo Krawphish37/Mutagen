@@ -242,7 +242,8 @@
       <Float name="WidthScale" />
       <Float name="HeightScale" />
       <Float name="UnknownFloat" />
-      <UInt32 name="UnknownInt" />
+      <Bool name="UnknownInt" byteLength="1" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="PlacedObjectCollision" objType="Subrecord" recordType="XCOL" >
