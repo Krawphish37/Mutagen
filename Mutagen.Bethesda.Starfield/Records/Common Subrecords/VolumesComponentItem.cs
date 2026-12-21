@@ -1,5 +1,6 @@
 ﻿using System.Buffers.Binary;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 
 namespace Mutagen.Bethesda.Starfield;
 
@@ -57,7 +58,9 @@ partial class VolumesComponentItemBinaryCreateTranslation
         MutagenFrame frame,
         IVolumesComponentItem item)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Ender));
         item.Ender.CopyInFromBinary(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 
