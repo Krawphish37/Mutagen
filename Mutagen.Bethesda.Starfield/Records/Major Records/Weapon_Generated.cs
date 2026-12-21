@@ -531,7 +531,7 @@ namespace Mutagen.Bethesda.Starfield
         public Int32 WAUDUnknown2 { get; set; } = default(Int32);
         #endregion
         #region WTURUnknown1
-        public Boolean WTURUnknown1 { get; set; } = default(Boolean);
+        public Byte WTURUnknown1 { get; set; } = default(Byte);
         #endregion
         #region WTURUnknown2
         public Single WTURUnknown2 { get; set; } = default(Single);
@@ -6937,7 +6937,7 @@ namespace Mutagen.Bethesda.Starfield
         new SoundReference FastEquip { get; set; }
         new SoundLevel SoundLevel { get; set; }
         new Int32 WAUDUnknown2 { get; set; }
-        new Boolean WTURUnknown1 { get; set; }
+        new Byte WTURUnknown1 { get; set; }
         new Single WTURUnknown2 { get; set; }
         new Single WTURUnknown3 { get; set; }
         new Single WTURUnknown4 { get; set; }
@@ -7171,7 +7171,7 @@ namespace Mutagen.Bethesda.Starfield
         ISoundReferenceGetter FastEquip { get; }
         SoundLevel SoundLevel { get; }
         Int32 WAUDUnknown2 { get; }
-        Boolean WTURUnknown1 { get; }
+        Byte WTURUnknown1 { get; }
         Single WTURUnknown2 { get; }
         Single WTURUnknown3 { get; }
         Single WTURUnknown4 { get; }
@@ -7837,7 +7837,7 @@ namespace Mutagen.Bethesda.Starfield
             item.FastEquip.Clear();
             item.SoundLevel = default(SoundLevel);
             item.WAUDUnknown2 = default(Int32);
-            item.WTURUnknown1 = default(Boolean);
+            item.WTURUnknown1 = default(Byte);
             item.WTURUnknown2 = default(Single);
             item.WTURUnknown3 = default(Single);
             item.WTURUnknown4 = default(Single);
@@ -12856,7 +12856,7 @@ namespace Mutagen.Bethesda.Starfield
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown1");
-                    item.WTURUnknown1 = dataFrame.ReadBoolean();
+                    item.WTURUnknown1 = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WTURUnknown2");
@@ -13736,7 +13736,7 @@ namespace Mutagen.Bethesda.Starfield
         #region WTURUnknown1
         private int _WTURUnknown1Location => _WTURLocation!.Value.Min;
         private bool _WTURUnknown1_IsSet => _WTURLocation.HasValue && _WTURLocation!.Value.Max - _WTURUnknown1Location + 1 >= 1;
-        public Boolean WTURUnknown1 => _WTURUnknown1_IsSet ? _recordData.Slice(_WTURUnknown1Location, 1)[0] >= 1 : default(Boolean);
+        public Byte WTURUnknown1 => _WTURUnknown1_IsSet ? _recordData.Span[_WTURUnknown1Location] : default(Byte);
         #endregion
         #region WTURUnknown2
         private int _WTURUnknown2Location => _WTURLocation!.Value.Min + 0x1;

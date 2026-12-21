@@ -7734,7 +7734,7 @@
     <Property name="VolumetricIntensity" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
     <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="24" length="4" />
     <Break />
-    <Property name="Unknown2" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="28" length="1" />
+    <Property name="Unknown2" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="28" length="1" />
     <Property name="Unknown3" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="29" length="3" />
   </Object>
   <Object name="PlacedObjectMapMarker" objType="Subrecord" recordTypes="FNAM">
@@ -7750,7 +7750,7 @@
     <Property name="WidthScale" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="HeightScale" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="UnknownFloat" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="UnknownInt" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="12" length="1" />
+    <Property name="UnknownInt" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="12" length="1" />
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="13" length="3" />
   </Object>
   <Object name="PlacedObjectShipArrival" objType="Subrecord" recordTypes="XSAD">
@@ -9725,7 +9725,7 @@
     <Property name="FastEquip" type="SoundReference" field="Loqui" nullable="false" binary="Normal" data="WAUD" offset="240" length="40" />
     <Property name="SoundLevel" type="SoundLevel" field="Enum" nullable="false" binary="Normal" data="WAUD" offset="280" length="4" />
     <Property name="WAUDUnknown2" type="Int32" field="Int32" nullable="false" binary="Normal" data="WAUD" offset="284" length="4" />
-    <Property name="WTURUnknown1" type="Boolean" field="Bool" nullable="false" binary="Normal" data="WTUR" offset="0" length="1" />
+    <Property name="WTURUnknown1" type="Byte" field="UInt8" nullable="false" binary="Normal" data="WTUR" offset="0" length="1" />
     <Property name="WTURUnknown2" type="Single" field="Float" nullable="false" binary="Normal" data="WTUR" offset="1" length="4" />
     <Property name="WTURUnknown3" type="Single" field="Float" nullable="false" binary="Normal" data="WTUR" offset="5" length="4" />
     <Property name="WTURUnknown4" type="Single" field="Float" nullable="false" binary="Normal" data="WTUR" offset="9" length="4" />

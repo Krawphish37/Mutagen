@@ -76,7 +76,7 @@ namespace Mutagen.Bethesda.Starfield
         public UInt32 Unknown1 { get; set; } = default(UInt32);
         #endregion
         #region Unknown2
-        public Boolean Unknown2 { get; set; } = default(Boolean);
+        public Byte Unknown2 { get; set; } = default(Byte);
         #endregion
         #region Unknown3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -735,7 +735,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single NearClip { get; set; }
         new Single VolumetricIntensity { get; set; }
         new UInt32 Unknown1 { get; set; }
-        new Boolean Unknown2 { get; set; }
+        new Byte Unknown2 { get; set; }
         new MemorySlice<Byte> Unknown3 { get; set; }
     }
 
@@ -759,7 +759,7 @@ namespace Mutagen.Bethesda.Starfield
         Single NearClip { get; }
         Single VolumetricIntensity { get; }
         UInt32 Unknown1 { get; }
-        Boolean Unknown2 { get; }
+        Byte Unknown2 { get; }
         ReadOnlyMemorySlice<Byte> Unknown3 { get; }
 
     }
@@ -1033,7 +1033,7 @@ namespace Mutagen.Bethesda.Starfield
             item.NearClip = default(Single);
             item.VolumetricIntensity = default(Single);
             item.Unknown1 = default(UInt32);
-            item.Unknown2 = default(Boolean);
+            item.Unknown2 = default(Byte);
             item.Unknown3 = new byte[3];
         }
         
@@ -1537,7 +1537,7 @@ namespace Mutagen.Bethesda.Starfield
                 return;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = frame.ReadBoolean();
+            item.Unknown2 = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
             item.Unknown3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
@@ -1615,7 +1615,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single NearClip => _structData.Slice(0x10, 0x4).Float();
         public Single VolumetricIntensity => _structData.Slice(0x14, 0x4).Float();
         public UInt32 Unknown1 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x18, 0x4));
-        public Boolean Unknown2 => _structData.Length <= 0x1C ? default(Boolean) : _structData.Slice(0x1C, 0x1)[0] >= 1;
+        public Byte Unknown2 => _structData.Length <= 0x1C ? default(Byte) : _structData.Span[0x1C];
         public ReadOnlyMemorySlice<Byte> Unknown3 => _structData.Span.Length <= 0x1D ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x1D, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

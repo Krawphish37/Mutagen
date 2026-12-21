@@ -82,7 +82,7 @@
       </Data>
       <Data recordType="WTUR" >
         <Fields>
-          <Bool name="WTURUnknown1" byteLength="1" unknown="true" />
+          <UInt8 name="WTURUnknown1" unknown="true" />
           <Float name="WTURUnknown2" unknown="true" />
           <Float name="WTURUnknown3" unknown="true" />
           <Float name="WTURUnknown4" unknown="true" />

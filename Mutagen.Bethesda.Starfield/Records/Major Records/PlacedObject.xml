@@ -212,7 +212,7 @@
       <Float name="VolumetricIntensity" />
       <UInt32 name="Unknown1" />
       <Break />
-      <Bool name="Unknown2" byteLength="1" />
+      <UInt8 name="Unknown2" />
       <ByteArray name="Unknown3" byteLength="3" nullable="False" />
     </Fields>
   </Object>
@@ -242,7 +242,7 @@
       <Float name="WidthScale" />
       <Float name="HeightScale" />
       <Float name="UnknownFloat" />
-      <Bool name="UnknownInt" byteLength="1" />
+      <UInt8 name="UnknownInt" />
       <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>

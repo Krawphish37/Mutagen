@@ -61,7 +61,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single UnknownFloat { get; set; } = default(Single);
         #endregion
         #region UnknownInt
-        public Boolean UnknownInt { get; set; } = default(Boolean);
+        public Byte UnknownInt { get; set; } = default(Byte);
         #endregion
         #region Unknown
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -557,7 +557,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single WidthScale { get; set; }
         new Single HeightScale { get; set; }
         new Single UnknownFloat { get; set; }
-        new Boolean UnknownInt { get; set; }
+        new Byte UnknownInt { get; set; }
         new MemorySlice<Byte> Unknown { get; set; }
     }
 
@@ -576,7 +576,7 @@ namespace Mutagen.Bethesda.Starfield
         Single WidthScale { get; }
         Single HeightScale { get; }
         Single UnknownFloat { get; }
-        Boolean UnknownInt { get; }
+        Byte UnknownInt { get; }
         ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
@@ -840,7 +840,7 @@ namespace Mutagen.Bethesda.Starfield
             item.WidthScale = default(Single);
             item.HeightScale = default(Single);
             item.UnknownFloat = default(Single);
-            item.UnknownInt = default(Boolean);
+            item.UnknownInt = default(Byte);
             item.Unknown = new byte[3];
         }
         
@@ -1243,7 +1243,7 @@ namespace Mutagen.Bethesda.Starfield
             item.UnknownFloat = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownInt");
-            item.UnknownInt = frame.ReadBoolean();
+            item.UnknownInt = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
@@ -1316,7 +1316,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single WidthScale => _structData.Slice(0x0, 0x4).Float();
         public Single HeightScale => _structData.Slice(0x4, 0x4).Float();
         public Single UnknownFloat => _structData.Slice(0x8, 0x4).Float();
-        public Boolean UnknownInt => _structData.Slice(0xC, 0x1)[0] >= 1;
+        public Byte UnknownInt => _structData.Span[0xC];
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0xD, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
