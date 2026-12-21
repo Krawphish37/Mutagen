@@ -6,7 +6,7 @@
       <Enum name="Flags" enumName="Scene.Flag" byteLength="4" recordType="FNAM" />
       <RefList name="Phases" refName="ScenePhase" />
       <RefList name="Actors" refName="SceneActor" />
-      <RefList name="Actions" refName="ASceneAction" recordType="ANAM" binary="Custom" />
+      <RefList name="Actions" refName="ASceneAction" recordType="ANAM" binary="Custom" selectedBy="subrecord:ANAM:UInt16" selectorEnum="SceneBinaryCreateTranslation.ActionType" fills="Actions" />
       <FormLink name="Quest" refName="Quest" recordType="PNAM" />
       <UInt32 name="LastActionIndex" recordType="INAM" />
       <!-- Five 4-byte values: 20 bytes in all 10,090 scenes of the official plugins -->
@@ -56,10 +56,10 @@
   </Object>
   <Object name="SceneAdapter" baseClass="AVirtualMachineAdapter" recordType="VMAD" objType="Subrecord">
     <Fields>
-      <RefDirect name="ScriptFragments" refName="SceneScriptFragments" binary="Custom" nullable="True" />
+      <RefDirect name="ScriptFragments" refName="SceneScriptFragments" binary="Custom" nullable="True" fills="ScriptFragments" />
     </Fields>
   </Object>
-  <Object name="SceneScriptFragments" baseClass="ScriptFragments" objType="Subrecord">
+  <Object name="SceneScriptFragments" baseClass="ScriptFragments" objType="Subrecord" enteredBy="SceneScriptFragments.ReadFragments">
     <Fields>
       <RefList name="PhaseFragments" refName="ScenePhaseFragment" counterLength="2" />
     </Fields>
@@ -83,8 +83,8 @@
     <Fields>
       <Marker name="StartMarker" recordType="HNAM" nullable="False" />
       <String name="Name" recordType="NAM0" />
-      <RefList name="StartConditions" refName="Condition" binary="Custom" />
-      <RefList name="CompletionConditions" refName="Condition" binary="Custom" markerType="NEXT" />
+      <RefList name="StartConditions" refName="Condition" binary="Custom" fills="StartConditions" />
+      <RefList name="CompletionConditions" refName="Condition" binary="Custom" markerType="NEXT" fills="CompletionConditions" />
       <UInt32 name="EditorWidth" recordType="WNAM" />
       <Enum name="Flags" enumName="ScenePhase.Flag" byteLength="2" recordType="FNAM" />
       <RefDirect name="PhaseSetParentQuestStage" refName="SceneSetParentQuestStage" />
@@ -110,7 +110,7 @@
       <UInt32 name="EndPhase" recordType="ENAM" nullable="false" />
     </Fields>
   </Object>
-  <Object name="DialogueSceneAction" objType="Subrecord" baseClass="ASceneAction">
+  <Object name="DialogueSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Dialogue">
     <Fields>
       <FormLink name="Topic" refName="DialogTopic" recordType="DATA" />
       <Float name="LoopingMax" recordType="DMAX" />
@@ -120,14 +120,14 @@
       <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
     </Fields>
   </Object>
-  <Object name="PackageSceneAction" objType="Subrecord" baseClass="ASceneAction">
+  <Object name="PackageSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Package">
     <Fields>
       <List name="Packages">
         <FormLink refName="Package" recordType="PNAM" />
       </List>
     </Fields>
   </Object>
-  <Object name="TimerSceneAction" objType="Subrecord" baseClass="ASceneAction">
+  <Object name="TimerSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Timer">
     <Fields>
       <Float name="MaxSeconds" recordType="SNAM" />
       <Float name="MinSeconds" recordType="TNAM" />
@@ -136,7 +136,7 @@
       <Int16 name="INTV" recordType="INTV" />
     </Fields>
   </Object>
-  <Object name="PlayerDialogueSceneAction" objType="Subrecord" baseClass="ASceneAction">
+  <Object name="PlayerDialogueSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="PlayerDialogue">
     <Fields>
       <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
       <RefDirect name="HNAM" refName="HeadTracking" nullable="false" />
@@ -158,7 +158,7 @@
       <FormLink name="NpcResponse" refName="DialogTopic" recordType="ESCS" nullable="False" />
     </Fields>
   </Object>
-  <Object name="StartSceneAction" objType="Subrecord" baseClass="ASceneAction">
+  <Object name="StartSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="StartScene">
     <Fields>
       <RefList name="StartScenes" refName="StartScene" />
       <Bool name="HTID" recordType="HTID" boolAsMarker="True" unknown="true" />
@@ -174,7 +174,7 @@
       <RefList name="Conditions" refName="Condition" counterRecType="CITC" />
     </Fields>
   </Object>
-  <Object name="RadioSceneAction" objType="Subrecord" baseClass="ASceneAction">
+  <Object name="RadioSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Radio">
     <Fields>
       <FormLink name="Topic" recordType="DATA" refName="DialogTopic" nullable="false" />
       <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
@@ -182,7 +182,7 @@
       <FormLink name="DialogueSubtype" recordType="VENC" refName="Keyword" />
     </Fields>
   </Object>
-  <Object name="MoveSceneAction" objType="Subrecord" baseClass="ASceneAction">
+  <Object name="MoveSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Move">
     <Fields>
       <Bool name="DNAM" recordType="DNAM" boolAsMarker="True" unknown="true" />
       <Bool name="NVCI" recordType="NVCI" boolAsMarker="True" unknown="true" />
@@ -196,7 +196,7 @@
       <Int32 name="FLMV" recordType="FLMV" nullable="false" />
     </Fields>
   </Object>
-  <Object name="CameraSceneAction" objType="Subrecord" baseClass="ASceneAction">
+  <Object name="CameraSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Camera">
     <Fields>
       <RefList name="CameraShots" refName="CameraSceneShot" />
     </Fields>
@@ -222,7 +222,7 @@
       <RefList name="Conditions" refName="Condition" />
     </Fields>
   </Object>
-  <Object name="FxSceneAction" objType="Subrecord" baseClass="ASceneAction">
+  <Object name="FxSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="FX">
     <Fields>
       <FormLink name="REPL" refName="ImageSpaceAdapter" recordType="REPL" nullable="false" />
       <Float name="HNAM" recordType="HNAM" nullable="false" />
@@ -235,12 +235,12 @@
       <Int32 name="LVLO" recordType="LVLO" unknown="true" />
     </Fields>
   </Object>
-  <Object name="AnimationSceneAction" objType="Subrecord" baseClass="ASceneAction">
+  <Object name="AnimationSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Animation">
     <Fields>
       <RefList name="Animations" refName="Animation" />
     </Fields>
   </Object>
-  <Object name="TimelineSceneAction" objType="Subrecord" baseClass="ASceneAction">
+  <Object name="TimelineSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Timeline">
     <Fields>
       <Int32 name="TNAM" recordType="TNAM" unknown="true" />
       <Float name="SNAM" recordType="SNAM" unknown="true" />

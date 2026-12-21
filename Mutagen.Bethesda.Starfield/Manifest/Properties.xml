@@ -8472,7 +8472,7 @@
     <Property name="Flags" type="Scene.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="Phases" type="ExtendedList&lt;ScenePhase&gt;" field="List" nullable="false" binary="Normal" subrecords="HNAM" />
     <Property name="Actors" type="ExtendedList&lt;SceneActor&gt;" field="List" nullable="false" binary="Normal" subrecords="ALID" />
-    <Property name="Actions" type="ExtendedList&lt;ASceneAction&gt;" field="List" nullable="true" binary="Custom" subrecords="ANAM" reader="Actions" />
+    <Property name="Actions" type="ExtendedList&lt;ASceneAction&gt;" field="List" nullable="true" binary="Custom" subrecords="ANAM" reader="Actions" fills="Actions" />
     <Property name="Quest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PNAM" />
     <Property name="LastActionIndex" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="INAM" />
     <Property name="VNAM1" type="Int32" field="Int32" nullable="false" binary="Normal" data="VNAM" offset="0" length="4" />
@@ -8508,7 +8508,7 @@
     <Property name="BehaviorFlags" type="SceneActor.BehaviorFlag" field="Enum" nullable="false" binary="Normal" subrecords="DNAM" />
   </Object>
   <Object name="SceneAdapter" baseClass="AVirtualMachineAdapter" objType="Subrecord" recordTypes="VMAD">
-    <Property name="ScriptFragments" type="SceneScriptFragments" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" />
+    <Property name="ScriptFragments" type="SceneScriptFragments" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" fills="ScriptFragments" />
   </Object>
   <Object name="SceneCollection" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="SCCO">
     <Property name="Quest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
@@ -8524,8 +8524,8 @@
   <Object name="ScenePhase" objType="Subrecord" recordTypes="HNAM">
     <Marker subrecord="HNAM" />
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM0" />
-    <Property name="StartConditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Custom" subrecords="CTDA" reader="StartConditions" />
-    <Property name="CompletionConditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Custom" subrecords="NEXT" reader="CompletionConditions" />
+    <Property name="StartConditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Custom" subrecords="CTDA" reader="StartConditions" fills="StartConditions" />
+    <Property name="CompletionConditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Custom" subrecords="NEXT" reader="CompletionConditions" fills="CompletionConditions" />
     <Property name="EditorWidth" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="WNAM" />
     <Property name="Flags" type="ScenePhase.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="PhaseSetParentQuestStage" type="SceneSetParentQuestStage" field="Loqui" nullable="true" binary="Normal" subrecords="SCQS" />
@@ -8539,8 +8539,8 @@
     <Property name="ScriptName" type="String" field="String" nullable="false" binary="Normal" offset="6" />
     <Property name="FragmentName" type="String" field="String" nullable="false" binary="Normal" />
   </Object>
-  <Object name="SceneScriptFragments" baseClass="ScriptFragments" objType="Subrecord" enteredBy="ScriptFragments.ReadFragments">
-    <Property name="PhaseFragments" type="ExtendedList&lt;ScenePhaseFragment&gt;" field="List" nullable="false" binary="Normal" filledBy="ScriptFragments.ReadFragments" />
+  <Object name="SceneScriptFragments" baseClass="ScriptFragments" objType="Subrecord" enteredBy="SceneScriptFragments.ReadFragments">
+    <Property name="PhaseFragments" type="ExtendedList&lt;ScenePhaseFragment&gt;" field="List" nullable="false" binary="Normal" filledBy="SceneScriptFragments.ReadFragments" />
   </Object>
   <Object name="SceneSetParentQuestStage" objType="Subrecord" recordTypes="SCQS">
     <Property name="OnBegin" type="Int16" field="Int16" nullable="false" binary="Normal" offset="0" length="2" />
