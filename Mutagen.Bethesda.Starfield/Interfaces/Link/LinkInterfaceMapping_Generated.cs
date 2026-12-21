@@ -372,6 +372,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 Ammunition_Registration.Instance,
                 Armor_Registration.Instance,
                 AudioOcclusionPrimitive_Registration.Instance,
+                BendableSpline_Registration.Instance,
                 BiomeMarker_Registration.Instance,
                 Container_Registration.Instance,
                 Flora_Registration.Instance,

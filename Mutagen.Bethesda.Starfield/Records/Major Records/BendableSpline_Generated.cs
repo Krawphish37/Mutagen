@@ -996,6 +996,7 @@ namespace Mutagen.Bethesda.Starfield
         IHaveVirtualMachineAdapter,
         ILoquiObjectSetter<IBendableSplineInternal>,
         IObjectBoundedOptional,
+        IPlaceableObject,
         IScripted,
         IStarfieldMajorRecordInternal
     {
@@ -1037,6 +1038,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IBendableSplineGetter>,
         IMapsToGetter<IBendableSplineGetter>,
         IObjectBoundedOptionalGetter,
+        IPlaceableObjectGetter,
         IScriptedGetter
     {
         static new ILoquiRegistration StaticRegistration => BendableSpline_Registration.Instance;
