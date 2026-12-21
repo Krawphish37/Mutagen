@@ -6,9 +6,11 @@
       <String name="ANAM" recordType="ANAM" />
       <RefDirect name="Size" recordType="DNAM" refName="SurfaceBlockIntItem" nullable="False" />
       <RefDirect name="ENAM" recordType="ENAM" refName="SurfaceBlockFloatItem" nullable="False" />
-      <ByteArray name="FNAM" recordType="FNAM" />
+      <List name="FNAM" recordType="FNAM">
+        <UInt16 />
+      </List>
       <UInt8 name="GNAM" recordType="GNAM" />
-      <UInt16 name="HNAM" recordType="HNAM" nullable="False" />
+      <Int16 name="HNAM" recordType="HNAM" nullable="False" />
       <UInt8 name="INAM" recordType="INAM" nullable="False" />
       <UInt8 name="JNAM" recordType="JNAM" nullable="False" />
       <UInt8 name="KNAM" recordType="KNAM" nullable="False" />
@@ -29,8 +31,8 @@
   </Object>
   <Object name="SurfaceBlockFloatItem" objType="Subrecord">
     <Fields>
-      <UInt32 name="First" />
-      <UInt32 name="Second" />
+      <Float name="First" />
+      <Float name="Second" />
     </Fields>
   </Object>
 </Loqui>

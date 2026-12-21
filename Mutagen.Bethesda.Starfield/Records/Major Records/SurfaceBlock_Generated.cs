@@ -88,14 +88,17 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region FNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _FNAM;
-        public MemorySlice<Byte>? FNAM
+        private ExtendedList<UInt16>? _FNAM;
+        public ExtendedList<UInt16>? FNAM
         {
             get => this._FNAM;
             set => this._FNAM = value;
         }
+        #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ISurfaceBlockGetter.FNAM => this.FNAM;
+        IReadOnlyList<UInt16>? ISurfaceBlockGetter.FNAM => _FNAM;
+        #endregion
+
         #endregion
         #region GNAM
         public Byte? GNAM { get; set; }
@@ -103,7 +106,7 @@ namespace Mutagen.Bethesda.Starfield
         Byte? ISurfaceBlockGetter.GNAM => this.GNAM;
         #endregion
         #region HNAM
-        public UInt16 HNAM { get; set; } = default(UInt16);
+        public Int16 HNAM { get; set; } = default(Int16);
         #endregion
         #region INAM
         public Byte INAM { get; set; } = default(Byte);
@@ -193,7 +196,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ANAM = initialValue;
                 this.Size = new MaskItem<TItem, SurfaceBlockIntItem.Mask<TItem>?>(initialValue, new SurfaceBlockIntItem.Mask<TItem>(initialValue));
                 this.ENAM = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(initialValue, new SurfaceBlockFloatItem.Mask<TItem>(initialValue));
-                this.FNAM = initialValue;
+                this.FNAM = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.GNAM = initialValue;
                 this.HNAM = initialValue;
                 this.INAM = initialValue;
@@ -250,7 +253,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ANAM = ANAM;
                 this.Size = new MaskItem<TItem, SurfaceBlockIntItem.Mask<TItem>?>(Size, new SurfaceBlockIntItem.Mask<TItem>(Size));
                 this.ENAM = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(ENAM, new SurfaceBlockFloatItem.Mask<TItem>(ENAM));
-                this.FNAM = FNAM;
+                this.FNAM = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(FNAM, []);
                 this.GNAM = GNAM;
                 this.HNAM = HNAM;
                 this.INAM = INAM;
@@ -278,7 +281,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ANAM;
             public MaskItem<TItem, SurfaceBlockIntItem.Mask<TItem>?>? Size { get; set; }
             public MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>? ENAM { get; set; }
-            public TItem FNAM;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? FNAM;
             public TItem GNAM;
             public TItem HNAM;
             public TItem INAM;
@@ -376,7 +379,17 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.ENAM.Overall)) return false;
                     if (this.ENAM.Specific != null && !this.ENAM.Specific.All(eval)) return false;
                 }
-                if (!eval(this.FNAM)) return false;
+                if (this.FNAM != null)
+                {
+                    if (!eval(this.FNAM.Overall)) return false;
+                    if (this.FNAM.Specific != null)
+                    {
+                        foreach (var item in this.FNAM.Specific)
+                        {
+                            if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
                 if (!eval(this.GNAM)) return false;
                 if (!eval(this.HNAM)) return false;
                 if (!eval(this.INAM)) return false;
@@ -428,7 +441,17 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.ENAM.Overall)) return true;
                     if (this.ENAM.Specific != null && this.ENAM.Specific.Any(eval)) return true;
                 }
-                if (eval(this.FNAM)) return true;
+                if (this.FNAM != null)
+                {
+                    if (eval(this.FNAM.Overall)) return true;
+                    if (this.FNAM.Specific != null)
+                    {
+                        foreach (var item in this.FNAM.Specific)
+                        {
+                            if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
                 if (eval(this.GNAM)) return true;
                 if (eval(this.HNAM)) return true;
                 if (eval(this.INAM)) return true;
@@ -482,7 +505,20 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ANAM = eval(this.ANAM);
                 obj.Size = this.Size == null ? null : new MaskItem<R, SurfaceBlockIntItem.Mask<R>?>(eval(this.Size.Overall), this.Size.Specific?.Translate(eval));
                 obj.ENAM = this.ENAM == null ? null : new MaskItem<R, SurfaceBlockFloatItem.Mask<R>?>(eval(this.ENAM.Overall), this.ENAM.Specific?.Translate(eval));
-                obj.FNAM = eval(this.FNAM);
+                if (FNAM != null)
+                {
+                    obj.FNAM = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.FNAM.Overall), []);
+                    if (FNAM.Specific != null)
+                    {
+                        var l = new List<(int Index, R Item)>();
+                        obj.FNAM.Specific = l;
+                        foreach (var item in FNAM.Specific)
+                        {
+                            R mask = eval(item.Value);
+                            l.Add((item.Index, mask));
+                        }
+                    }
+                }
                 obj.GNAM = eval(this.GNAM);
                 obj.HNAM = eval(this.HNAM);
                 obj.INAM = eval(this.INAM);
@@ -544,9 +580,26 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         ENAM?.Print(sb);
                     }
-                    if (printMask?.FNAM ?? true)
+                    if ((printMask?.FNAM?.Overall ?? true)
+                        && FNAM is {} FNAMItem)
                     {
-                        sb.AppendItem(FNAM, "FNAM");
+                        sb.AppendLine("FNAM =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(FNAMItem.Overall);
+                            if (FNAMItem.Specific != null)
+                            {
+                                foreach (var subItem in FNAMItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        {
+                                            sb.AppendItem(subItem);
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                     if (printMask?.GNAM ?? true)
                     {
@@ -611,7 +664,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ANAM;
             public MaskItem<Exception?, SurfaceBlockIntItem.ErrorMask?>? Size;
             public MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>? ENAM;
-            public Exception? FNAM;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? FNAM;
             public Exception? GNAM;
             public Exception? HNAM;
             public Exception? INAM;
@@ -689,7 +742,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.ENAM = new MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>(ex, null);
                         break;
                     case SurfaceBlock_FieldIndex.FNAM:
-                        this.FNAM = ex;
+                        this.FNAM = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
                     case SurfaceBlock_FieldIndex.GNAM:
                         this.GNAM = ex;
@@ -751,7 +804,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.ENAM = (MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>?)obj;
                         break;
                     case SurfaceBlock_FieldIndex.FNAM:
-                        this.FNAM = (Exception?)obj;
+                        this.FNAM = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
                     case SurfaceBlock_FieldIndex.GNAM:
                         this.GNAM = (Exception?)obj;
@@ -864,8 +917,25 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 Size?.Print(sb);
                 ENAM?.Print(sb);
+                if (FNAM is {} FNAMItem)
                 {
-                    sb.AppendItem(FNAM, "FNAM");
+                    sb.AppendLine("FNAM =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(FNAMItem.Overall);
+                        if (FNAMItem.Specific != null)
+                        {
+                            foreach (var subItem in FNAMItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    {
+                                        sb.AppendItem(subItem);
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
                 {
                     sb.AppendItem(GNAM, "GNAM");
@@ -911,7 +981,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ANAM = this.ANAM.Combine(rhs.ANAM);
                 ret.Size = this.Size.Combine(rhs.Size, (l, r) => l.Combine(r));
                 ret.ENAM = this.ENAM.Combine(rhs.ENAM, (l, r) => l.Combine(r));
-                ret.FNAM = this.FNAM.Combine(rhs.FNAM);
+                ret.FNAM = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.FNAM?.Overall, rhs.FNAM?.Overall), Noggog.ExceptionExt.Combine(this.FNAM?.Specific, rhs.FNAM?.Specific));
                 ret.GNAM = this.GNAM.Combine(rhs.GNAM);
                 ret.HNAM = this.HNAM.Combine(rhs.HNAM);
                 ret.INAM = this.INAM.Combine(rhs.INAM);
@@ -1163,9 +1233,9 @@ namespace Mutagen.Bethesda.Starfield
         new String? ANAM { get; set; }
         new SurfaceBlockIntItem Size { get; set; }
         new SurfaceBlockFloatItem ENAM { get; set; }
-        new MemorySlice<Byte>? FNAM { get; set; }
+        new ExtendedList<UInt16>? FNAM { get; set; }
         new Byte? GNAM { get; set; }
-        new UInt16 HNAM { get; set; }
+        new Int16 HNAM { get; set; }
         new Byte INAM { get; set; }
         new Byte JNAM { get; set; }
         new Byte KNAM { get; set; }
@@ -1199,9 +1269,9 @@ namespace Mutagen.Bethesda.Starfield
         String? ANAM { get; }
         ISurfaceBlockIntItemGetter Size { get; }
         ISurfaceBlockFloatItemGetter ENAM { get; }
-        ReadOnlyMemorySlice<Byte>? FNAM { get; }
+        IReadOnlyList<UInt16>? FNAM { get; }
         Byte? GNAM { get; }
-        UInt16 HNAM { get; }
+        Int16 HNAM { get; }
         Byte INAM { get; }
         Byte JNAM { get; }
         Byte KNAM { get; }
@@ -1518,9 +1588,9 @@ namespace Mutagen.Bethesda.Starfield
             item.ANAM = default;
             item.Size.Clear();
             item.ENAM.Clear();
-            item.FNAM = default;
+            item.FNAM = null;
             item.GNAM = default;
-            item.HNAM = default(UInt16);
+            item.HNAM = default(Int16);
             item.INAM = default(Byte);
             item.JNAM = default(Byte);
             item.KNAM = default(Byte);
@@ -1648,7 +1718,10 @@ namespace Mutagen.Bethesda.Starfield
             ret.ANAM = string.Equals(item.ANAM, rhs.ANAM);
             ret.Size = MaskItemExt.Factory(item.Size.GetEqualsMask(rhs.Size, include), include);
             ret.ENAM = MaskItemExt.Factory(item.ENAM.GetEqualsMask(rhs.ENAM, include), include);
-            ret.FNAM = MemorySliceExt.SequenceEqual(item.FNAM, rhs.FNAM);
+            ret.FNAM = item.FNAM.CollectionEqualsHelper(
+                rhs.FNAM,
+                (l, r) => l == r,
+                include);
             ret.GNAM = item.GNAM == rhs.GNAM;
             ret.HNAM = item.HNAM == rhs.HNAM;
             ret.INAM = item.INAM == rhs.INAM;
@@ -1745,10 +1818,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ENAM?.Print(sb, "ENAM");
             }
-            if ((printMask?.FNAM ?? true)
+            if ((printMask?.FNAM?.Overall ?? true)
                 && item.FNAM is {} FNAMItem)
             {
-                sb.AppendLine($"FNAM => {SpanExt.ToHexString(FNAMItem)}");
+                sb.AppendLine("FNAM =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in FNAMItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(subItem);
+                        }
+                    }
+                }
             }
             if ((printMask?.GNAM ?? true)
                 && item.GNAM is {} GNAMItem)
@@ -1888,7 +1971,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.FNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.FNAM, rhs.FNAM)) return false;
+                if (!lhs.FNAM.SequenceEqualNullable(rhs.FNAM, (l, r) => l == r)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.GNAM) ?? true))
             {
@@ -1984,9 +2067,12 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.Size);
             hash.Add(item.ENAM);
-            if (item.FNAM is {} FNAMItem)
+            if (item.FNAM is {} FNAMitem)
             {
-                hash.AddBytes(FNAMItem);
+                foreach (var subItem in FNAMitem)
+                {
+                    hash.Add(subItem);
+                }
             }
             if (item.GNAM is {} GNAMitem)
             {
@@ -2240,13 +2326,28 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.FNAM) ?? true))
             {
-                if(rhs.FNAM is {} FNAMrhs)
+                errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.FNAM);
+                try
                 {
-                    item.FNAM = FNAMrhs.ToArray();
+                    if ((rhs.FNAM != null))
+                    {
+                        item.FNAM = 
+                            rhs.FNAM
+                            .ToExtendedList<UInt16>();
+                    }
+                    else
+                    {
+                        item.FNAM = null;
+                    }
                 }
-                else
+                catch (Exception ex)
+                when (errorMask != null)
                 {
-                    item.FNAM = default;
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.GNAM) ?? true))
@@ -2562,15 +2663,16 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams);
             }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UInt16>.Instance.Write(
                 writer: writer,
-                item: item.FNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.FNAM));
+                items: item.FNAM,
+                recordType: translationParams.ConvertToCustom(RecordTypes.FNAM),
+                transl: UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.GNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.GNAM));
-            UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.HNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.HNAM));
@@ -2737,9 +2839,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "FNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.FNAM = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UInt16>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
+                        .CastExtendedList<UInt16>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfaceBlock_FieldIndex.FNAM;
                 }
@@ -2755,7 +2861,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.HNAM = frame.ReadUInt16();
+                    item.HNAM = frame.ReadInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SurfaceBlock_FieldIndex.HNAM;
                 }
@@ -2918,17 +3024,14 @@ namespace Mutagen.Bethesda.Starfield
         private ISurfaceBlockFloatItemGetter? _ENAM;
         public ISurfaceBlockFloatItemGetter ENAM => _ENAM ?? new SurfaceBlockFloatItem();
         #endregion
-        #region FNAM
-        private int? _FNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? FNAM => _FNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
+        public IReadOnlyList<UInt16>? FNAM { get; private set; }
         #region GNAM
         private int? _GNAMLocation;
         public Byte? GNAM => _GNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _GNAMLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
         #endregion
         #region HNAM
         private int? _HNAMLocation;
-        public UInt16 HNAM => _HNAMLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _HNAMLocation.Value, _package.MetaData.Constants)) : default(UInt16);
+        public Int16 HNAM => _HNAMLocation.HasValue ? BinaryPrimitives.ReadInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _HNAMLocation.Value, _package.MetaData.Constants)) : default(Int16);
         #endregion
         #region INAM
         private int? _INAMLocation;
@@ -3067,7 +3170,12 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    _FNAMLocation = (stream.Position - offset);
+                    this.FNAM = BinaryOverlayList.FactoryByStartIndexWithTrigger<UInt16>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 2,
+                        getter: (s, p) => BinaryPrimitives.ReadUInt16LittleEndian(s));
                     return (int)SurfaceBlock_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.GNAM:

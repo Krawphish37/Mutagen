@@ -52,10 +52,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region First
-        public UInt32 First { get; set; } = default(UInt32);
+        public Single First { get; set; } = default(Single);
         #endregion
         #region Second
-        public UInt32 Second { get; set; } = default(UInt32);
+        public Single Second { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -447,8 +447,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ISurfaceBlockFloatItem>,
         ISurfaceBlockFloatItemGetter
     {
-        new UInt32 First { get; set; }
-        new UInt32 Second { get; set; }
+        new Single First { get; set; }
+        new Single Second { get; set; }
     }
 
     public partial interface ISurfaceBlockFloatItemGetter :
@@ -463,8 +463,8 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => SurfaceBlockFloatItem_Registration.Instance;
-        UInt32 First { get; }
-        UInt32 Second { get; }
+        Single First { get; }
+        Single Second { get; }
 
     }
 
@@ -714,8 +714,8 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ISurfaceBlockFloatItem item)
         {
             ClearPartial();
-            item.First = default(UInt32);
-            item.Second = default(UInt32);
+            item.First = default(Single);
+            item.Second = default(Single);
         }
         
         #region Mutagen
@@ -765,8 +765,8 @@ namespace Mutagen.Bethesda.Starfield
             SurfaceBlockFloatItem.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.First = item.First == rhs.First;
-            ret.Second = item.Second == rhs.Second;
+            ret.First = item.First.EqualsWithin(rhs.First);
+            ret.Second = item.Second.EqualsWithin(rhs.Second);
         }
         
         public string Print(
@@ -830,11 +830,11 @@ namespace Mutagen.Bethesda.Starfield
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if ((equalsMask?.GetShouldTranslate((int)SurfaceBlockFloatItem_FieldIndex.First) ?? true))
             {
-                if (lhs.First != rhs.First) return false;
+                if (!lhs.First.EqualsWithin(rhs.First)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceBlockFloatItem_FieldIndex.Second) ?? true))
             {
-                if (lhs.Second != rhs.Second) return false;
+                if (!lhs.Second.EqualsWithin(rhs.Second)) return false;
             }
             return true;
         }
@@ -1006,8 +1006,12 @@ namespace Mutagen.Bethesda.Starfield
             ISurfaceBlockFloatItemGetter item,
             MutagenWriter writer)
         {
-            writer.Write(item.First);
-            writer.Write(item.Second);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.First);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Second);
         }
 
         public void Write(
@@ -1042,10 +1046,10 @@ namespace Mutagen.Bethesda.Starfield
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "First");
-            item.First = frame.ReadUInt32();
+            item.First = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Second");
-            item.Second = frame.ReadUInt32();
+            item.Second = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1112,8 +1116,8 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public UInt32 First => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
-        public UInt32 Second => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public Single First => _structData.Slice(0x0, 0x4).Float();
+        public Single Second => _structData.Slice(0x4, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

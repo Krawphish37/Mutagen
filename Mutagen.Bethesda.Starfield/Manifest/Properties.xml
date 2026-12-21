@@ -8910,9 +8910,9 @@
     <Property name="ANAM" type="String" field="String" nullable="true" binary="Normal" subrecords="ANAM" />
     <Property name="Size" type="SurfaceBlockIntItem" field="Loqui" nullable="false" binary="Normal" subrecords="DNAM" />
     <Property name="ENAM" type="SurfaceBlockFloatItem" field="Loqui" nullable="false" binary="Normal" subrecords="ENAM" />
-    <Property name="FNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="FNAM" type="ExtendedList&lt;UInt16&gt;" field="List" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="GNAM" type="Byte" field="UInt8" nullable="true" binary="Normal" subrecords="GNAM" />
-    <Property name="HNAM" type="UInt16" field="UInt16" nullable="false" binary="Normal" subrecords="HNAM" />
+    <Property name="HNAM" type="Int16" field="Int16" nullable="false" binary="Normal" subrecords="HNAM" />
     <Property name="INAM" type="Byte" field="UInt8" nullable="false" binary="Normal" subrecords="INAM" />
     <Property name="JNAM" type="Byte" field="UInt8" nullable="false" binary="Normal" subrecords="JNAM" />
     <Property name="KNAM" type="Byte" field="UInt8" nullable="false" binary="Normal" subrecords="KNAM" />
@@ -8925,8 +8925,8 @@
     <Property name="NAM5" type="IFormLinkNullable&lt;ISurfaceBlockGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM5" />
   </Object>
   <Object name="SurfaceBlockFloatItem" objType="Subrecord">
-    <Property name="First" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Second" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="First" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Second" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="SurfaceBlockIntItem" objType="Subrecord">
     <Property name="First" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
