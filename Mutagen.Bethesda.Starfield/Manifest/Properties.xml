@@ -8194,6 +8194,7 @@
   </Object>
   <Object name="Race" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="RACE">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
+    <Property name="XALG" type="UInt64" field="UInt64" nullable="true" binary="Normal" subrecords="XALG" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Description" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="DESC" />
@@ -8243,6 +8244,7 @@
     <Property name="BaseMovementSwimDefault" type="IFormLinkNullable&lt;IMovementTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SWMV" />
     <Property name="BaseMovementFlyDefault" type="IFormLinkNullable&lt;IMovementTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="FLMV" />
     <Property name="ChargenAndSkintones" type="IGenderedItem&lt;ChargenAndSkintones?&gt;" field="Gendered" nullable="true" binary="Normal" subrecords="MNAM,FNAM" />
+    <Property name="NAM8" type="IFormLinkNullable&lt;IRaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM8" />
     <Property name="ArmorRace" type="IFormLinkNullable&lt;IRaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RNAM" />
     <Property name="SubgraphTemplateRace" type="IFormLinkNullable&lt;IRaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SRAC" />
     <Property name="Subgraphs" type="ExtendedList&lt;Subgraph&gt;" field="List" nullable="false" binary="Normal" subrecords="SADD,SAKD,STKD,SGNM,SAPT,SRAF" />
