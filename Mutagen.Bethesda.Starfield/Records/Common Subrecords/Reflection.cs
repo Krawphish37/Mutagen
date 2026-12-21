@@ -101,17 +101,18 @@ partial class ReflectionBinaryWriteTranslation
     }
 
     /// <summary>
-    /// A link to the plugin's own record, when the plugin being written is Small or Medium: the FormID in the form of
-    /// its size (FE or FD, then its index among its masters of that size, then the ID), or null to write it as any link.
-    /// Reflection data in the official Medium plugins stores the plugin's own records this way (kgcdoom.esm, no Medium
-    /// master: FD0076CA; sfta04.esm, one Medium master: FD0152D9). The game reading the full-index form inside
-    /// reflection data is not shown, so this form is kept. The size and index come from the plugin being written.
+    /// A link to the plugin's own record, when the plugin being written is Medium: the FormID in the Medium form (FD, then
+    /// its index among its Medium masters, then the ID), or null to write it as any link. Reflection data in the Medium
+    /// plugins stores the plugin's own records this way (kgcdoom.esm, no Medium master: FD0076CA; sfta04.esm, one Medium
+    /// master: FD0152D9); a Small plugin's stores the full index (N12_EnergyShields.esm EffectSequence 000881:
+    /// 010008D6), so a Small plugin's links are written as any link. The game reading the other form inside reflection
+    /// data is not shown. The size and index come from the plugin being written.
     /// </summary>
     internal static uint? OwnSizeForm(MutagenWriter writer, FormKey formKey)
     {
         if (writer.MetaData.SeparatedMasterPackage is not SeparatedMasterPackage masters) return null;
-        if (formKey.ModKey != masters.CurrentMod || masters.OwnHeaderStyle == MasterStyle.Full) return null;
-        var marker = masters.OwnHeaderStyle == MasterStyle.Medium ? FormID.MediumMasterMarker : FormID.SmallMasterMarker;
+        if (formKey.ModKey != masters.CurrentMod || masters.OwnHeaderStyle != MasterStyle.Medium) return null;
+        var marker = FormID.MediumMasterMarker;
         foreach (var form in masters.EnumerateStoredForms(formKey))
         {
             if (form.Raw >> 24 == marker) return form.Raw;
