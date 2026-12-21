@@ -187,6 +187,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             {
                 Activator_Registration.Instance,
                 MoveableStatic_Registration.Instance,
+                PackIn_Registration.Instance,
                 TextureSet_Registration.Instance,
             },
             new InterfaceMappingTypes(
@@ -369,6 +370,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 Activator_Registration.Instance,
                 Container_Registration.Instance,
                 MoveableStatic_Registration.Instance,
+                PackIn_Registration.Instance,
                 Static_Registration.Instance,
                 TalkingActivator_Registration.Instance,
                 TextureSet_Registration.Instance,
