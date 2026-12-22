@@ -240,6 +240,10 @@ partial class AObjectModificationBinaryWriteTranslation
                         (IAObjectModPropertyGetter<AObjectModification.NoneProperty>)item);
                 dataName = objMod.ObjectModificationTargetName;
                 break;
+            case IContainerModificationGetter:
+                // No plugin holds a container OMOD, so its DATA target name is not proven (M56 F1): refused plainly
+                throw new NotSupportedException(
+                    $"Starfield container object modifications (ContainerModification) can't be written: no plugin holds one, so the target name their DATA would carry is not known. Record {item.FormKey} ({item.EditorID})");
             default:
                 throw new NotImplementedException();
         }
