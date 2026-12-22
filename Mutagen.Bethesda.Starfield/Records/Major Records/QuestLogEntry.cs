@@ -35,14 +35,16 @@ partial class QuestLogEntryBinaryCreateTranslation
     internal static int CompleteDataLength<TStream>(TStream stream)
         where TStream : IMutagenReadStream
     {
-        if (!stream.TryGetSubrecordHeader(out var first)) return 0;
+        // The record may end right after any of them; a look past its end throws
+        var headerLength = stream.MetaData.Constants.SubConstants.HeaderLength;
+        if (stream.Remaining < headerLength || !stream.TryGetSubrecordHeader(out var first)) return 0;
         if (first.RecordType == RecordTypes.NAM1) return first.TotalLength;
         if (first.RecordType != RecordTypes.QSRD) return 0;
         var len = first.TotalLength;
         if (first.ContentLength != 0)
         {
             // The rewards, up to the empty QSRD that ends them. A QSRD with content is the next one's count.
-            while (stream.TryGetSubrecordHeader(out var next, offset: len))
+            while (stream.Remaining >= len + headerLength && stream.TryGetSubrecordHeader(out var next, offset: len))
             {
                 if (next.RecordType == RecordTypes.QSRD)
                 {
@@ -53,7 +55,8 @@ partial class QuestLogEntryBinaryCreateTranslation
                 len += next.TotalLength;
             }
         }
-        if (stream.TryGetSubrecordHeader(RecordTypes.NAM1, out var affinity, offset: len)) len += affinity.TotalLength;
+        if (stream.Remaining >= len + headerLength
+            && stream.TryGetSubrecordHeader(RecordTypes.NAM1, out var affinity, offset: len)) len += affinity.TotalLength;
         return len;
     }
 
