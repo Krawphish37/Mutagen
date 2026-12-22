@@ -72,6 +72,9 @@ namespace Mutagen.Bethesda.Fallout3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IWeatherColorSetGetter IWeatherCloudLayerColorsGetter.Layer3 => Layer3;
         #endregion
+        #region FourTimesOfDay
+        public Boolean FourTimesOfDay { get; set; } = default(Boolean);
+        #endregion
 
         #region To String
 
@@ -115,18 +118,21 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Layer1 = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(initialValue, new WeatherColorSet.Mask<TItem>(initialValue));
                 this.Layer2 = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(initialValue, new WeatherColorSet.Mask<TItem>(initialValue));
                 this.Layer3 = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(initialValue, new WeatherColorSet.Mask<TItem>(initialValue));
+                this.FourTimesOfDay = initialValue;
             }
 
             public Mask(
                 TItem Layer0,
                 TItem Layer1,
                 TItem Layer2,
-                TItem Layer3)
+                TItem Layer3,
+                TItem FourTimesOfDay)
             {
                 this.Layer0 = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(Layer0, new WeatherColorSet.Mask<TItem>(Layer0));
                 this.Layer1 = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(Layer1, new WeatherColorSet.Mask<TItem>(Layer1));
                 this.Layer2 = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(Layer2, new WeatherColorSet.Mask<TItem>(Layer2));
                 this.Layer3 = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(Layer3, new WeatherColorSet.Mask<TItem>(Layer3));
+                this.FourTimesOfDay = FourTimesOfDay;
             }
 
             #pragma warning disable CS8618
@@ -142,6 +148,7 @@ namespace Mutagen.Bethesda.Fallout3
             public MaskItem<TItem, WeatherColorSet.Mask<TItem>?>? Layer1 { get; set; }
             public MaskItem<TItem, WeatherColorSet.Mask<TItem>?>? Layer2 { get; set; }
             public MaskItem<TItem, WeatherColorSet.Mask<TItem>?>? Layer3 { get; set; }
+            public TItem FourTimesOfDay;
             #endregion
 
             #region Equals
@@ -158,6 +165,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.Layer1, rhs.Layer1)) return false;
                 if (!object.Equals(this.Layer2, rhs.Layer2)) return false;
                 if (!object.Equals(this.Layer3, rhs.Layer3)) return false;
+                if (!object.Equals(this.FourTimesOfDay, rhs.FourTimesOfDay)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -167,6 +175,7 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.Layer1);
                 hash.Add(this.Layer2);
                 hash.Add(this.Layer3);
+                hash.Add(this.FourTimesOfDay);
                 return hash.ToHashCode();
             }
 
@@ -195,6 +204,7 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!eval(this.Layer3.Overall)) return false;
                     if (this.Layer3.Specific != null && !this.Layer3.Specific.All(eval)) return false;
                 }
+                if (!eval(this.FourTimesOfDay)) return false;
                 return true;
             }
             #endregion
@@ -222,6 +232,7 @@ namespace Mutagen.Bethesda.Fallout3
                     if (eval(this.Layer3.Overall)) return true;
                     if (this.Layer3.Specific != null && this.Layer3.Specific.Any(eval)) return true;
                 }
+                if (eval(this.FourTimesOfDay)) return true;
                 return false;
             }
             #endregion
@@ -240,6 +251,7 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.Layer1 = this.Layer1 == null ? null : new MaskItem<R, WeatherColorSet.Mask<R>?>(eval(this.Layer1.Overall), this.Layer1.Specific?.Translate(eval));
                 obj.Layer2 = this.Layer2 == null ? null : new MaskItem<R, WeatherColorSet.Mask<R>?>(eval(this.Layer2.Overall), this.Layer2.Specific?.Translate(eval));
                 obj.Layer3 = this.Layer3 == null ? null : new MaskItem<R, WeatherColorSet.Mask<R>?>(eval(this.Layer3.Overall), this.Layer3.Specific?.Translate(eval));
+                obj.FourTimesOfDay = eval(this.FourTimesOfDay);
             }
             #endregion
 
@@ -274,6 +286,10 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         Layer3?.Print(sb);
                     }
+                    if (printMask?.FourTimesOfDay ?? true)
+                    {
+                        sb.AppendItem(FourTimesOfDay, "FourTimesOfDay");
+                    }
                 }
             }
             #endregion
@@ -302,6 +318,7 @@ namespace Mutagen.Bethesda.Fallout3
             public MaskItem<Exception?, WeatherColorSet.ErrorMask?>? Layer1;
             public MaskItem<Exception?, WeatherColorSet.ErrorMask?>? Layer2;
             public MaskItem<Exception?, WeatherColorSet.ErrorMask?>? Layer3;
+            public Exception? FourTimesOfDay;
             #endregion
 
             #region IErrorMask
@@ -318,6 +335,8 @@ namespace Mutagen.Bethesda.Fallout3
                         return Layer2;
                     case WeatherCloudLayerColors_FieldIndex.Layer3:
                         return Layer3;
+                    case WeatherCloudLayerColors_FieldIndex.FourTimesOfDay:
+                        return FourTimesOfDay;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -339,6 +358,9 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case WeatherCloudLayerColors_FieldIndex.Layer3:
                         this.Layer3 = new MaskItem<Exception?, WeatherColorSet.ErrorMask?>(ex, null);
+                        break;
+                    case WeatherCloudLayerColors_FieldIndex.FourTimesOfDay:
+                        this.FourTimesOfDay = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -362,6 +384,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case WeatherCloudLayerColors_FieldIndex.Layer3:
                         this.Layer3 = (MaskItem<Exception?, WeatherColorSet.ErrorMask?>?)obj;
                         break;
+                    case WeatherCloudLayerColors_FieldIndex.FourTimesOfDay:
+                        this.FourTimesOfDay = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -374,6 +399,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (Layer1 != null) return true;
                 if (Layer2 != null) return true;
                 if (Layer3 != null) return true;
+                if (FourTimesOfDay != null) return true;
                 return false;
             }
             #endregion
@@ -403,6 +429,9 @@ namespace Mutagen.Bethesda.Fallout3
                 Layer1?.Print(sb);
                 Layer2?.Print(sb);
                 Layer3?.Print(sb);
+                {
+                    sb.AppendItem(FourTimesOfDay, "FourTimesOfDay");
+                }
             }
             #endregion
 
@@ -415,6 +444,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Layer1 = this.Layer1.Combine(rhs.Layer1, (l, r) => l.Combine(r));
                 ret.Layer2 = this.Layer2.Combine(rhs.Layer2, (l, r) => l.Combine(r));
                 ret.Layer3 = this.Layer3.Combine(rhs.Layer3, (l, r) => l.Combine(r));
+                ret.FourTimesOfDay = this.FourTimesOfDay.Combine(rhs.FourTimesOfDay);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -442,6 +472,7 @@ namespace Mutagen.Bethesda.Fallout3
             public WeatherColorSet.TranslationMask? Layer1;
             public WeatherColorSet.TranslationMask? Layer2;
             public WeatherColorSet.TranslationMask? Layer3;
+            public bool FourTimesOfDay;
             #endregion
 
             #region Ctors
@@ -451,6 +482,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
+                this.FourTimesOfDay = defaultOn;
             }
 
             #endregion
@@ -470,6 +502,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Layer1 != null ? Layer1.OnOverall : DefaultOn, Layer1?.GetCrystal()));
                 ret.Add((Layer2 != null ? Layer2.OnOverall : DefaultOn, Layer2?.GetCrystal()));
                 ret.Add((Layer3 != null ? Layer3.OnOverall : DefaultOn, Layer3?.GetCrystal()));
+                ret.Add((FourTimesOfDay, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -546,6 +579,7 @@ namespace Mutagen.Bethesda.Fallout3
         new WeatherColorSet Layer1 { get; set; }
         new WeatherColorSet Layer2 { get; set; }
         new WeatherColorSet Layer3 { get; set; }
+        new Boolean FourTimesOfDay { get; set; }
     }
 
     public partial interface IWeatherCloudLayerColorsGetter :
@@ -564,6 +598,7 @@ namespace Mutagen.Bethesda.Fallout3
         IWeatherColorSetGetter Layer1 { get; }
         IWeatherColorSetGetter Layer2 { get; }
         IWeatherColorSetGetter Layer3 { get; }
+        Boolean FourTimesOfDay { get; }
 
     }
 
@@ -737,6 +772,7 @@ namespace Mutagen.Bethesda.Fallout3
         Layer1 = 1,
         Layer2 = 2,
         Layer3 = 3,
+        FourTimesOfDay = 4,
     }
     #endregion
 
@@ -747,9 +783,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 4;
+        public const ushort FieldCount = 5;
 
         public static readonly Type MaskType = typeof(WeatherCloudLayerColors.Mask<>);
 
@@ -826,6 +862,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Layer1.Clear();
             item.Layer2.Clear();
             item.Layer3.Clear();
+            item.FourTimesOfDay = default(Boolean);
         }
         
         #region Mutagen
@@ -883,6 +920,7 @@ namespace Mutagen.Bethesda.Fallout3
             ret.Layer1 = MaskItemExt.Factory(item.Layer1.GetEqualsMask(rhs.Layer1, include), include);
             ret.Layer2 = MaskItemExt.Factory(item.Layer2.GetEqualsMask(rhs.Layer2, include), include);
             ret.Layer3 = MaskItemExt.Factory(item.Layer3.GetEqualsMask(rhs.Layer3, include), include);
+            ret.FourTimesOfDay = item.FourTimesOfDay == rhs.FourTimesOfDay;
         }
         
         public string Print(
@@ -943,6 +981,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.Layer3?.Print(sb, "Layer3");
             }
+            if (printMask?.FourTimesOfDay ?? true)
+            {
+                sb.AppendItem(item.FourTimesOfDay, "FourTimesOfDay");
+            }
         }
         
         #region Equals and Hash
@@ -984,6 +1026,10 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 else if (!isLayer3Equal) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)WeatherCloudLayerColors_FieldIndex.FourTimesOfDay) ?? true))
+            {
+                if (lhs.FourTimesOfDay != rhs.FourTimesOfDay) return false;
+            }
             return true;
         }
         
@@ -994,6 +1040,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.Layer1);
             hash.Add(item.Layer2);
             hash.Add(item.Layer3);
+            hash.Add(item.FourTimesOfDay);
             return hash.ToHashCode();
         }
         
@@ -1113,6 +1160,10 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     errorMask?.PopIndex();
                 }
+            }
+            if ((copyMask?.GetShouldTranslate((int)WeatherCloudLayerColors_FieldIndex.FourTimesOfDay) ?? true))
+            {
+                item.FourTimesOfDay = rhs.FourTimesOfDay;
             }
             DeepCopyInCustom(
                 item: item,

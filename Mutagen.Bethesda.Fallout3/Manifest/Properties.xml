@@ -3030,6 +3030,7 @@
     <Property name="Layer1" type="WeatherColorSet" field="Loqui" nullable="false" binary="Normal" offset="24" length="24" />
     <Property name="Layer2" type="WeatherColorSet" field="Loqui" nullable="false" binary="Normal" offset="48" length="24" />
     <Property name="Layer3" type="WeatherColorSet" field="Loqui" nullable="false" binary="Normal" offset="72" length="24" />
+    <Property name="FourTimesOfDay" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="WeatherCloudSpeeds" objType="Subrecord" recordTypes="ONAM">
     <Property name="Layer0Speed" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />
@@ -3056,6 +3057,7 @@
     <Property name="SkyLower" type="WeatherColorSet" field="Loqui" nullable="false" binary="Normal" offset="168" length="24" />
     <Property name="Horizon" type="WeatherColorSet" field="Loqui" nullable="false" binary="Normal" offset="192" length="24" />
     <Property name="UnusedB" type="WeatherColorSet" field="Loqui" nullable="false" binary="Normal" offset="216" length="24" />
+    <Property name="FourTimesOfDay" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="WeatherData" objType="Subrecord" recordTypes="DATA">
     <Property name="WindSpeed" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="0" length="1" />

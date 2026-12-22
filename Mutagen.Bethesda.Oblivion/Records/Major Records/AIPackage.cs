@@ -69,6 +69,8 @@ partial class AIPackageDataBinaryCreateTranslation
             var span = frame.Reader.ReadSpan(4);
             item.Flags = Enums<AIPackage.Flag>.Convert(BinaryPrimitives.ReadUInt16LittleEndian(span));
             item.Type = Enums<AIPackage.Types>.Convert(span[2]);
+            // The byte after the type, as in the longer form: not 0 in 222 of the 561 packages of this form (01571C:Oblivion.esm has 05)
+            item.Unknown = new byte[] { span[3], 0, 0 };
         }
         else
         {
@@ -137,6 +139,6 @@ partial class AIPackageDataBinaryOverlay
 
     public partial ReadOnlyMemorySlice<byte> GetUnknownCustom(int location)
     {
-        return _structData.Length > 4 ? _structData.Slice(5, 3) : new byte[3];
+        return _structData.Length > 4 ? _structData.Slice(5, 3) : new byte[] { _structData[3], 0, 0 };
     }
 }

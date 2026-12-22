@@ -102,6 +102,9 @@ namespace Mutagen.Bethesda.Fallout3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IWeatherColorSetGetter IWeatherColorsGetter.UnusedB => UnusedB;
         #endregion
+        #region FourTimesOfDay
+        public Boolean FourTimesOfDay { get; set; } = default(Boolean);
+        #endregion
 
         #region To String
 
@@ -151,6 +154,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.SkyLower = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(initialValue, new WeatherColorSet.Mask<TItem>(initialValue));
                 this.Horizon = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(initialValue, new WeatherColorSet.Mask<TItem>(initialValue));
                 this.UnusedB = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(initialValue, new WeatherColorSet.Mask<TItem>(initialValue));
+                this.FourTimesOfDay = initialValue;
             }
 
             public Mask(
@@ -163,7 +167,8 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem Stars,
                 TItem SkyLower,
                 TItem Horizon,
-                TItem UnusedB)
+                TItem UnusedB,
+                TItem FourTimesOfDay)
             {
                 this.SkyUpper = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(SkyUpper, new WeatherColorSet.Mask<TItem>(SkyUpper));
                 this.Fog = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(Fog, new WeatherColorSet.Mask<TItem>(Fog));
@@ -175,6 +180,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.SkyLower = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(SkyLower, new WeatherColorSet.Mask<TItem>(SkyLower));
                 this.Horizon = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(Horizon, new WeatherColorSet.Mask<TItem>(Horizon));
                 this.UnusedB = new MaskItem<TItem, WeatherColorSet.Mask<TItem>?>(UnusedB, new WeatherColorSet.Mask<TItem>(UnusedB));
+                this.FourTimesOfDay = FourTimesOfDay;
             }
 
             #pragma warning disable CS8618
@@ -196,6 +202,7 @@ namespace Mutagen.Bethesda.Fallout3
             public MaskItem<TItem, WeatherColorSet.Mask<TItem>?>? SkyLower { get; set; }
             public MaskItem<TItem, WeatherColorSet.Mask<TItem>?>? Horizon { get; set; }
             public MaskItem<TItem, WeatherColorSet.Mask<TItem>?>? UnusedB { get; set; }
+            public TItem FourTimesOfDay;
             #endregion
 
             #region Equals
@@ -218,6 +225,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.SkyLower, rhs.SkyLower)) return false;
                 if (!object.Equals(this.Horizon, rhs.Horizon)) return false;
                 if (!object.Equals(this.UnusedB, rhs.UnusedB)) return false;
+                if (!object.Equals(this.FourTimesOfDay, rhs.FourTimesOfDay)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -233,6 +241,7 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.SkyLower);
                 hash.Add(this.Horizon);
                 hash.Add(this.UnusedB);
+                hash.Add(this.FourTimesOfDay);
                 return hash.ToHashCode();
             }
 
@@ -291,6 +300,7 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!eval(this.UnusedB.Overall)) return false;
                     if (this.UnusedB.Specific != null && !this.UnusedB.Specific.All(eval)) return false;
                 }
+                if (!eval(this.FourTimesOfDay)) return false;
                 return true;
             }
             #endregion
@@ -348,6 +358,7 @@ namespace Mutagen.Bethesda.Fallout3
                     if (eval(this.UnusedB.Overall)) return true;
                     if (this.UnusedB.Specific != null && this.UnusedB.Specific.Any(eval)) return true;
                 }
+                if (eval(this.FourTimesOfDay)) return true;
                 return false;
             }
             #endregion
@@ -372,6 +383,7 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.SkyLower = this.SkyLower == null ? null : new MaskItem<R, WeatherColorSet.Mask<R>?>(eval(this.SkyLower.Overall), this.SkyLower.Specific?.Translate(eval));
                 obj.Horizon = this.Horizon == null ? null : new MaskItem<R, WeatherColorSet.Mask<R>?>(eval(this.Horizon.Overall), this.Horizon.Specific?.Translate(eval));
                 obj.UnusedB = this.UnusedB == null ? null : new MaskItem<R, WeatherColorSet.Mask<R>?>(eval(this.UnusedB.Overall), this.UnusedB.Specific?.Translate(eval));
+                obj.FourTimesOfDay = eval(this.FourTimesOfDay);
             }
             #endregion
 
@@ -430,6 +442,10 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         UnusedB?.Print(sb);
                     }
+                    if (printMask?.FourTimesOfDay ?? true)
+                    {
+                        sb.AppendItem(FourTimesOfDay, "FourTimesOfDay");
+                    }
                 }
             }
             #endregion
@@ -464,6 +480,7 @@ namespace Mutagen.Bethesda.Fallout3
             public MaskItem<Exception?, WeatherColorSet.ErrorMask?>? SkyLower;
             public MaskItem<Exception?, WeatherColorSet.ErrorMask?>? Horizon;
             public MaskItem<Exception?, WeatherColorSet.ErrorMask?>? UnusedB;
+            public Exception? FourTimesOfDay;
             #endregion
 
             #region IErrorMask
@@ -492,6 +509,8 @@ namespace Mutagen.Bethesda.Fallout3
                         return Horizon;
                     case WeatherColors_FieldIndex.UnusedB:
                         return UnusedB;
+                    case WeatherColors_FieldIndex.FourTimesOfDay:
+                        return FourTimesOfDay;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -531,6 +550,9 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case WeatherColors_FieldIndex.UnusedB:
                         this.UnusedB = new MaskItem<Exception?, WeatherColorSet.ErrorMask?>(ex, null);
+                        break;
+                    case WeatherColors_FieldIndex.FourTimesOfDay:
+                        this.FourTimesOfDay = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -572,6 +594,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case WeatherColors_FieldIndex.UnusedB:
                         this.UnusedB = (MaskItem<Exception?, WeatherColorSet.ErrorMask?>?)obj;
                         break;
+                    case WeatherColors_FieldIndex.FourTimesOfDay:
+                        this.FourTimesOfDay = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -590,6 +615,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (SkyLower != null) return true;
                 if (Horizon != null) return true;
                 if (UnusedB != null) return true;
+                if (FourTimesOfDay != null) return true;
                 return false;
             }
             #endregion
@@ -625,6 +651,9 @@ namespace Mutagen.Bethesda.Fallout3
                 SkyLower?.Print(sb);
                 Horizon?.Print(sb);
                 UnusedB?.Print(sb);
+                {
+                    sb.AppendItem(FourTimesOfDay, "FourTimesOfDay");
+                }
             }
             #endregion
 
@@ -643,6 +672,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.SkyLower = this.SkyLower.Combine(rhs.SkyLower, (l, r) => l.Combine(r));
                 ret.Horizon = this.Horizon.Combine(rhs.Horizon, (l, r) => l.Combine(r));
                 ret.UnusedB = this.UnusedB.Combine(rhs.UnusedB, (l, r) => l.Combine(r));
+                ret.FourTimesOfDay = this.FourTimesOfDay.Combine(rhs.FourTimesOfDay);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -676,6 +706,7 @@ namespace Mutagen.Bethesda.Fallout3
             public WeatherColorSet.TranslationMask? SkyLower;
             public WeatherColorSet.TranslationMask? Horizon;
             public WeatherColorSet.TranslationMask? UnusedB;
+            public bool FourTimesOfDay;
             #endregion
 
             #region Ctors
@@ -685,6 +716,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
+                this.FourTimesOfDay = defaultOn;
             }
 
             #endregion
@@ -710,6 +742,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((SkyLower != null ? SkyLower.OnOverall : DefaultOn, SkyLower?.GetCrystal()));
                 ret.Add((Horizon != null ? Horizon.OnOverall : DefaultOn, Horizon?.GetCrystal()));
                 ret.Add((UnusedB != null ? UnusedB.OnOverall : DefaultOn, UnusedB?.GetCrystal()));
+                ret.Add((FourTimesOfDay, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -792,6 +825,7 @@ namespace Mutagen.Bethesda.Fallout3
         new WeatherColorSet SkyLower { get; set; }
         new WeatherColorSet Horizon { get; set; }
         new WeatherColorSet UnusedB { get; set; }
+        new Boolean FourTimesOfDay { get; set; }
     }
 
     public partial interface IWeatherColorsGetter :
@@ -816,6 +850,7 @@ namespace Mutagen.Bethesda.Fallout3
         IWeatherColorSetGetter SkyLower { get; }
         IWeatherColorSetGetter Horizon { get; }
         IWeatherColorSetGetter UnusedB { get; }
+        Boolean FourTimesOfDay { get; }
 
     }
 
@@ -995,6 +1030,7 @@ namespace Mutagen.Bethesda.Fallout3
         SkyLower = 7,
         Horizon = 8,
         UnusedB = 9,
+        FourTimesOfDay = 10,
     }
     #endregion
 
@@ -1005,9 +1041,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 10;
+        public const ushort AdditionalFieldCount = 11;
 
-        public const ushort FieldCount = 10;
+        public const ushort FieldCount = 11;
 
         public static readonly Type MaskType = typeof(WeatherColors.Mask<>);
 
@@ -1090,6 +1126,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.SkyLower.Clear();
             item.Horizon.Clear();
             item.UnusedB.Clear();
+            item.FourTimesOfDay = default(Boolean);
         }
         
         #region Mutagen
@@ -1153,6 +1190,7 @@ namespace Mutagen.Bethesda.Fallout3
             ret.SkyLower = MaskItemExt.Factory(item.SkyLower.GetEqualsMask(rhs.SkyLower, include), include);
             ret.Horizon = MaskItemExt.Factory(item.Horizon.GetEqualsMask(rhs.Horizon, include), include);
             ret.UnusedB = MaskItemExt.Factory(item.UnusedB.GetEqualsMask(rhs.UnusedB, include), include);
+            ret.FourTimesOfDay = item.FourTimesOfDay == rhs.FourTimesOfDay;
         }
         
         public string Print(
@@ -1236,6 +1274,10 @@ namespace Mutagen.Bethesda.Fallout3
             if (printMask?.UnusedB?.Overall ?? true)
             {
                 item.UnusedB?.Print(sb, "UnusedB");
+            }
+            if (printMask?.FourTimesOfDay ?? true)
+            {
+                sb.AppendItem(item.FourTimesOfDay, "FourTimesOfDay");
             }
         }
         
@@ -1326,6 +1368,10 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 else if (!isUnusedBEqual) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.FourTimesOfDay) ?? true))
+            {
+                if (lhs.FourTimesOfDay != rhs.FourTimesOfDay) return false;
+            }
             return true;
         }
         
@@ -1342,6 +1388,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.SkyLower);
             hash.Add(item.Horizon);
             hash.Add(item.UnusedB);
+            hash.Add(item.FourTimesOfDay);
             return hash.ToHashCode();
         }
         
@@ -1593,6 +1640,10 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     errorMask?.PopIndex();
                 }
+            }
+            if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.FourTimesOfDay) ?? true))
+            {
+                item.FourTimesOfDay = rhs.FourTimesOfDay;
             }
             DeepCopyInCustom(
                 item: item,

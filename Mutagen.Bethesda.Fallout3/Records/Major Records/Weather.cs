@@ -64,6 +64,7 @@ partial class WeatherBinaryCreateTranslation
             Layer1 = ParseColorSet(dataFrame, fnvShape),
             Layer2 = ParseColorSet(dataFrame, fnvShape),
             Layer3 = ParseColorSet(dataFrame, fnvShape),
+            FourTimesOfDay = !fnvShape && WeatherBinaryWriteTranslation.HasSixTimes(frame.MetaData.ModHeaderVersion),
         };
     }
 
@@ -87,14 +88,19 @@ partial class WeatherBinaryCreateTranslation
             SkyLower = ParseColorSet(dataFrame, fnvShape),
             Horizon = ParseColorSet(dataFrame, fnvShape),
             UnusedB = ParseColorSet(dataFrame, fnvShape),
+            FourTimesOfDay = !fnvShape && WeatherBinaryWriteTranslation.HasSixTimes(frame.MetaData.ModHeaderVersion),
         };
     }
 }
 
 partial class WeatherBinaryWriteTranslation
 {
-    private static bool IsFnv(MutagenWriter writer)
-        => writer.MetaData.ModHeaderVersion!.Value >= 1.32f;
+    internal static bool HasSixTimes(float? modHeaderVersion) => modHeaderVersion >= 1.32f;
+
+    // Four times of day in Fallout 3; six in New Vegas, but for a weather that held four there and got no noon or midnight since
+    private static bool WritesSixTimes(MutagenWriter writer, bool fourTimesOfDay, params IWeatherColorSetGetter?[] sets) =>
+        HasSixTimes(writer.MetaData.ModHeaderVersion)
+        && !(fourTimesOfDay && sets.All(set => (set?.HighNoon ?? default).ToArgb() == 0 && (set?.Midnight ?? default).ToArgb() == 0));
 
     private static void WriteColorSet(MutagenWriter writer, IWeatherColorSetGetter? set, bool fnvShape)
     {
@@ -114,7 +120,7 @@ partial class WeatherBinaryWriteTranslation
         IWeatherGetter item)
     {
         if (item.CloudLayerColors is not { } colors) return;
-        var fnvShape = IsFnv(writer);
+        var fnvShape = WritesSixTimes(writer, colors.FourTimesOfDay, colors.Layer0, colors.Layer1, colors.Layer2, colors.Layer3);
         using (HeaderExport.Subrecord(writer, RecordTypes.PNAM))
         {
             WriteColorSet(writer, colors.Layer0, fnvShape);
@@ -129,7 +135,8 @@ partial class WeatherBinaryWriteTranslation
         IWeatherGetter item)
     {
         if (item.Colors is not { } colors) return;
-        var fnvShape = IsFnv(writer);
+        var fnvShape = WritesSixTimes(writer, colors.FourTimesOfDay, colors.SkyUpper, colors.Fog, colors.UnusedA, colors.Ambient, colors.Sunlight,
+            colors.Sun, colors.Stars, colors.SkyLower, colors.Horizon, colors.UnusedB);
         using (HeaderExport.Subrecord(writer, RecordTypes.NAM0))
         {
             WriteColorSet(writer, colors.SkyUpper, fnvShape);
@@ -180,6 +187,7 @@ partial class WeatherBinaryOverlay
             Layer1 = ParseColorSet(content.Slice(1 * slotSize, slotSize), fnvShape),
             Layer2 = ParseColorSet(content.Slice(2 * slotSize, slotSize), fnvShape),
             Layer3 = ParseColorSet(content.Slice(3 * slotSize, slotSize), fnvShape),
+            FourTimesOfDay = !fnvShape && WeatherBinaryWriteTranslation.HasSixTimes(_package.MetaData.ModHeaderVersion),
         };
     }
 
@@ -203,8 +211,20 @@ partial class WeatherBinaryOverlay
             SkyLower = ParseColorSet(content.Slice(7 * slotSize, slotSize), fnvShape),
             Horizon = ParseColorSet(content.Slice(8 * slotSize, slotSize), fnvShape),
             UnusedB = ParseColorSet(content.Slice(9 * slotSize, slotSize), fnvShape),
+            FourTimesOfDay = !fnvShape && WeatherBinaryWriteTranslation.HasSixTimes(_package.MetaData.ModHeaderVersion),
         };
     }
 
     public partial IWeatherColorsGetter? GetColorsCustom() => _Colors;
+}
+
+// A weather's overlay gives the two as the full reader's classes (above); these are for the interface alone
+partial class WeatherCloudLayerColorsBinaryOverlay
+{
+    public bool FourTimesOfDay => false;
+}
+
+partial class WeatherColorsBinaryOverlay
+{
+    public bool FourTimesOfDay => false;
 }

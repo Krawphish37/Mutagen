@@ -52,6 +52,7 @@
       <RefDirect name="Layer1" refName="WeatherColorSet" />
       <RefDirect name="Layer2" refName="WeatherColorSet" />
       <RefDirect name="Layer3" refName="WeatherColorSet" />
+      <Bool name="FourTimesOfDay" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="WeatherColors" objType="Subrecord" recordType="NAM0">
@@ -66,6 +67,9 @@
       <RefDirect name="SkyLower" refName="WeatherColorSet" />
       <RefDirect name="Horizon" refName="WeatherColorSet" />
       <RefDirect name="UnusedB" refName="WeatherColorSet" />
+      <!-- 8 weathers of FalloutNV.esm (052928 and seven of the Pitt's) hold Fallout 3's four times of day here and in PNAM: true
+           for them, so that they are written so, and not with noon and midnight in black -->
+      <Bool name="FourTimesOfDay" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="WeatherFogDistance" objType="Subrecord" recordType="FNAM">
