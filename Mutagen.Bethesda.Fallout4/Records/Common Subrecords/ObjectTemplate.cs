@@ -17,7 +17,9 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
     public static partial ParseResult FillBinaryOBTSLogicCustom(MutagenFrame frame, IObjectTemplate<T> item,
         PreviousParse lastParsed)
     {
-        frame.ReadSubrecordHeader(RecordTypes.OBTS);
+        // The counts are held to what the subrecord holds: Toxic Raider Armour.esp ARMO 000806 says 3 includes in an
+        // OBTS that holds 1, and reading 3 ran into the subrecords after it (M19)
+        var end = frame.Position + frame.MetaData.Constants.SubConstants.HeaderLength + frame.ReadSubrecordHeader(RecordTypes.OBTS).ContentLength;
         var includeCount = frame.ReadUInt32();
         var propertyCount = frame.ReadUInt32();
         item.LevelMin = frame.ReadUInt8();
@@ -38,9 +40,10 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectTemplateInclude>.Instance
                 .Parse(
                     reader: frame,
-                    amount: checked((int)includeCount),
+                    amount: (int)Math.Min(includeCount, Math.Max(0, end - frame.Position) / 7),
                     transl: ObjectTemplateInclude.TryCreateFromBinary));
-        item.Properties.SetTo(ReadProperties(frame, checked((int)propertyCount)));
+        item.Properties.SetTo(ReadProperties(frame, (int)Math.Min(propertyCount, Math.Max(0, end - frame.Position) / 24)).ToArray());
+        if (frame.Position < end) frame.Position = end;
         return (int)ObjectTemplate_FieldIndex.Properties;
     }
 
@@ -249,20 +252,21 @@ partial class ObjectTemplateBinaryOverlay<T>
     {
         _obtsLoc = (stream.Position - offset) + stream.MetaData.Constants.SubConstants.HeaderLength;
         _keywordCount = _recordData[_obtsLoc.Value + 15];
-        stream.ReadSubrecord(RecordTypes.OBTS);
+        var obtsEnd = _obtsLoc.Value + stream.ReadSubrecord(RecordTypes.OBTS).ContentLength;
         Keywords = BinaryOverlayList.FactoryByStartIndex(
             _recordData.Slice(_obtsLoc.Value + 16, _keywordCount!.Value * 4),
             _package,
             itemLength: 4,
             getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
         _postKeywordLoc = _obtsLoc!.Value + 16 + (4 * _keywordCount!.Value);
-        var includeLen = checked((int)(7 * _includeCount));
+        // The counts are held to what the subrecord holds, as the full read does (M19)
+        var includeLen = 7 * (int)Math.Min(_includeCount, Math.Max(0, obtsEnd - IncludeLoc) / 7);
         Includes = BinaryOverlayList.FactoryByStartIndex(
             _recordData.Slice(IncludeLoc, includeLen),
             _package,
             itemLength: 7,
             getter: (s, p) => ObjectTemplateIncludeBinaryOverlay.ObjectTemplateIncludeFactory(s, p));
-        var propLen = checked((int)(24 * _propertyCount));
+        var propLen = 24 * (int)Math.Min(_propertyCount, Math.Max(0, obtsEnd - IncludeLoc - includeLen) / 24);
         Properties = BinaryOverlayList.FactoryByStartIndex(
             _recordData.Slice(IncludeLoc + includeLen, propLen),
             _package,
