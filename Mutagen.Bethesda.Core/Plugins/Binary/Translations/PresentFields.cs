@@ -36,6 +36,14 @@ internal static class PresentFields
     /// <summary>Whether a record's bytes held a subrecord of a type; null when that isn't known (a record made or copied in code)</summary>
     public static bool? Held(IMajorRecordGetter record, RecordType type) => HeldTypes(record)?.Contains(type.TypeInt);
 
+    /// <summary>A copy of a partial form knows as its original does what the file held</summary>
+    public static void CopyTypes(IMajorRecordGetter from, IMajorRecordGetter to)
+    {
+        if (!from.IsPartialForm()) return;
+        if (HeldTypes(from) is { } held) NotedTypes.AddOrUpdate(to, held);
+        else NotedTypes.Remove(to);
+    }
+
     private static HashSet<int>? HeldTypes(IMajorRecordGetter record)
     {
         if (NotedTypes.TryGetValue(record, out var found)) return found;
@@ -49,8 +57,8 @@ internal static class PresentFields
     /// that are never absent (a Fallout 4 topic's quest, priority and subtype) are written all the same, and laid over the
     /// record's earlier version they would take its values away (WhoIsTheGeneral.esp: 1EC570 has no subrecord at all). So a
     /// subrecord goes when the record's bytes had none of its type and a blank record writes the very same one.<br/>
-    /// Of a record copied or made in code it isn't known what the bytes had: there only a subrecord of nothing but zeros goes (the
-    /// null quest), and a default that is a value stays (the priority of 50, all that 22 topics of one mod hold).
+    /// Of a record made in code, or copied in part, it isn't known what the bytes had: there only a subrecord of nothing but zeros
+    /// goes (the null quest), and a default that is a value stays (the priority of 50, all that 22 topics of one mod hold).
     /// </summary>
     public static byte[] WithoutBlanks(IMajorRecordGetter record, ReadOnlySpan<byte> content, ReadOnlySpan<byte> blank, GameConstants constants)
     {

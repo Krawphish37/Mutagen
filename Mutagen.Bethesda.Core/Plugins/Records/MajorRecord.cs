@@ -6,6 +6,7 @@ using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Masters;
 
@@ -339,5 +340,19 @@ internal abstract partial class MajorRecordBinaryOverlay : IMajorRecordGetter
     {
         if (other == null) return false;
         return other.Equals(this);
+    }
+}
+
+internal partial class MajorRecordSetterTranslationCommon
+{
+    partial void DeepCopyInCustom(
+        IMajorRecord item,
+        IMajorRecordGetter rhs,
+        global::Loqui.Internal.ErrorMaskBuilder? errorMask,
+        global::Loqui.Internal.TranslationCrystal? copyMask,
+        bool deepCopy)
+    {
+        // Of a whole copy only: a copy of some fields holds others than its original
+        if (copyMask == null) PresentFields.CopyTypes(rhs, item);
     }
 }
