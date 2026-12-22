@@ -83,8 +83,10 @@ internal static class AssignedFormKeys
     private static readonly ConcurrentDictionary<ModKey, WeakReference<Name>> _names = new();
     private static readonly object _lock = new();
 
-    // Names whose mods are gone are taken out when the list has grown this far
+    // Names whose mods are gone are taken out when the list has grown this far. Counted here: the dictionary takes all its
+    // locks for its own count
     private static int _pruneAt = 256;
+    private static int _count;
 
     // How many names were ever listed: what a thread has at hand is looked up again when one came in
     private static int _listed;
@@ -108,16 +110,18 @@ internal static class AssignedFormKeys
         if (_names.TryGetValue(modKey, out var weak) && weak.TryGetTarget(out var name)) return name;
         lock (_lock)
         {
-            if (_names.Count >= _pruneAt)
+            if (_count >= _pruneAt)
             {
                 foreach (var entry in _names)
                 {
                     if (!entry.Value.TryGetTarget(out _)) _names.TryRemove(entry);
                 }
-                _pruneAt = Math.Max(256, _names.Count * 2);
+                _count = _names.Count;
+                _pruneAt = Math.Max(256, _count * 2);
             }
             // Looked up after the pruning, which takes out a name whose notes are gone
             if (_names.TryGetValue(modKey, out weak) && weak.TryGetTarget(out name)) return name;
+            if (weak == null) _count++;
             name = new Name();
             _names[modKey] = new WeakReference<Name>(name);
             Interlocked.Increment(ref _listed);

@@ -35,6 +35,9 @@ internal sealed class ModIds
     private uint _highestHeld;
     private bool _looked;
 
+    // Whether the count started over since: records may have been taken out, and their IDs are free again then
+    private bool _heldIsOld;
+
     // The IDs of own records that were added to a top-level group since the last look
     private IdSet? _added;
 
@@ -53,11 +56,9 @@ internal sealed class ModIds
     private IdSet? _given;
     private IdSet? _givenSaved;
 
-    // What was stored in the mod as its next ID, and the ID it stands for: 0x1000000 after the last one. If the program has
-    // set it back since, it starts over, as in official Mutagen: IDs that no record in the mod holds any more are free again
+    // What was stored in the mod as its next ID, and the ID it stands for: 0x1000000 after the last one, 0 before the first
     private uint _stored;
     private long _next;
-    private bool _setBack;
 
     public ModIds(IMod mod, ModKey modKey)
     {
@@ -92,6 +93,7 @@ internal sealed class ModIds
             // 0 under a load-order byte. It starts after the mod's highest ID then, or at 0x800 if that doesn't fit
             if (id > limit || (id == 0 && stored != 0))
             {
+                if (_heldIsOld) Look();
                 id = _highestHeld >= 0x800 && _highestHeld < limit ? _highestHeld + 1 : 0x800;
             }
         }
@@ -102,7 +104,8 @@ internal sealed class ModIds
         }
         else if (id < _next)
         {
-            _setBack = true;
+            // The program has set it back
+            StartOver();
         }
         var from = id;
         id = FirstFree(from, isSaved);
@@ -144,31 +147,25 @@ internal sealed class ModIds
     }
 
     /// <summary>
-    /// The mod's records were renumbered, or the last saved state is back: only what the mod holds then is taken, and the
-    /// IDs given out before may come again. Called with the mod locked
+    /// The mod's records were renumbered, or the last saved state is back. Called with the mod locked
     /// </summary>
     public void Reset()
     {
-        _looked = false;
-        _lookAgainIn = _waited = 0;
-        _held = _added = _given = _givenSaved = null;
-        _nested = null;
-        _highestHeld = 0;
-        _stored = 0;
+        StartOver();
         _next = 0;
-        _setBack = false;
+    }
+
+    // As in official Mutagen, IDs that were given out come again then, except those a record in the mod holds
+    private void StartOver()
+    {
+        _given = _givenSaved = null;
+        _heldIsOld = true;
     }
 
     private bool IsTaken(uint id)
     {
-        if (_held?.Contains(id) == true || _given?.Contains(id) == true || _givenSaved?.Contains(id) == true)
-        {
-            if (!_setBack || !Look()) return true;
-            // The program started over: from here on only what the mod holds is taken
-            _setBack = false;
-            _given = _givenSaved = null;
-            return _held!.Contains(id);
-        }
+        if (_given?.Contains(id) == true || _givenSaved?.Contains(id) == true) return true;
+        if (_held?.Contains(id) == true) return !_heldIsOld || !Look() || _held!.Contains(id);
         var when = _name.When(id, out var renumbered);
         if (when < _made)
         {
@@ -241,6 +238,7 @@ internal sealed class ModIds
             _highestHeld = highest;
             _lookedAt = moment;
             _looked = true;
+            _heldIsOld = false;
             _waited = 0;
             return true;
         }
