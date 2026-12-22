@@ -6170,6 +6170,7 @@
   </Object>
   <Object name="Location" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="LCTN">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
+    <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Properties" type="ExtendedList&lt;ObjectProperty&gt;" field="List" nullable="true" binary="Normal" subrecords="PRPS" />
     <Property name="AddedPersistLocationReferences" type="ExtendedList&lt;LocationReference&gt;" field="List" nullable="true" binary="Normal" subrecords="ACPR" />
     <Property name="MasterPersistLocationReferences" type="ExtendedList&lt;LocationReference&gt;" field="List" nullable="true" binary="Normal" subrecords="LCPR" />
@@ -6486,6 +6487,7 @@
   </Object>
   <Object name="Message" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="MESG">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
+    <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Description" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="DESC" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="INAM" type="Int32" field="Int32" nullable="false" binary="Normal" subrecords="INAM" />
@@ -7216,6 +7218,7 @@
   </Object>
   <Object name="Outfit" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="OTFT">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
+    <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Items" type="ExtendedList&lt;IFormLinkGetter&lt;IOutfitTargetGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="INAM" />
   </Object>
   <Object name="OverlayDesignatedPlacementInfoComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
