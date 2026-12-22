@@ -33,7 +33,19 @@ public abstract class BaseFormKeyAllocator : IFormKeyAllocator
             }
         }
 
-        return GetNextFormKeyNotNull(editorID);
+        try
+        {
+            return GetNextFormKeyNotNull(editorID);
+        }
+        catch
+        {
+            // Nothing was given: it can be asked for again once what was in the way is solved
+            lock (_allocatedEditorIDs)
+            {
+                _allocatedEditorIDs.Remove(editorID);
+            }
+            throw;
+        }
     }
 
     protected abstract FormKey GetNextFormKeyNotNull(string editorID);

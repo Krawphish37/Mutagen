@@ -4,22 +4,25 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 
 /// <summary> 
 /// A simple FormKey allocator that simply leverages a Mod's NextObjectID tracker to allocate. 
-/// No safety checks or syncronization is provided. 
 /// 
 /// This class is thread safe. 
 /// </summary> 
 /// <remarks>
-/// It never hands out an object ID that one of the mod's own records already uses, with one exception.
-/// What it sees: every record in the mod at its first allocation (nested records included), every ID it hands out, and
-/// every own record added to a top-level group later (Add, AddReturn, Set).
-/// What it does not see: an own record given an explicit ID and added inside another record after allocation started
-/// (a placed object put in a cell's list, a response in a topic). If that ID is one the allocator reaches later, it is
-/// handed out again. Official's allocator has the same gap; watching nested lists would mean walking the mod at every
-/// allocation (about a thousand times slower) or changing their types.
-/// Writing the mod refuses the duplicate with "Two records with the same FormKey were encountered", naming the FormKey
-/// and both records, as long as the write's uniqueness check is on, which is the default. With it turned off
-/// (NoFormIDUniquenessCheck, or FormIDUniqueness = NoCheck), both records are written under one FormKey, without a word.
-/// To avoid it, add such records before the first allocation, or give them IDs from this allocator.
+/// The IDs are official Mutagen's, except where official would repeat one: from the mod's stored next ID on, without those a
+/// record in the mod holds, nested ones included, however it came in (ModIds). If the stored one is past the range of a Small
+/// or Medium master, or 0 under a load-order byte, they start after the mod's highest ID, or at 0x800. Other threads may change the mod meanwhile.
+/// A record that isn't in the mod doesn't count. What can still meet, as in official Mutagen:
+/// - A record of your own FormKey that is put in after its ID was given out. In a top-level group, Set then replaces the
+///   first record without a word: that is what Set is for, and nothing on the record tells a mistake from an edited copy.
+///   Use Add where a replacement would be a mistake: it throws if the FormKey is taken.
+/// - A record that got its ID before the mod object was made and is put into a list of nested records (a cell's, a topic's),
+///   by itself or in a record that holds it, after the first allocation. Put in before that, or into a top-level group, it is
+///   seen.
+/// Writing the mod refuses two records with one FormKey, naming both, as long as the write's uniqueness check is on, which
+/// is the default. With it turned off (NoFormIDUniquenessCheck, or FormIDUniqueness = NoCheck), both are written under one
+/// FormKey, without a word.
+/// To avoid it, take the ID from the mod (GetNextFormKey), or put a record with an ID of your own in as soon as it is made.
+/// IDs go on past the end of a Small or Medium master's range: the write refuses them, or the mod is written as a larger one.
 /// </remarks>
 public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
 {
@@ -36,94 +39,22 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
         Mod = mod;
     }
 
-    // The highest object ID among the mod's own records: walked once at the first allocation (every record, nested ones
-    // included), then raised by each allocation and by own records added to a top-level group (AGroup tells the mod).
-    // Null until the first allocation (and again after compaction renumbers the records); -1 when the mod has no own
-    // records. The limit this leaves is stated on the class.
-    private long? _maxOwn;
-
-    /// <summary>
-    /// Notes an own record added to the mod, so an ID it uses is never handed out
-    /// </summary>
-    internal void NoteOwnId(uint id)
-    {
-        lock (Mod)
-        {
-            if (_maxOwn is { } known && id > known) _maxOwn = id;
-        }
-    }
-
-    /// <summary>
-    /// Forgets the measured highest own object ID, so the next allocation walks the mod again (after its records were
-    /// renumbered, as compaction does)
-    /// </summary>
-    internal void ResetOwnIds()
-    {
-        lock (Mod)
-        {
-            _maxOwn = null;
-        }
-    }
-
-    private long WalkMaxOwn()
-    {
-        long max = -1;
-        foreach (var rec in Mod.EnumerateMajorRecords())
-        {
-            if (rec.FormKey.ModKey == Mod.ModKey && rec.FormKey.ID > max) max = rec.FormKey.ID;
-        }
-        return max;
-    }
+    private ModIds? _ids;
 
     /// <summary> 
-    /// Returns a FormKey with the next listed ID in the Mod's header, moved up past any object ID the mod's own records
-    /// already use, and kept within the mod's size (a Small master's object IDs end at 0xFFF, a Medium master's at
-    /// 0xFFFF).
+    /// Returns a FormKey with the next listed ID in the Mod's header, moved up past any ID the mod's own records already use. 
     /// 
     /// The Mod's header will be incremented to mark the allocated key as "used". 
     /// </summary> 
     /// <returns>The next FormKey from the Mod</returns> 
-    /// <exception cref="InvalidOperationException">A Small or Medium master whose object-ID range is used up</exception>
+    /// <exception cref="OverflowException">All 0xFFFFFF object IDs are used up</exception>
     public FormKey GetNextFormKey()
     {
         lock (Mod)
         {
-            // A plugin's stored next object ID can be at or below its own records' highest one: the Creation Kit's export
-            // of a small .esm stores 03000800 (full-index form) next to its own record 03000809, its plugins store
-            // FF001000 whatever their highest own ID, and records can be added with explicit FormKeys. Counting up from
-            // the stored value would hand out the ID of a record the mod already has, and adding a record under that
-            // FormKey replaces it. The stored high byte is kept; a mod with nothing added is written back as read.
-            _maxOwn ??= WalkMaxOwn();
-            var next = Mod.NextFormID;
-            long id = next & FormID.FullIdMask;
-            if (id <= _maxOwn.Value) id = _maxOwn.Value + 1;
-            var limit = Mod.GetMasterStyle() switch
-            {
-                MasterStyle.Small => FormID.SmallIdMask,
-                MasterStyle.Medium => FormID.MediumIdMask,
-                _ => FormID.FullIdMask,
-            };
-            if (id > limit)
-            {
-                // A stored value past the size's range (a Small plugin storing the CK's FF001000): start after the
-                // highest own ID, or at 0x800 when there is none
-                id = _maxOwn.Value >= 0 ? _maxOwn.Value + 1 : 0x800;
-                if (id > limit)
-                {
-                    throw new InvalidOperationException(
-                        $"{Mod.ModKey} is a {Mod.GetMasterStyle()} master and its object IDs are used up to 0x{_maxOwn.Value:X}: " +
-                        $"no new FormKey fits its range (up to 0x{limit:X}). Write it as a larger master to add more records.");
-                }
-            }
-            var formId = (next & ~FormID.FullIdMask) | (uint)id;
-            Mod.NextFormID = checked(formId + 1);
-            _maxOwn = id;
-            return new FormKey(Mod.ModKey, formId);
+            return ModIds.Of(Mod, ref _ids).Next();
         }
     }
 
-    public FormKey GetNextFormKey(string? editorID)
-    {
-        return GetNextFormKey();
-    }
+    public FormKey GetNextFormKey(string? editorID) => GetNextFormKey();
 }

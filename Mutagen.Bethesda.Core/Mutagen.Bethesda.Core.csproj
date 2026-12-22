@@ -806,6 +806,9 @@
         <Compile Include="Plugins\Binary\Streams\MutagenInterfaceReadStream.cs" />
         <Compile Include="Plugins\Utility\MajorRecordInstantiator.cs" />
         <Compile Include="Plugins\Binary\Translations\StringBinaryType.cs" />
+        <Compile Include="Plugins\Allocators\ModIds.cs" />
+        <Compile Include="Plugins\Allocators\NestedRecords.cs" />
+        <Compile Include="Plugins\Records\AssignedFormKeys.cs" />
         <Compile Include="Plugins\Allocators\IFormKeyAllocator.cs" />
         <Compile Include="Plugins\Records\GenderedItem.cs" />
         <Compile Include="Plugins\Binary\Overlay\AListGroupOverlay.cs" />

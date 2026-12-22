@@ -71,6 +71,31 @@ public partial class MajorRecord : IFormLinkContainer
     String? IMajorRecordGetter.EditorID => EditorID;
     #endregion
 
+    #region FormKey
+    // Every record is given its FormKey here, so the mod's allocator can know which IDs to look for: by the constructors and
+    // subclasses through the property, by reading, copying and renumbering through the interface
+    private FormKey _formKey = FormKey.Null;
+    public FormKey FormKey
+    {
+        get => _formKey;
+        protected set => SetFormKey(value);
+    }
+    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    FormKey IMajorRecordInternal.FormKey
+    {
+        get => _formKey;
+        set => SetFormKey(value);
+    }
+
+    private void SetFormKey(FormKey value)
+    {
+        var renumbered = AssignedFormKeys.NoteSet(this, _formKey, value);
+        _formKey = value;
+        // Again: another thread may have gone through the mod in between and seen the old one
+        if (renumbered) AssignedFormKeys.Note(value, renumbered);
+    }
+    #endregion
+
     /// <summary>
     /// A convenience property to print "EditorID - FormKey"
     /// </summary>

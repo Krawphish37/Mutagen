@@ -44,11 +44,33 @@ A common question is what happens when some records are created with EditorIDs (
 Persistent allocators (`TextFileFormKeyAllocator`, `TextFileSharedFormKeyAllocator`, `SQLiteFormKeyAllocator`) track **all** allocated FormIDs internally, regardless of whether they were allocated with an EditorID or not. When a blind allocation is requested, the allocator:
 
 1. Starts with the mod's `NextFormID` as a candidate
-2. Checks if that FormID is already in use (from the persistence file or previous allocations)
+2. Checks if that FormID is already in use (from the persistence file or previous allocations, or by a record in the mod, wherever it is nested)
 3. If in use, increments and checks again until finding an unused FormID
 4. Returns the unused FormID
 
+A load-order byte in the stored `NextFormID`, as the Creation Kit writes it (`03000800`), is left out of the count. If the stored value is past the mod's size (the Creation Kit stores `FF001000` in Small masters), or `0` under a load-order byte, counting starts after the mod's highest FormID, or at `0x800`. FormIDs go on past the end of a Small or Medium master's range: writing the mod refuses them, unless it is made a larger master first.
+
+Setting `NextFormID` lower than it is starts the count over: FormIDs that were given out before come again, except those a record in the mod holds at that moment. `NextFormID` is part of the mod's header, so copying a header does the same:
+```cs
+var npc = new Npc(mod);                      // Gets 0x800, and isn't in the mod yet
+mod.ModHeader.DeepCopyIn(otherMod.ModHeader); // Sets NextFormID back to the other mod's
+var other = mod.Npcs.AddNew();               // Gets 0x800 too
+mod.Npcs.Set(npc);                           // Replaces it, without an error
+```
+Copy the header before you make the first record, or keep the value and set it again:
+```cs
+var next = mod.ModHeader.Stats.NextFormID;
+mod.ModHeader.DeepCopyIn(otherMod.ModHeader);
+mod.ModHeader.Stats.NextFormID = next;
+```
+
 This means blind allocations will automatically skip over any FormIDs that were previously assigned to EditorID-based records. There is no risk of a blind allocation "stealing" a FormKey that the allocator had reserved for a specific EditorID.
+
+A FormID that a record in the mod holds is skipped, also if you chose it yourself and wherever the record is nested. A record that isn't in the mod doesn't count: put a record with a FormID of your own in as soon as it is made. If its FormID was given out before that, two records have the same FormKey: `Set` then replaces the first one in a top-level group (`Add` throws instead), and writing the mod refuses the duplicate if one of them is nested in another record. To avoid that, take the FormKey from the mod (`GetNextFormKey`). The same goes for a nested record, such as a placed object, that was made or read before the mod object was made and is put in after the mod's first new FormKey: writing the mod refuses the duplicate. Put such records in before the first new FormKey. Records of a top-level group are always seen.
+
+The write is what catches these duplicates. If you turn its uniqueness check off (`NoFormIDUniquenessCheck()`, or `FormIDUniqueness = FormIDUniquenessOption.NoCheck`), you give that up: both records are written under one FormKey, without an error. Until the write, both answer to the same FormKey: `mod.Remove(formKey)` takes out both, and `GetOrAddAsOverride` copies only one of them into another mod.
+
+If an earlier version of the same plugin is open too as a mutable mod, read it before you make the new mod object. (Opened read-only it makes no difference.) The records that are read after it make the allocator check their FormIDs in the new mod one by one. What a check costs depends on how many cells, dialog topics and quests the new mod has, as those hold other records: about a quarter of a millisecond for each new FormKey with 5,000 cells, so seconds for a large patch. A mod with only top-level records, such as items, NPCs and keywords, isn't slowed down noticeably. Two mod objects of the same name that are filled at the same time cost the same, and so does one that is emptied and filled again after `NextFormID` was set back. There a mod with only top-level records pays about 15 microseconds for each new FormKey.
 
 ### Example Scenario
 Consider this workflow:
@@ -67,8 +89,11 @@ var anotherTemp = mod.Npcs.AddNew();                // Gets 0x803
 
 The blind allocations never interfere with the EditorID-mapped FormKeys, even if they're requested in a different order than the original run.
 
+### When a Saved FormID Is Already Taken
+An EditorID always gets its saved FormID back. A record in the mod that has it is taken to be the one from an earlier run, whatever its EditorID is now: you can rename it, or leave the EditorID out, and run again over your own output. If it is really another record, `AddNew` and `Set` replace it in a top-level group, `DuplicateInAsNewRecord` throws, and writing the mod refuses the duplicate otherwise. That can happen when a persistent allocator is set on a mod that already got records from another one: set the allocator first.
+
 ### SimpleFormKeyAllocator Caveat
-Note that `SimpleFormKeyAllocator` (the default non-persistent allocator) does **not** provide this collision avoidance. It simply increments the mod's `NextFormID` sequentially. If you need to mix EditorID and blind allocations safely across runs, use one of the persistent allocators.
+Note that `SimpleFormKeyAllocator` (the default non-persistent allocator) saves nothing between runs. It hands out no FormID that a record in the mod holds, with the exception above, but it knows nothing of FormIDs that were saved for an EditorID in an earlier run. If you need to mix EditorID and blind allocations safely across runs, use one of the persistent allocators.
 
 ## Persistence and Allocation
 The other half that needs to be considered is where the mapping information is stored, and how that data gets imported/used to fulfill the allocation requests described above.

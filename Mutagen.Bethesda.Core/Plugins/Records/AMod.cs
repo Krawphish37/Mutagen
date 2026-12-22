@@ -20,9 +20,17 @@ public abstract class AMod : IMod
 
     internal void SetModKey(ModKey modKey)
     {
+        // The end of a mod's DeepCopy, with the key it already has: its records were made since, and the notes tell so
+        if (_modKey == modKey) return;
         _modKey = modKey;
+        Ids = new ModIds(this, modKey);
     }
-    
+
+    /// <summary>
+    /// What is known of this mod's own object IDs, shared by the allocators set on it
+    /// </summary>
+    internal ModIds Ids { get; private set; }
+
     /// <inheritdoc />
     public abstract GameRelease GameRelease { get; }
 
@@ -31,6 +39,7 @@ public abstract class AMod : IMod
     protected AMod()
     {
         _modKey = ModKey.Null;
+        Ids = new ModIds(this, _modKey);
         _allocator = new SimpleFormKeyAllocator(this);
     }
 
@@ -41,6 +50,7 @@ public abstract class AMod : IMod
     public AMod(ModKey modKey)
     {
         _modKey = modKey;
+        Ids = new ModIds(this, modKey);
         _allocator = new SimpleFormKeyAllocator(this);
     }
 
@@ -105,22 +115,6 @@ public abstract class AMod : IMod
     public FormKey GetNextFormKey()
     {
         return _allocator.GetNextFormKey();
-    }
-
-    /// <summary>
-    /// An own record was added to a top-level group: the default allocator won't hand out its ID
-    /// </summary>
-    internal void NoteOwnId(uint id)
-    {
-        if (_allocator is SimpleFormKeyAllocator simple) simple.NoteOwnId(id);
-    }
-
-    /// <summary>
-    /// The mod's own records were renumbered (compaction): the default allocator measures them again
-    /// </summary>
-    internal void ResetOwnIds()
-    {
-        if (_allocator is SimpleFormKeyAllocator simple) simple.ResetOwnIds();
     }
 
     /// <inheritdoc />

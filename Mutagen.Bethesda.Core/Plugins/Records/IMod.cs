@@ -150,6 +150,13 @@ public interface IMod : IModGetter, IMajorRecordEnumerable, IFormKeyAllocator, I
     /// <summary>
     /// The next FormID to be allocated
     /// </summary>
+    /// <remarks>
+    /// Setting it lower than it is starts the count over, as in official Mutagen: IDs that were given out before come again,
+    /// except those a record in the mod holds at that moment. It is part of the mod's header, so copying another mod's header
+    /// into this one sets it too. A record that already got its FormKey and isn't in the mod yet can meet a new one then, and
+    /// Set would replace that one in its group. Copy a header before the first record is made, or keep this value and set it
+    /// again afterwards.
+    /// </remarks>
     new uint NextFormID { get; set; }
 
     /// <summary>

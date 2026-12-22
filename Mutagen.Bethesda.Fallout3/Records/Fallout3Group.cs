@@ -16,6 +16,7 @@ public partial class Fallout3Group<T> : AGroup<T>
 
     public Fallout3Group(IMod mod) : base(mod)
     {
+        _RecordCache = new Cache<T, FormKey>(KeyOf);
     }
 
     protected override ICache<T, FormKey> ProtectedCache => this.RecordCache;

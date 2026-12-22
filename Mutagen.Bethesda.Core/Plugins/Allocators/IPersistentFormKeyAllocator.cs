@@ -2,6 +2,16 @@ using Mutagen.Bethesda.Plugins.Records;
 
 namespace Mutagen.Bethesda.Plugins.Allocators;
 
+/// <summary>
+/// The base of the allocators that keep their IDs outside of the mod (text files, SQLite).
+/// </summary>
+/// <remarks>
+/// Which IDs are left out, and what isn't seen, is the same as in SimpleFormKeyAllocator. IDs saved for an EditorID are left
+/// out too.
+/// The same EditorID gets the same ID in every run. A saved ID is trusted, as in official Mutagen: a record in the mod that
+/// has it is taken to be the one from an earlier run, whatever its EditorID is now. If it is another record, Set and AddNew
+/// replace it in a top-level group.
+/// </remarks>
 public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPersistentFormKeyAllocator
 {
     protected string _saveLocation;
@@ -13,6 +23,31 @@ public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPe
     protected BasePersistentFormKeyAllocator(IMod mod, string saveLocation) : base(mod)
     {
         _saveLocation = Path.GetFullPath(saveLocation);
+    }
+
+    private ModIds? _ids;
+
+    private ModIds Ids => ModIds.Of(Mod, ref _ids);
+
+    /// <summary>
+    /// The next free FormKey from the mod's header on. Called with the mod locked
+    /// </summary>
+    /// <exception cref="OverflowException">All 0xFFFFFF object IDs are used up</exception>
+    private protected FormKey NextFormKey(Func<uint, bool> isSaved) => Ids.Next(isSaved);
+
+    /// <summary>
+    /// The last saved state is back: IDs that aren't saved may be given again, unless a record in the mod has them.
+    /// Called with the mod locked
+    /// </summary>
+    private protected void ForgetGiven() => Ids.Reset();
+
+    /// <summary>
+    /// Returns the FormKey saved for an EditorID, and keeps other allocators of the mod from giving it out
+    /// </summary>
+    private protected FormKey GiveSaved(FormKey saved)
+    {
+        Ids.GiveSaved(saved);
+        return saved;
     }
 
     /// <summary>

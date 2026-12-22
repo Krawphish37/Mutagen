@@ -114,7 +114,18 @@ public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
     // Tells the mod's FormKey allocator about an own record, so it never hands out an ID one already uses
     private void NoteOwn(TMajor record)
     {
-        if (SourceMod is AMod mod && record.FormKey.ModKey == mod.ModKey) mod.NoteOwnId(record.FormKey.ID);
+        if (SourceMod is AMod mod && record.FormKey.ModKey == mod.ModKey) mod.Ids.NoteOwn(record.FormKey.ID);
+    }
+
+    /// <summary>
+    /// What a mod's group gives its cache to ask a record's FormKey with. The cache asks it for each record that is put in, so
+    /// the mod's FormKey allocator also learns of those that go past the group's own Add and Set: RecordCache is public, and
+    /// AddRecords uses it. A later AddNew would replace such a record without a word
+    /// </summary>
+    internal FormKey KeyOf(TMajor record)
+    {
+        if (SourceMod is AMod mod && record.FormKey.ModKey == mod.ModKey) mod.Ids.NoteComingIn(record.FormKey.ID);
+        return record.FormKey;
     }
 
     /// <inheritdoc />
@@ -163,7 +174,7 @@ public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
     }
 
     /// <inheritdoc />
-    public void SetUntyped(IEnumerable<IMajorRecord> records) => SetUntyped(records.Select(r => ConfirmCorrectType(r, nameof(records))));
+    public void SetUntyped(IEnumerable<IMajorRecord> records) => Set(records.Select(r => ConfirmCorrectType(r, nameof(records))));
 
     /// <inheritdoc />
     public bool Remove(FormKey key) => InternalCache.Remove(key);

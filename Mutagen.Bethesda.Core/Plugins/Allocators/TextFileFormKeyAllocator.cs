@@ -77,8 +77,8 @@ public sealed class TextFileFormKeyAllocator : BasePersistentFormKeyAllocator
     }
 
     /// <summary>
-    /// Returns a FormKey with the next listed ID in the Mod's header.
-    /// No checks will be done that this is truly a unique key; It is assumed the header is in a correct state.
+    /// Returns a FormKey with the next listed ID in the Mod's header, moved up past any ID that is saved for an EditorID or
+    /// that a record in the Mod holds, nested ones included.
     ///
     /// The Mod's header will be incremented to mark the allocated key as "used".
     /// </summary>
@@ -89,20 +89,7 @@ public sealed class TextFileFormKeyAllocator : BasePersistentFormKeyAllocator
         {
             lock (Mod)
             {
-                var candidateFormID = Mod.NextFormID;
-                if (candidateFormID > 0xFFFFFF)
-                    throw new OverflowException();
-
-                while (_state.Value.FormIDSet.Contains(candidateFormID))
-                {
-                    candidateFormID++;
-                    if (candidateFormID > 0xFFFFFF)
-                        throw new OverflowException();
-                }
-
-                Mod.NextFormID = candidateFormID + 1;
-
-                return new FormKey(Mod.ModKey, candidateFormID);
+                return NextFormKey(_state.Value.FormIDSet.Contains);
             }
         }
     }
@@ -112,11 +99,13 @@ public sealed class TextFileFormKeyAllocator : BasePersistentFormKeyAllocator
         lock (_lock)
         {
             if (_state.Value.Cache.TryGetValue(editorID, out var id))
-                return id;
+                return GiveSaved(id);
 
             var formKey = GetNextFormKey();
 
             _state.Value.Cache.Add(editorID, formKey);
+            // From here on it belongs to the EditorID, as if it was saved already
+            _state.Value.FormIDSet.Add(formKey.ID);
 
             return formKey;
         }
@@ -157,6 +146,7 @@ public sealed class TextFileFormKeyAllocator : BasePersistentFormKeyAllocator
             lock (Mod)
             {
                 Mod.NextFormID = _initialNextFormID;
+                ForgetGiven();
             }
             _state = GetLazyInternalState();
         }

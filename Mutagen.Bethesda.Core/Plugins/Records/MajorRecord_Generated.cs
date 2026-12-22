@@ -60,15 +60,6 @@ namespace Mutagen.Bethesda.Plugins.Records
         #region MajorRecordFlagsRaw
         public Int32 MajorRecordFlagsRaw { get; set; } = default(Int32);
         #endregion
-        #region FormKey
-        public FormKey FormKey { get; protected set; } = FormKey.Null;
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        FormKey IMajorRecordInternal.FormKey
-        {
-            get => this.FormKey;
-            set => this.FormKey = value;
-        }
-        #endregion
         #region VersionControl
         public UInt32 VersionControl { get; set; } = default(UInt32);
         #endregion
