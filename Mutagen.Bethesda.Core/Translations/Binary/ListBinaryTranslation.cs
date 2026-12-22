@@ -2,6 +2,7 @@ using Noggog;
 using Loqui;
 using static Mutagen.Bethesda.Translations.Binary.UtilityTranslation;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Exceptions;
 
 namespace Mutagen.Bethesda.Translations.Binary;
 
@@ -99,8 +100,19 @@ public class ListBinaryTranslation<TWriter, TReader, TItem>
                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             }
             else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
+            CheckInFrame(reader, i, amount);
         }
         return ret;
+    }
+
+    /// <summary>
+    /// A count that is too large would take the bytes after the list's subrecord as items: refused, as the overlay
+    /// refuses it
+    /// </summary>
+    internal static void CheckInFrame(TReader reader, int index, int amount)
+    {
+        if (reader.Remaining >= 0) return;
+        throw new MalformedDataException($"Item {index + 1} of a list that counts {amount} runs past the end of its data");
     }
 
     public void Write(

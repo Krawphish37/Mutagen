@@ -466,42 +466,22 @@ internal abstract class BinaryOverlayList
         PluginBinaryOverlay.SpanFactory<T> getter,
         bool skipHeader = true)
     {
-        var mem = stream.RemainingMemory;
-        var initialHeader = package.MetaData.Constants.Subrecord(mem);
-        var recType = initialHeader.RecordType;
-        if (recType == countType)
+        // The entries are those that follow, whatever the count says, as in the full read: plugins count fewer (Fallout 4's
+        // SouthOfTheSea.esm, REFR 431EDC: XWPG 1, then two XWPN)
+        var initialHeader = package.MetaData.Constants.Subrecord(stream.RemainingMemory);
+        if (initialHeader.RecordType == countType)
         {
-            var count = countLength switch
-            {
-                1 => initialHeader.Content[0],
-                2 => BinaryPrimitives.ReadUInt16LittleEndian(initialHeader.Content),
-                4 => BinaryPrimitives.ReadUInt32LittleEndian(initialHeader.Content),
-                _ => throw new NotImplementedException(),
-            };
-            var countLen = initialHeader.TotalLength;
-            var contentLen = checked((int)((itemLength + package.MetaData.Constants.SubConstants.HeaderLength) * count));
-            stream.Position += countLen + contentLen;
-            return FactoryByCount(
-                mem.Slice(countLen, contentLen),
-                package: package,
-                itemLength: itemLength,
+            stream.Position += initialHeader.TotalLength;
+        }
+        return FactoryByArray(
+            mem: stream.RemainingMemory,
+            package: package,
+            getter: getter,
+            locs: PluginBinaryOverlay.ParseRecordLocations(
+                stream: stream,
+                constants: package.MetaData.Constants.SubConstants,
                 trigger: trigger,
-                count: count,
-                getter: getter,
-                skipHeader: skipHeader);
-        }
-        else
-        {
-            return FactoryByArray(
-                mem: stream.RemainingMemory,
-                package: package,
-                getter: getter,
-                locs: PluginBinaryOverlay.ParseRecordLocations(
-                    stream: stream,
-                    constants: package.MetaData.Constants.SubConstants,
-                    trigger: trigger,
-                    skipHeader: skipHeader));
-        }
+                skipHeader: skipHeader));
     }
 
     public static IReadOnlyList<T> FactoryByCount<T>(

@@ -488,11 +488,14 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
     {
         List<int> ret = new List<int>();
         var startingPos = stream.Position;
-        for (uint i = 0; i < count;)
+        // Plugins can count fewer entries than follow: past the count, entries are read while they follow directly, as
+        // in the full read (ListBinaryTranslation.ParsePerItem)
+        for (uint i = 0; !stream.Complete;)
         {
             var varMeta = stream.MetaData.Constants.GetVariableHeader(stream, constants);
-            ThrowIfGroupShorterThanHeader(stream.MetaData.ModKey, stream.Position, varMeta);
             var recType = varMeta.RecordType;
+            if (i >= count && trigger != recType) break;
+            ThrowIfGroupShorterThanHeader(stream.MetaData.ModKey, stream.Position, varMeta);
             if (trigger == recType)
             {
                 if (skipHeader)

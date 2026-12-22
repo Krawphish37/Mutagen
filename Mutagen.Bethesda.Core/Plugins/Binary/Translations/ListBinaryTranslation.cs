@@ -421,10 +421,11 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
             else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
+            CheckInFrame(reader, i, amount);
         } 
         return ret; 
     } 
- 
+
     public ExtendedList<T> Parse( 
         MutagenFrame reader, 
         int amount, 
