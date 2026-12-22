@@ -373,7 +373,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IAimModelGetter> IWeaponGetter.AimModel => this.AimModel;
         #endregion
         #region AccuracyBonus
-        public Byte AccuracyBonus { get; set; } = default(Byte);
+        public SByte AccuracyBonus { get; set; } = default(SByte);
         #endregion
         #region HasScope
         public Boolean HasScope { get; set; } = default(Boolean);
@@ -925,13 +925,13 @@ namespace Mutagen.Bethesda.Starfield
         IFirstPersonModelGetter? IWeaponGetter.FirstPersonModel => this.FirstPersonModel;
         #endregion
         #region WVISUnknown1
-        public UInt32 WVISUnknown1 { get; set; } = default(UInt32);
+        public Single WVISUnknown1 { get; set; } = default(Single);
         #endregion
         #region WVISUnknown2
-        public UInt32 WVISUnknown2 { get; set; } = default(UInt32);
+        public Single WVISUnknown2 { get; set; } = default(Single);
         #endregion
         #region WVISUnknown3
-        public UInt32 WVISUnknown3 { get; set; } = default(UInt32);
+        public Single WVISUnknown3 { get; set; } = default(Single);
         #endregion
         #region ImpactDataSet
         private readonly IFormLink<IImpactDataSetGetter> _ImpactDataSet = new FormLink<IImpactDataSetGetter>();
@@ -6910,7 +6910,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single SightedTransitionSeconds { get; set; }
         new IFormLink<IZoomGetter> AimDownSightTemplate { get; set; }
         new IFormLink<IAimModelGetter> AimModel { get; set; }
-        new Byte AccuracyBonus { get; set; }
+        new SByte AccuracyBonus { get; set; }
         new Boolean HasScope { get; set; }
         new IFormLink<IAimAssistModelGetter> AimAssistTemplate { get; set; }
         new IFormLink<IAimOpticalSightMarkerGetter> AimOpticalSightModel { get; set; }
@@ -7042,9 +7042,9 @@ namespace Mutagen.Bethesda.Starfield
         new Single DistanceDeceleration { get; set; }
         new Boolean UseVariableRange { get; set; }
         new FirstPersonModel? FirstPersonModel { get; set; }
-        new UInt32 WVISUnknown1 { get; set; }
-        new UInt32 WVISUnknown2 { get; set; }
-        new UInt32 WVISUnknown3 { get; set; }
+        new Single WVISUnknown1 { get; set; }
+        new Single WVISUnknown2 { get; set; }
+        new Single WVISUnknown3 { get; set; }
         new IFormLink<IImpactDataSetGetter> ImpactDataSet { get; set; }
         new Single ColorRemappingIndex { get; set; }
         new IFormLink<IImageSpaceAdapterGetter> ImageSpaceAdapter { get; set; }
@@ -7144,7 +7144,7 @@ namespace Mutagen.Bethesda.Starfield
         Single SightedTransitionSeconds { get; }
         IFormLinkGetter<IZoomGetter> AimDownSightTemplate { get; }
         IFormLinkGetter<IAimModelGetter> AimModel { get; }
-        Byte AccuracyBonus { get; }
+        SByte AccuracyBonus { get; }
         Boolean HasScope { get; }
         IFormLinkGetter<IAimAssistModelGetter> AimAssistTemplate { get; }
         IFormLinkGetter<IAimOpticalSightMarkerGetter> AimOpticalSightModel { get; }
@@ -7276,9 +7276,9 @@ namespace Mutagen.Bethesda.Starfield
         Single DistanceDeceleration { get; }
         Boolean UseVariableRange { get; }
         IFirstPersonModelGetter? FirstPersonModel { get; }
-        UInt32 WVISUnknown1 { get; }
-        UInt32 WVISUnknown2 { get; }
-        UInt32 WVISUnknown3 { get; }
+        Single WVISUnknown1 { get; }
+        Single WVISUnknown2 { get; }
+        Single WVISUnknown3 { get; }
         IFormLinkGetter<IImpactDataSetGetter> ImpactDataSet { get; }
         Single ColorRemappingIndex { get; }
         IFormLinkGetter<IImageSpaceAdapterGetter> ImageSpaceAdapter { get; }
@@ -7811,7 +7811,7 @@ namespace Mutagen.Bethesda.Starfield
             item.SightedTransitionSeconds = default(Single);
             item.AimDownSightTemplate.Clear();
             item.AimModel.Clear();
-            item.AccuracyBonus = default(Byte);
+            item.AccuracyBonus = default(SByte);
             item.HasScope = default(Boolean);
             item.AimAssistTemplate.Clear();
             item.AimOpticalSightModel.Clear();
@@ -7943,9 +7943,9 @@ namespace Mutagen.Bethesda.Starfield
             item.DistanceDeceleration = default(Single);
             item.UseVariableRange = default(Boolean);
             item.FirstPersonModel = null;
-            item.WVISUnknown1 = default(UInt32);
-            item.WVISUnknown2 = default(UInt32);
-            item.WVISUnknown3 = default(UInt32);
+            item.WVISUnknown1 = default(Single);
+            item.WVISUnknown2 = default(Single);
+            item.WVISUnknown3 = default(Single);
             item.ImpactDataSet.Clear();
             item.ColorRemappingIndex = default(Single);
             item.ImageSpaceAdapter.Clear();
@@ -8322,9 +8322,9 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.FirstPersonModel,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.WVISUnknown1 = item.WVISUnknown1 == rhs.WVISUnknown1;
-            ret.WVISUnknown2 = item.WVISUnknown2 == rhs.WVISUnknown2;
-            ret.WVISUnknown3 = item.WVISUnknown3 == rhs.WVISUnknown3;
+            ret.WVISUnknown1 = item.WVISUnknown1.EqualsWithin(rhs.WVISUnknown1);
+            ret.WVISUnknown2 = item.WVISUnknown2.EqualsWithin(rhs.WVISUnknown2);
+            ret.WVISUnknown3 = item.WVISUnknown3.EqualsWithin(rhs.WVISUnknown3);
             ret.ImpactDataSet = item.ImpactDataSet.Equals(rhs.ImpactDataSet);
             ret.ColorRemappingIndex = item.ColorRemappingIndex.EqualsWithin(rhs.ColorRemappingIndex);
             ret.ImageSpaceAdapter = item.ImageSpaceAdapter.Equals(rhs.ImageSpaceAdapter);
@@ -9883,15 +9883,15 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WVISUnknown1) ?? true))
             {
-                if (lhs.WVISUnknown1 != rhs.WVISUnknown1) return false;
+                if (!lhs.WVISUnknown1.EqualsWithin(rhs.WVISUnknown1)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WVISUnknown2) ?? true))
             {
-                if (lhs.WVISUnknown2 != rhs.WVISUnknown2) return false;
+                if (!lhs.WVISUnknown2.EqualsWithin(rhs.WVISUnknown2)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WVISUnknown3) ?? true))
             {
-                if (lhs.WVISUnknown3 != rhs.WVISUnknown3) return false;
+                if (!lhs.WVISUnknown3.EqualsWithin(rhs.WVISUnknown3)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ImpactDataSet) ?? true))
             {
@@ -12339,9 +12339,15 @@ namespace Mutagen.Bethesda.Starfield
             }
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WVIS)))
             {
-                writer.Write(item.WVISUnknown1);
-                writer.Write(item.WVISUnknown2);
-                writer.Write(item.WVISUnknown3);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.WVISUnknown1);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.WVISUnknown2);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.WVISUnknown3);
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.ImpactDataSet);
@@ -12723,7 +12729,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AccuracyBonus");
-                    item.AccuracyBonus = dataFrame.ReadUInt8();
+                    item.AccuracyBonus = dataFrame.ReadInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HasScope");
@@ -13369,15 +13375,15 @@ namespace Mutagen.Bethesda.Starfield
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WVISUnknown1");
-                    item.WVISUnknown1 = dataFrame.ReadUInt32();
+                    item.WVISUnknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WVISUnknown2");
-                    item.WVISUnknown2 = dataFrame.ReadUInt32();
+                    item.WVISUnknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WVISUnknown3");
-                    item.WVISUnknown3 = dataFrame.ReadUInt32();
+                    item.WVISUnknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImpactDataSet");
@@ -13589,7 +13595,7 @@ namespace Mutagen.Bethesda.Starfield
         #region AccuracyBonus
         private int _AccuracyBonusLocation => _WAIMLocation!.Value.Min + 0xC;
         private bool _AccuracyBonus_IsSet => _WAIMLocation.HasValue && _WAIMLocation!.Value.Max - _AccuracyBonusLocation + 1 >= 1;
-        public Byte AccuracyBonus => _AccuracyBonus_IsSet ? _recordData.Span[_AccuracyBonusLocation] : default(Byte);
+        public SByte AccuracyBonus => _AccuracyBonus_IsSet ? (sbyte)_recordData.Slice(_AccuracyBonusLocation, 1)[0] : default(SByte);
         #endregion
         #region HasScope
         private int _HasScopeLocation => _WAIMLocation!.Value.Min + 0xD;
@@ -14258,17 +14264,17 @@ namespace Mutagen.Bethesda.Starfield
         #region WVISUnknown1
         private int _WVISUnknown1Location => _WVISLocation!.Value.Min;
         private bool _WVISUnknown1_IsSet => _WVISLocation.HasValue && _WVISLocation!.Value.Max - _WVISUnknown1Location + 1 >= 4;
-        public UInt32 WVISUnknown1 => _WVISUnknown1_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_WVISUnknown1Location, 4)) : default(UInt32);
+        public Single WVISUnknown1 => _WVISUnknown1_IsSet ? _recordData.Slice(_WVISUnknown1Location, 4).Float() : default(Single);
         #endregion
         #region WVISUnknown2
         private int _WVISUnknown2Location => _WVISLocation!.Value.Min + 0x4;
         private bool _WVISUnknown2_IsSet => _WVISLocation.HasValue && _WVISLocation!.Value.Max - _WVISUnknown2Location + 1 >= 4;
-        public UInt32 WVISUnknown2 => _WVISUnknown2_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_WVISUnknown2Location, 4)) : default(UInt32);
+        public Single WVISUnknown2 => _WVISUnknown2_IsSet ? _recordData.Slice(_WVISUnknown2Location, 4).Float() : default(Single);
         #endregion
         #region WVISUnknown3
         private int _WVISUnknown3Location => _WVISLocation!.Value.Min + 0x8;
         private bool _WVISUnknown3_IsSet => _WVISLocation.HasValue && _WVISLocation!.Value.Max - _WVISUnknown3Location + 1 >= 4;
-        public UInt32 WVISUnknown3 => _WVISUnknown3_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_WVISUnknown3Location, 4)) : default(UInt32);
+        public Single WVISUnknown3 => _WVISUnknown3_IsSet ? _recordData.Slice(_WVISUnknown3Location, 4).Float() : default(Single);
         #endregion
         #region ImpactDataSet
         private int _ImpactDataSetLocation => _WVISLocation!.Value.Min + 0xC;

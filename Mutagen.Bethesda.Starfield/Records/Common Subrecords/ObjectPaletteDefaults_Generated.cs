@@ -2001,9 +2001,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Density);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.FrequencyPercent,
-                divisor: null,
-                multiplier: 100f);
+                item: item.FrequencyPercent);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.SlopeLimit,
@@ -2125,11 +2123,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Density");
             item.Density = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FrequencyPercent", true);
-            item.FrequencyPercent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                multiplier: null,
-                divisor: 100f);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FrequencyPercent");
+            item.FrequencyPercent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SlopeLimit", true);
             item.SlopeLimit = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
@@ -2224,7 +2219,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single SlopePercent => _structData.Slice(0x34, 0x4).Float();
         public Single SlopePercentVariance => _structData.Slice(0x38, 0x4).Float();
         public Single Density => _structData.Slice(0x3C, 0x4).Float();
-        public Single FrequencyPercent => _structData.Slice(0x40, 0x4).Float() / 100f;
+        public Single FrequencyPercent => _structData.Slice(0x40, 0x4).Float();
         public Single SlopeLimit => _structData.Slice(0x44, 0x4).Float() * 57.2958f;
         public Single DistanceBelowWater => _structData.Slice(0x48, 0x4).Float();
         public Single DistanceAboveWater => _structData.Slice(0x4C, 0x4).Float();

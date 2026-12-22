@@ -71,8 +71,30 @@ namespace Mutagen.Bethesda.Starfield
         #region EntryTypes
         public Furniture.EntryParameterType EntryTypes { get; set; } = default(Furniture.EntryParameterType);
         #endregion
+        #region EntryTypesUnknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _EntryTypesUnknown = new byte[3];
+        public MemorySlice<Byte> EntryTypesUnknown
+        {
+            get => _EntryTypesUnknown;
+            set => this._EntryTypesUnknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IFurnitureMarkerParametersGetter.EntryTypesUnknown => this.EntryTypesUnknown;
+        #endregion
         #region ExitTypes
         public Furniture.EntryParameterType ExitTypes { get; set; } = default(Furniture.EntryParameterType);
+        #endregion
+        #region ExitTypesUnknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _ExitTypesUnknown = new byte[3];
+        public MemorySlice<Byte> ExitTypesUnknown
+        {
+            get => _ExitTypesUnknown;
+            set => this._ExitTypesUnknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IFurnitureMarkerParametersGetter.ExitTypesUnknown => this.ExitTypesUnknown;
         #endregion
 
         #region To String
@@ -117,7 +139,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.RotationZ = initialValue;
                 this.Keyword = initialValue;
                 this.EntryTypes = initialValue;
+                this.EntryTypesUnknown = initialValue;
                 this.ExitTypes = initialValue;
+                this.ExitTypesUnknown = initialValue;
             }
 
             public Mask(
@@ -125,13 +149,17 @@ namespace Mutagen.Bethesda.Starfield
                 TItem RotationZ,
                 TItem Keyword,
                 TItem EntryTypes,
-                TItem ExitTypes)
+                TItem EntryTypesUnknown,
+                TItem ExitTypes,
+                TItem ExitTypesUnknown)
             {
                 this.Offset = Offset;
                 this.RotationZ = RotationZ;
                 this.Keyword = Keyword;
                 this.EntryTypes = EntryTypes;
+                this.EntryTypesUnknown = EntryTypesUnknown;
                 this.ExitTypes = ExitTypes;
+                this.ExitTypesUnknown = ExitTypesUnknown;
             }
 
             #pragma warning disable CS8618
@@ -147,7 +175,9 @@ namespace Mutagen.Bethesda.Starfield
             public TItem RotationZ;
             public TItem Keyword;
             public TItem EntryTypes;
+            public TItem EntryTypesUnknown;
             public TItem ExitTypes;
+            public TItem ExitTypesUnknown;
             #endregion
 
             #region Equals
@@ -164,7 +194,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.RotationZ, rhs.RotationZ)) return false;
                 if (!object.Equals(this.Keyword, rhs.Keyword)) return false;
                 if (!object.Equals(this.EntryTypes, rhs.EntryTypes)) return false;
+                if (!object.Equals(this.EntryTypesUnknown, rhs.EntryTypesUnknown)) return false;
                 if (!object.Equals(this.ExitTypes, rhs.ExitTypes)) return false;
+                if (!object.Equals(this.ExitTypesUnknown, rhs.ExitTypesUnknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -174,7 +206,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.RotationZ);
                 hash.Add(this.Keyword);
                 hash.Add(this.EntryTypes);
+                hash.Add(this.EntryTypesUnknown);
                 hash.Add(this.ExitTypes);
+                hash.Add(this.ExitTypesUnknown);
                 return hash.ToHashCode();
             }
 
@@ -187,7 +221,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.RotationZ)) return false;
                 if (!eval(this.Keyword)) return false;
                 if (!eval(this.EntryTypes)) return false;
+                if (!eval(this.EntryTypesUnknown)) return false;
                 if (!eval(this.ExitTypes)) return false;
+                if (!eval(this.ExitTypesUnknown)) return false;
                 return true;
             }
             #endregion
@@ -199,7 +235,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.RotationZ)) return true;
                 if (eval(this.Keyword)) return true;
                 if (eval(this.EntryTypes)) return true;
+                if (eval(this.EntryTypesUnknown)) return true;
                 if (eval(this.ExitTypes)) return true;
+                if (eval(this.ExitTypesUnknown)) return true;
                 return false;
             }
             #endregion
@@ -218,7 +256,9 @@ namespace Mutagen.Bethesda.Starfield
                 obj.RotationZ = eval(this.RotationZ);
                 obj.Keyword = eval(this.Keyword);
                 obj.EntryTypes = eval(this.EntryTypes);
+                obj.EntryTypesUnknown = eval(this.EntryTypesUnknown);
                 obj.ExitTypes = eval(this.ExitTypes);
+                obj.ExitTypesUnknown = eval(this.ExitTypesUnknown);
             }
             #endregion
 
@@ -253,9 +293,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(EntryTypes, "EntryTypes");
                     }
+                    if (printMask?.EntryTypesUnknown ?? true)
+                    {
+                        sb.AppendItem(EntryTypesUnknown, "EntryTypesUnknown");
+                    }
                     if (printMask?.ExitTypes ?? true)
                     {
                         sb.AppendItem(ExitTypes, "ExitTypes");
+                    }
+                    if (printMask?.ExitTypesUnknown ?? true)
+                    {
+                        sb.AppendItem(ExitTypesUnknown, "ExitTypesUnknown");
                     }
                 }
             }
@@ -285,7 +333,9 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? RotationZ;
             public Exception? Keyword;
             public Exception? EntryTypes;
+            public Exception? EntryTypesUnknown;
             public Exception? ExitTypes;
+            public Exception? ExitTypesUnknown;
             #endregion
 
             #region IErrorMask
@@ -302,8 +352,12 @@ namespace Mutagen.Bethesda.Starfield
                         return Keyword;
                     case FurnitureMarkerParameters_FieldIndex.EntryTypes:
                         return EntryTypes;
+                    case FurnitureMarkerParameters_FieldIndex.EntryTypesUnknown:
+                        return EntryTypesUnknown;
                     case FurnitureMarkerParameters_FieldIndex.ExitTypes:
                         return ExitTypes;
+                    case FurnitureMarkerParameters_FieldIndex.ExitTypesUnknown:
+                        return ExitTypesUnknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -326,8 +380,14 @@ namespace Mutagen.Bethesda.Starfield
                     case FurnitureMarkerParameters_FieldIndex.EntryTypes:
                         this.EntryTypes = ex;
                         break;
+                    case FurnitureMarkerParameters_FieldIndex.EntryTypesUnknown:
+                        this.EntryTypesUnknown = ex;
+                        break;
                     case FurnitureMarkerParameters_FieldIndex.ExitTypes:
                         this.ExitTypes = ex;
+                        break;
+                    case FurnitureMarkerParameters_FieldIndex.ExitTypesUnknown:
+                        this.ExitTypesUnknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -351,8 +411,14 @@ namespace Mutagen.Bethesda.Starfield
                     case FurnitureMarkerParameters_FieldIndex.EntryTypes:
                         this.EntryTypes = (Exception?)obj;
                         break;
+                    case FurnitureMarkerParameters_FieldIndex.EntryTypesUnknown:
+                        this.EntryTypesUnknown = (Exception?)obj;
+                        break;
                     case FurnitureMarkerParameters_FieldIndex.ExitTypes:
                         this.ExitTypes = (Exception?)obj;
+                        break;
+                    case FurnitureMarkerParameters_FieldIndex.ExitTypesUnknown:
+                        this.ExitTypesUnknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -366,7 +432,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (RotationZ != null) return true;
                 if (Keyword != null) return true;
                 if (EntryTypes != null) return true;
+                if (EntryTypesUnknown != null) return true;
                 if (ExitTypes != null) return true;
+                if (ExitTypesUnknown != null) return true;
                 return false;
             }
             #endregion
@@ -405,7 +473,13 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(EntryTypes, "EntryTypes");
                 }
                 {
+                    sb.AppendItem(EntryTypesUnknown, "EntryTypesUnknown");
+                }
+                {
                     sb.AppendItem(ExitTypes, "ExitTypes");
+                }
+                {
+                    sb.AppendItem(ExitTypesUnknown, "ExitTypesUnknown");
                 }
             }
             #endregion
@@ -419,7 +493,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.RotationZ = this.RotationZ.Combine(rhs.RotationZ);
                 ret.Keyword = this.Keyword.Combine(rhs.Keyword);
                 ret.EntryTypes = this.EntryTypes.Combine(rhs.EntryTypes);
+                ret.EntryTypesUnknown = this.EntryTypesUnknown.Combine(rhs.EntryTypesUnknown);
                 ret.ExitTypes = this.ExitTypes.Combine(rhs.ExitTypes);
+                ret.ExitTypesUnknown = this.ExitTypesUnknown.Combine(rhs.ExitTypesUnknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -447,7 +523,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool RotationZ;
             public bool Keyword;
             public bool EntryTypes;
+            public bool EntryTypesUnknown;
             public bool ExitTypes;
+            public bool ExitTypesUnknown;
             #endregion
 
             #region Ctors
@@ -461,7 +539,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.RotationZ = defaultOn;
                 this.Keyword = defaultOn;
                 this.EntryTypes = defaultOn;
+                this.EntryTypesUnknown = defaultOn;
                 this.ExitTypes = defaultOn;
+                this.ExitTypesUnknown = defaultOn;
             }
 
             #endregion
@@ -481,7 +561,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((RotationZ, null));
                 ret.Add((Keyword, null));
                 ret.Add((EntryTypes, null));
+                ret.Add((EntryTypesUnknown, null));
                 ret.Add((ExitTypes, null));
+                ret.Add((ExitTypesUnknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -564,7 +646,9 @@ namespace Mutagen.Bethesda.Starfield
         new Single RotationZ { get; set; }
         new IFormLink<IKeywordGetter> Keyword { get; set; }
         new Furniture.EntryParameterType EntryTypes { get; set; }
+        new MemorySlice<Byte> EntryTypesUnknown { get; set; }
         new Furniture.EntryParameterType ExitTypes { get; set; }
+        new MemorySlice<Byte> ExitTypesUnknown { get; set; }
     }
 
     public partial interface IFurnitureMarkerParametersGetter :
@@ -584,7 +668,9 @@ namespace Mutagen.Bethesda.Starfield
         Single RotationZ { get; }
         IFormLinkGetter<IKeywordGetter> Keyword { get; }
         Furniture.EntryParameterType EntryTypes { get; }
+        ReadOnlyMemorySlice<Byte> EntryTypesUnknown { get; }
         Furniture.EntryParameterType ExitTypes { get; }
+        ReadOnlyMemorySlice<Byte> ExitTypesUnknown { get; }
 
     }
 
@@ -758,7 +844,9 @@ namespace Mutagen.Bethesda.Starfield
         RotationZ = 1,
         Keyword = 2,
         EntryTypes = 3,
-        ExitTypes = 4,
+        EntryTypesUnknown = 4,
+        ExitTypes = 5,
+        ExitTypesUnknown = 6,
     }
     #endregion
 
@@ -769,9 +857,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 5;
+        public const ushort AdditionalFieldCount = 7;
 
-        public const ushort FieldCount = 5;
+        public const ushort FieldCount = 7;
 
         public static readonly Type MaskType = typeof(FurnitureMarkerParameters.Mask<>);
 
@@ -841,7 +929,9 @@ namespace Mutagen.Bethesda.Starfield
             item.RotationZ = default(Single);
             item.Keyword.Clear();
             item.EntryTypes = default(Furniture.EntryParameterType);
+            item.EntryTypesUnknown = new byte[3];
             item.ExitTypes = default(Furniture.EntryParameterType);
+            item.ExitTypesUnknown = new byte[3];
         }
         
         #region Mutagen
@@ -896,7 +986,9 @@ namespace Mutagen.Bethesda.Starfield
             ret.RotationZ = item.RotationZ.EqualsWithin(rhs.RotationZ);
             ret.Keyword = item.Keyword.Equals(rhs.Keyword);
             ret.EntryTypes = item.EntryTypes == rhs.EntryTypes;
+            ret.EntryTypesUnknown = MemoryExtensions.SequenceEqual(item.EntryTypesUnknown.Span, rhs.EntryTypesUnknown.Span);
             ret.ExitTypes = item.ExitTypes == rhs.ExitTypes;
+            ret.ExitTypesUnknown = MemoryExtensions.SequenceEqual(item.ExitTypesUnknown.Span, rhs.ExitTypesUnknown.Span);
         }
         
         public string Print(
@@ -957,9 +1049,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.EntryTypes, "EntryTypes");
             }
+            if (printMask?.EntryTypesUnknown ?? true)
+            {
+                sb.AppendLine($"EntryTypesUnknown => {SpanExt.ToHexString(item.EntryTypesUnknown)}");
+            }
             if (printMask?.ExitTypes ?? true)
             {
                 sb.AppendItem(item.ExitTypes, "ExitTypes");
+            }
+            if (printMask?.ExitTypesUnknown ?? true)
+            {
+                sb.AppendLine($"ExitTypesUnknown => {SpanExt.ToHexString(item.ExitTypesUnknown)}");
             }
         }
         
@@ -986,9 +1086,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.EntryTypes != rhs.EntryTypes) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)FurnitureMarkerParameters_FieldIndex.EntryTypesUnknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.EntryTypesUnknown.Span, rhs.EntryTypesUnknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)FurnitureMarkerParameters_FieldIndex.ExitTypes) ?? true))
             {
                 if (lhs.ExitTypes != rhs.ExitTypes) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)FurnitureMarkerParameters_FieldIndex.ExitTypesUnknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.ExitTypesUnknown.Span, rhs.ExitTypesUnknown.Span)) return false;
             }
             return true;
         }
@@ -1000,7 +1108,9 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.RotationZ);
             hash.Add(item.Keyword);
             hash.Add(item.EntryTypes);
+            hash.AddBytes(item.EntryTypesUnknown);
             hash.Add(item.ExitTypes);
+            hash.AddBytes(item.ExitTypesUnknown);
             return hash.ToHashCode();
         }
         
@@ -1050,9 +1160,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.EntryTypes = rhs.EntryTypes;
             }
+            if ((copyMask?.GetShouldTranslate((int)FurnitureMarkerParameters_FieldIndex.EntryTypesUnknown) ?? true))
+            {
+                item.EntryTypesUnknown = rhs.EntryTypesUnknown.ToArray();
+            }
             if ((copyMask?.GetShouldTranslate((int)FurnitureMarkerParameters_FieldIndex.ExitTypes) ?? true))
             {
                 item.ExitTypes = rhs.ExitTypes;
+            }
+            if ((copyMask?.GetShouldTranslate((int)FurnitureMarkerParameters_FieldIndex.ExitTypesUnknown) ?? true))
+            {
+                item.ExitTypesUnknown = rhs.ExitTypesUnknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1190,11 +1308,17 @@ namespace Mutagen.Bethesda.Starfield
             EnumBinaryTranslation<Furniture.EntryParameterType, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.EntryTypes,
-                length: 4);
+                length: 1);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.EntryTypesUnknown);
             EnumBinaryTranslation<Furniture.EntryParameterType, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.ExitTypes,
-                length: 4);
+                length: 1);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.ExitTypesUnknown);
         }
 
         public void Write(
@@ -1243,12 +1367,18 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EntryTypes");
             item.EntryTypes = EnumBinaryTranslation<Furniture.EntryParameterType, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EntryTypesUnknown");
+            item.EntryTypesUnknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ExitTypes");
             item.ExitTypes = EnumBinaryTranslation<Furniture.EntryParameterType, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
-                length: 4);
+                length: 1);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ExitTypesUnknown");
+            item.ExitTypesUnknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1319,8 +1449,10 @@ namespace Mutagen.Bethesda.Starfield
         public P3Float Offset => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
         public Single RotationZ => _structData.Slice(0xC, 0x4).Float() * 57.2958f;
         public IFormLinkGetter<IKeywordGetter> Keyword => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x10, 0x4));
-        public Furniture.EntryParameterType EntryTypes => (Furniture.EntryParameterType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x14, 0x4));
-        public Furniture.EntryParameterType ExitTypes => (Furniture.EntryParameterType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x18, 0x4));
+        public Furniture.EntryParameterType EntryTypes => EnumBinaryTranslation<Furniture.EntryParameterType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x14, 0x1)[0], 1);
+        public ReadOnlyMemorySlice<Byte> EntryTypesUnknown => _structData.Span.Slice(0x15, 0x3).ToArray();
+        public Furniture.EntryParameterType ExitTypes => EnumBinaryTranslation<Furniture.EntryParameterType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x18, 0x1)[0], 1);
+        public ReadOnlyMemorySlice<Byte> ExitTypesUnknown => _structData.Span.Slice(0x19, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

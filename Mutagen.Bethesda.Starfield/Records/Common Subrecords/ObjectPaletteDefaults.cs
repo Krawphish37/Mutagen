@@ -17,10 +17,11 @@ public partial class ObjectPaletteDefaults
 
     public enum FootprintSizes
     {
-        XLarge,
-        Large,
-        Medium,
-        Small,
-        None
+        XLarge = 0,
+        Large = 1,
+        Medium = 2,
+        Small = 3,
+        // 5 on 1,911 statics and 291 flora, 4 on nothing
+        None = 5
     } 
 }

@@ -2288,8 +2288,10 @@
     <Property name="Offset" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
     <Property name="RotationZ" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
     <Property name="Keyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="EntryTypes" type="Furniture.EntryParameterType" field="Enum" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="ExitTypes" type="Furniture.EntryParameterType" field="Enum" nullable="false" binary="Normal" offset="24" length="4" />
+    <Property name="EntryTypes" type="Furniture.EntryParameterType" field="Enum" nullable="false" binary="Normal" offset="20" length="1" />
+    <Property name="EntryTypesUnknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="21" length="3" />
+    <Property name="ExitTypes" type="Furniture.EntryParameterType" field="Enum" nullable="false" binary="Normal" offset="24" length="1" />
+    <Property name="ExitTypesUnknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="25" length="3" />
   </Object>
   <Object name="FxSceneAction" baseClass="ASceneAction" objType="Subrecord" recordTypes="NAM0">
     <Property name="REPL" type="IFormLink&lt;IImageSpaceAdapterGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="REPL" />
@@ -9714,7 +9716,7 @@
     <Property name="SightedTransitionSeconds" type="Single" field="Float" nullable="false" binary="Normal" data="WAIM" offset="0" length="4" />
     <Property name="AimDownSightTemplate" type="IFormLink&lt;IZoomGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="WAIM" offset="4" length="4" />
     <Property name="AimModel" type="IFormLink&lt;IAimModelGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="WAIM" offset="8" length="4" />
-    <Property name="AccuracyBonus" type="Byte" field="UInt8" nullable="false" binary="Normal" data="WAIM" offset="12" length="1" />
+    <Property name="AccuracyBonus" type="SByte" field="Int8" nullable="false" binary="Normal" data="WAIM" offset="12" length="1" />
     <Property name="HasScope" type="Boolean" field="Bool" nullable="false" binary="Normal" data="WAIM" offset="13" length="1" />
     <Property name="AimAssistTemplate" type="IFormLink&lt;IAimAssistModelGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="WAIM" offset="14" length="4" />
     <Property name="AimOpticalSightModel" type="IFormLink&lt;IAimOpticalSightMarkerGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="WAIM" offset="18" length="4" />
@@ -9846,9 +9848,9 @@
     <Property name="DistanceDeceleration" type="Single" field="Float" nullable="false" binary="Normal" data="WVAR" offset="44" length="4" />
     <Property name="UseVariableRange" type="Boolean" field="Bool" nullable="false" binary="Normal" data="WVAR" offset="48" length="1" />
     <Property name="FirstPersonModel" type="FirstPersonModel" field="Loqui" nullable="true" binary="Normal" subrecords="MOD4,FLLD,MO4S,MO4C" />
-    <Property name="WVISUnknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="WVIS" offset="0" length="4" />
-    <Property name="WVISUnknown2" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="WVIS" offset="4" length="4" />
-    <Property name="WVISUnknown3" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="WVIS" offset="8" length="4" />
+    <Property name="WVISUnknown1" type="Single" field="Float" nullable="false" binary="Normal" data="WVIS" offset="0" length="4" />
+    <Property name="WVISUnknown2" type="Single" field="Float" nullable="false" binary="Normal" data="WVIS" offset="4" length="4" />
+    <Property name="WVISUnknown3" type="Single" field="Float" nullable="false" binary="Normal" data="WVIS" offset="8" length="4" />
     <Property name="ImpactDataSet" type="IFormLink&lt;IImpactDataSetGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="WVIS" offset="12" length="4" />
     <Property name="ColorRemappingIndex" type="Single" field="Float" nullable="false" binary="Normal" data="WVIS" offset="16" length="4" />
     <Property name="ImageSpaceAdapter" type="IFormLink&lt;IImageSpaceAdapterGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="WVIS" offset="20" length="4" />

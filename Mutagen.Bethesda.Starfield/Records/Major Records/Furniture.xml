@@ -56,8 +56,10 @@
       <P3Float name="Offset" />
       <Float name="RotationZ" isRotation="true" />
       <FormLink name="Keyword" refName="Keyword" />
-      <Enum name="EntryTypes" byteLength="4" enumName="Furniture.EntryParameterType" />
-      <Enum name="ExitTypes" byteLength="4" enumName="Furniture.EntryParameterType" />
+      <Enum name="EntryTypes" byteLength="1" enumName="Furniture.EntryParameterType" />
+      <ByteArray name="EntryTypesUnknown" byteLength="3" nullable="False" unknown="true" />
+      <Enum name="ExitTypes" byteLength="1" enumName="Furniture.EntryParameterType" />
+      <ByteArray name="ExitTypesUnknown" byteLength="3" nullable="False" unknown="true" />
     </Fields>
   </Object>
   <Object name="FurnitureMarkerFile" objType="Subrecord">
