@@ -53,6 +53,9 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
+        #region Versioning
+        public NavigationMapInfo.VersioningBreaks Versioning { get; set; } = default(NavigationMapInfo.VersioningBreaks);
+        #endregion
         #region NavigationMesh
         private readonly IFormLink<INavigationMeshGetter> _NavigationMesh = new FormLink<INavigationMeshGetter>();
         public IFormLink<INavigationMeshGetter> NavigationMesh
@@ -199,6 +202,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
+                this.Versioning = initialValue;
                 this.NavigationMesh = initialValue;
                 this.Data = initialValue;
                 this.MergedTo = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
@@ -212,6 +216,7 @@ namespace Mutagen.Bethesda.Starfield
             }
 
             public Mask(
+                TItem Versioning,
                 TItem NavigationMesh,
                 TItem Data,
                 TItem MergedTo,
@@ -223,6 +228,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Unknown5,
                 TItem Unknown)
             {
+                this.Versioning = Versioning;
                 this.NavigationMesh = NavigationMesh;
                 this.Data = Data;
                 this.MergedTo = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(MergedTo, []);
@@ -244,6 +250,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
+            public TItem Versioning;
             public TItem NavigationMesh;
             public TItem Data;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? MergedTo;
@@ -266,6 +273,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
+                if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.NavigationMesh, rhs.NavigationMesh)) return false;
                 if (!object.Equals(this.Data, rhs.Data)) return false;
                 if (!object.Equals(this.MergedTo, rhs.MergedTo)) return false;
@@ -281,6 +289,7 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
+                hash.Add(this.Versioning);
                 hash.Add(this.NavigationMesh);
                 hash.Add(this.Data);
                 hash.Add(this.MergedTo);
@@ -299,6 +308,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
+                if (!eval(this.Versioning)) return false;
                 if (!eval(this.NavigationMesh)) return false;
                 if (!eval(this.Data)) return false;
                 if (this.MergedTo != null)
@@ -366,6 +376,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
+                if (eval(this.Versioning)) return true;
                 if (eval(this.NavigationMesh)) return true;
                 if (eval(this.Data)) return true;
                 if (this.MergedTo != null)
@@ -440,6 +451,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
+                obj.Versioning = eval(this.Versioning);
                 obj.NavigationMesh = eval(this.NavigationMesh);
                 obj.Data = eval(this.Data);
                 if (MergedTo != null)
@@ -522,6 +534,10 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(NavigationMapInfo.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
+                    if (printMask?.Versioning ?? true)
+                    {
+                        sb.AppendItem(Versioning, "Versioning");
+                    }
                     if (printMask?.NavigationMesh ?? true)
                     {
                         sb.AppendItem(NavigationMesh, "NavigationMesh");
@@ -650,6 +666,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
+            public Exception? Versioning;
             public Exception? NavigationMesh;
             public Exception? Data;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? MergedTo;
@@ -668,6 +685,8 @@ namespace Mutagen.Bethesda.Starfield
                 NavigationMapInfo_FieldIndex enu = (NavigationMapInfo_FieldIndex)index;
                 switch (enu)
                 {
+                    case NavigationMapInfo_FieldIndex.Versioning:
+                        return Versioning;
                     case NavigationMapInfo_FieldIndex.NavigationMesh:
                         return NavigationMesh;
                     case NavigationMapInfo_FieldIndex.Data:
@@ -698,6 +717,9 @@ namespace Mutagen.Bethesda.Starfield
                 NavigationMapInfo_FieldIndex enu = (NavigationMapInfo_FieldIndex)index;
                 switch (enu)
                 {
+                    case NavigationMapInfo_FieldIndex.Versioning:
+                        this.Versioning = ex;
+                        break;
                     case NavigationMapInfo_FieldIndex.NavigationMesh:
                         this.NavigationMesh = ex;
                         break;
@@ -738,6 +760,9 @@ namespace Mutagen.Bethesda.Starfield
                 NavigationMapInfo_FieldIndex enu = (NavigationMapInfo_FieldIndex)index;
                 switch (enu)
                 {
+                    case NavigationMapInfo_FieldIndex.Versioning:
+                        this.Versioning = (Exception?)obj;
+                        break;
                     case NavigationMapInfo_FieldIndex.NavigationMesh:
                         this.NavigationMesh = (Exception?)obj;
                         break;
@@ -776,6 +801,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
+                if (Versioning != null) return true;
                 if (NavigationMesh != null) return true;
                 if (Data != null) return true;
                 if (MergedTo != null) return true;
@@ -811,6 +837,9 @@ namespace Mutagen.Bethesda.Starfield
             }
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
+                {
+                    sb.AppendItem(Versioning, "Versioning");
+                }
                 {
                     sb.AppendItem(NavigationMesh, "NavigationMesh");
                 }
@@ -909,6 +938,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
+                ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.NavigationMesh = this.NavigationMesh.Combine(rhs.NavigationMesh);
                 ret.Data = this.Data.Combine(rhs.Data);
                 ret.MergedTo = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.MergedTo?.Overall, rhs.MergedTo?.Overall), Noggog.ExceptionExt.Combine(this.MergedTo?.Specific, rhs.MergedTo?.Specific));
@@ -942,6 +972,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
+            public bool Versioning;
             public bool NavigationMesh;
             public bool Data;
             public bool MergedTo;
@@ -961,6 +992,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
+                this.Versioning = defaultOn;
                 this.NavigationMesh = defaultOn;
                 this.Data = defaultOn;
                 this.MergedTo = defaultOn;
@@ -982,6 +1014,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
+                ret.Add((Versioning, null));
                 ret.Add((NavigationMesh, null));
                 ret.Add((Data, null));
                 ret.Add((MergedTo, null));
@@ -1003,6 +1036,11 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Mutagen
+        [Flags]
+        public enum VersioningBreaks
+        {
+            Break0 = 1
+        }
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => NavigationMapInfoCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => NavigationMapInfoSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1070,6 +1108,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<INavigationMapInfo>,
         INavigationMapInfoGetter
     {
+        new NavigationMapInfo.VersioningBreaks Versioning { get; set; }
         new IFormLink<INavigationMeshGetter> NavigationMesh { get; set; }
         new MemorySlice<Byte> Data { get; set; }
         new ExtendedList<IFormLinkGetter<INavigationMeshGetter>> MergedTo { get; }
@@ -1095,6 +1134,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NavigationMapInfo_Registration.Instance;
+        NavigationMapInfo.VersioningBreaks Versioning { get; }
         IFormLinkGetter<INavigationMeshGetter> NavigationMesh { get; }
         ReadOnlyMemorySlice<Byte> Data { get; }
         IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> MergedTo { get; }
@@ -1274,16 +1314,17 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum NavigationMapInfo_FieldIndex
     {
-        NavigationMesh = 0,
-        Data = 1,
-        MergedTo = 2,
-        PreferredMerges = 3,
-        LinkedDoors = 4,
-        Unknown2 = 5,
-        Unknown3 = 6,
-        Unknown4 = 7,
-        Unknown5 = 8,
-        Unknown = 9,
+        Versioning = 0,
+        NavigationMesh = 1,
+        Data = 2,
+        MergedTo = 3,
+        PreferredMerges = 4,
+        LinkedDoors = 5,
+        Unknown2 = 6,
+        Unknown3 = 7,
+        Unknown4 = 8,
+        Unknown5 = 9,
+        Unknown = 10,
     }
     #endregion
 
@@ -1294,9 +1335,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 10;
+        public const ushort AdditionalFieldCount = 11;
 
-        public const ushort FieldCount = 10;
+        public const ushort FieldCount = 11;
 
         public static readonly Type MaskType = typeof(NavigationMapInfo.Mask<>);
 
@@ -1369,6 +1410,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(INavigationMapInfo item)
         {
             ClearPartial();
+            item.Versioning = default(NavigationMapInfo.VersioningBreaks);
             item.NavigationMesh.Clear();
             item.Data = new byte[20];
             item.MergedTo.Clear();
@@ -1388,6 +1430,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.MergedTo.RemapLinks(mapping);
             obj.PreferredMerges.RemapLinks(mapping);
             obj.LinkedDoors.RemapLinks(mapping);
+            if (obj.Versioning.HasFlag(NavigationMapInfo.VersioningBreaks.Break0)) return;
             obj.Unknown2.RemapLinks(mapping);
             obj.Unknown4.RemapLinks(mapping);
         }
@@ -1438,6 +1481,7 @@ namespace Mutagen.Bethesda.Starfield
             NavigationMapInfo.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
+            ret.Versioning = item.Versioning == rhs.Versioning;
             ret.NavigationMesh = item.NavigationMesh.Equals(rhs.NavigationMesh);
             ret.Data = MemoryExtensions.SequenceEqual(item.Data.Span, rhs.Data.Span);
             ret.MergedTo = item.MergedTo.CollectionEqualsHelper(
@@ -1508,6 +1552,10 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             NavigationMapInfo.Mask<bool>? printMask = null)
         {
+            if (printMask?.Versioning ?? true)
+            {
+                sb.AppendItem(item.Versioning, "Versioning");
+            }
             if (printMask?.NavigationMesh ?? true)
             {
                 sb.AppendItem(item.NavigationMesh.FormKey, "NavigationMesh");
@@ -1598,6 +1646,10 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Versioning) ?? true))
+            {
+                if (lhs.Versioning != rhs.Versioning) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.NavigationMesh) ?? true))
             {
                 if (!lhs.NavigationMesh.Equals(rhs.NavigationMesh)) return false;
@@ -1652,6 +1704,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(INavigationMapInfoGetter item)
         {
             var hash = new HashCode();
+            hash.Add(item.Versioning);
             hash.Add(item.NavigationMesh);
             hash.AddBytes(item.Data);
             foreach (var subItem in item.MergedTo)
@@ -1704,6 +1757,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return FormLinkInformation.Factory(item);
             }
+            if (obj.Versioning.HasFlag(NavigationMapInfo.VersioningBreaks.Break0)) yield break;
             foreach (var item in obj.Unknown2.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
@@ -1730,6 +1784,10 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Versioning) ?? true))
+            {
+                item.Versioning = rhs.Versioning;
+            }
             if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.NavigationMesh) ?? true))
             {
                 item.NavigationMesh.SetTo(rhs.NavigationMesh.FormKey);
@@ -1800,6 +1858,7 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
+            if (rhs.Versioning.HasFlag(NavigationMapInfo.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown2) ?? true))
             {
                 errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.Unknown2);
@@ -2042,24 +2101,15 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<INavigationMapInfoUnknown2Getter>.Instance.Write(
-                writer: writer,
-                items: item.Unknown2,
-                countLengthLength: 4,
-                transl: (MutagenWriter subWriter, INavigationMapInfoUnknown2Getter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((NavigationMapInfoUnknown2BinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
-            NavigationMapInfoBinaryWriteTranslation.WriteBinaryTailParse(
-                writer: writer,
-                item: item);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.Unknown);
+            if (!item.Versioning.HasFlag(NavigationMapInfo.VersioningBreaks.Break0))
+            {
+                NavigationMapInfoBinaryWriteTranslation.WriteBinaryTailParse(
+                    writer: writer,
+                    item: item);
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown);
+            }
         }
 
         public static partial void WriteBinaryTailParseCustom(
@@ -2140,13 +2190,11 @@ namespace Mutagen.Bethesda.Starfield
                     reader: frame,
                     transl: LinkedDoor.TryCreateFromBinary));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Unknown2");
-            item.Unknown2.SetTo(
-                Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<NavigationMapInfoUnknown2>.Instance.Parse(
-                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
-                    reader: frame,
-                    transl: NavigationMapInfoUnknown2.TryCreateFromBinary));
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (frame.Complete)
+            {
+                item.Versioning |= NavigationMapInfo.VersioningBreaks.Break0;
+                return;
+            }
             if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "TailParse");
             NavigationMapInfoBinaryCreateTranslation.FillBinaryTailParseCustom(
                 frame: frame,
@@ -2225,6 +2273,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
+        public NavigationMapInfo.VersioningBreaks Versioning { get; private set; }
         public IFormLinkGetter<INavigationMeshGetter> NavigationMesh => FormLinkBinaryTranslation.Instance.OverlayFactory<INavigationMeshGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public ReadOnlyMemorySlice<Byte> Data => _structData.Span.Slice(0x4, 0x14).ToArray();
         #region MergedTo
@@ -2239,10 +2288,6 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<ILinkedDoorGetter> LinkedDoors => BinaryOverlayList.FactoryByCountLength<ILinkedDoorGetter>(_structData.Slice(PreferredMergesEndingPos), _package, 8, countLength: 4, (s, p) => LinkedDoorBinaryOverlay.LinkedDoorFactory(s, p));
         protected int LinkedDoorsEndingPos;
         #endregion
-        #region Unknown2
-        public IReadOnlyList<INavigationMapInfoUnknown2Getter> Unknown2 => BinaryOverlayList.FactoryByCountLength<INavigationMapInfoUnknown2Getter>(_structData.Slice(LinkedDoorsEndingPos), _package, 60, countLength: 4, (s, p) => NavigationMapInfoUnknown2BinaryOverlay.NavigationMapInfoUnknown2Factory(s, p));
-        protected int Unknown2EndingPos;
-        #endregion
         #region TailParse
         partial void TailParseCustomParse(
             OverlayStream stream,
@@ -2250,7 +2295,7 @@ namespace Mutagen.Bethesda.Starfield
         protected int TailParseEndingPos;
         #endregion
         #region Unknown
-        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(TailParseEndingPos).ToArray();
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= TailParseEndingPos ? [] : _structData.Span.Slice(TailParseEndingPos).ToArray();
         protected int UnknownEndingPos;
         #endregion
         partial void CustomFactoryEnd(
@@ -2276,7 +2321,6 @@ namespace Mutagen.Bethesda.Starfield
             ret.MergedToEndingPos = 0x18 + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(0x18)) * 4 + 4;
             ret.PreferredMergesEndingPos = ret.MergedToEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.MergedToEndingPos)) * 4 + 4;
             ret.LinkedDoorsEndingPos = ret.PreferredMergesEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.PreferredMergesEndingPos)) * 8 + 4;
-            ret.Unknown2EndingPos = ret.LinkedDoorsEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.LinkedDoorsEndingPos)) * 60 + 4;
         }
 
         public static INavigationMapInfoGetter NavigationMapInfoFactory(
@@ -2295,6 +2339,10 @@ namespace Mutagen.Bethesda.Starfield
                 memoryPair: memoryPair,
                 package: package);
             NavigationMapInfoParseEndingPositions(ret, package);
+            if (ret._structData.Length <= ret.LinkedDoorsEndingPos)
+            {
+                ret.Versioning |= NavigationMapInfo.VersioningBreaks.Break0;
+            }
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

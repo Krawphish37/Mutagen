@@ -18,10 +18,12 @@
         <FormLink refName="NavigationMesh" />
       </List>
       <RefList name="LinkedDoors" refName="LinkedDoor" counterLength="4" />
-      <RefList name="Unknown2" refName="NavigationMapInfoUnknown2" counterLength="4" />
+      <!-- An NVMI may end here (official read it; no file in Data does): the rest is then absent, and written so -->
+      <Break />
+      <RefList name="Unknown2" refName="NavigationMapInfoUnknown2" counterLength="4" binary="NoGeneration" />
       <!-- A byte saying whether Unknown3 follows, Unknown3, Unknown4 (whose last part is one of two) and Unknown5 are
            read and written by hand (NavigationMapInfo.cs) -->
-      <CustomLogic name="TailParse" fills="Unknown3,Unknown4,Unknown5" />
+      <CustomLogic name="TailParse" fills="Unknown2,Unknown3,Unknown4,Unknown5" />
       <RefDirect name="Unknown3" refName="NavigationMapInfoUnknown3" nullable="True" binary="NoGeneration" />
       <RefDirect name="Unknown4" refName="NavigationMapInfoUnknown4" binary="NoGeneration" />
       <UInt8 name="Unknown5" binary="NoGeneration" />

@@ -6640,13 +6640,15 @@
     <Property name="Unused" type="Int16" field="Int16" nullable="false" binary="Normal" offset="6" length="2" />
   </Object>
   <Object name="NavigationMapInfo" objType="Subrecord" recordTypes="NVMI">
+    <Property name="Versioning" type="NavigationMapInfo.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="NavigationMesh" type="IFormLink&lt;INavigationMeshGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Data" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="4" length="20" />
     <Property name="MergedTo" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" offset="24" />
     <Property name="PreferredMerges" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="LinkedDoors" type="ExtendedList&lt;LinkedDoor&gt;" field="List" nullable="false" binary="Normal" />
-    <Property name="Unknown2" type="ExtendedList&lt;NavigationMapInfoUnknown2&gt;" field="List" nullable="false" binary="Normal" />
-    <Step name="TailParse" fills="Unknown3,Unknown4,Unknown5" />
+    <Break />
+    <Property name="Unknown2" type="ExtendedList&lt;NavigationMapInfoUnknown2&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="TailParse" />
+    <Step name="TailParse" fills="Unknown2,Unknown3,Unknown4,Unknown5" />
     <Property name="Unknown3" type="NavigationMapInfoUnknown3" field="Loqui" nullable="true" binary="NoGeneration" filledBy="TailParse" />
     <Property name="Unknown4" type="NavigationMapInfoUnknown4" field="Loqui" nullable="false" binary="NoGeneration" filledBy="TailParse" />
     <Property name="Unknown5" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="TailParse" />
