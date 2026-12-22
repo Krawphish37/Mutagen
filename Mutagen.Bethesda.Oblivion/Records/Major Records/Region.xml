@@ -61,7 +61,13 @@
       <String name="Map" recordType="RDMP" />
     </Fields>
   </Object>
-  <Object name="RegionIcon" objType="Subrecord" baseClass="RegionData" />
+  <Object name="RegionIcon" objType="Subrecord" baseClass="RegionData">
+    <Fields>
+      <!-- The entry's own icon, where the region has another at its top; else null, and it is the region's Icon. No
+           plugin has both. Read and written by Region.cs. (M84) -->
+      <String name="Icon" nullable="true" binary="NoGeneration" />
+    </Fields>
+  </Object>
   <Object name="RegionGrasses" objType="Subrecord" baseClass="RegionData">
     <Fields>
       <List name="Grasses" recordType="RDGS">

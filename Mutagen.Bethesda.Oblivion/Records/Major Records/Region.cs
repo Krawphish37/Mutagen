@@ -100,7 +100,9 @@ partial class RegionBinaryCreateTranslation
                 if (len > rdatFrame.TotalLength)
                 {
                     var icon = frame.ReadSubrecord(RecordTypes.ICON);
-                    item.Icon = BinaryStringUtility.ProcessWholeToZString(icon.Content, frame.MetaData.Encodings.NonLocalized);
+                    var path = BinaryStringUtility.ProcessWholeToZString(icon.Content, frame.MetaData.Encodings.NonLocalized);
+                    if (item.Icon == null) item.Icon = path;
+                    else item.IconData.Icon = path;
                 }
                 break;
             default:
@@ -111,18 +113,21 @@ partial class RegionBinaryCreateTranslation
 
 partial class RegionBinaryWriteTranslation
 {
-    /// <summary>The icon stands at the top of the record unless the record has an icon data entry, which then holds it.</summary>
+    /// <summary>
+    /// The icon stands at the top of the record unless the record has an icon data entry, which then holds it. An entry
+    /// with an icon of its own leaves the region's at the top.
+    /// </summary>
     public static partial void WriteBinaryIconCustom(MutagenWriter writer, IRegionGetter item)
     {
-        if (item.IconData != null) return;
-        WriteIcon(writer, item);
+        if (item.IconData is { Icon: null }) return;
+        WriteIcon(writer, item.Icon);
     }
 
-    static void WriteIcon(MutagenWriter writer, IRegionGetter item)
+    static void WriteIcon(MutagenWriter writer, string? icon)
     {
         StringBinaryTranslation.Instance.WriteNullable(
             writer: writer,
-            item: item.Icon,
+            item: icon,
             header: RecordTypes.ICON,
             binaryType: StringBinaryType.NullTerminate);
     }
@@ -135,7 +140,7 @@ partial class RegionBinaryWriteTranslation
         if (item.IconData != null)
         {
             item.IconData.WriteToBinary(writer);
-            WriteIcon(writer, item);
+            WriteIcon(writer, item.IconData.Icon ?? item.Icon);
         }
         item.Grasses?.WriteToBinary(writer);
         item.Sounds?.WriteToBinary(writer);
@@ -174,7 +179,19 @@ partial class RegionBinaryOverlay : IRegionGetter
     public IRegionGrassesGetter? Grasses => _grassesSpan.HasValue ? RegionGrassesBinaryOverlay.RegionGrassesFactory(new OverlayStream(_grassesSpan.Value, _package), _package) : default;
 
     private ReadOnlyMemorySlice<byte>? _iconDataSpan;
-    public IRegionIconGetter? IconData => _iconDataSpan.HasValue ? RegionIconBinaryOverlay.RegionIconFactory(new OverlayStream(_iconDataSpan.Value, _package), _package) : default;
+    public IRegionIconGetter? IconData
+    {
+        get
+        {
+            if (_iconDataSpan is not { } span) return null;
+            var ret = (RegionIconBinaryOverlay)RegionIconBinaryOverlay.RegionIconFactory(new OverlayStream(span, _package), _package);
+            if (_iconLocation.HasValue && _secondaryIconLocation is { } own)
+            {
+                ret.Icon = BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, own, _package.MetaData.Constants), _package.MetaData.Encodings.NonLocalized);
+            }
+            return ret;
+        }
+    }
 
     private ReadOnlyMemorySlice<byte>? _soundsSpan;
     public IRegionSoundsGetter? Sounds => _soundsSpan.HasValue ? RegionSoundsBinaryOverlay.RegionSoundsFactory(new OverlayStream(_soundsSpan.Value, _package), _package) : default;
@@ -248,4 +265,10 @@ partial class RegionBinaryOverlay : IRegionGetter
                 throw new NotImplementedException();
         }
     }
+}
+
+partial class RegionIconBinaryOverlay
+{
+    // Set by the region (above), which alone can tell whose icon it is
+    public string? Icon { get; internal set; }
 }

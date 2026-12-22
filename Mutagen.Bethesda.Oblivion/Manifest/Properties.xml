@@ -1168,7 +1168,9 @@
   <Object name="RegionGrasses" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT">
     <Property name="Grasses" type="ExtendedList&lt;IFormLinkGetter&lt;IGrassGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="RDGS" />
   </Object>
-  <Object name="RegionIcon" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT" />
+  <Object name="RegionIcon" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT">
+    <Property name="Icon" type="String" field="String" nullable="true" binary="NoGeneration" />
+  </Object>
   <Object name="RegionMap" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT">
     <Property name="Map" type="String" field="String" nullable="true" binary="Normal" subrecords="RDMP" />
   </Object>

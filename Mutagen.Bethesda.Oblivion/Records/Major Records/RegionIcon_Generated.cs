@@ -53,6 +53,11 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
+        #region Icon
+        public String? Icon { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? IRegionIconGetter.Icon => this.Icon;
+        #endregion
 
         #region To String
 
@@ -94,15 +99,18 @@ namespace Mutagen.Bethesda.Oblivion
             public Mask(TItem initialValue)
             : base(initialValue)
             {
+                this.Icon = initialValue;
             }
 
             public Mask(
                 TItem Flags,
-                TItem Priority)
+                TItem Priority,
+                TItem Icon)
             : base(
                 Flags: Flags,
                 Priority: Priority)
             {
+                this.Icon = Icon;
             }
 
             #pragma warning disable CS8618
@@ -111,6 +119,10 @@ namespace Mutagen.Bethesda.Oblivion
             }
             #pragma warning restore CS8618
 
+            #endregion
+
+            #region Members
+            public TItem Icon;
             #endregion
 
             #region Equals
@@ -124,11 +136,13 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
+                if (!object.Equals(this.Icon, rhs.Icon)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
+                hash.Add(this.Icon);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -139,6 +153,7 @@ namespace Mutagen.Bethesda.Oblivion
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
+                if (!eval(this.Icon)) return false;
                 return true;
             }
             #endregion
@@ -147,6 +162,7 @@ namespace Mutagen.Bethesda.Oblivion
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
+                if (eval(this.Icon)) return true;
                 return false;
             }
             #endregion
@@ -162,6 +178,7 @@ namespace Mutagen.Bethesda.Oblivion
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
+                obj.Icon = eval(this.Icon);
             }
             #endregion
 
@@ -180,6 +197,10 @@ namespace Mutagen.Bethesda.Oblivion
                 sb.AppendLine($"{nameof(RegionIcon.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
+                    if (printMask?.Icon ?? true)
+                    {
+                        sb.AppendItem(Icon, "Icon");
+                    }
                 }
             }
             #endregion
@@ -190,12 +211,18 @@ namespace Mutagen.Bethesda.Oblivion
             RegionData.ErrorMask,
             IErrorMask<ErrorMask>
         {
+            #region Members
+            public Exception? Icon;
+            #endregion
+
             #region IErrorMask
             public override object? GetNthMask(int index)
             {
                 RegionIcon_FieldIndex enu = (RegionIcon_FieldIndex)index;
                 switch (enu)
                 {
+                    case RegionIcon_FieldIndex.Icon:
+                        return Icon;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -206,6 +233,9 @@ namespace Mutagen.Bethesda.Oblivion
                 RegionIcon_FieldIndex enu = (RegionIcon_FieldIndex)index;
                 switch (enu)
                 {
+                    case RegionIcon_FieldIndex.Icon:
+                        this.Icon = ex;
+                        break;
                     default:
                         base.SetNthException(index, ex);
                         break;
@@ -217,6 +247,9 @@ namespace Mutagen.Bethesda.Oblivion
                 RegionIcon_FieldIndex enu = (RegionIcon_FieldIndex)index;
                 switch (enu)
                 {
+                    case RegionIcon_FieldIndex.Icon:
+                        this.Icon = (Exception?)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -226,6 +259,7 @@ namespace Mutagen.Bethesda.Oblivion
             public override bool IsInError()
             {
                 if (Overall != null) return true;
+                if (Icon != null) return true;
                 return false;
             }
             #endregion
@@ -252,6 +286,9 @@ namespace Mutagen.Bethesda.Oblivion
             protected override void PrintFillInternal(StructuredStringBuilder sb)
             {
                 base.PrintFillInternal(sb);
+                {
+                    sb.AppendItem(Icon, "Icon");
+                }
             }
             #endregion
 
@@ -260,6 +297,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
+                ret.Icon = this.Icon.Combine(rhs.Icon);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -281,15 +319,26 @@ namespace Mutagen.Bethesda.Oblivion
             RegionData.TranslationMask,
             ITranslationMask
         {
+            #region Members
+            public bool Icon;
+            #endregion
+
             #region Ctors
             public TranslationMask(
                 bool defaultOn,
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
+                this.Icon = defaultOn;
             }
 
             #endregion
+
+            protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
+            {
+                base.GetCrystal(ret);
+                ret.Add((Icon, null));
+            }
 
             public static implicit operator TranslationMask(bool defaultOn)
             {
@@ -360,6 +409,7 @@ namespace Mutagen.Bethesda.Oblivion
         IRegionData,
         IRegionIconGetter
     {
+        new String? Icon { get; set; }
     }
 
     public partial interface IRegionIconGetter :
@@ -368,6 +418,7 @@ namespace Mutagen.Bethesda.Oblivion
         ILoquiObject<IRegionIconGetter>
     {
         static new ILoquiRegistration StaticRegistration => RegionIcon_Registration.Instance;
+        String? Icon { get; }
 
     }
 
@@ -514,6 +565,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         Flags = 0,
         Priority = 1,
+        Icon = 2,
     }
     #endregion
 
@@ -524,9 +576,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 0;
+        public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(RegionIcon.Mask<>);
 
@@ -599,6 +651,7 @@ namespace Mutagen.Bethesda.Oblivion
         public void Clear(IRegionIcon item)
         {
             ClearPartial();
+            item.Icon = default;
             base.Clear(item);
         }
         
@@ -667,6 +720,7 @@ namespace Mutagen.Bethesda.Oblivion
             RegionIcon.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
+            ret.Icon = string.Equals(item.Icon, rhs.Icon);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -716,6 +770,11 @@ namespace Mutagen.Bethesda.Oblivion
                 item: item,
                 sb: sb,
                 printMask: printMask);
+            if ((printMask?.Icon ?? true)
+                && item.Icon is {} IconItem)
+            {
+                sb.AppendItem(IconItem, "Icon");
+            }
         }
         
         public static RegionIcon_FieldIndex ConvertFieldIndex(RegionData_FieldIndex index)
@@ -739,6 +798,10 @@ namespace Mutagen.Bethesda.Oblivion
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IRegionDataGetter)lhs, (IRegionDataGetter)rhs, equalsMask)) return false;
+            if ((equalsMask?.GetShouldTranslate((int)RegionIcon_FieldIndex.Icon) ?? true))
+            {
+                if (!string.Equals(lhs.Icon, rhs.Icon)) return false;
+            }
             return true;
         }
         
@@ -756,6 +819,10 @@ namespace Mutagen.Bethesda.Oblivion
         public virtual int GetHashCode(IRegionIconGetter item)
         {
             var hash = new HashCode();
+            if (item.Icon is {} Iconitem)
+            {
+                hash.Add(Iconitem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -804,6 +871,10 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
+            if ((copyMask?.GetShouldTranslate((int)RegionIcon_FieldIndex.Icon) ?? true))
+            {
+                item.Icon = rhs.Icon;
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,
@@ -936,12 +1007,21 @@ namespace Mutagen.Bethesda.Oblivion
     {
         public new static readonly RegionIconBinaryWriteTranslation Instance = new();
 
+        public static void WriteEmbedded(
+            IRegionIconGetter item,
+            MutagenWriter writer)
+        {
+            RegionDataBinaryWriteTranslation.WriteEmbedded(
+                item: item,
+                writer: writer);
+        }
+
         public void Write(
             MutagenWriter writer,
             IRegionIconGetter item,
             TypedWriteParams translationParams)
         {
-            RegionDataBinaryWriteTranslation.WriteEmbedded(
+            WriteEmbedded(
                 item: item,
                 writer: writer);
             RegionDataBinaryWriteTranslation.WriteRecordTypes(
@@ -977,6 +1057,15 @@ namespace Mutagen.Bethesda.Oblivion
     internal partial class RegionIconBinaryCreateTranslation : RegionDataBinaryCreateTranslation
     {
         public new static readonly RegionIconBinaryCreateTranslation Instance = new RegionIconBinaryCreateTranslation();
+
+        public static void FillBinaryStructs(
+            IRegionIcon item,
+            MutagenFrame frame)
+        {
+            RegionDataBinaryCreateTranslation.FillBinaryStructs(
+                item: item,
+                frame: frame);
+        }
 
     }
 
