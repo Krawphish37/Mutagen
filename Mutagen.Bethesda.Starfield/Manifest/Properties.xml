@@ -1691,7 +1691,7 @@
     <Property name="ScriptNotes" type="String" field="String" nullable="false" binary="Normal" subrecords="NAM2" />
     <Property name="Edits" type="String" field="String" nullable="false" binary="Normal" subrecords="NAM3" />
     <Property name="AlternateLipText" type="String" field="String" nullable="false" binary="Normal" subrecords="NAM4" />
-    <Property name="TextHash" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="NAM9" />
+    <Property name="NAM9" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="NAM9" />
     <Property name="Animation" type="Animation" field="Loqui" nullable="true" binary="Normal" subrecords="BNAM" />
     <Property name="HeadTracking" type="HeadTracking" field="Loqui" nullable="true" binary="Normal" subrecords="HNAM" />
     <Property name="RVSH" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="RVSH" />

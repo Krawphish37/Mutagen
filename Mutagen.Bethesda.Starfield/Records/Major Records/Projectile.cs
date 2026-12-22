@@ -22,14 +22,13 @@ partial class Projectile
 
     /// <summary>
     /// The projectile's type: the byte after UnknownPROD3 in PROD (official read Fallout 4's flag values from bytes 2-3,
-    /// which belong to Flags). Over every installed plugin: 0 on missiles and rockets, 1 on grenades, mines and spit,
-    /// 2 on bullets and beams, 4 on gas clouds and flamethrowers. 7 and 8 also occur and are not named (M48)
+    /// which belong to Flags). Over every installed plugin: 1 on grenades, mines and spit, 4 on gas clouds and
+    /// flamethrowers. Not named: 0, on missiles and rockets but mostly on plain ship-weapon shots; 2, on beams and on
+    /// plain bullets; 7 and 8 (M48, M76)
     /// </summary>
     public enum TypeEnum
     {
-        Missile = 0,
         Lobber = 1,
-        Beam = 2,
         Cone = 4,
     }
 }

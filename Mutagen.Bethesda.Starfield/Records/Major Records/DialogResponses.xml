@@ -51,7 +51,8 @@
       <String name="ScriptNotes" recordType="NAM2" nullable="False" />
       <String name="Edits" recordType="NAM3" nullable="False" />
       <String name="AlternateLipText" recordType="NAM4" nullable="False" />
-      <ByteArray name="TextHash" recordType="NAM9" />
+      <!-- Dates (130,222 in Starfield.esm, 2016 to 2023), so not a hash of the text; of what is not shown (M76) -->
+      <ByteArray name="NAM9" recordType="NAM9" />
       <RefDirect name="Animation" refName="Animation" />
       <RefDirect name="HeadTracking" refName="HeadTracking" />
       <RefDirect name="RVSH" recordType="RVSH" unknown="true" refName="SoundReference" />

@@ -107,16 +107,16 @@ namespace Mutagen.Bethesda.Starfield
         #region AlternateLipText
         public String AlternateLipText { get; set; } = string.Empty;
         #endregion
-        #region TextHash
+        #region NAM9
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _TextHash;
-        public MemorySlice<Byte>? TextHash
+        protected MemorySlice<Byte>? _NAM9;
+        public MemorySlice<Byte>? NAM9
         {
-            get => this._TextHash;
-            set => this._TextHash = value;
+            get => this._NAM9;
+            set => this._NAM9 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IDialogResponseGetter.TextHash => this.TextHash;
+        ReadOnlyMemorySlice<Byte>? IDialogResponseGetter.NAM9 => this.NAM9;
         #endregion
         #region Animation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -199,7 +199,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ScriptNotes = initialValue;
                 this.Edits = initialValue;
                 this.AlternateLipText = initialValue;
-                this.TextHash = initialValue;
+                this.NAM9 = initialValue;
                 this.Animation = new MaskItem<TItem, Animation.Mask<TItem>?>(initialValue, new Animation.Mask<TItem>(initialValue));
                 this.HeadTracking = new MaskItem<TItem, HeadTracking.Mask<TItem>?>(initialValue, new HeadTracking.Mask<TItem>(initialValue));
                 this.RVSH = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
@@ -215,7 +215,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ScriptNotes,
                 TItem Edits,
                 TItem AlternateLipText,
-                TItem TextHash,
+                TItem NAM9,
                 TItem Animation,
                 TItem HeadTracking,
                 TItem RVSH)
@@ -229,7 +229,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ScriptNotes = ScriptNotes;
                 this.Edits = Edits;
                 this.AlternateLipText = AlternateLipText;
-                this.TextHash = TextHash;
+                this.NAM9 = NAM9;
                 this.Animation = new MaskItem<TItem, Animation.Mask<TItem>?>(Animation, new Animation.Mask<TItem>(Animation));
                 this.HeadTracking = new MaskItem<TItem, HeadTracking.Mask<TItem>?>(HeadTracking, new HeadTracking.Mask<TItem>(HeadTracking));
                 this.RVSH = new MaskItem<TItem, SoundReference.Mask<TItem>?>(RVSH, new SoundReference.Mask<TItem>(RVSH));
@@ -253,7 +253,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ScriptNotes;
             public TItem Edits;
             public TItem AlternateLipText;
-            public TItem TextHash;
+            public TItem NAM9;
             public MaskItem<TItem, Animation.Mask<TItem>?>? Animation { get; set; }
             public MaskItem<TItem, HeadTracking.Mask<TItem>?>? HeadTracking { get; set; }
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? RVSH { get; set; }
@@ -278,7 +278,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ScriptNotes, rhs.ScriptNotes)) return false;
                 if (!object.Equals(this.Edits, rhs.Edits)) return false;
                 if (!object.Equals(this.AlternateLipText, rhs.AlternateLipText)) return false;
-                if (!object.Equals(this.TextHash, rhs.TextHash)) return false;
+                if (!object.Equals(this.NAM9, rhs.NAM9)) return false;
                 if (!object.Equals(this.Animation, rhs.Animation)) return false;
                 if (!object.Equals(this.HeadTracking, rhs.HeadTracking)) return false;
                 if (!object.Equals(this.RVSH, rhs.RVSH)) return false;
@@ -296,7 +296,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ScriptNotes);
                 hash.Add(this.Edits);
                 hash.Add(this.AlternateLipText);
-                hash.Add(this.TextHash);
+                hash.Add(this.NAM9);
                 hash.Add(this.Animation);
                 hash.Add(this.HeadTracking);
                 hash.Add(this.RVSH);
@@ -328,7 +328,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ScriptNotes)) return false;
                 if (!eval(this.Edits)) return false;
                 if (!eval(this.AlternateLipText)) return false;
-                if (!eval(this.TextHash)) return false;
+                if (!eval(this.NAM9)) return false;
                 if (Animation != null)
                 {
                     if (!eval(this.Animation.Overall)) return false;
@@ -371,7 +371,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ScriptNotes)) return true;
                 if (eval(this.Edits)) return true;
                 if (eval(this.AlternateLipText)) return true;
-                if (eval(this.TextHash)) return true;
+                if (eval(this.NAM9)) return true;
                 if (Animation != null)
                 {
                     if (eval(this.Animation.Overall)) return true;
@@ -424,7 +424,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ScriptNotes = eval(this.ScriptNotes);
                 obj.Edits = eval(this.Edits);
                 obj.AlternateLipText = eval(this.AlternateLipText);
-                obj.TextHash = eval(this.TextHash);
+                obj.NAM9 = eval(this.NAM9);
                 obj.Animation = this.Animation == null ? null : new MaskItem<R, Animation.Mask<R>?>(eval(this.Animation.Overall), this.Animation.Specific?.Translate(eval));
                 obj.HeadTracking = this.HeadTracking == null ? null : new MaskItem<R, HeadTracking.Mask<R>?>(eval(this.HeadTracking.Overall), this.HeadTracking.Specific?.Translate(eval));
                 obj.RVSH = this.RVSH == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.RVSH.Overall), this.RVSH.Specific?.Translate(eval));
@@ -497,9 +497,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(AlternateLipText, "AlternateLipText");
                     }
-                    if (printMask?.TextHash ?? true)
+                    if (printMask?.NAM9 ?? true)
                     {
-                        sb.AppendItem(TextHash, "TextHash");
+                        sb.AppendItem(NAM9, "NAM9");
                     }
                     if (printMask?.Animation?.Overall ?? true)
                     {
@@ -546,7 +546,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ScriptNotes;
             public Exception? Edits;
             public Exception? AlternateLipText;
-            public Exception? TextHash;
+            public Exception? NAM9;
             public MaskItem<Exception?, Animation.ErrorMask?>? Animation;
             public MaskItem<Exception?, HeadTracking.ErrorMask?>? HeadTracking;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? RVSH;
@@ -576,8 +576,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Edits;
                     case DialogResponse_FieldIndex.AlternateLipText:
                         return AlternateLipText;
-                    case DialogResponse_FieldIndex.TextHash:
-                        return TextHash;
+                    case DialogResponse_FieldIndex.NAM9:
+                        return NAM9;
                     case DialogResponse_FieldIndex.Animation:
                         return Animation;
                     case DialogResponse_FieldIndex.HeadTracking:
@@ -621,8 +621,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DialogResponse_FieldIndex.AlternateLipText:
                         this.AlternateLipText = ex;
                         break;
-                    case DialogResponse_FieldIndex.TextHash:
-                        this.TextHash = ex;
+                    case DialogResponse_FieldIndex.NAM9:
+                        this.NAM9 = ex;
                         break;
                     case DialogResponse_FieldIndex.Animation:
                         this.Animation = new MaskItem<Exception?, Animation.ErrorMask?>(ex, null);
@@ -670,8 +670,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DialogResponse_FieldIndex.AlternateLipText:
                         this.AlternateLipText = (Exception?)obj;
                         break;
-                    case DialogResponse_FieldIndex.TextHash:
-                        this.TextHash = (Exception?)obj;
+                    case DialogResponse_FieldIndex.NAM9:
+                        this.NAM9 = (Exception?)obj;
                         break;
                     case DialogResponse_FieldIndex.Animation:
                         this.Animation = (MaskItem<Exception?, Animation.ErrorMask?>?)obj;
@@ -699,7 +699,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ScriptNotes != null) return true;
                 if (Edits != null) return true;
                 if (AlternateLipText != null) return true;
-                if (TextHash != null) return true;
+                if (NAM9 != null) return true;
                 if (Animation != null) return true;
                 if (HeadTracking != null) return true;
                 if (RVSH != null) return true;
@@ -771,7 +771,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(AlternateLipText, "AlternateLipText");
                 }
                 {
-                    sb.AppendItem(TextHash, "TextHash");
+                    sb.AppendItem(NAM9, "NAM9");
                 }
                 Animation?.Print(sb);
                 HeadTracking?.Print(sb);
@@ -793,7 +793,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ScriptNotes = this.ScriptNotes.Combine(rhs.ScriptNotes);
                 ret.Edits = this.Edits.Combine(rhs.Edits);
                 ret.AlternateLipText = this.AlternateLipText.Combine(rhs.AlternateLipText);
-                ret.TextHash = this.TextHash.Combine(rhs.TextHash);
+                ret.NAM9 = this.NAM9.Combine(rhs.NAM9);
                 ret.Animation = this.Animation.Combine(rhs.Animation, (l, r) => l.Combine(r));
                 ret.HeadTracking = this.HeadTracking.Combine(rhs.HeadTracking, (l, r) => l.Combine(r));
                 ret.RVSH = this.RVSH.Combine(rhs.RVSH, (l, r) => l.Combine(r));
@@ -829,7 +829,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool ScriptNotes;
             public bool Edits;
             public bool AlternateLipText;
-            public bool TextHash;
+            public bool NAM9;
             public Animation.TranslationMask? Animation;
             public HeadTracking.TranslationMask? HeadTracking;
             public SoundReference.TranslationMask? RVSH;
@@ -850,7 +850,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ScriptNotes = defaultOn;
                 this.Edits = defaultOn;
                 this.AlternateLipText = defaultOn;
-                this.TextHash = defaultOn;
+                this.NAM9 = defaultOn;
             }
 
             #endregion
@@ -875,7 +875,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ScriptNotes, null));
                 ret.Add((Edits, null));
                 ret.Add((AlternateLipText, null));
-                ret.Add((TextHash, null));
+                ret.Add((NAM9, null));
                 ret.Add((Animation != null ? Animation.OnOverall : DefaultOn, Animation?.GetCrystal()));
                 ret.Add((HeadTracking != null ? HeadTracking.OnOverall : DefaultOn, HeadTracking?.GetCrystal()));
                 ret.Add((RVSH != null ? RVSH.OnOverall : DefaultOn, RVSH?.GetCrystal()));
@@ -966,7 +966,7 @@ namespace Mutagen.Bethesda.Starfield
         new String ScriptNotes { get; set; }
         new String Edits { get; set; }
         new String AlternateLipText { get; set; }
-        new MemorySlice<Byte>? TextHash { get; set; }
+        new MemorySlice<Byte>? NAM9 { get; set; }
         new Animation? Animation { get; set; }
         new HeadTracking? HeadTracking { get; set; }
         new SoundReference? RVSH { get; set; }
@@ -994,7 +994,7 @@ namespace Mutagen.Bethesda.Starfield
         String ScriptNotes { get; }
         String Edits { get; }
         String AlternateLipText { get; }
-        ReadOnlyMemorySlice<Byte>? TextHash { get; }
+        ReadOnlyMemorySlice<Byte>? NAM9 { get; }
         IAnimationGetter? Animation { get; }
         IHeadTrackingGetter? HeadTracking { get; }
         ISoundReferenceGetter? RVSH { get; }
@@ -1176,7 +1176,7 @@ namespace Mutagen.Bethesda.Starfield
         ScriptNotes = 6,
         Edits = 7,
         AlternateLipText = 8,
-        TextHash = 9,
+        NAM9 = 9,
         Animation = 10,
         HeadTracking = 11,
         RVSH = 12,
@@ -1288,7 +1288,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ScriptNotes = string.Empty;
             item.Edits = string.Empty;
             item.AlternateLipText = string.Empty;
-            item.TextHash = default;
+            item.NAM9 = default;
             item.Animation = null;
             item.HeadTracking = null;
             item.RVSH = null;
@@ -1358,7 +1358,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.ScriptNotes = string.Equals(item.ScriptNotes, rhs.ScriptNotes);
             ret.Edits = string.Equals(item.Edits, rhs.Edits);
             ret.AlternateLipText = string.Equals(item.AlternateLipText, rhs.AlternateLipText);
-            ret.TextHash = MemorySliceExt.SequenceEqual(item.TextHash, rhs.TextHash);
+            ret.NAM9 = MemorySliceExt.SequenceEqual(item.NAM9, rhs.NAM9);
             ret.Animation = EqualsMaskHelper.EqualsHelper(
                 item.Animation,
                 rhs.Animation,
@@ -1464,10 +1464,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.AlternateLipText, "AlternateLipText");
             }
-            if ((printMask?.TextHash ?? true)
-                && item.TextHash is {} TextHashItem)
+            if ((printMask?.NAM9 ?? true)
+                && item.NAM9 is {} NAM9Item)
             {
-                sb.AppendLine($"TextHash => {SpanExt.ToHexString(TextHashItem)}");
+                sb.AppendLine($"NAM9 => {SpanExt.ToHexString(NAM9Item)}");
             }
             if ((printMask?.Animation?.Overall ?? true)
                 && item.Animation is {} AnimationItem)
@@ -1529,9 +1529,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.AlternateLipText, rhs.AlternateLipText)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DialogResponse_FieldIndex.TextHash) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DialogResponse_FieldIndex.NAM9) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.TextHash, rhs.TextHash)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.NAM9, rhs.NAM9)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponse_FieldIndex.Animation) ?? true))
             {
@@ -1575,9 +1575,9 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ScriptNotes);
             hash.Add(item.Edits);
             hash.Add(item.AlternateLipText);
-            if (item.TextHash is {} TextHashItem)
+            if (item.NAM9 is {} NAM9Item)
             {
-                hash.AddBytes(TextHashItem);
+                hash.AddBytes(NAM9Item);
             }
             if (item.Animation is {} Animationitem)
             {
@@ -1702,15 +1702,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.AlternateLipText = rhs.AlternateLipText;
             }
-            if ((copyMask?.GetShouldTranslate((int)DialogResponse_FieldIndex.TextHash) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DialogResponse_FieldIndex.NAM9) ?? true))
             {
-                if(rhs.TextHash is {} TextHashrhs)
+                if(rhs.NAM9 is {} NAM9rhs)
                 {
-                    item.TextHash = TextHashrhs.ToArray();
+                    item.NAM9 = NAM9rhs.ToArray();
                 }
                 else
                 {
-                    item.TextHash = default;
+                    item.NAM9 = default;
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)DialogResponse_FieldIndex.Animation) ?? true))
@@ -1966,7 +1966,7 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.NullTerminate);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.TextHash,
+                item: item.NAM9,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM9));
             if (item.Animation is {} AnimationItem)
             {
@@ -2138,11 +2138,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM9:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TextHash");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM9");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TextHash = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.NAM9 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)DialogResponse_FieldIndex.TextHash;
+                    return (int)DialogResponse_FieldIndex.NAM9;
                 }
                 case RecordTypeInts.BNAM:
                 {
@@ -2280,9 +2280,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _AlternateLipTextLocation;
         public String AlternateLipText => _AlternateLipTextLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _AlternateLipTextLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
         #endregion
-        #region TextHash
-        private int? _TextHashLocation;
-        public ReadOnlyMemorySlice<Byte>? TextHash => _TextHashLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _TextHashLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region NAM9
+        private int? _NAM9Location;
+        public ReadOnlyMemorySlice<Byte>? NAM9 => _NAM9Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM9Location.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         public IAnimationGetter? Animation { get; private set; }
         public IHeadTrackingGetter? HeadTracking { get; private set; }
@@ -2398,8 +2398,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM9:
                 {
-                    _TextHashLocation = (stream.Position - offset);
-                    return (int)DialogResponse_FieldIndex.TextHash;
+                    _NAM9Location = (stream.Position - offset);
+                    return (int)DialogResponse_FieldIndex.NAM9;
                 }
                 case RecordTypeInts.BNAM:
                 {
