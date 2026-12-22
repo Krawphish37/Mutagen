@@ -27,7 +27,15 @@ public enum UnencodableTextOption
 /// <param name="Written">What the written bytes read as</param>
 public sealed record UnencodableText(FormKey? FormKey, Type? RecordType, string? EditorID, string Text, string Written)
 {
-    public override string ToString() =>
+    /// <summary>
+    /// Set where the text itself wasn't found: the record's string ID, for which no strings file that was read has a text. It is
+    /// written as no text (ID 0), and <see cref="Text"/> and <see cref="Written"/> are empty (M106)
+    /// </summary>
+    public uint? MissingStringsKey { get; init; }
+
+    public override string ToString() => MissingStringsKey is { } key
+        ? $"{RecordType?.Name} {EditorID} {FormKey}: no text found for string ID {key:X}"
+        :
         $"{(FormKey == null ? "the plugin's header" : $"{RecordType?.Name} {EditorID} {FormKey}")}: \"{Text}\" as \"{Written}\"";
 }
 
@@ -51,7 +59,9 @@ public sealed class UnencodableTextException : Exception
     public UnencodableText Text { get; }
 
     public UnencodableTextException(UnencodableText text)
-        : base($"The encoding of this write has no place for a character of {text}. Name an encoding " +
+        : base(text.MissingStringsKey != null
+            ? $"{text}. Read the plugin with its strings files, or give a report that lists such texts ({nameof(BinaryWriteParameters.UnencodableTextReport)})."
+            : $"The encoding of this write has no place for a character of {text}. Name an encoding " +
                $"({nameof(BinaryWriteParameters.Encodings)}) or, for a text that has a language (a translated name, from Skyrim on), " +
                $"the plugin's language ({nameof(BinaryWriteParameters.TargetLanguageOverride)}). " +
                $"To write it all the same, give a report that lists such texts ({nameof(BinaryWriteParameters.UnencodableTextReport)}).")
@@ -87,6 +97,7 @@ internal sealed class TextWriteContext
     [ThreadStatic] internal static IMajorRecordGetter? Record;
 
     private readonly bool _refuse;
+    private readonly bool _refuseMissing;
     private readonly UnencodableTextReport? _report;
 
     public TextWriteContext(BinaryWriteParameters param)
@@ -94,6 +105,21 @@ internal sealed class TextWriteContext
         _report = param.UnencodableTextReport;
         // Never lost without a word: with no report to list it in, the write is refused, unless the caller said List
         _refuse = param.UnencodableText is { } option ? option == UnencodableTextOption.Refuse : _report == null;
+        // A text that was never found was lost before the write: it goes on, as in official, unless the caller said Refuse
+        _refuseMissing = param.UnencodableText == UnencodableTextOption.Refuse;
+    }
+
+    /// <summary>A text written as none: listed when the record has a string ID, and so should have had one (M106)</summary>
+    public void CheckMissing(ITranslatedStringGetter item)
+    {
+        if (!_refuseMissing && _report == null) return;
+        if (item is not IOptionalStringsKeyGetter { StringsKey: > 0 and { } key }) return;
+        var lost = new UnencodableText(Record?.FormKey, Record?.Registration.GetterType, Record?.EditorID, string.Empty, string.Empty)
+        {
+            MissingStringsKey = key
+        };
+        if (_refuseMissing) throw new UnencodableTextException(lost);
+        _report?.Add(lost);
     }
 
     /// <summary>A text that goes to the strings files: each language is written in its own encoding (M85)</summary>

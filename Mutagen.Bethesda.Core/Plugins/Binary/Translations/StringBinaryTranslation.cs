@@ -374,6 +374,7 @@ public sealed class StringBinaryTranslation
                     str = item.String ?? string.Empty;
                 }
             }
+            if (str.Length == 0 && item.String == null) writer.MetaData.TextWriting?.CheckMissing(item);
             writer.Write(
                 str,
                 encoding: writer.MetaData.NonLocalizedEncoding(writer.MetaData.TargetLanguageOverride ?? item.TargetLanguage),
@@ -382,7 +383,9 @@ public sealed class StringBinaryTranslation
         else
         {
             writer.MetaData.TextWriting?.CheckAll(item, writer.MetaData.StringsWriter.EncodingProvider, writer.MetaData.Constants.Release);
-            writer.Write(writer.MetaData.StringsWriter.Register(item, source));
+            var id = writer.MetaData.StringsWriter.Register(item, source);
+            if (id == 0) writer.MetaData.TextWriting?.CheckMissing(item);
+            writer.Write(id);
         }
     }
 

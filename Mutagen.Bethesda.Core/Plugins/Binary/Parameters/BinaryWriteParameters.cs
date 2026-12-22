@@ -148,7 +148,8 @@ public sealed record BinaryWriteParameters
     public UnencodableTextOption? UnencodableText { get; init; }
 
     /// <summary>
-    /// Filled by the write with the texts that were not written as they are, each with its record
+    /// Filled by the write with the texts that were not written as they are, and those whose string ID no strings file had a text
+    /// for (<see cref="Mutagen.Bethesda.Plugins.Binary.Translations.UnencodableText.MissingStringsKey"/>), each with its record
     /// (<see cref="UnencodableTexts.List"/> runs a write to nowhere for it)
     /// </summary>
     public UnencodableTextReport? UnencodableTextReport { get; init; }
