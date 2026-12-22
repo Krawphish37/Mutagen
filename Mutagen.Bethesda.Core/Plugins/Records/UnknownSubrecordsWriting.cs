@@ -131,6 +131,7 @@ public static class UnknownSubrecordsWriting
         {
             UnknownSubrecordsReport = report,
             UnknownSubrecordsDrop = UnknownSubrecordsDropOption.Drop,
+            UnencodableText = Mutagen.Bethesda.Plugins.Binary.Translations.UnencodableTextOption.List,
             StringsWriter = null,
         };
         mod.WriteToBinary(Stream.Null, param);
@@ -224,6 +225,12 @@ public static class UnknownSubrecordsWriting
 
     #region Place note (read)
     [ThreadStatic] private static PlaceScan? _scan;
+
+    /// <summary>A record is read again: the scan of its last reading doesn't count</summary>
+    internal static void ForgetPlaces()
+    {
+        if (_scan != null) _scan.Item = null;
+    }
 
     private sealed class PlaceScan
     {

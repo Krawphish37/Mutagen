@@ -160,6 +160,17 @@ public static class MajorRecordUnknownSubrecords
         return ret;
     }
 
+    /// <summary>The record is being read again from its content alone (<see cref="UnreadSubrecordPasses"/>)</summary>
+    [ThreadStatic] internal static bool ContentAlone;
+
+    /// <summary>A record is read again: what is known of its last reading doesn't count</summary>
+    internal static void Forget()
+    {
+        _contentOf = null;
+        _content = null;
+        UnknownSubrecordsWriting.ForgetPlaces();
+    }
+
     /// <summary>The frame of the record being read (full read), for <see cref="KeepRepeat"/></summary>
     [ThreadStatic] internal static MutagenFrame? RecordFrame;
 
@@ -201,7 +212,7 @@ public static class MajorRecordUnknownSubrecords
             : 0;
         // Where the record's content starts in this frame: a decompressed record's frame holds the content alone; else
         // the frame starts after the record's type and length
-        var contentStart = item.IsCompressed
+        var contentStart = item.IsCompressed || ContentAlone
             ? frame.InitialPosition
             : frame.InitialPosition + constants.MajorConstants.HeaderLength - constants.MajorConstants.TypeAndLengthLength;
         var unitStart = pos - overflow;
@@ -215,6 +226,7 @@ public static class MajorRecordUnknownSubrecords
         if (pos - overflow >= contentStart && frame.FinalLocation > contentStart)
         {
             var content = ContentOf(item, frame, contentStart);
+            UnreadSubrecordLog.Current?.Note(checked((int)(pos - overflow - contentStart)), checked((int)(pos + total - contentStart)));
             item.UnknownSubrecordsPlace = UnknownSubrecordsWriting.NotePlace(item, content.Span,
                 checked((int)(pos - overflow - contentStart)), checked((int)(pos + total - contentStart)),
                 constants, item.UnknownSubrecordsPlace);
@@ -270,6 +282,24 @@ internal abstract partial class MajorRecordBinaryOverlay : IMajorRecordGetter
         UnknownSubrecordsSource = MajorRecordUnknownSubrecords.SourceKey(_package.MetaData.MasterReferences);
         UnknownSubrecordsPlace = UnknownSubrecordsWriting.NotePlace(this, _recordData.Span, unitStart,
             unitStart + overflow + total, _package.MetaData.Constants, UnknownSubrecordsPlace);
+        UnreadSubrecordLog.Current?.Note(unitStart, unitStart + overflow + total);
+    }
+
+    /// <summary>The record is read again from content (<see cref="UnreadSubrecordPasses"/>)</summary>
+    internal void StartAgain(ReadOnlyMemorySlice<byte> content)
+    {
+        _recordData = content;
+        _unknownSubrecords = null;
+        UnknownSubrecordsSource = null;
+        UnknownSubrecordsPlace = null;
+        MajorRecordUnknownSubrecords.Forget();
+    }
+
+    internal void SetUnread(byte[] bytes, string? place)
+    {
+        _unknownSubrecords = bytes;
+        UnknownSubrecordsSource = MajorRecordUnknownSubrecords.SourceKey(_package.MetaData.MasterReferences);
+        UnknownSubrecordsPlace = place;
     }
 
     protected abstract ushort? FormVersionAbstract { get; }

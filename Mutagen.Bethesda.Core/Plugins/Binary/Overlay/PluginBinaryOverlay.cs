@@ -237,6 +237,9 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
                 {
                     minimumFinalPos += subMeta.TotalLength;
                 }
+                var subStart = stream.Position;
+                var log = UnreadSubrecordLog.Current;
+                var unread = log?.Units.Count ?? 0;
                 var parsed = fill(
                     stream: stream,
                     finalPos: minimumFinalPos,
@@ -245,7 +248,12 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
                     type: lastParsedType.Value,
                     lastParsed: lastParsed,
                     translationParams: translationParams);
+                if (stream.Position > minimumFinalPos)
+                {
+                    UnreadSubrecordPasses.CheckEnd(stream, subStart, minimumFinalPos, finalPos);
+                }
                 if (!parsed.KeepParsing) break;
+                log?.Stepped(parsed, unread);
                 if (minimumFinalPos > stream.Position)
                 {
                     stream.Position = minimumFinalPos;
@@ -280,19 +288,49 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
         TypedParseParams translationParams,
         RecordTypeFillWrapper fill)
     {
+        var outerLog = UnreadSubrecordLog.Current;
         try
         {
+            var contentAt = stream.Position;
+            var log = UnreadSubrecordLog.Current = new UnreadSubrecordLog();
             FillSubrecordTypes(
                 stream: stream,
                 finalPos: finalPos,
                 offset: offset,
                 translationParams: translationParams,
                 fill: fill);
+            if (log.Broken && contentAt == offset && this is MajorRecordBinaryOverlay record)
+            {
+                // Unread subrecords that broke a list or an object apart: read again without them (M93)
+                var content = _recordData;
+                var units = UnreadSubrecordPasses.Resolve(content, log, bytes =>
+                {
+                    record.StartAgain(bytes);
+                    var ret = UnreadSubrecordLog.Current = new UnreadSubrecordLog();
+                    FillSubrecordTypes(
+                        stream: new OverlayStream(bytes, stream.MetaData),
+                        finalPos: bytes.Length,
+                        offset: 0,
+                        translationParams: translationParams,
+                        fill: fill);
+                    return ret;
+                });
+                if (units != null)
+                {
+                    var (kept, place) = UnreadSubrecordPasses.Keep(this, content.Span, units, stream.MetaData.Constants);
+                    record.SetUnread(kept, place);
+                }
+                MajorRecordUnknownSubrecords.Forget();
+            }
         }
         catch (Exception ex)
         {
             RecordException.EnrichAndThrow(ex, majorReference);
             throw;
+        }
+        finally
+        {
+            UnreadSubrecordLog.Current = outerLog;
         }
     }
 

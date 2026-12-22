@@ -148,20 +148,84 @@ internal static class PluginUtilityTranslation
                 targetFrame = frame.Decompress();
             }
 
-            Dictionary<RecordType, int>? recordParseCount = null;
-            var lastParsed = new PreviousParse();
             if (ValuePositionRecorder.On) ValuePositionRecorder.ContentStart(record, targetFrame);
-            // A hand-read field is given its subrecord alone: this lets it keep one as unread (KeepRepeat)
-            var outerRecordFrame = MajorRecordUnknownSubrecords.RecordFrame;
-            MajorRecordUnknownSubrecords.RecordFrame = targetFrame;
-            try
+            var contentAt = targetFrame.Position;
+            var log = ReadSubrecords(record, targetFrame, translationParams, fillTyped, present);
+            // Unread subrecords that broke a list or an object apart: read again without them (M93). Not when the caller
+            // asked for value positions, which are places in the content as it is
+            if (log.Broken && record is IMajorRecordInternal item && ValuePositionRecorder.Current is not { PresenceOnly: false })
             {
+                targetFrame.Position = contentAt;
+                ReadOnlyMemorySlice<byte> content = targetFrame.ReadBytes(checked((int)targetFrame.Remaining));
+                var structsFrame = frame;
+                var units = UnreadSubrecordPasses.Resolve(content, log, bytes =>
+                {
+                    ((IClearable)item).Clear();
+                    MajorRecordUnknownSubrecords.Forget();
+                    structsFrame.Position = structsFrame.InitialPosition;
+                    fillStructs(record: record, frame: structsFrame);
+                    MajorRecordUnknownSubrecords.ContentAlone = true;
+                    try
+                    {
+                        return ReadSubrecords(record, new MutagenFrame(new MutagenMemoryReadStream(bytes, structsFrame.MetaData)), translationParams, fillTyped, present);
+                    }
+                    finally
+                    {
+                        MajorRecordUnknownSubrecords.ContentAlone = false;
+                    }
+                });
+                if (units != null)
+                {
+                    var (bytes, place) = UnreadSubrecordPasses.Keep(item, content.Span, units, frame.MetaData.Constants);
+                    item.UnknownSubrecords = bytes;
+                    item.UnknownSubrecordsSource = MajorRecordUnknownSubrecords.SourceKey(frame.MetaData.MasterReferences);
+                    item.UnknownSubrecordsPlace = place;
+                }
+                MajorRecordUnknownSubrecords.Forget();
+            }
+            if (present != null)
+            {
+                PresentFields.Remember(record, present, recording == null ? [] : ValuePositionRecorder.FieldsNoted(recording, recordingFrom));
+            }
+
+            frame.SetToFinalPosition();
+            frame.MetaData.FormVersion = null;
+            return record;
+        }
+        catch (Exception ex)
+        {
+            RecordException.EnrichAndThrow(ex, record);
+            throw;
+        }
+    }
+
+    // One pass over a record's subrecords; returns those no field claimed
+    private static UnreadSubrecordLog ReadSubrecords<M>(
+        M record,
+        MutagenFrame targetFrame,
+        TypedParseParams translationParams,
+        MajorRecordFill<M> fillTyped,
+        List<int>? present)
+        where M : IMajorRecordGetter
+    {
+        Dictionary<RecordType, int>? recordParseCount = null;
+        var lastParsed = new PreviousParse();
+        // A hand-read field is given its subrecord alone: this lets it keep one as unread (KeepRepeat)
+        var outerRecordFrame = MajorRecordUnknownSubrecords.RecordFrame;
+        var outerLog = UnreadSubrecordLog.Current;
+        var log = new UnreadSubrecordLog();
+        MajorRecordUnknownSubrecords.RecordFrame = targetFrame;
+        UnreadSubrecordLog.Current = log;
+        try
+        {
             while (!targetFrame.Complete)
             {
                 var subMeta = targetFrame.GetSubrecordHeader();
                 var finalPos = targetFrame.Position + subMeta.TotalLength;
                 ParseResult parsed;
                 var positionsMark = ValuePositionRecorder.On ? ValuePositionRecorder.Mark() : 0;
+                var subStart = targetFrame.Position;
+                var unread = log.Units.Count;
                 try
                 {
                     parsed = fillTyped(
@@ -173,6 +237,11 @@ internal static class PluginUtilityTranslation
                         contentLength: lastParsed.LengthOverride ?? subMeta.ContentLength,
                         translationParams: translationParams);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.CloseTo(targetFrame, positionsMark);
+                    if (targetFrame.Position > finalPos)
+                    {
+                        var length = lastParsed.LengthOverride ?? subMeta.ContentLength;
+                        UnreadSubrecordPasses.CheckEnd(targetFrame, subStart, subStart + subMeta.HeaderLength + length, targetFrame.FinalLocation);
+                    }
                 }
                 catch (Exception ex)
                     when (ex is not SubrecordException)
@@ -181,12 +250,13 @@ internal static class PluginUtilityTranslation
                         subMeta.RecordType,
                         record.FormKey,
                         majorRecordType: record.Registration.ClassType,
-                        modKey: frame.Reader.MetaData.ModKey,
+                        modKey: targetFrame.Reader.MetaData.ModKey,
                         edid: record.EditorID,
                         innerException: MalformedDataException.RecordEnded(ex, targetFrame.Reader.Position, targetFrame.FinalLocation, subMeta.RecordType, targetFrame.MetaData.Constants) ?? ex);
                 }
 
                 if (!parsed.KeepParsing) break;
+                log.Stepped(parsed, unread);
                 if (present != null && parsed.ParsedIndex is { } presentIndex) present.Add(presentIndex);
                 if (parsed.DuplicateParseMarker != null)
                 {
@@ -206,24 +276,12 @@ internal static class PluginUtilityTranslation
 
                 lastParsed = parsed;
             }
-            }
-            finally
-            {
-                MajorRecordUnknownSubrecords.RecordFrame = outerRecordFrame;
-            }
-            if (present != null)
-            {
-                PresentFields.Remember(record, present, recording == null ? [] : ValuePositionRecorder.FieldsNoted(recording, recordingFrom));
-            }
-
-            frame.SetToFinalPosition();
-            frame.MetaData.FormVersion = null;
-            return record;
+            return log;
         }
-        catch (Exception ex)
+        finally
         {
-            RecordException.EnrichAndThrow(ex, record);
-            throw;
+            MajorRecordUnknownSubrecords.RecordFrame = outerRecordFrame;
+            UnreadSubrecordLog.Current = outerLog;
         }
     }
 
