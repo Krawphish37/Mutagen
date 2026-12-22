@@ -8416,7 +8416,7 @@
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DESC" />
     <Property name="WorkbenchKeyword" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="BNAM" />
-    <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="Normal" subrecords="CTDA,CITC" />
+    <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="RequiredItems" type="ExtendedList&lt;ResearchProjectRequiredItem&gt;" field="List" nullable="true" binary="Normal" subrecords="FVPA" />
     <Property name="RequiredPerks" type="ExtendedList&lt;ResearchProjectRequiredPerk&gt;" field="List" nullable="true" binary="Normal" subrecords="RQPK" />
     <Property name="CreatedItem" type="IFormLinkNullable&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CNAM" />

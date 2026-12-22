@@ -42,8 +42,9 @@ public class FloatStoredAsIntegerOverflowException : Exception
                 throw new ArgumentOutOfRangeException(nameof(integerType), integerType, null);
         }
 
-        max = FloatBinaryTranslation.ApplyTransformationsToUInt32(max, multiplier: multiplier, divisor: divisor);
+        // Not rounded: a weather's TransDelta goes to 0.25
+        var largest = max * (double)(multiplier ?? 1f) / (divisor ?? 1f);
 
-        return $"{name ?? "This float"} does not support values smaller than 0, or greater than {max}";
+        return FormattableString.Invariant($"{name ?? "This float"} does not support values smaller than 0, or greater than {largest:0.####}");
     }
 }

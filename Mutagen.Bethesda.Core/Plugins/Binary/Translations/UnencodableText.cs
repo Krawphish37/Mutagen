@@ -51,8 +51,9 @@ public sealed class UnencodableTextException : Exception
     public UnencodableText Text { get; }
 
     public UnencodableTextException(UnencodableText text)
-        : base($"The encoding of this write has no place for a character of {text}. Name the plugin's language " +
-               $"({nameof(BinaryWriteParameters.TargetLanguageOverride)}) or an encoding ({nameof(BinaryWriteParameters.Encodings)}). " +
+        : base($"The encoding of this write has no place for a character of {text}. Name an encoding " +
+               $"({nameof(BinaryWriteParameters.Encodings)}) or, for a text that has a language (a translated name, from Skyrim on), " +
+               $"the plugin's language ({nameof(BinaryWriteParameters.TargetLanguageOverride)}). " +
                $"To write it all the same, give a report that lists such texts ({nameof(BinaryWriteParameters.UnencodableTextReport)}).")
     {
         Text = text;

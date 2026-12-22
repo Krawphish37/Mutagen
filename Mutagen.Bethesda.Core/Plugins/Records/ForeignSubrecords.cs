@@ -81,7 +81,7 @@ internal static class ForeignSubrecords
             var name = assembly.GetName().Name;
             var types = assembly.GetType($"{name}.Internals.RecordTypes");
             if (types == null) return null;
-            var byHand = types.GetProperty("ReadByHand", BindingFlags.NonPublic | BindingFlags.Static)?.GetValue(null) as IEnumerable<RecordType>;
+            var byHand = types.GetField("ReadByHand", BindingFlags.NonPublic | BindingFlags.Static)?.GetValue(null) as IEnumerable<RecordType>;
             return new TypeTable(Named(types).Concat(Named(typeof(RecordTypes))).Concat((byHand ?? []).Select(t => t.TypeInt)));
         });
     }
