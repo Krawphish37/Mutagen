@@ -46,7 +46,7 @@
       <FormLink name="HairColor" refName="ColorRecord" recordType="HCLF" />
       <FormLink name="CombatStyle" refName="CombatStyle" recordType="ZNAM" />
       <FormLink name="GiftFilter" refName="FormList" recordType="GNAM" />
-      <UInt16 name="NAM5" recordType="NAM5" nullable="False" default="0xFF00" />
+      <UInt16 name="NAM5" recordType="NAM5" nullable="False" default="0x00FF" />
       <Float name="Height" recordType="NAM6" nullable="False" />
       <Float name="Weight" recordType="NAM7" nullable="False" />
       <Enum name="SoundLevel" enumName="SoundLevel" recordType="NAM8" byteLength="4" nullable="False" />

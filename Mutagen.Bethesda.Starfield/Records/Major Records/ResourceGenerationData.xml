@@ -8,7 +8,7 @@
   <Object name="ResourceGenerationDataItem" objType="Subrecord" >
     <Fields>
       <FormLink name="Resource" recordType="RNAM" refName="Resource" nullable="false" />
-      <ByteArray name="Floats" byteLength="140" recordType="DNAM" nullable="false" />
+      <ByteArray name="Floats" byteLength="560" recordType="DNAM" nullable="false" />
     </Fields>
   </Object>
 </Loqui>

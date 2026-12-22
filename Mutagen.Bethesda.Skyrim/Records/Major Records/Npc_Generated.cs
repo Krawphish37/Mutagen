@@ -450,7 +450,7 @@ namespace Mutagen.Bethesda.Skyrim
         IFormLinkNullableGetter<IFormListGetter> INpcGetter.GiftFilter => this.GiftFilter;
         #endregion
         #region NAM5
-        public static readonly UInt16 NAM5Default = 0xFF00;
+        public static readonly UInt16 NAM5Default = 0x00FF;
         public UInt16 NAM5 { get; set; } = NAM5Default;
         #endregion
         #region Height

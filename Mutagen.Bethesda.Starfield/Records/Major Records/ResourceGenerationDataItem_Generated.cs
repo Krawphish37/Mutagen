@@ -64,7 +64,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region Floats
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Floats = new byte[140];
+        private MemorySlice<Byte> _Floats = new byte[560];
         public MemorySlice<Byte> Floats
         {
             get => _Floats;
@@ -750,7 +750,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Resource.Clear();
-            item.Floats = new byte[140];
+            item.Floats = new byte[560];
         }
         
         #region Mutagen
@@ -1188,7 +1188,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region Floats
         private int? _FloatsLocation;
-        public ReadOnlyMemorySlice<Byte> Floats => _FloatsLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FloatsLocation.Value, _package.MetaData.Constants) : new byte[140];
+        public ReadOnlyMemorySlice<Byte> Floats => _FloatsLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FloatsLocation.Value, _package.MetaData.Constants) : new byte[560];
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
