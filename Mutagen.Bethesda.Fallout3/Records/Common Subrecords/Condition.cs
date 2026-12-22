@@ -9,7 +9,11 @@ public partial class Condition
     public enum Flag
     {
         OR = 0x01,
-        UseAliases = 0x02,
+        /// <summary>
+        /// Only in the oldest conditions (20 and 24 bytes, 568 of Fallout3.esm), which have no RunOnType, as in Oblivion; no
+        /// condition with a RunOnType has it. There are no quest aliases in these games (M115)
+        /// </summary>
+        RunOnTarget = 0x02,
         UseGlobal = 0x04,
         UsePackData = 0x08,
         SwapSubjectAndTarget = 0x10
