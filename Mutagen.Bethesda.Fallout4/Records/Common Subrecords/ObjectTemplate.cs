@@ -28,14 +28,18 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
         frame.Position += 1;
         item.AddonIndex = frame.ReadInt16();
         item.Default = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(frame, 1);
+        var keywordCount = frame.ReadUInt8();
         item.Keywords.SetTo(
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>
                 .Instance.Parse(
-                    amount: frame.ReadUInt8(),
+                    amount: Math.Min(keywordCount, (int)Math.Max(0, end - frame.Position) / 4),
                     reader: frame,
                     transl: FormLinkBinaryTranslation.Instance.Parse));
-        item.MinLevelForRanks = frame.ReadUInt8();
-        item.AltLevelsPerTier = frame.ReadUInt8();
+        if (end - frame.Position >= 2)
+        {
+            item.MinLevelForRanks = frame.ReadUInt8();
+            item.AltLevelsPerTier = frame.ReadUInt8();
+        }
         item.Includes.SetTo(
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectTemplateInclude>.Instance
                 .Parse(
@@ -251,14 +255,20 @@ partial class ObjectTemplateBinaryOverlay<T>
     public partial ParseResult OBTSLogicCustomParse(OverlayStream stream, int offset, PreviousParse lastParsed)
     {
         _obtsLoc = (stream.Position - offset) + stream.MetaData.Constants.SubConstants.HeaderLength;
-        _keywordCount = _recordData[_obtsLoc.Value + 15];
         var obtsEnd = _obtsLoc.Value + stream.ReadSubrecord(RecordTypes.OBTS).ContentLength;
+        _keywordCount = (byte)Math.Min(_recordData[_obtsLoc.Value + 15], Math.Max(0, obtsEnd - _obtsLoc.Value - 16) / 4);
         Keywords = BinaryOverlayList.FactoryByStartIndex(
             _recordData.Slice(_obtsLoc.Value + 16, _keywordCount!.Value * 4),
             _package,
             itemLength: 4,
             getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
         _postKeywordLoc = _obtsLoc!.Value + 16 + (4 * _keywordCount!.Value);
+        // An OBTS that ends at its keywords holds neither the two bytes after them nor any list
+        if (obtsEnd - _postKeywordLoc.Value < 2)
+        {
+            _postKeywordLoc = null;
+            return (int)ObjectTemplate_FieldIndex.Properties;
+        }
         // The counts are held to what the subrecord holds, as the full read does (M19)
         var includeLen = 7 * (int)Math.Min(_includeCount, Math.Max(0, obtsEnd - IncludeLoc) / 7);
         Includes = BinaryOverlayList.FactoryByStartIndex(

@@ -139,8 +139,14 @@ partial class AObjectModificationBinaryWriteTranslation
         MutagenWriter writer,
         IAObjectModificationGetter item)
     {
-        // Read without DATA (deleted or not): an unknown modification with no type, so none is written back
-        if (item is IUnknownObjectModificationGetter unknownMod && unknownMod.ModificationType == RecordType.Null) return;
+        // Read without DATA (deleted or not): an unknown modification with no type and nothing else, so none is written back
+        if (item is IUnknownObjectModificationGetter unknownMod
+            && unknownMod.ModificationType == RecordType.Null
+            && item is { Unknown: 0, MaxRank: 0, LevelTierScaledOffset: 0, AttachPoint.IsNull: true }
+            && item.AttachParentSlots.Count == 0
+            && item.Items.Count == 0
+            && item.Includes.Count == 0
+            && unknownMod.Properties.Count == 0) return;
         using var header = HeaderExport.Subrecord(writer, RecordTypes.DATA);
         var includes = item.Includes;
         PluginUtilityTranslation.BinaryMasterWriteDelegate<IBinaryItem> export;

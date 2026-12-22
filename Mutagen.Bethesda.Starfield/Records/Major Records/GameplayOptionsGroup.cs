@@ -8,7 +8,7 @@ namespace Mutagen.Bethesda.Starfield;
 
 internal partial class GameplayOptionsGroupBinaryOverlay
 {
-    public IAGameplayOptionsNodeGetter Options { get; private set; } = null!;
+    public IAGameplayOptionsNodeGetter? Options { get; private set; }
 
     public partial ParseResult GroupsCustomParse(OverlayStream stream, int offset, PreviousParse lastParsed)
     {

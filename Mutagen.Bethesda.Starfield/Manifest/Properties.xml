@@ -2344,7 +2344,7 @@
   <Object name="GameplayOptionsGroup" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="GPOG">
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
     <Step name="Groups" fills="Options" subrecords="BNAM" />
-    <Property name="Options" type="AGameplayOptionsNode" field="Loqui" nullable="false" binary="NoGeneration" filledBy="Groups" />
+    <Property name="Options" type="AGameplayOptionsNode" field="Loqui" nullable="true" binary="NoGeneration" filledBy="Groups" />
   </Object>
   <Object name="GameplayOptionsGroupLeaf" baseClass="AGameplayOptionsNode" objType="Subrecord" recordTypes="GOGL">
     <Property name="GameplayOptions" type="ExtendedList&lt;IFormLinkGetter&lt;IGameplayOptionGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="GOGL" />

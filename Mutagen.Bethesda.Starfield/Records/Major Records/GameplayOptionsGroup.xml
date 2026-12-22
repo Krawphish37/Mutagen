@@ -4,7 +4,7 @@
     <Fields>
       <String name="Name" recordType="NNAM" translated="Normal" />
       <CustomLogic name="Groups" recordType="BNAM" fills="Options" />
-      <RefDirect name="Options" refName="AGameplayOptionsNode" binary="NoGeneration" nullable="False" selectedBy="subrecord:BNAM:Int8" />
+      <RefDirect name="Options" refName="AGameplayOptionsNode" binary="NoGeneration" nullable="True" selectedBy="subrecord:BNAM:Int8" />
     </Fields>
   </Object>
   <Object name="AGameplayOptionsNode" objType="Subrecord" abstract="true" />

@@ -94,9 +94,15 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #endregion
         #region Options
-        public AGameplayOptionsNode Options { get; set; } = default!;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IAGameplayOptionsNodeGetter IGameplayOptionsGroupGetter.Options => Options;
+        private AGameplayOptionsNode? _Options;
+        public AGameplayOptionsNode? Options
+        {
+            get => _Options;
+            set => _Options = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IAGameplayOptionsNodeGetter? IGameplayOptionsGroupGetter.Options => this.Options;
         #endregion
 
         #region To String
@@ -568,7 +574,7 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
         new TranslatedString? Name { get; set; }
-        new AGameplayOptionsNode Options { get; set; }
+        new AGameplayOptionsNode? Options { get; set; }
     }
 
     public partial interface IGameplayOptionsGroupInternal :
@@ -597,7 +603,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         ITranslatedStringGetter? Name { get; }
         #endregion
-        IAGameplayOptionsNodeGetter Options { get; }
+        IAGameplayOptionsNodeGetter? Options { get; }
 
     }
 
@@ -872,7 +878,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Name = default;
-            item.Options.Clear();
+            item.Options = null;
             base.Clear(item);
         }
         
@@ -890,7 +896,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IGameplayOptionsGroup obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
-            obj.Options.RemapLinks(mapping);
+            obj.Options?.RemapLinks(mapping);
         }
         
         #endregion
@@ -959,7 +965,11 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Name = object.Equals(item.Name, rhs.Name);
-            ret.Options = MaskItemExt.Factory(item.Options.GetEqualsMask(rhs.Options, include), include);
+            ret.Options = EqualsMaskHelper.EqualsHelper(
+                item.Options,
+                rhs.Options,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1014,9 +1024,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(NameItem, "Name");
             }
-            if (printMask?.Options?.Overall ?? true)
+            if ((printMask?.Options?.Overall ?? true)
+                && item.Options is {} OptionsItem)
             {
-                item.Options?.Print(sb, "Options");
+                OptionsItem?.Print(sb, "Options");
             }
         }
         
@@ -1124,7 +1135,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Nameitem);
             }
-            hash.Add(item.Options);
+            if (item.Options is {} Optionsitem)
+            {
+                hash.Add(Optionsitem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1266,11 +1280,15 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)GameplayOptionsGroup_FieldIndex.Options);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)GameplayOptionsGroup_FieldIndex.Options) ?? true))
+                    if(rhs.Options is {} rhsOptions)
                     {
-                        item.Options = rhs.Options.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)GameplayOptionsGroup_FieldIndex.Options),
-                            errorMask: errorMask);
+                        item.Options = rhsOptions.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)GameplayOptionsGroup_FieldIndex.Options));
+                    }
+                    else
+                    {
+                        item.Options = default;
                     }
                 }
                 catch (Exception ex)

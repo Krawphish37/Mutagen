@@ -121,6 +121,8 @@ partial class MaterialSwapBinaryWriteTranslation
         }
         else
         {
+            // One set on a record read without any goes to every substitution
+            var none = item.Substitutions.All(s => MaterialSubstitution.HeldTreeFolderOf(s) == false);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IMaterialSubstitutionGetter>.Instance.Write(
                 writer: writer,
                 items: item.Substitutions,
@@ -132,7 +134,7 @@ partial class MaterialSwapBinaryWriteTranslation
                         writer: subWriter,
                         translationParams: conv);
                     // One that was read without an FNAM gets none (aSWLOD - Master.esm: 67 records). A made one gets it. (M67)
-                    if (MaterialSubstitution.HeldTreeFolderOf(subItem) != false)
+                    if (none || MaterialSubstitution.HeldTreeFolderOf(subItem) != false)
                     {
                         StringBinaryTranslation.Instance.Write(writer, treeFolder, RecordTypes.FNAM, StringBinaryType.NullTerminate);
                     }

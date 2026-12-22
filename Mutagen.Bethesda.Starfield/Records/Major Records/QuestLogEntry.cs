@@ -1,4 +1,5 @@
-﻿using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Exceptions;
+using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
@@ -60,6 +61,11 @@ partial class QuestLogEntryBinaryCreateTranslation
         return len;
     }
 
+    /// <summary>A complete data whose QSRD counts fewer rewards than come before the empty QSRD: no file holds one, and
+    /// the rewards past the count would be lost without a word</summary>
+    internal static MalformedDataException RewardsPastTheCount() =>
+        new("A quest stage's complete data holds more rewards than its QSRD counts");
+
     public static partial void FillBinaryStageCompleteDatasCustom(MutagenFrame frame, IQuestLogEntry item, PreviousParse lastParsed)
     {
         // A subrecord parse goes on past its frame, up to the end of its stream, so each one gets a stream of its own
@@ -67,7 +73,9 @@ partial class QuestLogEntryBinaryCreateTranslation
         int len;
         while ((len = CompleteDataLength(reader)) > 0)
         {
-            item.StageCompleteDatas.Add(QuestStageCompleteData.CreateFromBinary(reader.ReadAndReframe(len)));
+            var data = reader.ReadAndReframe(len);
+            item.StageCompleteDatas.Add(QuestStageCompleteData.CreateFromBinary(data));
+            if (!data.Complete) throw RewardsPastTheCount();
         }
     }
 }
@@ -97,6 +105,7 @@ partial class QuestLogEntryBinaryOverlay
         while ((len = QuestLogEntryBinaryCreateTranslation.CompleteDataLength(stream)) > 0)
         {
             list.Add(QuestStageCompleteDataBinaryOverlay.QuestStageCompleteDataFactory(stream.RemainingMemory.Slice(0, len), _package));
+            if (PluginBinaryOverlay.LastTypelessEnd < len) throw QuestLogEntryBinaryCreateTranslation.RewardsPastTheCount();
             stream.Position += len;
         }
         StageCompleteDatas = list;
