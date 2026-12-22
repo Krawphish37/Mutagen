@@ -135,16 +135,7 @@ internal static class AssignedFormKeys
     private static volatile bool _anyWithoutOne;
 
     /// <summary>
-    /// A record is made with a FormKey
-    /// </summary>
-    public static void NoteMade(object record, FormKey formKey)
-    {
-        if (formKey.IsNull) NoteWithoutOne(record);
-        Note(formKey, renumbered: false);
-    }
-
-    /// <summary>
-    /// The FormKey of a record that exists is set: it is read, copied or renumbered
+    /// A record's FormKey is set: it is made, read, copied or renumbered
     /// </summary>
     public static void NoteSet(object record, FormKey before, FormKey after)
     {

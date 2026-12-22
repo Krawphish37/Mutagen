@@ -9,7 +9,8 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// Finds out whether a record that was put into a mod lately has a FormKey, without going through all its records: the
 /// top-level groups are asked directly, and of the lists of nested records only those are gone through that changed since
 /// they were last seen here. List counts its changes. A record that is renumbered where it is changes no list: for that the
-/// whole mod has to be gone through (ModIds). Used with the mod locked
+/// whole mod has to be gone through (ModIds). Not seen: a record written into a list through CollectionsMarshal.AsSpan, which
+/// List doesn't count. Used with the mod locked
 /// </summary>
 internal sealed class NestedRecords
 {
@@ -120,8 +121,9 @@ internal sealed class NestedRecords
         var changes = changesOf?.Invoke(list) ?? -1;
         if (changes < 0 || changes != seen.Changes || count != seen.Count)
         {
-            // One change, one record more and the last one still in its place: it was added at the end
-            var from = seen.Changes >= 0 && changes == seen.Changes + 1 && count == seen.Count + 1 && ReferenceEquals(list[seen.Count - 1], seen.Last)
+            // One change, one record more and the last one still in its place, with another one behind it: that was added
+            var from = seen.Changes >= 0 && changes == seen.Changes + 1 && count == seen.Count + 1
+                       && ReferenceEquals(list[seen.Count - 1], seen.Last) && !ReferenceEquals(list[count - 1], seen.Last)
                 ? seen.Count
                 : 0;
             var holders = from != 0 && seen.Below.Length != 0;
@@ -171,7 +173,7 @@ internal sealed class NestedRecords
 
     private static Place[] PlacesOf(Type type) => _places.GetOrAdd(type, static t => t
         .GetProperties(BindingFlags.Public | BindingFlags.Instance)
-        .Where(p => p.GetMethod is { IsPublic: true } && p.GetIndexParameters().Length == 0)
+        .Where(p => p.GetMethod is { IsPublic: true } && p.GetIndexParameters().Length == 0 && IsOwn(p.GetMethod))
         .Select(p => (Property: p, Item: ListItem(p.PropertyType), IsGroup: typeof(IGroupCommonGetter).IsAssignableFrom(p.PropertyType)))
         .Where(x => x.IsGroup || HoldsRecords(x.Item ?? x.Property.PropertyType))
         .Select(x => new Place(
@@ -179,6 +181,11 @@ internal sealed class NestedRecords
             IsList: x.Item != null,
             IsFlat: x.IsGroup && IsFlat(x.Property.PropertyType)))
         .ToArray());
+
+    // A program's own subclass can have properties that lead to other records. They hold none, for EnumerateMajorRecords
+    // neither
+    private static bool IsOwn(MethodInfo getter) =>
+        getter.GetBaseDefinition().DeclaringType?.Assembly.GetName().Name?.StartsWith("Mutagen.Bethesda.", StringComparison.Ordinal) == true;
 
     private static bool HoldsRecords(Type type) =>
         (type.IsClass || type.IsInterface) && typeof(IMajorRecordGetterEnumerable).IsAssignableFrom(type);

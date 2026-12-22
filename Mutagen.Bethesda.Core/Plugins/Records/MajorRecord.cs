@@ -80,7 +80,7 @@ public partial class MajorRecord : IFormLinkContainer
         get => _formKey;
         protected set
         {
-            AssignedFormKeys.NoteMade(this, value);
+            AssignedFormKeys.NoteSet(this, _formKey, value);
             _formKey = value;
         }
     }

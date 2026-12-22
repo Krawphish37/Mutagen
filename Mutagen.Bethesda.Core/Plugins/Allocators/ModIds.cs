@@ -235,6 +235,8 @@ internal sealed class ModIds
                 continue;
             }
             _held = held;
+            // A cell that was out of the mod at this look can come back with lists that never changed
+            _nested = null;
             _highestHeld = highest;
             _lookedAt = moment;
             _looked = true;
