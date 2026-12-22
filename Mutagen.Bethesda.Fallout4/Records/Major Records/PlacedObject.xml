@@ -109,7 +109,9 @@
   <Object name="PlacedPrimitive" objType="Subrecord" recordType="XPRM">
     <Fields>
       <P3Float name="Bounds" binary="Custom" byteLength="12" />
-      <Color name="Color" binaryType="NoAlphaFloat" />
+      <!-- Decimals, as in Starfield's definition: a third of all shapes hold one that is no whole step of 1/255 (0.5, 0.3), and
+           a Color changed it on write (0048BB:Dawnguard.esm; M105) -->
+      <P3Float name="Color" />
       <Float name="Unknown" />
       <Enum name="Type" enumName="PlacedPrimitive.TypeEnum" byteLength="4" />
     </Fields>

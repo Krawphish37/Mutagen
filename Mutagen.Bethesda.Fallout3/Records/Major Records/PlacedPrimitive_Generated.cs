@@ -30,7 +30,6 @@ using RecordTypes = Mutagen.Bethesda.Fallout3.Internals.RecordTypes;
 using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Drawing;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
 #endregion
@@ -56,7 +55,7 @@ namespace Mutagen.Bethesda.Fallout3
         public P3Float Bounds { get; set; } = default(P3Float);
         #endregion
         #region Color
-        public Color Color { get; set; } = default(Color);
+        public P3Float Color { get; set; } = default(P3Float);
         #endregion
         #region Unknown
         public Single Unknown { get; set; } = default(Single);
@@ -515,7 +514,7 @@ namespace Mutagen.Bethesda.Fallout3
         IPlacedPrimitiveGetter
     {
         new P3Float Bounds { get; set; }
-        new Color Color { get; set; }
+        new P3Float Color { get; set; }
         new Single Unknown { get; set; }
         new PlacedPrimitive.TypeEnum PrimitiveType { get; set; }
     }
@@ -533,7 +532,7 @@ namespace Mutagen.Bethesda.Fallout3
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PlacedPrimitive_Registration.Instance;
         P3Float Bounds { get; }
-        Color Color { get; }
+        P3Float Color { get; }
         Single Unknown { get; }
         PlacedPrimitive.TypeEnum PrimitiveType { get; }
 
@@ -795,7 +794,7 @@ namespace Mutagen.Bethesda.Fallout3
         {
             ClearPartial();
             item.Bounds = default(P3Float);
-            item.Color = default(Color);
+            item.Color = default(P3Float);
             item.Unknown = default(Single);
             item.PrimitiveType = default(PlacedPrimitive.TypeEnum);
         }
@@ -852,7 +851,7 @@ namespace Mutagen.Bethesda.Fallout3
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Bounds = item.Bounds.Equals(rhs.Bounds);
-            ret.Color = item.Color.ColorOnlyEquals(rhs.Color);
+            ret.Color = item.Color.Equals(rhs.Color);
             ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
             ret.PrimitiveType = item.PrimitiveType == rhs.PrimitiveType;
         }
@@ -930,7 +929,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedPrimitive_FieldIndex.Color) ?? true))
             {
-                if (!lhs.Color.ColorOnlyEquals(rhs.Color)) return false;
+                if (!lhs.Color.Equals(rhs.Color)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedPrimitive_FieldIndex.Unknown) ?? true))
             {
@@ -947,7 +946,7 @@ namespace Mutagen.Bethesda.Fallout3
         {
             var hash = new HashCode();
             hash.Add(item.Bounds);
-            hash.Add(item.Color.ToArgb());
+            hash.Add(item.Color);
             hash.Add(item.Unknown);
             hash.Add(item.PrimitiveType);
             return hash.ToHashCode();
@@ -1125,10 +1124,9 @@ namespace Mutagen.Bethesda.Fallout3
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Bounds);
-            ColorBinaryTranslation.Instance.Write(
+            P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Color,
-                binaryType: ColorBinaryType.NoAlphaFloat);
+                item: item.Color);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Unknown);
@@ -1180,7 +1178,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Bounds = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Color");
-            item.Color = frame.ReadColor(ColorBinaryType.NoAlphaFloat);
+            item.Color = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1256,7 +1254,7 @@ namespace Mutagen.Bethesda.Fallout3
         }
 
         public P3Float Bounds => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
-        public Color Color => _structData.Slice(0xC, 0xC).ReadColor(ColorBinaryType.NoAlphaFloat);
+        public P3Float Color => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0xC, 0xC));
         public Single Unknown => _structData.Slice(0x18, 0x4).Float();
         public PlacedPrimitive.TypeEnum PrimitiveType => (PlacedPrimitive.TypeEnum)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x1C, 0x4));
         partial void CustomFactoryEnd(

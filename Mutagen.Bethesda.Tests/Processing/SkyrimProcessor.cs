@@ -479,7 +479,7 @@ public class SkyrimProcessor : Processor
         {
             int offset = 0;
             ProcessZeroFloats(xprmRec, fileOffset, ref offset, 3);
-            ProcessColorFloat(xprmRec, fileOffset, ref offset, alpha: false);
+            ProcessZeroFloats(xprmRec, fileOffset, ref offset, 3);
             ProcessZeroFloat(xprmRec, fileOffset, ref offset);
         }
     }
