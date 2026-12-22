@@ -9,7 +9,7 @@ namespace Mutagen.Bethesda.Plugins.Binary.Translations;
 /// <summary>What a write does with a text that holds a character its encoding has no place for (M20)</summary>
 public enum UnencodableTextOption
 {
-    /// <summary>Write it as the encoding does ('?', or a letter near it), and list it in the report</summary>
+    /// <summary>Write it as the encoding does ('?', or a letter near it), and list it in the report (the default)</summary>
     List,
     /// <summary>Refuse the write (<see cref="UnencodableTextException"/>)</summary>
     Refuse,
@@ -48,10 +48,29 @@ public sealed class UnencodableTextException : Exception
 
     public UnencodableTextException(UnencodableText text)
         : base($"The encoding of this write has no place for a character of {text}. Name the plugin's language " +
-               $"({nameof(BinaryWriteParameters.TargetLanguageOverride)}) or an encoding ({nameof(BinaryWriteParameters.Encodings)}), or give an " +
-               $"{nameof(UnencodableTextReport)} to have such texts written all the same and listed.")
+               $"({nameof(BinaryWriteParameters.TargetLanguageOverride)}) or an encoding ({nameof(BinaryWriteParameters.Encodings)}).")
     {
         Text = text;
+    }
+}
+
+/// <summary>Texts a write would not write as they are (M20)</summary>
+public static class UnencodableTexts
+{
+    /// <summary>
+    /// The texts of a mod that a write with these parameters would not write as they are. It runs the write to nowhere (a
+    /// whole write's time), so the answer is the write's own.
+    /// </summary>
+    public static IReadOnlyList<UnencodableText> List(IModGetter mod, BinaryWriteParameters? param = null)
+    {
+        var report = new UnencodableTextReport();
+        mod.WriteToBinary(Stream.Null, (param ?? BinaryWriteParameters.Default) with
+        {
+            UnencodableTextReport = report,
+            UnencodableText = UnencodableTextOption.List,
+            StringsWriter = null,
+        });
+        return report.Texts;
     }
 }
 
@@ -67,13 +86,13 @@ internal sealed class TextWriteContext
     public TextWriteContext(BinaryWriteParameters param)
     {
         _report = param.UnencodableTextReport;
-        // Never lost in silence: with nothing to list it in, the write is refused
-        _refuse = param.UnencodableText is { } option ? option == UnencodableTextOption.Refuse : _report == null;
+        _refuse = param.UnencodableText == UnencodableTextOption.Refuse;
     }
 
     public void Check(ReadOnlySpan<char> text, ReadOnlySpan<byte> written, IMutagenEncoding encoding)
     {
         // Every encoding used has ASCII as it is
+        if (!_refuse && _report == null) return;
         if (text.IndexOfAnyExceptInRange('\0', '\x7f') < 0) return;
         var back = encoding.GetString(written);
         if (text.SequenceEqual(back)) return;
