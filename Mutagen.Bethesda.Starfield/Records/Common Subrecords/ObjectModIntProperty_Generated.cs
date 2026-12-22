@@ -55,10 +55,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Value
-        public UInt32 Value { get; set; } = default(UInt32);
+        public Int32 Value { get; set; } = default(Int32);
         #endregion
         #region Value2
-        public UInt32 Value2 { get; set; } = default(UInt32);
+        public Int32 Value2 { get; set; } = default(Int32);
         #endregion
         #region FunctionType
         public ObjectModProperty.FloatFunctionType FunctionType { get; set; } = default(ObjectModProperty.FloatFunctionType);
@@ -156,8 +156,8 @@ namespace Mutagen.Bethesda.Starfield
         IObjectModIntPropertyGetter<T>
         where T : struct, Enum
     {
-        new UInt32 Value { get; set; }
-        new UInt32 Value2 { get; set; }
+        new Int32 Value { get; set; }
+        new Int32 Value2 { get; set; }
         new ObjectModProperty.FloatFunctionType FunctionType { get; set; }
     }
 
@@ -168,8 +168,8 @@ namespace Mutagen.Bethesda.Starfield
         where T : struct, Enum
     {
         static new ILoquiRegistration StaticRegistration => ObjectModIntProperty_Registration.Instance;
-        UInt32 Value { get; }
-        UInt32 Value2 { get; }
+        Int32 Value { get; }
+        Int32 Value2 { get; }
         ObjectModProperty.FloatFunctionType FunctionType { get; }
 
     }
@@ -428,8 +428,8 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IObjectModIntProperty<T> item)
         {
             ClearPartial();
-            item.Value = default(UInt32);
-            item.Value2 = default(UInt32);
+            item.Value = default(Int32);
+            item.Value2 = default(Int32);
             item.FunctionType = default(ObjectModProperty.FloatFunctionType);
             base.Clear(item);
         }
@@ -860,10 +860,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value");
-            item.Value = frame.ReadUInt32();
+            item.Value = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value2");
-            item.Value2 = frame.ReadUInt32();
+            item.Value2 = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FunctionType");
             item.FunctionType = EnumBinaryTranslation<ObjectModProperty.FloatFunctionType, MutagenFrame, MutagenWriter>.Instance.Parse(
@@ -917,8 +917,8 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public UInt32 Value => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x5, 0x4));
-        public UInt32 Value2 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x9, 0x4));
+        public Int32 Value => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x5, 0x4));
+        public Int32 Value2 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x9, 0x4));
         public ObjectModProperty.FloatFunctionType FunctionType => (ObjectModProperty.FloatFunctionType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xD, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

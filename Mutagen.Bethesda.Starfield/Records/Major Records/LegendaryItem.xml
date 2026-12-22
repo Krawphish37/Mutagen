@@ -22,7 +22,8 @@
       <RefList name="ExcludeFilters" refName="LegendaryFilter" recordType="DNAM" />
       <RefList name="FNAM" refName="LegendaryItemFnamEntry" recordType="FNAM" unknown="true" />
       <RefList name="KNAM" refName="LegendaryItemFnamEntry" recordType="KNAM" unknown="true" />
-      <RefList name="GNAM" refName="LegendaryMod" recordType="GNAM" unknown="true" />
+      <!-- Tier 1 goes with the "..._Quality_02" mods, up to 5 with "..._Quality_06", on all 2,097 entries (M101) -->
+      <RefList name="GNAM" refName="LegendaryItemQualityMod" recordType="GNAM" unknown="true" />
       <RefList name="HNAM" refName="LegendaryItemHNAMEntry" recordType="HNAM" unknown="true" />
       <!-- In no official plugin; darkstar.esm has it on 4 records, in HNAM's shape (M71) -->
       <RefList name="INAM" refName="LegendaryItemHNAMEntry" recordType="INAM" unknown="true" />
@@ -46,6 +47,12 @@
   <Object name="LegendaryMod" objType="Subrecord">
     <Fields>
       <Enum name="Slot" enumName="LegendaryItem.StarSlot" />
+      <FormLink name="ObjectMod" refName="AObjectModification" />
+    </Fields>
+  </Object>
+  <Object name="LegendaryItemQualityMod" objType="Subrecord">
+    <Fields>
+      <UInt32 name="Tier" />
       <FormLink name="ObjectMod" refName="AObjectModification" />
     </Fields>
   </Object>

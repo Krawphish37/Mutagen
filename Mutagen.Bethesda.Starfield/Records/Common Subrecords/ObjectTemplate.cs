@@ -126,8 +126,8 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
                 ret = new ObjectModIntProperty<T>()
                 {
                     FunctionType = (ObjectModProperty.FloatFunctionType)enumVal,
-                    Value = BinaryPrimitives.ReadUInt32LittleEndian(data[12..]),
-                    Value2 = BinaryPrimitives.ReadUInt32LittleEndian(data[16..]),
+                    Value = BinaryPrimitives.ReadInt32LittleEndian(data[12..]),
+                    Value2 = BinaryPrimitives.ReadInt32LittleEndian(data[16..]),
                 };
                 break;
             case ObjectModProperty.ValueType.Float:

@@ -18,13 +18,15 @@ partial class Light
     public enum Flag
     {
         CanBeCarried = 0x0000_0002,
-        OffByDefault = 0x0000_0020,
-        DisableSpecular = 0x0000_0040,
-        DisableDistanceAttenuation = 0x0000_0080,
-        IsDirectSpotlight = 0x0000_0100,
-        UsePbrValue = 0x0000_0200,
-        FocusSpotlightBeam = 0x0000_0400,
-        ExternallyControlled = 0x0000_2000,
+        // One bit lower than official had them (M101): 0x80 is on the "DirectSpot" lights, 0x100 on the 16 that store a real
+        // temperature, 0x200 on 189 spotlights and no other light, 0x1000 on exactly the 5 "ExternalEmittance" and "LinkedDay" ones
+        OffByDefault = 0x0000_0010,
+        DisableSpecular = 0x0000_0020,
+        DisableDistanceAttenuation = 0x0000_0040,
+        IsDirectSpotlight = 0x0000_0080,
+        UsePbrValue = 0x0000_0100,
+        FocusSpotlightBeam = 0x0000_0200,
+        ExternallyControlled = 0x0000_1000,
     }
 
     public enum LightType

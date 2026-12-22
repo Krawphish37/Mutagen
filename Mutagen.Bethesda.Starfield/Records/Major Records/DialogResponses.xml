@@ -66,8 +66,9 @@
   </Object>
   <Object name="DialogSetParentQuestStage" objType="Subrecord" recordType="TIQS">
     <Fields>
-      <Int16 name="OnBegin" />
-      <Int16 name="OnEnd" />
+      <!-- A quest stage; 65535 is none (085A54:kinggathcreations_spaceship.esm has stage 40500) -->
+      <UInt16 name="OnBegin" />
+      <UInt16 name="OnEnd" />
     </Fields>
   </Object>
 </Loqui>

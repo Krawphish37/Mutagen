@@ -64,7 +64,8 @@
       <List name="ObjectTemplates" counterRecType="OBTE" allowNoCounter="false" >
         <Ref>
           <Direct refName="ObjectTemplate">
-            <GenericSpecification Definition="Armor.Property" TypeToSpecify="T" />
+            <!-- A template's property is numbered as in the naming rules, not by OMOD's letters: all that files hold are (M101) -->
+            <GenericSpecification Definition="ArmorInstanceNamingRules.Target" TypeToSpecify="T" />
           </Direct>
         </Ref>
       </List>

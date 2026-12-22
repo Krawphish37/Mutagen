@@ -14,7 +14,8 @@ partial class ActorValueInformation
         DefaultToOne = 0x800,
         DefaultToOneHundred = 0x1000,
         ContainsList = 0x8000,
-        ValueLessThanOne = 0x8_0000,
+        // On exactly the 48 records that hold NAM2 and NAM3, minimum and maximum (M101)
+        HasMinAndMax = 0x8_0000,
         MinimumOne = 0x10_0000,
         MaximumTen = 0x20_0000,
         MaximumOneHundred = 0x40_0000,

@@ -511,7 +511,7 @@
     <Bytes length="3" expect="000000" />
     <U32 field="Property" />
     <Switch on="valueType">
-      <Case value="0" type="ObjectModIntProperty`1"><U32 field="Value" /><U32 field="Value2" /></Case>
+      <Case value="0" type="ObjectModIntProperty`1"><I32 field="Value" /><I32 field="Value2" /></Case>
       <Case value="1" type="ObjectModFloatProperty`1"><F32 field="Value" /><F32 field="Value2" /></Case>
       <Case value="2" type="ObjectModBoolProperty`1">
         <U8 field="Value" encoding="bool" /><Bytes length="3" expect="000000" />

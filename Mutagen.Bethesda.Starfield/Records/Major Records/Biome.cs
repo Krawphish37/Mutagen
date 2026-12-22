@@ -16,11 +16,12 @@ public partial class Biome
     public enum TerrainMask
     {
         Base,
-        Solid,
+        // FlowNoiseDataTexture (UX00) stands only with 1, SolidNoiseDataTexture (YX00) only with 5 (M101)
+        Flow,
         FlatOuter,
         FlatInner,
         Talus,
-        Flow,
+        Solid,
         Path
     }
 }

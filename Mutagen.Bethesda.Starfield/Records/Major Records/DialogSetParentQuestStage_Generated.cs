@@ -52,10 +52,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region OnBegin
-        public Int16 OnBegin { get; set; } = default(Int16);
+        public UInt16 OnBegin { get; set; } = default(UInt16);
         #endregion
         #region OnEnd
-        public Int16 OnEnd { get; set; } = default(Int16);
+        public UInt16 OnEnd { get; set; } = default(UInt16);
         #endregion
 
         #region To String
@@ -447,8 +447,8 @@ namespace Mutagen.Bethesda.Starfield
         IDialogSetParentQuestStageGetter,
         ILoquiObjectSetter<IDialogSetParentQuestStage>
     {
-        new Int16 OnBegin { get; set; }
-        new Int16 OnEnd { get; set; }
+        new UInt16 OnBegin { get; set; }
+        new UInt16 OnEnd { get; set; }
     }
 
     public partial interface IDialogSetParentQuestStageGetter :
@@ -463,8 +463,8 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => DialogSetParentQuestStage_Registration.Instance;
-        Int16 OnBegin { get; }
-        Int16 OnEnd { get; }
+        UInt16 OnBegin { get; }
+        UInt16 OnEnd { get; }
 
     }
 
@@ -721,8 +721,8 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IDialogSetParentQuestStage item)
         {
             ClearPartial();
-            item.OnBegin = default(Int16);
-            item.OnEnd = default(Int16);
+            item.OnBegin = default(UInt16);
+            item.OnEnd = default(UInt16);
         }
         
         #region Mutagen
@@ -1062,10 +1062,10 @@ namespace Mutagen.Bethesda.Starfield
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnBegin");
-            item.OnBegin = frame.ReadInt16();
+            item.OnBegin = frame.ReadUInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnEnd");
-            item.OnEnd = frame.ReadInt16();
+            item.OnEnd = frame.ReadUInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1132,8 +1132,8 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Int16 OnBegin => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x0, 0x2));
-        public Int16 OnEnd => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x2, 0x2));
+        public UInt16 OnBegin => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x0, 0x2));
+        public UInt16 OnEnd => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x2, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

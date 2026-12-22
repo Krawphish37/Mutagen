@@ -316,15 +316,15 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region ObjectTemplates
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<ObjectTemplate<Weapon.Property>>? _ObjectTemplates;
-        public ExtendedList<ObjectTemplate<Weapon.Property>>? ObjectTemplates
+        private ExtendedList<ObjectTemplate<WeaponInstanceNamingRules.Target>>? _ObjectTemplates;
+        public ExtendedList<ObjectTemplate<WeaponInstanceNamingRules.Target>>? ObjectTemplates
         {
             get => this._ObjectTemplates;
             set => this._ObjectTemplates = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IObjectTemplateGetter<Weapon.Property>>? IWeaponGetter.ObjectTemplates => _ObjectTemplates;
+        IReadOnlyList<IObjectTemplateGetter<WeaponInstanceNamingRules.Target>>? IWeaponGetter.ObjectTemplates => _ObjectTemplates;
         #endregion
 
         #endregion
@@ -6904,7 +6904,7 @@ namespace Mutagen.Bethesda.Starfield
         new TranslatedString? Description { get; set; }
         new IFormLinkNullable<IInstanceNamingRulesGetter> InstanceNaming { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
-        new ExtendedList<ObjectTemplate<Weapon.Property>>? ObjectTemplates { get; set; }
+        new ExtendedList<ObjectTemplate<WeaponInstanceNamingRules.Target>>? ObjectTemplates { get; set; }
         new IFormLinkNullable<IAObjectModificationGetter> EmbeddedWeaponMod { get; set; }
         new MemorySlice<Byte>? BNAM { get; set; }
         new Single SightedTransitionSeconds { get; set; }
@@ -7138,7 +7138,7 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter? Description { get; }
         IFormLinkNullableGetter<IInstanceNamingRulesGetter> InstanceNaming { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
-        IReadOnlyList<IObjectTemplateGetter<Weapon.Property>>? ObjectTemplates { get; }
+        IReadOnlyList<IObjectTemplateGetter<WeaponInstanceNamingRules.Target>>? ObjectTemplates { get; }
         IFormLinkNullableGetter<IAObjectModificationGetter> EmbeddedWeaponMod { get; }
         ReadOnlyMemorySlice<Byte>? BNAM { get; }
         Single SightedTransitionSeconds { get; }
@@ -9299,7 +9299,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ObjectTemplates) ?? true))
             {
-                if (!lhs.ObjectTemplates.SequenceEqualNullable(rhs.ObjectTemplates, (l, r) => ((ObjectTemplateCommon<Weapon.Property>)((IObjectTemplateGetter<Weapon.Property>)l).CommonInstance(typeof(Weapon.Property))!).Equals(l, r, equalsMask?.GetSubCrystal((int)Weapon_FieldIndex.ObjectTemplates)))) return false;
+                if (!lhs.ObjectTemplates.SequenceEqualNullable(rhs.ObjectTemplates, (l, r) => ((ObjectTemplateCommon<WeaponInstanceNamingRules.Target>)((IObjectTemplateGetter<WeaponInstanceNamingRules.Target>)l).CommonInstance(typeof(WeaponInstanceNamingRules.Target))!).Equals(l, r, equalsMask?.GetSubCrystal((int)Weapon_FieldIndex.ObjectTemplates)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.EmbeddedWeaponMod) ?? true))
             {
@@ -10800,11 +10800,11 @@ namespace Mutagen.Bethesda.Starfield
                             rhs.ObjectTemplates
                             .Select(r =>
                             {
-                                return r.DeepCopy<Weapon.Property>(
+                                return r.DeepCopy<WeaponInstanceNamingRules.Target>(
                                     errorMask: errorMask,
                                     default(TranslationCrystal));
                             })
-                            .ToExtendedList<ObjectTemplate<Weapon.Property>>();
+                            .ToExtendedList<ObjectTemplate<WeaponInstanceNamingRules.Target>>();
                     }
                     else
                     {
@@ -11929,15 +11929,15 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<Weapon.Property>>.Instance.WriteWithCounter(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<WeaponInstanceNamingRules.Target>>.Instance.WriteWithCounter(
                 writer: writer,
                 items: item.ObjectTemplates,
                 counterType: RecordTypes.OBTE,
                 counterLength: 4,
-                transl: (MutagenWriter subWriter, IObjectTemplateGetter<Weapon.Property> subItem, TypedWriteParams conv) =>
+                transl: (MutagenWriter subWriter, IObjectTemplateGetter<WeaponInstanceNamingRules.Target> subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
-                    ((ObjectTemplateBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write<Weapon.Property>(
+                    ((ObjectTemplateBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write<WeaponInstanceNamingRules.Target>(
                         item: Item,
                         writer: subWriter,
                         translationParams: conv);
@@ -12679,14 +12679,14 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ObjectTemplates");
                     item.ObjectTemplates = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectTemplate<Weapon.Property>>.Instance.ParsePerItem(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectTemplate<WeaponInstanceNamingRules.Target>>.Instance.ParsePerItem(
                             reader: frame,
                             countLengthLength: 4,
                             countRecord: RecordTypes.OBTE,
                             triggeringRecord: ObjectTemplate_Registration.TriggerSpecs,
                             translationParams: translationParams,
-                            transl: ObjectTemplate<Weapon.Property>.TryCreateFromBinary)
-                        .CastExtendedList<ObjectTemplate<Weapon.Property>>();
+                            transl: ObjectTemplate<WeaponInstanceNamingRules.Target>.TryCreateFromBinary)
+                        .CastExtendedList<ObjectTemplate<WeaponInstanceNamingRules.Target>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.ObjectTemplates;
                 }
@@ -13567,7 +13567,7 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkNullableGetter<IInstanceNamingRulesGetter> InstanceNaming => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IInstanceNamingRulesGetter>(_package, _recordData, _InstanceNamingLocation);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; private set; }
-        public IReadOnlyList<IObjectTemplateGetter<Weapon.Property>>? ObjectTemplates { get; private set; }
+        public IReadOnlyList<IObjectTemplateGetter<WeaponInstanceNamingRules.Target>>? ObjectTemplates { get; private set; }
         #region EmbeddedWeaponMod
         private int? _EmbeddedWeaponModLocation;
         public IFormLinkNullableGetter<IAObjectModificationGetter> EmbeddedWeaponMod => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IAObjectModificationGetter>(_package, _recordData, _EmbeddedWeaponModLocation);
@@ -14570,14 +14570,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.OBTE:
                 {
-                    this.ObjectTemplates = BinaryOverlayList.FactoryByCountPerItem<IObjectTemplateGetter<Weapon.Property>>(
+                    this.ObjectTemplates = BinaryOverlayList.FactoryByCountPerItem<IObjectTemplateGetter<WeaponInstanceNamingRules.Target>>(
                         stream: stream,
                         package: _package,
                         countLength: 4,
                         trigger: ObjectTemplate_Registration.TriggerSpecs,
                         countType: RecordTypes.OBTE,
                         translationParams: translationParams,
-                        getter: (s, p, recConv) => ObjectTemplateBinaryOverlay<Weapon.Property>.ObjectTemplateFactory(new OverlayStream(s, p), p, recConv),
+                        getter: (s, p, recConv) => ObjectTemplateBinaryOverlay<WeaponInstanceNamingRules.Target>.ObjectTemplateFactory(new OverlayStream(s, p), p, recConv),
                         skipHeader: false);
                     return (int)Weapon_FieldIndex.ObjectTemplates;
                 }

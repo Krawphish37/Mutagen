@@ -13,12 +13,13 @@ public partial class ActorValueModulation
     [Flags]
     public enum TextureTypeEnum
     {
-        Rough = 0x0001,
-        Opacity = 0x0002,
-        Normal = 0x0004,
-        AO = 0x0008,
-        Metal = 0x0010,
-        Conditions = 0x0020,
-        Emissive = 0x0040,
+        // One bit higher than official had them (M101): 467 of 469 records' EditorIDs end in the name of their bit (_rough, _ao, ...)
+        Rough = 0x0002,
+        Opacity = 0x0004,
+        Normal = 0x0008,
+        AO = 0x0010,
+        Metal = 0x0020,
+        Conditions = 0x0040,
+        Emissive = 0x0080,
     }
 }

@@ -371,15 +371,15 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region ObjectTemplates
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<ObjectTemplate<Armor.Property>>? _ObjectTemplates;
-        public ExtendedList<ObjectTemplate<Armor.Property>>? ObjectTemplates
+        private ExtendedList<ObjectTemplate<ArmorInstanceNamingRules.Target>>? _ObjectTemplates;
+        public ExtendedList<ObjectTemplate<ArmorInstanceNamingRules.Target>>? ObjectTemplates
         {
             get => this._ObjectTemplates;
             set => this._ObjectTemplates = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IObjectTemplateGetter<Armor.Property>>? IArmorGetter.ObjectTemplates => _ObjectTemplates;
+        IReadOnlyList<IObjectTemplateGetter<ArmorInstanceNamingRules.Target>>? IArmorGetter.ObjectTemplates => _ObjectTemplates;
         #endregion
 
         #endregion
@@ -2274,7 +2274,7 @@ namespace Mutagen.Bethesda.Starfield
         new MemorySlice<Byte> Unused { get; set; }
         new ExtendedList<DamageTypeValue>? Resistances { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
-        new ExtendedList<ObjectTemplate<Armor.Property>>? ObjectTemplates { get; set; }
+        new ExtendedList<ObjectTemplate<ArmorInstanceNamingRules.Target>>? ObjectTemplates { get; set; }
         new ArmorSwitch? Voice { get; set; }
         new ArmorSwitch? Foley { get; set; }
         #region Mutagen
@@ -2371,7 +2371,7 @@ namespace Mutagen.Bethesda.Starfield
         ReadOnlyMemorySlice<Byte> Unused { get; }
         IReadOnlyList<IDamageTypeValueGetter>? Resistances { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
-        IReadOnlyList<IObjectTemplateGetter<Armor.Property>>? ObjectTemplates { get; }
+        IReadOnlyList<IObjectTemplateGetter<ArmorInstanceNamingRules.Target>>? ObjectTemplates { get; }
         IArmorSwitchGetter? Voice { get; }
         IArmorSwitchGetter? Foley { get; }
 
@@ -3470,7 +3470,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.ObjectTemplates) ?? true))
             {
-                if (!lhs.ObjectTemplates.SequenceEqualNullable(rhs.ObjectTemplates, (l, r) => ((ObjectTemplateCommon<Armor.Property>)((IObjectTemplateGetter<Armor.Property>)l).CommonInstance(typeof(Armor.Property))!).Equals(l, r, equalsMask?.GetSubCrystal((int)Armor_FieldIndex.ObjectTemplates)))) return false;
+                if (!lhs.ObjectTemplates.SequenceEqualNullable(rhs.ObjectTemplates, (l, r) => ((ObjectTemplateCommon<ArmorInstanceNamingRules.Target>)((IObjectTemplateGetter<ArmorInstanceNamingRules.Target>)l).CommonInstance(typeof(ArmorInstanceNamingRules.Target))!).Equals(l, r, equalsMask?.GetSubCrystal((int)Armor_FieldIndex.ObjectTemplates)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.Voice) ?? true))
             {
@@ -4254,11 +4254,11 @@ namespace Mutagen.Bethesda.Starfield
                             rhs.ObjectTemplates
                             .Select(r =>
                             {
-                                return r.DeepCopy<Armor.Property>(
+                                return r.DeepCopy<ArmorInstanceNamingRules.Target>(
                                     errorMask: errorMask,
                                     default(TranslationCrystal));
                             })
-                            .ToExtendedList<ObjectTemplate<Armor.Property>>();
+                            .ToExtendedList<ObjectTemplate<ArmorInstanceNamingRules.Target>>();
                     }
                     else
                     {
@@ -4695,15 +4695,15 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<Armor.Property>>.Instance.WriteWithCounter(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<ArmorInstanceNamingRules.Target>>.Instance.WriteWithCounter(
                 writer: writer,
                 items: item.ObjectTemplates,
                 counterType: RecordTypes.OBTE,
                 counterLength: 4,
-                transl: (MutagenWriter subWriter, IObjectTemplateGetter<Armor.Property> subItem, TypedWriteParams conv) =>
+                transl: (MutagenWriter subWriter, IObjectTemplateGetter<ArmorInstanceNamingRules.Target> subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
-                    ((ObjectTemplateBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write<Armor.Property>(
+                    ((ObjectTemplateBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write<ArmorInstanceNamingRules.Target>(
                         item: Item,
                         writer: subWriter,
                         translationParams: conv);
@@ -5070,14 +5070,14 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ObjectTemplates");
                     item.ObjectTemplates = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectTemplate<Armor.Property>>.Instance.ParsePerItem(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectTemplate<ArmorInstanceNamingRules.Target>>.Instance.ParsePerItem(
                             reader: frame,
                             countLengthLength: 4,
                             countRecord: RecordTypes.OBTE,
                             triggeringRecord: ObjectTemplate_Registration.TriggerSpecs,
                             translationParams: translationParams,
-                            transl: ObjectTemplate<Armor.Property>.TryCreateFromBinary)
-                        .CastExtendedList<ObjectTemplate<Armor.Property>>();
+                            transl: ObjectTemplate<ArmorInstanceNamingRules.Target>.TryCreateFromBinary)
+                        .CastExtendedList<ObjectTemplate<ArmorInstanceNamingRules.Target>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.ObjectTemplates;
                 }
@@ -5283,7 +5283,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         public IReadOnlyList<IDamageTypeValueGetter>? Resistances { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; private set; }
-        public IReadOnlyList<IObjectTemplateGetter<Armor.Property>>? ObjectTemplates { get; private set; }
+        public IReadOnlyList<IObjectTemplateGetter<ArmorInstanceNamingRules.Target>>? ObjectTemplates { get; private set; }
         public IArmorSwitchGetter? Voice { get; private set; }
         public IArmorSwitchGetter? Foley { get; private set; }
         partial void CustomFactoryEnd(
@@ -5541,14 +5541,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.OBTE:
                 {
-                    this.ObjectTemplates = BinaryOverlayList.FactoryByCountPerItem<IObjectTemplateGetter<Armor.Property>>(
+                    this.ObjectTemplates = BinaryOverlayList.FactoryByCountPerItem<IObjectTemplateGetter<ArmorInstanceNamingRules.Target>>(
                         stream: stream,
                         package: _package,
                         countLength: 4,
                         trigger: ObjectTemplate_Registration.TriggerSpecs,
                         countType: RecordTypes.OBTE,
                         translationParams: translationParams,
-                        getter: (s, p, recConv) => ObjectTemplateBinaryOverlay<Armor.Property>.ObjectTemplateFactory(new OverlayStream(s, p), p, recConv),
+                        getter: (s, p, recConv) => ObjectTemplateBinaryOverlay<ArmorInstanceNamingRules.Target>.ObjectTemplateFactory(new OverlayStream(s, p), p, recConv),
                         skipHeader: false);
                     return (int)Armor_FieldIndex.ObjectTemplates;
                 }

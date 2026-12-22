@@ -505,15 +505,15 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region ObjectTemplates
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<ObjectTemplate<Npc.Property>>? _ObjectTemplates;
-        public ExtendedList<ObjectTemplate<Npc.Property>>? ObjectTemplates
+        private ExtendedList<ObjectTemplate<ActorInstanceNamingRules.Target>>? _ObjectTemplates;
+        public ExtendedList<ObjectTemplate<ActorInstanceNamingRules.Target>>? ObjectTemplates
         {
             get => this._ObjectTemplates;
             set => this._ObjectTemplates = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IObjectTemplateGetter<Npc.Property>>? INpcGetter.ObjectTemplates => _ObjectTemplates;
+        IReadOnlyList<IObjectTemplateGetter<ActorInstanceNamingRules.Target>>? INpcGetter.ObjectTemplates => _ObjectTemplates;
         #endregion
 
         #endregion
@@ -5390,7 +5390,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
-        new ExtendedList<ObjectTemplate<Npc.Property>>? ObjectTemplates { get; set; }
+        new ExtendedList<ObjectTemplate<ActorInstanceNamingRules.Target>>? ObjectTemplates { get; set; }
         new Boolean STOPMarker { get; set; }
         new IFormLinkNullable<IClassGetter> Class { get; set; }
         /// <summary>
@@ -5544,7 +5544,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
-        IReadOnlyList<IObjectTemplateGetter<Npc.Property>>? ObjectTemplates { get; }
+        IReadOnlyList<IObjectTemplateGetter<ActorInstanceNamingRules.Target>>? ObjectTemplates { get; }
         Boolean STOPMarker { get; }
         IFormLinkNullableGetter<IClassGetter> Class { get; }
         #region Name
@@ -7416,7 +7416,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.ObjectTemplates) ?? true))
             {
-                if (!lhs.ObjectTemplates.SequenceEqualNullable(rhs.ObjectTemplates, (l, r) => ((ObjectTemplateCommon<Npc.Property>)((IObjectTemplateGetter<Npc.Property>)l).CommonInstance(typeof(Npc.Property))!).Equals(l, r, equalsMask?.GetSubCrystal((int)Npc_FieldIndex.ObjectTemplates)))) return false;
+                if (!lhs.ObjectTemplates.SequenceEqualNullable(rhs.ObjectTemplates, (l, r) => ((ObjectTemplateCommon<ActorInstanceNamingRules.Target>)((IObjectTemplateGetter<ActorInstanceNamingRules.Target>)l).CommonInstance(typeof(ActorInstanceNamingRules.Target))!).Equals(l, r, equalsMask?.GetSubCrystal((int)Npc_FieldIndex.ObjectTemplates)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.STOPMarker) ?? true))
             {
@@ -8886,11 +8886,11 @@ namespace Mutagen.Bethesda.Starfield
                             rhs.ObjectTemplates
                             .Select(r =>
                             {
-                                return r.DeepCopy<Npc.Property>(
+                                return r.DeepCopy<ActorInstanceNamingRules.Target>(
                                     errorMask: errorMask,
                                     default(TranslationCrystal));
                             })
-                            .ToExtendedList<ObjectTemplate<Npc.Property>>();
+                            .ToExtendedList<ObjectTemplate<ActorInstanceNamingRules.Target>>();
                     }
                     else
                     {
@@ -9752,15 +9752,15 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<Npc.Property>>.Instance.WriteWithCounter(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<ActorInstanceNamingRules.Target>>.Instance.WriteWithCounter(
                 writer: writer,
                 items: item.ObjectTemplates,
                 counterType: RecordTypes.OBTE,
                 counterLength: 4,
-                transl: (MutagenWriter subWriter, IObjectTemplateGetter<Npc.Property> subItem, TypedWriteParams conv) =>
+                transl: (MutagenWriter subWriter, IObjectTemplateGetter<ActorInstanceNamingRules.Target> subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
-                    ((ObjectTemplateBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write<Npc.Property>(
+                    ((ObjectTemplateBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write<ActorInstanceNamingRules.Target>(
                         item: Item,
                         writer: subWriter,
                         translationParams: conv);
@@ -10504,14 +10504,14 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ObjectTemplates");
                     item.ObjectTemplates = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectTemplate<Npc.Property>>.Instance.ParsePerItem(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectTemplate<ActorInstanceNamingRules.Target>>.Instance.ParsePerItem(
                             reader: frame,
                             countLengthLength: 4,
                             countRecord: RecordTypes.OBTE,
                             triggeringRecord: ObjectTemplate_Registration.TriggerSpecs,
                             translationParams: translationParams,
-                            transl: ObjectTemplate<Npc.Property>.TryCreateFromBinary)
-                        .CastExtendedList<ObjectTemplate<Npc.Property>>();
+                            transl: ObjectTemplate<ActorInstanceNamingRules.Target>.TryCreateFromBinary)
+                        .CastExtendedList<ObjectTemplate<ActorInstanceNamingRules.Target>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Npc_FieldIndex.ObjectTemplates;
                 }
@@ -11161,7 +11161,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordCommonGetter>>? IKeywordedGetter.Keywords => this.Keywords;
         #endregion
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; private set; }
-        public IReadOnlyList<IObjectTemplateGetter<Npc.Property>>? ObjectTemplates { get; private set; }
+        public IReadOnlyList<IObjectTemplateGetter<ActorInstanceNamingRules.Target>>? ObjectTemplates { get; private set; }
         #region STOPMarker
         private int? _STOPMarkerLocation;
         public Boolean STOPMarker => _STOPMarkerLocation.HasValue ? true : default(Boolean);
@@ -11670,14 +11670,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.OBTE:
                 {
-                    this.ObjectTemplates = BinaryOverlayList.FactoryByCountPerItem<IObjectTemplateGetter<Npc.Property>>(
+                    this.ObjectTemplates = BinaryOverlayList.FactoryByCountPerItem<IObjectTemplateGetter<ActorInstanceNamingRules.Target>>(
                         stream: stream,
                         package: _package,
                         countLength: 4,
                         trigger: ObjectTemplate_Registration.TriggerSpecs,
                         countType: RecordTypes.OBTE,
                         translationParams: translationParams,
-                        getter: (s, p, recConv) => ObjectTemplateBinaryOverlay<Npc.Property>.ObjectTemplateFactory(new OverlayStream(s, p), p, recConv),
+                        getter: (s, p, recConv) => ObjectTemplateBinaryOverlay<ActorInstanceNamingRules.Target>.ObjectTemplateFactory(new OverlayStream(s, p), p, recConv),
                         skipHeader: false);
                     return (int)Npc_FieldIndex.ObjectTemplates;
                 }

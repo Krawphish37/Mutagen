@@ -6,7 +6,8 @@ public partial class Door
     public enum MajorFlag
     {
         NonOccluder = 0x0000_0010,
-        HasDistantLOD = 0x0000_8000,
+        // On exactly the 38 doors whose Flags have DoNotOpenInCombatSearch (M101)
+        DoNotOpenInCombatSearch = 0x0000_8000,
         RandomAnimStart = 0x0001_0000,
         IsMarker = 0x0080_0000
     }

@@ -75,8 +75,9 @@
   </Object>
   <Object name="SceneSetParentQuestStage" objType="Subrecord" recordType="SCQS">
     <Fields>
-      <Int16 name="OnBegin" />
-      <Int16 name="OnEnd" />
+      <!-- A quest stage; 65535 is none (085860:kinggathcreations_spaceship.esm has stage 34500) -->
+      <UInt16 name="OnBegin" />
+      <UInt16 name="OnEnd" />
     </Fields>
   </Object>
   <Object name="ScenePhase" objType="Subrecord">
@@ -94,7 +95,7 @@
   </Object>
   <Object name="SceneActor" objType="Subrecord">
     <Fields>
-      <UInt32 name="ID" recordType="ALID" nullable="False" />
+      <Int32 name="ID" recordType="ALID" nullable="False" />
       <Enum name="Flags" enumName="SceneActor.Flag" recordType="LNAM" byteLength="4" nullable="False" />
       <Enum name="BehaviorFlags" enumName="SceneActor.BehaviorFlag" recordType="DNAM" byteLength="4" nullable="False" />
     </Fields>

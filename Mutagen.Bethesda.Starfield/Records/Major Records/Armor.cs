@@ -8,7 +8,7 @@ public partial class Armor
     public enum MajorFlag
     {
         NonPlayable = 0x0000_0004,
-        Shield = 0x0000_0040
+        // 0x0000_0040 is on the 997 spacesuit bodies, helmets and backpacks, and on no shield: official's Shield was wrong (M101)
     }
 
     public const string ObjectModificationName = "TESObjectARMOR_InstanceData";

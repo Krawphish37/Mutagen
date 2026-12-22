@@ -5,7 +5,8 @@ public partial class ConstructibleObject
     [Flags]
     public enum MajorFlag
     {
-        ListContainsVariants = 0x0008_0000
+        // On 1,284 recipes, 1,258 of which create a FormList; no record holds official's 0x0008_0000 (M101)
+        ListContainsVariants = 0x0400_0000
     }
     
     public enum LearnMethodEnum

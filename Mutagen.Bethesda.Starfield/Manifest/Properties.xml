@@ -483,7 +483,7 @@
     <Property name="Unused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="FNAM" offset="5" length="3" />
     <Property name="Resistances" type="ExtendedList&lt;DamageTypeValue&gt;" field="List" nullable="true" binary="Normal" subrecords="DAMA" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
-    <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;Armor.Property&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
+    <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;ArmorInstanceNamingRules.Target&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
     <Marker subrecord="STOP" />
     <Property name="Voice" type="ArmorSwitch" field="Loqui" nullable="true" binary="Normal" subrecords="AVSG" />
     <Property name="Foley" type="ArmorSwitch" field="Loqui" nullable="true" binary="Normal" subrecords="AFSG" />
@@ -1733,8 +1733,8 @@
     <Property name="ScriptFragments" type="ScriptFragments" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" fills="ScriptFragments" />
   </Object>
   <Object name="DialogSetParentQuestStage" objType="Subrecord" recordTypes="TIQS">
-    <Property name="OnBegin" type="Int16" field="Int16" nullable="false" binary="Normal" offset="0" length="2" />
-    <Property name="OnEnd" type="Int16" field="Int16" nullable="false" binary="Normal" offset="2" length="2" />
+    <Property name="OnBegin" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="0" length="2" />
+    <Property name="OnEnd" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="2" length="2" />
   </Object>
   <Object name="DialogTopic" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="DIAL" customBinaryEnd="Normal" customBinaryEndFills="Responses,Timestamp,Unknown">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
@@ -5828,7 +5828,7 @@
     <Property name="ExcludeFilters" type="ExtendedList&lt;LegendaryFilter&gt;" field="List" nullable="true" binary="Normal" subrecords="DNAM" />
     <Property name="FNAM" type="ExtendedList&lt;LegendaryItemFnamEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="KNAM" type="ExtendedList&lt;LegendaryItemFnamEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="KNAM" />
-    <Property name="GNAM" type="ExtendedList&lt;LegendaryMod&gt;" field="List" nullable="true" binary="Normal" subrecords="GNAM" />
+    <Property name="GNAM" type="ExtendedList&lt;LegendaryItemQualityMod&gt;" field="List" nullable="true" binary="Normal" subrecords="GNAM" />
     <Property name="HNAM" type="ExtendedList&lt;LegendaryItemHNAMEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="HNAM" />
     <Property name="INAM" type="ExtendedList&lt;LegendaryItemHNAMEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="INAM" />
     <Property name="JNAM" type="ExtendedList&lt;LegendaryItemJnamEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="JNAM" />
@@ -5852,6 +5852,10 @@
     <Property name="Slot" type="LegendaryItem.StarSlot" field="Enum" nullable="false" binary="Normal" filledBy="LegendaryItem.LnamEntries" />
     <Property name="Unknown" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="LegendaryItem.LnamEntries" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="Normal" subrecords="CTDA,CITC" filledBy="LegendaryItem.LnamEntries" />
+  </Object>
+  <Object name="LegendaryItemQualityMod" objType="Subrecord">
+    <Property name="Tier" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="ObjectMod" type="IFormLink&lt;IAObjectModificationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="LegendaryMod" objType="Subrecord">
     <Property name="Slot" type="LegendaryItem.StarSlot" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
@@ -6843,7 +6847,7 @@
     <Property name="RDSAs" type="ExtendedList&lt;NpcRDSA&gt;" field="List" nullable="true" binary="Normal" subrecords="RDSA" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
-    <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;Npc.Property&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
+    <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;ActorInstanceNamingRules.Target&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
     <Property name="STOPMarker" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="STOP" />
     <Property name="Class" type="IFormLinkNullable&lt;IClassGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CNAM" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -7088,8 +7092,8 @@
     <Property name="DoNotUseAll" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="6" length="1" />
   </Object>
   <Object name="ObjectModIntProperty" baseClass="AObjectModProperty" objType="Subrecord" generics="T" enteredBy="ObjectTemplate.ReadProperty">
-    <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
-    <Property name="Value2" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
+    <Property name="Value" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
+    <Property name="Value2" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
     <Property name="FunctionType" type="ObjectModProperty.FloatFunctionType" field="Enum" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
   </Object>
   <Object name="ObjectModStringProperty" baseClass="AObjectModProperty" objType="Subrecord" generics="T" enteredBy="ObjectTemplate.ReadProperty">
@@ -8549,7 +8553,7 @@
     <Property name="DEVT" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="DEVT" />
   </Object>
   <Object name="SceneActor" objType="Subrecord" recordTypes="ALID">
-    <Property name="ID" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="ALID" />
+    <Property name="ID" type="Int32" field="Int32" nullable="false" binary="Normal" subrecords="ALID" />
     <Property name="Flags" type="SceneActor.Flag" field="Enum" nullable="false" binary="Normal" subrecords="LNAM" />
     <Property name="BehaviorFlags" type="SceneActor.BehaviorFlag" field="Enum" nullable="false" binary="Normal" subrecords="DNAM" />
   </Object>
@@ -8589,8 +8593,8 @@
     <Property name="PhaseFragments" type="ExtendedList&lt;ScenePhaseFragment&gt;" field="List" nullable="false" binary="Normal" filledBy="SceneScriptFragments.ReadFragments" />
   </Object>
   <Object name="SceneSetParentQuestStage" objType="Subrecord" recordTypes="SCQS">
-    <Property name="OnBegin" type="Int16" field="Int16" nullable="false" binary="Normal" offset="0" length="2" />
-    <Property name="OnEnd" type="Int16" field="Int16" nullable="false" binary="Normal" offset="2" length="2" />
+    <Property name="OnBegin" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="0" length="2" />
+    <Property name="OnEnd" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="2" length="2" />
   </Object>
   <Object name="ScriptBoolListProperty" baseClass="ScriptProperty" objType="Subrecord" enteredBy="AVirtualMachineAdapter.ParseProperty">
     <Property name="Data" type="ExtendedList&lt;Boolean&gt;" field="List" nullable="false" binary="Normal" filledBy="AVirtualMachineAdapter.ParseProperty" />
@@ -9709,7 +9713,7 @@
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DESC" />
     <Property name="InstanceNaming" type="IFormLinkNullable&lt;IInstanceNamingRulesGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="INRD" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
-    <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;Weapon.Property&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
+    <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;WeaponInstanceNamingRules.Target&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
     <Marker subrecord="STOP" />
     <Property name="EmbeddedWeaponMod" type="IFormLinkNullable&lt;IAObjectModificationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="BNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="BNAM" />

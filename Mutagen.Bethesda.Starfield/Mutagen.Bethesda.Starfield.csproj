@@ -6999,5 +6999,8 @@
     <Compile Include="Records\Common Subrecords\DisplayCaseComponentDCEDItem_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\LegendaryItemQualityMod_Generated.cs">
+      <DependentUpon>LegendaryItem.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

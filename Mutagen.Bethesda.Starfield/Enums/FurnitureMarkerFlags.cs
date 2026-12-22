@@ -23,8 +23,8 @@ public enum FurnitureMarkerFlags : uint
     InteractionPoint17 = 0x0002_0000,
     InteractionPoint18 = 0x0004_0000,
     InteractionPoint19 = 0x0008_0000,
-    InteractionPoint20 = 0x0010_0000,
-    InteractionPoint21 = 0x0020_0000,
+    // 0x0010_0000 and 0x0020_0000 are no interaction points: the first is on 285 furniture, whose markers the points below
+    // it already count, and none has points 5 to 19 (M101)
     AllowAwakeSound = 0x0040_0000,
     EnterWithWeaponDrawn = 0x0080_0000,
     PlayAnimWhenFull = 0x0100_0000,

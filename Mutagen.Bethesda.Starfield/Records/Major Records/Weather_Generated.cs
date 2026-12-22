@@ -311,7 +311,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region TransDelta
         public Single TransDelta { get; set; } = default(Single);
-        public static RangeFloat TransDelta_Range = new RangeFloat(0, 1020f);
+        public static RangeFloat TransDelta_Range = new RangeFloat(0, 0.25f);
         #endregion
         #region SunGlare
         public Percent SunGlare { get; set; } = default(Percent);
@@ -348,11 +348,11 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region WindDirection
         public Single WindDirection { get; set; } = default(Single);
-        public static RangeFloat WindDirection_Range = new RangeFloat(0, 255f);
+        public static RangeFloat WindDirection_Range = new RangeFloat(0, 360f);
         #endregion
         #region WindDirectionRange
         public Single WindDirectionRange { get; set; } = default(Single);
-        public static RangeFloat WindDirectionRange_Range = new RangeFloat(0, 255f);
+        public static RangeFloat WindDirectionRange_Range = new RangeFloat(0, 180f);
         #endregion
         #region WindTurbulance
         public Percent WindTurbulance { get; set; } = default(Percent);
@@ -6874,8 +6874,8 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     item: item.TransDelta,
                     integerType: FloatIntegerType.Byte,
-                    multiplier: null,
-                    divisor: 4f);
+                    multiplier: 255f,
+                    divisor: 0.25f);
                 PercentBinaryTranslation.Write(
                     writer: writer,
                     item: item.SunGlare,
@@ -6924,14 +6924,14 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     item: item.WindDirection,
                     integerType: FloatIntegerType.Byte,
-                    multiplier: 360f,
-                    divisor: null);
+                    multiplier: 255f,
+                    divisor: 360f);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.WindDirectionRange,
                     integerType: FloatIntegerType.Byte,
-                    multiplier: 180f,
-                    divisor: null);
+                    multiplier: 255f,
+                    divisor: 180f);
                 PercentBinaryTranslation.Write(
                     writer: writer,
                     item: item.WindTurbulance,
@@ -7431,8 +7431,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.TransDelta = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte,
-                        multiplier: 4f,
-                        divisor: null);
+                        multiplier: 0.25f,
+                        divisor: 255f);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SunGlare", true);
@@ -7503,16 +7503,16 @@ namespace Mutagen.Bethesda.Starfield
                     item.WindDirection = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte,
-                        multiplier: null,
-                        divisor: 360f);
+                        multiplier: 360f,
+                        divisor: 255f);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WindDirectionRange", true);
                     item.WindDirectionRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte,
-                        multiplier: null,
-                        divisor: 180f);
+                        multiplier: 180f,
+                        divisor: 255f);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WindTurbulance", true);
@@ -8003,7 +8003,7 @@ namespace Mutagen.Bethesda.Starfield
         #region TransDelta
         private int _TransDeltaLocation => _DATALocation!.Value.Min + 0x3;
         private bool _TransDelta_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TransDeltaLocation + 1 >= 1;
-        public Single TransDelta => _TransDelta_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_TransDeltaLocation, 1), FloatIntegerType.Byte, multiplier: 4f, divisor: null) : default(Single);
+        public Single TransDelta => _TransDelta_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_TransDeltaLocation, 1), FloatIntegerType.Byte, multiplier: 0.25f, divisor: 255f) : default(Single);
         #endregion
         #region SunGlare
         private int _SunGlareLocation => _DATALocation!.Value.Min + 0x4;
@@ -8063,12 +8063,12 @@ namespace Mutagen.Bethesda.Starfield
         #region WindDirection
         private int _WindDirectionLocation => _DATALocation!.Value.Min + 0x11;
         private bool _WindDirection_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _WindDirectionLocation + 1 >= 1;
-        public Single WindDirection => _WindDirection_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_WindDirectionLocation, 1), FloatIntegerType.Byte, multiplier: null, divisor: 360f) : default(Single);
+        public Single WindDirection => _WindDirection_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_WindDirectionLocation, 1), FloatIntegerType.Byte, multiplier: 360f, divisor: 255f) : default(Single);
         #endregion
         #region WindDirectionRange
         private int _WindDirectionRangeLocation => _DATALocation!.Value.Min + 0x12;
         private bool _WindDirectionRange_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _WindDirectionRangeLocation + 1 >= 1;
-        public Single WindDirectionRange => _WindDirectionRange_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_WindDirectionRangeLocation, 1), FloatIntegerType.Byte, multiplier: null, divisor: 180f) : default(Single);
+        public Single WindDirectionRange => _WindDirectionRange_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_WindDirectionRangeLocation, 1), FloatIntegerType.Byte, multiplier: 180f, divisor: 255f) : default(Single);
         #endregion
         #region WindTurbulance
         private int _WindTurbulanceLocation => _DATALocation!.Value.Min + 0x13;
