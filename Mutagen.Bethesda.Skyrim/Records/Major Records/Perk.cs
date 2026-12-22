@@ -437,8 +437,10 @@ partial class PerkBinaryWriteTranslation
                     PerkEntryPointSetText _ => APerkEntryPointEffect.ParameterType.LString,
                     _ => throw new NotImplementedException()
                 };
-                if (effect is not PerkEntryPointModifyValue modValEpft
+                // An Absolute Value has no EPFT in any plugin (C-SK-082)
+                if ((effect is not PerkEntryPointModifyValue modValEpft
                     || modValEpft.Value.HasValue)
+                    && paramType != APerkEntryPointEffect.ParameterType.None)
                 {
                     using (HeaderExport.Subrecord(writer, RecordTypes.EPFT))
                     {
@@ -486,13 +488,14 @@ partial class PerkBinaryWriteTranslation
                         }
                         break;
                     case PerkEntryPointAddLeveledItem lev:
-                        FormKeyBinaryTranslation.Instance.Write(writer, lev.Item, RecordTypes.EPFD);
+                        // No EPFD for no link, as the files hold it: one of them has a Select Spell without (C-SK-081), none an empty link (M111)
+                        if (!lev.Item.IsNull) FormKeyBinaryTranslation.Instance.Write(writer, lev.Item, RecordTypes.EPFD);
                         break;
                     case PerkEntryPointAddActivateChoice activateChoice:
                         FormKeyBinaryTranslation.Instance.Write(writer, activateChoice.Spell, RecordTypes.EPFD);
                         break;
                     case PerkEntryPointSelectSpell spell:
-                        FormKeyBinaryTranslation.Instance.Write(writer, spell.Spell, RecordTypes.EPFD);
+                        if (!spell.Spell.IsNull) FormKeyBinaryTranslation.Instance.Write(writer, spell.Spell, RecordTypes.EPFD);
                         break;
                     case PerkEntryPointSelectText text:
                         using (HeaderExport.Subrecord(writer, RecordTypes.EPFD))

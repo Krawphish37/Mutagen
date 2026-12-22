@@ -641,13 +641,14 @@ partial class PerkRankBinaryWriteTranslation
                         }
                         break;
                     case PerkEntryPointAddLeveledItem lev:
-                        FormKeyBinaryTranslation.Instance.Write(writer, lev.Item, RecordTypes.EPFD);
+                        // No EPFD for no link (M111): no plugin holds an empty one
+                        if (!lev.Item.IsNull) FormKeyBinaryTranslation.Instance.Write(writer, lev.Item, RecordTypes.EPFD);
                         break;
                     case PerkEntryPointAddActivateChoice activateChoice:
                         FormKeyBinaryTranslation.Instance.Write(writer, activateChoice.Spell, RecordTypes.EPFD);
                         break;
                     case PerkEntryPointSelectSpell spell:
-                        FormKeyBinaryTranslation.Instance.Write(writer, spell.Spell, RecordTypes.EPFD);
+                        if (!spell.Spell.IsNull) FormKeyBinaryTranslation.Instance.Write(writer, spell.Spell, RecordTypes.EPFD);
                         break;
                     case PerkEntryPointSelectText text:
                         using (HeaderExport.Subrecord(writer, RecordTypes.EPFD))
@@ -664,11 +665,11 @@ partial class PerkRankBinaryWriteTranslation
                     case PerkEntryPointAbsoluteValue abs:
                         break;
                     case PerkEntryPointLegendaryMagicEffectEvent leg:
-                        FormKeyBinaryTranslation.Instance.Write(writer, leg.Projectile, RecordTypes.EPFD);
+                        if (!leg.Projectile.IsNull) FormKeyBinaryTranslation.Instance.Write(writer, leg.Projectile, RecordTypes.EPFD);
 
                         break;
                     case PerkEntryPointLegendaryGravitational leg:
-                        FormKeyBinaryTranslation.Instance.Write(writer, leg.Spell, RecordTypes.EPFD);
+                        if (!leg.Spell.IsNull) FormKeyBinaryTranslation.Instance.Write(writer, leg.Spell, RecordTypes.EPFD);
 
                         break;
                     default:

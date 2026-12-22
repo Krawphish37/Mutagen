@@ -331,7 +331,8 @@ partial class PerkBinaryWriteTranslation
                         }
                         break;
                     case IPerkEntryPointAddLeveledItemGetter lev:
-                        FormKeyBinaryTranslation.Instance.Write(writer, lev.Item, RecordTypes.EPFD);
+                        // No EPFD for no link (M111): no plugin holds an empty one
+                        if (!lev.Item.IsNull) FormKeyBinaryTranslation.Instance.Write(writer, lev.Item, RecordTypes.EPFD);
                         break;
                     case IPerkEntryPointAddActivateChoiceGetter choice:
                         if (choice.ButtonLabel != null)

@@ -137,7 +137,7 @@ partial class PlacedObjectBinaryWriteTranslation
         }
         using (HeaderExport.Subrecord(writer, RecordTypes.XRMR))
         {
-            writer.Write((short)item.LinkedRooms.Count);
+            writer.Write(checked((short)item.LinkedRooms.Count));
             writer.Write(unknown ?? default);
         }
         foreach (var room in linkedRooms)

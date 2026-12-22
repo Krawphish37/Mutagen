@@ -246,7 +246,7 @@ partial class PlacedObjectBinaryWriteTranslation
         }
         using (HeaderExport.Subrecord(writer, RecordTypes.XRMR))
         {
-            writer.Write((byte)item.LinkedRooms.Count);
+            writer.Write(checked((byte)item.LinkedRooms.Count));
             byte flags = 0;
             if (lightingTemplate.FormKeyNullable != null)
             {
