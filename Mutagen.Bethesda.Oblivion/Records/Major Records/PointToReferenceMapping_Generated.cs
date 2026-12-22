@@ -64,15 +64,15 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
         #region Points
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<Int16> _Points = new ExtendedList<Int16>();
-        public ExtendedList<Int16> Points
+        private ExtendedList<Int32> _Points = new ExtendedList<Int32>();
+        public ExtendedList<Int32> Points
         {
             get => this._Points;
             init => this._Points = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<Int16> IPointToReferenceMappingGetter.Points => _Points;
+        IReadOnlyList<Int32> IPointToReferenceMappingGetter.Points => _Points;
         #endregion
 
         #endregion
@@ -540,7 +540,7 @@ namespace Mutagen.Bethesda.Oblivion
         IPointToReferenceMappingGetter
     {
         new IFormLink<IPlacedGetter> Reference { get; set; }
-        new ExtendedList<Int16> Points { get; }
+        new ExtendedList<Int32> Points { get; }
     }
 
     public partial interface IPointToReferenceMappingGetter :
@@ -557,7 +557,7 @@ namespace Mutagen.Bethesda.Oblivion
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PointToReferenceMapping_Registration.Instance;
         IFormLinkGetter<IPlacedGetter> Reference { get; }
-        IReadOnlyList<Int16> Points { get; }
+        IReadOnlyList<Int32> Points { get; }
 
     }
 
@@ -1146,10 +1146,10 @@ namespace Mutagen.Bethesda.Oblivion
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Reference);
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int16>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int32>.Instance.Write(
                 writer: writer,
                 items: item.Points,
-                transl: Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
+                transl: Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
         }
 
         public void Write(
@@ -1195,9 +1195,9 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Points");
             item.Points.SetTo(
-                Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int16>.Instance.Parse(
+                Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int32>.Instance.Parse(
                     reader: frame,
-                    transl: Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+                    transl: Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1267,7 +1267,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public IFormLinkGetter<IPlacedGetter> Reference => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         #region Points
-        public IReadOnlyList<Int16> Points => BinaryOverlayList.FactoryByStartIndex<Int16>(_structData.Slice(0x4), _package, 2, (s, p) => BinaryPrimitives.ReadInt16LittleEndian(s));
+        public IReadOnlyList<Int32> Points => BinaryOverlayList.FactoryByStartIndex<Int32>(_structData.Slice(0x4), _package, 4, (s, p) => BinaryPrimitives.ReadInt32LittleEndian(s));
         protected int PointsEndingPos;
         #endregion
         partial void CustomFactoryEnd(

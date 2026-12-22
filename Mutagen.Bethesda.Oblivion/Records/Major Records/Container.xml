@@ -16,7 +16,7 @@
       <FormLink name="Item">
         <Interface>IItem</Interface>
       </FormLink>
-      <UInt32 name="Count" />
+      <Int32 name="Count" />
     </Fields>
   </Object>
   <Object name="ContainerData" objType="Subrecord" recordType="DATA">

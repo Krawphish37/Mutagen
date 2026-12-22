@@ -340,7 +340,7 @@
   </Object>
   <Object name="ContainerItem" objType="Subrecord" recordTypes="CNTO">
     <Property name="Item" type="IFormLink&lt;IItemGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Count" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Count" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="Creature" baseClass="OblivionMajorRecord" objType="Record" recordTypes="CREA">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -696,7 +696,8 @@
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="5" length="3" />
   </Object>
   <Object name="InterCellPoint" objType="Subrecord">
-    <Property name="PointID" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="PointID" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="0" length="2" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="2" length="2" />
     <Property name="Point" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="4" length="12" />
   </Object>
   <Object name="ItemEntry" objType="Subrecord" recordTypes="CNTO">
@@ -1045,7 +1046,7 @@
   </Object>
   <Object name="PointToReferenceMapping" objType="Subrecord" recordTypes="PGRL">
     <Property name="Reference" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Points" type="ExtendedList&lt;Int16&gt;" field="List" nullable="false" binary="Normal" offset="4" />
+    <Property name="Points" type="ExtendedList&lt;Int32&gt;" field="List" nullable="false" binary="Normal" offset="4" />
   </Object>
   <Object name="Potion" baseClass="OblivionMajorRecord" objType="Record" recordTypes="ALCH">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />

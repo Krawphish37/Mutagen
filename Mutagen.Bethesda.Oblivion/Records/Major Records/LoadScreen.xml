@@ -13,7 +13,8 @@
         <Interface>IPlace</Interface>
       </FormLink>
       <FormLink name="Indirect" refName="Worldspace" />
-      <P2Int16 name="GridPoint" />
+      <!-- Stored Y then X (InGameAnvil04, 0CACF6:Oblivion.esm: F6FF D1FF is Anvil's cell -47, -10) -->
+      <P2Int16 name="GridPoint" swapCoords="true" />
     </Fields>
   </Object>
 </Loqui>

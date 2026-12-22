@@ -63,7 +63,7 @@ namespace Mutagen.Bethesda.Oblivion
         IFormLinkGetter<IItemGetter> IContainerItemGetter.Item => this.Item;
         #endregion
         #region Count
-        public UInt32 Count { get; set; } = default(UInt32);
+        public Int32 Count { get; set; } = default(Int32);
         #endregion
 
         #region To String
@@ -462,7 +462,7 @@ namespace Mutagen.Bethesda.Oblivion
         ILoquiObjectSetter<IContainerItem>
     {
         new IFormLink<IItemGetter> Item { get; set; }
-        new UInt32 Count { get; set; }
+        new Int32 Count { get; set; }
     }
 
     public partial interface IContainerItemGetter :
@@ -479,7 +479,7 @@ namespace Mutagen.Bethesda.Oblivion
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => ContainerItem_Registration.Instance;
         IFormLinkGetter<IItemGetter> Item { get; }
-        UInt32 Count { get; }
+        Int32 Count { get; }
 
     }
 
@@ -737,7 +737,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ClearPartial();
             item.Item.Clear();
-            item.Count = default(UInt32);
+            item.Count = default(Int32);
         }
         
         #region Mutagen
@@ -1084,7 +1084,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.Item.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Count");
-            item.Count = frame.ReadUInt32();
+            item.Count = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1153,7 +1153,7 @@ namespace Mutagen.Bethesda.Oblivion
         }
 
         public IFormLinkGetter<IItemGetter> Item => FormLinkBinaryTranslation.Instance.OverlayFactory<IItemGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public UInt32 Count => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public Int32 Count => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

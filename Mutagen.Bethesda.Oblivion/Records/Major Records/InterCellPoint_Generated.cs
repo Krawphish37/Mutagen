@@ -52,7 +52,18 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region PointID
-        public Int32 PointID { get; set; } = default(Int32);
+        public UInt16 PointID { get; set; } = default(UInt16);
+        #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[2];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IInterCellPointGetter.Unknown => this.Unknown;
         #endregion
         #region Point
         public P3Float Point { get; set; } = default(P3Float);
@@ -97,14 +108,17 @@ namespace Mutagen.Bethesda.Oblivion
             public Mask(TItem initialValue)
             {
                 this.PointID = initialValue;
+                this.Unknown = initialValue;
                 this.Point = initialValue;
             }
 
             public Mask(
                 TItem PointID,
+                TItem Unknown,
                 TItem Point)
             {
                 this.PointID = PointID;
+                this.Unknown = Unknown;
                 this.Point = Point;
             }
 
@@ -118,6 +132,7 @@ namespace Mutagen.Bethesda.Oblivion
 
             #region Members
             public TItem PointID;
+            public TItem Unknown;
             public TItem Point;
             #endregion
 
@@ -132,6 +147,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.PointID, rhs.PointID)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Point, rhs.Point)) return false;
                 return true;
             }
@@ -139,6 +155,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 var hash = new HashCode();
                 hash.Add(this.PointID);
+                hash.Add(this.Unknown);
                 hash.Add(this.Point);
                 return hash.ToHashCode();
             }
@@ -149,6 +166,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.PointID)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.Point)) return false;
                 return true;
             }
@@ -158,6 +176,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.PointID)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.Point)) return true;
                 return false;
             }
@@ -174,6 +193,7 @@ namespace Mutagen.Bethesda.Oblivion
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.PointID = eval(this.PointID);
+                obj.Unknown = eval(this.Unknown);
                 obj.Point = eval(this.Point);
             }
             #endregion
@@ -196,6 +216,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.PointID ?? true)
                     {
                         sb.AppendItem(PointID, "PointID");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if (printMask?.Point ?? true)
                     {
@@ -226,6 +250,7 @@ namespace Mutagen.Bethesda.Oblivion
                 }
             }
             public Exception? PointID;
+            public Exception? Unknown;
             public Exception? Point;
             #endregion
 
@@ -237,6 +262,8 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     case InterCellPoint_FieldIndex.PointID:
                         return PointID;
+                    case InterCellPoint_FieldIndex.Unknown:
+                        return Unknown;
                     case InterCellPoint_FieldIndex.Point:
                         return Point;
                     default:
@@ -251,6 +278,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     case InterCellPoint_FieldIndex.PointID:
                         this.PointID = ex;
+                        break;
+                    case InterCellPoint_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case InterCellPoint_FieldIndex.Point:
                         this.Point = ex;
@@ -268,6 +298,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case InterCellPoint_FieldIndex.PointID:
                         this.PointID = (Exception?)obj;
                         break;
+                    case InterCellPoint_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case InterCellPoint_FieldIndex.Point:
                         this.Point = (Exception?)obj;
                         break;
@@ -280,6 +313,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (Overall != null) return true;
                 if (PointID != null) return true;
+                if (Unknown != null) return true;
                 if (Point != null) return true;
                 return false;
             }
@@ -310,6 +344,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(PointID, "PointID");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(Point, "Point");
                 }
             }
@@ -321,6 +358,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.PointID = this.PointID.Combine(rhs.PointID);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Point = this.Point.Combine(rhs.Point);
                 return ret;
             }
@@ -346,6 +384,7 @@ namespace Mutagen.Bethesda.Oblivion
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool PointID;
+            public bool Unknown;
             public bool Point;
             #endregion
 
@@ -357,6 +396,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.PointID = defaultOn;
+                this.Unknown = defaultOn;
                 this.Point = defaultOn;
             }
 
@@ -374,6 +414,7 @@ namespace Mutagen.Bethesda.Oblivion
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((PointID, null));
+                ret.Add((Unknown, null));
                 ret.Add((Point, null));
             }
 
@@ -447,7 +488,8 @@ namespace Mutagen.Bethesda.Oblivion
         IInterCellPointGetter,
         ILoquiObjectSetter<IInterCellPoint>
     {
-        new Int32 PointID { get; set; }
+        new UInt16 PointID { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
         new P3Float Point { get; set; }
     }
 
@@ -463,7 +505,8 @@ namespace Mutagen.Bethesda.Oblivion
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => InterCellPoint_Registration.Instance;
-        Int32 PointID { get; }
+        UInt16 PointID { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
         P3Float Point { get; }
 
     }
@@ -635,7 +678,8 @@ namespace Mutagen.Bethesda.Oblivion
     internal enum InterCellPoint_FieldIndex
     {
         PointID = 0,
-        Point = 1,
+        Unknown = 1,
+        Point = 2,
     }
     #endregion
 
@@ -646,9 +690,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(InterCellPoint.Mask<>);
 
@@ -714,7 +758,8 @@ namespace Mutagen.Bethesda.Oblivion
         public void Clear(IInterCellPoint item)
         {
             ClearPartial();
-            item.PointID = default(Int32);
+            item.PointID = default(UInt16);
+            item.Unknown = new byte[2];
             item.Point = default(P3Float);
         }
         
@@ -766,6 +811,7 @@ namespace Mutagen.Bethesda.Oblivion
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.PointID = item.PointID == rhs.PointID;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             ret.Point = item.Point.Equals(rhs.Point);
         }
         
@@ -815,6 +861,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.PointID, "PointID");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+            }
             if (printMask?.Point ?? true)
             {
                 sb.AppendItem(item.Point, "Point");
@@ -832,6 +882,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.PointID != rhs.PointID) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)InterCellPoint_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)InterCellPoint_FieldIndex.Point) ?? true))
             {
                 if (!lhs.Point.Equals(rhs.Point)) return false;
@@ -843,6 +897,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             var hash = new HashCode();
             hash.Add(item.PointID);
+            hash.AddBytes(item.Unknown);
             hash.Add(item.Point);
             return hash.ToHashCode();
         }
@@ -879,6 +934,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)InterCellPoint_FieldIndex.PointID) ?? true))
             {
                 item.PointID = rhs.PointID;
+            }
+            if ((copyMask?.GetShouldTranslate((int)InterCellPoint_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)InterCellPoint_FieldIndex.Point) ?? true))
             {
@@ -1007,6 +1066,9 @@ namespace Mutagen.Bethesda.Oblivion
             MutagenWriter writer)
         {
             writer.Write(item.PointID);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Point);
@@ -1044,7 +1106,10 @@ namespace Mutagen.Bethesda.Oblivion
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PointID");
-            item.PointID = frame.ReadInt32();
+            item.PointID = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(2));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Point");
             item.Point = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1114,7 +1179,8 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
-        public Int32 PointID => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
+        public UInt16 PointID => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x0, 0x2));
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x2, 0x2).ToArray();
         public P3Float Point => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x4, 0xC));
         partial void CustomFactoryEnd(
             OverlayStream stream,
