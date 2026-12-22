@@ -72,7 +72,7 @@ namespace Mutagen.Bethesda.Fallout4
         public Int16 Count { get; set; } = default(Int16);
         #endregion
         #region ChanceNone
-        public Percent ChanceNone { get; set; } = default(Percent);
+        public Byte ChanceNone { get; set; } = default(Byte);
         #endregion
         #region Unused2
         public SByte Unused2 { get; set; } = default(SByte);
@@ -597,7 +597,7 @@ namespace Mutagen.Bethesda.Fallout4
         new Int16 Unused { get; set; }
         new IFormLink<IItemGetter> Reference { get; set; }
         new Int16 Count { get; set; }
-        new Percent ChanceNone { get; set; }
+        new Byte ChanceNone { get; set; }
         new SByte Unused2 { get; set; }
     }
 
@@ -618,7 +618,7 @@ namespace Mutagen.Bethesda.Fallout4
         Int16 Unused { get; }
         IFormLinkGetter<IItemGetter> Reference { get; }
         Int16 Count { get; }
-        Percent ChanceNone { get; }
+        Byte ChanceNone { get; }
         SByte Unused2 { get; }
 
     }
@@ -884,7 +884,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.Unused = default(Int16);
             item.Reference.Clear();
             item.Count = default(Int16);
-            item.ChanceNone = default(Percent);
+            item.ChanceNone = default(Byte);
             item.Unused2 = default(SByte);
         }
         
@@ -944,7 +944,7 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Unused = item.Unused == rhs.Unused;
             ret.Reference = item.Reference.Equals(rhs.Reference);
             ret.Count = item.Count == rhs.Count;
-            ret.ChanceNone = item.ChanceNone.Equals(rhs.ChanceNone);
+            ret.ChanceNone = item.ChanceNone == rhs.ChanceNone;
             ret.Unused2 = item.Unused2 == rhs.Unused2;
         }
         
@@ -1041,7 +1041,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)LeveledItemEntryData_FieldIndex.ChanceNone) ?? true))
             {
-                if (!lhs.ChanceNone.Equals(rhs.ChanceNone)) return false;
+                if (lhs.ChanceNone != rhs.ChanceNone) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LeveledItemEntryData_FieldIndex.Unused2) ?? true))
             {
@@ -1246,10 +1246,7 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.Reference);
             writer.Write(item.Count);
-            PercentBinaryTranslation.Write(
-                writer: writer,
-                item: item.ChanceNone,
-                integerType: FloatIntegerType.ByteHundred);
+            writer.Write(item.ChanceNone);
             writer.Write(item.Unused2);
         }
 
@@ -1303,10 +1300,8 @@ namespace Mutagen.Bethesda.Fallout4
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Count");
             item.Count = frame.ReadInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChanceNone", true);
-            item.ChanceNone = PercentBinaryTranslation.Parse(
-                reader: frame,
-                integerType: FloatIntegerType.ByteHundred);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChanceNone");
+            item.ChanceNone = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused2");
             item.Unused2 = frame.ReadInt8();
@@ -1381,7 +1376,7 @@ namespace Mutagen.Bethesda.Fallout4
         public Int16 Unused => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x2, 0x2));
         public IFormLinkGetter<IItemGetter> Reference => FormLinkBinaryTranslation.Instance.OverlayFactory<IItemGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public Int16 Count => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x8, 0x2));
-        public Percent ChanceNone => PercentBinaryTranslation.GetPercent(_structData.Slice(0xA, 0x1), FloatIntegerType.ByteHundred);
+        public Byte ChanceNone => _structData.Span[0xA];
         public SByte Unused2 => (sbyte)_structData.Slice(0xB, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -1804,7 +1804,7 @@
     <Property name="Unused" type="Int16" field="Int16" nullable="false" binary="Normal" offset="2" length="2" />
     <Property name="Reference" type="IFormLink&lt;IItemGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Count" type="Int16" field="Int16" nullable="false" binary="Normal" offset="8" length="2" />
-    <Property name="ChanceNone" type="Percent" field="Percent" nullable="false" binary="Normal" offset="10" length="1" />
+    <Property name="ChanceNone" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="10" length="1" />
     <Property name="Unused2" type="SByte" field="Int8" nullable="false" binary="Normal" offset="11" length="1" />
   </Object>
   <Object name="LeveledNpc" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="LVLN">
@@ -1826,7 +1826,7 @@
     <Property name="Unused" type="Int16" field="Int16" nullable="false" binary="Normal" offset="2" length="2" />
     <Property name="Reference" type="IFormLink&lt;INpcSpawnGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Count" type="Int16" field="Int16" nullable="false" binary="Normal" offset="8" length="2" />
-    <Property name="ChanceNone" type="Percent" field="Percent" nullable="false" binary="Normal" offset="10" length="1" />
+    <Property name="ChanceNone" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="10" length="1" />
     <Property name="Unused2" type="SByte" field="Int8" nullable="false" binary="Normal" offset="11" length="1" />
   </Object>
   <Object name="Light" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="LIGH">

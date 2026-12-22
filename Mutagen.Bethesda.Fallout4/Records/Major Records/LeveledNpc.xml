@@ -30,7 +30,7 @@
         <Interface>INpcSpawn</Interface>
       </FormLink>
       <Int16 name="Count" />
-      <Percent name="ChanceNone" integerType="ByteHundred" />
+      <UInt8 name="ChanceNone" />
       <Int8 name="Unused2" />
     </Fields>
   </Object>
