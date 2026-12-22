@@ -218,9 +218,6 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         public Projectile.Flag Flags { get; set; } = default(Projectile.Flag);
         #endregion
-        #region Type
-        public Projectile.TypeEnum Type { get; set; } = default(Projectile.TypeEnum);
-        #endregion
         #region Gravity
         public Single Gravity { get; set; } = default(Single);
         #endregion
@@ -332,8 +329,8 @@ namespace Mutagen.Bethesda.Starfield
         #region UnknownPROD3
         public UInt32 UnknownPROD3 { get; set; } = default(UInt32);
         #endregion
-        #region UnknownPROD4
-        public Byte UnknownPROD4 { get; set; } = default(Byte);
+        #region Type
+        public Projectile.TypeEnum Type { get; set; } = default(Projectile.TypeEnum);
         #endregion
         #region UnknownPRODString2
         public String UnknownPRODString2 { get; set; } = string.Empty;
@@ -459,7 +456,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(initialValue, new Destructible.Mask<TItem>(initialValue));
                 this.Unused = initialValue;
                 this.Flags = initialValue;
-                this.Type = initialValue;
                 this.Gravity = initialValue;
                 this.Speed = initialValue;
                 this.Range = initialValue;
@@ -483,7 +479,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnknownPRODString1 = initialValue;
                 this.UnknownPROD2 = initialValue;
                 this.UnknownPROD3 = initialValue;
-                this.UnknownPROD4 = initialValue;
+                this.Type = initialValue;
                 this.UnknownPRODString2 = initialValue;
                 this.UnknownPROD5 = initialValue;
                 this.UnknownPROD6 = initialValue;
@@ -521,7 +517,6 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Destructible,
                 TItem Unused,
                 TItem Flags,
-                TItem Type,
                 TItem Gravity,
                 TItem Speed,
                 TItem Range,
@@ -545,7 +540,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem UnknownPRODString1,
                 TItem UnknownPROD2,
                 TItem UnknownPROD3,
-                TItem UnknownPROD4,
+                TItem Type,
                 TItem UnknownPRODString2,
                 TItem UnknownPROD5,
                 TItem UnknownPROD6,
@@ -582,7 +577,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(Destructible, new Destructible.Mask<TItem>(Destructible));
                 this.Unused = Unused;
                 this.Flags = Flags;
-                this.Type = Type;
                 this.Gravity = Gravity;
                 this.Speed = Speed;
                 this.Range = Range;
@@ -606,7 +600,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnknownPRODString1 = UnknownPRODString1;
                 this.UnknownPROD2 = UnknownPROD2;
                 this.UnknownPROD3 = UnknownPROD3;
-                this.UnknownPROD4 = UnknownPROD4;
+                this.Type = Type;
                 this.UnknownPRODString2 = UnknownPRODString2;
                 this.UnknownPROD5 = UnknownPROD5;
                 this.UnknownPROD6 = UnknownPROD6;
@@ -642,7 +636,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, Destructible.Mask<TItem>?>? Destructible { get; set; }
             public TItem Unused;
             public TItem Flags;
-            public TItem Type;
             public TItem Gravity;
             public TItem Speed;
             public TItem Range;
@@ -666,7 +659,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem UnknownPRODString1;
             public TItem UnknownPROD2;
             public TItem UnknownPROD3;
-            public TItem UnknownPROD4;
+            public TItem Type;
             public TItem UnknownPRODString2;
             public TItem UnknownPROD5;
             public TItem UnknownPROD6;
@@ -704,7 +697,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Destructible, rhs.Destructible)) return false;
                 if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.Type, rhs.Type)) return false;
                 if (!object.Equals(this.Gravity, rhs.Gravity)) return false;
                 if (!object.Equals(this.Speed, rhs.Speed)) return false;
                 if (!object.Equals(this.Range, rhs.Range)) return false;
@@ -728,7 +720,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.UnknownPRODString1, rhs.UnknownPRODString1)) return false;
                 if (!object.Equals(this.UnknownPROD2, rhs.UnknownPROD2)) return false;
                 if (!object.Equals(this.UnknownPROD3, rhs.UnknownPROD3)) return false;
-                if (!object.Equals(this.UnknownPROD4, rhs.UnknownPROD4)) return false;
+                if (!object.Equals(this.Type, rhs.Type)) return false;
                 if (!object.Equals(this.UnknownPRODString2, rhs.UnknownPRODString2)) return false;
                 if (!object.Equals(this.UnknownPROD5, rhs.UnknownPROD5)) return false;
                 if (!object.Equals(this.UnknownPROD6, rhs.UnknownPROD6)) return false;
@@ -758,7 +750,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Destructible);
                 hash.Add(this.Unused);
                 hash.Add(this.Flags);
-                hash.Add(this.Type);
                 hash.Add(this.Gravity);
                 hash.Add(this.Speed);
                 hash.Add(this.Range);
@@ -782,7 +773,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.UnknownPRODString1);
                 hash.Add(this.UnknownPROD2);
                 hash.Add(this.UnknownPROD3);
-                hash.Add(this.UnknownPROD4);
+                hash.Add(this.Type);
                 hash.Add(this.UnknownPRODString2);
                 hash.Add(this.UnknownPROD5);
                 hash.Add(this.UnknownPROD6);
@@ -848,7 +839,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.Unused)) return false;
                 if (!eval(this.Flags)) return false;
-                if (!eval(this.Type)) return false;
                 if (!eval(this.Gravity)) return false;
                 if (!eval(this.Speed)) return false;
                 if (!eval(this.Range)) return false;
@@ -872,7 +862,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.UnknownPRODString1)) return false;
                 if (!eval(this.UnknownPROD2)) return false;
                 if (!eval(this.UnknownPROD3)) return false;
-                if (!eval(this.UnknownPROD4)) return false;
+                if (!eval(this.Type)) return false;
                 if (!eval(this.UnknownPRODString2)) return false;
                 if (!eval(this.UnknownPROD5)) return false;
                 if (!eval(this.UnknownPROD6)) return false;
@@ -948,7 +938,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.Unused)) return true;
                 if (eval(this.Flags)) return true;
-                if (eval(this.Type)) return true;
                 if (eval(this.Gravity)) return true;
                 if (eval(this.Speed)) return true;
                 if (eval(this.Range)) return true;
@@ -972,7 +961,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.UnknownPRODString1)) return true;
                 if (eval(this.UnknownPROD2)) return true;
                 if (eval(this.UnknownPROD3)) return true;
-                if (eval(this.UnknownPROD4)) return true;
+                if (eval(this.Type)) return true;
                 if (eval(this.UnknownPRODString2)) return true;
                 if (eval(this.UnknownPROD5)) return true;
                 if (eval(this.UnknownPROD6)) return true;
@@ -1038,7 +1027,6 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Destructible = this.Destructible == null ? null : new MaskItem<R, Destructible.Mask<R>?>(eval(this.Destructible.Overall), this.Destructible.Specific?.Translate(eval));
                 obj.Unused = eval(this.Unused);
                 obj.Flags = eval(this.Flags);
-                obj.Type = eval(this.Type);
                 obj.Gravity = eval(this.Gravity);
                 obj.Speed = eval(this.Speed);
                 obj.Range = eval(this.Range);
@@ -1062,7 +1050,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.UnknownPRODString1 = eval(this.UnknownPRODString1);
                 obj.UnknownPROD2 = eval(this.UnknownPROD2);
                 obj.UnknownPROD3 = eval(this.UnknownPROD3);
-                obj.UnknownPROD4 = eval(this.UnknownPROD4);
+                obj.Type = eval(this.Type);
                 obj.UnknownPRODString2 = eval(this.UnknownPRODString2);
                 obj.UnknownPROD5 = eval(this.UnknownPROD5);
                 obj.UnknownPROD6 = eval(this.UnknownPROD6);
@@ -1152,10 +1140,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.Flags ?? true)
                     {
                         sb.AppendItem(Flags, "Flags");
-                    }
-                    if (printMask?.Type ?? true)
-                    {
-                        sb.AppendItem(Type, "Type");
                     }
                     if (printMask?.Gravity ?? true)
                     {
@@ -1249,9 +1233,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(UnknownPROD3, "UnknownPROD3");
                     }
-                    if (printMask?.UnknownPROD4 ?? true)
+                    if (printMask?.Type ?? true)
                     {
-                        sb.AppendItem(UnknownPROD4, "UnknownPROD4");
+                        sb.AppendItem(Type, "Type");
                     }
                     if (printMask?.UnknownPRODString2 ?? true)
                     {
@@ -1327,7 +1311,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, Destructible.ErrorMask?>? Destructible;
             public Exception? Unused;
             public Exception? Flags;
-            public Exception? Type;
             public Exception? Gravity;
             public Exception? Speed;
             public Exception? Range;
@@ -1351,7 +1334,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? UnknownPRODString1;
             public Exception? UnknownPROD2;
             public Exception? UnknownPROD3;
-            public Exception? UnknownPROD4;
+            public Exception? Type;
             public Exception? UnknownPRODString2;
             public Exception? UnknownPROD5;
             public Exception? UnknownPROD6;
@@ -1395,8 +1378,6 @@ namespace Mutagen.Bethesda.Starfield
                         return Unused;
                     case Projectile_FieldIndex.Flags:
                         return Flags;
-                    case Projectile_FieldIndex.Type:
-                        return Type;
                     case Projectile_FieldIndex.Gravity:
                         return Gravity;
                     case Projectile_FieldIndex.Speed:
@@ -1443,8 +1424,8 @@ namespace Mutagen.Bethesda.Starfield
                         return UnknownPROD2;
                     case Projectile_FieldIndex.UnknownPROD3:
                         return UnknownPROD3;
-                    case Projectile_FieldIndex.UnknownPROD4:
-                        return UnknownPROD4;
+                    case Projectile_FieldIndex.Type:
+                        return Type;
                     case Projectile_FieldIndex.UnknownPRODString2:
                         return UnknownPRODString2;
                     case Projectile_FieldIndex.UnknownPROD5:
@@ -1513,9 +1494,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Projectile_FieldIndex.Flags:
                         this.Flags = ex;
-                        break;
-                    case Projectile_FieldIndex.Type:
-                        this.Type = ex;
                         break;
                     case Projectile_FieldIndex.Gravity:
                         this.Gravity = ex;
@@ -1586,8 +1564,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Projectile_FieldIndex.UnknownPROD3:
                         this.UnknownPROD3 = ex;
                         break;
-                    case Projectile_FieldIndex.UnknownPROD4:
-                        this.UnknownPROD4 = ex;
+                    case Projectile_FieldIndex.Type:
+                        this.Type = ex;
                         break;
                     case Projectile_FieldIndex.UnknownPRODString2:
                         this.UnknownPRODString2 = ex;
@@ -1672,9 +1650,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Projectile_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.Type:
-                        this.Type = (Exception?)obj;
-                        break;
                     case Projectile_FieldIndex.Gravity:
                         this.Gravity = (Exception?)obj;
                         break;
@@ -1744,8 +1719,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Projectile_FieldIndex.UnknownPROD3:
                         this.UnknownPROD3 = (Exception?)obj;
                         break;
-                    case Projectile_FieldIndex.UnknownPROD4:
-                        this.UnknownPROD4 = (Exception?)obj;
+                    case Projectile_FieldIndex.Type:
+                        this.Type = (Exception?)obj;
                         break;
                     case Projectile_FieldIndex.UnknownPRODString2:
                         this.UnknownPRODString2 = (Exception?)obj;
@@ -1806,7 +1781,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (Destructible != null) return true;
                 if (Unused != null) return true;
                 if (Flags != null) return true;
-                if (Type != null) return true;
                 if (Gravity != null) return true;
                 if (Speed != null) return true;
                 if (Range != null) return true;
@@ -1830,7 +1804,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (UnknownPRODString1 != null) return true;
                 if (UnknownPROD2 != null) return true;
                 if (UnknownPROD3 != null) return true;
-                if (UnknownPROD4 != null) return true;
+                if (Type != null) return true;
                 if (UnknownPRODString2 != null) return true;
                 if (UnknownPROD5 != null) return true;
                 if (UnknownPROD6 != null) return true;
@@ -1909,9 +1883,6 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
-                    sb.AppendItem(Type, "Type");
-                }
-                {
                     sb.AppendItem(Gravity, "Gravity");
                 }
                 {
@@ -1981,7 +1952,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(UnknownPROD3, "UnknownPROD3");
                 }
                 {
-                    sb.AppendItem(UnknownPROD4, "UnknownPROD4");
+                    sb.AppendItem(Type, "Type");
                 }
                 {
                     sb.AppendItem(UnknownPRODString2, "UnknownPRODString2");
@@ -2035,7 +2006,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Destructible = this.Destructible.Combine(rhs.Destructible, (l, r) => l.Combine(r));
                 ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.Type = this.Type.Combine(rhs.Type);
                 ret.Gravity = this.Gravity.Combine(rhs.Gravity);
                 ret.Speed = this.Speed.Combine(rhs.Speed);
                 ret.Range = this.Range.Combine(rhs.Range);
@@ -2059,7 +2029,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.UnknownPRODString1 = this.UnknownPRODString1.Combine(rhs.UnknownPRODString1);
                 ret.UnknownPROD2 = this.UnknownPROD2.Combine(rhs.UnknownPROD2);
                 ret.UnknownPROD3 = this.UnknownPROD3.Combine(rhs.UnknownPROD3);
-                ret.UnknownPROD4 = this.UnknownPROD4.Combine(rhs.UnknownPROD4);
+                ret.Type = this.Type.Combine(rhs.Type);
                 ret.UnknownPRODString2 = this.UnknownPRODString2.Combine(rhs.UnknownPRODString2);
                 ret.UnknownPROD5 = this.UnknownPROD5.Combine(rhs.UnknownPROD5);
                 ret.UnknownPROD6 = this.UnknownPROD6.Combine(rhs.UnknownPROD6);
@@ -2106,7 +2076,6 @@ namespace Mutagen.Bethesda.Starfield
             public Destructible.TranslationMask? Destructible;
             public bool Unused;
             public bool Flags;
-            public bool Type;
             public bool Gravity;
             public bool Speed;
             public bool Range;
@@ -2130,7 +2099,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool UnknownPRODString1;
             public bool UnknownPROD2;
             public bool UnknownPROD3;
-            public bool UnknownPROD4;
+            public bool Type;
             public bool UnknownPRODString2;
             public bool UnknownPROD5;
             public bool UnknownPROD6;
@@ -2157,7 +2126,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = defaultOn;
                 this.Unused = defaultOn;
                 this.Flags = defaultOn;
-                this.Type = defaultOn;
                 this.Gravity = defaultOn;
                 this.Speed = defaultOn;
                 this.Range = defaultOn;
@@ -2181,7 +2149,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.UnknownPRODString1 = defaultOn;
                 this.UnknownPROD2 = defaultOn;
                 this.UnknownPROD3 = defaultOn;
-                this.UnknownPROD4 = defaultOn;
+                this.Type = defaultOn;
                 this.UnknownPRODString2 = defaultOn;
                 this.UnknownPROD5 = defaultOn;
                 this.UnknownPROD6 = defaultOn;
@@ -2210,7 +2178,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Destructible != null ? Destructible.OnOverall : DefaultOn, Destructible?.GetCrystal()));
                 ret.Add((Unused, null));
                 ret.Add((Flags, null));
-                ret.Add((Type, null));
                 ret.Add((Gravity, null));
                 ret.Add((Speed, null));
                 ret.Add((Range, null));
@@ -2234,7 +2201,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((UnknownPRODString1, null));
                 ret.Add((UnknownPROD2, null));
                 ret.Add((UnknownPROD3, null));
-                ret.Add((UnknownPROD4, null));
+                ret.Add((Type, null));
                 ret.Add((UnknownPRODString2, null));
                 ret.Add((UnknownPROD5, null));
                 ret.Add((UnknownPROD6, null));
@@ -2436,7 +2403,6 @@ namespace Mutagen.Bethesda.Starfield
         new Destructible? Destructible { get; set; }
         new MemorySlice<Byte>? Unused { get; set; }
         new Projectile.Flag Flags { get; set; }
-        new Projectile.TypeEnum Type { get; set; }
         new Single Gravity { get; set; }
         new Single Speed { get; set; }
         new Single Range { get; set; }
@@ -2460,7 +2426,7 @@ namespace Mutagen.Bethesda.Starfield
         new String UnknownPRODString1 { get; set; }
         new Single UnknownPROD2 { get; set; }
         new UInt32 UnknownPROD3 { get; set; }
-        new Byte UnknownPROD4 { get; set; }
+        new Projectile.TypeEnum Type { get; set; }
         new String UnknownPRODString2 { get; set; }
         new Single UnknownPROD5 { get; set; }
         new Single UnknownPROD6 { get; set; }
@@ -2539,7 +2505,6 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         ReadOnlyMemorySlice<Byte>? Unused { get; }
         Projectile.Flag Flags { get; }
-        Projectile.TypeEnum Type { get; }
         Single Gravity { get; }
         Single Speed { get; }
         Single Range { get; }
@@ -2563,7 +2528,7 @@ namespace Mutagen.Bethesda.Starfield
         String UnknownPRODString1 { get; }
         Single UnknownPROD2 { get; }
         UInt32 UnknownPROD3 { get; }
-        Byte UnknownPROD4 { get; }
+        Projectile.TypeEnum Type { get; }
         String UnknownPRODString2 { get; }
         Single UnknownPROD5 { get; }
         Single UnknownPROD6 { get; }
@@ -2767,44 +2732,43 @@ namespace Mutagen.Bethesda.Starfield
         Destructible = 18,
         Unused = 19,
         Flags = 20,
-        Type = 21,
-        Gravity = 22,
-        Speed = 23,
-        Range = 24,
-        Light = 25,
-        MuzzleFlash = 26,
-        ExplosionAltTriggerProximity = 27,
-        ExplosionAltTriggerTimer = 28,
-        Explosion = 29,
-        MuzzleFlashDuration = 30,
-        FadeDuration = 31,
-        ImpactForce = 32,
-        DefaultWeaponSource = 33,
-        ConeSpread = 34,
-        CollisionRadius = 35,
-        Lifetime = 36,
-        RelaunchInterval = 37,
-        DecalData = 38,
-        CollisionLayer = 39,
-        TracerFrequency = 40,
-        UnknownPROD1 = 41,
-        UnknownPRODString1 = 42,
-        UnknownPROD2 = 43,
-        UnknownPROD3 = 44,
-        UnknownPROD4 = 45,
-        UnknownPRODString2 = 46,
-        UnknownPROD5 = 47,
-        UnknownPROD6 = 48,
-        UnknownPROD7 = 49,
-        UnknownPROD8 = 50,
-        MuzzleFlashModel = 51,
-        TextureFilesHashes = 52,
-        FLLD = 53,
-        ActiveSound = 54,
-        CountdownEndSound = 55,
-        DisableSound = 56,
-        SoundLevel = 57,
-        CurveTable = 58,
+        Gravity = 21,
+        Speed = 22,
+        Range = 23,
+        Light = 24,
+        MuzzleFlash = 25,
+        ExplosionAltTriggerProximity = 26,
+        ExplosionAltTriggerTimer = 27,
+        Explosion = 28,
+        MuzzleFlashDuration = 29,
+        FadeDuration = 30,
+        ImpactForce = 31,
+        DefaultWeaponSource = 32,
+        ConeSpread = 33,
+        CollisionRadius = 34,
+        Lifetime = 35,
+        RelaunchInterval = 36,
+        DecalData = 37,
+        CollisionLayer = 38,
+        TracerFrequency = 39,
+        UnknownPROD1 = 40,
+        UnknownPRODString1 = 41,
+        UnknownPROD2 = 42,
+        UnknownPROD3 = 43,
+        Type = 44,
+        UnknownPRODString2 = 45,
+        UnknownPROD5 = 46,
+        UnknownPROD6 = 47,
+        UnknownPROD7 = 48,
+        UnknownPROD8 = 49,
+        MuzzleFlashModel = 50,
+        TextureFilesHashes = 51,
+        FLLD = 52,
+        ActiveSound = 53,
+        CountdownEndSound = 54,
+        DisableSound = 55,
+        SoundLevel = 56,
+        CurveTable = 57,
     }
     #endregion
 
@@ -2815,9 +2779,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 49;
+        public const ushort AdditionalFieldCount = 48;
 
-        public const ushort FieldCount = 59;
+        public const ushort FieldCount = 58;
 
         public static readonly Type MaskType = typeof(Projectile.Mask<>);
 
@@ -2934,7 +2898,6 @@ namespace Mutagen.Bethesda.Starfield
             item.Destructible = null;
             item.Unused = default;
             item.Flags = default(Projectile.Flag);
-            item.Type = default(Projectile.TypeEnum);
             item.Gravity = default(Single);
             item.Speed = default(Single);
             item.Range = default(Single);
@@ -2958,7 +2921,7 @@ namespace Mutagen.Bethesda.Starfield
             item.UnknownPRODString1 = string.Empty;
             item.UnknownPROD2 = default(Single);
             item.UnknownPROD3 = default(UInt32);
-            item.UnknownPROD4 = default(Byte);
+            item.Type = default(Projectile.TypeEnum);
             item.UnknownPRODString2 = string.Empty;
             item.UnknownPROD5 = default(Single);
             item.UnknownPROD6 = default(Single);
@@ -3140,7 +3103,6 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Unused = MemorySliceExt.SequenceEqual(item.Unused, rhs.Unused);
             ret.Flags = item.Flags == rhs.Flags;
-            ret.Type = item.Type == rhs.Type;
             ret.Gravity = item.Gravity.EqualsWithin(rhs.Gravity);
             ret.Speed = item.Speed.EqualsWithin(rhs.Speed);
             ret.Range = item.Range.EqualsWithin(rhs.Range);
@@ -3164,7 +3126,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.UnknownPRODString1 = string.Equals(item.UnknownPRODString1, rhs.UnknownPRODString1);
             ret.UnknownPROD2 = item.UnknownPROD2.EqualsWithin(rhs.UnknownPROD2);
             ret.UnknownPROD3 = item.UnknownPROD3 == rhs.UnknownPROD3;
-            ret.UnknownPROD4 = item.UnknownPROD4 == rhs.UnknownPROD4;
+            ret.Type = item.Type == rhs.Type;
             ret.UnknownPRODString2 = string.Equals(item.UnknownPRODString2, rhs.UnknownPRODString2);
             ret.UnknownPROD5 = item.UnknownPROD5.EqualsWithin(rhs.UnknownPROD5);
             ret.UnknownPROD6 = item.UnknownPROD6.EqualsWithin(rhs.UnknownPROD6);
@@ -3300,10 +3262,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
-            if (printMask?.Type ?? true)
-            {
-                sb.AppendItem(item.Type, "Type");
-            }
             if (printMask?.Gravity ?? true)
             {
                 sb.AppendItem(item.Gravity, "Gravity");
@@ -3396,9 +3354,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.UnknownPROD3, "UnknownPROD3");
             }
-            if (printMask?.UnknownPROD4 ?? true)
+            if (printMask?.Type ?? true)
             {
-                sb.AppendItem(item.UnknownPROD4, "UnknownPROD4");
+                sb.AppendItem(item.Type, "Type");
             }
             if (printMask?.UnknownPRODString2 ?? true)
             {
@@ -3584,10 +3542,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.Type) ?? true))
-            {
-                if (lhs.Type != rhs.Type) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.Gravity) ?? true))
             {
                 if (!lhs.Gravity.EqualsWithin(rhs.Gravity)) return false;
@@ -3680,9 +3634,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.UnknownPROD3 != rhs.UnknownPROD3) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.Type) ?? true))
             {
-                if (lhs.UnknownPROD4 != rhs.UnknownPROD4) return false;
+                if (lhs.Type != rhs.Type) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPRODString2) ?? true))
             {
@@ -3811,7 +3765,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.AddBytes(UnusedItem);
             }
             hash.Add(item.Flags);
-            hash.Add(item.Type);
             hash.Add(item.Gravity);
             hash.Add(item.Speed);
             hash.Add(item.Range);
@@ -3835,7 +3788,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.UnknownPRODString1);
             hash.Add(item.UnknownPROD2);
             hash.Add(item.UnknownPROD3);
-            hash.Add(item.UnknownPROD4);
+            hash.Add(item.Type);
             hash.Add(item.UnknownPRODString2);
             hash.Add(item.UnknownPROD5);
             hash.Add(item.UnknownPROD6);
@@ -4254,10 +4207,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Flags = rhs.Flags;
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.Type) ?? true))
-            {
-                item.Type = rhs.Type;
-            }
             if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.Gravity) ?? true))
             {
                 item.Gravity = rhs.Gravity;
@@ -4350,9 +4299,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.UnknownPROD3 = rhs.UnknownPROD3;
             }
-            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPROD4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.Type) ?? true))
             {
-                item.UnknownPROD4 = rhs.UnknownPROD4;
+                item.Type = rhs.Type;
             }
             if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.UnknownPRODString2) ?? true))
             {
@@ -4742,11 +4691,7 @@ namespace Mutagen.Bethesda.Starfield
                 EnumBinaryTranslation<Projectile.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Flags,
-                    length: 2);
-                EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.Type,
-                    length: 2);
+                    length: 4);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.Gravity);
@@ -4811,7 +4756,10 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     item: item.UnknownPROD2);
                 writer.Write(item.UnknownPROD3);
-                writer.Write(item.UnknownPROD4);
+                EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer,
+                    item.Type,
+                    length: 1);
                 StringBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.UnknownPRODString2,
@@ -5093,17 +5041,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 2) return null;
+                    if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Projectile.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
-                        length: 2);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 2) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
-                    item.Type = EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 2);
+                        length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Gravity");
@@ -5200,8 +5142,10 @@ namespace Mutagen.Bethesda.Starfield
                     item.UnknownPROD3 = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPROD4");
-                    item.UnknownPROD4 = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
+                    item.Type = EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
+                        reader: dataFrame,
+                        length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownPRODString2");
                     item.UnknownPRODString2 = StringBinaryTranslation.Instance.Parse(
@@ -5398,13 +5342,8 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _PRODLocation;
         #region Flags
         private int _FlagsLocation => _PRODLocation!.Value.Min;
-        private bool _Flags_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _FlagsLocation + 1 >= 2;
-        public Projectile.Flag Flags => _Flags_IsSet ? (Projectile.Flag)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x2)) : default(Projectile.Flag);
-        #endregion
-        #region Type
-        private int _TypeLocation => _PRODLocation!.Value.Min + 0x2;
-        private bool _Type_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _TypeLocation + 1 >= 2;
-        public Projectile.TypeEnum Type => _Type_IsSet ? (Projectile.TypeEnum)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x2)) : default(Projectile.TypeEnum);
+        private bool _Flags_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _FlagsLocation + 1 >= 4;
+        public Projectile.Flag Flags => _Flags_IsSet ? (Projectile.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Projectile.Flag);
         #endregion
         #region Gravity
         private int _GravityLocation => _PRODLocation!.Value.Min + 0x4;
@@ -5522,10 +5461,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _UnknownPROD3_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD3Location + 1 >= 4;
         public UInt32 UnknownPROD3 => _UnknownPROD3_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_UnknownPROD3Location, 4)) : default(UInt32);
         #endregion
-        #region UnknownPROD4
-        private int _UnknownPROD4Location => UnknownPRODString1EndingPos + 0x8;
-        private bool _UnknownPROD4_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _UnknownPROD4Location + 1 >= 1;
-        public Byte UnknownPROD4 => _UnknownPROD4_IsSet ? _recordData.Span[_UnknownPROD4Location] : default(Byte);
+        #region Type
+        private int _TypeLocation => UnknownPRODString1EndingPos + 0x8;
+        private bool _Type_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _TypeLocation + 1 >= 1;
+        public Projectile.TypeEnum Type => _Type_IsSet ? (Projectile.TypeEnum)_recordData.Span.Slice(_TypeLocation, 0x1)[0] : default(Projectile.TypeEnum);
         #endregion
         #region UnknownPRODString2
         private int _UnknownPRODString2Location => UnknownPRODString1EndingPos + 0x9;

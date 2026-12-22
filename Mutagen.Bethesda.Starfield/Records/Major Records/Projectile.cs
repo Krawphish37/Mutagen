@@ -20,15 +20,16 @@ partial class Projectile
         SeeksTarget = 0x2000
     }
 
+    /// <summary>
+    /// The projectile's type: the byte after UnknownPROD3 in PROD (official read Fallout 4's flag values from bytes 2-3,
+    /// which belong to Flags). Over every installed plugin: 0 on missiles and rockets, 1 on grenades, mines and spit,
+    /// 2 on bullets and beams, 4 on gas clouds and flamethrowers. 7 and 8 also occur and are not named (M48)
+    /// </summary>
     public enum TypeEnum
     {
-        Bullet = 0x00,
-        Missile = 0x01,
-        Lobber = 0x02,
-        Beam = 0x04,
-        Flame = 0x08,
-        Cone = 0x10,
-        Barrier = 0x20,
-        Arrow = 0x40,
+        Missile = 0,
+        Lobber = 1,
+        Beam = 2,
+        Cone = 4,
     }
 }

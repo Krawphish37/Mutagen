@@ -8034,8 +8034,7 @@
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="Destructible" type="Destructible" field="Loqui" nullable="true" binary="Normal" subrecords="DEST,DAMC,DSDL,DSTD" />
     <Property name="Unused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DATA" />
-    <Property name="Flags" type="Projectile.Flag" field="Enum" nullable="false" binary="Normal" data="PROD" offset="0" length="2" />
-    <Property name="Type" type="Projectile.TypeEnum" field="Enum" nullable="false" binary="Normal" data="PROD" offset="2" length="2" />
+    <Property name="Flags" type="Projectile.Flag" field="Enum" nullable="false" binary="Normal" data="PROD" offset="0" length="4" />
     <Property name="Gravity" type="Single" field="Float" nullable="false" binary="Normal" data="PROD" offset="4" length="4" />
     <Property name="Speed" type="Single" field="Float" nullable="false" binary="Normal" data="PROD" offset="8" length="4" />
     <Property name="Range" type="Single" field="Float" nullable="false" binary="Normal" data="PROD" offset="12" length="4" />
@@ -8059,7 +8058,7 @@
     <Property name="UnknownPRODString1" type="String" field="String" nullable="false" binary="Normal" data="PROD" offset="81" />
     <Property name="UnknownPROD2" type="Single" field="Float" nullable="false" binary="Normal" data="PROD" />
     <Property name="UnknownPROD3" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="PROD" />
-    <Property name="UnknownPROD4" type="Byte" field="UInt8" nullable="false" binary="Normal" data="PROD" />
+    <Property name="Type" type="Projectile.TypeEnum" field="Enum" nullable="false" binary="Normal" data="PROD" />
     <Property name="UnknownPRODString2" type="String" field="String" nullable="false" binary="Normal" data="PROD" />
     <Property name="UnknownPROD5" type="Single" field="Float" nullable="false" binary="Normal" data="PROD" />
     <Property name="UnknownPROD6" type="Single" field="Float" nullable="false" binary="Normal" data="PROD" />
