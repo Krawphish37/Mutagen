@@ -111,10 +111,10 @@ public class PerkFunctionParametersTests
             .PerkEntryID.ShouldBe(perkEntryId);
     }
 
-    // An entry point with no function data (no EPFT is written for it) writes no EPFB either: every EPFB in the files
-    // follows an EPFT
+    // An entry point with no function data keeps a PerkEntryID that is set: an EPFT of None is written before its EPFB, as
+    // every EPFB in the files follows an EPFT (M6)
     [Theory, MutagenModAutoData(GameRelease.Starfield)]
-    public void EntryPointWithoutFunctionData_WritesNoEntryId(
+    public void EntryPointWithoutFunctionData_KeepsEntryId(
         IFileSystem fileSystem,
         ModPath modPath,
         StarfieldMod mod,
@@ -136,7 +136,7 @@ public class PerkFunctionParametersTests
 
         reread.Perks.ShouldHaveSingleItem().Ranks.ShouldHaveSingleItem().Effects.ShouldHaveSingleItem()
             .ShouldBeAssignableTo<IPerkEntryPointAbsoluteValueGetter>().ShouldNotBeNull()
-            .PerkEntryID.ShouldBeNull();
+            .PerkEntryID.ShouldBe(perkEntryId);
     }
 
     // The members are where the game keeps them: not on every effect

@@ -39,10 +39,10 @@ public class HandReadLayoutSyntheticTests
         "RecordINNR/ObjectRules/Switch/Case36",
         "RecordINNR/ObjectRules/Switch/Case46",
         "RecordINNR/ObjectRules/Switch/Case47",
-        "RecordNAVI/SubRepeatNVMI/RepeatUnknown2/U32Unknown7",
-        "RecordNAVI/SubRepeatNVMI/Switch/Default/ObjectUnknown3/RepeatUnknown3/P3I16.", "RecordNAVI/SubRepeatNVMI/Switch/Case0/NullUnknown3",
-        "RecordNAVI/SubRepeatNVMI/ObjectUnknown4/Switch/Case0/FormIDUnknown3",
-        "RecordNAVI/SubRepeatNVMI/ObjectUnknown4/Switch/Default/ObjectUnknown4/I16Y", "RecordNAVI/SubRepeatNVMI/U8Unknown5",
+        "RecordNAVI/SubRepeatNVMI/IfMore/RepeatUnknown2/U32Unknown7",
+        "RecordNAVI/SubRepeatNVMI/IfMore/Switch/Default/ObjectUnknown3/RepeatUnknown3/P3I16.", "RecordNAVI/SubRepeatNVMI/IfMore/Switch/Case0/NullUnknown3",
+        "RecordNAVI/SubRepeatNVMI/IfMore/ObjectUnknown4/Switch/Case0/FormIDUnknown3",
+        "RecordNAVI/SubRepeatNVMI/IfMore/ObjectUnknown4/Switch/Default/ObjectGrid/I16X", "RecordNAVI/SubRepeatNVMI/IfMore/U8Unknown5",
         "AnyRecordBFCB/SegmentsComponents/TypeSwitch/CaseVolumesComponent/SubVLMS/RepeatItems/ObjectEnder/Switch/Case11",
         // C57: the record header of every record written, and the plugin header
         "Header/I32MajorRecordFlagsRaw", "Header/BitIsDeleted", "Header/BitIsCompressed", "Header/ViewStarfieldMajorRecordFlags",
@@ -208,7 +208,8 @@ public class HandReadLayoutSyntheticTests
         mod.InstanceNamingRules.Add(new InstanceNamingRules(mod) { EditorID = "LayoutRulesFlora", Rules = new FloraInstanceNamingRules() });
         mod.InstanceNamingRules.Add(new InstanceNamingRules(mod) { EditorID = "LayoutRulesFurniture", Rules = new FurnitureInstanceNamingRules() });
 
-        // NVMI's tail both ways: with Unknown3 and a cell link in Unknown4, without Unknown3 and two int16 in Unknown4
+        // NVMI's tail both ways: with Unknown3 and a cell link in Unknown4, without Unknown3 and a grid in Unknown4; and an
+        // NVMI that ends after its linked doors
         var mapInfo = new NavigationMapInfo
         {
             Data = new byte[20],
@@ -234,6 +235,7 @@ public class HandReadLayoutSyntheticTests
         var navi = new NavigationMeshInfoMap(mod) { EditorID = "LayoutNavi" };
         navi.MapInfos.Add(mapInfo);
         navi.MapInfos.Add(gridInfo);
+        navi.MapInfos.Add(new NavigationMapInfo { Data = new byte[20], Versioning = NavigationMapInfo.VersioningBreaks.Break0 });
         mod.NavigationMeshInfoMaps.Add(navi);
 
         // type 11 twice: nothing after it, whether another item follows or not

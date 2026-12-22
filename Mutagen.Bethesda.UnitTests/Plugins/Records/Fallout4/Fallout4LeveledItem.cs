@@ -16,7 +16,7 @@ public class Fallout4LeveledItemChanceNoneTests : ASpecificCaseTest<LeveledItem,
     {
         item.Entries.ShouldHaveCount(1);
         item.Entries![0].Data.ShouldNotBeNull();
-        item.Entries[0].Data!.ChanceNone.ShouldBe(new Percent(0.83));
+        item.Entries[0].Data!.ChanceNone.ShouldBe((byte)83);
     }
 }
 
@@ -24,12 +24,10 @@ public class Fallout4LeveledItemChanceNoneOverflowTests : ASpecificCaseTest<Leve
 {
     public override ModPath Path => TestDataPathing.Fallout4LeveledItemsOverflow;
     public override GameRelease Release => GameRelease.Fallout4;
-    public override bool TestPassthrough => false;
-
     public override void TestItem(ILeveledItemGetter item)
     {
         item.Entries.ShouldHaveCount(1);
         item.Entries![0].Data.ShouldNotBeNull();
-        item.Entries[0].Data!.ChanceNone.ShouldBe(new Percent(0));
+        item.Entries[0].Data!.ChanceNone.ShouldBe((byte)112);
     }
 }

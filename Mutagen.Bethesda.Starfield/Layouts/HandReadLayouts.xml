@@ -1028,7 +1028,8 @@
        Unknown2); the rest by NavigationMapInfoBinaryCreateTranslation.FillBinaryTailParseCustom and ReadTail (Records/Major
        Records/NavigationMapInfo.cs): a byte saying whether Unknown3 follows, Unknown3 when it isn't 0 (two vectors, then a
        uint32-counted list of three int16 and one of three floats), Unknown4 (a uint32, a FormID, then a second FormID when
-       the first is null, else two int16 in stored order), Unknown5 (a byte); what is left is Unknown. -->
+       the first is null, else the grid of the navmesh's cell, two int16 stored Y then X), Unknown5 (a byte); what is
+       left is Unknown. An NVMI may also end right after its linked doors: none of the rest is there then. -->
   <Record sig="NAVI" object="NavigationMeshInfoMap">
     <SubRepeat sig="NVMI" field="MapInfos">
       <FormID field="NavigationMesh" />
@@ -1039,43 +1040,45 @@
       <Repeat count="$preferredMerges" field="PreferredMerges"><FormID field="." /></Repeat>
       <U32 name="linkedDoors" />
       <Repeat count="$linkedDoors" field="LinkedDoors"><U32 field="Type" /><FormID field="Door" /></Repeat>
-      <U32 name="unknown2" />
-      <Repeat count="$unknown2" field="Unknown2">
-        <U32 field="Unknown1" />
-        <FormID field="Unknown2" />
-        <FormID field="Unknown3" />
-        <P3F32 field="Unknown4" />
-        <P3F32 field="Unknown5" />
-        <P3F32 field="Unknown6" />
-        <U32 field="Unknown7" />
-        <FormID field="Unknown8" />
-        <FormID field="Unknown9" />
-      </Repeat>
-      <!-- NavigationMapInfoBinaryCreateTranslation.ReadTail (Records/Major Records/NavigationMapInfo.cs) -->
-      <U8 name="hasUnknown3" />
-      <Switch on="hasUnknown3">
-        <Case value="0"><Null field="Unknown3" /></Case>
-        <Default>
-          <Object field="Unknown3">
-            <P3F32 field="Unknown1" />
-            <P3F32 field="Unknown2" />
-            <U32 name="unknown3Count" />
-            <Repeat count="$unknown3Count" field="Unknown3"><P3I16 field="." /></Repeat>
-            <U32 name="unknown4Count" />
-            <Repeat count="$unknown4Count" field="Unknown4"><P3F32 field="." /></Repeat>
-          </Object>
-        </Default>
-      </Switch>
-      <Object field="Unknown4">
-        <U32 field="Unknown1" />
-        <FormID name="unknown4Link" field="Unknown2" />
-        <Switch on="unknown4Link">
-          <Case value="0"><FormID field="Unknown3" /></Case>
-          <Default><Null field="Unknown3" /><Object field="Unknown4"><I16 field="X" /><I16 field="Y" /></Object></Default>
+      <IfMore>
+        <U32 name="unknown2" />
+        <Repeat count="$unknown2" field="Unknown2">
+          <U32 field="Unknown1" />
+          <FormID field="Unknown2" />
+          <FormID field="Unknown3" />
+          <P3F32 field="Unknown4" />
+          <P3F32 field="Unknown5" />
+          <P3F32 field="Unknown6" />
+          <U32 field="Unknown7" />
+          <FormID field="Unknown8" />
+          <FormID field="Unknown9" />
+        </Repeat>
+        <!-- NavigationMapInfoBinaryCreateTranslation.ReadTail (Records/Major Records/NavigationMapInfo.cs) -->
+        <U8 name="hasUnknown3" />
+        <Switch on="hasUnknown3">
+          <Case value="0"><Null field="Unknown3" /></Case>
+          <Default>
+            <Object field="Unknown3">
+              <P3F32 field="Unknown1" />
+              <P3F32 field="Unknown2" />
+              <U32 name="unknown3Count" />
+              <Repeat count="$unknown3Count" field="Unknown3"><P3I16 field="." /></Repeat>
+              <U32 name="unknown4Count" />
+              <Repeat count="$unknown4Count" field="Unknown4"><P3F32 field="." /></Repeat>
+            </Object>
+          </Default>
         </Switch>
-      </Object>
-      <U8 field="Unknown5" />
-      <Bytes field="Unknown" />
+        <Object field="Unknown4">
+          <U32 field="Unknown1" />
+          <FormID name="unknown4Link" field="Unknown2" />
+          <Switch on="unknown4Link">
+            <Case value="0"><FormID field="Unknown3" /></Case>
+            <Default><Null field="Unknown3" /><Object field="Grid"><I16 field="Y" /><I16 field="X" /></Object></Default>
+          </Switch>
+        </Object>
+        <U8 field="Unknown5" />
+        <Bytes field="Unknown" />
+      </IfMore>
     </SubRepeat>
   </Record>
 
@@ -1098,8 +1101,8 @@
          on every item but the last 4 more bytes (Unknown2); what is left is Unknown, read by the generated reader.
        - volumes: VolumesComponentBinaryCreateTranslation.FillBinaryItemsCustom and VolumesComponentItemBinaryCreateTranslation:
          VLMS holds a uint32 count, then each item: its type (int32), which picks the ender, four rows of four floats and
-         three floats (the generated reader), then the ender (type 1 one float, 3 two, 5 three, 11 nothing). Bytes after
-         a last item of type 11 are not read (field-leads 838). -->
+         three floats (the generated reader), then the ender (type 1 one float, 3 two, 5 three, 11 nothing); what is
+         left after the last item is Unknown, read by the generated reader. -->
   <AnyRecord sig="BFCB">
     <Segments start="BFCB" end="BFCE" field="Components" others="generated">
       <TypeSwitch>
@@ -1135,7 +1138,7 @@
                 </Switch>
               </Object>
             </Repeat>
-            <IfMore><Bytes why="what follows a last item of type 11; Mutagen reads nothing after it (field-leads 838)" /></IfMore>
+            <Bytes field="Unknown" />
           </Sub>
         </Case>
         <Default />
