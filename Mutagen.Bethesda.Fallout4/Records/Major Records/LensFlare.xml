@@ -16,7 +16,9 @@
   </Object>
   <Object name="LensFlareSpriteData" objType="Subrecord" recordType="LFSD">
     <Fields>
-      <Color name="Tint" binaryType="NoAlphaFloat" />
+      <!-- Decimals: 86 values of one mod are no whole step of 1/255, and a Color changed them on write
+           (000B0E:SettleObjExpandPack.esp; M105) -->
+      <P3Float name="Tint" />
       <Float name="Width" />
       <Float name="Height" />
       <Float name="Position" />

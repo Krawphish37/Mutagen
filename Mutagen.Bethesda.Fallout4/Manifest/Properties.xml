@@ -1388,14 +1388,14 @@
     <Property name="Data" type="Single" field="Float" nullable="true" binary="Normal" subrecords="FLTV" />
   </Object>
   <Object name="GodRays" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="GDRY">
-    <Property name="BackColor" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="0" length="12" />
-    <Property name="ForwardColor" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="12" length="12" />
+    <Property name="BackColor" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="DATA" offset="0" length="12" />
+    <Property name="ForwardColor" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="DATA" offset="12" length="12" />
     <Property name="Intensity" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="24" length="4" />
     <Property name="AirColorScale" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="28" length="4" />
     <Property name="BackColorScale" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="32" length="4" />
     <Property name="ForwardColorScale" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="36" length="4" />
     <Property name="BackPhase" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="40" length="4" />
-    <Property name="AirColor" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="44" length="12" />
+    <Property name="AirColor" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="DATA" offset="44" length="12" />
     <Property name="ForwardPhase" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="56" length="4" />
   </Object>
   <Object name="Grass" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="GRAS">
@@ -1779,7 +1779,7 @@
     <Property name="Data" type="LensFlareSpriteData" field="Loqui" nullable="true" binary="Normal" subrecords="LFSD" />
   </Object>
   <Object name="LensFlareSpriteData" objType="Subrecord" recordTypes="LFSD">
-    <Property name="Tint" type="Color" field="Color" nullable="false" binary="Normal" offset="0" length="12" />
+    <Property name="Tint" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
     <Property name="Width" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
     <Property name="Height" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
     <Property name="Position" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />

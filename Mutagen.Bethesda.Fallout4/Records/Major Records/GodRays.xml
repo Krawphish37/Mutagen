@@ -4,14 +4,16 @@
     <Fields>
       <Data>
         <Fields>
-          <Color name="BackColor" binaryType="NoAlphaFloat" />
-          <Color name="ForwardColor" binaryType="NoAlphaFloat" />
+          <!-- The three colors are decimals: some are no whole step of 1/255, and a Color changed them on write
+               (000800:Tactical Flashlights.esp; M105) -->
+          <P3Float name="BackColor" />
+          <P3Float name="ForwardColor" />
           <Float name="Intensity" />
           <Float name="AirColorScale" />
           <Float name="BackColorScale" />
           <Float name="ForwardColorScale" />
           <Float name="BackPhase" />
-          <Color name="AirColor" binaryType="NoAlphaFloat" />
+          <P3Float name="AirColor" />
           <Float name="ForwardPhase" />
         </Fields>
       </Data>

@@ -32,7 +32,6 @@ using RecordTypes = Mutagen.Bethesda.Fallout4.Internals.RecordTypes;
 using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Drawing;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
 #endregion
@@ -56,10 +55,10 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region BackColor
-        public Color BackColor { get; set; } = default(Color);
+        public P3Float BackColor { get; set; } = default(P3Float);
         #endregion
         #region ForwardColor
-        public Color ForwardColor { get; set; } = default(Color);
+        public P3Float ForwardColor { get; set; } = default(P3Float);
         #endregion
         #region Intensity
         public Single Intensity { get; set; } = default(Single);
@@ -77,7 +76,7 @@ namespace Mutagen.Bethesda.Fallout4
         public Single BackPhase { get; set; } = default(Single);
         #endregion
         #region AirColor
-        public Color AirColor { get; set; } = default(Color);
+        public P3Float AirColor { get; set; } = default(P3Float);
         #endregion
         #region ForwardPhase
         public Single ForwardPhase { get; set; } = default(Single);
@@ -746,14 +745,14 @@ namespace Mutagen.Bethesda.Fallout4
         IGodRaysGetter,
         ILoquiObjectSetter<IGodRaysInternal>
     {
-        new Color BackColor { get; set; }
-        new Color ForwardColor { get; set; }
+        new P3Float BackColor { get; set; }
+        new P3Float ForwardColor { get; set; }
         new Single Intensity { get; set; }
         new Single AirColorScale { get; set; }
         new Single BackColorScale { get; set; }
         new Single ForwardColorScale { get; set; }
         new Single BackPhase { get; set; }
-        new Color AirColor { get; set; }
+        new P3Float AirColor { get; set; }
         new Single ForwardPhase { get; set; }
     }
 
@@ -772,14 +771,14 @@ namespace Mutagen.Bethesda.Fallout4
         IMapsToGetter<IGodRaysGetter>
     {
         static new ILoquiRegistration StaticRegistration => GodRays_Registration.Instance;
-        Color BackColor { get; }
-        Color ForwardColor { get; }
+        P3Float BackColor { get; }
+        P3Float ForwardColor { get; }
         Single Intensity { get; }
         Single AirColorScale { get; }
         Single BackColorScale { get; }
         Single ForwardColorScale { get; }
         Single BackPhase { get; }
-        Color AirColor { get; }
+        P3Float AirColor { get; }
         Single ForwardPhase { get; }
 
     }
@@ -1059,14 +1058,14 @@ namespace Mutagen.Bethesda.Fallout4
         public void Clear(IGodRaysInternal item)
         {
             ClearPartial();
-            item.BackColor = default(Color);
-            item.ForwardColor = default(Color);
+            item.BackColor = default(P3Float);
+            item.ForwardColor = default(P3Float);
             item.Intensity = default(Single);
             item.AirColorScale = default(Single);
             item.BackColorScale = default(Single);
             item.ForwardColorScale = default(Single);
             item.BackPhase = default(Single);
-            item.AirColor = default(Color);
+            item.AirColor = default(P3Float);
             item.ForwardPhase = default(Single);
             base.Clear(item);
         }
@@ -1152,14 +1151,14 @@ namespace Mutagen.Bethesda.Fallout4
             GodRays.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.BackColor = item.BackColor.ColorOnlyEquals(rhs.BackColor);
-            ret.ForwardColor = item.ForwardColor.ColorOnlyEquals(rhs.ForwardColor);
+            ret.BackColor = item.BackColor.Equals(rhs.BackColor);
+            ret.ForwardColor = item.ForwardColor.Equals(rhs.ForwardColor);
             ret.Intensity = item.Intensity.EqualsWithin(rhs.Intensity);
             ret.AirColorScale = item.AirColorScale.EqualsWithin(rhs.AirColorScale);
             ret.BackColorScale = item.BackColorScale.EqualsWithin(rhs.BackColorScale);
             ret.ForwardColorScale = item.ForwardColorScale.EqualsWithin(rhs.ForwardColorScale);
             ret.BackPhase = item.BackPhase.EqualsWithin(rhs.BackPhase);
-            ret.AirColor = item.AirColor.ColorOnlyEquals(rhs.AirColor);
+            ret.AirColor = item.AirColor.Equals(rhs.AirColor);
             ret.ForwardPhase = item.ForwardPhase.EqualsWithin(rhs.ForwardPhase);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -1310,11 +1309,11 @@ namespace Mutagen.Bethesda.Fallout4
             if (!base.Equals((IFallout4MajorRecordGetter)lhs, (IFallout4MajorRecordGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)GodRays_FieldIndex.BackColor) ?? true))
             {
-                if (!lhs.BackColor.ColorOnlyEquals(rhs.BackColor)) return false;
+                if (!lhs.BackColor.Equals(rhs.BackColor)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)GodRays_FieldIndex.ForwardColor) ?? true))
             {
-                if (!lhs.ForwardColor.ColorOnlyEquals(rhs.ForwardColor)) return false;
+                if (!lhs.ForwardColor.Equals(rhs.ForwardColor)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)GodRays_FieldIndex.Intensity) ?? true))
             {
@@ -1338,7 +1337,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)GodRays_FieldIndex.AirColor) ?? true))
             {
-                if (!lhs.AirColor.ColorOnlyEquals(rhs.AirColor)) return false;
+                if (!lhs.AirColor.Equals(rhs.AirColor)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)GodRays_FieldIndex.ForwardPhase) ?? true))
             {
@@ -1372,14 +1371,14 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(IGodRaysGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.BackColor.ToArgb());
-            hash.Add(item.ForwardColor.ToArgb());
+            hash.Add(item.BackColor);
+            hash.Add(item.ForwardColor);
             hash.Add(item.Intensity);
             hash.Add(item.AirColorScale);
             hash.Add(item.BackColorScale);
             hash.Add(item.ForwardColorScale);
             hash.Add(item.BackPhase);
-            hash.Add(item.AirColor.ToArgb());
+            hash.Add(item.AirColor);
             hash.Add(item.ForwardPhase);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1733,14 +1732,12 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DATA)))
             {
-                ColorBinaryTranslation.Instance.Write(
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.BackColor,
-                    binaryType: ColorBinaryType.NoAlphaFloat);
-                ColorBinaryTranslation.Instance.Write(
+                    item: item.BackColor);
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.ForwardColor,
-                    binaryType: ColorBinaryType.NoAlphaFloat);
+                    item: item.ForwardColor);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.Intensity);
@@ -1756,10 +1753,9 @@ namespace Mutagen.Bethesda.Fallout4
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.BackPhase);
-                ColorBinaryTranslation.Instance.Write(
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.AirColor,
-                    binaryType: ColorBinaryType.NoAlphaFloat);
+                    item: item.AirColor);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.ForwardPhase);
@@ -1838,11 +1834,11 @@ namespace Mutagen.Bethesda.Fallout4
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 12) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackColor");
-                    item.BackColor = dataFrame.ReadColor(ColorBinaryType.NoAlphaFloat);
+                    item.BackColor = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardColor");
-                    item.ForwardColor = dataFrame.ReadColor(ColorBinaryType.NoAlphaFloat);
+                    item.ForwardColor = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Intensity");
@@ -1866,7 +1862,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 12) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AirColor");
-                    item.AirColor = dataFrame.ReadColor(ColorBinaryType.NoAlphaFloat);
+                    item.AirColor = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardPhase");
@@ -1936,12 +1932,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region BackColor
         private int _BackColorLocation => _DATALocation!.Value.Min;
         private bool _BackColor_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _BackColorLocation + 1 >= 12;
-        public Color BackColor => _BackColor_IsSet ? _recordData.Slice(_BackColorLocation, 12).ReadColor(ColorBinaryType.NoAlphaFloat) : default(Color);
+        public P3Float BackColor => _BackColor_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_BackColorLocation, 12)) : default(P3Float);
         #endregion
         #region ForwardColor
         private int _ForwardColorLocation => _DATALocation!.Value.Min + 0xC;
         private bool _ForwardColor_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ForwardColorLocation + 1 >= 12;
-        public Color ForwardColor => _ForwardColor_IsSet ? _recordData.Slice(_ForwardColorLocation, 12).ReadColor(ColorBinaryType.NoAlphaFloat) : default(Color);
+        public P3Float ForwardColor => _ForwardColor_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_ForwardColorLocation, 12)) : default(P3Float);
         #endregion
         #region Intensity
         private int _IntensityLocation => _DATALocation!.Value.Min + 0x18;
@@ -1971,7 +1967,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region AirColor
         private int _AirColorLocation => _DATALocation!.Value.Min + 0x2C;
         private bool _AirColor_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AirColorLocation + 1 >= 12;
-        public Color AirColor => _AirColor_IsSet ? _recordData.Slice(_AirColorLocation, 12).ReadColor(ColorBinaryType.NoAlphaFloat) : default(Color);
+        public P3Float AirColor => _AirColor_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_AirColorLocation, 12)) : default(P3Float);
         #endregion
         #region ForwardPhase
         private int _ForwardPhaseLocation => _DATALocation!.Value.Min + 0x38;

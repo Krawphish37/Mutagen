@@ -683,8 +683,7 @@ public class Fallout4Processor : Processor
         foreach (var subRec in majorFrame.FindEnumerateSubrecords(RecordTypes.LFSD))
         {
             int loc = 0;
-            ProcessColorFloat(subRec, fileOffset, ref loc, alpha: false);
-            ProcessZeroFloats(subRec, fileOffset, ref loc, 5);
+            ProcessZeroFloats(subRec, fileOffset, ref loc, 8);
         }
     }
 
@@ -695,10 +694,7 @@ public class Fallout4Processor : Processor
         foreach (var subRec in majorFrame.FindEnumerateSubrecords(RecordTypes.DATA))
         {
             int loc = 0;
-            ProcessColorFloats(subRec, fileOffset, ref loc, alpha: false, amount: 2);
-            ProcessZeroFloats(subRec, fileOffset, ref loc, 5);
-            ProcessColorFloats(subRec, fileOffset, ref loc, alpha: false, amount: 1);
-            ProcessZeroFloats(subRec, fileOffset, ref loc, 1);
+            ProcessZeroFloats(subRec, fileOffset, ref loc, 15);
         }
     }
 
