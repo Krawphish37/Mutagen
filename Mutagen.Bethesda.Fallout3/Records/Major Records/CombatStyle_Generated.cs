@@ -5771,7 +5771,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region StandardFlags
         private int _StandardFlagsLocation => _CSTDLocation!.Value.Min + 0x50;
         private bool _StandardFlags_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardFlagsLocation + 1 >= 2;
-        public CombatStyle.Flag StandardFlags => _StandardFlags_IsSet ? (CombatStyle.Flag)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_StandardFlagsLocation, 0x2)) : default(CombatStyle.Flag);
+        public CombatStyle.Flag StandardFlags => _StandardFlags_IsSet ? EnumBinaryTranslation<CombatStyle.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_StandardFlagsLocation, 0x2)), 2) : default(CombatStyle.Flag);
         #endregion
         #region StandardUnused5
         private int _StandardUnused5Location => _CSTDLocation!.Value.Min + 0x52;

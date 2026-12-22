@@ -1083,7 +1083,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.UsesSkill = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
-            if (item.UsesSkill is {} UsesSkillStored && ((int)UsesSkillStored) == 255) item.UsesSkill = null;
+            if (item.UsesSkill is {} UsesSkillStored && (((int)UsesSkillStored) == 255 || ((int)UsesSkillStored) == -1)) item.UsesSkill = null;
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1150,14 +1150,14 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
 
-        public WorkbenchData.Type BenchType => (WorkbenchData.Type)_structData.Span.Slice(0x0, 0x1)[0];
+        public WorkbenchData.Type BenchType => EnumBinaryTranslation<WorkbenchData.Type, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         #region UsesSkill
         public Skill? UsesSkill
         {
             get
             {
-                var val = (Skill)_structData.Span.Slice(0x1, 0x1)[0];
-                if (((int)val) == 255) return null;
+                var val = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x1, 0x1)[0], 1);
+                if ((((int)val) == 255 || ((int)val) == -1)) return null;
                 return val;
             }
         }

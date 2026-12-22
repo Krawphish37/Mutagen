@@ -1321,7 +1321,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single Unknown1 => _structData.Slice(0x0, 0x4).Float();
         public Single Unknown2 => _structData.Slice(0x4, 0x4).Float();
         public Single Unknown3 => _structData.Slice(0x8, 0x4).Float();
-        public Light.FlickerEffectOption Unknown4 => (Light.FlickerEffectOption)_structData.Span.Slice(0xC, 0x1)[0];
+        public Light.FlickerEffectOption Unknown4 => EnumBinaryTranslation<Light.FlickerEffectOption, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0xC, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown5 => _structData.Span.Slice(0xD, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

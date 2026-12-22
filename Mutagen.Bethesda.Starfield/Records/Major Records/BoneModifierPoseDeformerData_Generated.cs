@@ -1448,7 +1448,7 @@ namespace Mutagen.Bethesda.Starfield
         public P3Float Scale => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(TargetEndingPos + 0x28, 0xC));
         public Single InnerRadius => _structData.Slice(TargetEndingPos + 0x34, 0x4).Float();
         public Single OuterRadius => _structData.Slice(TargetEndingPos + 0x38, 0x4).Float();
-        public Axis Axis => (Axis)_structData.Span.Slice(TargetEndingPos + 0x3C, 0x1)[0];
+        public Axis Axis => EnumBinaryTranslation<Axis, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(TargetEndingPos + 0x3C, 0x1)[0], 1);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

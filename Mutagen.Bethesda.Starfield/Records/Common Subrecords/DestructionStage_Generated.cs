@@ -1955,7 +1955,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         private int _FlagsLocation => _DSTDLocation!.Value.Min + 0x3;
         private bool _Flags_IsSet => _DSTDLocation.HasValue && _DSTDLocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public Destructible.DestructionStageDataFlag Flags => _Flags_IsSet ? (Destructible.DestructionStageDataFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Destructible.DestructionStageDataFlag);
+        public Destructible.DestructionStageDataFlag Flags => _Flags_IsSet ? EnumBinaryTranslation<Destructible.DestructionStageDataFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(Destructible.DestructionStageDataFlag);
         #endregion
         #region SelfDamagePerSecond
         private int _SelfDamagePerSecondLocation => _DSTDLocation!.Value.Min + 0x4;

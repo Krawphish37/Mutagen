@@ -1348,7 +1348,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single Width => _structData.Slice(0x0, 0x4).Float();
         public Single Height => _structData.Slice(0x4, 0x4).Float();
         public Single Radius => _structData.Slice(0x8, 0x4).Float();
-        public AreaLight.TypeOption Type => (AreaLight.TypeOption)_structData.Span.Slice(0xC, 0x1)[0];
+        public AreaLight.TypeOption Type => EnumBinaryTranslation<AreaLight.TypeOption, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0xC, 0x1)[0], 1);
         public Boolean IsDiffuse => _structData.Slice(0xD, 0x1)[0] >= 1;
         public Half Unused => HalfBinaryTranslation.Read(_structData.Slice(0xE, 0x2));
         partial void CustomFactoryEnd(

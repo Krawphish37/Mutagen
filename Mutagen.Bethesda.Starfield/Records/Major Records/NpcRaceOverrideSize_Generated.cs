@@ -1056,7 +1056,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Size Size => (Size)_structData.Span.Slice(0x0, 0x1)[0];
+        public Size Size => EnumBinaryTranslation<Size, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -1442,7 +1442,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region Flags
         private int _FlagsLocation => ModelFilenameEndingPos;
         private bool _Flags_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(DebrisModel.DATADataType.Break0) && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public DebrisModel.Flag Flags => _Flags_IsSet ? (DebrisModel.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(DebrisModel.Flag);
+        public DebrisModel.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<DebrisModel.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(DebrisModel.Flag);
         #endregion
         #region TextureFileHashes
         private int? _TextureFileHashesLocation;

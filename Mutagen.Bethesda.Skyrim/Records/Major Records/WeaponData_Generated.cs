@@ -2575,7 +2575,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
 
-        public WeaponAnimationType AnimationType => (WeaponAnimationType)_structData.Span.Slice(0x0, 0x1)[0];
+        public WeaponAnimationType AnimationType => EnumBinaryTranslation<WeaponAnimationType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Slice(0x1, 0x3).ToArray();
         public Single Speed => _structData.Slice(0x4, 0x4).Float();
         public Single Reach => _structData.Slice(0x8, 0x4).Float();
@@ -2587,7 +2587,7 @@ namespace Mutagen.Bethesda.Skyrim
         public Single SightFOV => _structData.Slice(0x10, 0x4).Float();
         public Int32 Unknown => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
         public Byte BaseVATStoHitChance => _structData.Span[0x18];
-        public WeaponData.AttackAnimationType AttackAnimation => (WeaponData.AttackAnimationType)_structData.Span.Slice(0x19, 0x1)[0];
+        public WeaponData.AttackAnimationType AttackAnimation => EnumBinaryTranslation<WeaponData.AttackAnimationType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x19, 0x1)[0], 1);
         public Byte NumProjectiles => _structData.Span[0x1A];
         public Byte EmbeddedWeaponAV => _structData.Span[0x1B];
         public Single RangeMin => _structData.Slice(0x1C, 0x4).Float();

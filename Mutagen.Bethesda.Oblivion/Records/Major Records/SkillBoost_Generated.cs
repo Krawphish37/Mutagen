@@ -1117,7 +1117,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
-        public ActorValue Skill => (ActorValue)_structData.Span.Slice(0x0, 0x1)[0];
+        public ActorValue Skill => EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public SByte Boost => (sbyte)_structData.Slice(0x1, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,

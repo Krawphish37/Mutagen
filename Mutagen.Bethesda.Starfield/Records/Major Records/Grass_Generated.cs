@@ -3081,7 +3081,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         private int _FlagsLocation => _DNAMLocation!.Value.Min + 0x1F;
         private bool _Flags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public Grass.Flag Flags => _Flags_IsSet ? (Grass.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Grass.Flag);
+        public Grass.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<Grass.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(Grass.Flag);
         #endregion
         #region Coverage
         private int _CoverageLocation => _DNAMLocation!.Value.Min + 0x20;

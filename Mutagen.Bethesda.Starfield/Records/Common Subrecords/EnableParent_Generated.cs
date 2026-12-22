@@ -1223,7 +1223,7 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public IFormLinkGetter<IPlacedGetter> Reference => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public EnableParent.Flag Flags => (EnableParent.Flag)_structData.Span.Slice(0x4, 0x1)[0];
+        public EnableParent.Flag Flags => EnumBinaryTranslation<EnableParent.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x4, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x5, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

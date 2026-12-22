@@ -1649,7 +1649,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Teaches = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
-            if (item.Teaches is {} TeachesStored && ((int)TeachesStored) == 255) item.Teaches = null;
+            if (item.Teaches is {} TeachesStored && (((int)TeachesStored) == 255 || ((int)TeachesStored) == -1)) item.Teaches = null;
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaximumTrainingLevel");
             item.MaximumTrainingLevel = frame.ReadUInt8();
@@ -1730,11 +1730,11 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
 
-        public Aggression Aggression => (Aggression)_structData.Span.Slice(0x0, 0x1)[0];
-        public Confidence Confidence => (Confidence)_structData.Span.Slice(0x1, 0x1)[0];
+        public Aggression Aggression => EnumBinaryTranslation<Aggression, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
+        public Confidence Confidence => EnumBinaryTranslation<Confidence, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x1, 0x1)[0], 1);
         public Byte EnergyLevel => _structData.Span[0x2];
         public Byte Responsibility => _structData.Span[0x3];
-        public Mood Mood => (Mood)_structData.Span.Slice(0x4, 0x1)[0];
+        public Mood Mood => EnumBinaryTranslation<Mood, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x4, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x5, 0x3).ToArray();
         public ServiceFlag BuySellServices => (ServiceFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
         #region Teaches
@@ -1742,14 +1742,14 @@ namespace Mutagen.Bethesda.Fallout3
         {
             get
             {
-                var val = (Skill)_structData.Span.Slice(0xC, 0x1)[0];
-                if (((int)val) == 255) return null;
+                var val = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0xC, 0x1)[0], 1);
+                if ((((int)val) == 255 || ((int)val) == -1)) return null;
                 return val;
             }
         }
         #endregion
         public Byte MaximumTrainingLevel => _structData.Span[0xD];
-        public Assistance Assistance => (Assistance)_structData.Span.Slice(0xE, 0x1)[0];
+        public Assistance Assistance => EnumBinaryTranslation<Assistance, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0xE, 0x1)[0], 1);
         public Boolean AggroRadiusBehavior => _structData.Slice(0xF, 0x1)[0] >= 1;
         public Int32 AggroRadius => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x10, 0x4));
         partial void CustomFactoryEnd(

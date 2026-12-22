@@ -1255,7 +1255,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
-        public AlchemicalApparatus.ApparatusType Type => (AlchemicalApparatus.ApparatusType)_structData.Span.Slice(0x0, 0x1)[0];
+        public AlchemicalApparatus.ApparatusType Type => EnumBinaryTranslation<AlchemicalApparatus.ApparatusType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public UInt32 Value => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x1, 0x4));
         public Single Weight => _structData.Slice(0x5, 0x4).Float();
         public Single Quality => _structData.Slice(0x9, 0x4).Float();

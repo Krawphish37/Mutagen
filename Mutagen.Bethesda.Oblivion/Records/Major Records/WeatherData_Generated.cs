@@ -1757,7 +1757,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Byte ThunderLightningBeginFadeIn => _structData.Span[0x8];
         public Byte ThunderLightningEndFadeOut => _structData.Span[0x9];
         public Byte ThunderLightningFrequency => _structData.Span[0xA];
-        public Weather.WeatherClassification Classification => (Weather.WeatherClassification)_structData.Span.Slice(0xB, 0x1)[0];
+        public Weather.WeatherClassification Classification => EnumBinaryTranslation<Weather.WeatherClassification, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0xB, 0x1)[0], 1);
         public Color LightningColor => _structData.Slice(0xC, 0x3).ReadColor(ColorBinaryType.NoAlpha);
         partial void CustomFactoryEnd(
             OverlayStream stream,

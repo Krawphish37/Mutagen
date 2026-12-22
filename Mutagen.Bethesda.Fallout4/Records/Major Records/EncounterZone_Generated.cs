@@ -1799,7 +1799,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0xA;
         private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public EncounterZone.Flag Flags => _Flags_IsSet ? (EncounterZone.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(EncounterZone.Flag);
+        public EncounterZone.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<EncounterZone.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(EncounterZone.Flag);
         #endregion
         #region MaxLevel
         private int _MaxLevelLocation => _DATALocation!.Value.Min + 0xB;

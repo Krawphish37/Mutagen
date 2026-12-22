@@ -1142,8 +1142,8 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
 
-        public Furniture.AnimationType Type => (Furniture.AnimationType)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x0, 0x2));
-        public Furniture.EntryPointType Points => (Furniture.EntryPointType)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x2, 0x2));
+        public Furniture.AnimationType Type => EnumBinaryTranslation<Furniture.AnimationType, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x0, 0x2)), 2);
+        public Furniture.EntryPointType Points => EnumBinaryTranslation<Furniture.EntryPointType, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x2, 0x2)), 2);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

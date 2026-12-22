@@ -1200,8 +1200,8 @@ namespace Mutagen.Bethesda.Fallout4
         }
 
         public Single Value => _structData.Slice(0x0, 0x4).Float();
-        public InstanceNamingRule.PropertyTarget Target => (InstanceNamingRule.PropertyTarget)_structData.Span.Slice(0x4, 0x1)[0];
-        public InstanceNamingRule.Operations Operation => (InstanceNamingRule.Operations)_structData.Span.Slice(0x5, 0x1)[0];
+        public InstanceNamingRule.PropertyTarget Target => EnumBinaryTranslation<InstanceNamingRule.PropertyTarget, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x4, 0x1)[0], 1);
+        public InstanceNamingRule.Operations Operation => EnumBinaryTranslation<InstanceNamingRule.Operations, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x5, 0x1)[0], 1);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

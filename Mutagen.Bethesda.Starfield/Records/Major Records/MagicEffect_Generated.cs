@@ -5474,12 +5474,12 @@ namespace Mutagen.Bethesda.Starfield
         #region CastType
         private int _CastTypeLocation => _DATALocation!.Value.Min + 0x64;
         private bool _CastType_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CastTypeLocation + 1 >= 1;
-        public CastType CastType => _CastType_IsSet ? (CastType)_recordData.Span.Slice(_CastTypeLocation, 0x1)[0] : default(CastType);
+        public CastType CastType => _CastType_IsSet ? EnumBinaryTranslation<CastType, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_CastTypeLocation, 0x1)[0], 1) : default(CastType);
         #endregion
         #region TargetType
         private int _TargetTypeLocation => _DATALocation!.Value.Min + 0x65;
         private bool _TargetType_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TargetTypeLocation + 1 >= 1;
-        public TargetType TargetType => _TargetType_IsSet ? (TargetType)_recordData.Span.Slice(_TargetTypeLocation, 0x1)[0] : default(TargetType);
+        public TargetType TargetType => _TargetType_IsSet ? EnumBinaryTranslation<TargetType, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_TargetTypeLocation, 0x1)[0], 1) : default(TargetType);
         #endregion
         #region DualCastingScale
         private int _DualCastingScaleLocation => _DATALocation!.Value.Min + 0x66;

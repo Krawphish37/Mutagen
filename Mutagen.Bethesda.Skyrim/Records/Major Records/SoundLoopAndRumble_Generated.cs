@@ -1248,7 +1248,7 @@ namespace Mutagen.Bethesda.Skyrim
         }
 
         public Byte Unknown => _structData.Span[0x0];
-        public SoundDescriptor.LoopType Loop => (SoundDescriptor.LoopType)_structData.Span.Slice(0x1, 0x1)[0];
+        public SoundDescriptor.LoopType Loop => EnumBinaryTranslation<SoundDescriptor.LoopType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x1, 0x1)[0], 1);
         public Byte Unknown2 => _structData.Span[0x2];
         public Byte RumbleValues => _structData.Span[0x3];
         partial void CustomFactoryEnd(

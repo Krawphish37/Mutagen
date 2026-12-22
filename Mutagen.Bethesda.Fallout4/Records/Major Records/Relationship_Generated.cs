@@ -1805,7 +1805,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region Rank
         private int _RankLocation => _DATALocation!.Value.Min + 0x8;
         private bool _Rank_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _RankLocation + 1 >= 2;
-        public Relationship.RankType Rank => _Rank_IsSet ? (Relationship.RankType)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_RankLocation, 0x2)) : default(Relationship.RankType);
+        public Relationship.RankType Rank => _Rank_IsSet ? EnumBinaryTranslation<Relationship.RankType, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_RankLocation, 0x2)), 2) : default(Relationship.RankType);
         #endregion
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min + 0xA;
@@ -1815,7 +1815,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0xB;
         private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public Relationship.Flag Flags => _Flags_IsSet ? (Relationship.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Relationship.Flag);
+        public Relationship.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<Relationship.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(Relationship.Flag);
         #endregion
         #region AssociationType
         private int _AssociationTypeLocation => _DATALocation!.Value.Min + 0xC;

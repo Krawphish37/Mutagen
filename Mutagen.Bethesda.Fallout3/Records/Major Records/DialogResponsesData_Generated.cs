@@ -1218,8 +1218,8 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
 
-        public DialogResponses.InfoType Type => (DialogResponses.InfoType)_structData.Span.Slice(0x0, 0x1)[0];
-        public DialogResponses.NextSpeakerType NextSpeaker => (DialogResponses.NextSpeakerType)_structData.Span.Slice(0x1, 0x1)[0];
+        public DialogResponses.InfoType Type => EnumBinaryTranslation<DialogResponses.InfoType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
+        public DialogResponses.NextSpeakerType NextSpeaker => EnumBinaryTranslation<DialogResponses.NextSpeakerType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x1, 0x1)[0], 1);
         #region Flags
         public partial DialogResponses.InfoFlag GetFlagsCustom(int location);
         public DialogResponses.InfoFlag Flags => GetFlagsCustom(location: 0x2);

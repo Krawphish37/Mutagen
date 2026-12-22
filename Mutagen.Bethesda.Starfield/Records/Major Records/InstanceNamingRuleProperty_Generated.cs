@@ -912,8 +912,8 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public Single Value => _structData.Slice(0x0, 0x4).Float();
-        public T Target => Enums<T>.Convert(_structData.Span.Slice(0x4, 0x1)[0]);
-        public InstanceNamingRules.Operator Operator => (InstanceNamingRules.Operator)_structData.Span.Slice(0x5, 0x1)[0];
+        public T Target => EnumBinaryTranslation<T, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x4, 0x1)[0], 1);
+        public InstanceNamingRules.Operator Operator => EnumBinaryTranslation<InstanceNamingRules.Operator, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x5, 0x1)[0], 1);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -1270,8 +1270,8 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
 
-        public GetEventData.EventFunction Function => (GetEventData.EventFunction)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x0, 0x2));
-        public GetEventData.EventMember Member => (GetEventData.EventMember)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x2, 0x2));
+        public GetEventData.EventFunction Function => EnumBinaryTranslation<GetEventData.EventFunction, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x0, 0x2)), 2);
+        public GetEventData.EventMember Member => EnumBinaryTranslation<GetEventData.EventMember, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x2, 0x2)), 2);
         public IFormLinkGetter<IFallout4MajorRecordGetter> Parameter3 => FormLinkBinaryTranslation.Instance.OverlayFactory<IFallout4MajorRecordGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         #region ParameterParsing
         partial void ParameterParsingCustomParse(

@@ -5474,12 +5474,12 @@ namespace Mutagen.Bethesda.Starfield
         #region Type
         private int _TypeLocation => _DAT2Location!.Value.Min + 0x38;
         private bool _Type_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _TypeLocation + 1 >= 1;
-        public Light.LightType Type => _Type_IsSet ? (Light.LightType)_recordData.Span.Slice(_TypeLocation, 0x1)[0] : default(Light.LightType);
+        public Light.LightType Type => _Type_IsSet ? EnumBinaryTranslation<Light.LightType, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_TypeLocation, 0x1)[0], 1) : default(Light.LightType);
         #endregion
         #region FlickerEffect
         private int _FlickerEffectLocation => _DAT2Location!.Value.Min + 0x39;
         private bool _FlickerEffect_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _FlickerEffectLocation + 1 >= 1;
-        public Light.FlickerEffectOption FlickerEffect => _FlickerEffect_IsSet ? (Light.FlickerEffectOption)_recordData.Span.Slice(_FlickerEffectLocation, 0x1)[0] : default(Light.FlickerEffectOption);
+        public Light.FlickerEffectOption FlickerEffect => _FlickerEffect_IsSet ? EnumBinaryTranslation<Light.FlickerEffectOption, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlickerEffectLocation, 0x1)[0], 1) : default(Light.FlickerEffectOption);
         #endregion
         #region UseAdaptiveLighting
         private int _UseAdaptiveLightingLocation => _DAT2Location!.Value.Min + 0x3A;

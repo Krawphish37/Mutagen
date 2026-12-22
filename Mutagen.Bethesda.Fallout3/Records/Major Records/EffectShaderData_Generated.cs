@@ -5624,7 +5624,7 @@ namespace Mutagen.Bethesda.Fallout3
         }
 
         public EffectShaderData.VersioningBreaks Versioning { get; private set; }
-        public EffectShaderData.Flag Flags => (EffectShaderData.Flag)_structData.Span.Slice(0x0, 0x1)[0];
+        public EffectShaderData.Flag Flags => EnumBinaryTranslation<EffectShaderData.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unused1 => _structData.Span.Slice(0x1, 0x3).ToArray();
         public EffectShaderData.BlendMode MembraneShaderSourceBlendMode => (EffectShaderData.BlendMode)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
         public EffectShaderData.BlendOperation MembraneShaderBlendOperation => (EffectShaderData.BlendOperation)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));

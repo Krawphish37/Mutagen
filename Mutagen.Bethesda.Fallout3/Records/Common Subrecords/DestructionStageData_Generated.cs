@@ -1501,7 +1501,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Byte HealthPercent => _structData.Span[0x0];
         public Byte Index => _structData.Span[0x1];
         public Byte ModelDamageStage => _structData.Span[0x2];
-        public DestructionStageData.Flag Flags => (DestructionStageData.Flag)_structData.Span.Slice(0x3, 0x1)[0];
+        public DestructionStageData.Flag Flags => EnumBinaryTranslation<DestructionStageData.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x3, 0x1)[0], 1);
         public Int32 SelfDamagePerSecond => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public IFormLinkGetter<IExplosionGetter> Explosion => FormLinkBinaryTranslation.Instance.OverlayFactory<IExplosionGetter>(_package, _structData.Span.Slice(0x8, 0x4));
         public IFormLinkGetter<IDebrisGetter> Debris => FormLinkBinaryTranslation.Instance.OverlayFactory<IDebrisGetter>(_package, _structData.Span.Slice(0xC, 0x4));

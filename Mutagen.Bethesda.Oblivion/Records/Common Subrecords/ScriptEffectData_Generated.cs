@@ -1425,7 +1425,7 @@ namespace Mutagen.Bethesda.Oblivion
         public IFormLinkGetter<IScriptGetter> Script => FormLinkBinaryTranslation.Instance.OverlayFactory<IScriptGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public MagicSchool MagicSchool => _structData.Span.Length <= 0x4 ? default(MagicSchool) : (MagicSchool)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
         public IEDIDLinkGetter<IMagicEffectGetter> VisualEffect => _structData.Length <= 0x8 ? EDIDLink<IMagicEffectGetter>.Null : new EDIDLink<IMagicEffectGetter>(new RecordType(BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4))));
-        public ScriptEffect.Flag Flags => _structData.Span.Length <= 0xC ? default(ScriptEffect.Flag) : (ScriptEffect.Flag)_structData.Span.Slice(0xC, 0x1)[0];
+        public ScriptEffect.Flag Flags => _structData.Span.Length <= 0xC ? default(ScriptEffect.Flag) : EnumBinaryTranslation<ScriptEffect.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0xC, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0xD ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0xD, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

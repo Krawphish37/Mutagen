@@ -1345,7 +1345,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region Type
         private int _TypeLocation => _TNAMLocation!.Value.Min;
         private bool _Type_IsSet => _TNAMLocation.HasValue && _TNAMLocation!.Value.Max - _TypeLocation + 1 >= 1;
-        public PlacedObjectMapMarker.Types Type => _Type_IsSet ? (PlacedObjectMapMarker.Types)_recordData.Span.Slice(_TypeLocation, 0x1)[0] : default(PlacedObjectMapMarker.Types);
+        public PlacedObjectMapMarker.Types Type => _Type_IsSet ? EnumBinaryTranslation<PlacedObjectMapMarker.Types, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_TypeLocation, 0x1)[0], 1) : default(PlacedObjectMapMarker.Types);
         #endregion
         #region Unknown
         private int _UnknownLocation => _TNAMLocation!.Value.Min + 0x1;

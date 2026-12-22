@@ -1324,7 +1324,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public Int32 Index => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x4, 0xC).ToArray();
-        public Script.LocalVariableFlag Flags => (Script.LocalVariableFlag)_structData.Span.Slice(0x10, 0x1)[0];
+        public Script.LocalVariableFlag Flags => EnumBinaryTranslation<Script.LocalVariableFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x10, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown3 => _structData.Span.Slice(0x11, 0x3).ToArray();
         public Int32 Unknown2 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
         partial void CustomFactoryEnd(

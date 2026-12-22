@@ -1709,7 +1709,7 @@ namespace Mutagen.Bethesda.Skyrim
         public Int16 CalcMaxLevel => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0xC, 0x2));
         public Int16 SpeedMultiplier => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0xE, 0x2));
         public Int16 DispositionBase => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x10, 0x2));
-        public NpcConfiguration.TemplateFlag TemplateFlags => (NpcConfiguration.TemplateFlag)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x12, 0x2));
+        public NpcConfiguration.TemplateFlag TemplateFlags => EnumBinaryTranslation<NpcConfiguration.TemplateFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x12, 0x2)), 2);
         public Int16 HealthOffset => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x14, 0x2));
         public Int16 BleedoutOverride => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x16, 0x2));
         partial void CustomFactoryEnd(

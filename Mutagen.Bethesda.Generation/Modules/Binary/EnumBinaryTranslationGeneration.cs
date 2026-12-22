@@ -80,6 +80,16 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
         return v < 0 && eType.ByteLength < 4 ? v & ((1 << (8 * eType.ByteLength)) - 1) : v;
     }
 
+    /// <summary>
+    /// The test for the stored "none": all ones in a narrow field reads as -1 where the enum names -1, else as 255 (or 65535)
+    /// </summary>
+    private static string FallbackTest(EnumType eType, string expr)
+    {
+        var stored = StoredFallback(eType);
+        var v = eType.NullableFallbackInt!.Value;
+        return stored == v ? $"{expr} == {v}" : $"({expr} == {stored} || {expr} == {v})";
+    }
+
     public override async Task GenerateCopyIn(
         StructuredStringBuilder sb,
         ObjectGeneration objGen,
@@ -113,7 +123,7 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
         if (eType.NullableFallbackInt != null)
         {
             // The stored "none" value (a -1 in a one-byte field is read as 255) means no value, as in the overlay
-            sb.AppendLine($"if ({itemAccessor} is {{}} {typeGen.Name}Stored && ((int){typeGen.Name}Stored) == {StoredFallback(eType)}) {itemAccessor} = null;");
+            sb.AppendLine($"if ({itemAccessor} is {{}} {typeGen.Name}Stored && {FallbackTest(eType, $"((int){typeGen.Name}Stored)")}) {itemAccessor} = null;");
         }
     }
 
@@ -237,7 +247,7 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
                         sb.AppendLine($"if (!_{typeGen.Name}_IsSet) return null;");
                     }
                     sb.AppendLine($"var val = {getType};");
-                    sb.AppendLine($"if (((int)val) == {StoredFallback(eType)}) return null;");
+                    sb.AppendLine($"if ({FallbackTest(eType, "((int)val)")}) return null;");
                     sb.AppendLine("return val;");
                 }
             }
@@ -310,6 +320,11 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
                 break;
             default:
                 throw new NotImplementedException();
+        }
+        if (eType.ByteLength is 1 or 2)
+        {
+            // all ones in a narrow field is -1 where the enum names -1 and not 255 (or 65535), as in the full read
+            return $"{NamespacePrefix}EnumBinaryTranslation<{eType.NoNullTypeName}, {Module.ReaderClass}, {Module.WriterClass}>.ConvertNarrow({retrieval}, {eType.ByteLength})";
         }
         if (eType.IsGeneric)
         {

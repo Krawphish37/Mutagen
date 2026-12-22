@@ -1197,8 +1197,8 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
-        public BipedFlag BipedFlags => (BipedFlag)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x0, 0x2));
-        public EquipmentFlag GeneralFlags => (EquipmentFlag)_structData.Span.Slice(0x2, 0x1)[0];
+        public BipedFlag BipedFlags => EnumBinaryTranslation<BipedFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x0, 0x2)), 2);
+        public EquipmentFlag GeneralFlags => EnumBinaryTranslation<EquipmentFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x2, 0x1)[0], 1);
         public Byte Unknown => _structData.Span[0x3];
         partial void CustomFactoryEnd(
             OverlayStream stream,

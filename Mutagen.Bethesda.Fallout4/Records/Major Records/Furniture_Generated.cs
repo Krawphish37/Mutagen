@@ -4871,7 +4871,7 @@ namespace Mutagen.Bethesda.Fallout4
                     item.UsesSkill = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
-                    if (item.UsesSkill is {} UsesSkillStored && ((int)UsesSkillStored) == 255) item.UsesSkill = null;
+                    if (item.UsesSkill is {} UsesSkillStored && (((int)UsesSkillStored) == 255 || ((int)UsesSkillStored) == -1)) item.UsesSkill = null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Furniture_FieldIndex.UsesSkill;
                 }
@@ -5121,7 +5121,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region BenchType
         private int _BenchTypeLocation => _WBDTLocation!.Value.Min;
         private bool _BenchType_IsSet => _WBDTLocation.HasValue && _WBDTLocation!.Value.Max - _BenchTypeLocation + 1 >= 1;
-        public Furniture.BenchTypes BenchType => _BenchType_IsSet ? (Furniture.BenchTypes)_recordData.Span.Slice(_BenchTypeLocation, 0x1)[0] : default(Furniture.BenchTypes);
+        public Furniture.BenchTypes BenchType => _BenchType_IsSet ? EnumBinaryTranslation<Furniture.BenchTypes, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_BenchTypeLocation, 0x1)[0], 1) : default(Furniture.BenchTypes);
         #endregion
         #region UsesSkill
         private int _UsesSkillLocation => _WBDTLocation!.Value.Min + 0x1;
@@ -5131,8 +5131,8 @@ namespace Mutagen.Bethesda.Fallout4
             get
             {
                 if (!_UsesSkill_IsSet) return null;
-                var val = (Skill)_recordData.Span.Slice(_UsesSkillLocation, 0x1)[0];
-                if (((int)val) == 255) return null;
+                var val = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_UsesSkillLocation, 0x1)[0], 1);
+                if ((((int)val) == 255 || ((int)val) == -1)) return null;
                 return val;
             }
         }

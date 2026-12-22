@@ -1072,7 +1072,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
 
-        public Package.ServiceFlag Flags => (Package.ServiceFlag)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x0, 0x2));
+        public Package.ServiceFlag Flags => EnumBinaryTranslation<Package.ServiceFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x0, 0x2)), 2);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

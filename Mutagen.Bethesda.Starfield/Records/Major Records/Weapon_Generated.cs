@@ -13845,7 +13845,7 @@ namespace Mutagen.Bethesda.Starfield
         #region HitBehavior
         private int _HitBehaviorLocation => _WDMGLocation!.Value.Min + 0x19;
         private bool _HitBehavior_IsSet => _WDMGLocation.HasValue && _WDMGLocation!.Value.Max - _HitBehaviorLocation + 1 >= 1;
-        public HitBehavior HitBehavior => _HitBehavior_IsSet ? (HitBehavior)_recordData.Span.Slice(_HitBehaviorLocation, 0x1)[0] : default(HitBehavior);
+        public HitBehavior HitBehavior => _HitBehavior_IsSet ? EnumBinaryTranslation<HitBehavior, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_HitBehaviorLocation, 0x1)[0], 1) : default(HitBehavior);
         #endregion
         #region Resistance
         private int _ResistanceLocation => _WDMGLocation!.Value.Min + 0x1A;
@@ -13897,7 +13897,7 @@ namespace Mutagen.Bethesda.Starfield
         #region FiringType
         private int _FiringTypeLocation => _WFIRLocation!.Value.Min;
         private bool _FiringType_IsSet => _WFIRLocation.HasValue && _WFIRLocation!.Value.Max - _FiringTypeLocation + 1 >= 1;
-        public Weapon.FiringTypeEnum FiringType => _FiringType_IsSet ? (Weapon.FiringTypeEnum)_recordData.Span.Slice(_FiringTypeLocation, 0x1)[0] : default(Weapon.FiringTypeEnum);
+        public Weapon.FiringTypeEnum FiringType => _FiringType_IsSet ? EnumBinaryTranslation<Weapon.FiringTypeEnum, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FiringTypeLocation, 0x1)[0], 1) : default(Weapon.FiringTypeEnum);
         #endregion
         #region BurstCount
         private int _BurstCountLocation => _WFIRLocation!.Value.Min + 0x1;

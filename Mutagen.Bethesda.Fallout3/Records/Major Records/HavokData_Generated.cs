@@ -1192,7 +1192,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
 
-        public HavokData.MaterialType Material => (HavokData.MaterialType)_structData.Span.Slice(0x0, 0x1)[0];
+        public HavokData.MaterialType Material => EnumBinaryTranslation<HavokData.MaterialType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public Byte Friction => _structData.Span[0x1];
         public Byte Restitution => _structData.Span[0x2];
         partial void CustomFactoryEnd(

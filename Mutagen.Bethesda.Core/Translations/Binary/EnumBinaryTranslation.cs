@@ -82,7 +82,7 @@ public sealed class EnumBinaryTranslation<TEnum, TReader, TWriter>
 
     private TEnum ParseValue(IBinaryReadStream reader, long length)
     {
-        var i = length switch
+        long i = length switch
         {
             1 => reader.ReadUInt8(),
             2 => reader.ReadUInt16(),
@@ -90,7 +90,28 @@ public sealed class EnumBinaryTranslation<TEnum, TReader, TWriter>
             8 => reader.ReadInt64(),
             _ => throw new NotImplementedException(),
         };
-        return Enums<TEnum>.Convert(i);
+        return Enums<TEnum>.Convert(NoneOfNarrow(i, length));
+    }
+
+    private static readonly long[] Named = Enum.GetValuesAsUnderlyingType(typeof(TEnum)).Cast<object>()
+        .Select(v => v is ulong u ? unchecked((long)u) : Convert.ToInt64(v)).ToArray();
+    private static readonly bool NamesMinusOne = Enum.GetUnderlyingType(typeof(TEnum)) is var t
+        && (t == typeof(int) || t == typeof(long) || t == typeof(short) || t == typeof(sbyte)) && Named.Contains(-1L);
+    private static readonly bool Names255 = Named.Contains(0xFFL);
+    private static readonly bool Names65535 = Named.Contains(0xFFFFL);
+
+    /// <summary>
+    /// A one- or two-byte value of all ones is -1 stored in fewer bytes: for an enum that names -1 ("none") and not 255
+    /// (or 65535), it reads as -1, and is written back as all ones (Fallout 3 BPND actor value, RACE skill boosts)
+    /// </summary>
+    public static TEnum ConvertNarrow(long i, int length) => Enums<TEnum>.Convert(NoneOfNarrow(i, length));
+
+    private static long NoneOfNarrow(long i, long length)
+    {
+        if (!NamesMinusOne) return i;
+        if (length == 1 && i == 0xFF && !Names255) return -1;
+        if (length == 2 && i == 0xFFFF && !Names65535) return -1;
+        return i;
     }
 
     public TEnum ParseValue(TReader reader)
@@ -219,6 +240,6 @@ public sealed class EnumBinaryTranslation<TEnum, TReader, TWriter>
             default:
                 throw new NotImplementedException();
         }
-        return Enums<TEnum>.Convert(val);
+        return Enums<TEnum>.Convert(NoneOfNarrow(val, enumLength));
     }
 }

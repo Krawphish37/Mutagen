@@ -1192,7 +1192,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
 
-        public SoundOutputModel.Flag Flags => (SoundOutputModel.Flag)_structData.Span.Slice(0x0, 0x1)[0];
+        public SoundOutputModel.Flag Flags => EnumBinaryTranslation<SoundOutputModel.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public UInt16 Unknown => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x1, 0x2));
         public Byte ReverbSendPercent => _structData.Span[0x3];
         partial void CustomFactoryEnd(

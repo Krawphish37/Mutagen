@@ -1537,8 +1537,8 @@ namespace Mutagen.Bethesda.Fallout3
         }
 
         public Package.WeaponFlag WeaponFlags => (Package.WeaponFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
-        public Package.FireRate FireRate => (Package.FireRate)_structData.Span.Slice(0x4, 0x1)[0];
-        public Package.FireCount FireCount => (Package.FireCount)_structData.Span.Slice(0x5, 0x1)[0];
+        public Package.FireRate FireRate => EnumBinaryTranslation<Package.FireRate, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x4, 0x1)[0], 1);
+        public Package.FireCount FireCount => EnumBinaryTranslation<Package.FireCount, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x5, 0x1)[0], 1);
         public UInt16 NumberOfBursts => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x6, 0x2));
         public UInt16 ShootsPerVolleyMin => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x8, 0x2));
         public UInt16 ShootsPerVolleyMax => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0xA, 0x2));

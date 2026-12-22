@@ -1307,8 +1307,8 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
-        public Month Month => (Month)_structData.Span.Slice(0x0, 0x1)[0];
-        public Weekday DayOfWeek => (Weekday)_structData.Span.Slice(0x1, 0x1)[0];
+        public Month Month => EnumBinaryTranslation<Month, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
+        public Weekday DayOfWeek => EnumBinaryTranslation<Weekday, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x1, 0x1)[0], 1);
         public Byte Day => _structData.Span[0x2];
         public Byte Time => _structData.Span[0x3];
         public Int32 Duration => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));

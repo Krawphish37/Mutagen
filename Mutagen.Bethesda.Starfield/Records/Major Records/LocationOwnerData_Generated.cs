@@ -1326,7 +1326,7 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkGetter<ILocationOwnerGetter> Owner => FormLinkBinaryTranslation.Instance.OverlayFactory<ILocationOwnerGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public SByte FactionRank => (sbyte)_structData.Slice(0x4, 0x1)[0];
         public SByte EncounterMinLevel => (sbyte)_structData.Slice(0x5, 0x1)[0];
-        public LocationOwnerData.EncounterFlag EncounterFlags => (LocationOwnerData.EncounterFlag)_structData.Span.Slice(0x6, 0x1)[0];
+        public LocationOwnerData.EncounterFlag EncounterFlags => EnumBinaryTranslation<LocationOwnerData.EncounterFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x6, 0x1)[0], 1);
         public SByte EncounterMaxLevel => (sbyte)_structData.Slice(0x7, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -2492,7 +2492,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x1C;
         private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public Grass.GrassFlag Flags => _Flags_IsSet ? (Grass.GrassFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Grass.GrassFlag);
+        public Grass.GrassFlag Flags => _Flags_IsSet ? EnumBinaryTranslation<Grass.GrassFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(Grass.GrassFlag);
         #endregion
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min + 0x1D;

@@ -1321,7 +1321,7 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public MagicEffectSound.VersioningBreaks Versioning { get; private set; }
-        public MagicEffectSound.SoundType Type => (MagicEffectSound.SoundType)_structData.Span.Slice(0x0, 0x1)[0];
+        public MagicEffectSound.SoundType Type => EnumBinaryTranslation<MagicEffectSound.SoundType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public ISoundReferenceGetter Sound => SoundReferenceBinaryOverlay.SoundReferenceFactory(_structData.Slice(0x1), _package, default(TypedParseParams));
         #region Unknown
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x29 ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x29, 0x3).ToArray();

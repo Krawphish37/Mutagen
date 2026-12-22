@@ -11013,7 +11013,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region ReloadAnimation
         private int _ReloadAnimationLocation => _DNAMLocation!.Value.Min + 0xF;
         private bool _ReloadAnimation_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ReloadAnimationLocation + 1 >= 1;
-        public Weapon.ReloadAnim ReloadAnimation => _ReloadAnimation_IsSet ? (Weapon.ReloadAnim)_recordData.Span.Slice(_ReloadAnimationLocation, 0x1)[0] : default(Weapon.ReloadAnim);
+        public Weapon.ReloadAnim ReloadAnimation => _ReloadAnimation_IsSet ? EnumBinaryTranslation<Weapon.ReloadAnim, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_ReloadAnimationLocation, 0x1)[0], 1) : default(Weapon.ReloadAnim);
         #endregion
         #region MinSpread
         private int _MinSpreadLocation => _DNAMLocation!.Value.Min + 0x10;
@@ -11053,7 +11053,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region AttackAnimation
         private int _AttackAnimationLocation => _DNAMLocation!.Value.Min + 0x29;
         private bool _AttackAnimation_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AttackAnimationLocation + 1 >= 1;
-        public Weapon.AttackAnim AttackAnimation => _AttackAnimation_IsSet ? (Weapon.AttackAnim)_recordData.Span.Slice(_AttackAnimationLocation, 0x1)[0] : default(Weapon.AttackAnim);
+        public Weapon.AttackAnim AttackAnimation => _AttackAnimation_IsSet ? EnumBinaryTranslation<Weapon.AttackAnim, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_AttackAnimationLocation, 0x1)[0], 1) : default(Weapon.AttackAnim);
         #endregion
         #region ProjectileCount
         private int _ProjectileCountLocation => _DNAMLocation!.Value.Min + 0x2A;
@@ -11063,7 +11063,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region EmbeddedWeaponActorValue
         private int _EmbeddedWeaponActorValueLocation => _DNAMLocation!.Value.Min + 0x2B;
         private bool _EmbeddedWeaponActorValue_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _EmbeddedWeaponActorValueLocation + 1 >= 1;
-        public Weapon.EmbeddedWeaponAV EmbeddedWeaponActorValue => _EmbeddedWeaponActorValue_IsSet ? (Weapon.EmbeddedWeaponAV)_recordData.Span.Slice(_EmbeddedWeaponActorValueLocation, 0x1)[0] : default(Weapon.EmbeddedWeaponAV);
+        public Weapon.EmbeddedWeaponAV EmbeddedWeaponActorValue => _EmbeddedWeaponActorValue_IsSet ? EnumBinaryTranslation<Weapon.EmbeddedWeaponAV, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_EmbeddedWeaponActorValueLocation, 0x1)[0], 1) : default(Weapon.EmbeddedWeaponAV);
         #endregion
         #region MinRange
         private int _MinRangeLocation => _DNAMLocation!.Value.Min + 0x2C;
@@ -11235,7 +11235,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region ReloadAnimationMod
         private int _ReloadAnimationModLocation => _DNAMLocation!.Value.Min + 0xAD;
         private bool _ReloadAnimationMod_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break4) && _DNAMLocation!.Value.Max - _ReloadAnimationModLocation + 1 >= 1;
-        public Weapon.ReloadAnim ReloadAnimationMod => _ReloadAnimationMod_IsSet ? (Weapon.ReloadAnim)_recordData.Span.Slice(_ReloadAnimationModLocation, 0x1)[0] : default(Weapon.ReloadAnim);
+        public Weapon.ReloadAnim ReloadAnimationMod => _ReloadAnimationMod_IsSet ? EnumBinaryTranslation<Weapon.ReloadAnim, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_ReloadAnimationModLocation, 0x1)[0], 1) : default(Weapon.ReloadAnim);
         #endregion
         #region DnamUnknown2
         private int _DnamUnknown2Location => _DNAMLocation!.Value.Min + 0xAE;

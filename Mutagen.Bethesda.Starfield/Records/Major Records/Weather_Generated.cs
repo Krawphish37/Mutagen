@@ -8043,7 +8043,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0xB;
         private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public Weather.Flag Flags => _Flags_IsSet ? (Weather.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Weather.Flag);
+        public Weather.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<Weather.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(Weather.Flag);
         #endregion
         #region LightningColor
         private int _LightningColorLocation => _DATALocation!.Value.Min + 0xC;

@@ -1493,7 +1493,7 @@ namespace Mutagen.Bethesda.Oblivion
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 2,
-                        getter: (s, p) => (MapMarker.Type)BinaryPrimitives.ReadUInt16LittleEndian(s));
+                        getter: (s, p) => EnumBinaryTranslation<MapMarker.Type, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(s), 2));
                     return (int)MapMarker_FieldIndex.Types;
                 }
                 default:

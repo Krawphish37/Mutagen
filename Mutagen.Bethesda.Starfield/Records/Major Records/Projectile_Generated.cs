@@ -5464,7 +5464,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Type
         private int _TypeLocation => UnknownPRODString1EndingPos + 0x8;
         private bool _Type_IsSet => _PRODLocation.HasValue && _PRODLocation!.Value.Max - _TypeLocation + 1 >= 1;
-        public Projectile.TypeEnum Type => _Type_IsSet ? (Projectile.TypeEnum)_recordData.Span.Slice(_TypeLocation, 0x1)[0] : default(Projectile.TypeEnum);
+        public Projectile.TypeEnum Type => _Type_IsSet ? EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_TypeLocation, 0x1)[0], 1) : default(Projectile.TypeEnum);
         #endregion
         #region UnknownPRODString2
         private int _UnknownPRODString2Location => UnknownPRODString1EndingPos + 0x9;

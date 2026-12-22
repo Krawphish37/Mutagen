@@ -1657,7 +1657,7 @@ namespace Mutagen.Bethesda.Skyrim
         public Single Shininess => _structData.Slice(0x14, 0x4).Float();
         public Single ParallaxScale => _structData.Slice(0x18, 0x4).Float();
         public Byte ParallaxPasses => _structData.Span[0x1C];
-        public Decal.Flag Flags => (Decal.Flag)_structData.Span.Slice(0x1D, 0x1)[0];
+        public Decal.Flag Flags => EnumBinaryTranslation<Decal.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x1D, 0x1)[0], 1);
         public UInt16 Unknown => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x1E, 0x2));
         public Color Color => _structData.Slice(0x20, 0x4).ReadColor(ColorBinaryType.Alpha);
         partial void CustomFactoryEnd(

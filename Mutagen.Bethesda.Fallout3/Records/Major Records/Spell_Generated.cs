@@ -2030,7 +2030,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _SPITLocation!.Value.Min + 0xC;
         private bool _Flags_IsSet => _SPITLocation.HasValue && _SPITLocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public Spell.SpellFlag Flags => _Flags_IsSet ? (Spell.SpellFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Spell.SpellFlag);
+        public Spell.SpellFlag Flags => _Flags_IsSet ? EnumBinaryTranslation<Spell.SpellFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(Spell.SpellFlag);
         #endregion
         #region Unknown
         private int _UnknownLocation => _SPITLocation!.Value.Min + 0xD;

@@ -1328,7 +1328,7 @@ namespace Mutagen.Bethesda.Fallout3
         public CellGrid.VersioningBreaks Versioning { get; private set; }
         public Int32 GridX => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public Int32 GridY => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
-        public Cell.LandFlag LandFlags => _structData.Span.Length <= 0x8 ? default(Cell.LandFlag) : (Cell.LandFlag)_structData.Span.Slice(0x8, 0x1)[0];
+        public Cell.LandFlag LandFlags => _structData.Span.Length <= 0x8 ? default(Cell.LandFlag) : EnumBinaryTranslation<Cell.LandFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x8, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x9 ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x9, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

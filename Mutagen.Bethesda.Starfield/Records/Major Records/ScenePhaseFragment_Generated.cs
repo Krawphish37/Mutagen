@@ -1294,7 +1294,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public ScenePhaseFragment.Flag Flags => (ScenePhaseFragment.Flag)_structData.Span.Slice(0x0, 0x1)[0];
+        public ScenePhaseFragment.Flag Flags => EnumBinaryTranslation<ScenePhaseFragment.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public Byte Index => _structData.Span[0x1];
         public UInt32 Unknown => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x2, 0x4));
         #region ScriptName

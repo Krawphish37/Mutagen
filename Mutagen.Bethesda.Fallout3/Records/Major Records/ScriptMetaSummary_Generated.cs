@@ -1379,7 +1379,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Int32 CompiledSize => GetCompiledSizeCustom(location: 0x8);
         #endregion
         public UInt32 VariableCount => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4));
-        public ScriptFields.ScriptType Type => (ScriptFields.ScriptType)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x10, 0x2));
+        public ScriptFields.ScriptType Type => EnumBinaryTranslation<ScriptFields.ScriptType, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x10, 0x2)), 2);
         public UInt16 Enabled => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x12, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,

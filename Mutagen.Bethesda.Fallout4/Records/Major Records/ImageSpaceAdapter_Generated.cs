@@ -13556,7 +13556,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region DepthOfFieldFlags
         private int _DepthOfFieldFlagsLocation => _DNAMLocation!.Value.Min + 0xE1;
         private bool _DepthOfFieldFlags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DepthOfFieldFlagsLocation + 1 >= 1;
-        public ImageSpaceAdapter.DepthOfFieldFlag DepthOfFieldFlags => _DepthOfFieldFlags_IsSet ? (ImageSpaceAdapter.DepthOfFieldFlag)_recordData.Span.Slice(_DepthOfFieldFlagsLocation, 0x1)[0] : default(ImageSpaceAdapter.DepthOfFieldFlag);
+        public ImageSpaceAdapter.DepthOfFieldFlag DepthOfFieldFlags => _DepthOfFieldFlags_IsSet ? EnumBinaryTranslation<ImageSpaceAdapter.DepthOfFieldFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_DepthOfFieldFlagsLocation, 0x1)[0], 1) : default(ImageSpaceAdapter.DepthOfFieldFlag);
         #endregion
         #region Unknown4
         private int _Unknown4Location => _DNAMLocation!.Value.Min + 0xE2;

@@ -1192,7 +1192,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.Teaches = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
-            if (item.Teaches is {} TeachesStored && ((int)TeachesStored) == 255) item.Teaches = null;
+            if (item.Teaches is {} TeachesStored && (((int)TeachesStored) == 255 || ((int)TeachesStored) == -1)) item.Teaches = null;
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value");
             item.Value = frame.ReadUInt32();
@@ -1265,14 +1265,14 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
-        public Book.BookFlag Flags => (Book.BookFlag)_structData.Span.Slice(0x0, 0x1)[0];
+        public Book.BookFlag Flags => EnumBinaryTranslation<Book.BookFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         #region Teaches
         public Skill? Teaches
         {
             get
             {
-                var val = (Skill)_structData.Span.Slice(0x1, 0x1)[0];
-                if (((int)val) == 255) return null;
+                var val = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x1, 0x1)[0], 1);
+                if ((((int)val) == 255 || ((int)val) == -1)) return null;
                 return val;
             }
         }

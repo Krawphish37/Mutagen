@@ -1593,7 +1593,7 @@ namespace Mutagen.Bethesda.Fallout3
         public UInt16 SpeedMultiplier => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0xE, 0x2));
         public Single Karma => _structData.Slice(0x10, 0x4).Float();
         public Int16 DispositionBase => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x14, 0x2));
-        public Creature.TemplateFlag TemplateFlags => (Creature.TemplateFlag)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x16, 0x2));
+        public Creature.TemplateFlag TemplateFlags => EnumBinaryTranslation<Creature.TemplateFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x16, 0x2)), 2);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

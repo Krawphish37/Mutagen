@@ -1389,9 +1389,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public Package.Flag SetFlags => (Package.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         public Package.Flag ClearFlags => (Package.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
-        public Package.InterruptFlag SetInterruptFlags => (Package.InterruptFlag)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x8, 0x2));
-        public Package.InterruptFlag ClearInterruptFlags => (Package.InterruptFlag)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0xA, 0x2));
-        public Package.Speed PreferredSpeed => (Package.Speed)_structData.Span.Slice(0xC, 0x1)[0];
+        public Package.InterruptFlag SetInterruptFlags => EnumBinaryTranslation<Package.InterruptFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x8, 0x2)), 2);
+        public Package.InterruptFlag ClearInterruptFlags => EnumBinaryTranslation<Package.InterruptFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0xA, 0x2)), 2);
+        public Package.Speed PreferredSpeed => EnumBinaryTranslation<Package.Speed, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0xC, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0xD, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

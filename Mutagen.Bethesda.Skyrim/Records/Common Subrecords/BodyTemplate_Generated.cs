@@ -1351,7 +1351,7 @@ namespace Mutagen.Bethesda.Skyrim
         public BipedObjectFlag FirstPersonFlags => (BipedObjectFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         #region Flags
         private bool _Flags_IsSet => _package.FormVersion!.FormVersion!.Value < 44;
-        public BodyTemplate.Flag Flags => _Flags_IsSet ? (BodyTemplate.Flag)_structData.Span.Slice(0x4, 0x1)[0] : default(BodyTemplate.Flag);
+        public BodyTemplate.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<BodyTemplate.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x4, 0x1)[0], 1) : default(BodyTemplate.Flag);
         int FlagsVersioningOffset => _package.FormVersion!.FormVersion!.Value >= 44 ? -1 : 0;
         #endregion
         #region Unknown

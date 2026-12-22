@@ -1266,9 +1266,9 @@ namespace Mutagen.Bethesda.Oblivion
         }
 
         public DialogItemData.VersioningBreaks Versioning { get; private set; }
-        public DialogType DialogType => (DialogType)_structData.Span.Slice(0x0, 0x1)[0];
+        public DialogType DialogType => EnumBinaryTranslation<DialogType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public Byte Unknown => _structData.Span[0x1];
-        public DialogItem.Flag Flags => _structData.Span.Length <= 0x2 ? default(DialogItem.Flag) : (DialogItem.Flag)_structData.Span.Slice(0x2, 0x1)[0];
+        public DialogItem.Flag Flags => _structData.Span.Length <= 0x2 ? default(DialogItem.Flag) : EnumBinaryTranslation<DialogItem.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x2, 0x1)[0], 1);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -2601,7 +2601,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region Result
         private int _ResultLocation => _DATALocation!.Value.Min + 0x15;
         private bool _Result_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ResultLocation + 1 >= 1;
-        public Impact.ResultType Result => _Result_IsSet ? (Impact.ResultType)_recordData.Span.Slice(_ResultLocation, 0x1)[0] : default(Impact.ResultType);
+        public Impact.ResultType Result => _Result_IsSet ? EnumBinaryTranslation<Impact.ResultType, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_ResultLocation, 0x1)[0], 1) : default(Impact.ResultType);
         #endregion
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min + 0x16;

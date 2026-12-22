@@ -3899,12 +3899,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region Flags
         private int _FlagsLocation => _DNAMLocation!.Value.Min;
         private bool _Flags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FlagsLocation + 1 >= 2;
-        public Projectile.Flag Flags => _Flags_IsSet ? (Projectile.Flag)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x2)) : default(Projectile.Flag);
+        public Projectile.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<Projectile.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x2)), 2) : default(Projectile.Flag);
         #endregion
         #region Type
         private int _TypeLocation => _DNAMLocation!.Value.Min + 0x2;
         private bool _Type_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _TypeLocation + 1 >= 2;
-        public Projectile.TypeEnum Type => _Type_IsSet ? (Projectile.TypeEnum)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x2)) : default(Projectile.TypeEnum);
+        public Projectile.TypeEnum Type => _Type_IsSet ? EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x2)), 2) : default(Projectile.TypeEnum);
         #endregion
         #region Gravity
         private int _GravityLocation => _DNAMLocation!.Value.Min + 0x4;

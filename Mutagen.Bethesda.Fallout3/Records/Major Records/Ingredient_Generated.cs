@@ -2583,7 +2583,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _ENITLocation!.Value.Min + 0x4;
         private bool _Flags_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public Ingredient.IngredientFlag Flags => _Flags_IsSet ? (Ingredient.IngredientFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Ingredient.IngredientFlag);
+        public Ingredient.IngredientFlag Flags => _Flags_IsSet ? EnumBinaryTranslation<Ingredient.IngredientFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(Ingredient.IngredientFlag);
         #endregion
         #region Unknown
         private int _UnknownLocation => _ENITLocation!.Value.Min + 0x5;

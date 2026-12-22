@@ -2573,7 +2573,7 @@ namespace Mutagen.Bethesda.Fallout3
                     item.Skill = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
-                    if (item.Skill is {} SkillStored && ((int)SkillStored) == 255) item.Skill = null;
+                    if (item.Skill is {} SkillStored && (((int)SkillStored) == 255 || ((int)SkillStored) == -1)) item.Skill = null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Value");
@@ -2687,7 +2687,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min;
         private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public Book.BookFlag Flags => _Flags_IsSet ? (Book.BookFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Book.BookFlag);
+        public Book.BookFlag Flags => _Flags_IsSet ? EnumBinaryTranslation<Book.BookFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(Book.BookFlag);
         #endregion
         #region Skill
         private int _SkillLocation => _DATALocation!.Value.Min + 0x1;
@@ -2697,8 +2697,8 @@ namespace Mutagen.Bethesda.Fallout3
             get
             {
                 if (!_Skill_IsSet) return null;
-                var val = (Skill)_recordData.Span.Slice(_SkillLocation, 0x1)[0];
-                if (((int)val) == 255) return null;
+                var val = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_SkillLocation, 0x1)[0], 1);
+                if ((((int)val) == 255 || ((int)val) == -1)) return null;
                 return val;
             }
         }

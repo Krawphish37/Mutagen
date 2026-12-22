@@ -3309,7 +3309,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region Flags
         private int _FlagsLocation => _DNAMLocation!.Value.Min + 0x4;
         private bool _Flags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public Ammunition.Flag Flags => _Flags_IsSet ? (Ammunition.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Ammunition.Flag);
+        public Ammunition.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<Ammunition.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(Ammunition.Flag);
         #endregion
         #region Unknown
         private int _UnknownLocation => _DNAMLocation!.Value.Min + 0x5;

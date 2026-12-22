@@ -1857,11 +1857,11 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
-        public Creature.Types Type => (Creature.Types)_structData.Span.Slice(0x0, 0x1)[0];
+        public Creature.Types Type => EnumBinaryTranslation<Creature.Types, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public Byte CombatSkill => _structData.Span[0x1];
         public Byte MagicSkill => _structData.Span[0x2];
         public Byte StealthSkill => _structData.Span[0x3];
-        public SoulLevel SoulLevel => (SoulLevel)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x4, 0x2));
+        public SoulLevel SoulLevel => EnumBinaryTranslation<SoulLevel, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x4, 0x2)), 2);
         public UInt32 Health => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x6, 0x4));
         public UInt16 AttackDamage => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0xA, 0x2));
         public Byte Strength => _structData.Span[0xC];

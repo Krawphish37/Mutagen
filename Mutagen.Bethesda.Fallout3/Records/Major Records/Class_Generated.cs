@@ -2255,7 +2255,7 @@ namespace Mutagen.Bethesda.Fallout3
                     item.Teaches = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
-                    if (item.Teaches is {} TeachesStored && ((int)TeachesStored) == 255) item.Teaches = null;
+                    if (item.Teaches is {} TeachesStored && (((int)TeachesStored) == 255 || ((int)TeachesStored) == -1)) item.Teaches = null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxTrainingLevel");
@@ -2383,8 +2383,8 @@ namespace Mutagen.Bethesda.Fallout3
             get
             {
                 if (!_Teaches_IsSet) return null;
-                var val = (Skill)_recordData.Span.Slice(_TeachesLocation, 0x1)[0];
-                if (((int)val) == 255) return null;
+                var val = EnumBinaryTranslation<Skill, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_TeachesLocation, 0x1)[0], 1);
+                if ((((int)val) == 255 || ((int)val) == -1)) return null;
                 return val;
             }
         }

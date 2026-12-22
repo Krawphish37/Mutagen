@@ -1440,7 +1440,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         private int _FlagsLocation => _INDXLocation!.Value.Min + 0x2;
         private bool _Flags_IsSet => _INDXLocation.HasValue && _INDXLocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public QuestStage.Flag Flags => _Flags_IsSet ? (QuestStage.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(QuestStage.Flag);
+        public QuestStage.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<QuestStage.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(QuestStage.Flag);
         #endregion
         #region Unknown
         private int _UnknownLocation => _INDXLocation!.Value.Min + 0x3;

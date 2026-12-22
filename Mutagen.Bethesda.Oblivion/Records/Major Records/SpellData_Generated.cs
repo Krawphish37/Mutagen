@@ -1389,9 +1389,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public Spell.SpellType Type => (Spell.SpellType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         public UInt32 Cost => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
-        public Spell.SpellLevel Level => (Spell.SpellLevel)_structData.Span.Slice(0x8, 0x1)[0];
+        public Spell.SpellLevel Level => EnumBinaryTranslation<Spell.SpellLevel, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x8, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x9, 0x3).ToArray();
-        public Spell.SpellFlag Flag => (Spell.SpellFlag)_structData.Span.Slice(0xC, 0x1)[0];
+        public Spell.SpellFlag Flag => EnumBinaryTranslation<Spell.SpellFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0xC, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown2 => _structData.Span.Slice(0xD, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

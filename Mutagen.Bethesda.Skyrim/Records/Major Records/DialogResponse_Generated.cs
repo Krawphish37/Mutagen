@@ -1929,7 +1929,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region Flags
         private int _FlagsLocation => _TRDTLocation!.Value.Min + 0x14;
         private bool _Flags_IsSet => _TRDTLocation.HasValue && _TRDTLocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public DialogResponse.Flag Flags => _Flags_IsSet ? (DialogResponse.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(DialogResponse.Flag);
+        public DialogResponse.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<DialogResponse.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(DialogResponse.Flag);
         #endregion
         #region Unknown3
         private int _Unknown3Location => _TRDTLocation!.Value.Min + 0x15;

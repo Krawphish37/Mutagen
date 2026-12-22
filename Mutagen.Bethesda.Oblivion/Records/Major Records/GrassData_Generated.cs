@@ -1776,7 +1776,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Single HeightRange => _structData.Slice(0x10, 0x4).Float();
         public Single ColorRange => _structData.Slice(0x14, 0x4).Float();
         public Single WavePeriod => _structData.Slice(0x18, 0x4).Float();
-        public Grass.GrassFlag Flags => (Grass.GrassFlag)_structData.Span.Slice(0x1C, 0x1)[0];
+        public Grass.GrassFlag Flags => EnumBinaryTranslation<Grass.GrassFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x1C, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x1D, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

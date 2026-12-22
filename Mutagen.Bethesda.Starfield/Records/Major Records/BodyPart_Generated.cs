@@ -2577,12 +2577,12 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         private int _FlagsLocation => _BPD2Location!.Value.Min + 0x4;
         private bool _Flags_IsSet => _BPD2Location.HasValue && _BPD2Location!.Value.Max - _FlagsLocation + 1 >= 1;
-        public BodyPart.Flag Flags => _Flags_IsSet ? (BodyPart.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(BodyPart.Flag);
+        public BodyPart.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<BodyPart.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(BodyPart.Flag);
         #endregion
         #region Type
         private int _TypeLocation => _BPD2Location!.Value.Min + 0x5;
         private bool _Type_IsSet => _BPD2Location.HasValue && _BPD2Location!.Value.Max - _TypeLocation + 1 >= 1;
-        public BodyPart.PartType Type => _Type_IsSet ? (BodyPart.PartType)_recordData.Span.Slice(_TypeLocation, 0x1)[0] : default(BodyPart.PartType);
+        public BodyPart.PartType Type => _Type_IsSet ? EnumBinaryTranslation<BodyPart.PartType, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_TypeLocation, 0x1)[0], 1) : default(BodyPart.PartType);
         #endregion
         #region HealthPercent
         private int _HealthPercentLocation => _BPD2Location!.Value.Min + 0x6;

@@ -1137,7 +1137,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
-        public Quest.Flag Flags => (Quest.Flag)_structData.Span.Slice(0x0, 0x1)[0];
+        public Quest.Flag Flags => EnumBinaryTranslation<Quest.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public Byte Priority => _structData.Span[0x1];
         partial void CustomFactoryEnd(
             OverlayStream stream,

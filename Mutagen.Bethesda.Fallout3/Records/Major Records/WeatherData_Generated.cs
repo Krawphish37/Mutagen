@@ -1757,7 +1757,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Byte ThunderLightningBeginFadeIn => _structData.Span[0x8];
         public Byte ThunderLightningEndFadeOut => _structData.Span[0x9];
         public Byte ThunderLightningFrequency => _structData.Span[0xA];
-        public Weather.Classification WeatherClassification => (Weather.Classification)_structData.Span.Slice(0xB, 0x1)[0];
+        public Weather.Classification WeatherClassification => EnumBinaryTranslation<Weather.Classification, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0xB, 0x1)[0], 1);
         public Color LightningColor => _structData.Slice(0xC, 0x3).ReadColor(ColorBinaryType.NoAlpha);
         partial void CustomFactoryEnd(
             OverlayStream stream,

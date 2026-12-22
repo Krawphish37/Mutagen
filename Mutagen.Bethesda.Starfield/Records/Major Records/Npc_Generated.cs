@@ -11056,7 +11056,7 @@ namespace Mutagen.Bethesda.Starfield
         #region UseTemplateActors
         private int _UseTemplateActorsLocation => _ACBSLocation!.Value.Min + 0xE;
         private bool _UseTemplateActors_IsSet => _ACBSLocation.HasValue && _ACBSLocation!.Value.Max - _UseTemplateActorsLocation + 1 >= 2;
-        public Npc.TemplateActorType UseTemplateActors => _UseTemplateActors_IsSet ? (Npc.TemplateActorType)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_UseTemplateActorsLocation, 0x2)) : default(Npc.TemplateActorType);
+        public Npc.TemplateActorType UseTemplateActors => _UseTemplateActors_IsSet ? EnumBinaryTranslation<Npc.TemplateActorType, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_UseTemplateActorsLocation, 0x2)), 2) : default(Npc.TemplateActorType);
         #endregion
         public IReadOnlyList<IRankPlacementGetter> Factions { get; private set; } = [];
         #region DeathItem
@@ -11118,12 +11118,12 @@ namespace Mutagen.Bethesda.Starfield
         #region Aggression
         private int _AggressionLocation => _AIDTLocation!.Value.Min;
         private bool _Aggression_IsSet => _AIDTLocation.HasValue && _AIDTLocation!.Value.Max - _AggressionLocation + 1 >= 1;
-        public Npc.AggressionType Aggression => _Aggression_IsSet ? (Npc.AggressionType)_recordData.Span.Slice(_AggressionLocation, 0x1)[0] : default(Npc.AggressionType);
+        public Npc.AggressionType Aggression => _Aggression_IsSet ? EnumBinaryTranslation<Npc.AggressionType, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_AggressionLocation, 0x1)[0], 1) : default(Npc.AggressionType);
         #endregion
         #region Confidence
         private int _ConfidenceLocation => _AIDTLocation!.Value.Min + 0x1;
         private bool _Confidence_IsSet => _AIDTLocation.HasValue && _AIDTLocation!.Value.Max - _ConfidenceLocation + 1 >= 1;
-        public Npc.ConfidenceType Confidence => _Confidence_IsSet ? (Npc.ConfidenceType)_recordData.Span.Slice(_ConfidenceLocation, 0x1)[0] : default(Npc.ConfidenceType);
+        public Npc.ConfidenceType Confidence => _Confidence_IsSet ? EnumBinaryTranslation<Npc.ConfidenceType, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_ConfidenceLocation, 0x1)[0], 1) : default(Npc.ConfidenceType);
         #endregion
         #region EnergyLevel
         private int _EnergyLevelLocation => _AIDTLocation!.Value.Min + 0x2;
@@ -11133,17 +11133,17 @@ namespace Mutagen.Bethesda.Starfield
         #region Responsibility
         private int _ResponsibilityLocation => _AIDTLocation!.Value.Min + 0x3;
         private bool _Responsibility_IsSet => _AIDTLocation.HasValue && _AIDTLocation!.Value.Max - _ResponsibilityLocation + 1 >= 1;
-        public Npc.ResponsibilityType Responsibility => _Responsibility_IsSet ? (Npc.ResponsibilityType)_recordData.Span.Slice(_ResponsibilityLocation, 0x1)[0] : default(Npc.ResponsibilityType);
+        public Npc.ResponsibilityType Responsibility => _Responsibility_IsSet ? EnumBinaryTranslation<Npc.ResponsibilityType, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_ResponsibilityLocation, 0x1)[0], 1) : default(Npc.ResponsibilityType);
         #endregion
         #region Mood
         private int _MoodLocation => _AIDTLocation!.Value.Min + 0x4;
         private bool _Mood_IsSet => _AIDTLocation.HasValue && _AIDTLocation!.Value.Max - _MoodLocation + 1 >= 1;
-        public Npc.MoodType Mood => _Mood_IsSet ? (Npc.MoodType)_recordData.Span.Slice(_MoodLocation, 0x1)[0] : default(Npc.MoodType);
+        public Npc.MoodType Mood => _Mood_IsSet ? EnumBinaryTranslation<Npc.MoodType, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_MoodLocation, 0x1)[0], 1) : default(Npc.MoodType);
         #endregion
         #region Assistance
         private int _AssistanceLocation => _AIDTLocation!.Value.Min + 0x5;
         private bool _Assistance_IsSet => _AIDTLocation.HasValue && _AIDTLocation!.Value.Max - _AssistanceLocation + 1 >= 1;
-        public Npc.AssistanceType Assistance => _Assistance_IsSet ? (Npc.AssistanceType)_recordData.Span.Slice(_AssistanceLocation, 0x1)[0] : default(Npc.AssistanceType);
+        public Npc.AssistanceType Assistance => _Assistance_IsSet ? EnumBinaryTranslation<Npc.AssistanceType, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_AssistanceLocation, 0x1)[0], 1) : default(Npc.AssistanceType);
         #endregion
         #region UnknownAIDT
         private int _UnknownAIDTLocation => _AIDTLocation!.Value.Min + 0x6;

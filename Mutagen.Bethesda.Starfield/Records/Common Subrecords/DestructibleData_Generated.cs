@@ -1249,7 +1249,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public Int32 Health => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public Byte DESTCount => _structData.Span[0x4];
-        public Destructible.DestructibleFlag Flags => (Destructible.DestructibleFlag)_structData.Span.Slice(0x5, 0x1)[0];
+        public Destructible.DestructibleFlag Flags => EnumBinaryTranslation<Destructible.DestructibleFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x5, 0x1)[0], 1);
         public Int16 Unknown => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x6, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,

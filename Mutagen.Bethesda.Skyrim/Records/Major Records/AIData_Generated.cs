@@ -1652,12 +1652,12 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
         }
 
-        public Aggression Aggression => (Aggression)_structData.Span.Slice(0x0, 0x1)[0];
-        public Confidence Confidence => (Confidence)_structData.Span.Slice(0x1, 0x1)[0];
+        public Aggression Aggression => EnumBinaryTranslation<Aggression, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
+        public Confidence Confidence => EnumBinaryTranslation<Confidence, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x1, 0x1)[0], 1);
         public Byte EnergyLevel => _structData.Span[0x2];
-        public Responsibility Responsibility => (Responsibility)_structData.Span.Slice(0x3, 0x1)[0];
-        public Mood Mood => (Mood)_structData.Span.Slice(0x4, 0x1)[0];
-        public Assistance Assistance => (Assistance)_structData.Span.Slice(0x5, 0x1)[0];
+        public Responsibility Responsibility => EnumBinaryTranslation<Responsibility, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x3, 0x1)[0], 1);
+        public Mood Mood => EnumBinaryTranslation<Mood, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x4, 0x1)[0], 1);
+        public Assistance Assistance => EnumBinaryTranslation<Assistance, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x5, 0x1)[0], 1);
         public Boolean AggroRadiusBehavior => _structData.Slice(0x6, 0x1)[0] >= 1;
         public Byte Unused => _structData.Span[0x7];
         public UInt32 Warn => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4));

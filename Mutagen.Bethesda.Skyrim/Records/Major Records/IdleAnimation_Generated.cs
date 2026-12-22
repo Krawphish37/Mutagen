@@ -2298,7 +2298,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x2;
         private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public IdleAnimation.Flag Flags => _Flags_IsSet ? (IdleAnimation.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(IdleAnimation.Flag);
+        public IdleAnimation.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<IdleAnimation.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(IdleAnimation.Flag);
         #endregion
         #region AnimationGroupSection
         private int _AnimationGroupSectionLocation => _DATALocation!.Value.Min + 0x3;

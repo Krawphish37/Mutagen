@@ -7527,7 +7527,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region AnimationType
         private int _AnimationTypeLocation => _DNAMLocation!.Value.Min + 0x36;
         private bool _AnimationType_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _AnimationTypeLocation + 1 >= 1;
-        public Weapon.AnimationTypes AnimationType => _AnimationType_IsSet ? (Weapon.AnimationTypes)_recordData.Span.Slice(_AnimationTypeLocation, 0x1)[0] : default(Weapon.AnimationTypes);
+        public Weapon.AnimationTypes AnimationType => _AnimationType_IsSet ? EnumBinaryTranslation<Weapon.AnimationTypes, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_AnimationTypeLocation, 0x1)[0], 1) : default(Weapon.AnimationTypes);
         #endregion
         #region SecondaryDamage
         private int _SecondaryDamageLocation => _DNAMLocation!.Value.Min + 0x37;

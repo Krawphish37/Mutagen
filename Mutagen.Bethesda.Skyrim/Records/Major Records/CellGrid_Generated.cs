@@ -1205,7 +1205,7 @@ namespace Mutagen.Bethesda.Skyrim
         }
 
         public P2Int Point => P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0x8));
-        public CellGrid.Flag Flags => (CellGrid.Flag)_structData.Span.Slice(0x8, 0x1)[0];
+        public CellGrid.Flag Flags => EnumBinaryTranslation<CellGrid.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x8, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x9, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -844,7 +844,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
 
-        public T Property => Enums<T>.Convert(_structData.Span.Slice(0x0, 0x1)[0]);
+        public T Property => EnumBinaryTranslation<T, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public Single Step => _structData.Slice(0x1, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,

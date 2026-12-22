@@ -1139,7 +1139,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
-        public Container.ContainerFlag Flags => (Container.ContainerFlag)_structData.Span.Slice(0x0, 0x1)[0];
+        public Container.ContainerFlag Flags => EnumBinaryTranslation<Container.ContainerFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public Single Weight => _structData.Slice(0x1, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,

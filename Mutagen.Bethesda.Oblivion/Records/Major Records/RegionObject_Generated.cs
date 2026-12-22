@@ -1993,7 +1993,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Byte Clustering => _structData.Span[0xC];
         public Byte MinSlope => _structData.Span[0xD];
         public Byte MaxSlope => _structData.Span[0xE];
-        public RegionObject.Flag Flags => (RegionObject.Flag)_structData.Span.Slice(0xF, 0x1)[0];
+        public RegionObject.Flag Flags => EnumBinaryTranslation<RegionObject.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0xF, 0x1)[0], 1);
         public UInt16 RadiusWrtPercent => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x10, 0x2));
         public UInt16 Radius => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x12, 0x2));
         public Single MinHeight => _structData.Slice(0x14, 0x4).Float();

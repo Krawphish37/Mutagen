@@ -1208,7 +1208,7 @@ namespace Mutagen.Bethesda.Fallout3
         }
 
         public BipedData.BipedFlag BipedFlags => (BipedData.BipedFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
-        public BipedData.GeneralFlag GeneralFlags => (BipedData.GeneralFlag)_structData.Span.Slice(0x4, 0x1)[0];
+        public BipedData.GeneralFlag GeneralFlags => EnumBinaryTranslation<BipedData.GeneralFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x4, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x5, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

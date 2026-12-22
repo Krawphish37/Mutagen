@@ -3613,12 +3613,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region Type
         private int _TypeLocation => _DATALocation!.Value.Min;
         private bool _Type_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TypeLocation + 1 >= 1;
-        public DialogTopic.TopicType Type => _Type_IsSet ? (DialogTopic.TopicType)_recordData.Span.Slice(_TypeLocation, 0x1)[0] : default(DialogTopic.TopicType);
+        public DialogTopic.TopicType Type => _Type_IsSet ? EnumBinaryTranslation<DialogTopic.TopicType, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_TypeLocation, 0x1)[0], 1) : default(DialogTopic.TopicType);
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x1;
         private bool _Flags_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(DialogTopic.DATADataType.Break0) && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public DialogTopic.TopicFlag Flags => _Flags_IsSet ? (DialogTopic.TopicFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(DialogTopic.TopicFlag);
+        public DialogTopic.TopicFlag Flags => _Flags_IsSet ? EnumBinaryTranslation<DialogTopic.TopicFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(DialogTopic.TopicFlag);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IDialogResponsesGetter>>? InfoOrderMastersOnly { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IDialogResponsesGetter>>? InfoOrderAllPreviousModules { get; private set; }

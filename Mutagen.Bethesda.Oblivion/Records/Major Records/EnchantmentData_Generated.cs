@@ -1320,7 +1320,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Enchantment.EnchantmentType Type => (Enchantment.EnchantmentType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         public UInt32 ChargeAmount => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public UInt32 EnchantCost => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4));
-        public Enchantment.Flag Flags => (Enchantment.Flag)_structData.Span.Slice(0xC, 0x1)[0];
+        public Enchantment.Flag Flags => EnumBinaryTranslation<Enchantment.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0xC, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0xD, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

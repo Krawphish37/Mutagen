@@ -1265,7 +1265,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public APerkEntryPointEffect.EntryType EntryPoint => (APerkEntryPointEffect.EntryType)_structData.Span.Slice(0x0, 0x1)[0];
+        public APerkEntryPointEffect.EntryType EntryPoint => EnumBinaryTranslation<APerkEntryPointEffect.EntryType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public Byte PerkConditionTabCount => _structData.Span[0x1];
         #region PerkEntryID
         private int? _PerkEntryIDLocation;

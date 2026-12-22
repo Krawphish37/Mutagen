@@ -3447,8 +3447,8 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!_DefaultHairColorsLocation.HasValue) return new GenderedItem<Race.HairColor>(default(Race.HairColor), default(Race.HairColor));
                 var data = HeaderTranslation.ExtractSubrecordMemory(_recordData, _DefaultHairColorsLocation.Value, _package.MetaData.Constants);
                 return new GenderedItem<Race.HairColor>(
-                    (Race.HairColor)data[0],
-                    (Race.HairColor)data.Slice(1)[0]);
+                    EnumBinaryTranslation<Race.HairColor, MutagenFrame, MutagenWriter>.ConvertNarrow(data[0], 1),
+                    EnumBinaryTranslation<Race.HairColor, MutagenFrame, MutagenWriter>.ConvertNarrow(data.Slice(1)[0], 1));
             }
         }
         #endregion

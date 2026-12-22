@@ -1742,7 +1742,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
 
-        public Creature.CreatureType Type => (Creature.CreatureType)_structData.Span.Slice(0x0, 0x1)[0];
+        public Creature.CreatureType Type => EnumBinaryTranslation<Creature.CreatureType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x0, 0x1)[0], 1);
         public Byte CombatSkill => _structData.Span[0x1];
         public Byte MagicSkill => _structData.Span[0x2];
         public Byte StealthSkill => _structData.Span[0x3];

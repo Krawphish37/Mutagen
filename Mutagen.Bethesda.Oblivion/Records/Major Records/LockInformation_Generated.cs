@@ -1476,7 +1476,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Byte LockLevel => _structData.Span[0x0];
         public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Slice(0x1, 0x3).ToArray();
         public IFormLinkGetter<IKeyGetter> Key => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeyGetter>(_package, _structData.Span.Slice(0x4, 0x4));
-        public LockInformation.Flag Flags => (LockInformation.Flag)_structData.Span.Slice(0x8, 0x1)[0];
+        public LockInformation.Flag Flags => EnumBinaryTranslation<LockInformation.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x8, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x9, 0x3).ToArray();
         #region Unknown2
         public ReadOnlyMemorySlice<Byte> Unknown2 => _structData.Span.Length <= 0xC ? [] : _structData.Span.Slice(0xC).ToArray();

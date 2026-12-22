@@ -2650,7 +2650,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single FogHighFarScale => _structData.Slice(0x5C, 0x4).Float();
         public Single FarHeightMid => _structData.Slice(0x60, 0x4).Float();
         public Single FarHeightRange => _structData.Slice(0x64, 0x4).Float();
-        public Cell.InteriorType InteriorType => (Cell.InteriorType)_structData.Span.Slice(0x68, 0x1)[0];
+        public Cell.InteriorType InteriorType => EnumBinaryTranslation<Cell.InteriorType, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x68, 0x1)[0], 1);
         public ReadOnlyMemorySlice<Byte> Unknown2 => _structData.Span.Slice(0x69, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

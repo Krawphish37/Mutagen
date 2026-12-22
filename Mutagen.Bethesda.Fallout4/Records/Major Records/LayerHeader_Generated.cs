@@ -1268,7 +1268,7 @@ namespace Mutagen.Bethesda.Fallout4
         }
 
         public IFormLinkGetter<ILandscapeTextureGetter> Texture => FormLinkBinaryTranslation.Instance.OverlayFactory<ILandscapeTextureGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public Quadrant Quadrant => (Quadrant)_structData.Span.Slice(0x4, 0x1)[0];
+        public Quadrant Quadrant => EnumBinaryTranslation<Quadrant, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x4, 0x1)[0], 1);
         public Byte Unused => _structData.Span[0x5];
         public UInt16 LayerNumber => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x6, 0x2));
         partial void CustomFactoryEnd(

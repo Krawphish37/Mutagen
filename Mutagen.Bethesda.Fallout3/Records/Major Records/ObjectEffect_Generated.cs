@@ -2026,7 +2026,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _ENITLocation!.Value.Min + 0xC;
         private bool _Flags_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _FlagsLocation + 1 >= 1;
-        public ObjectEffect.Flag Flags => _Flags_IsSet ? (ObjectEffect.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(ObjectEffect.Flag);
+        public ObjectEffect.Flag Flags => _Flags_IsSet ? EnumBinaryTranslation<ObjectEffect.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_FlagsLocation, 0x1)[0], 1) : default(ObjectEffect.Flag);
         #endregion
         #region Unknown
         private int _UnknownLocation => _ENITLocation!.Value.Min + 0xD;
