@@ -16,6 +16,7 @@ public partial class StarfieldGroup<T> : AGroup<T>
 
     public StarfieldGroup(IMod mod) : base(mod)
     {
+        _RecordCache = new Cache<T, FormKey>(KeyOf);
     }
 
     protected override ICache<T, FormKey> ProtectedCache => this.RecordCache;

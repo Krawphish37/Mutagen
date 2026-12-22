@@ -20,6 +20,8 @@ public abstract class AMod : IMod
 
     internal void SetModKey(ModKey modKey)
     {
+        // The end of a mod's DeepCopy, with the key it already has: its records were made since, and the notes tell so
+        if (_modKey == modKey) return;
         _modKey = modKey;
         Ids = new ModIds(this, modKey);
     }

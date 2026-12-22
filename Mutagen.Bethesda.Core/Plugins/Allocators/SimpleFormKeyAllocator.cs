@@ -15,8 +15,9 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// - A record of your own FormKey that is put in after its ID was given out. In a top-level group, Set then replaces the
 ///   first record without a word: that is what Set is for, and nothing on the record tells a mistake from an edited copy.
 ///   Use Add where a replacement would be a mistake: it throws if the FormKey is taken.
-/// - A record that got its ID before the mod object was made and is put in after the first allocation, unless it was itself
-///   added to a top-level group with the group's Add or Set.
+/// - A record that got its ID before the mod object was made and is put into a list of nested records (a cell's, a topic's),
+///   by itself or in a record that holds it, after the first allocation. Put in before that, or into a top-level group, it is
+///   seen.
 /// Writing the mod refuses two records with one FormKey, naming both, as long as the write's uniqueness check is on, which
 /// is the default. With it turned off (NoFormIDUniquenessCheck, or FormIDUniqueness = NoCheck), both are written under one
 /// FormKey, without a word.

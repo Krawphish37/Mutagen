@@ -117,6 +117,18 @@ public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
         if (SourceMod is AMod mod && record.FormKey.ModKey == mod.ModKey) mod.Ids.NoteOwn(record.FormKey.ID);
     }
 
+    /// <summary>
+    /// What a mod's group gives its cache to ask a record's FormKey with. The cache asks it for each record that is put in, so
+    /// the mod's FormKey allocator also learns of those that go past the group's own Add and Set: RecordCache is public, and
+    /// AddRecords uses it. A later AddNew would replace such a record without a word
+    /// </summary>
+    internal FormKey KeyOf(TMajor record)
+    {
+        // Before the first allocation nothing needs to be told: the mod is gone through then
+        if (SourceMod is AMod { Ids.IsLookedAt: true }) NoteOwn(record);
+        return record.FormKey;
+    }
+
     /// <inheritdoc />
     public TMajor AddReturn(TMajor record)
     {

@@ -18,8 +18,8 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// A record that isn't in the mod doesn't count, so a copy or a template that is thrown away changes no ID. If one is put in
 /// after its ID was given out, two records have the same FormKey, as in official Mutagen: Set replaces the first one in a
 /// top-level group, and writing the mod refuses the duplicate otherwise. The same goes for a record that got its ID before
-/// the mod object was made and is put in after the first allocation, unless it was itself added to a top-level group with
-/// the group's Add or Set (its RecordCache tells nothing).
+/// the mod object was made and is put into a list of nested records, by itself or in a record that holds it, after the first
+/// allocation: both are in the mod then, and the write refuses them.
 /// </summary>
 internal sealed class ModIds
 {
@@ -59,6 +59,9 @@ internal sealed class ModIds
     // All IDs given out in turn, and saved ones given out again for the EditorID they are saved for
     private IdSet? _given;
     private IdSet? _givenSaved;
+
+    // Saved ones that were given out after the program set the next ID back, until the next new ID starts the count over
+    private IdSet? _givenSavedSince;
 
     // What was stored in the mod as its next ID, and the ID it stands for: 0x1000000 after the last one, 0 before the first
     private uint _stored;
@@ -106,10 +109,11 @@ internal sealed class ModIds
             // Past the size's range too: the write refuses such IDs, if the mod still has that size then
             id = _next;
         }
-        else if (id < _next)
+        else if (IsSetBack(stored))
         {
-            // The program has set it back
+            var since = _givenSavedSince;
             StartOver();
+            _givenSaved = since;
         }
         var from = id;
         id = FirstFree(from, isSaved);
@@ -135,15 +139,25 @@ internal sealed class ModIds
 
     // Without asking the mod, or a database for a saved ID
     private bool IsKnownTaken(uint id) =>
-        _given?.Contains(id) == true || _givenSaved?.Contains(id) == true || (!_heldIsOld && _held?.Contains(id) == true);
+        _given?.Contains(id) == true || _givenSaved?.Contains(id) == true || _givenSavedSince?.Contains(id) == true
+        || (!_heldIsOld && _held?.Contains(id) == true);
 
     /// <summary>
     /// A saved ID is given out again for its EditorID. It is trusted, as in official Mutagen, whoever has it now. Needs no lock
     /// </summary>
     public void GiveSaved(FormKey saved)
     {
-        if (saved.ModKey == _modKey && saved.ID <= FormID.FullIdMask) IdSet.Add(ref _givenSaved, saved.ID);
+        if (saved.ModKey != _modKey || saved.ID > FormID.FullIdMask) return;
+        IdSet.Add(ref IsSetBack(_mod.NextFormID) ? ref _givenSavedSince : ref _givenSaved, saved.ID);
     }
+
+    // Whether the program has set the next ID back since the last new one
+    private bool IsSetBack(uint stored) => stored != _stored && (stored & FormID.FullIdMask) < Volatile.Read(ref _next);
+
+    /// <summary>
+    /// Whether the mod was gone through: records that are put in from then on may have to be told. Needs no lock
+    /// </summary>
+    public bool IsLookedAt => Volatile.Read(ref _looked);
 
     /// <summary>
     /// An own record was added to a top-level group: it may have got its ID before this mod object was made. Needs no lock
@@ -166,7 +180,7 @@ internal sealed class ModIds
     // As in official Mutagen, IDs that were given out come again then, except those a record in the mod holds
     private void StartOver()
     {
-        _given = _givenSaved = null;
+        _given = _givenSaved = _givenSavedSince = null;
         _heldIsOld = true;
     }
 
