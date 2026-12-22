@@ -11,6 +11,12 @@ namespace Mutagen.Bethesda.Fallout4;
 public partial interface IGlobalGetter
 {
     char TypeChar { get; }
+
+    /// <summary>
+    /// The value as the file stores it (FLTV, a float). A short or long global keeps a stored fraction here while Data
+    /// holds its whole part, and is written with it. Equality compares Data alone.
+    /// </summary>
+    float? RawFloat { get; }
 }
 
 public partial class Global : GlobalCustomParsing.IGlobalCommon

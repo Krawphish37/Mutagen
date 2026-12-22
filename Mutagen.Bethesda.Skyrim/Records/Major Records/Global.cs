@@ -15,7 +15,7 @@ public partial interface IGlobalGetter
 
     /// <summary>
     /// The value as the file stores it (FLTV, a float). A short or long global keeps a stored fraction here while Data
-    /// holds its whole part, and is written with it.
+    /// holds its whole part, and is written with it. Equality compares Data alone.
     /// </summary>
     float? RawFloat { get; }
 }

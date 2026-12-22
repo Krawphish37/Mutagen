@@ -49,7 +49,7 @@ partial class GlobalBoolBinaryWriteTranslation
 
 partial class GlobalBoolBinaryOverlay
 {
-    char IGlobalGetter.TypeChar => GlobalInt.TRIGGER_CHAR;
+    char IGlobalGetter.TypeChar => GlobalBool.TRIGGER_CHAR;
     public override float? RawFloat => this.Data is {} data ? (data ? 1f : 0f) : null;
 
     private int? _DataLocation;
