@@ -37,16 +37,20 @@ public partial class DialogTopic
         Misc = 7,
     }
 
-    private CategoryEnum? _category;
+    private SubtypeEnum _subtype;
 
     /// <summary>
-    /// The topic's category. It is the subtype's own (<see cref="CategoryFromSubtype"/>), and follows it, until another one is
-    /// set; set it after <see cref="Subtype"/>.
+    /// The topic's subtype. Setting it sets <see cref="Category"/> to the subtype's own (<see cref="CategoryFromSubtype"/>);
+    /// for another category, set that afterwards.
     /// </summary>
-    public CategoryEnum Category
+    public SubtypeEnum Subtype
     {
-        get => _category ?? CategoryFromSubtype(Subtype) ?? default;
-        set => _category = value == (CategoryFromSubtype(Subtype) ?? default) ? null : value;
+        get => _subtype;
+        set
+        {
+            _subtype = value;
+            Category = CategoryFromSubtype(value) ?? default;
+        }
     }
 
     // What the record's DATA holds, and whether its SNAM named the subtype, while it is read: they come in either order
@@ -68,7 +72,6 @@ public partial class DialogTopic
 
     private void TakeCategory()
     {
-        _category = null;
         if (_markerRead && _dataRead is { } read && IsOwnCategory(read.Number, Subtype)) Category = read.Category;
     }
 

@@ -7,10 +7,10 @@
       <FormLink name="Branch" recordType="BNAM" refName="DialogBranch" />
       <FormLink name="Quest" recordType="QNAM" refName="Quest" />
       <Enum name="TopicFlags" enumName="DialogTopic.TopicFlag" byteLength="1" binary="NoGeneration" />
-      <Enum name="Subtype" enumName="DialogTopic.SubtypeEnum" byteLength="2" binary="NoGeneration" />
-      <!-- Follows Subtype, as official writes it, unless another is set: 24 topics of the two DLCs store 0 where their subtype's
-           is another (013DF6:Dawnguard.esm). After Subtype, so that a copy sets it last (M99) -->
-      <Enum name="Category" enumName="DialogTopic.CategoryEnum" byteLength="1" binary="NoGeneration" generateClassMembers="false" />
+      <Enum name="Subtype" enumName="DialogTopic.SubtypeEnum" byteLength="2" binary="NoGeneration" generateClassMembers="false" />
+      <!-- Setting Subtype sets this to the subtype's own, as official writes it: 24 topics of the two DLCs store another
+           (013DF6:Dawnguard.esm). After Subtype, so that a copy sets it last (M99) -->
+      <Enum name="Category" enumName="DialogTopic.CategoryEnum" byteLength="1" binary="NoGeneration" />
       <CustomLogic name="Data" recordType="DATA" />
       <CustomLogic name="SubtypeMarker" recordType="SNAM" />
       <CustomLogic name="ResponseCount" recordType="TIFC" />

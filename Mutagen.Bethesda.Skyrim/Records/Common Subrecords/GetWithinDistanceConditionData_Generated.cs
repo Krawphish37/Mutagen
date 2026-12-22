@@ -73,11 +73,6 @@ namespace Mutagen.Bethesda.Skyrim
         #region Distance
         public Single Distance { get; set; } = default(Single);
         #endregion
-        #region DistanceIndex
-        public UInt32? DistanceIndex { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IGetWithinDistanceConditionDataGetter.DistanceIndex => this.DistanceIndex;
-        #endregion
         #region SecondUnusedStringParameter
         public String? SecondUnusedStringParameter { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1282,22 +1277,9 @@ namespace Mutagen.Bethesda.Skyrim
             FormLinkOrIndexBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Target);
-            GetWithinDistanceConditionDataBinaryWriteTranslation.WriteBinaryDistance(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item);
-        }
-
-        public static partial void WriteBinaryDistanceCustom(
-            MutagenWriter writer,
-            IGetWithinDistanceConditionDataGetter item);
-
-        public static void WriteBinaryDistance(
-            MutagenWriter writer,
-            IGetWithinDistanceConditionDataGetter item)
-        {
-            WriteBinaryDistanceCustom(
-                writer: writer,
-                item: item);
+                item: item.Distance);
         }
 
         public void Write(
@@ -1350,16 +1332,10 @@ namespace Mutagen.Bethesda.Skyrim
                 reader: frame,
                 item: item.Target);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Distance");
-            GetWithinDistanceConditionDataBinaryCreateTranslation.FillBinaryDistanceCustom(
-                frame: frame,
-                item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Distance");
+            item.Distance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
-
-        public static partial void FillBinaryDistanceCustom(
-            MutagenFrame frame,
-            IGetWithinDistanceConditionData item);
 
     }
 

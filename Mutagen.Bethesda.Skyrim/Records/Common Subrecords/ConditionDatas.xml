@@ -2854,8 +2854,8 @@
       </FormLinkOrIndex>
       <String nullable="true" name="FirstUnusedStringParameter" binary="NoGeneration" />
       <!-- With UsePackageData, the number of an input of the package (all 27 such conditions in files, M99): DistanceIndex -->
-      <Float name="Distance" binary="Custom" byteLength="4" />
-      <UInt32 name="DistanceIndex" nullable="true" binary="NoGeneration" />
+      <Float name="Distance" />
+      <UInt32 name="DistanceIndex" nullable="true" binary="NoGeneration" generateClassMembers="false" />
       <String nullable="true" name="SecondUnusedStringParameter" binary="NoGeneration" />
     </Fields>
   </Object>

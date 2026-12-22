@@ -122,8 +122,8 @@ namespace Mutagen.Bethesda.Skyrim
         #region TopicFlags
         public DialogTopic.TopicFlag TopicFlags { get; set; } = default(DialogTopic.TopicFlag);
         #endregion
-        #region Subtype
-        public DialogTopic.SubtypeEnum Subtype { get; set; } = default(DialogTopic.SubtypeEnum);
+        #region Category
+        public DialogTopic.CategoryEnum Category { get; set; } = default(DialogTopic.CategoryEnum);
         #endregion
         #region Timestamp
         public Int32 Timestamp { get; set; } = default(Int32);

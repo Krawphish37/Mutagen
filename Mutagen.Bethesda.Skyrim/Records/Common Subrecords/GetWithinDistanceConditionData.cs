@@ -1,5 +1,3 @@
-using Mutagen.Bethesda.Plugins.Binary.Streams;
-
 namespace Mutagen.Bethesda.Skyrim;
 
 public partial class GetWithinDistanceConditionData : IConditionParameters
@@ -23,36 +21,16 @@ public partial class GetWithinDistanceConditionData : IConditionParameters
     Condition.Function IConditionDataGetter.Function => Condition.Function.GetWithinDistance;
 
     /// <summary>
-    /// With UsePackageData the parameter is the number of one of the package's inputs, no distance. The flags are read after the
-    /// parameters, so what was read as a distance is moved then.
+    /// With <see cref="UsePackageData"/> the condition's second parameter is no distance but the number of one of the package's
+    /// inputs: this one; else null. The parameter's four bytes are one value, <see cref="Distance"/>, which shows such a number
+    /// as a decimal next to 0; setting this sets that.
     /// </summary>
-    internal void TakeIndex()
+    public uint? DistanceIndex
     {
-        if (!UsePackageData) return;
-        DistanceIndex = BitConverter.SingleToUInt32Bits(Distance);
-        Distance = default;
-    }
-}
-
-partial class GetWithinDistanceConditionDataBinaryCreateTranslation
-{
-    public static partial void FillBinaryDistanceCustom(MutagenFrame frame, IGetWithinDistanceConditionData item)
-    {
-        item.Distance = frame.ReadFloat();
-    }
-}
-
-partial class GetWithinDistanceConditionDataBinaryWriteTranslation
-{
-    public static partial void WriteBinaryDistanceCustom(MutagenWriter writer, IGetWithinDistanceConditionDataGetter item)
-    {
-        if (item.UsePackageData && item.DistanceIndex is { } index)
+        get => UsePackageData ? BitConverter.SingleToUInt32Bits(Distance) : null;
+        set
         {
-            writer.Write(index);
-        }
-        else
-        {
-            writer.Write(item.Distance);
+            if (value is { } index) Distance = BitConverter.UInt32BitsToSingle(index);
         }
     }
 }

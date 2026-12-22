@@ -197,9 +197,10 @@ partial class ArmorAddonBinaryOverlay
 {
     public IGenderedItemGetter<Boolean> WeightSliderEnabled => GetWeightSliderEnabledCustom();
     
-    public IGenderedItemGetter<Boolean> GetWeightSliderEnabledCustom() => new GenderedItem<bool>(
-        ArmorAddonBinaryCreateTranslation.IsEnabled(_recordData.Slice(_DNAMLocation!.Value.Min + 2)[0]),
-        ArmorAddonBinaryCreateTranslation.IsEnabled(_recordData.Slice(_DNAMLocation!.Value.Min + 3)[0]));
+    // The bytes as they are, as in the full read: 000832 and 000833:ccvsvsse001-winter.esl hold 01, which a write changed to 00
+    public IGenderedItemGetter<Boolean> GetWeightSliderEnabledCustom() => new ArmorAddonWeightSliderContainer(
+        _recordData[_DNAMLocation!.Value.Min + 2],
+        _recordData[_DNAMLocation!.Value.Min + 3]);
 
     private int? _BodyTemplateLocation;
     public partial IBodyTemplateGetter? GetBodyTemplateCustom() => _BodyTemplateLocation.HasValue ? BodyTemplateBinaryOverlay.CustomFactory(new OverlayStream(_recordData.Slice(_BodyTemplateLocation!.Value), _package), _package) : default;

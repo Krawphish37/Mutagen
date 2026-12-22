@@ -811,8 +811,8 @@
     <Property name="Branch" type="IFormLinkNullable&lt;IDialogBranchGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="BNAM" />
     <Property name="Quest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
     <Property name="TopicFlags" type="DialogTopic.TopicFlag" field="Enum" nullable="false" binary="NoGeneration" />
-    <Property name="Subtype" type="DialogTopic.SubtypeEnum" field="Enum" nullable="false" binary="NoGeneration" />
-    <Property name="Category" type="DialogTopic.CategoryEnum" field="Enum" nullable="false" binary="NoGeneration" classMember="handWritten" />
+    <Property name="Subtype" type="DialogTopic.SubtypeEnum" field="Enum" nullable="false" binary="NoGeneration" classMember="handWritten" />
+    <Property name="Category" type="DialogTopic.CategoryEnum" field="Enum" nullable="false" binary="NoGeneration" />
     <Step name="Data" subrecords="DATA" />
     <Step name="SubtypeMarker" subrecords="SNAM" />
     <Step name="ResponseCount" subrecords="TIFC" />
@@ -2664,8 +2664,8 @@
   <Object name="GetWithinDistanceConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="Target" type="IFormLinkOrIndex&lt;IPlacedSimpleGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="Distance" type="Single" field="Float" nullable="false" binary="Custom" offset="4" length="4" reader="Distance" />
-    <Property name="DistanceIndex" type="UInt32" field="UInt32" nullable="true" binary="NoGeneration" />
+    <Property name="Distance" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="DistanceIndex" type="UInt32" field="UInt32" nullable="true" binary="NoGeneration" classMember="handWritten" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetWithinPackageLocationConditionData" baseClass="ConditionData" objType="Subrecord">
