@@ -58,7 +58,8 @@ class DDS
         };
         if (blockBytes != 0)
         {
-            return Math.Max(1, (width + 3) / 4) * Math.Max(1, (height + 3) / 4) * blockBytes;
+            // 64-bit: a 65535 x 65535 texture's blocks overflow 32 bits (the header keeps the low 32 bits, as before)
+            return unchecked((uint)((ulong)Math.Max(1, (width + 3) / 4) * Math.Max(1, (height + 3) / 4) * blockBytes));
         }
         uint bits = format switch
         {
@@ -72,7 +73,9 @@ class DDS
             85 or 86 or 115 => 16, // B5G6R5, B5G5R5A1, B4G4R4A4
             _ => 8,
         };
-        return width * height * bits / 8;
+        // 64-bit: width x height x bits overflowed 32 bits before the division (8192 x 8192 at 128 bits is 1 GiB,
+        // which fits, but its bit count does not)
+        return unchecked((uint)((ulong)width * height * bits / 8));
     }
 
     public const int DDS_MAGIC = 0x20534444; // "DDS "
