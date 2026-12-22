@@ -16,7 +16,10 @@
     <Fields>
       <Enum name="Flags" enumName="MagicEffect.MagicFlag" byteLength="4" />
       <Float name="BaseCost" />
-      <Int32 name="Unused" />
+      <Int32 name="Unused" binary="Custom" byteLength="4" />
+      <FormLink name="UnknownLink" binary="NoGeneration">
+        <Interface>IOblivionMajorRecord</Interface>
+      </FormLink>
       <Enum name="MagicSchool" enumName="MagicSchool" byteLength="4" />
       <Enum name="Resistance" enumName="Resistance" byteLength="4" />
       <UInt16 name="CounterEffectCount" />

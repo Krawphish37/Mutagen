@@ -846,7 +846,8 @@
     <Property name="Versioning" type="MagicEffectData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="Flags" type="MagicEffect.MagicFlag" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="BaseCost" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Unused" type="Int32" field="Int32" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Unused" type="Int32" field="Int32" nullable="false" binary="Custom" offset="8" length="4" reader="Unused" />
+    <Property name="UnknownLink" type="IFormLink&lt;IOblivionMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
     <Property name="MagicSchool" type="MagicSchool" field="Enum" nullable="false" binary="Normal" offset="12" length="4" />
     <Property name="Resistance" type="Resistance" field="Enum" nullable="false" binary="Normal" offset="16" length="4" />
     <Property name="CounterEffectCount" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="20" length="2" />

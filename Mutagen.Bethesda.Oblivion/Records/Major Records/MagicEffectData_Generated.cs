@@ -65,6 +65,16 @@ namespace Mutagen.Bethesda.Oblivion
         #region Unused
         public Int32 Unused { get; set; } = default(Int32);
         #endregion
+        #region UnknownLink
+        private readonly IFormLink<IOblivionMajorRecordGetter> _UnknownLink = new FormLink<IOblivionMajorRecordGetter>();
+        public IFormLink<IOblivionMajorRecordGetter> UnknownLink
+        {
+            get => _UnknownLink;
+            set => _UnknownLink.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IOblivionMajorRecordGetter> IMagicEffectDataGetter.UnknownLink => this.UnknownLink;
+        #endregion
         #region MagicSchool
         public MagicSchool MagicSchool { get; set; } = default(MagicSchool);
         #endregion
@@ -154,6 +164,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Flags = initialValue;
                 this.BaseCost = initialValue;
                 this.Unused = initialValue;
+                this.UnknownLink = initialValue;
                 this.MagicSchool = initialValue;
                 this.Resistance = initialValue;
                 this.CounterEffectCount = initialValue;
@@ -169,6 +180,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem Flags,
                 TItem BaseCost,
                 TItem Unused,
+                TItem UnknownLink,
                 TItem MagicSchool,
                 TItem Resistance,
                 TItem CounterEffectCount,
@@ -182,6 +194,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Flags = Flags;
                 this.BaseCost = BaseCost;
                 this.Unused = Unused;
+                this.UnknownLink = UnknownLink;
                 this.MagicSchool = MagicSchool;
                 this.Resistance = Resistance;
                 this.CounterEffectCount = CounterEffectCount;
@@ -205,6 +218,7 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem Flags;
             public TItem BaseCost;
             public TItem Unused;
+            public TItem UnknownLink;
             public TItem MagicSchool;
             public TItem Resistance;
             public TItem CounterEffectCount;
@@ -229,6 +243,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.BaseCost, rhs.BaseCost)) return false;
                 if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.UnknownLink, rhs.UnknownLink)) return false;
                 if (!object.Equals(this.MagicSchool, rhs.MagicSchool)) return false;
                 if (!object.Equals(this.Resistance, rhs.Resistance)) return false;
                 if (!object.Equals(this.CounterEffectCount, rhs.CounterEffectCount)) return false;
@@ -246,6 +261,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.Flags);
                 hash.Add(this.BaseCost);
                 hash.Add(this.Unused);
+                hash.Add(this.UnknownLink);
                 hash.Add(this.MagicSchool);
                 hash.Add(this.Resistance);
                 hash.Add(this.CounterEffectCount);
@@ -266,6 +282,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.BaseCost)) return false;
                 if (!eval(this.Unused)) return false;
+                if (!eval(this.UnknownLink)) return false;
                 if (!eval(this.MagicSchool)) return false;
                 if (!eval(this.Resistance)) return false;
                 if (!eval(this.CounterEffectCount)) return false;
@@ -289,6 +306,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.Flags)) return true;
                 if (eval(this.BaseCost)) return true;
                 if (eval(this.Unused)) return true;
+                if (eval(this.UnknownLink)) return true;
                 if (eval(this.MagicSchool)) return true;
                 if (eval(this.Resistance)) return true;
                 if (eval(this.CounterEffectCount)) return true;
@@ -319,6 +337,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.Flags = eval(this.Flags);
                 obj.BaseCost = eval(this.BaseCost);
                 obj.Unused = eval(this.Unused);
+                obj.UnknownLink = eval(this.UnknownLink);
                 obj.MagicSchool = eval(this.MagicSchool);
                 obj.Resistance = eval(this.Resistance);
                 obj.CounterEffectCount = eval(this.CounterEffectCount);
@@ -360,6 +379,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.Unused ?? true)
                     {
                         sb.AppendItem(Unused, "Unused");
+                    }
+                    if (printMask?.UnknownLink ?? true)
+                    {
+                        sb.AppendItem(UnknownLink, "UnknownLink");
                     }
                     if (printMask?.MagicSchool ?? true)
                     {
@@ -421,6 +444,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? Flags;
             public Exception? BaseCost;
             public Exception? Unused;
+            public Exception? UnknownLink;
             public Exception? MagicSchool;
             public Exception? Resistance;
             public Exception? CounterEffectCount;
@@ -445,6 +469,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return BaseCost;
                     case MagicEffectData_FieldIndex.Unused:
                         return Unused;
+                    case MagicEffectData_FieldIndex.UnknownLink:
+                        return UnknownLink;
                     case MagicEffectData_FieldIndex.MagicSchool:
                         return MagicSchool;
                     case MagicEffectData_FieldIndex.Resistance:
@@ -482,6 +508,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case MagicEffectData_FieldIndex.Unused:
                         this.Unused = ex;
+                        break;
+                    case MagicEffectData_FieldIndex.UnknownLink:
+                        this.UnknownLink = ex;
                         break;
                     case MagicEffectData_FieldIndex.MagicSchool:
                         this.MagicSchool = ex;
@@ -529,6 +558,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case MagicEffectData_FieldIndex.Unused:
                         this.Unused = (Exception?)obj;
                         break;
+                    case MagicEffectData_FieldIndex.UnknownLink:
+                        this.UnknownLink = (Exception?)obj;
+                        break;
                     case MagicEffectData_FieldIndex.MagicSchool:
                         this.MagicSchool = (Exception?)obj;
                         break;
@@ -565,6 +597,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Flags != null) return true;
                 if (BaseCost != null) return true;
                 if (Unused != null) return true;
+                if (UnknownLink != null) return true;
                 if (MagicSchool != null) return true;
                 if (Resistance != null) return true;
                 if (CounterEffectCount != null) return true;
@@ -611,6 +644,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(Unused, "Unused");
                 }
                 {
+                    sb.AppendItem(UnknownLink, "UnknownLink");
+                }
+                {
                     sb.AppendItem(MagicSchool, "MagicSchool");
                 }
                 {
@@ -644,6 +680,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.BaseCost = this.BaseCost.Combine(rhs.BaseCost);
                 ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.UnknownLink = this.UnknownLink.Combine(rhs.UnknownLink);
                 ret.MagicSchool = this.MagicSchool.Combine(rhs.MagicSchool);
                 ret.Resistance = this.Resistance.Combine(rhs.Resistance);
                 ret.CounterEffectCount = this.CounterEffectCount.Combine(rhs.CounterEffectCount);
@@ -679,6 +716,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool Flags;
             public bool BaseCost;
             public bool Unused;
+            public bool UnknownLink;
             public bool MagicSchool;
             public bool Resistance;
             public bool CounterEffectCount;
@@ -700,6 +738,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Flags = defaultOn;
                 this.BaseCost = defaultOn;
                 this.Unused = defaultOn;
+                this.UnknownLink = defaultOn;
                 this.MagicSchool = defaultOn;
                 this.Resistance = defaultOn;
                 this.CounterEffectCount = defaultOn;
@@ -726,6 +765,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Flags, null));
                 ret.Add((BaseCost, null));
                 ret.Add((Unused, null));
+                ret.Add((UnknownLink, null));
                 ret.Add((MagicSchool, null));
                 ret.Add((Resistance, null));
                 ret.Add((CounterEffectCount, null));
@@ -821,6 +861,7 @@ namespace Mutagen.Bethesda.Oblivion
         new MagicEffect.MagicFlag Flags { get; set; }
         new Single BaseCost { get; set; }
         new Int32 Unused { get; set; }
+        new IFormLink<IOblivionMajorRecordGetter> UnknownLink { get; set; }
         new MagicSchool MagicSchool { get; set; }
         new Resistance Resistance { get; set; }
         new UInt16 CounterEffectCount { get; set; }
@@ -848,6 +889,7 @@ namespace Mutagen.Bethesda.Oblivion
         MagicEffect.MagicFlag Flags { get; }
         Single BaseCost { get; }
         Int32 Unused { get; }
+        IFormLinkGetter<IOblivionMajorRecordGetter> UnknownLink { get; }
         MagicSchool MagicSchool { get; }
         Resistance Resistance { get; }
         UInt16 CounterEffectCount { get; }
@@ -1029,14 +1071,15 @@ namespace Mutagen.Bethesda.Oblivion
         Flags = 1,
         BaseCost = 2,
         Unused = 3,
-        MagicSchool = 4,
-        Resistance = 5,
-        CounterEffectCount = 6,
-        Unknown = 7,
-        Light = 8,
-        ProjectileSpeed = 9,
-        EffectShader = 10,
-        SubData = 11,
+        UnknownLink = 4,
+        MagicSchool = 5,
+        Resistance = 6,
+        CounterEffectCount = 7,
+        Unknown = 8,
+        Light = 9,
+        ProjectileSpeed = 10,
+        EffectShader = 11,
+        SubData = 12,
     }
     #endregion
 
@@ -1047,9 +1090,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 12;
+        public const ushort AdditionalFieldCount = 13;
 
-        public const ushort FieldCount = 12;
+        public const ushort FieldCount = 13;
 
         public static readonly Type MaskType = typeof(MagicEffectData.Mask<>);
 
@@ -1126,6 +1169,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.Flags = default(MagicEffect.MagicFlag);
             item.BaseCost = default(Single);
             item.Unused = default(Int32);
+            item.UnknownLink.Clear();
             item.MagicSchool = default(MagicSchool);
             item.Resistance = default(Resistance);
             item.CounterEffectCount = default(UInt16);
@@ -1139,6 +1183,7 @@ namespace Mutagen.Bethesda.Oblivion
         #region Mutagen
         public void RemapLinks(IMagicEffectData obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            obj.UnknownLink.Relink(mapping);
             obj.Light.Relink(mapping);
             obj.EffectShader.Relink(mapping);
             if (obj.Versioning.HasFlag(MagicEffectData.VersioningBreaks.Break0)) return;
@@ -1195,6 +1240,7 @@ namespace Mutagen.Bethesda.Oblivion
             ret.Flags = item.Flags == rhs.Flags;
             ret.BaseCost = item.BaseCost.EqualsWithin(rhs.BaseCost);
             ret.Unused = item.Unused == rhs.Unused;
+            ret.UnknownLink = item.UnknownLink.Equals(rhs.UnknownLink);
             ret.MagicSchool = item.MagicSchool == rhs.MagicSchool;
             ret.Resistance = item.Resistance == rhs.Resistance;
             ret.CounterEffectCount = item.CounterEffectCount == rhs.CounterEffectCount;
@@ -1267,6 +1313,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Unused, "Unused");
             }
+            if (printMask?.UnknownLink ?? true)
+            {
+                sb.AppendItem(item.UnknownLink.FormKey, "UnknownLink");
+            }
             if (printMask?.MagicSchool ?? true)
             {
                 sb.AppendItem(item.MagicSchool, "MagicSchool");
@@ -1325,6 +1375,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Unused != rhs.Unused) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)MagicEffectData_FieldIndex.UnknownLink) ?? true))
+            {
+                if (!lhs.UnknownLink.Equals(rhs.UnknownLink)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)MagicEffectData_FieldIndex.MagicSchool) ?? true))
             {
                 if (lhs.MagicSchool != rhs.MagicSchool) return false;
@@ -1371,6 +1425,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.Flags);
             hash.Add(item.BaseCost);
             hash.Add(item.Unused);
+            hash.Add(item.UnknownLink);
             hash.Add(item.MagicSchool);
             hash.Add(item.Resistance);
             hash.Add(item.CounterEffectCount);
@@ -1396,6 +1451,7 @@ namespace Mutagen.Bethesda.Oblivion
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IMagicEffectDataGetter obj, bool iterateNestedRecords = true)
         {
+            yield return FormLinkInformation.Factory(obj.UnknownLink);
             yield return FormLinkInformation.Factory(obj.Light);
             yield return FormLinkInformation.Factory(obj.EffectShader);
             if (obj.Versioning.HasFlag(MagicEffectData.VersioningBreaks.Break0)) yield break;
@@ -1439,6 +1495,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)MagicEffectData_FieldIndex.Unused) ?? true))
             {
                 item.Unused = rhs.Unused;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MagicEffectData_FieldIndex.UnknownLink) ?? true))
+            {
+                item.UnknownLink.SetTo(rhs.UnknownLink.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)MagicEffectData_FieldIndex.MagicSchool) ?? true))
             {
@@ -1626,7 +1686,9 @@ namespace Mutagen.Bethesda.Oblivion
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.BaseCost);
-            writer.Write(item.Unused);
+            MagicEffectDataBinaryWriteTranslation.WriteBinaryUnused(
+                writer: writer,
+                item: item);
             EnumBinaryTranslation<MagicSchool, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.MagicSchool,
@@ -1655,6 +1717,19 @@ namespace Mutagen.Bethesda.Oblivion
                         writer: writer);
                 }
             }
+        }
+
+        public static partial void WriteBinaryUnusedCustom(
+            MutagenWriter writer,
+            IMagicEffectDataGetter item);
+
+        public static void WriteBinaryUnused(
+            MutagenWriter writer,
+            IMagicEffectDataGetter item)
+        {
+            WriteBinaryUnusedCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1703,8 +1778,10 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BaseCost");
             item.BaseCost = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
-            item.Unused = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Unused");
+            MagicEffectDataBinaryCreateTranslation.FillBinaryUnusedCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MagicSchool");
             item.MagicSchool = EnumBinaryTranslation<MagicSchool, MutagenFrame, MutagenWriter>.Instance.Parse(
@@ -1741,6 +1818,10 @@ namespace Mutagen.Bethesda.Oblivion
             item.SubData = Mutagen.Bethesda.Oblivion.MagicEffectSubData.CreateFromBinary(frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryUnusedCustom(
+            MutagenFrame frame,
+            IMagicEffectData item);
 
     }
 
@@ -1809,7 +1890,10 @@ namespace Mutagen.Bethesda.Oblivion
         public MagicEffectData.VersioningBreaks Versioning { get; private set; }
         public MagicEffect.MagicFlag Flags => (MagicEffect.MagicFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         public Single BaseCost => _structData.Slice(0x4, 0x4).Float();
-        public Int32 Unused => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x8, 0x4));
+        #region Unused
+        public partial Int32 GetUnusedCustom(int location);
+        public Int32 Unused => GetUnusedCustom(location: 0x8);
+        #endregion
         public MagicSchool MagicSchool => (MagicSchool)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
         public Resistance Resistance => (Resistance)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x10, 0x4));
         public UInt16 CounterEffectCount => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x14, 0x2));
