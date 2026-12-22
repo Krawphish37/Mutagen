@@ -5544,7 +5544,7 @@
     <Property name="AlternateSoundFor" type="IFormLinkNullable&lt;ISoundDescriptorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNAM" />
     <Property name="SoundFiles" type="ExtendedList&lt;IAssetLink&lt;SkyrimSoundAssetType&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="ANAM" />
     <Property name="OutputModel" type="IFormLinkNullable&lt;ISoundOutputModelGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ONAM" />
-    <Property name="String" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="String" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="LoopAndRumble" type="SoundLoopAndRumble" field="Loqui" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="PercentFrequencyShift" type="SByte" field="Int8" nullable="false" binary="Normal" data="BNAM" offset="0" length="1" />

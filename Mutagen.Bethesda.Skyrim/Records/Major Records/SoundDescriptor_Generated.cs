@@ -27,7 +27,6 @@ using Mutagen.Bethesda.Plugins.Utility;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Skyrim.Assets;
 using Mutagen.Bethesda.Skyrim.Internals;
-using Mutagen.Bethesda.Strings;
 using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
 using Noggog.StructuredStrings;
@@ -109,9 +108,9 @@ namespace Mutagen.Bethesda.Skyrim
         IFormLinkNullableGetter<ISoundOutputModelGetter> ISoundDescriptorGetter.OutputModel => this.OutputModel;
         #endregion
         #region String
-        public TranslatedString? String { get; set; }
+        public UInt32? String { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ITranslatedStringGetter? ISoundDescriptorGetter.String => this.String;
+        UInt32? ISoundDescriptorGetter.String => this.String;
         #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1088,7 +1087,7 @@ namespace Mutagen.Bethesda.Skyrim
         new IFormLinkNullable<ISoundDescriptorGetter> AlternateSoundFor { get; set; }
         new ExtendedList<IAssetLink<SkyrimSoundAssetType>> SoundFiles { get; }
         new IFormLinkNullable<ISoundOutputModelGetter> OutputModel { get; set; }
-        new TranslatedString? String { get; set; }
+        new UInt32? String { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new SoundLoopAndRumble? LoopAndRumble { get; set; }
         new SByte PercentFrequencyShift { get; set; }
@@ -1121,7 +1120,7 @@ namespace Mutagen.Bethesda.Skyrim
         IFormLinkNullableGetter<ISoundDescriptorGetter> AlternateSoundFor { get; }
         IReadOnlyList<IAssetLinkGetter<SkyrimSoundAssetType>> SoundFiles { get; }
         IFormLinkNullableGetter<ISoundOutputModelGetter> OutputModel { get; }
-        ITranslatedStringGetter? String { get; }
+        UInt32? String { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
         ISoundLoopAndRumbleGetter? LoopAndRumble { get; }
         SByte PercentFrequencyShift { get; }
@@ -1556,7 +1555,7 @@ namespace Mutagen.Bethesda.Skyrim
                 (l, r) => object.Equals(l, r),
                 include);
             ret.OutputModel = item.OutputModel.Equals(rhs.OutputModel);
-            ret.String = object.Equals(item.String, rhs.String);
+            ret.String = item.String == rhs.String;
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1779,7 +1778,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)SoundDescriptor_FieldIndex.String) ?? true))
             {
-                if (!object.Equals(lhs.String, rhs.String)) return false;
+                if (lhs.String != rhs.String) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SoundDescriptor_FieldIndex.Conditions) ?? true))
             {
@@ -2063,7 +2062,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((copyMask?.GetShouldTranslate((int)SoundDescriptor_FieldIndex.String) ?? true))
             {
-                item.String = rhs.String?.DeepCopy();
+                item.String = rhs.String;
             }
             if ((copyMask?.GetShouldTranslate((int)SoundDescriptor_FieldIndex.Conditions) ?? true))
             {
@@ -2352,12 +2351,10 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.OutputModel,
                 header: translationParams.ConvertToCustom(RecordTypes.ONAM));
-            StringBinaryTranslation.Instance.WriteNullable(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.String,
-                header: translationParams.ConvertToCustom(RecordTypes.FNAM),
-                binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                header: translationParams.ConvertToCustom(RecordTypes.FNAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
                 writer: writer,
                 items: item.Conditions,
@@ -2511,12 +2508,7 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "String");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.String = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        eager: true,
-                        source: StringsSource.Normal,
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
+                    item.String = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundDescriptor_FieldIndex.String;
                 }
@@ -2648,7 +2640,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region String
         private int? _StringLocation;
-        public ITranslatedStringGetter? String => _StringLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _StringLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
+        public UInt32? String => _StringLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _StringLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         #region LoopAndRumble
