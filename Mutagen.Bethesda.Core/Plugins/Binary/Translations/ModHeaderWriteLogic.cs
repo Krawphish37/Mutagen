@@ -196,10 +196,21 @@ internal sealed class ModHeaderWriteLogic
             }
             counted = holding;
         }
+        // A master the mod's own header still lists keeps the file size stored there (DATA after MAST; files saved by
+        // older tools hold it: HeartOfTheReach.esp); a new master gets 0
+        var withData = mod.GameRelease.ToCategory().IncludesMasterReferenceDataSubrecords();
+        var storedSizes = new Dictionary<ModKey, ulong>();
+        if (withData)
+        {
+            foreach (var stored in mod.MasterReferences)
+            {
+                if (stored.FileSize is { } size) storedSizes.TryAdd(stored.Master, size);
+            }
+        }
         ret.SetTo(modKeysList.Select(m => new MasterReference()
         {
             Master = m,
-            FileSize = mod.GameRelease.ToCategory().IncludesMasterReferenceDataSubrecords() ? 0 : null
+            FileSize = withData ? storedSizes.GetValueOrDefault(m) : null
         }));
         return ret;
     }
