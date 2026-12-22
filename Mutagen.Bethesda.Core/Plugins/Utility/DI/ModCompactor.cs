@@ -203,10 +203,16 @@ public class ModCompactor : IModCompactor
             remapped.Add(rec.Record.FormKey, nextFormKey);
         }
 
-        // Nested records first.  Their contexts look up their parent by its original FormKey,
-        // so the parent needs to still be there when they are moved
+        // Nested records first, so they move along when the record they are in is replaced by its copy
         foreach (var rec in outOfRange.OrderByDescending(GetDepth))
         {
+            // They get their new FormKey where they are.  Moved like the others, their parent would be looked up by the number of
+            // the block it is in: with two blocks of one number, as new ones have, that can be another block, and the record was lost
+            if (rec.Parent != null && rec.Record is IMajorRecordInternal nested)
+            {
+                nested.FormKey = remapped[nested.FormKey];
+                continue;
+            }
             mod.Remove(rec.Record);
             var dup = rec.DuplicateIntoAsNewRecord(mod, remapped[rec.Record.FormKey]);
             // The original is handed back if it could not be removed
