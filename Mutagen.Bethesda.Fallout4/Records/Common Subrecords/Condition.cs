@@ -700,7 +700,7 @@ public partial class Condition
             432 => (ParameterType.FormType, ParameterType.None, ParameterType.None),
             437 => (ParameterType.Integer, ParameterType.None, ParameterType.None),
             438 => (ParameterType.ObjectReference, ParameterType.None, ParameterType.None),
-            439 => (ParameterType.ReferencableObject, ParameterType.None, ParameterType.None),
+            439 => (ParameterType.FurnitureEntry, ParameterType.None, ParameterType.None),
             444 => (ParameterType.FormList, ParameterType.None, ParameterType.None),
             445 => (ParameterType.EncounterZone, ParameterType.None, ParameterType.None),
             446 => (ParameterType.Axis, ParameterType.None, ParameterType.None),
@@ -777,7 +777,7 @@ public partial class Condition
             625 => (ParameterType.Location, ParameterType.None, ParameterType.None),
             626 => (ParameterType.Alias, ParameterType.None, ParameterType.None),
             629 => (ParameterType.Quest, ParameterType.String, ParameterType.None),
-            637 => (ParameterType.ReferencableObject, ParameterType.None, ParameterType.None),
+            637 => (ParameterType.FurnitureEntry, ParameterType.None, ParameterType.None),
             639 => (ParameterType.ObjectReference, ParameterType.Float, ParameterType.None),
             640 => (ParameterType.ActorValue, ParameterType.None, ParameterType.None),
             650 => (ParameterType.ObjectReference, ParameterType.Keyword, ParameterType.None),
@@ -874,6 +874,17 @@ partial class Condition_Registration : IBinaryFactory<Condition>
 
 public static class ParameterTypeMixIn
 {
+    /// <summary>
+    /// Whether a parameter that names a reference or an actor holds a number instead: under Use Aliases the quest alias's,
+    /// under Use Pack Data the package data's (M112). In every installed plugin (739) all 18,580 of them do; the other kinds
+    /// of parameter (an object of GetIsID, an actor value, a global, a package) name real records under the flags too. A
+    /// value too large for such a number would be a record: none was found
+    /// </summary>
+    internal static bool HoldsIndex(this Condition.ParameterType type, Condition.Flag flags, uint stored) =>
+        type is ParameterType.ObjectReference or ParameterType.Actor
+        && (flags & (Condition.Flag.ParametersUseAliases | Condition.Flag.UsePackData)) != 0
+        && stored < 0x800;
+
     public static Condition.ParameterCategory GetCategory(this Condition.ParameterType type)
     {
         switch (type)
@@ -984,6 +995,27 @@ partial class ConditionBinaryCreateTranslation
         }
     }
 
+    /// <summary>The data of a condition other than GetEventData, whose flags say what some parameters are (M112)</summary>
+    internal static FunctionConditionData ReadFunctionData(MutagenFrame frame, Condition.Flag flags)
+    {
+        var stored = frame.GetMemory(12);
+        var one = BinaryPrimitives.ReadInt32LittleEndian(stored.Slice(4));
+        var two = BinaryPrimitives.ReadInt32LittleEndian(stored.Slice(8));
+        var data = FunctionConditionData.CreateFromBinary(frame);
+        var paramTypes = Condition.GetParameterTypes(data.Function);
+        if (paramTypes.First.HoldsIndex(flags, (uint)one))
+        {
+            data.ParameterOneRecord.Clear();
+            data.ParameterOneNumber = one;
+        }
+        if (paramTypes.Second.HoldsIndex(flags, (uint)two))
+        {
+            data.ParameterTwoRecord.Clear();
+            data.ParameterTwoNumber = two;
+        }
+        return data;
+    }
+
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, ICondition item)
     {
         byte b = frame.ReadUInt8();
@@ -1019,6 +1051,26 @@ partial class ConditionBinaryWriteTranslation
         int b = ((int)flag) & 0x1F;
         int b2 = ((int)compare) << 5;
         return (byte)(b | b2);
+    }
+
+    /// <summary>A condition's data; a parameter that holds an alias's or a package data's number under the flags is written as it (M112)</summary>
+    internal static void WriteData(MutagenWriter writer, IConditionGetter item)
+    {
+        var start = writer.Position;
+        item.Data.WriteToBinary(writer);
+        if (item.Data is not IFunctionConditionDataGetter data) return;
+        var paramTypes = Condition.GetParameterTypes(data.Function);
+        WriteIndex(paramTypes.First, data.ParameterOneRecord, data.ParameterOneNumber, start + 4);
+        WriteIndex(paramTypes.Second, data.ParameterTwoRecord, data.ParameterTwoNumber, start + 8);
+
+        void WriteIndex(Condition.ParameterType type, IFormLinkGetter record, int number, long position)
+        {
+            if (number == 0 || !record.IsNull || !type.HoldsIndex(item.Flags, 0)) return;
+            var end = writer.Position;
+            writer.Position = position;
+            writer.Write(number);
+            writer.Position = end;
+        }
     }
 
     public static void WriteConditionsList(IReadOnlyList<IConditionGetter> condList, MutagenWriter writer)
@@ -1163,7 +1215,7 @@ partial class ConditionGlobalBinaryCreateTranslation
         }
         else
         {
-            item.Data = FunctionConditionData.CreateFromBinary(frame);
+            item.Data = ConditionBinaryCreateTranslation.ReadFunctionData(frame, item.Flags);
         }
     }
 
@@ -1177,7 +1229,7 @@ partial class ConditionGlobalBinaryWriteTranslation
 {
     public static partial void WriteBinaryDataCustom(MutagenWriter writer, IConditionGlobalGetter item)
     {
-        item.Data.WriteToBinary(writer);
+        ConditionBinaryWriteTranslation.WriteData(writer, item);
     }
 
     public static partial void CustomBinaryEndExport(MutagenWriter writer, IConditionGlobalGetter obj)
@@ -1197,7 +1249,7 @@ partial class ConditionFloatBinaryCreateTranslation
         }
         else
         {
-            item.Data = FunctionConditionData.CreateFromBinary(frame);
+            item.Data = ConditionBinaryCreateTranslation.ReadFunctionData(frame, item.Flags);
         }
     }
 
@@ -1211,7 +1263,7 @@ partial class ConditionFloatBinaryWriteTranslation
 {
     public static partial void WriteBinaryDataCustom(MutagenWriter writer, IConditionFloatGetter item)
     {
-        item.Data.WriteToBinary(writer);
+        ConditionBinaryWriteTranslation.WriteData(writer, item);
     }
 
     public static partial void CustomBinaryEndExport(MutagenWriter writer, IConditionFloatGetter obj)
@@ -1352,7 +1404,7 @@ partial class ConditionFloatBinaryOverlay
         }
         else
         {
-            return FunctionConditionDataBinaryOverlay.FunctionConditionDataFactory(new OverlayStream(_structData.Slice(location), _package), _package);
+            return FunctionConditionDataBinaryOverlay.Factory(new OverlayStream(_structData.Slice(location), _package), _package, Flags);
         }
     }
 
@@ -1374,7 +1426,7 @@ partial class ConditionGlobalBinaryOverlay
         }
         else
         {
-            return FunctionConditionDataBinaryOverlay.FunctionConditionDataFactory(new OverlayStream(_structData.Slice(location), _package), _package);
+            return FunctionConditionDataBinaryOverlay.Factory(new OverlayStream(_structData.Slice(location), _package), _package, Flags);
         }
     }
 
@@ -1400,9 +1452,21 @@ partial class FunctionConditionDataBinaryOverlay
 {
     private ReadOnlyMemorySlice<byte> _data2;
 
-    // Each parameter is a record or a number, by the function: the other one is empty
-    private bool OneIsRecord => Condition.GetParameterTypes(Function).First.GetCategory() == Condition.ParameterCategory.Form;
-    private bool TwoIsRecord => Condition.GetParameterTypes(Function).Second.GetCategory() == Condition.ParameterCategory.Form;
+    private Condition.Flag _flags;
+
+    internal static IFunctionConditionDataGetter Factory(OverlayStream stream, BinaryOverlayFactoryPackage package, Condition.Flag flags)
+    {
+        var ret = FunctionConditionDataFactory(stream, package);
+        ((FunctionConditionDataBinaryOverlay)ret)._flags = flags;
+        return ret;
+    }
+
+    // Each parameter is a record or a number, by the function and the condition's flags: the other one is empty
+    private bool OneIsRecord => IsRecord(Condition.GetParameterTypes(Function).First, _data2);
+    private bool TwoIsRecord => IsRecord(Condition.GetParameterTypes(Function).Second, _data2.Slice(4));
+    private bool IsRecord(Condition.ParameterType type, ReadOnlyMemorySlice<byte> stored) =>
+        type.GetCategory() == Condition.ParameterCategory.Form
+        && !type.HoldsIndex(_flags, BinaryPrimitives.ReadUInt32LittleEndian(stored));
 
     public IFormLinkGetter<IFallout4MajorRecordGetter> ParameterOneRecord => OneIsRecord
         ? FormLinkBinaryTranslation.Instance.OverlayFactory<IFallout4MajorRecordGetter>(_package, _data2)
