@@ -8,7 +8,8 @@
           <Float name="DefaultNumberOfTiles" />
           <UInt16 name="DefaultNumberOfSlices" />
           <Bool name="DefaultNumberOfTilesIsRelativeToLength" byteLength="2" />
-          <Color name="DefaultColor" binaryType="AlphaFloat" />
+          <!-- Three floats, as in Starfield; the wind values follow at 20 and 24 (M78) -->
+          <Color name="DefaultColor" binaryType="NoAlphaFloat" />
           <Float name="WindSensibility" />
           <Break />
           <Float name="WindFlexibility" />

@@ -1862,7 +1862,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ColorBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.DefaultColor,
-                    binaryType: ColorBinaryType.AlphaFloat);
+                    binaryType: ColorBinaryType.NoAlphaFloat);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.WindSensibility);
@@ -1979,9 +1979,9 @@ namespace Mutagen.Bethesda.Fallout4
                         reader: dataFrame,
                         byteLength: 2);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 16) return null;
+                    if (dataFrame.Remaining < 12) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DefaultColor");
-                    item.DefaultColor = dataFrame.ReadColor(ColorBinaryType.AlphaFloat);
+                    item.DefaultColor = dataFrame.ReadColor(ColorBinaryType.NoAlphaFloat);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WindSensibility");
@@ -2088,16 +2088,16 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region DefaultColor
         private int _DefaultColorLocation => _DNAMLocation!.Value.Min + 0x8;
-        private bool _DefaultColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DefaultColorLocation + 1 >= 16;
-        public Color DefaultColor => _DefaultColor_IsSet ? _recordData.Slice(_DefaultColorLocation, 16).ReadColor(ColorBinaryType.AlphaFloat) : default(Color);
+        private bool _DefaultColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DefaultColorLocation + 1 >= 12;
+        public Color DefaultColor => _DefaultColor_IsSet ? _recordData.Slice(_DefaultColorLocation, 12).ReadColor(ColorBinaryType.NoAlphaFloat) : default(Color);
         #endregion
         #region WindSensibility
-        private int _WindSensibilityLocation => _DNAMLocation!.Value.Min + 0x18;
+        private int _WindSensibilityLocation => _DNAMLocation!.Value.Min + 0x14;
         private bool _WindSensibility_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _WindSensibilityLocation + 1 >= 4;
         public Single WindSensibility => _WindSensibility_IsSet ? _recordData.Slice(_WindSensibilityLocation, 4).Float() : default(Single);
         #endregion
         #region WindFlexibility
-        private int _WindFlexibilityLocation => _DNAMLocation!.Value.Min + 0x1C;
+        private int _WindFlexibilityLocation => _DNAMLocation!.Value.Min + 0x18;
         private bool _WindFlexibility_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(BendableSpline.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _WindFlexibilityLocation + 1 >= 4;
         public Single WindFlexibility => _WindFlexibility_IsSet ? _recordData.Slice(_WindFlexibilityLocation, 4).Float() : default(Single);
         #endregion
@@ -2183,7 +2183,7 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     _DNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
                     var subLen = _package.MetaData.Constants.SubrecordHeader(_recordData.Slice((stream.Position - offset))).ContentLength;
-                    if (subLen <= 0x1C)
+                    if (subLen <= 0x18)
                     {
                         this.DNAMDataTypeState |= BendableSpline.DNAMDataType.Break0;
                     }
