@@ -1636,7 +1636,7 @@
   </Object>
   <Object name="GetCauseofDeathConditionData" objType="Subrecord" baseClass="ConditionData" binaryOverlay="NoGeneration" conditionFunction="396">
     <Fields>
-      <Enum name="FirstParameter" enumName="DamageCauseType" />
+      <Enum name="FirstParameter" enumName="DamageCauseType" engineEnum="DamageCauseType" />
       <String name="FirstUnusedStringParameter" nullable="true" binary="NoGeneration" recordType="CIS1" />
       <Int32 name="SecondParameter" />
       <String name="SecondUnusedStringParameter" nullable="true" binary="NoGeneration" recordType="CIS2" />
