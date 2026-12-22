@@ -137,8 +137,10 @@ public sealed class RecordTypeInfoCacheReader
                     continue;
                 }
                 var header = stream.GetMajorRecordHeader(readSafe: false);
-                // The first record of a FormKey wins, as in the overlay's groups
-                ret.TryAdd(FormKey.Factory(stream.MetaData.MasterReferences, header.FormID, reference: false), header.RecordType);
+                // Of two records with one FormKey the later one in the file wins, as in the game, which loads records in
+                // file order (MissionsGalore.esm: GLOB 03000869 and TMLM 02000869 are both 000869). Official's untyped
+                // cache also keeps the last one it meets. (M21)
+                ret[FormKey.Factory(stream.MetaData.MasterReferences, header.FormID, reference: false)] = header.RecordType;
                 stream.Position += header.TotalLength;
             }
             _recordTypes = ret;
