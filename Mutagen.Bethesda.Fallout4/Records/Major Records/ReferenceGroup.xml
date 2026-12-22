@@ -6,7 +6,7 @@
       <FormLink name="Reference" recordType="RNAM">
         <Interface>IPlaced</Interface>
       </FormLink>
-      <ByteArray name="PNAM" recordType="PNAM" />
+      <FormLink name="PNAM" recordType="PNAM" refName="PackIn" />
     </Fields>
   </Object>
 </Loqui>

@@ -185,7 +185,7 @@
       <ByteArray name="SCHR" recordType="SCHR" />
       <ByteArray name="SCDA" recordType="SCDA" />
       <ByteArray name="SCTX" recordType="SCTX" />
-      <ByteArray name="QNAM" recordType="QNAM" />
+      <FormLink name="QNAM" recordType="QNAM" refName="Quest" />
       <ByteArray name="TNAM" recordType="TNAM" />
       <RefList name="Topics" refName="ATopicReference" binary="Custom" />
     </Fields>

@@ -4343,7 +4343,8 @@
   </Object>
   <Object name="NavigationMesh" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="NAVM">
     <Property name="Data" type="NavigationMeshData" field="Loqui" nullable="true" binary="Normal" subrecords="NVNM" />
-    <Property name="ONAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="ONAM" />
+    <Property name="ONAM" type="ExtendedList&lt;IFormLinkGetter&lt;ISkyrimMajorRecordGetter&gt;&gt;" field="List" nullable="true" binary="Custom" subrecords="ONAM" reader="ONAM" fills="ONAM,ONAMUnknown" />
+    <Property name="ONAMUnknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="NoGeneration" filledBy="ONAM" />
     <Property name="PNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="PNAM" />
     <Property name="NNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="MajorFlags" type="NavigationMesh.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
@@ -4368,7 +4369,7 @@
     <Property name="NavMeshVersion" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="NVER" />
     <Property name="MapInfos" type="ExtendedList&lt;NavigationMapInfo&gt;" field="List" nullable="false" binary="Normal" subrecords="NVMI" />
     <Property name="PreferredPathing" type="PreferredPathing" field="Loqui" nullable="true" binary="Normal" subrecords="NVPP" />
-    <Property name="NVSI" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="NVSI" />
+    <Property name="NVSI" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="NVSI" />
   </Object>
   <Object name="NavmeshNode" objType="Subrecord">
     <Property name="NavMesh" type="IFormLink&lt;INavigationMeshGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -4591,7 +4592,7 @@
     <Property name="SCHR" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SCHR" />
     <Property name="SCDA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SCDA" />
     <Property name="SCTX" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SCTX" />
-    <Property name="QNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="QNAM" />
+    <Property name="QNAM" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
     <Property name="TNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="TNAM" />
     <Property name="Topics" type="ExtendedList&lt;ATopicReference&gt;" field="List" nullable="false" binary="Custom" subrecords="PDTO" reader="Topics" />
   </Object>
@@ -5044,7 +5045,7 @@
     <Property name="NextQuest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM0" />
     <Property name="SCHR" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SCHR" />
     <Property name="SCTX" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SCTX" />
-    <Property name="QNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="QNAM" />
+    <Property name="QNAM" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
   </Object>
   <Object name="QuestObjective" objType="Subrecord" recordTypes="QOBJ">
     <Property name="Index" type="UInt16" field="UInt16" nullable="false" binary="Normal" subrecords="QOBJ" />
@@ -5363,8 +5364,8 @@
     <Property name="SCHR" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SCHR" />
     <Property name="SCDA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SCDA" />
     <Property name="SCTX" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SCTX" />
-    <Property name="QNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="QNAM" />
-    <Property name="SCRO" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SCRO" />
+    <Property name="QNAM" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
+    <Property name="SCRO" type="IFormLinkNullable&lt;ISkyrimMajorRecordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SCRO" />
   </Object>
   <Object name="SceneScriptFragments" baseClass="ScriptFragments" objType="Subrecord">
     <Property name="PhaseFragments" type="ExtendedList&lt;ScenePhaseFragment&gt;" field="List" nullable="false" binary="Normal" />

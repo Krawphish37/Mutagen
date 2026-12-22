@@ -87,14 +87,17 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region NVSI
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _NVSI;
-        public MemorySlice<Byte>? NVSI
+        private ExtendedList<IFormLinkGetter<INavigationMeshGetter>>? _NVSI;
+        public ExtendedList<IFormLinkGetter<INavigationMeshGetter>>? NVSI
         {
             get => this._NVSI;
             set => this._NVSI = value;
         }
+        #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? INavigationMeshInfoMapGetter.NVSI => this.NVSI;
+        IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>>? INavigationMeshInfoMapGetter.NVSI => _NVSI;
+        #endregion
+
         #endregion
 
         #region To String
@@ -124,7 +127,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.NavMeshVersion = initialValue;
                 this.MapInfos = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMapInfo.Mask<TItem>?>>?>(initialValue, []);
                 this.PreferredPathing = new MaskItem<TItem, PreferredPathing.Mask<TItem>?>(initialValue, new PreferredPathing.Mask<TItem>(initialValue));
-                this.NVSI = initialValue;
+                this.NVSI = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
             }
 
             public Mask(
@@ -157,7 +160,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.NavMeshVersion = NavMeshVersion;
                 this.MapInfos = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMapInfo.Mask<TItem>?>>?>(MapInfos, []);
                 this.PreferredPathing = new MaskItem<TItem, PreferredPathing.Mask<TItem>?>(PreferredPathing, new PreferredPathing.Mask<TItem>(PreferredPathing));
-                this.NVSI = NVSI;
+                this.NVSI = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(NVSI, []);
             }
 
             #pragma warning disable CS8618
@@ -172,7 +175,7 @@ namespace Mutagen.Bethesda.Skyrim
             public TItem NavMeshVersion;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMapInfo.Mask<TItem>?>>?>? MapInfos;
             public MaskItem<TItem, PreferredPathing.Mask<TItem>?>? PreferredPathing { get; set; }
-            public TItem NVSI;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? NVSI;
             #endregion
 
             #region Equals
@@ -227,7 +230,17 @@ namespace Mutagen.Bethesda.Skyrim
                     if (!eval(this.PreferredPathing.Overall)) return false;
                     if (this.PreferredPathing.Specific != null && !this.PreferredPathing.Specific.All(eval)) return false;
                 }
-                if (!eval(this.NVSI)) return false;
+                if (this.NVSI != null)
+                {
+                    if (!eval(this.NVSI.Overall)) return false;
+                    if (this.NVSI.Specific != null)
+                    {
+                        foreach (var item in this.NVSI.Specific)
+                        {
+                            if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
                 return true;
             }
             #endregion
@@ -254,7 +267,17 @@ namespace Mutagen.Bethesda.Skyrim
                     if (eval(this.PreferredPathing.Overall)) return true;
                     if (this.PreferredPathing.Specific != null && this.PreferredPathing.Specific.Any(eval)) return true;
                 }
-                if (eval(this.NVSI)) return true;
+                if (this.NVSI != null)
+                {
+                    if (eval(this.NVSI.Overall)) return true;
+                    if (this.NVSI.Specific != null)
+                    {
+                        foreach (var item in this.NVSI.Specific)
+                        {
+                            if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
                 return false;
             }
             #endregion
@@ -287,7 +310,20 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
                 obj.PreferredPathing = this.PreferredPathing == null ? null : new MaskItem<R, PreferredPathing.Mask<R>?>(eval(this.PreferredPathing.Overall), this.PreferredPathing.Specific?.Translate(eval));
-                obj.NVSI = eval(this.NVSI);
+                if (NVSI != null)
+                {
+                    obj.NVSI = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.NVSI.Overall), []);
+                    if (NVSI.Specific != null)
+                    {
+                        var l = new List<(int Index, R Item)>();
+                        obj.NVSI.Specific = l;
+                        foreach (var item in NVSI.Specific)
+                        {
+                            R mask = eval(item.Value);
+                            l.Add((item.Index, mask));
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -333,9 +369,26 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         PreferredPathing?.Print(sb);
                     }
-                    if (printMask?.NVSI ?? true)
+                    if ((printMask?.NVSI?.Overall ?? true)
+                        && NVSI is {} NVSIItem)
                     {
-                        sb.AppendItem(NVSI, "NVSI");
+                        sb.AppendLine("NVSI =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(NVSIItem.Overall);
+                            if (NVSIItem.Specific != null)
+                            {
+                                foreach (var subItem in NVSIItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        {
+                                            sb.AppendItem(subItem);
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -351,7 +404,7 @@ namespace Mutagen.Bethesda.Skyrim
             public Exception? NavMeshVersion;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMapInfo.ErrorMask?>>?>? MapInfos;
             public MaskItem<Exception?, PreferredPathing.ErrorMask?>? PreferredPathing;
-            public Exception? NVSI;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? NVSI;
             #endregion
 
             #region IErrorMask
@@ -388,7 +441,7 @@ namespace Mutagen.Bethesda.Skyrim
                         this.PreferredPathing = new MaskItem<Exception?, PreferredPathing.ErrorMask?>(ex, null);
                         break;
                     case NavigationMeshInfoMap_FieldIndex.NVSI:
-                        this.NVSI = ex;
+                        this.NVSI = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -411,7 +464,7 @@ namespace Mutagen.Bethesda.Skyrim
                         this.PreferredPathing = (MaskItem<Exception?, PreferredPathing.ErrorMask?>?)obj;
                         break;
                     case NavigationMeshInfoMap_FieldIndex.NVSI:
-                        this.NVSI = (Exception?)obj;
+                        this.NVSI = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -474,8 +527,25 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
                 PreferredPathing?.Print(sb);
+                if (NVSI is {} NVSIItem)
                 {
-                    sb.AppendItem(NVSI, "NVSI");
+                    sb.AppendLine("NVSI =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(NVSIItem.Overall);
+                        if (NVSIItem.Specific != null)
+                        {
+                            foreach (var subItem in NVSIItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    {
+                                        sb.AppendItem(subItem);
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
             #endregion
@@ -488,7 +558,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.NavMeshVersion = this.NavMeshVersion.Combine(rhs.NavMeshVersion);
                 ret.MapInfos = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMapInfo.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MapInfos?.Overall, rhs.MapInfos?.Overall), Noggog.ExceptionExt.Combine(this.MapInfos?.Specific, rhs.MapInfos?.Specific));
                 ret.PreferredPathing = this.PreferredPathing.Combine(rhs.PreferredPathing, (l, r) => l.Combine(r));
-                ret.NVSI = this.NVSI.Combine(rhs.NVSI);
+                ret.NVSI = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.NVSI?.Overall, rhs.NVSI?.Overall), Noggog.ExceptionExt.Combine(this.NVSI?.Specific, rhs.NVSI?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -686,7 +756,7 @@ namespace Mutagen.Bethesda.Skyrim
         new UInt32? NavMeshVersion { get; set; }
         new ExtendedList<NavigationMapInfo> MapInfos { get; }
         new PreferredPathing? PreferredPathing { get; set; }
-        new MemorySlice<Byte>? NVSI { get; set; }
+        new ExtendedList<IFormLinkGetter<INavigationMeshGetter>>? NVSI { get; set; }
     }
 
     public partial interface INavigationMeshInfoMapInternal :
@@ -708,7 +778,7 @@ namespace Mutagen.Bethesda.Skyrim
         UInt32? NavMeshVersion { get; }
         IReadOnlyList<INavigationMapInfoGetter> MapInfos { get; }
         IPreferredPathingGetter? PreferredPathing { get; }
-        ReadOnlyMemorySlice<Byte>? NVSI { get; }
+        IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>>? NVSI { get; }
 
     }
 
@@ -988,7 +1058,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.NavMeshVersion = default;
             item.MapInfos.Clear();
             item.PreferredPathing = null;
-            item.NVSI = default;
+            item.NVSI = null;
             base.Clear(item);
         }
         
@@ -1008,6 +1078,7 @@ namespace Mutagen.Bethesda.Skyrim
             base.RemapLinks(obj, mapping);
             obj.MapInfos.RemapLinks(mapping);
             obj.PreferredPathing?.RemapLinks(mapping);
+            obj.NVSI?.RemapLinks(mapping);
         }
         
         #endregion
@@ -1085,7 +1156,10 @@ namespace Mutagen.Bethesda.Skyrim
                 rhs.PreferredPathing,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.NVSI = MemorySliceExt.SequenceEqual(item.NVSI, rhs.NVSI);
+            ret.NVSI = item.NVSI.CollectionEqualsHelper(
+                rhs.NVSI,
+                (l, r) => object.Equals(l, r),
+                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1159,10 +1233,20 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 PreferredPathingItem?.Print(sb, "PreferredPathing");
             }
-            if ((printMask?.NVSI ?? true)
+            if ((printMask?.NVSI?.Overall ?? true)
                 && item.NVSI is {} NVSIItem)
             {
-                sb.AppendLine($"NVSI => {SpanExt.ToHexString(NVSIItem)}");
+                sb.AppendLine("NVSI =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in NVSIItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(subItem.FormKey);
+                        }
+                    }
+                }
             }
         }
         
@@ -1244,7 +1328,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMeshInfoMap_FieldIndex.NVSI) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.NVSI, rhs.NVSI)) return false;
+                if (!lhs.NVSI.SequenceEqualNullable(rhs.NVSI, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1286,9 +1370,12 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(PreferredPathingitem);
             }
-            if (item.NVSI is {} NVSIItem)
+            if (item.NVSI is {} NVSIitem)
             {
-                hash.AddBytes(NVSIItem);
+                foreach (var subItem in NVSIitem)
+                {
+                    hash.Add(subItem);
+                }
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1328,6 +1415,13 @@ namespace Mutagen.Bethesda.Skyrim
                 foreach (var item in PreferredPathingItems.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
+                }
+            }
+            if (obj.NVSI is {} NVSIItem)
+            {
+                foreach (var item in NVSIItem)
+                {
+                    yield return FormLinkInformation.Factory(item);
                 }
             }
             yield break;
@@ -1482,13 +1576,29 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((copyMask?.GetShouldTranslate((int)NavigationMeshInfoMap_FieldIndex.NVSI) ?? true))
             {
-                if(rhs.NVSI is {} NVSIrhs)
+                errorMask?.PushIndex((int)NavigationMeshInfoMap_FieldIndex.NVSI);
+                try
                 {
-                    item.NVSI = NVSIrhs.ToArray();
+                    if ((rhs.NVSI != null))
+                    {
+                        item.NVSI = 
+                            rhs.NVSI
+                                .Select(b => (IFormLinkGetter<INavigationMeshGetter>)new FormLink<INavigationMeshGetter>(b.FormKey))
+                            .ToExtendedList<IFormLinkGetter<INavigationMeshGetter>>();
+                    }
+                    else
+                    {
+                        item.NVSI = null;
+                    }
                 }
-                else
+                catch (Exception ex)
+                when (errorMask != null)
                 {
-                    item.NVSI = default;
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
                 }
             }
             DeepCopyInCustom(
@@ -1702,10 +1812,16 @@ namespace Mutagen.Bethesda.Skyrim
                     writer: writer,
                     translationParams: translationParams);
             }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INavigationMeshGetter>>.Instance.Write(
                 writer: writer,
-                item: item.NVSI,
-                header: translationParams.ConvertToCustom(RecordTypes.NVSI));
+                items: item.NVSI,
+                recordType: translationParams.ConvertToCustom(RecordTypes.NVSI),
+                transl: (MutagenWriter subWriter, IFormLinkGetter<INavigationMeshGetter> subItem, TypedWriteParams conv) =>
+                {
+                    FormLinkBinaryTranslation.Instance.Write(
+                        writer: subWriter,
+                        item: subItem);
+                });
         }
 
         public void Write(
@@ -1803,9 +1919,13 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.NVSI:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NVSI");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "NVSI");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NVSI = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.NVSI = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INavigationMeshGetter>>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: FormLinkBinaryTranslation.Instance.Parse)
+                        .CastExtendedList<IFormLinkGetter<INavigationMeshGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMeshInfoMap_FieldIndex.NVSI;
                 }
@@ -1877,10 +1997,7 @@ namespace Mutagen.Bethesda.Skyrim
         private RangeInt32? _PreferredPathingLocation;
         public IPreferredPathingGetter? PreferredPathing => _PreferredPathingLocation.HasValue ? PreferredPathingBinaryOverlay.PreferredPathingFactory(_recordData.Slice(_PreferredPathingLocation!.Value.Min), _package) : default;
         #endregion
-        #region NVSI
-        private int? _NVSILocation;
-        public ReadOnlyMemorySlice<Byte>? NVSI => _NVSILocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NVSILocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
+        public IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>>? NVSI { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1977,7 +2094,12 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.NVSI:
                 {
-                    _NVSILocation = (stream.Position - offset);
+                    this.NVSI = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<INavigationMeshGetter>>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 4,
+                        getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<INavigationMeshGetter>(p, s));
                     return (int)NavigationMeshInfoMap_FieldIndex.NVSI;
                 }
                 default:

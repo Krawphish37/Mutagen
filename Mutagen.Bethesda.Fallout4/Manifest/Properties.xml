@@ -3431,7 +3431,7 @@
   <Object name="ReferenceGroup" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="RFGP">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="Reference" type="IFormLinkNullable&lt;IPlacedGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RNAM" />
-    <Property name="PNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="PNAM" />
+    <Property name="PNAM" type="IFormLinkNullable&lt;IPackInGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PNAM" />
   </Object>
   <Object name="Region" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="REGN">
     <Property name="MapColor" type="Color" field="Color" nullable="false" binary="Normal" subrecords="RCLR" />

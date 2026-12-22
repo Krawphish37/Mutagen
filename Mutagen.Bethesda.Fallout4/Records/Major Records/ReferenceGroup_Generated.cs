@@ -85,15 +85,14 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<IPlacedGetter> IReferenceGroupGetter.Reference => this.Reference;
         #endregion
         #region PNAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _PNAM;
-        public MemorySlice<Byte>? PNAM
+        private readonly IFormLinkNullable<IPackInGetter> _PNAM = new FormLinkNullable<IPackInGetter>();
+        public IFormLinkNullable<IPackInGetter> PNAM
         {
-            get => this._PNAM;
-            set => this._PNAM = value;
+            get => _PNAM;
+            set => _PNAM.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IReferenceGroupGetter.PNAM => this.PNAM;
+        IFormLinkNullableGetter<IPackInGetter> IReferenceGroupGetter.PNAM => this.PNAM;
         #endregion
 
         #region To String
@@ -589,7 +588,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// </summary>
         new String? Name { get; set; }
         new IFormLinkNullable<IPlacedGetter> Reference { get; set; }
-        new MemorySlice<Byte>? PNAM { get; set; }
+        new IFormLinkNullable<IPackInGetter> PNAM { get; set; }
     }
 
     public partial interface IReferenceGroupInternal :
@@ -617,7 +616,7 @@ namespace Mutagen.Bethesda.Fallout4
         String? Name { get; }
         #endregion
         IFormLinkNullableGetter<IPlacedGetter> Reference { get; }
-        ReadOnlyMemorySlice<Byte>? PNAM { get; }
+        IFormLinkNullableGetter<IPackInGetter> PNAM { get; }
 
     }
 
@@ -894,7 +893,7 @@ namespace Mutagen.Bethesda.Fallout4
             ClearPartial();
             item.Name = default;
             item.Reference.Clear();
-            item.PNAM = default;
+            item.PNAM.Clear();
             base.Clear(item);
         }
         
@@ -913,6 +912,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             base.RemapLinks(obj, mapping);
             obj.Reference.Relink(mapping);
+            obj.PNAM.Relink(mapping);
         }
         
         #endregion
@@ -982,7 +982,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ret.Name = string.Equals(item.Name, rhs.Name);
             ret.Reference = item.Reference.Equals(rhs.Reference);
-            ret.PNAM = MemorySliceExt.SequenceEqual(item.PNAM, rhs.PNAM);
+            ret.PNAM = item.PNAM.Equals(rhs.PNAM);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1041,10 +1041,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.Reference.FormKeyNullable, "Reference");
             }
-            if ((printMask?.PNAM ?? true)
-                && item.PNAM is {} PNAMItem)
+            if (printMask?.PNAM ?? true)
             {
-                sb.AppendLine($"PNAM => {SpanExt.ToHexString(PNAMItem)}");
+                sb.AppendItem(item.PNAM.FormKeyNullable, "PNAM");
             }
         }
         
@@ -1118,7 +1117,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)ReferenceGroup_FieldIndex.PNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.PNAM, rhs.PNAM)) return false;
+                if (!lhs.PNAM.Equals(rhs.PNAM)) return false;
             }
             return true;
         }
@@ -1153,10 +1152,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(Nameitem);
             }
             hash.Add(item.Reference);
-            if (item.PNAM is {} PNAMItem)
-            {
-                hash.AddBytes(PNAMItem);
-            }
+            hash.Add(item.PNAM);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1189,6 +1185,10 @@ namespace Mutagen.Bethesda.Fallout4
             if (FormLinkInformation.TryFactory(obj.Reference, out var ReferenceInfo))
             {
                 yield return ReferenceInfo;
+            }
+            if (FormLinkInformation.TryFactory(obj.PNAM, out var PNAMInfo))
+            {
+                yield return PNAMInfo;
             }
             yield break;
         }
@@ -1296,14 +1296,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((copyMask?.GetShouldTranslate((int)ReferenceGroup_FieldIndex.PNAM) ?? true))
             {
-                if(rhs.PNAM is {} PNAMrhs)
-                {
-                    item.PNAM = PNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.PNAM = default;
-                }
+                item.PNAM.SetTo(rhs.PNAM.FormKeyNullable);
             }
             DeepCopyInCustom(
                 item: item,
@@ -1503,7 +1496,7 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.Reference,
                 header: translationParams.ConvertToCustom(RecordTypes.RNAM));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.PNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.PNAM));
@@ -1598,7 +1591,7 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.PNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.PNAM.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ReferenceGroup_FieldIndex.PNAM;
                 }
@@ -1675,7 +1668,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region PNAM
         private int? _PNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? PNAM => _PNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _PNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public IFormLinkNullableGetter<IPackInGetter> PNAM => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPackInGetter>(_package, _recordData, _PNAMLocation);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

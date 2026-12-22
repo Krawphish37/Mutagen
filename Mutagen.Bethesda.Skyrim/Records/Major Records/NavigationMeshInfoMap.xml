@@ -5,7 +5,9 @@
       <UInt32 name="NavMeshVersion" recordType="NVER" />
       <RefList name="MapInfos" refName="NavigationMapInfo" />
       <RefDirect name="PreferredPathing" refName="PreferredPathing" />
-      <ByteArray name="NVSI" recordType="NVSI" />
+      <List name="NVSI" recordType="NVSI">
+        <FormLink refName="NavigationMesh" />
+      </List>
     </Fields>
   </Object>
   <Object name="NavigationMapInfo" objType="Subrecord" recordType="NVMI">

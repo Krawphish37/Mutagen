@@ -14,6 +14,7 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -85,26 +86,24 @@ namespace Mutagen.Bethesda.Skyrim
         ReadOnlyMemorySlice<Byte>? IScenePhaseUnusedDataGetter.SCTX => this.SCTX;
         #endregion
         #region QNAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _QNAM;
-        public MemorySlice<Byte>? QNAM
+        private readonly IFormLinkNullable<IQuestGetter> _QNAM = new FormLinkNullable<IQuestGetter>();
+        public IFormLinkNullable<IQuestGetter> QNAM
         {
-            get => this._QNAM;
-            set => this._QNAM = value;
+            get => _QNAM;
+            set => _QNAM.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IScenePhaseUnusedDataGetter.QNAM => this.QNAM;
+        IFormLinkNullableGetter<IQuestGetter> IScenePhaseUnusedDataGetter.QNAM => this.QNAM;
         #endregion
         #region SCRO
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _SCRO;
-        public MemorySlice<Byte>? SCRO
+        private readonly IFormLinkNullable<ISkyrimMajorRecordGetter> _SCRO = new FormLinkNullable<ISkyrimMajorRecordGetter>();
+        public IFormLinkNullable<ISkyrimMajorRecordGetter> SCRO
         {
-            get => this._SCRO;
-            set => this._SCRO = value;
+            get => _SCRO;
+            set => _SCRO.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IScenePhaseUnusedDataGetter.SCRO => this.SCRO;
+        IFormLinkNullableGetter<ISkyrimMajorRecordGetter> IScenePhaseUnusedDataGetter.SCRO => this.SCRO;
         #endregion
 
         #region To String
@@ -524,6 +523,11 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
 
+        #region Mutagen
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ScenePhaseUnusedDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => ScenePhaseUnusedDataSetterCommon.Instance.RemapLinks(this, mapping);
+        #endregion
+
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected object BinaryWriteTranslator => ScenePhaseUnusedDataBinaryWriteTranslation.Instance;
@@ -583,19 +587,21 @@ namespace Mutagen.Bethesda.Skyrim
 
     #region Interface
     public partial interface IScenePhaseUnusedData :
+        IFormLinkContainer,
         ILoquiObjectSetter<IScenePhaseUnusedData>,
         IScenePhaseUnusedDataGetter
     {
         new MemorySlice<Byte>? SCHR { get; set; }
         new MemorySlice<Byte>? SCDA { get; set; }
         new MemorySlice<Byte>? SCTX { get; set; }
-        new MemorySlice<Byte>? QNAM { get; set; }
-        new MemorySlice<Byte>? SCRO { get; set; }
+        new IFormLinkNullable<IQuestGetter> QNAM { get; set; }
+        new IFormLinkNullable<ISkyrimMajorRecordGetter> SCRO { get; set; }
     }
 
     public partial interface IScenePhaseUnusedDataGetter :
         ILoquiObject,
         IBinaryItem,
+        IFormLinkContainerGetter,
         ILoquiObject<IScenePhaseUnusedDataGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -608,8 +614,8 @@ namespace Mutagen.Bethesda.Skyrim
         ReadOnlyMemorySlice<Byte>? SCHR { get; }
         ReadOnlyMemorySlice<Byte>? SCDA { get; }
         ReadOnlyMemorySlice<Byte>? SCTX { get; }
-        ReadOnlyMemorySlice<Byte>? QNAM { get; }
-        ReadOnlyMemorySlice<Byte>? SCRO { get; }
+        IFormLinkNullableGetter<IQuestGetter> QNAM { get; }
+        IFormLinkNullableGetter<ISkyrimMajorRecordGetter> SCRO { get; }
 
     }
 
@@ -876,13 +882,15 @@ namespace Mutagen.Bethesda.Skyrim
             item.SCHR = default;
             item.SCDA = default;
             item.SCTX = default;
-            item.QNAM = default;
-            item.SCRO = default;
+            item.QNAM.Clear();
+            item.SCRO.Clear();
         }
         
         #region Mutagen
         public void RemapLinks(IScenePhaseUnusedData obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            obj.QNAM.Relink(mapping);
+            obj.SCRO.Relink(mapping);
         }
         
         #endregion
@@ -930,8 +938,8 @@ namespace Mutagen.Bethesda.Skyrim
             ret.SCHR = MemorySliceExt.SequenceEqual(item.SCHR, rhs.SCHR);
             ret.SCDA = MemorySliceExt.SequenceEqual(item.SCDA, rhs.SCDA);
             ret.SCTX = MemorySliceExt.SequenceEqual(item.SCTX, rhs.SCTX);
-            ret.QNAM = MemorySliceExt.SequenceEqual(item.QNAM, rhs.QNAM);
-            ret.SCRO = MemorySliceExt.SequenceEqual(item.SCRO, rhs.SCRO);
+            ret.QNAM = item.QNAM.Equals(rhs.QNAM);
+            ret.SCRO = item.SCRO.Equals(rhs.SCRO);
         }
         
         public string Print(
@@ -991,15 +999,13 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 sb.AppendLine($"SCTX => {SpanExt.ToHexString(SCTXItem)}");
             }
-            if ((printMask?.QNAM ?? true)
-                && item.QNAM is {} QNAMItem)
+            if (printMask?.QNAM ?? true)
             {
-                sb.AppendLine($"QNAM => {SpanExt.ToHexString(QNAMItem)}");
+                sb.AppendItem(item.QNAM.FormKeyNullable, "QNAM");
             }
-            if ((printMask?.SCRO ?? true)
-                && item.SCRO is {} SCROItem)
+            if (printMask?.SCRO ?? true)
             {
-                sb.AppendLine($"SCRO => {SpanExt.ToHexString(SCROItem)}");
+                sb.AppendItem(item.SCRO.FormKeyNullable, "SCRO");
             }
         }
         
@@ -1024,11 +1030,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)ScenePhaseUnusedData_FieldIndex.QNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.QNAM, rhs.QNAM)) return false;
+                if (!lhs.QNAM.Equals(rhs.QNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ScenePhaseUnusedData_FieldIndex.SCRO) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.SCRO, rhs.SCRO)) return false;
+                if (!lhs.SCRO.Equals(rhs.SCRO)) return false;
             }
             return true;
         }
@@ -1048,14 +1054,8 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.AddBytes(SCTXItem);
             }
-            if (item.QNAM is {} QNAMItem)
-            {
-                hash.AddBytes(QNAMItem);
-            }
-            if (item.SCRO is {} SCROItem)
-            {
-                hash.AddBytes(SCROItem);
-            }
+            hash.Add(item.QNAM);
+            hash.Add(item.SCRO);
             return hash.ToHashCode();
         }
         
@@ -1070,6 +1070,14 @@ namespace Mutagen.Bethesda.Skyrim
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IScenePhaseUnusedDataGetter obj, bool iterateNestedRecords = true)
         {
+            if (FormLinkInformation.TryFactory(obj.QNAM, out var QNAMInfo))
+            {
+                yield return QNAMInfo;
+            }
+            if (FormLinkInformation.TryFactory(obj.SCRO, out var SCROInfo))
+            {
+                yield return SCROInfo;
+            }
             yield break;
         }
         
@@ -1123,25 +1131,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((copyMask?.GetShouldTranslate((int)ScenePhaseUnusedData_FieldIndex.QNAM) ?? true))
             {
-                if(rhs.QNAM is {} QNAMrhs)
-                {
-                    item.QNAM = QNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.QNAM = default;
-                }
+                item.QNAM.SetTo(rhs.QNAM.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)ScenePhaseUnusedData_FieldIndex.SCRO) ?? true))
             {
-                if(rhs.SCRO is {} SCROrhs)
-                {
-                    item.SCRO = SCROrhs.ToArray();
-                }
-                else
-                {
-                    item.SCRO = default;
-                }
+                item.SCRO.SetTo(rhs.SCRO.FormKeyNullable);
             }
             DeepCopyInCustom(
                 item: item,
@@ -1278,11 +1272,11 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.SCTX,
                 header: translationParams.ConvertToCustom(RecordTypes.SCTX));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.QNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.QNAM));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.SCRO,
                 header: translationParams.ConvertToCustom(RecordTypes.SCRO));
@@ -1360,7 +1354,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (lastParsed.ShortCircuit((int)ScenePhaseUnusedData_FieldIndex.QNAM, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.QNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.QNAM.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ScenePhaseUnusedData_FieldIndex.QNAM;
                 }
@@ -1369,7 +1363,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (lastParsed.ShortCircuit((int)ScenePhaseUnusedData_FieldIndex.SCRO, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SCRO");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SCRO = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.SCRO.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ScenePhaseUnusedData_FieldIndex.SCRO;
                 }
@@ -1427,6 +1421,7 @@ namespace Mutagen.Bethesda.Skyrim
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ScenePhaseUnusedDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected object BinaryWriteTranslator => ScenePhaseUnusedDataBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1455,11 +1450,11 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region QNAM
         private int? _QNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? QNAM => _QNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _QNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public IFormLinkNullableGetter<IQuestGetter> QNAM => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IQuestGetter>(_package, _recordData, _QNAMLocation);
         #endregion
         #region SCRO
         private int? _SCROLocation;
-        public ReadOnlyMemorySlice<Byte>? SCRO => _SCROLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _SCROLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public IFormLinkNullableGetter<ISkyrimMajorRecordGetter> SCRO => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISkyrimMajorRecordGetter>(_package, _recordData, _SCROLocation);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

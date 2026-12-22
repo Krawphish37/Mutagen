@@ -111,15 +111,14 @@ namespace Mutagen.Bethesda.Skyrim
         ReadOnlyMemorySlice<Byte>? IQuestLogEntryGetter.SCTX => this.SCTX;
         #endregion
         #region QNAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _QNAM;
-        public MemorySlice<Byte>? QNAM
+        private readonly IFormLinkNullable<IQuestGetter> _QNAM = new FormLinkNullable<IQuestGetter>();
+        public IFormLinkNullable<IQuestGetter> QNAM
         {
-            get => this._QNAM;
-            set => this._QNAM = value;
+            get => _QNAM;
+            set => _QNAM.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IQuestLogEntryGetter.QNAM => this.QNAM;
+        IFormLinkNullableGetter<IQuestGetter> IQuestLogEntryGetter.QNAM => this.QNAM;
         #endregion
 
         #region To String
@@ -738,7 +737,7 @@ namespace Mutagen.Bethesda.Skyrim
         new IFormLinkNullable<IQuestGetter> NextQuest { get; set; }
         new MemorySlice<Byte>? SCHR { get; set; }
         new MemorySlice<Byte>? SCTX { get; set; }
-        new MemorySlice<Byte>? QNAM { get; set; }
+        new IFormLinkNullable<IQuestGetter> QNAM { get; set; }
     }
 
     public partial interface IQuestLogEntryGetter :
@@ -760,7 +759,7 @@ namespace Mutagen.Bethesda.Skyrim
         IFormLinkNullableGetter<IQuestGetter> NextQuest { get; }
         ReadOnlyMemorySlice<Byte>? SCHR { get; }
         ReadOnlyMemorySlice<Byte>? SCTX { get; }
-        ReadOnlyMemorySlice<Byte>? QNAM { get; }
+        IFormLinkNullableGetter<IQuestGetter> QNAM { get; }
 
     }
 
@@ -1046,7 +1045,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.NextQuest.Clear();
             item.SCHR = default;
             item.SCTX = default;
-            item.QNAM = default;
+            item.QNAM.Clear();
         }
         
         #region Mutagen
@@ -1054,6 +1053,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             obj.Conditions.RemapLinks(mapping);
             obj.NextQuest.Relink(mapping);
+            obj.QNAM.Relink(mapping);
         }
         
         #endregion
@@ -1107,7 +1107,7 @@ namespace Mutagen.Bethesda.Skyrim
             ret.NextQuest = item.NextQuest.Equals(rhs.NextQuest);
             ret.SCHR = MemorySliceExt.SequenceEqual(item.SCHR, rhs.SCHR);
             ret.SCTX = MemorySliceExt.SequenceEqual(item.SCTX, rhs.SCTX);
-            ret.QNAM = MemorySliceExt.SequenceEqual(item.QNAM, rhs.QNAM);
+            ret.QNAM = item.QNAM.Equals(rhs.QNAM);
         }
         
         public string Print(
@@ -1190,10 +1190,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 sb.AppendLine($"SCTX => {SpanExt.ToHexString(SCTXItem)}");
             }
-            if ((printMask?.QNAM ?? true)
-                && item.QNAM is {} QNAMItem)
+            if (printMask?.QNAM ?? true)
             {
-                sb.AppendLine($"QNAM => {SpanExt.ToHexString(QNAMItem)}");
+                sb.AppendItem(item.QNAM.FormKeyNullable, "QNAM");
             }
         }
         
@@ -1230,7 +1229,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)QuestLogEntry_FieldIndex.QNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.QNAM, rhs.QNAM)) return false;
+                if (!lhs.QNAM.Equals(rhs.QNAM)) return false;
             }
             return true;
         }
@@ -1259,10 +1258,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.AddBytes(SCTXItem);
             }
-            if (item.QNAM is {} QNAMItem)
-            {
-                hash.AddBytes(QNAMItem);
-            }
+            hash.Add(item.QNAM);
             return hash.ToHashCode();
         }
         
@@ -1284,6 +1280,10 @@ namespace Mutagen.Bethesda.Skyrim
             if (FormLinkInformation.TryFactory(obj.NextQuest, out var NextQuestInfo))
             {
                 yield return NextQuestInfo;
+            }
+            if (FormLinkInformation.TryFactory(obj.QNAM, out var QNAMInfo))
+            {
+                yield return QNAMInfo;
             }
             yield break;
         }
@@ -1363,14 +1363,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((copyMask?.GetShouldTranslate((int)QuestLogEntry_FieldIndex.QNAM) ?? true))
             {
-                if(rhs.QNAM is {} QNAMrhs)
-                {
-                    item.QNAM = QNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.QNAM = default;
-                }
+                item.QNAM.SetTo(rhs.QNAM.FormKeyNullable);
             }
             DeepCopyInCustom(
                 item: item,
@@ -1529,7 +1522,7 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.SCTX,
                 header: translationParams.ConvertToCustom(RecordTypes.SCTX));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.QNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.QNAM));
@@ -1645,7 +1638,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.QNAM, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.QNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.QNAM.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestLogEntry_FieldIndex.QNAM;
                 }
@@ -1741,7 +1734,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region QNAM
         private int? _QNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? QNAM => _QNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _QNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public IFormLinkNullableGetter<IQuestGetter> QNAM => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IQuestGetter>(_package, _recordData, _QNAMLocation);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

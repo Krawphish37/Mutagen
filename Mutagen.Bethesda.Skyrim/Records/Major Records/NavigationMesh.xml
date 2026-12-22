@@ -3,7 +3,12 @@
   <Object name="NavigationMesh" recordType="NAVM" objType="Record" baseClass="SkyrimMajorRecord" majorFlag="true">
     <Fields>
       <RefDirect name="Data" refName="NavigationMeshData" overflowRecordType="XXXX" />
-      <ByteArray name="ONAM" recordType="ONAM" />
+      <!-- One or more statics or placed objects. 01CD4A:Skyrim.esm alone holds 128 bytes that are no FormIDs: those are
+           ONAMUnknown, and ONAM is null. Read and written by NavigationMesh.cs. (M81) -->
+      <List name="ONAM" recordType="ONAM" binary="Custom" nullable="true" fills="ONAM,ONAMUnknown">
+        <FormLink refName="SkyrimMajorRecord" />
+      </List>
+      <ByteArray name="ONAMUnknown" nullable="true" binary="NoGeneration" />
       <ByteArray name="PNAM" recordType="PNAM" />
       <ByteArray name="NNAM" recordType="NNAM" />
     </Fields>

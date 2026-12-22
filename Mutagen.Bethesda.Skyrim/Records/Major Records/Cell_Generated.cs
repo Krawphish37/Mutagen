@@ -3976,8 +3976,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if (iterateNestedRecords)
             {
-                foreach (var item in obj.NavigationMeshes.WhereCastable<INavigationMeshGetter, IFormLinkContainerGetter>()
-                    .SelectMany((f) => f.EnumerateFormLinks(iterateNestedRecords)))
+                foreach (var item in obj.NavigationMeshes.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
                 }

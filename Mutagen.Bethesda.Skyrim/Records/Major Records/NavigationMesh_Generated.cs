@@ -68,14 +68,28 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region ONAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _ONAM;
-        public MemorySlice<Byte>? ONAM
+        private ExtendedList<IFormLinkGetter<ISkyrimMajorRecordGetter>>? _ONAM;
+        public ExtendedList<IFormLinkGetter<ISkyrimMajorRecordGetter>>? ONAM
         {
             get => this._ONAM;
             set => this._ONAM = value;
         }
+        #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? INavigationMeshGetter.ONAM => this.ONAM;
+        IReadOnlyList<IFormLinkGetter<ISkyrimMajorRecordGetter>>? INavigationMeshGetter.ONAM => _ONAM;
+        #endregion
+
+        #endregion
+        #region ONAMUnknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        protected MemorySlice<Byte>? _ONAMUnknown;
+        public MemorySlice<Byte>? ONAMUnknown
+        {
+            get => this._ONAMUnknown;
+            set => this._ONAMUnknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? INavigationMeshGetter.ONAMUnknown => this.ONAMUnknown;
         #endregion
         #region PNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -125,7 +139,8 @@ namespace Mutagen.Bethesda.Skyrim
             : base(initialValue)
             {
                 this.Data = new MaskItem<TItem, NavigationMeshData.Mask<TItem>?>(initialValue, new NavigationMeshData.Mask<TItem>(initialValue));
-                this.ONAM = initialValue;
+                this.ONAM = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.ONAMUnknown = initialValue;
                 this.PNAM = initialValue;
                 this.NNAM = initialValue;
             }
@@ -143,6 +158,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem SkyrimMajorRecordFlags,
                 TItem Data,
                 TItem ONAM,
+                TItem ONAMUnknown,
                 TItem PNAM,
                 TItem NNAM)
             : base(
@@ -158,7 +174,8 @@ namespace Mutagen.Bethesda.Skyrim
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
             {
                 this.Data = new MaskItem<TItem, NavigationMeshData.Mask<TItem>?>(Data, new NavigationMeshData.Mask<TItem>(Data));
-                this.ONAM = ONAM;
+                this.ONAM = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ONAM, []);
+                this.ONAMUnknown = ONAMUnknown;
                 this.PNAM = PNAM;
                 this.NNAM = NNAM;
             }
@@ -173,7 +190,8 @@ namespace Mutagen.Bethesda.Skyrim
 
             #region Members
             public MaskItem<TItem, NavigationMeshData.Mask<TItem>?>? Data { get; set; }
-            public TItem ONAM;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ONAM;
+            public TItem ONAMUnknown;
             public TItem PNAM;
             public TItem NNAM;
             #endregion
@@ -191,6 +209,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Data, rhs.Data)) return false;
                 if (!object.Equals(this.ONAM, rhs.ONAM)) return false;
+                if (!object.Equals(this.ONAMUnknown, rhs.ONAMUnknown)) return false;
                 if (!object.Equals(this.PNAM, rhs.PNAM)) return false;
                 if (!object.Equals(this.NNAM, rhs.NNAM)) return false;
                 return true;
@@ -200,6 +219,7 @@ namespace Mutagen.Bethesda.Skyrim
                 var hash = new HashCode();
                 hash.Add(this.Data);
                 hash.Add(this.ONAM);
+                hash.Add(this.ONAMUnknown);
                 hash.Add(this.PNAM);
                 hash.Add(this.NNAM);
                 hash.Add(base.GetHashCode());
@@ -217,7 +237,18 @@ namespace Mutagen.Bethesda.Skyrim
                     if (!eval(this.Data.Overall)) return false;
                     if (this.Data.Specific != null && !this.Data.Specific.All(eval)) return false;
                 }
-                if (!eval(this.ONAM)) return false;
+                if (this.ONAM != null)
+                {
+                    if (!eval(this.ONAM.Overall)) return false;
+                    if (this.ONAM.Specific != null)
+                    {
+                        foreach (var item in this.ONAM.Specific)
+                        {
+                            if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
+                if (!eval(this.ONAMUnknown)) return false;
                 if (!eval(this.PNAM)) return false;
                 if (!eval(this.NNAM)) return false;
                 return true;
@@ -233,7 +264,18 @@ namespace Mutagen.Bethesda.Skyrim
                     if (eval(this.Data.Overall)) return true;
                     if (this.Data.Specific != null && this.Data.Specific.Any(eval)) return true;
                 }
-                if (eval(this.ONAM)) return true;
+                if (this.ONAM != null)
+                {
+                    if (eval(this.ONAM.Overall)) return true;
+                    if (this.ONAM.Specific != null)
+                    {
+                        foreach (var item in this.ONAM.Specific)
+                        {
+                            if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
+                if (eval(this.ONAMUnknown)) return true;
                 if (eval(this.PNAM)) return true;
                 if (eval(this.NNAM)) return true;
                 return false;
@@ -252,7 +294,21 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.Data = this.Data == null ? null : new MaskItem<R, NavigationMeshData.Mask<R>?>(eval(this.Data.Overall), this.Data.Specific?.Translate(eval));
-                obj.ONAM = eval(this.ONAM);
+                if (ONAM != null)
+                {
+                    obj.ONAM = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.ONAM.Overall), []);
+                    if (ONAM.Specific != null)
+                    {
+                        var l = new List<(int Index, R Item)>();
+                        obj.ONAM.Specific = l;
+                        foreach (var item in ONAM.Specific)
+                        {
+                            R mask = eval(item.Value);
+                            l.Add((item.Index, mask));
+                        }
+                    }
+                }
+                obj.ONAMUnknown = eval(this.ONAMUnknown);
                 obj.PNAM = eval(this.PNAM);
                 obj.NNAM = eval(this.NNAM);
             }
@@ -277,9 +333,30 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         Data?.Print(sb);
                     }
-                    if (printMask?.ONAM ?? true)
+                    if ((printMask?.ONAM?.Overall ?? true)
+                        && ONAM is {} ONAMItem)
                     {
-                        sb.AppendItem(ONAM, "ONAM");
+                        sb.AppendLine("ONAM =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(ONAMItem.Overall);
+                            if (ONAMItem.Specific != null)
+                            {
+                                foreach (var subItem in ONAMItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        {
+                                            sb.AppendItem(subItem);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (printMask?.ONAMUnknown ?? true)
+                    {
+                        sb.AppendItem(ONAMUnknown, "ONAMUnknown");
                     }
                     if (printMask?.PNAM ?? true)
                     {
@@ -301,7 +378,8 @@ namespace Mutagen.Bethesda.Skyrim
         {
             #region Members
             public MaskItem<Exception?, NavigationMeshData.ErrorMask?>? Data;
-            public Exception? ONAM;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ONAM;
+            public Exception? ONAMUnknown;
             public Exception? PNAM;
             public Exception? NNAM;
             #endregion
@@ -316,6 +394,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return Data;
                     case NavigationMesh_FieldIndex.ONAM:
                         return ONAM;
+                    case NavigationMesh_FieldIndex.ONAMUnknown:
+                        return ONAMUnknown;
                     case NavigationMesh_FieldIndex.PNAM:
                         return PNAM;
                     case NavigationMesh_FieldIndex.NNAM:
@@ -334,7 +414,10 @@ namespace Mutagen.Bethesda.Skyrim
                         this.Data = new MaskItem<Exception?, NavigationMeshData.ErrorMask?>(ex, null);
                         break;
                     case NavigationMesh_FieldIndex.ONAM:
-                        this.ONAM = ex;
+                        this.ONAM = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                        break;
+                    case NavigationMesh_FieldIndex.ONAMUnknown:
+                        this.ONAMUnknown = ex;
                         break;
                     case NavigationMesh_FieldIndex.PNAM:
                         this.PNAM = ex;
@@ -357,7 +440,10 @@ namespace Mutagen.Bethesda.Skyrim
                         this.Data = (MaskItem<Exception?, NavigationMeshData.ErrorMask?>?)obj;
                         break;
                     case NavigationMesh_FieldIndex.ONAM:
-                        this.ONAM = (Exception?)obj;
+                        this.ONAM = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                        break;
+                    case NavigationMesh_FieldIndex.ONAMUnknown:
+                        this.ONAMUnknown = (Exception?)obj;
                         break;
                     case NavigationMesh_FieldIndex.PNAM:
                         this.PNAM = (Exception?)obj;
@@ -376,6 +462,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (Overall != null) return true;
                 if (Data != null) return true;
                 if (ONAM != null) return true;
+                if (ONAMUnknown != null) return true;
                 if (PNAM != null) return true;
                 if (NNAM != null) return true;
                 return false;
@@ -405,8 +492,28 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 base.PrintFillInternal(sb);
                 Data?.Print(sb);
+                if (ONAM is {} ONAMItem)
                 {
-                    sb.AppendItem(ONAM, "ONAM");
+                    sb.AppendLine("ONAM =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(ONAMItem.Overall);
+                        if (ONAMItem.Specific != null)
+                        {
+                            foreach (var subItem in ONAMItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    {
+                                        sb.AppendItem(subItem);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                {
+                    sb.AppendItem(ONAMUnknown, "ONAMUnknown");
                 }
                 {
                     sb.AppendItem(PNAM, "PNAM");
@@ -423,7 +530,8 @@ namespace Mutagen.Bethesda.Skyrim
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Data = this.Data.Combine(rhs.Data, (l, r) => l.Combine(r));
-                ret.ONAM = this.ONAM.Combine(rhs.ONAM);
+                ret.ONAM = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ONAM?.Overall, rhs.ONAM?.Overall), Noggog.ExceptionExt.Combine(this.ONAM?.Specific, rhs.ONAM?.Specific));
+                ret.ONAMUnknown = this.ONAMUnknown.Combine(rhs.ONAMUnknown);
                 ret.PNAM = this.PNAM.Combine(rhs.PNAM);
                 ret.NNAM = this.NNAM.Combine(rhs.NNAM);
                 return ret;
@@ -450,6 +558,7 @@ namespace Mutagen.Bethesda.Skyrim
             #region Members
             public NavigationMeshData.TranslationMask? Data;
             public bool ONAM;
+            public bool ONAMUnknown;
             public bool PNAM;
             public bool NNAM;
             #endregion
@@ -461,6 +570,7 @@ namespace Mutagen.Bethesda.Skyrim
                 : base(defaultOn, onOverall)
             {
                 this.ONAM = defaultOn;
+                this.ONAMUnknown = defaultOn;
                 this.PNAM = defaultOn;
                 this.NNAM = defaultOn;
             }
@@ -472,6 +582,7 @@ namespace Mutagen.Bethesda.Skyrim
                 base.GetCrystal(ret);
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
                 ret.Add((ONAM, null));
+                ret.Add((ONAMUnknown, null));
                 ret.Add((PNAM, null));
                 ret.Add((NNAM, null));
             }
@@ -627,7 +738,8 @@ namespace Mutagen.Bethesda.Skyrim
         ISkyrimMajorRecordInternal
     {
         new NavigationMeshData? Data { get; set; }
-        new MemorySlice<Byte>? ONAM { get; set; }
+        new ExtendedList<IFormLinkGetter<ISkyrimMajorRecordGetter>>? ONAM { get; set; }
+        new MemorySlice<Byte>? ONAMUnknown { get; set; }
         new MemorySlice<Byte>? PNAM { get; set; }
         new MemorySlice<Byte>? NNAM { get; set; }
         #region Mutagen
@@ -653,7 +765,8 @@ namespace Mutagen.Bethesda.Skyrim
     {
         static new ILoquiRegistration StaticRegistration => NavigationMesh_Registration.Instance;
         INavigationMeshDataGetter? Data { get; }
-        ReadOnlyMemorySlice<Byte>? ONAM { get; }
+        IReadOnlyList<IFormLinkGetter<ISkyrimMajorRecordGetter>>? ONAM { get; }
+        ReadOnlyMemorySlice<Byte>? ONAMUnknown { get; }
         ReadOnlyMemorySlice<Byte>? PNAM { get; }
         ReadOnlyMemorySlice<Byte>? NNAM { get; }
 
@@ -841,8 +954,9 @@ namespace Mutagen.Bethesda.Skyrim
         SkyrimMajorRecordFlags = 9,
         Data = 10,
         ONAM = 11,
-        PNAM = 12,
-        NNAM = 13,
+        ONAMUnknown = 12,
+        PNAM = 13,
+        NNAM = 14,
     }
     #endregion
 
@@ -853,9 +967,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 14;
+        public const ushort FieldCount = 15;
 
         public static readonly Type MaskType = typeof(NavigationMesh.Mask<>);
 
@@ -938,7 +1052,8 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ClearPartial();
             item.Data = null;
-            item.ONAM = default;
+            item.ONAM = null;
+            item.ONAMUnknown = default;
             item.PNAM = default;
             item.NNAM = default;
             base.Clear(item);
@@ -959,6 +1074,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             base.RemapLinks(obj, mapping);
             obj.Data?.RemapLinks(mapping);
+            obj.ONAM?.RemapLinks(mapping);
         }
         
         #endregion
@@ -1031,7 +1147,11 @@ namespace Mutagen.Bethesda.Skyrim
                 rhs.Data,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.ONAM = MemorySliceExt.SequenceEqual(item.ONAM, rhs.ONAM);
+            ret.ONAM = item.ONAM.CollectionEqualsHelper(
+                rhs.ONAM,
+                (l, r) => object.Equals(l, r),
+                include);
+            ret.ONAMUnknown = MemorySliceExt.SequenceEqual(item.ONAMUnknown, rhs.ONAMUnknown);
             ret.PNAM = MemorySliceExt.SequenceEqual(item.PNAM, rhs.PNAM);
             ret.NNAM = MemorySliceExt.SequenceEqual(item.NNAM, rhs.NNAM);
             base.FillEqualsMask(item, rhs, ret, include);
@@ -1088,10 +1208,25 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 DataItem?.Print(sb, "Data");
             }
-            if ((printMask?.ONAM ?? true)
+            if ((printMask?.ONAM?.Overall ?? true)
                 && item.ONAM is {} ONAMItem)
             {
-                sb.AppendLine($"ONAM => {SpanExt.ToHexString(ONAMItem)}");
+                sb.AppendLine("ONAM =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in ONAMItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(subItem.FormKey);
+                        }
+                    }
+                }
+            }
+            if ((printMask?.ONAMUnknown ?? true)
+                && item.ONAMUnknown is {} ONAMUnknownItem)
+            {
+                sb.AppendLine($"ONAMUnknown => {SpanExt.ToHexString(ONAMUnknownItem)}");
             }
             if ((printMask?.PNAM ?? true)
                 && item.PNAM is {} PNAMItem)
@@ -1175,7 +1310,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.ONAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.ONAM, rhs.ONAM)) return false;
+                if (!lhs.ONAM.SequenceEqualNullable(rhs.ONAM, (l, r) => object.Equals(l, r))) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.ONAMUnknown) ?? true))
+            {
+                if (!MemorySliceExt.SequenceEqual(lhs.ONAMUnknown, rhs.ONAMUnknown)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.PNAM) ?? true))
             {
@@ -1217,9 +1356,16 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(Dataitem);
             }
-            if (item.ONAM is {} ONAMItem)
+            if (item.ONAM is {} ONAMitem)
             {
-                hash.AddBytes(ONAMItem);
+                foreach (var subItem in ONAMitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.ONAMUnknown is {} ONAMUnknownItem)
+            {
+                hash.AddBytes(ONAMUnknownItem);
             }
             if (item.PNAM is {} PNAMItem)
             {
@@ -1263,6 +1409,13 @@ namespace Mutagen.Bethesda.Skyrim
                 foreach (var item in DatalinkCont.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
+                }
+            }
+            if (obj.ONAM is {} ONAMItem)
+            {
+                foreach (var item in ONAMItem)
+                {
+                    yield return FormLinkInformation.Factory(item);
                 }
             }
             yield break;
@@ -1389,13 +1542,40 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((copyMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.ONAM) ?? true))
             {
-                if(rhs.ONAM is {} ONAMrhs)
+                errorMask?.PushIndex((int)NavigationMesh_FieldIndex.ONAM);
+                try
                 {
-                    item.ONAM = ONAMrhs.ToArray();
+                    if ((rhs.ONAM != null))
+                    {
+                        item.ONAM = 
+                            rhs.ONAM
+                                .Select(b => (IFormLinkGetter<ISkyrimMajorRecordGetter>)new FormLink<ISkyrimMajorRecordGetter>(b.FormKey))
+                            .ToExtendedList<IFormLinkGetter<ISkyrimMajorRecordGetter>>();
+                    }
+                    else
+                    {
+                        item.ONAM = null;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.ONAMUnknown) ?? true))
+            {
+                if(rhs.ONAMUnknown is {} ONAMUnknownrhs)
+                {
+                    item.ONAMUnknown = ONAMUnknownrhs.ToArray();
                 }
                 else
                 {
-                    item.ONAM = default;
+                    item.ONAMUnknown = default;
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)NavigationMesh_FieldIndex.PNAM) ?? true))
@@ -1600,6 +1780,15 @@ namespace Mutagen.Bethesda.Skyrim
     {
         public new static readonly NavigationMeshBinaryWriteTranslation Instance = new();
 
+        public static void WriteEmbedded(
+            INavigationMeshGetter item,
+            MutagenWriter writer)
+        {
+            SkyrimMajorRecordBinaryWriteTranslation.WriteEmbedded(
+                item: item,
+                writer: writer);
+        }
+
         public static void WriteRecordTypes(
             INavigationMeshGetter item,
             MutagenWriter writer,
@@ -1616,10 +1805,9 @@ namespace Mutagen.Bethesda.Skyrim
                     writer: writer,
                     translationParams: translationParams.With(RecordTypes.XXXX));
             }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            NavigationMeshBinaryWriteTranslation.WriteBinaryONAM(
                 writer: writer,
-                item: item.ONAM,
-                header: translationParams.ConvertToCustom(RecordTypes.ONAM));
+                item: item);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.PNAM,
@@ -1628,6 +1816,19 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.NNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.NNAM));
+        }
+
+        public static partial void WriteBinaryONAMCustom(
+            MutagenWriter writer,
+            INavigationMeshGetter item);
+
+        public static void WriteBinaryONAM(
+            MutagenWriter writer,
+            INavigationMeshGetter item)
+        {
+            WriteBinaryONAMCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1684,6 +1885,15 @@ namespace Mutagen.Bethesda.Skyrim
         public new static readonly NavigationMeshBinaryCreateTranslation Instance = new NavigationMeshBinaryCreateTranslation();
 
         public override RecordType RecordType => RecordTypes.NAVM;
+        public static void FillBinaryStructs(
+            INavigationMeshInternal item,
+            MutagenFrame frame)
+        {
+            SkyrimMajorRecordBinaryCreateTranslation.FillBinaryStructs(
+                item: item,
+                frame: frame);
+        }
+
         public static ParseResult FillBinaryRecordTypes(
             INavigationMeshInternal item,
             MutagenFrame frame,
@@ -1707,9 +1917,11 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.ONAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ONAM");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ONAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ONAM");
+                    NavigationMeshBinaryCreateTranslation.FillBinaryONAMCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMesh_FieldIndex.ONAM;
                 }
@@ -1745,6 +1957,11 @@ namespace Mutagen.Bethesda.Skyrim
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryONAMCustom(
+            MutagenFrame frame,
+            INavigationMeshInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -1800,8 +2017,12 @@ namespace Mutagen.Bethesda.Skyrim
         public INavigationMeshDataGetter? Data => _DataLocation.HasValue ? NavigationMeshDataBinaryOverlay.NavigationMeshDataFactory(_recordData.Slice(_DataLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_DataLengthOverride)) : default;
         #endregion
         #region ONAM
-        private int? _ONAMLocation;
-        public ReadOnlyMemorySlice<Byte>? ONAM => _ONAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ONAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        partial void ONAMCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset,
+            RecordType type,
+            PreviousParse lastParsed);
         #endregion
         #region PNAM
         private int? _PNAMLocation;
@@ -1892,7 +2113,12 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.ONAM:
                 {
-                    _ONAMLocation = (stream.Position - offset);
+                    ONAMCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset,
+                        type: type,
+                        lastParsed: lastParsed);
                     return (int)NavigationMesh_FieldIndex.ONAM;
                 }
                 case RecordTypeInts.PNAM:

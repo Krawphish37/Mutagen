@@ -76,7 +76,7 @@
       <FormLink name="NextQuest" refName="Quest" recordType="NAM0" />
       <ByteArray name="SCHR" recordType="SCHR" />
       <ByteArray name="SCTX" recordType="SCTX" />
-      <ByteArray name="QNAM" recordType="QNAM" />
+      <FormLink name="QNAM" recordType="QNAM" refName="Quest" />
     </Fields>
   </Object>
   <Object name="QuestObjective" objType="Subrecord">

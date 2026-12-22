@@ -51,8 +51,8 @@
       <ByteArray name="SCHR" recordType="SCHR" />
       <ByteArray name="SCDA" recordType="SCDA" />
       <ByteArray name="SCTX" recordType="SCTX" />
-      <ByteArray name="QNAM" recordType="QNAM" />
-      <ByteArray name="SCRO" recordType="SCRO" />
+      <FormLink name="QNAM" recordType="QNAM" refName="Quest" />
+      <FormLink name="SCRO" recordType="SCRO" refName="SkyrimMajorRecord" />
     </Fields>
   </Object>
   <Object name="SceneActor" objType="Subrecord">

@@ -1110,6 +1110,8 @@ namespace Mutagen.Bethesda.Skyrim
         {
             obj.StartConditions.RemapLinks(mapping);
             obj.CompletionConditions.RemapLinks(mapping);
+            obj.Unused?.RemapLinks(mapping);
+            obj.Unused2?.RemapLinks(mapping);
         }
         
         #endregion
@@ -1358,6 +1360,20 @@ namespace Mutagen.Bethesda.Skyrim
             foreach (var item in obj.CompletionConditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
+            }
+            if (obj.Unused is {} UnusedItems)
+            {
+                foreach (var item in UnusedItems.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            if (obj.Unused2 is {} Unused2Items)
+            {
+                foreach (var item in Unused2Items.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
             }
             yield break;
         }

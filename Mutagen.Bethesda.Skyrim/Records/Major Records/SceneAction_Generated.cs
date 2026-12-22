@@ -1473,6 +1473,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             obj.Packages.RemapLinks(mapping);
             obj.Topic.Relink(mapping);
+            obj.Unused?.RemapLinks(mapping);
         }
         
         #endregion
@@ -1847,6 +1848,13 @@ namespace Mutagen.Bethesda.Skyrim
             if (FormLinkInformation.TryFactory(obj.Topic, out var TopicInfo))
             {
                 yield return TopicInfo;
+            }
+            if (obj.Unused is {} UnusedItems)
+            {
+                foreach (var item in UnusedItems.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
             }
             yield break;
         }
