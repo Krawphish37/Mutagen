@@ -152,7 +152,14 @@ public class CachedArchiveListingDetailsProvider : IArchiveListingDetailsProvide
             {
                 return int.MaxValue;
             }
-            
+
+            // A plugin of blueprint ships has its texts in the archives of the plugin it belongs to (CheckArchiveApplicability)
+            if (_modKey.HasValue && CheckArchiveApplicability.PluginOfBlueprintShips(_modKey.Value) is { } owner
+                && owner.Equals(strippedFileName.NameWithoutExtension, StringComparison.OrdinalIgnoreCase))
+            {
+                return int.MaxValue - 1;
+            }
+
             return _d._payload.Value.ListedPriority[strippedFileName];
         }
         

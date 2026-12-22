@@ -31,15 +31,32 @@ public sealed class CheckArchiveApplicability : ICheckArchiveApplicability
     public bool IsApplicable(ModKey modKey, FileName archiveFileName)
     {
         if (!archiveFileName.Extension.Equals(_archiveExtensionProvider.Get(), StringComparison.OrdinalIgnoreCase)) return false;
-        var nameWithoutExt = archiveFileName.NameWithoutExtension.AsSpan();
+        var archive = archiveFileName.NameWithoutExtension.AsSpan();
+        var plugin = modKey.Name.AsSpan();
+        if (IsNamedAfter(plugin, archive)) return true;
 
+        // Starfield's plugin of a plugin's blueprint ships has no archives of its own: the texts of BlueprintShips-SFBGS050.esm
+        // are in "SFBGS050 - Main.ba2"
+        return PluginOfBlueprintShips(modKey) is { } owner && IsNamedAfter(owner, archive);
+    }
+
+    private const string BlueprintShipsPrefix = "BlueprintShips-";
+
+    /// <summary>The name of the plugin whose blueprint ships this one holds; null when it is no such plugin</summary>
+    internal static string? PluginOfBlueprintShips(ModKey modKey) =>
+        modKey.Name.StartsWith(BlueprintShipsPrefix, StringComparison.OrdinalIgnoreCase)
+            ? modKey.Name.Substring(BlueprintShipsPrefix.Length)
+            : null;
+
+    private static bool IsNamedAfter(ReadOnlySpan<char> plugin, ReadOnlySpan<char> archive)
+    {
         // See if the name matches straight up
-        if (modKey.Name.AsSpan().Equals(nameWithoutExt, StringComparison.OrdinalIgnoreCase)) return true;
+        if (plugin.Equals(archive, StringComparison.OrdinalIgnoreCase)) return true;
 
         // Trim ending "type" information and try again
-        var delimIndex = nameWithoutExt.LastIndexOf(" - ");
+        var delimIndex = archive.LastIndexOf(" - ");
         if (delimIndex == -1) return false;
 
-        return modKey.Name.AsSpan().Equals(nameWithoutExt.Slice(0, delimIndex), StringComparison.OrdinalIgnoreCase);
+        return plugin.Equals(archive.Slice(0, delimIndex), StringComparison.OrdinalIgnoreCase);
     }
 }
