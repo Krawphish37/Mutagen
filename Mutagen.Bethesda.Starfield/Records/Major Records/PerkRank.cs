@@ -172,7 +172,6 @@ partial class PerkRankBinaryCreateTranslation
                                 else
                                 {
                                     if (!payload.EPFT.HasValue) throw new MalformedDataException($"{nameof(PerkEntryPointModifyValue)} did not have expected EPFT record");
-                                    if (!payload.EPFD.HasValue) throw new MalformedDataException($"{nameof(PerkEntryPointModifyValue)} did not have expected EPFD record");
                                     var epftType = (APerkEntryPointEffect.ParameterType)payload.EPFT.Value.Content[0];
                                     if (epftType != APerkEntryPointEffect.ParameterType.Float
                                         && epftType != APerkEntryPointEffect.ParameterType.FloatFloat)
@@ -184,7 +183,8 @@ partial class PerkRankBinaryCreateTranslation
                                     {
                                         entryPointEffect = new PerkEntryPointModifyValue()
                                         {
-                                            Value = payload.EPFD.Value.Content.Float(),
+                                            // An EPFT with no EPFD (written for a PerkEntryID with no value, M6): no value
+                                            Value = payload.EPFD?.Content.Float(),
                                             Modification = func switch
                                             {
                                                 APerkEntryPointEffect.FunctionType.SetValue => PerkEntryPointModifyValue.ModificationType.Set,
@@ -198,8 +198,8 @@ partial class PerkRankBinaryCreateTranslation
                                     {
                                         entryPointEffect = new PerkEntryPointModifyValues()
                                         {
-                                            Value = payload.EPFD.Value.Content.Float(),
-                                            Value2 = payload.EPFD.Value.Content.Slice(4).Float(),
+                                            Value = payload.EPFD?.Content.Float(),
+                                            Value2 = payload.EPFD?.Content.Slice(4).Float(),
                                             Modification = func switch
                                             {
                                                 APerkEntryPointEffect.FunctionType.SetValue => PerkEntryPointModifyValue.ModificationType.Set,
@@ -587,9 +587,12 @@ partial class PerkRankBinaryWriteTranslation
                     PerkEntryPointLegendaryGravitational _ => APerkEntryPointEffect.ParameterType.Spell,
                     _ => throw new NotImplementedException()
                 };
-                var hasFunctionData = (effect is not PerkEntryPointModifyValue modValEpft
+                // EPFT (and EPFB) also when the effect has a PerkEntryID and nothing else to write (an Absolute Value, a
+                // Modify Value with no value): the reader reads PerkEntryID only after an EPFT (M6)
+                var hasFunctionData = ((effect is not PerkEntryPointModifyValue modValEpft
                     || modValEpft.Value.HasValue)
-                    && paramType != APerkEntryPointEffect.ParameterType.None;
+                    && paramType != APerkEntryPointEffect.ParameterType.None)
+                    || ((IAPerkEntryPointEffectGetter)effect).PerkEntryID != null;
                 if (hasFunctionData)
                 {
                     using (HeaderExport.Subrecord(writer, RecordTypes.EPFT))
