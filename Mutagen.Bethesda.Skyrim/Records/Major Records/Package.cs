@@ -331,23 +331,52 @@ partial class PackageBinaryCreateTranslation
                     listSubItem = PackageBranch.CreateFromBinary(r);
                     return true;
                 }));
-        AbsorbPackageData(frame.Reader, item.Data);
+        // This frame holds the XNAM alone; the names after it are read from the record's frame (same reader)
+        AbsorbPackageData(frame.Reader, item.Data,
+            keep: Mutagen.Bethesda.Plugins.Records.MajorRecordUnknownSubrecords.RecordFrame is { } recordFrame
+                ? contentLength => Mutagen.Bethesda.Plugins.Records.MajorRecordUnknownSubrecords.Keep(item, recordFrame, contentLength)
+                : null);
     }
 
-    public static void AbsorbPackageData(IMutagenReadStream stream, IDictionary<sbyte, APackageData> dict)
+    /// <summary>
+    /// Reads the input names (UNAM, then its BNAM and PNAM). An index named a second time (DragonWar.esp 04960986 names
+    /// input 0 twice, the second time with an empty name) would overwrite the first: given keep, its UNAM, BNAM and
+    /// PNAM are kept as unread subrecords in their place instead (M37); without it, the later values win, as before.
+    /// keep is given the subrecord's content length, with the stream at its header.
+    /// </summary>
+    public static void AbsorbPackageData(IMutagenReadStream stream, IDictionary<sbyte, APackageData> dict, Action<int>? keep = null)
     {
         APackageData? lastPackage = null;
+        var named = new HashSet<sbyte>();
+        var repeat = false;
         while (stream.TryGetSubrecord(out var subRecord))
         {
             switch (subRecord.RecordTypeInt)
             {
                 case RecordTypeInts.UNAM:
-                    lastPackage = dict.GetOrAdd((sbyte)subRecord.Content[0], () => new APackageData());
+                    var index = (sbyte)subRecord.Content[0];
+                    repeat = keep != null && !named.Add(index);
+                    if (repeat)
+                    {
+                        keep!(subRecord.ContentLength);
+                        break;
+                    }
+                    lastPackage = dict.GetOrAdd(index, () => new APackageData());
                     break;
                 case RecordTypeInts.BNAM:
+                    if (repeat)
+                    {
+                        keep!(subRecord.ContentLength);
+                        break;
+                    }
                     lastPackage!.Name = BinaryStringUtility.ProcessWholeToZString(subRecord.Content, stream.MetaData.Encodings.NonTranslated);
                     break;
                 case RecordTypeInts.PNAM:
+                    if (repeat)
+                    {
+                        keep!(subRecord.ContentLength);
+                        break;
+                    }
                     lastPackage!.Flags = (APackageData.Flag)BinaryPrimitives.ReadInt32LittleEndian(subRecord.Content);
                     break;
                 default:
@@ -542,6 +571,7 @@ partial class PackageBinaryOverlay
             trigger: RecordTypes.ANAM,
             factory: PackageBranchBinaryOverlay.PackageBranchFactory);
         PackageBinaryCreateTranslation.AbsorbPackageData(
-            new MutagenInterfaceReadStream(stream, _package.MetaData), _packageData);
+            new MutagenInterfaceReadStream(stream, _package.MetaData), _packageData,
+            keep: _ => KeepUnknownSubrecord(stream, offset));
     }
 }
