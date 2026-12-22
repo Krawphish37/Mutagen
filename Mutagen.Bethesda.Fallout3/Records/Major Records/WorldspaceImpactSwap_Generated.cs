@@ -53,7 +53,7 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region MaterialType
-        public Worldspace.WorldImpactMaterialType MaterialType { get; set; } = default(Worldspace.WorldImpactMaterialType);
+        public UInt32 MaterialType { get; set; } = default(UInt32);
         #endregion
         #region OldImpact
         private readonly IFormLink<IImpactGetter> _OldImpact = new FormLink<IImpactGetter>();
@@ -501,7 +501,7 @@ namespace Mutagen.Bethesda.Fallout3
         ILoquiObjectSetter<IWorldspaceImpactSwap>,
         IWorldspaceImpactSwapGetter
     {
-        new Worldspace.WorldImpactMaterialType MaterialType { get; set; }
+        new UInt32 MaterialType { get; set; }
         new IFormLink<IImpactGetter> OldImpact { get; set; }
         new IFormLink<IImpactGetter> NewImpact { get; set; }
     }
@@ -519,7 +519,7 @@ namespace Mutagen.Bethesda.Fallout3
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => WorldspaceImpactSwap_Registration.Instance;
-        Worldspace.WorldImpactMaterialType MaterialType { get; }
+        UInt32 MaterialType { get; }
         IFormLinkGetter<IImpactGetter> OldImpact { get; }
         IFormLinkGetter<IImpactGetter> NewImpact { get; }
 
@@ -779,7 +779,7 @@ namespace Mutagen.Bethesda.Fallout3
         public void Clear(IWorldspaceImpactSwap item)
         {
             ClearPartial();
-            item.MaterialType = default(Worldspace.WorldImpactMaterialType);
+            item.MaterialType = default(UInt32);
             item.OldImpact.Clear();
             item.NewImpact.Clear();
         }
@@ -1096,10 +1096,7 @@ namespace Mutagen.Bethesda.Fallout3
             IWorldspaceImpactSwapGetter item,
             MutagenWriter writer)
         {
-            EnumBinaryTranslation<Worldspace.WorldImpactMaterialType, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.MaterialType,
-                length: 4);
+            writer.Write(item.MaterialType);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.OldImpact);
@@ -1147,9 +1144,7 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaterialType");
-            item.MaterialType = EnumBinaryTranslation<Worldspace.WorldImpactMaterialType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 4);
+            item.MaterialType = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OldImpact");
             item.OldImpact.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -1223,7 +1218,7 @@ namespace Mutagen.Bethesda.Fallout3
                 translationParams: translationParams);
         }
 
-        public Worldspace.WorldImpactMaterialType MaterialType => (Worldspace.WorldImpactMaterialType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
+        public UInt32 MaterialType => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public IFormLinkGetter<IImpactGetter> OldImpact => FormLinkBinaryTranslation.Instance.OverlayFactory<IImpactGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public IFormLinkGetter<IImpactGetter> NewImpact => FormLinkBinaryTranslation.Instance.OverlayFactory<IImpactGetter>(_package, _structData.Span.Slice(0x8, 0x4));
         partial void CustomFactoryEnd(

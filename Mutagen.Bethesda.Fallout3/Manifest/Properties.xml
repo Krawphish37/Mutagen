@@ -3121,7 +3121,7 @@
     <Property name="MajorFlags" type="Worldspace.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="WorldspaceImpactSwap" objType="Subrecord" recordTypes="IMPS">
-    <Property name="MaterialType" type="Worldspace.WorldImpactMaterialType" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="MaterialType" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="OldImpact" type="IFormLink&lt;IImpactGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="NewImpact" type="IFormLink&lt;IImpactGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>

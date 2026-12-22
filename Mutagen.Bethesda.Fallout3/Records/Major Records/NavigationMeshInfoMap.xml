@@ -15,7 +15,8 @@
       <FormLink name="Location">
         <Interface>ICellOrWorldspace</Interface>
       </FormLink>
-      <P2Int16 name="Coordinates" />
+      <!-- Stored Y then X: 12,868 entries of both games fit their own location so, none the other way (M102) -->
+      <P2Int16 name="Coordinates" swapCoords="true" />
       <P3Float name="ApproxLocation" />
       <RefDirect name="Island" refName="IslandData" nullable="True" binary="Custom" />
       <Float name="PreferredPercent" binary="Custom" />

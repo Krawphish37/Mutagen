@@ -63,7 +63,8 @@ public partial class Package
     [Flags]
     public enum UseItemAtFlag : ushort
     {
-        SitDown = 0x0004,
+        // On 52 packages, alone on 50 of them; 0x0004 only on 4 New Vegas ones, among bits of other package types (M100)
+        SitDown = 0x0002,
         AllowBuying = 0x0100,
         AllowKilling = 0x0200,
         AllowStealing = 0x0400,

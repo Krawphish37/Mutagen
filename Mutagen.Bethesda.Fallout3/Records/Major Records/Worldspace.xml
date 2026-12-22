@@ -48,7 +48,8 @@
   </Object>
   <Object name="WorldspaceImpactSwap" objType="Subrecord" recordType="IMPS">
     <Fields>
-      <Enum name="MaterialType" enumName="Worldspace.WorldImpactMaterialType" byteLength="4" />
+      <!-- A plain number: the 15 in files are 2 and swap dirt impacts for snow, not the footstep list's MetalSolid (M100) -->
+      <UInt32 name="MaterialType" />
       <FormLink name="OldImpact" refName="Impact" />
       <FormLink name="NewImpact" refName="Impact" />
     </Fields>
