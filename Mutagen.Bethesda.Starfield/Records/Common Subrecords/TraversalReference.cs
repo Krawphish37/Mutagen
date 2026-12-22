@@ -78,6 +78,16 @@ partial class TraversalReferenceBinaryCreateTranslation
         ValuePositionRecorder.Value(frame, nameof(item.Unknown), at);
     }
  
+    /// <summary>
+    /// An entry is 0x34 bytes, or 0x38 with a traversal FormID (flag 4 clear). What is left of XTV2 when it can't hold a
+    /// whole entry is fluff: read as an entry, it ran past XTV2's end into the next subrecord.
+    /// </summary>
+    internal static bool HoldsEntry(ReadOnlySpan<byte> rest)
+    {
+        if (rest.Length < 0x34) return false;
+        return Enums.HasFlag(BinaryPrimitives.ReadInt32LittleEndian(rest.Slice(0x28)), HasNoTraversal) || rest.Length >= 0x38;
+    }
+
     public static ExtendedList<TraversalReference> Parse( 
         MutagenFrame reader,
         out uint fluffBytes)
@@ -90,7 +100,8 @@ partial class TraversalReferenceBinaryCreateTranslation
             try
             {
                 if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
-                if (!TraversalReference.TryCreateFromBinary(reader, out var subItem)
+                if (!HoldsEntry(reader.GetSpan(checked((int)Math.Min(remaining, 0x38))))
+                    || !TraversalReference.TryCreateFromBinary(reader, out var subItem)
                     || Zeroed.Equals(subItem, _equalsMask))
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
@@ -223,6 +234,11 @@ partial class TraversalReferenceBinaryOverlay
             try
             {
                 var itemPos = stream.Position;
+                if (!TraversalReferenceBinaryCreateTranslation.HoldsEntry(stream.GetSpan(checked((int)Math.Min(remaining, 0x38)))))
+                {
+                    fluffBytes = remaining;
+                    break;
+                }
                 var bytes = stream.ReadMemory(0x10);
                 if (bytes.All(b => b == 0))
                 {
