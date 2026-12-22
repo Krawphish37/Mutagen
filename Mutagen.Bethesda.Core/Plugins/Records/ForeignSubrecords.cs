@@ -1,7 +1,8 @@
 using System.Buffers.Binary;
 using System.Collections.Concurrent;
-using System.Collections.Frozen;
+using System.Numerics;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Exceptions;
@@ -27,10 +28,53 @@ internal static class ForeignSubrecords
     /// <summary>While a record is read without its foreign subrecords: the units kept as unread, in that content</summary>
     [ThreadStatic] internal static List<Unit>? Kept;
 
-    private static readonly ConcurrentDictionary<Assembly, FrozenSet<int>?> KnownTypes = new();
+    private static readonly ConcurrentDictionary<Assembly, TypeTable?> KnownTypes = new();
+
+    /// <summary>
+    /// A set of subrecord types that is quick to ask, as it is asked of every subrecord of every record: one array, mostly
+    /// empty, where a type is at the place its bits give or, when that is taken, at the next free one.
+    /// </summary>
+    internal sealed class TypeTable
+    {
+        private readonly int[] _slots;
+        private readonly int _shift;
+
+        public TypeTable(IEnumerable<int> types)
+        {
+            // 0 marks a free place; no type is four zero bytes
+            var distinct = types.Where(t => t != 0).Distinct().ToArray();
+            var bits = Math.Max(4, 32 - BitOperations.LeadingZeroCount((uint)distinct.Length * 4));
+            _slots = new int[1 << bits];
+            _shift = 32 - bits;
+            foreach (var type in distinct)
+            {
+                var at = Place(type);
+                while (_slots[at] != 0) at = (at + 1) & (_slots.Length - 1);
+                _slots[at] = type;
+            }
+        }
+
+        private int Place(int type) => (int)(((uint)type * 2654435769u) >> _shift);
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public bool Contains(int type)
+        {
+            var slots = _slots;
+            var at = Place(type);
+            while ((uint)at < (uint)slots.Length)
+            {
+                var there = slots[at];
+                // The type 0 finds a free place, and is not known
+                if (there == 0) return false;
+                if (there == type) return true;
+                at = (at + 1) & (slots.Length - 1);
+            }
+            return false;
+        }
+    }
 
     /// <summary>Every record and subrecord type the game's definitions and readers name (its RecordTypes class), and Core's</summary>
-    private static FrozenSet<int>? Known(ParsingMeta meta, object record)
+    private static TypeTable? Known(ParsingMeta meta, object record)
     {
         return meta.KnownSubrecordTypes ??= KnownTypes.GetOrAdd(record.GetType().Assembly, static assembly =>
         {
@@ -38,7 +82,7 @@ internal static class ForeignSubrecords
             var types = assembly.GetType($"{name}.Internals.RecordTypes");
             if (types == null) return null;
             var byHand = types.GetProperty("ReadByHand", BindingFlags.NonPublic | BindingFlags.Static)?.GetValue(null) as IEnumerable<RecordType>;
-            return Named(types).Concat(Named(typeof(RecordTypes))).Concat((byHand ?? []).Select(t => t.TypeInt)).ToFrozenSet();
+            return new TypeTable(Named(types).Concat(Named(typeof(RecordTypes))).Concat((byHand ?? []).Select(t => t.TypeInt)));
         });
     }
 
@@ -59,16 +103,17 @@ internal static class ForeignSubrecords
     }
 
     // Every record comes through here: a walk over the headers and nothing else
-    private static List<Unit>? Find(ReadOnlySpan<byte> content, FrozenSet<int> known, GameConstants constants)
+    private static List<Unit>? Find(ReadOnlySpan<byte> content, TypeTable known, GameConstants constants)
     {
         List<Unit>? ret = null;
         var headerLength = constants.SubConstants.HeaderLength;
         var pos = 0;
         while (pos + headerLength <= content.Length)
         {
-            var type = BinaryPrimitives.ReadInt32LittleEndian(content.Slice(pos));
+            var header = content.Slice(pos, 6);
+            var type = BinaryPrimitives.ReadInt32LittleEndian(header);
             var unitStart = pos;
-            long next = pos + headerLength + BinaryPrimitives.ReadUInt16LittleEndian(content.Slice(pos + 4));
+            long next = pos + headerLength + BinaryPrimitives.ReadUInt16LittleEndian(header.Slice(4));
             if (type == RecordTypeInts.XXXX && next == pos + headerLength + 4 && next + headerLength <= content.Length)
             {
                 type = BinaryPrimitives.ReadInt32LittleEndian(content.Slice((int)next));
