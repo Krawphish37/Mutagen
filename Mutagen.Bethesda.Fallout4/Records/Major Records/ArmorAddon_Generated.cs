@@ -82,6 +82,10 @@ namespace Mutagen.Bethesda.Fallout4
         public IGenderedItem<Byte> Priority { get; set; } = new GenderedItem<Byte>(default(Byte), default(Byte));
         IGenderedItemGetter<Byte> IArmorAddonGetter.Priority => this.Priority;
         #endregion
+        #region WeightSliderUnknown
+        public IGenderedItem<Byte> WeightSliderUnknown { get; set; } = new GenderedItem<Byte>(default(Byte), default(Byte));
+        IGenderedItemGetter<Byte> IArmorAddonGetter.WeightSliderUnknown => this.WeightSliderUnknown;
+        #endregion
         #region Unknown
         public UInt16 Unknown { get; set; } = default(UInt16);
         #endregion
@@ -177,6 +181,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Race = initialValue;
                 this.Priority = new GenderedItem<TItem>(initialValue, initialValue);
                 this.WeightSliderEnabled = new GenderedItem<TItem>(initialValue, initialValue);
+                this.WeightSliderUnknown = new GenderedItem<TItem>(initialValue, initialValue);
                 this.Unknown = initialValue;
                 this.DetectionSoundValue = initialValue;
                 this.Unknown2 = initialValue;
@@ -206,6 +211,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Race,
                 TItem Priority,
                 TItem WeightSliderEnabled,
+                TItem WeightSliderUnknown,
                 TItem Unknown,
                 TItem DetectionSoundValue,
                 TItem Unknown2,
@@ -234,6 +240,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Race = Race;
                 this.Priority = new GenderedItem<TItem>(Priority, Priority);
                 this.WeightSliderEnabled = new GenderedItem<TItem>(WeightSliderEnabled, WeightSliderEnabled);
+                this.WeightSliderUnknown = new GenderedItem<TItem>(WeightSliderUnknown, WeightSliderUnknown);
                 this.Unknown = Unknown;
                 this.DetectionSoundValue = DetectionSoundValue;
                 this.Unknown2 = Unknown2;
@@ -261,6 +268,7 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem Race;
             public GenderedItem<TItem> Priority;
             public GenderedItem<TItem> WeightSliderEnabled;
+            public GenderedItem<TItem> WeightSliderUnknown;
             public TItem Unknown;
             public TItem DetectionSoundValue;
             public TItem Unknown2;
@@ -290,6 +298,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.Race, rhs.Race)) return false;
                 if (!object.Equals(this.Priority, rhs.Priority)) return false;
                 if (!object.Equals(this.WeightSliderEnabled, rhs.WeightSliderEnabled)) return false;
+                if (!object.Equals(this.WeightSliderUnknown, rhs.WeightSliderUnknown)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.DetectionSoundValue, rhs.DetectionSoundValue)) return false;
                 if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
@@ -311,6 +320,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.Race);
                 hash.Add(this.Priority);
                 hash.Add(this.WeightSliderEnabled);
+                hash.Add(this.WeightSliderUnknown);
                 hash.Add(this.Unknown);
                 hash.Add(this.DetectionSoundValue);
                 hash.Add(this.Unknown2);
@@ -341,6 +351,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.Race)) return false;
                 if (!eval(this.Priority.Male) || !eval(this.Priority.Female)) return false;
                 if (!eval(this.WeightSliderEnabled.Male) || !eval(this.WeightSliderEnabled.Female)) return false;
+                if (!eval(this.WeightSliderUnknown.Male) || !eval(this.WeightSliderUnknown.Female)) return false;
                 if (!eval(this.Unknown)) return false;
                 if (!eval(this.DetectionSoundValue)) return false;
                 if (!eval(this.Unknown2)) return false;
@@ -387,6 +398,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.Race)) return true;
                 if (eval(this.Priority.Male) || eval(this.Priority.Female)) return true;
                 if (eval(this.WeightSliderEnabled.Male) || eval(this.WeightSliderEnabled.Female)) return true;
+                if (eval(this.WeightSliderUnknown.Male) || eval(this.WeightSliderUnknown.Female)) return true;
                 if (eval(this.Unknown)) return true;
                 if (eval(this.DetectionSoundValue)) return true;
                 if (eval(this.Unknown2)) return true;
@@ -440,6 +452,9 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.WeightSliderEnabled = new GenderedItem<R>(
                     eval(this.WeightSliderEnabled.Male),
                     eval(this.WeightSliderEnabled.Female));
+                obj.WeightSliderUnknown = new GenderedItem<R>(
+                    eval(this.WeightSliderUnknown.Male),
+                    eval(this.WeightSliderUnknown.Female));
                 obj.Unknown = eval(this.Unknown);
                 obj.DetectionSoundValue = eval(this.DetectionSoundValue);
                 obj.Unknown2 = eval(this.Unknown2);
@@ -510,6 +525,10 @@ namespace Mutagen.Bethesda.Fallout4
                     if ((true))
                     {
                         sb.AppendLine($"WeightSliderEnabled => {WeightSliderEnabled}");
+                    }
+                    if ((true))
+                    {
+                        sb.AppendLine($"WeightSliderUnknown => {WeightSliderUnknown}");
                     }
                     if (printMask?.Unknown ?? true)
                     {
@@ -595,6 +614,7 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? Race;
             public MaskItem<Exception?, GenderedItem<Exception?>?>? Priority;
             public MaskItem<Exception?, GenderedItem<Exception?>?>? WeightSliderEnabled;
+            public MaskItem<Exception?, GenderedItem<Exception?>?>? WeightSliderUnknown;
             public Exception? Unknown;
             public Exception? DetectionSoundValue;
             public Exception? Unknown2;
@@ -623,6 +643,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return Priority;
                     case ArmorAddon_FieldIndex.WeightSliderEnabled:
                         return WeightSliderEnabled;
+                    case ArmorAddon_FieldIndex.WeightSliderUnknown:
+                        return WeightSliderUnknown;
                     case ArmorAddon_FieldIndex.Unknown:
                         return Unknown;
                     case ArmorAddon_FieldIndex.DetectionSoundValue:
@@ -668,6 +690,9 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case ArmorAddon_FieldIndex.WeightSliderEnabled:
                         this.WeightSliderEnabled = new MaskItem<Exception?, GenderedItem<Exception?>?>(ex, null);
+                        break;
+                    case ArmorAddon_FieldIndex.WeightSliderUnknown:
+                        this.WeightSliderUnknown = new MaskItem<Exception?, GenderedItem<Exception?>?>(ex, null);
                         break;
                     case ArmorAddon_FieldIndex.Unknown:
                         this.Unknown = ex;
@@ -728,6 +753,9 @@ namespace Mutagen.Bethesda.Fallout4
                     case ArmorAddon_FieldIndex.WeightSliderEnabled:
                         this.WeightSliderEnabled = (MaskItem<Exception?, GenderedItem<Exception?>?>?)obj;
                         break;
+                    case ArmorAddon_FieldIndex.WeightSliderUnknown:
+                        this.WeightSliderUnknown = (MaskItem<Exception?, GenderedItem<Exception?>?>?)obj;
+                        break;
                     case ArmorAddon_FieldIndex.Unknown:
                         this.Unknown = (Exception?)obj;
                         break;
@@ -777,6 +805,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Race != null) return true;
                 if (Priority != null) return true;
                 if (WeightSliderEnabled != null) return true;
+                if (WeightSliderUnknown != null) return true;
                 if (Unknown != null) return true;
                 if (DetectionSoundValue != null) return true;
                 if (Unknown2 != null) return true;
@@ -824,6 +853,9 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 {
                     sb.AppendLine($"WeightSliderEnabled => {WeightSliderEnabled}");
+                }
+                {
+                    sb.AppendLine($"WeightSliderUnknown => {WeightSliderUnknown}");
                 }
                 {
                     sb.AppendItem(Unknown, "Unknown");
@@ -894,6 +926,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Race = this.Race.Combine(rhs.Race);
                 ret.Priority = new MaskItem<Exception?, GenderedItem<Exception?>?>(Noggog.ExceptionExt.Combine(this.Priority?.Overall, rhs.Priority?.Overall), GenderedItem.Combine(this.Priority?.Specific, rhs.Priority?.Specific));
                 ret.WeightSliderEnabled = new MaskItem<Exception?, GenderedItem<Exception?>?>(Noggog.ExceptionExt.Combine(this.WeightSliderEnabled?.Overall, rhs.WeightSliderEnabled?.Overall), GenderedItem.Combine(this.WeightSliderEnabled?.Specific, rhs.WeightSliderEnabled?.Specific));
+                ret.WeightSliderUnknown = new MaskItem<Exception?, GenderedItem<Exception?>?>(Noggog.ExceptionExt.Combine(this.WeightSliderUnknown?.Overall, rhs.WeightSliderUnknown?.Overall), GenderedItem.Combine(this.WeightSliderUnknown?.Specific, rhs.WeightSliderUnknown?.Specific));
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.DetectionSoundValue = this.DetectionSoundValue.Combine(rhs.DetectionSoundValue);
                 ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
@@ -932,6 +965,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Race;
             public GenderedItem<bool>? Priority;
             public GenderedItem<bool>? WeightSliderEnabled;
+            public GenderedItem<bool>? WeightSliderUnknown;
             public bool Unknown;
             public bool DetectionSoundValue;
             public bool Unknown2;
@@ -971,6 +1005,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Race, null));
                 ret.Add(GenderedItem.GetCrystal(Priority, DefaultOn));
                 ret.Add(GenderedItem.GetCrystal(WeightSliderEnabled, DefaultOn));
+                ret.Add(GenderedItem.GetCrystal(WeightSliderUnknown, DefaultOn));
                 ret.Add((Unknown, null));
                 ret.Add((DetectionSoundValue, null));
                 ret.Add((Unknown2, null));
@@ -1145,6 +1180,7 @@ namespace Mutagen.Bethesda.Fallout4
         new IFormLinkNullable<IRaceGetter> Race { get; set; }
         new IGenderedItem<Byte> Priority { get; set; }
         new IGenderedItem<Boolean> WeightSliderEnabled { get; set; }
+        new IGenderedItem<Byte> WeightSliderUnknown { get; set; }
         new UInt16 Unknown { get; set; }
         new Byte DetectionSoundValue { get; set; }
         new Byte Unknown2 { get; set; }
@@ -1170,6 +1206,7 @@ namespace Mutagen.Bethesda.Fallout4
     {
         new IGenderedItem<Byte> Priority { get; set; }
         new IGenderedItem<Boolean> WeightSliderEnabled { get; set; }
+        new IGenderedItem<Byte> WeightSliderUnknown { get; set; }
         new IGenderedItem<Model?>? WorldModel { get; set; }
         new IGenderedItem<Model?>? FirstPersonModel { get; set; }
         new IGenderedItem<IFormLinkNullableGetter<ITextureSetGetter>>? SkinTexture { get; set; }
@@ -1192,6 +1229,7 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<IRaceGetter> Race { get; }
         IGenderedItemGetter<Byte> Priority { get; }
         IGenderedItemGetter<Boolean> WeightSliderEnabled { get; }
+        IGenderedItemGetter<Byte> WeightSliderUnknown { get; }
         UInt16 Unknown { get; }
         Byte DetectionSoundValue { get; }
         Byte Unknown2 { get; }
@@ -1391,18 +1429,19 @@ namespace Mutagen.Bethesda.Fallout4
         Race = 11,
         Priority = 12,
         WeightSliderEnabled = 13,
-        Unknown = 14,
-        DetectionSoundValue = 15,
-        Unknown2 = 16,
-        WeaponAdjust = 17,
-        WorldModel = 18,
-        FirstPersonModel = 19,
-        SkinTexture = 20,
-        TextureSwapList = 21,
-        AdditionalRaces = 22,
-        FootstepSound = 23,
-        ArtObject = 24,
-        BoneData = 25,
+        WeightSliderUnknown = 14,
+        Unknown = 15,
+        DetectionSoundValue = 16,
+        Unknown2 = 17,
+        WeaponAdjust = 18,
+        WorldModel = 19,
+        FirstPersonModel = 20,
+        SkinTexture = 21,
+        TextureSwapList = 22,
+        AdditionalRaces = 23,
+        FootstepSound = 24,
+        ArtObject = 25,
+        BoneData = 26,
     }
     #endregion
 
@@ -1413,9 +1452,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 16;
+        public const ushort AdditionalFieldCount = 17;
 
-        public const ushort FieldCount = 26;
+        public const ushort FieldCount = 27;
 
         public static readonly Type MaskType = typeof(ArmorAddon.Mask<>);
 
@@ -1596,6 +1635,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.Priority.Female = default(Byte);
             item.WeightSliderEnabled.Male = default(Boolean);
             item.WeightSliderEnabled.Female = default(Boolean);
+            item.WeightSliderUnknown.Male = default(Byte);
+            item.WeightSliderUnknown.Female = default(Byte);
             item.Unknown = default(UInt16);
             item.DetectionSoundValue = default(Byte);
             item.Unknown2 = default(Byte);
@@ -1747,6 +1788,9 @@ namespace Mutagen.Bethesda.Fallout4
             ret.WeightSliderEnabled = new GenderedItem<bool>(
                 male: item.WeightSliderEnabled.Male == rhs.WeightSliderEnabled.Male,
                 female: item.WeightSliderEnabled.Female == rhs.WeightSliderEnabled.Female);
+            ret.WeightSliderUnknown = new GenderedItem<bool>(
+                male: item.WeightSliderUnknown.Male == rhs.WeightSliderUnknown.Male,
+                female: item.WeightSliderUnknown.Female == rhs.WeightSliderUnknown.Female);
             ret.Unknown = item.Unknown == rhs.Unknown;
             ret.DetectionSoundValue = item.DetectionSoundValue == rhs.DetectionSoundValue;
             ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
@@ -1845,6 +1889,10 @@ namespace Mutagen.Bethesda.Fallout4
             if (true)
             {
                 item.WeightSliderEnabled.Print(sb, "WeightSliderEnabled");
+            }
+            if (true)
+            {
+                item.WeightSliderUnknown.Print(sb, "WeightSliderUnknown");
             }
             if (printMask?.Unknown ?? true)
             {
@@ -1990,6 +2038,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!GenderedItem.EqualsHelper(lhs.WeightSliderEnabled, rhs.WeightSliderEnabled, (l, r) => l == r)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WeightSliderUnknown) ?? true))
+            {
+                if (!GenderedItem.EqualsHelper(lhs.WeightSliderUnknown, rhs.WeightSliderUnknown, (l, r) => l == r)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.Unknown) ?? true))
             {
                 if (lhs.Unknown != rhs.Unknown) return false;
@@ -2073,6 +2125,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.Race);
             hash.Add(HashCode.Combine(item.Priority.Male, item.Priority.Female));
             hash.Add(HashCode.Combine(item.WeightSliderEnabled.Male, item.WeightSliderEnabled.Female));
+            hash.Add(HashCode.Combine(item.WeightSliderUnknown.Male, item.WeightSliderUnknown.Female));
             hash.Add(item.Unknown);
             hash.Add(item.DetectionSoundValue);
             hash.Add(item.Unknown2);
@@ -2343,6 +2396,17 @@ namespace Mutagen.Bethesda.Fallout4
                     female: (WeightSliderEnabledCrystal?.GetShouldTranslate(1) ?? true)
                         ? rhs.WeightSliderEnabled.Female
                         : item.WeightSliderEnabled.Female);
+            }
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WeightSliderUnknown) ?? true))
+            {
+                var WeightSliderUnknownCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.WeightSliderUnknown);
+                item.WeightSliderUnknown = new GenderedItem<Byte>(
+                    male: (WeightSliderUnknownCrystal?.GetShouldTranslate(0) ?? true)
+                        ? rhs.WeightSliderUnknown.Male
+                        : item.WeightSliderUnknown.Male,
+                    female: (WeightSliderUnknownCrystal?.GetShouldTranslate(1) ?? true)
+                        ? rhs.WeightSliderUnknown.Female
+                        : item.WeightSliderUnknown.Female);
             }
             if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.Unknown) ?? true))
             {

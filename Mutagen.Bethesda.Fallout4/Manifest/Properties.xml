@@ -282,6 +282,7 @@
     <Property name="Race" type="IFormLinkNullable&lt;IRaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RNAM" />
     <Property name="Priority" type="IGenderedItem&lt;Byte&gt;" field="Gendered" nullable="false" binary="Normal" data="DNAM" offset="0" length="2" />
     <Property name="WeightSliderEnabled" type="IGenderedItem&lt;Boolean&gt;" field="Gendered" nullable="false" binary="Custom" data="DNAM" offset="2" length="2" reader="WeightSliderEnabled" classMember="handWritten" />
+    <Property name="WeightSliderUnknown" type="IGenderedItem&lt;Byte&gt;" field="Gendered" nullable="false" binary="NoGeneration" data="DNAM" />
     <Property name="Unknown" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DNAM" offset="4" length="2" />
     <Property name="DetectionSoundValue" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DNAM" offset="6" length="1" />
     <Property name="Unknown2" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DNAM" offset="7" length="1" />

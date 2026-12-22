@@ -25,9 +25,17 @@ partial class ArmorAddonBinaryCreateTranslation
 {
     public static bool IsEnabled(byte b) => Enums.HasFlag(b, (byte)2);
 
+    internal static byte OtherBits(byte b) => (byte)(b & ~2);
+
+    internal static byte Stored(bool enabled, byte other) => (byte)(OtherBits(other) | (enabled ? 2 : 0));
+
     public static partial void FillBinaryWeightSliderEnabledCustom(MutagenFrame frame, IArmorAddonInternal item)
     {
-        item.WeightSliderEnabled = new GenderedItem<bool>(frame.ReadUInt8() >= 2, frame.ReadUInt8() >= 2);
+        // Bit 0x02 is WeightSliderEnabled; the other bits are kept in WeightSliderUnknown (Fallout4.esm: 03 in 20 ARMA, M10)
+        var male = frame.ReadUInt8();
+        var female = frame.ReadUInt8();
+        item.WeightSliderEnabled = new GenderedItem<bool>(IsEnabled(male), IsEnabled(female));
+        item.WeightSliderUnknown = new GenderedItem<byte>(OtherBits(male), OtherBits(female));
     }
 
     public static partial ParseResult FillBinaryBoneDataParseCustom(MutagenFrame frame, IArmorAddonInternal item, PreviousParse lastParsed)
@@ -55,8 +63,9 @@ partial class ArmorAddonBinaryWriteTranslation
     public static partial void WriteBinaryWeightSliderEnabledCustom(MutagenWriter writer, IArmorAddonGetter item)
     {
         var weightSlider = item.WeightSliderEnabled;
-        writer.Write(weightSlider.Male ? (byte)2 : default(byte));
-        writer.Write(weightSlider.Female ? (byte)2 : default(byte));
+        var other = item.WeightSliderUnknown;
+        writer.Write(ArmorAddonBinaryCreateTranslation.Stored(weightSlider.Male, other.Male));
+        writer.Write(ArmorAddonBinaryCreateTranslation.Stored(weightSlider.Female, other.Female));
     }
 
     public static partial void WriteBinaryBoneDataParseCustom(MutagenWriter writer, IArmorAddonGetter item)
@@ -92,9 +101,17 @@ internal partial class ArmorAddonBinaryOverlay
     public IGenderedItemGetter<Boolean> WeightSliderEnabled => GetWeightSliderEnabledCustom();
     #endregion
     
-    public partial IGenderedItemGetter<Boolean> GetWeightSliderEnabledCustom() => new GenderedItem<bool>(
-        _recordData.Slice(_DNAMLocation!.Value.Min + 2)[0] >= 2,
-        _recordData.Slice(_DNAMLocation!.Value.Min + 3)[0] >= 2);
+    public partial IGenderedItemGetter<Boolean> GetWeightSliderEnabledCustom() => _DNAMLocation.HasValue
+        ? new GenderedItem<bool>(
+            ArmorAddonBinaryCreateTranslation.IsEnabled(_recordData.Slice(_DNAMLocation.Value.Min + 2)[0]),
+            ArmorAddonBinaryCreateTranslation.IsEnabled(_recordData.Slice(_DNAMLocation.Value.Min + 3)[0]))
+        : new GenderedItem<bool>(default, default);
+
+    public IGenderedItemGetter<Byte> WeightSliderUnknown => _DNAMLocation.HasValue
+        ? new GenderedItem<byte>(
+            ArmorAddonBinaryCreateTranslation.OtherBits(_recordData.Slice(_DNAMLocation.Value.Min + 2)[0]),
+            ArmorAddonBinaryCreateTranslation.OtherBits(_recordData.Slice(_DNAMLocation.Value.Min + 3)[0]))
+        : new GenderedItem<byte>(default, default);
 
     private GenderedItem<IReadOnlyList<IBoneGetter>?>? _boneData;
     public IGenderedItemGetter<IReadOnlyList<IBoneGetter>?> BoneData => _boneData ?? new GenderedItem<IReadOnlyList<IBoneGetter>?>(null, null);
