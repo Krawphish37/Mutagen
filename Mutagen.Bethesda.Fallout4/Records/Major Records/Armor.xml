@@ -45,7 +45,7 @@
           <UInt32 name="Health" />
         </Fields>
       </Data>
-      <!-- Not in every armor: 20 of the 10,130 ARMO in the installed plugins have none (M67) -->
+      <!-- Not in every armor: 20 of the 10,130 ARMO in the installed plugins have none (M67) -->
       <Data recordType="FNAM" optional="true">
         <Fields>
           <UInt16 name="ArmorRating" />
