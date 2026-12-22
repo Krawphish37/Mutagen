@@ -45,7 +45,7 @@ public class FormLinkOrIndexGetter<TMajorGetter> : IFormLinkOrIndexGetter<TMajor
 
     public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true)
     {
-        if (UsesLink())
+        if (UsesLink() || FormLinkOrIndex<TMajorGetter>.HoldsFormID(this))
         {
             yield return Link;
         }
@@ -144,9 +144,25 @@ public class FormLinkOrIndex<TMajorGetter> : IFormLinkOrIndex<TMajorGetter>
         return _parent.UsePackageData;
     }
 
+    /// <summary>
+    /// A value whose parent's flags say index, that was read as a FormID all the same: its number is 0x800 or more, which
+    /// no alias or package data index is, and Link still names it. Skyrim's plugins hold them: 02018FBD on the alias
+    /// condition of 036898:Dragonborn.esm, and the second parameter of LocAliasIsLocation and HasAssociationType always.
+    /// It is listed as a link and moves with its master.
+    /// </summary>
+    internal static bool HoldsFormID(IFormLinkOrIndexGetter<TMajorGetter> item)
+    {
+        return !item.UsesLink()
+               && item.Index is { } index
+               && index != uint.MaxValue
+               && (index & 0xFF_FFFF) >= 0x800
+               && !item.Link.IsNull
+               && item.Link.FormKey.ID == (index & 0xFF_FFFF);
+    }
+
     public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true)
     {
-        if (UsesLink())
+        if (UsesLink() || HoldsFormID(this))
         {
             yield return Link;
         }
@@ -154,9 +170,9 @@ public class FormLinkOrIndex<TMajorGetter> : IFormLinkOrIndex<TMajorGetter>
 
     public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping)
     {
-        if (UsesLink())
+        if (UsesLink() || HoldsFormID(this))
         {
-            Link.Relink(mapping);
+            Relink(mapping);
         }
     }
     
@@ -175,7 +191,7 @@ public class FormLinkOrIndex<TMajorGetter> : IFormLinkOrIndex<TMajorGetter>
 
     internal static string Describe(IFormLinkOrIndexGetter<TMajorGetter> item)
     {
-        if (item.UsesLink()) return item.Link.ToString()!;
+        if (item.UsesLink() || HoldsFormID(item)) return item.Link.ToString()!;
         return item.UsesAlias() ? $"Alias {item.Index}" : $"Package Data {item.Index}";
     }
 
@@ -207,13 +223,15 @@ public class FormLinkOrIndex<TMajorGetter> : IFormLinkOrIndex<TMajorGetter>
             {
                 return x.Link.Equals(y.Link);
             }
+            // The stored number holds the master's place, which another plugin may have elsewhere
+            if (HoldsFormID(x) && HoldsFormID(y)) return x.Link.Equals(y.Link);
 
             return (x.Index ?? 0) == (y.Index ?? 0);
         }
 
         public int GetHashCode(IFormLinkOrIndexGetter<TMajorGetter> obj)
         {
-            if (obj.UsesLink())
+            if (obj.UsesLink() || HoldsFormID(obj))
             {
                 return obj.Link.GetHashCode();
             }
@@ -230,6 +248,9 @@ public class FormLinkOrIndex<TMajorGetter> : IFormLinkOrIndex<TMajorGetter>
 
     public void Relink(IReadOnlyDictionary<FormKey, FormKey> mapping)
     {
+        var held = HoldsFormID(this);
         Link.Relink(mapping);
+        // The number follows, so that the two still say the same record
+        if (held) Index = Link.IsNull ? 0 : (Index!.Value & 0xFF00_0000) | Link.FormKey.ID;
     }
 }

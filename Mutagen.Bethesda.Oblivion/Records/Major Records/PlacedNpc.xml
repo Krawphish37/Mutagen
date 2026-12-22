@@ -3,7 +3,7 @@
   <Object name="PlacedNpc" baseClass="OblivionMajorRecord" objType="Record" recordType="ACHR">
     <Fields>
       <FormLink name="Base" recordType="NAME" refName="Npc" />
-      <ByteArray name="XPCIFluff" recordType="XPCI" />
+      <FormLink name="XPCIFluff" recordType="XPCI" refName="Cell" />
       <ByteArray name="FULLFluff" recordType="FULL" />
       <RefDirect name="DistantLODData" refName="DistantLODData" />
       <RefDirect name="EnableParent" refName="EnableParent" />

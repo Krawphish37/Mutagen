@@ -98,7 +98,7 @@
   <Object name="PackageDataTopic" objType="Subrecord" baseClass="APackageData">
     <Fields>
       <RefList name="Topics" refName="ATopicReference" binary="NoGeneration" />
-      <ByteArray name="TPIC" recordType="TPIC" binary="NoGeneration" />
+      <FormLink name="TPIC" recordType="TPIC" refName="DialogTopic" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="APackageTarget" abstract="true" objType="Subrecord">

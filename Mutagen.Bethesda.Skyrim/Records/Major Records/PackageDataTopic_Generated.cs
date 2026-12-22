@@ -70,15 +70,14 @@ namespace Mutagen.Bethesda.Skyrim
 
         #endregion
         #region TPIC
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _TPIC;
-        public MemorySlice<Byte>? TPIC
+        private readonly IFormLinkNullable<IDialogTopicGetter> _TPIC = new FormLinkNullable<IDialogTopicGetter>();
+        public IFormLinkNullable<IDialogTopicGetter> TPIC
         {
-            get => this._TPIC;
-            set => this._TPIC = value;
+            get => _TPIC;
+            set => _TPIC.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IPackageDataTopicGetter.TPIC => this.TPIC;
+        IFormLinkNullableGetter<IDialogTopicGetter> IPackageDataTopicGetter.TPIC => this.TPIC;
         #endregion
 
         #region To String
@@ -535,7 +534,7 @@ namespace Mutagen.Bethesda.Skyrim
         IPackageDataTopicGetter
     {
         new ExtendedList<ATopicReference> Topics { get; }
-        new MemorySlice<Byte>? TPIC { get; set; }
+        new IFormLinkNullable<IDialogTopicGetter> TPIC { get; set; }
     }
 
     public partial interface IPackageDataTopicGetter :
@@ -548,7 +547,7 @@ namespace Mutagen.Bethesda.Skyrim
     {
         static new ILoquiRegistration StaticRegistration => PackageDataTopic_Registration.Instance;
         IReadOnlyList<IATopicReferenceGetter> Topics { get; }
-        ReadOnlyMemorySlice<Byte>? TPIC { get; }
+        IFormLinkNullableGetter<IDialogTopicGetter> TPIC { get; }
 
     }
 
@@ -791,7 +790,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ClearPartial();
             item.Topics.Clear();
-            item.TPIC = default;
+            item.TPIC.Clear();
             base.Clear(item);
         }
         
@@ -805,6 +804,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             base.RemapLinks(obj, mapping);
             obj.Topics.RemapLinks(mapping);
+            obj.TPIC.Relink(mapping);
         }
         
         #endregion
@@ -864,7 +864,7 @@ namespace Mutagen.Bethesda.Skyrim
                 rhs.Topics,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.TPIC = MemorySliceExt.SequenceEqual(item.TPIC, rhs.TPIC);
+            ret.TPIC = item.TPIC.Equals(rhs.TPIC);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -928,10 +928,9 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
             }
-            if ((printMask?.TPIC ?? true)
-                && item.TPIC is {} TPICItem)
+            if (printMask?.TPIC ?? true)
             {
-                sb.AppendLine($"TPIC => {SpanExt.ToHexString(TPICItem)}");
+                sb.AppendItem(item.TPIC.FormKeyNullable, "TPIC");
             }
         }
         
@@ -962,7 +961,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)PackageDataTopic_FieldIndex.TPIC) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.TPIC, rhs.TPIC)) return false;
+                if (!lhs.TPIC.Equals(rhs.TPIC)) return false;
             }
             return true;
         }
@@ -985,10 +984,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(subItem);
             }
-            if (item.TPIC is {} TPICItem)
-            {
-                hash.AddBytes(TPICItem);
-            }
+            hash.Add(item.TPIC);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1017,6 +1013,10 @@ namespace Mutagen.Bethesda.Skyrim
                 .SelectMany((f) => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
+            }
+            if (FormLinkInformation.TryFactory(obj.TPIC, out var TPICInfo))
+            {
+                yield return TPICInfo;
             }
             yield break;
         }
@@ -1068,14 +1068,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((copyMask?.GetShouldTranslate((int)PackageDataTopic_FieldIndex.TPIC) ?? true))
             {
-                if(rhs.TPIC is {} TPICrhs)
-                {
-                    item.TPIC = TPICrhs.ToArray();
-                }
-                else
-                {
-                    item.TPIC = default;
-                }
+                item.TPIC.SetTo(rhs.TPIC.FormKeyNullable);
             }
             DeepCopyInCustom(
                 item: item,

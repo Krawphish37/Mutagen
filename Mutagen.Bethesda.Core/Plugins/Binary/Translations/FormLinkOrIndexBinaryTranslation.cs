@@ -12,7 +12,7 @@ public class FormLinkOrIndexBinaryTranslation
         IFormLinkOrIndexGetter<T> item)
         where T : class, IMajorRecordGetter
     {
-        if (item.UsesAlias() || item.UsesPackageData())
+        if (!item.UsesLink() && !FormLinkOrIndex<T>.HoldsFormID(item))
         {
             writer.Write(item.Index ?? 0);
         }

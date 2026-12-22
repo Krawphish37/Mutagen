@@ -1004,7 +1004,7 @@
   </Object>
   <Object name="PlacedNpc" baseClass="OblivionMajorRecord" objType="Record" recordTypes="ACHR">
     <Property name="Base" type="IFormLinkNullable&lt;INpcGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAME" />
-    <Property name="XPCIFluff" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XPCI" />
+    <Property name="XPCIFluff" type="IFormLinkNullable&lt;ICellGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XPCI" />
     <Property name="FULLFluff" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="DistantLODData" type="DistantLODData" field="Loqui" nullable="true" binary="Normal" subrecords="XLOD" />
     <Property name="EnableParent" type="EnableParent" field="Loqui" nullable="true" binary="Normal" subrecords="XESP" />
@@ -1016,7 +1016,7 @@
   </Object>
   <Object name="PlacedObject" baseClass="OblivionMajorRecord" objType="Record" recordTypes="REFR">
     <Property name="Base" type="IFormLinkNullable&lt;IOblivionMajorRecordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAME" />
-    <Property name="XPCIFluff" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XPCI" />
+    <Property name="XPCIFluff" type="IFormLinkNullable&lt;ICellGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XPCI" />
     <Property name="FULLFluff" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="TeleportDestination" type="TeleportDestination" field="Loqui" nullable="true" binary="Normal" subrecords="XTEL" />
     <Property name="Lock" type="LockInformation" field="Loqui" nullable="true" binary="Normal" subrecords="XLOC" />

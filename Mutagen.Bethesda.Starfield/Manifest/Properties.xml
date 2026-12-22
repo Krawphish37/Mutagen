@@ -1709,7 +1709,7 @@
     <Property name="VirtualMachineAdapter" type="DialogResponsesAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Flags" type="DialogResponseFlags" field="Loqui" nullable="true" binary="Normal" subrecords="ENAM" />
-    <Property name="TPIC" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="TPIC" />
+    <Property name="TPIC" type="IFormLinkNullable&lt;IDialogTopicGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TPIC" />
     <Property name="SharedDialog" type="IFormLinkNullable&lt;IDialogResponsesGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DNAM" />
     <Property name="DialogGroup" type="IFormLinkNullable&lt;IDialogResponsesGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="GNAM" />
     <Property name="Responses" type="ExtendedList&lt;DialogResponse&gt;" field="List" nullable="false" binary="Normal" subrecords="TRDA" />

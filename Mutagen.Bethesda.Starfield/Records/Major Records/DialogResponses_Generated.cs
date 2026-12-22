@@ -103,15 +103,14 @@ namespace Mutagen.Bethesda.Starfield
         IDialogResponseFlagsGetter? IDialogResponsesGetter.Flags => this.Flags;
         #endregion
         #region TPIC
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _TPIC;
-        public MemorySlice<Byte>? TPIC
+        private readonly IFormLinkNullable<IDialogTopicGetter> _TPIC = new FormLinkNullable<IDialogTopicGetter>();
+        public IFormLinkNullable<IDialogTopicGetter> TPIC
         {
-            get => this._TPIC;
-            set => this._TPIC = value;
+            get => _TPIC;
+            set => _TPIC.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IDialogResponsesGetter.TPIC => this.TPIC;
+        IFormLinkNullableGetter<IDialogTopicGetter> IDialogResponsesGetter.TPIC => this.TPIC;
         #endregion
         #region SharedDialog
         private readonly IFormLinkNullable<IDialogResponsesGetter> _SharedDialog = new FormLinkNullable<IDialogResponsesGetter>();
@@ -1523,7 +1522,7 @@ namespace Mutagen.Bethesda.Starfield
         new DialogResponsesAdapter? VirtualMachineAdapter { get; set; }
         new ExtendedList<AComponent> Components { get; }
         new DialogResponseFlags? Flags { get; set; }
-        new MemorySlice<Byte>? TPIC { get; set; }
+        new IFormLinkNullable<IDialogTopicGetter> TPIC { get; set; }
         new IFormLinkNullable<IDialogResponsesGetter> SharedDialog { get; set; }
         new IFormLinkNullable<IDialogResponsesGetter> DialogGroup { get; set; }
         new ExtendedList<DialogResponse> Responses { get; }
@@ -1573,7 +1572,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         IReadOnlyList<IAComponentGetter> Components { get; }
         IDialogResponseFlagsGetter? Flags { get; }
-        ReadOnlyMemorySlice<Byte>? TPIC { get; }
+        IFormLinkNullableGetter<IDialogTopicGetter> TPIC { get; }
         IFormLinkNullableGetter<IDialogResponsesGetter> SharedDialog { get; }
         IFormLinkNullableGetter<IDialogResponsesGetter> DialogGroup { get; }
         IReadOnlyList<IDialogResponseGetter> Responses { get; }
@@ -1923,7 +1922,7 @@ namespace Mutagen.Bethesda.Starfield
             item.VirtualMachineAdapter = null;
             item.Components.Clear();
             item.Flags = null;
-            item.TPIC = default;
+            item.TPIC.Clear();
             item.SharedDialog.Clear();
             item.DialogGroup.Clear();
             item.Responses.Clear();
@@ -1960,6 +1959,7 @@ namespace Mutagen.Bethesda.Starfield
             base.RemapLinks(obj, mapping);
             obj.VirtualMachineAdapter?.RemapLinks(mapping);
             obj.Components.RemapLinks(mapping);
+            obj.TPIC.Relink(mapping);
             obj.SharedDialog.Relink(mapping);
             obj.DialogGroup.Relink(mapping);
             obj.Responses.RemapLinks(mapping);
@@ -2076,7 +2076,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Flags,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.TPIC = MemorySliceExt.SequenceEqual(item.TPIC, rhs.TPIC);
+            ret.TPIC = item.TPIC.Equals(rhs.TPIC);
             ret.SharedDialog = item.SharedDialog.Equals(rhs.SharedDialog);
             ret.DialogGroup = item.DialogGroup.Equals(rhs.DialogGroup);
             ret.Responses = item.Responses.CollectionEqualsHelper(
@@ -2181,10 +2181,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 FlagsItem?.Print(sb, "Flags");
             }
-            if ((printMask?.TPIC ?? true)
-                && item.TPIC is {} TPICItem)
+            if (printMask?.TPIC ?? true)
             {
-                sb.AppendLine($"TPIC => {SpanExt.ToHexString(TPICItem)}");
+                sb.AppendItem(item.TPIC.FormKeyNullable, "TPIC");
             }
             if (printMask?.SharedDialog ?? true)
             {
@@ -2363,7 +2362,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.TPIC) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.TPIC, rhs.TPIC)) return false;
+                if (!lhs.TPIC.Equals(rhs.TPIC)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.SharedDialog) ?? true))
             {
@@ -2481,10 +2480,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Flagsitem);
             }
-            if (item.TPIC is {} TPICItem)
-            {
-                hash.AddBytes(TPICItem);
-            }
+            hash.Add(item.TPIC);
             hash.Add(item.SharedDialog);
             hash.Add(item.DialogGroup);
             foreach (var subItem in item.Responses)
@@ -2563,6 +2559,10 @@ namespace Mutagen.Bethesda.Starfield
                 .SelectMany((f) => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
+            }
+            if (FormLinkInformation.TryFactory(obj.TPIC, out var TPICInfo))
+            {
+                yield return TPICInfo;
             }
             if (FormLinkInformation.TryFactory(obj.SharedDialog, out var SharedDialogInfo))
             {
@@ -2799,14 +2799,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.TPIC) ?? true))
             {
-                if(rhs.TPIC is {} TPICrhs)
-                {
-                    item.TPIC = TPICrhs.ToArray();
-                }
-                else
-                {
-                    item.TPIC = default;
-                }
+                item.TPIC.SetTo(rhs.TPIC.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.SharedDialog) ?? true))
             {
@@ -3174,7 +3167,7 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams);
             }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.TPIC,
                 header: translationParams.ConvertToCustom(RecordTypes.TPIC));
@@ -3373,7 +3366,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TPIC");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TPIC = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.TPIC.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponses_FieldIndex.TPIC;
                 }
@@ -3608,7 +3601,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region TPIC
         private int? _TPICLocation;
-        public ReadOnlyMemorySlice<Byte>? TPIC => _TPICLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _TPICLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public IFormLinkNullableGetter<IDialogTopicGetter> TPIC => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IDialogTopicGetter>(_package, _recordData, _TPICLocation);
         #endregion
         #region SharedDialog
         private int? _SharedDialogLocation;

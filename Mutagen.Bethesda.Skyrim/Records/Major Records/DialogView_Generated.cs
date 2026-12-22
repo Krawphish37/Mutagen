@@ -81,15 +81,15 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region TNAMs
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SliceList<byte> _TNAMs = new SliceList<byte>();
-        public SliceList<byte> TNAMs
+        private ExtendedList<IFormLinkGetter<IDialogTopicGetter>> _TNAMs = new ExtendedList<IFormLinkGetter<IDialogTopicGetter>>();
+        public ExtendedList<IFormLinkGetter<IDialogTopicGetter>> TNAMs
         {
             get => this._TNAMs;
             init => this._TNAMs = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<ReadOnlyMemorySlice<Byte>> IDialogViewGetter.TNAMs => _TNAMs;
+        IReadOnlyList<IFormLinkGetter<IDialogTopicGetter>> IDialogViewGetter.TNAMs => _TNAMs;
         #endregion
 
         #endregion
@@ -798,7 +798,7 @@ namespace Mutagen.Bethesda.Skyrim
     {
         new IFormLink<IQuestGetter> Quest { get; set; }
         new ExtendedList<IFormLinkGetter<IDialogBranchGetter>> Branches { get; }
-        new SliceList<byte> TNAMs { get; }
+        new ExtendedList<IFormLinkGetter<IDialogTopicGetter>> TNAMs { get; }
         new MemorySlice<Byte>? ENAM { get; set; }
         new MemorySlice<Byte>? DNAM { get; set; }
     }
@@ -821,7 +821,7 @@ namespace Mutagen.Bethesda.Skyrim
         static new ILoquiRegistration StaticRegistration => DialogView_Registration.Instance;
         IFormLinkGetter<IQuestGetter> Quest { get; }
         IReadOnlyList<IFormLinkGetter<IDialogBranchGetter>> Branches { get; }
-        IReadOnlyList<ReadOnlyMemorySlice<Byte>> TNAMs { get; }
+        IReadOnlyList<IFormLinkGetter<IDialogTopicGetter>> TNAMs { get; }
         ReadOnlyMemorySlice<Byte>? ENAM { get; }
         ReadOnlyMemorySlice<Byte>? DNAM { get; }
 
@@ -1126,6 +1126,7 @@ namespace Mutagen.Bethesda.Skyrim
             base.RemapLinks(obj, mapping);
             obj.Quest.Relink(mapping);
             obj.Branches.RemapLinks(mapping);
+            obj.TNAMs.RemapLinks(mapping);
         }
         
         #endregion
@@ -1200,7 +1201,7 @@ namespace Mutagen.Bethesda.Skyrim
                 include);
             ret.TNAMs = item.TNAMs.CollectionEqualsHelper(
                 rhs.TNAMs,
-                (l, r) => MemoryExtensions.SequenceEqual(l.Span, r.Span),
+                (l, r) => object.Equals(l, r),
                 include);
             ret.ENAM = MemorySliceExt.SequenceEqual(item.ENAM, rhs.ENAM);
             ret.DNAM = MemorySliceExt.SequenceEqual(item.DNAM, rhs.DNAM);
@@ -1280,7 +1281,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         using (sb.Brace())
                         {
-                            sb.AppendLine($"Item => {SpanExt.ToHexString(subItem)}");
+                            sb.AppendItem(subItem.FormKey);
                         }
                     }
                 }
@@ -1367,7 +1368,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogView_FieldIndex.TNAMs) ?? true))
             {
-                if (!lhs.TNAMs.SequenceEqual(rhs.TNAMs, (l, r) => MemoryExtensions.SequenceEqual(l.Span, r.Span))) return false;
+                if (!lhs.TNAMs.SequenceEqual(rhs.TNAMs, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogView_FieldIndex.ENAM) ?? true))
             {
@@ -1412,7 +1413,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             foreach (var subItem in item.TNAMs)
             {
-                hash.AddBytes(subItem);
+                hash.Add(subItem);
             }
             if (item.ENAM is {} ENAMItem)
             {
@@ -1453,6 +1454,10 @@ namespace Mutagen.Bethesda.Skyrim
             }
             yield return FormLinkInformation.Factory(obj.Quest);
             foreach (var item in obj.Branches)
+            {
+                yield return FormLinkInformation.Factory(item);
+            }
+            foreach (var item in obj.TNAMs)
             {
                 yield return FormLinkInformation.Factory(item);
             }
@@ -1582,7 +1587,7 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     item.TNAMs.SetTo(
                         rhs.TNAMs
-                            .Select(b => new MemorySlice<byte>(b.ToArray())));
+                            .Select(b => (IFormLinkGetter<IDialogTopicGetter>)new FormLink<IDialogTopicGetter>(b.FormKey)));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -1819,11 +1824,16 @@ namespace Mutagen.Bethesda.Skyrim
                         item: subItem,
                         header: translationParams.ConvertToCustom(RecordTypes.BNAM));
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ReadOnlyMemorySlice<Byte>>.Instance.WritePerItem(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IDialogTopicGetter>>.Instance.Write(
                 writer: writer,
                 items: item.TNAMs,
-                recordType: translationParams.ConvertToCustom(RecordTypes.TNAM),
-                transl: ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
+                transl: (MutagenWriter subWriter, IFormLinkGetter<IDialogTopicGetter> subItem, TypedWriteParams conv) =>
+                {
+                    FormLinkBinaryTranslation.Instance.Write(
+                        writer: subWriter,
+                        item: subItem,
+                        header: translationParams.ConvertToCustom(RecordTypes.TNAM));
+                });
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.ENAM,
@@ -1923,10 +1933,10 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "TNAMs");
                     item.TNAMs.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<MemorySlice<Byte>>.Instance.Parse(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IDialogTopicGetter>>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.TNAM),
-                            transl: ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+                            transl: FormLinkBinaryTranslation.Instance.Parse));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogView_FieldIndex.TNAMs;
                 }
@@ -2010,7 +2020,7 @@ namespace Mutagen.Bethesda.Skyrim
         public IFormLinkGetter<IQuestGetter> Quest => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IQuestGetter>(_package, _recordData, _QuestLocation);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IDialogBranchGetter>> Branches { get; private set; } = [];
-        public IReadOnlyList<ReadOnlyMemorySlice<Byte>> TNAMs { get; private set; } = [];
+        public IReadOnlyList<IFormLinkGetter<IDialogTopicGetter>> TNAMs { get; private set; } = [];
         #region ENAM
         private int? _ENAMLocation;
         public ReadOnlyMemorySlice<Byte>? ENAM => _ENAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ENAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
@@ -2109,15 +2119,15 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.TNAM:
                 {
-                    this.TNAMs = BinaryOverlayList.FactoryByArray<ReadOnlyMemorySlice<Byte>>(
+                    this.TNAMs = BinaryOverlayList.FactoryByArray<IFormLinkGetter<IDialogTopicGetter>>(
                         mem: stream.RemainingMemory,
                         package: _package,
-                        getter: (s, p) => p.MetaData.Constants.Subrecord(s).Content,
+                        getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IDialogTopicGetter>(p, s),
                         locs: ParseRecordLocations(
                             stream: stream,
                             constants: _package.MetaData.Constants.SubConstants,
                             trigger: RecordTypes.TNAM,
-                            skipHeader: false,
+                            skipHeader: true,
                             translationParams: translationParams));
                     return (int)DialogView_FieldIndex.TNAMs;
                 }

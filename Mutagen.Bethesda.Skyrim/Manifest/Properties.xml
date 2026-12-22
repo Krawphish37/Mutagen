@@ -822,7 +822,7 @@
   <Object name="DialogView" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="DLVW">
     <Property name="Quest" type="IFormLink&lt;IQuestGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="QNAM" />
     <Property name="Branches" type="ExtendedList&lt;IFormLinkGetter&lt;IDialogBranchGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="BNAM" />
-    <Property name="TNAMs" type="SliceList&lt;byte&gt;" field="List" nullable="false" binary="Normal" subrecords="TNAM" />
+    <Property name="TNAMs" type="ExtendedList&lt;IFormLinkGetter&lt;IDialogTopicGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="TNAM" />
     <Property name="ENAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="ENAM" />
     <Property name="DNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DNAM" />
   </Object>
@@ -4585,7 +4585,7 @@
   </Object>
   <Object name="PackageDataTopic" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
     <Property name="Topics" type="ExtendedList&lt;ATopicReference&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="PDTO" />
-    <Property name="TPIC" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="NoGeneration" subrecords="TPIC" />
+    <Property name="TPIC" type="IFormLinkNullable&lt;IDialogTopicGetter&gt;" field="FormLink" nullable="true" binary="NoGeneration" subrecords="TPIC" />
   </Object>
   <Object name="PackageEvent" objType="Subrecord" recordTypes="INAM">
     <Property name="Idle" type="IFormLink&lt;IIdleAnimationGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="INAM" />

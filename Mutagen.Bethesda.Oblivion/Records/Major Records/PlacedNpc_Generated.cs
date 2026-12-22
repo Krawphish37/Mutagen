@@ -66,15 +66,14 @@ namespace Mutagen.Bethesda.Oblivion
         IFormLinkNullableGetter<INpcGetter> IPlacedNpcGetter.Base => this.Base;
         #endregion
         #region XPCIFluff
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _XPCIFluff;
-        public MemorySlice<Byte>? XPCIFluff
+        private readonly IFormLinkNullable<ICellGetter> _XPCIFluff = new FormLinkNullable<ICellGetter>();
+        public IFormLinkNullable<ICellGetter> XPCIFluff
         {
-            get => this._XPCIFluff;
-            set => this._XPCIFluff = value;
+            get => _XPCIFluff;
+            set => _XPCIFluff.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IPlacedNpcGetter.XPCIFluff => this.XPCIFluff;
+        IFormLinkNullableGetter<ICellGetter> IPlacedNpcGetter.XPCIFluff => this.XPCIFluff;
         #endregion
         #region FULLFluff
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -855,7 +854,7 @@ namespace Mutagen.Bethesda.Oblivion
         IPlacedNpcGetter
     {
         new IFormLinkNullable<INpcGetter> Base { get; set; }
-        new MemorySlice<Byte>? XPCIFluff { get; set; }
+        new IFormLinkNullable<ICellGetter> XPCIFluff { get; set; }
         new MemorySlice<Byte>? FULLFluff { get; set; }
         new DistantLODData? DistantLODData { get; set; }
         new EnableParent? EnableParent { get; set; }
@@ -884,7 +883,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         static new ILoquiRegistration StaticRegistration => PlacedNpc_Registration.Instance;
         IFormLinkNullableGetter<INpcGetter> Base { get; }
-        ReadOnlyMemorySlice<Byte>? XPCIFluff { get; }
+        IFormLinkNullableGetter<ICellGetter> XPCIFluff { get; }
         ReadOnlyMemorySlice<Byte>? FULLFluff { get; }
         IDistantLODDataGetter? DistantLODData { get; }
         IEnableParentGetter? EnableParent { get; }
@@ -1180,7 +1179,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ClearPartial();
             item.Base.Clear();
-            item.XPCIFluff = default;
+            item.XPCIFluff.Clear();
             item.FULLFluff = default;
             item.DistantLODData = null;
             item.EnableParent = null;
@@ -1207,6 +1206,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             base.RemapLinks(obj, mapping);
             obj.Base.Relink(mapping);
+            obj.XPCIFluff.Relink(mapping);
             obj.EnableParent?.RemapLinks(mapping);
             obj.MerchantContainer.Relink(mapping);
             obj.Horse.Relink(mapping);
@@ -1278,7 +1278,7 @@ namespace Mutagen.Bethesda.Oblivion
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Base = item.Base.Equals(rhs.Base);
-            ret.XPCIFluff = MemorySliceExt.SequenceEqual(item.XPCIFluff, rhs.XPCIFluff);
+            ret.XPCIFluff = item.XPCIFluff.Equals(rhs.XPCIFluff);
             ret.FULLFluff = MemorySliceExt.SequenceEqual(item.FULLFluff, rhs.FULLFluff);
             ret.DistantLODData = EqualsMaskHelper.EqualsHelper(
                 item.DistantLODData,
@@ -1352,10 +1352,9 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Base.FormKeyNullable, "Base");
             }
-            if ((printMask?.XPCIFluff ?? true)
-                && item.XPCIFluff is {} XPCIFluffItem)
+            if (printMask?.XPCIFluff ?? true)
             {
-                sb.AppendLine($"XPCIFluff => {SpanExt.ToHexString(XPCIFluffItem)}");
+                sb.AppendItem(item.XPCIFluff.FormKeyNullable, "XPCIFluff");
             }
             if ((printMask?.FULLFluff ?? true)
                 && item.FULLFluff is {} FULLFluffItem)
@@ -1459,7 +1458,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.XPCIFluff) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.XPCIFluff, rhs.XPCIFluff)) return false;
+                if (!lhs.XPCIFluff.Equals(rhs.XPCIFluff)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.FULLFluff) ?? true))
             {
@@ -1534,10 +1533,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             var hash = new HashCode();
             hash.Add(item.Base);
-            if (item.XPCIFluff is {} XPCIFluffItem)
-            {
-                hash.AddBytes(XPCIFluffItem);
-            }
+            hash.Add(item.XPCIFluff);
             if (item.FULLFluff is {} FULLFluffItem)
             {
                 hash.AddBytes(FULLFluffItem);
@@ -1596,6 +1592,10 @@ namespace Mutagen.Bethesda.Oblivion
             if (FormLinkInformation.TryFactory(obj.Base, out var BaseInfo))
             {
                 yield return BaseInfo;
+            }
+            if (FormLinkInformation.TryFactory(obj.XPCIFluff, out var XPCIFluffInfo))
+            {
+                yield return XPCIFluffInfo;
             }
             if (obj.EnableParent is {} EnableParentItems)
             {
@@ -1714,14 +1714,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.XPCIFluff) ?? true))
             {
-                if(rhs.XPCIFluff is {} XPCIFluffrhs)
-                {
-                    item.XPCIFluff = XPCIFluffrhs.ToArray();
-                }
-                else
-                {
-                    item.XPCIFluff = default;
-                }
+                item.XPCIFluff.SetTo(rhs.XPCIFluff.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.FULLFluff) ?? true))
             {
@@ -2028,7 +2021,7 @@ namespace Mutagen.Bethesda.Oblivion
                 writer: writer,
                 item: item.Base,
                 header: translationParams.ConvertToCustom(RecordTypes.NAME));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.XPCIFluff,
                 header: translationParams.ConvertToCustom(RecordTypes.XPCI));
@@ -2156,7 +2149,7 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XPCIFluff");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XPCIFluff = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.XPCIFluff.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedNpc_FieldIndex.XPCIFluff;
                 }
@@ -2287,7 +2280,7 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
         #region XPCIFluff
         private int? _XPCIFluffLocation;
-        public ReadOnlyMemorySlice<Byte>? XPCIFluff => _XPCIFluffLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XPCIFluffLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public IFormLinkNullableGetter<ICellGetter> XPCIFluff => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICellGetter>(_package, _recordData, _XPCIFluffLocation);
         #endregion
         #region FULLFluff
         private int? _FULLFluffLocation;

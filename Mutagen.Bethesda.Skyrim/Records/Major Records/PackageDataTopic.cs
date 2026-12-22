@@ -6,5 +6,5 @@ partial class PackageDataTopicBinaryOverlay
 {
     public IReadOnlyList<IATopicReferenceGetter> Topics => throw new NotImplementedException();
 
-    public ReadOnlyMemorySlice<byte>? TPIC => throw new NotImplementedException();
+    public Mutagen.Bethesda.Plugins.IFormLinkNullableGetter<IDialogTopicGetter> TPIC => throw new NotImplementedException();
 }
