@@ -1282,8 +1282,9 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
             {
                 // The count's low bits, as the files hold it: 6A for the 618 entries of 009C0F:Starfield.esm in
                 // VariousCrewExtended.esm (M108; official writes 0). Starfield counts the entries themselves, in one byte too, so
-                // of such a list it keeps only the last ones: 106 there. No plugin of another game was found with one
-                count &= maxCount;
+                // of such a list it keeps only the last ones: 106 there. No plugin of another game was found with one; those keep
+                // official's 0, which its test LListOverflowPrintsZeroCounter asks for in Skyrim
+                count = writer.MetaData.Constants.Release == GameRelease.Starfield ? count & maxCount : 0;
             }
             writer.Write(count, counterLength);
         } 
