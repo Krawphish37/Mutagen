@@ -197,6 +197,9 @@ partial class PackageBinaryCreateTranslation
                 case RecordTypeInts.PLDT:
                 case RecordTypeInts.CITC:
                 case RecordTypeInts.CTDA:
+                // A target's condition can carry its string parameters after it
+                case RecordTypeInts.CIS1:
+                case RecordTypeInts.CIS2:
                 case RecordTypeInts.STSC:
                     // Skip
                     break;
