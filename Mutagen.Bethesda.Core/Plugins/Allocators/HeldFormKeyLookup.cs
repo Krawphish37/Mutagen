@@ -1,6 +1,7 @@
 using System.Buffers;
 using System.Collections;
 using System.Collections.Concurrent;
+using System.Linq.Expressions;
 using System.Reflection;
 using Mutagen.Bethesda.Plugins.Records;
 
@@ -11,20 +12,35 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// records is asked through its cache; the others (cells, worldspaces, topics, quests) are walked, going only where
 /// records can sit. The same records as EnumerateMajorRecords visits, about five times faster.
 /// Other threads may add records meanwhile: those are seen or not, as when they come a moment later. A top-level group
-/// whose records change while it is asked for a FormKey is asked again. A nested list that has one record taken out and
-/// another put in while it is looked at can have one record missed; the allocator then does what it did before this
-/// lookup existed.
+/// whose records change while it is asked for a FormKey is asked again. A list of records (List, as Mutagen's lists are)
+/// that changes while it is gone through is gone through again, so a record that moved when another was taken out isn't
+/// missed. A list that keeps changing gives "can't tell", and the ID is left out. Sort, Reverse and RemoveAll move
+/// records before List counts the change, so a walk that ends while one of them runs on another thread can miss a record.
+/// The allocators rely on this only for IDs going up, which an allocator that never looks would give out anyway; at the
+/// end of the range they use no walk (FreeIdSearch).
 /// </summary>
 internal static class HeldFormKeyLookup
 {
     // A property that holds records, or blocks of them: a list or a single one
-    private sealed record Slot(Func<object, object?> Get, bool IsList, bool IsFlatGroup);
+    private sealed record Slot(Func<object, object?> Get, bool IsList, bool IsFlatGroup)
+    {
+        // The change count reader of the last list found here, as a property mostly holds lists of one type
+        public ListAccess? LastList;
+    }
+
+    private sealed record ListAccess(Type Type, Func<object, int>? Changes);
 
     private static readonly ConcurrentDictionary<Type, Slot[]> _slots = new();
+
+    // Reads a List's count of changes, by the list's type; null for a list that has none
+    private static readonly ConcurrentDictionary<Type, Func<object, int>?> _listChanges = new();
     private static readonly MethodInfo _makeGetter = typeof(HeldFormKeyLookup).GetMethod(nameof(MakeGetter), BindingFlags.NonPublic | BindingFlags.Static)!;
 
     // How often a lookup is tried that another thread's change to the mod broke off
     private const int Tries = 10;
+
+    // How often one list is gone through while other threads keep changing it
+    private const int ListTries = 100;
 
     /// <summary>
     /// Looks for the record in the mod that holds a FormKey. The mod is only asked when some record was ever given it
@@ -107,7 +123,7 @@ internal static class HeldFormKeyLookup
                 {
                     var listed = group.ContainsKey(formKey) ? group[formKey] : null;
                     // The count is read again only after everything the lookup read
-                    Interlocked.MemoryBarrier();
+                    Volatile.ReadBarrier();
                     if (counted.Changes == changes) return listed;
                 }
                 catch (Exception) when (counted.Changes != changes)
@@ -161,13 +177,54 @@ internal static class HeldFormKeyLookup
     }
 
     // The record with the FormKey; or null, with all records of its ModKey put into own when that is given
-    private static IMajorRecordGetter? Walk(IEnumerable<object> items, FormKey formKey, OwnRecords? own = null)
+    private static IMajorRecordGetter? Walk(IEnumerable<object> items, FormKey formKey, OwnRecords? own = null, Slot? from = null)
     {
         Type? type = null;
         Slot[] slots = [];
         switch (items)
         {
             case IReadOnlyList<object> list:
+                // A record that was there all along isn't in a list that is empty now
+                if (list.Count == 0) return null;
+                if (ListChanges(list.GetType(), from) is { } changesOf && list is ICollection whole)
+                {
+                    // Gone through directly; when it changed meanwhile, copied while it holds still and the copy gone
+                    // through. List lowers its count before it moves records down, and counts the change after.
+                    // What was gathered of own records before stays true
+                    var wait = new SpinWait();
+                    for (var tries = 0; tries < ListTries; tries++)
+                    {
+                        var changes = changesOf(list);
+                        var size = list.Count;
+                        Volatile.ReadBarrier();
+                        if (tries == 0)
+                        {
+                            for (var i = 0; i < list.Count; i++)
+                            {
+                                if (Look(list[i], formKey, own, ref type, ref slots) is { } found) return found;
+                            }
+                            Volatile.ReadBarrier();
+                            if (list.Count >= size && changesOf(list) == changes) return null;
+                        }
+                        else if (Copied(whole, size, changes, changesOf) is { } held)
+                        {
+                            try
+                            {
+                                for (var i = 0; i < size; i++)
+                                {
+                                    if (Look(held[i], formKey, own, ref type, ref slots) is { } found) return found;
+                                }
+                                return null;
+                            }
+                            finally
+                            {
+                                ArrayPool<object?>.Shared.Return(held, clearArray: true);
+                            }
+                        }
+                        wait.SpinOnce(sleep1Threshold: -1);
+                    }
+                    throw new InvalidOperationException("The list kept changing during the lookup");
+                }
                 var count = list.Count;
                 for (var i = 0; i < list.Count; i++)
                 {
@@ -229,7 +286,7 @@ internal static class HeldFormKeyLookup
                 case null:
                     break;
                 case IEnumerable<object> nested when slot.IsList:
-                    if (Walk(nested, formKey, own) is { } inNested) return inNested;
+                    if (Walk(nested, formKey, own, slot) is { } inNested) return inNested;
                     break;
                 case { } single:
                     Type? singleType = null;
@@ -240,6 +297,46 @@ internal static class HeldFormKeyLookup
         }
         return null;
     }
+
+    // The list's records, copied while it didn't change; null if it did
+    private static object?[]? Copied(ICollection list, int size, int changes, Func<object, int> changesOf)
+    {
+        var copy = ArrayPool<object?>.Shared.Rent(size + 256);
+        try
+        {
+            list.CopyTo(copy, 0);
+            Volatile.ReadBarrier();
+            if (list.Count == size && changesOf(list) == changes) return copy;
+        }
+        catch (ArgumentException)
+        {
+            // It grew past the copy
+        }
+        ArrayPool<object?>.Shared.Return(copy, clearArray: true);
+        return null;
+    }
+
+    // List counts every change it makes in _version
+    private static Func<object, int>? ListChanges(Type type, Slot? from)
+    {
+        if (from?.LastList is { } last && last.Type == type) return last.Changes;
+        var changes = ListChanges(type);
+        if (from != null) from.LastList = new ListAccess(type, changes);
+        return changes;
+    }
+
+    private static Func<object, int>? ListChanges(Type type) => _listChanges.GetOrAdd(type, static t =>
+    {
+        var list = t;
+        while (list != null && !(list.IsGenericType && list.GetGenericTypeDefinition() == typeof(List<>))) list = list.BaseType;
+        if (list?.GetField("_version", BindingFlags.NonPublic | BindingFlags.Instance) is not { FieldType: var fieldType } field
+            || fieldType != typeof(int))
+        {
+            return null;
+        }
+        var owner = Expression.Parameter(typeof(object));
+        return Expression.Lambda<Func<object, int>>(Expression.Field(Expression.Convert(owner, list), field), owner).Compile();
+    });
 
     private static Slot[] GetSlots(Type type) => _slots.GetOrAdd(type, static t => t
         .GetProperties(BindingFlags.Public | BindingFlags.Instance)

@@ -12,12 +12,15 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// It never hands out an object ID that a record in the mod holds, nested ones included, whatever way the record came in.
 /// The first allocation walks the mod and starts above its highest own ID. After that an ID is handed out at once when no
 /// record in this process was ever given it (AssignedFormKeys); if one was, the mod is asked first (HeldFormKeyLookup).
-/// When the end of the mod's size is reached, the free IDs below are used (FreeIdSearch), a removed record's among them.
+/// When the end of the mod's size is reached, the IDs below that no record of the plugin ever had in this program are
+/// used (FreeIdSearch). A removed record's ID is not used again while the record exists, so another thread sorting a list
+/// can't hide a record from the search.
 /// Other threads may add records to the mod meanwhile. An ID that can't be told free because they keep changing the mod is
-/// left out. See HeldFormKeyLookup for what is not covered when they also take records out.
+/// left out.
 /// A record that isn't in the mod yet when its ID is handed out, and goes in later:
-/// In a top-level group, Add, Set, RecordCache.Set and AddRecords refuse the one that comes second, and the record
-/// already in the group stays, whichever of the two got the ID (GroupRecordCache says what Set still replaces).
+/// In a top-level group, Add, Set, RecordCache.Set, GetOrAdd and AddRecords refuse the one that comes second, and the
+/// record already in the group stays, whether it got the ID from the allocator or took it by hand after the allocator
+/// gave it out (GroupRecordCache says what Set still replaces).
 /// GetOrAddAsOverride returns the record already in the group. A record from another mod object is refused only when the
 /// allocator gave it its ID; two mod objects of the same name each hand out their IDs from 0x800 on.
 /// Nested in another record, both stay in the mod. Writing the mod refuses the duplicate with "Two records with the same

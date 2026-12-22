@@ -177,10 +177,11 @@ internal sealed class GroupRecordCache<T> : Cache<T, FormKey>, ICache<T, FormKey
         var stayed = Describe(first);
         var refused = Describe(item);
         throw new ArgumentException(
-            $"{formKey} was given out by {_mod.ModKey}'s FormKey allocator, and the group holds {stayed} under it. {refused} is another record with the same FormKey. " +
-            $"{stayed} stayed in the group and {refused} was not put in. " +
-            $"If it is meant to replace the first one, remove {stayed} from the group, then add it. " +
-            $"If both are wanted, give it a new FormKey from the mod (GetNextFormKey).",
+            $"{formKey} was given out by {_mod.ModKey}'s FormKey allocator, and {stayed} is already in the group under it. " +
+            $"{refused} is another record with the same FormKey: it was not put in, and {stayed} stayed. " +
+            $"One of the two took the ID by hand (made with that FormKey) after the allocator had given it out to the other. " +
+            $"If both are wanted, give the one made by hand a new FormKey from the mod (GetNextFormKey). " +
+            $"If {refused} is meant to replace {stayed}, remove {stayed} from the group, then add it.",
             nameof(item));
     }
 

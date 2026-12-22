@@ -4,7 +4,7 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 
 /// <summary>
 /// Finds the next object ID that no record in a mod holds, nested ones included. Used by the allocators, with the mod
-/// locked. IDs go up; when the size's range ends, the free ones below are used.
+/// locked. IDs go up; when the size's range ends, the ones below that no record of the plugin ever had are used.
 /// </summary>
 internal sealed class FreeIdSearch
 {
@@ -56,8 +56,15 @@ internal sealed class FreeIdSearch
 
     private bool IsTaken(uint id, uint limit, Func<uint, bool>? isSaved)
     {
-        // Going up from the highest one, an ID can't have been given out before
-        if (StartedOver(limit) && _mod is AMod mod && mod.WasAllocated(new FormKey(mod.ModKey, id))) return true;
+        if (StartedOver(limit))
+        {
+            // Below the highest one, only an ID that no record of the plugin ever had: a record that holds one can't
+            // be missed when another thread sorts a list of the mod while it is looked for
+            var formKey = new FormKey(_mod.ModKey, id);
+            if (AssignedFormKeys.Contains(formKey) || (_mod is AMod mod && mod.WasAllocated(formKey))) return true;
+            return isSaved != null && isSaved(id);
+        }
+        // Going up from the highest one, an ID that is in the way is looked for
         return IsHeld(id) || (isSaved != null && isSaved(id));
     }
 
