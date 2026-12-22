@@ -110,15 +110,15 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<Condition>? _Conditions;
-        public ExtendedList<Condition>? Conditions
+        private ExtendedList<Condition> _Conditions = new ExtendedList<Condition>();
+        public ExtendedList<Condition> Conditions
         {
             get => this._Conditions;
-            set => this._Conditions = value;
+            init => this._Conditions = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IConditionGetter>? IResearchProjectGetter.Conditions => _Conditions;
+        IReadOnlyList<IConditionGetter> IResearchProjectGetter.Conditions => _Conditions;
         #endregion
 
         #endregion
@@ -1226,7 +1226,7 @@ namespace Mutagen.Bethesda.Starfield
         new TranslatedString? Name { get; set; }
         new TranslatedString? Description { get; set; }
         new IFormLinkNullable<IKeywordGetter> WorkbenchKeyword { get; set; }
-        new ExtendedList<Condition>? Conditions { get; set; }
+        new ExtendedList<Condition> Conditions { get; }
         new ExtendedList<ResearchProjectRequiredItem>? RequiredItems { get; set; }
         new ExtendedList<ResearchProjectRequiredPerk>? RequiredPerks { get; set; }
         new IFormLinkNullable<IStarfieldMajorRecordGetter> CreatedItem { get; set; }
@@ -1265,7 +1265,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         ITranslatedStringGetter? Description { get; }
         IFormLinkNullableGetter<IKeywordGetter> WorkbenchKeyword { get; }
-        IReadOnlyList<IConditionGetter>? Conditions { get; }
+        IReadOnlyList<IConditionGetter> Conditions { get; }
         IReadOnlyList<IResearchProjectRequiredItemGetter>? RequiredItems { get; }
         IReadOnlyList<IResearchProjectRequiredPerkGetter>? RequiredPerks { get; }
         IFormLinkNullableGetter<IStarfieldMajorRecordGetter> CreatedItem { get; }
@@ -1572,7 +1572,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Name = default;
             item.Description = default;
             item.WorkbenchKeyword.Clear();
-            item.Conditions = null;
+            item.Conditions.Clear();
             item.RequiredItems = null;
             item.RequiredPerks = null;
             item.CreatedItem.Clear();
@@ -1599,7 +1599,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.WorkbenchKeyword.Relink(mapping);
-            obj.Conditions?.RemapLinks(mapping);
+            obj.Conditions.RemapLinks(mapping);
             obj.RequiredItems?.RemapLinks(mapping);
             obj.RequiredPerks?.RemapLinks(mapping);
             obj.CreatedItem.Relink(mapping);
@@ -1759,13 +1759,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.WorkbenchKeyword.FormKeyNullable, "WorkbenchKeyword");
             }
-            if ((printMask?.Conditions?.Overall ?? true)
-                && item.Conditions is {} ConditionsItem)
+            if (printMask?.Conditions?.Overall ?? true)
             {
                 sb.AppendLine("Conditions =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in ConditionsItem)
+                    foreach (var subItem in item.Conditions)
                     {
                         using (sb.Brace())
                         {
@@ -1916,7 +1915,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)ResearchProject_FieldIndex.Conditions) ?? true))
             {
-                if (!lhs.Conditions.SequenceEqualNullable(rhs.Conditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)ResearchProject_FieldIndex.Conditions)))) return false;
+                if (!lhs.Conditions.SequenceEqual(rhs.Conditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)ResearchProject_FieldIndex.Conditions)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ResearchProject_FieldIndex.RequiredItems) ?? true))
             {
@@ -1987,12 +1986,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(Descriptionitem);
             }
             hash.Add(item.WorkbenchKeyword);
-            if (item.Conditions is {} Conditionsitem)
+            foreach (var subItem in item.Conditions)
             {
-                foreach (var subItem in Conditionsitem)
-                {
-                    hash.Add(subItem);
-                }
+                hash.Add(subItem);
             }
             if (item.RequiredItems is {} RequiredItemsitem)
             {
@@ -2056,12 +2052,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return WorkbenchKeywordInfo;
             }
-            if (obj.Conditions is {} ConditionsItem)
+            foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
-                foreach (var item in ConditionsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
-                {
-                    yield return FormLinkInformation.Factory(item);
-                }
+                yield return FormLinkInformation.Factory(item);
             }
             if (obj.RequiredItems is {} RequiredItemsItem)
             {
@@ -2202,22 +2195,14 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)ResearchProject_FieldIndex.Conditions);
                 try
                 {
-                    if ((rhs.Conditions != null))
-                    {
-                        item.Conditions = 
-                            rhs.Conditions
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<Condition>();
-                    }
-                    else
-                    {
-                        item.Conditions = null;
-                    }
+                    item.Conditions.SetTo(
+                        rhs.Conditions
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -2537,11 +2522,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.WorkbenchKeyword,
                 header: translationParams.ConvertToCustom(RecordTypes.BNAM));
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.WriteWithCounter(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
                 writer: writer,
                 items: item.Conditions,
-                counterType: RecordTypes.CITC,
-                counterLength: 4,
                 transl: (MutagenWriter subWriter, IConditionGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
@@ -2708,18 +2691,14 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)ResearchProject_FieldIndex.WorkbenchKeyword;
                 }
                 case RecordTypeInts.CTDA:
-                case RecordTypeInts.CITC:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
-                    item.Conditions = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.ParsePerItem(
+                    item.Conditions.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
                             reader: frame,
-                            countLengthLength: 4,
-                            countRecord: RecordTypes.CITC,
                             triggeringRecord: Condition_Registration.TriggerSpecs,
                             translationParams: translationParams,
-                            transl: Condition.TryCreateFromBinary)
-                        .CastExtendedList<Condition>();
+                            transl: Condition.TryCreateFromBinary));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ResearchProject_FieldIndex.Conditions;
                 }
@@ -2879,7 +2858,7 @@ namespace Mutagen.Bethesda.Starfield
         private int? _WorkbenchKeywordLocation;
         public IFormLinkNullableGetter<IKeywordGetter> WorkbenchKeyword => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IKeywordGetter>(_package, _recordData, _WorkbenchKeywordLocation);
         #endregion
-        public IReadOnlyList<IConditionGetter>? Conditions { get; private set; }
+        public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         public IReadOnlyList<IResearchProjectRequiredItemGetter>? RequiredItems { get; private set; }
         public IReadOnlyList<IResearchProjectRequiredPerkGetter>? RequiredPerks { get; private set; }
         #region CreatedItem
@@ -2988,17 +2967,18 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)ResearchProject_FieldIndex.WorkbenchKeyword;
                 }
                 case RecordTypeInts.CTDA:
-                case RecordTypeInts.CITC:
                 {
-                    this.Conditions = BinaryOverlayList.FactoryByCountPerItem<IConditionGetter>(
-                        stream: stream,
+                    this.Conditions = BinaryOverlayList.FactoryByArray<IConditionGetter>(
+                        mem: stream.RemainingMemory,
                         package: _package,
-                        countLength: 4,
-                        trigger: Condition_Registration.TriggerSpecs,
-                        countType: RecordTypes.CITC,
                         translationParams: translationParams,
                         getter: (s, p, recConv) => ConditionBinaryOverlay.ConditionFactory(new OverlayStream(s, p), p, recConv),
-                        skipHeader: false);
+                        locs: ParseRecordLocations(
+                            stream: stream,
+                            trigger: Condition_Registration.TriggerSpecs,
+                            triggersAlwaysAreNewRecords: true,
+                            constants: _package.MetaData.Constants.SubConstants,
+                            skipHeader: false));
                     return (int)ResearchProject_FieldIndex.Conditions;
                 }
                 case RecordTypeInts.FVPA:

@@ -5,7 +5,8 @@
       <String name="Name" recordType="FULL" translated="Normal" />
       <String name="Description" recordType="DESC" translated="DL" />
       <FormLink name="WorkbenchKeyword" refName="Keyword" recordType="BNAM" />
-      <RefList name="Conditions" refName="Condition" counterRecType="CITC" />
+      <!-- No CITC before them: none of the 93 projects with conditions has one (darkstar.esm), and official wrote one in -->
+      <RefList name="Conditions" refName="Condition" />
       <RefList name="RequiredItems" refName="ResearchProjectRequiredItem" recordType="FVPA" />
       <RefList name="RequiredPerks" refName="ResearchProjectRequiredPerk" recordType="RQPK" />
       <FormLink name="CreatedItem" refName="StarfieldMajorRecord" recordType="CNAM" />
