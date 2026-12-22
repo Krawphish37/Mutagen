@@ -3096,8 +3096,11 @@
     <Property name="Thickness" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="HalfExtents" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="8" length="12" />
     <Break />
-    <Property name="IsWindDetachedEnd" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="20" length="1" />
-    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="21" />
+    <Step name="TailParse" fills="IsWindDetachedEnd,UnknownFloat1,UnknownFloat2,Unknown" offset="20" />
+    <Property name="IsWindDetachedEnd" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" filledBy="TailParse" />
+    <Property name="UnknownFloat1" type="Single" field="Float" nullable="true" binary="NoGeneration" filledBy="TailParse" />
+    <Property name="UnknownFloat2" type="Single" field="Float" nullable="true" binary="NoGeneration" filledBy="TailParse" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="NoGeneration" filledBy="TailParse" />
   </Object>
   <Object name="PlacedPrimitive" objType="Subrecord" recordTypes="XPRM">
     <Property name="Bounds" type="P3Float" field="P3Float" nullable="false" binary="Custom" offset="0" length="12" reader="Bounds" />

@@ -182,8 +182,13 @@
       <Float name="Thickness" />
       <P3Float name="HalfExtents" />
       <Break />
-      <Bool name="IsWindDetachedEnd" byteLength="1" />
-      <ByteArray name="Unknown" />
+      <!-- Read by hand (PlacedObjectSpline.cs). An XBSD of 32 bytes (form versions 128 to 130 in Fallout4.esm) has two
+           floats at 20 to 27 and no yes/no; every other length has the yes/no at 20. What is left is Unknown. (M50) -->
+      <CustomLogic name="TailParse" fills="IsWindDetachedEnd,UnknownFloat1,UnknownFloat2,Unknown" />
+      <Bool name="IsWindDetachedEnd" binary="NoGeneration" />
+      <Float name="UnknownFloat1" nullable="true" binary="NoGeneration" />
+      <Float name="UnknownFloat2" nullable="true" binary="NoGeneration" />
+      <ByteArray name="Unknown" binary="NoGeneration" nullable="False" />
     </Fields>
   </Object>
   <Object name="ProjectedDecal" objType="Subrecord" recordType="XPDD">

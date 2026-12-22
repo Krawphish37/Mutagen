@@ -635,6 +635,9 @@
     <Compile Include="Records\Major Records\PlacedObjectMapMarker.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\PlacedObjectSpline.cs">
+      <DependentUpon>PlacedObject.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\PlacedObjectRadio.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>

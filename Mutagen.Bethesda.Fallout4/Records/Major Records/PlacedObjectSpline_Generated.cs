@@ -66,6 +66,16 @@ namespace Mutagen.Bethesda.Fallout4
         #region IsWindDetachedEnd
         public Boolean IsWindDetachedEnd { get; set; } = default(Boolean);
         #endregion
+        #region UnknownFloat1
+        public Single? UnknownFloat1 { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Single? IPlacedObjectSplineGetter.UnknownFloat1 => this.UnknownFloat1;
+        #endregion
+        #region UnknownFloat2
+        public Single? UnknownFloat2 { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Single? IPlacedObjectSplineGetter.UnknownFloat2 => this.UnknownFloat2;
+        #endregion
         #region Unknown
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private MemorySlice<Byte> _Unknown = new byte[0];
@@ -121,6 +131,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Thickness = initialValue;
                 this.HalfExtents = initialValue;
                 this.IsWindDetachedEnd = initialValue;
+                this.UnknownFloat1 = initialValue;
+                this.UnknownFloat2 = initialValue;
                 this.Unknown = initialValue;
             }
 
@@ -130,6 +142,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Thickness,
                 TItem HalfExtents,
                 TItem IsWindDetachedEnd,
+                TItem UnknownFloat1,
+                TItem UnknownFloat2,
                 TItem Unknown)
             {
                 this.Versioning = Versioning;
@@ -137,6 +151,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Thickness = Thickness;
                 this.HalfExtents = HalfExtents;
                 this.IsWindDetachedEnd = IsWindDetachedEnd;
+                this.UnknownFloat1 = UnknownFloat1;
+                this.UnknownFloat2 = UnknownFloat2;
                 this.Unknown = Unknown;
             }
 
@@ -154,6 +170,8 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem Thickness;
             public TItem HalfExtents;
             public TItem IsWindDetachedEnd;
+            public TItem UnknownFloat1;
+            public TItem UnknownFloat2;
             public TItem Unknown;
             #endregion
 
@@ -172,6 +190,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.Thickness, rhs.Thickness)) return false;
                 if (!object.Equals(this.HalfExtents, rhs.HalfExtents)) return false;
                 if (!object.Equals(this.IsWindDetachedEnd, rhs.IsWindDetachedEnd)) return false;
+                if (!object.Equals(this.UnknownFloat1, rhs.UnknownFloat1)) return false;
+                if (!object.Equals(this.UnknownFloat2, rhs.UnknownFloat2)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
@@ -183,6 +203,8 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.Thickness);
                 hash.Add(this.HalfExtents);
                 hash.Add(this.IsWindDetachedEnd);
+                hash.Add(this.UnknownFloat1);
+                hash.Add(this.UnknownFloat2);
                 hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
@@ -197,6 +219,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.Thickness)) return false;
                 if (!eval(this.HalfExtents)) return false;
                 if (!eval(this.IsWindDetachedEnd)) return false;
+                if (!eval(this.UnknownFloat1)) return false;
+                if (!eval(this.UnknownFloat2)) return false;
                 if (!eval(this.Unknown)) return false;
                 return true;
             }
@@ -210,6 +234,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.Thickness)) return true;
                 if (eval(this.HalfExtents)) return true;
                 if (eval(this.IsWindDetachedEnd)) return true;
+                if (eval(this.UnknownFloat1)) return true;
+                if (eval(this.UnknownFloat2)) return true;
                 if (eval(this.Unknown)) return true;
                 return false;
             }
@@ -230,6 +256,8 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.Thickness = eval(this.Thickness);
                 obj.HalfExtents = eval(this.HalfExtents);
                 obj.IsWindDetachedEnd = eval(this.IsWindDetachedEnd);
+                obj.UnknownFloat1 = eval(this.UnknownFloat1);
+                obj.UnknownFloat2 = eval(this.UnknownFloat2);
                 obj.Unknown = eval(this.Unknown);
             }
             #endregion
@@ -269,6 +297,14 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(IsWindDetachedEnd, "IsWindDetachedEnd");
                     }
+                    if (printMask?.UnknownFloat1 ?? true)
+                    {
+                        sb.AppendItem(UnknownFloat1, "UnknownFloat1");
+                    }
+                    if (printMask?.UnknownFloat2 ?? true)
+                    {
+                        sb.AppendItem(UnknownFloat2, "UnknownFloat2");
+                    }
                     if (printMask?.Unknown ?? true)
                     {
                         sb.AppendItem(Unknown, "Unknown");
@@ -302,6 +338,8 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? Thickness;
             public Exception? HalfExtents;
             public Exception? IsWindDetachedEnd;
+            public Exception? UnknownFloat1;
+            public Exception? UnknownFloat2;
             public Exception? Unknown;
             #endregion
 
@@ -321,6 +359,10 @@ namespace Mutagen.Bethesda.Fallout4
                         return HalfExtents;
                     case PlacedObjectSpline_FieldIndex.IsWindDetachedEnd:
                         return IsWindDetachedEnd;
+                    case PlacedObjectSpline_FieldIndex.UnknownFloat1:
+                        return UnknownFloat1;
+                    case PlacedObjectSpline_FieldIndex.UnknownFloat2:
+                        return UnknownFloat2;
                     case PlacedObjectSpline_FieldIndex.Unknown:
                         return Unknown;
                     default:
@@ -347,6 +389,12 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case PlacedObjectSpline_FieldIndex.IsWindDetachedEnd:
                         this.IsWindDetachedEnd = ex;
+                        break;
+                    case PlacedObjectSpline_FieldIndex.UnknownFloat1:
+                        this.UnknownFloat1 = ex;
+                        break;
+                    case PlacedObjectSpline_FieldIndex.UnknownFloat2:
+                        this.UnknownFloat2 = ex;
                         break;
                     case PlacedObjectSpline_FieldIndex.Unknown:
                         this.Unknown = ex;
@@ -376,6 +424,12 @@ namespace Mutagen.Bethesda.Fallout4
                     case PlacedObjectSpline_FieldIndex.IsWindDetachedEnd:
                         this.IsWindDetachedEnd = (Exception?)obj;
                         break;
+                    case PlacedObjectSpline_FieldIndex.UnknownFloat1:
+                        this.UnknownFloat1 = (Exception?)obj;
+                        break;
+                    case PlacedObjectSpline_FieldIndex.UnknownFloat2:
+                        this.UnknownFloat2 = (Exception?)obj;
+                        break;
                     case PlacedObjectSpline_FieldIndex.Unknown:
                         this.Unknown = (Exception?)obj;
                         break;
@@ -392,6 +446,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Thickness != null) return true;
                 if (HalfExtents != null) return true;
                 if (IsWindDetachedEnd != null) return true;
+                if (UnknownFloat1 != null) return true;
+                if (UnknownFloat2 != null) return true;
                 if (Unknown != null) return true;
                 return false;
             }
@@ -434,6 +490,12 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(IsWindDetachedEnd, "IsWindDetachedEnd");
                 }
                 {
+                    sb.AppendItem(UnknownFloat1, "UnknownFloat1");
+                }
+                {
+                    sb.AppendItem(UnknownFloat2, "UnknownFloat2");
+                }
+                {
                     sb.AppendItem(Unknown, "Unknown");
                 }
             }
@@ -449,6 +511,8 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Thickness = this.Thickness.Combine(rhs.Thickness);
                 ret.HalfExtents = this.HalfExtents.Combine(rhs.HalfExtents);
                 ret.IsWindDetachedEnd = this.IsWindDetachedEnd.Combine(rhs.IsWindDetachedEnd);
+                ret.UnknownFloat1 = this.UnknownFloat1.Combine(rhs.UnknownFloat1);
+                ret.UnknownFloat2 = this.UnknownFloat2.Combine(rhs.UnknownFloat2);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
@@ -478,6 +542,8 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Thickness;
             public bool HalfExtents;
             public bool IsWindDetachedEnd;
+            public bool UnknownFloat1;
+            public bool UnknownFloat2;
             public bool Unknown;
             #endregion
 
@@ -493,6 +559,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Thickness = defaultOn;
                 this.HalfExtents = defaultOn;
                 this.IsWindDetachedEnd = defaultOn;
+                this.UnknownFloat1 = defaultOn;
+                this.UnknownFloat2 = defaultOn;
                 this.Unknown = defaultOn;
             }
 
@@ -514,6 +582,8 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Thickness, null));
                 ret.Add((HalfExtents, null));
                 ret.Add((IsWindDetachedEnd, null));
+                ret.Add((UnknownFloat1, null));
+                ret.Add((UnknownFloat2, null));
                 ret.Add((Unknown, null));
             }
 
@@ -600,6 +670,8 @@ namespace Mutagen.Bethesda.Fallout4
         new Single Thickness { get; set; }
         new P3Float HalfExtents { get; set; }
         new Boolean IsWindDetachedEnd { get; set; }
+        new Single? UnknownFloat1 { get; set; }
+        new Single? UnknownFloat2 { get; set; }
         new MemorySlice<Byte> Unknown { get; set; }
     }
 
@@ -620,6 +692,8 @@ namespace Mutagen.Bethesda.Fallout4
         Single Thickness { get; }
         P3Float HalfExtents { get; }
         Boolean IsWindDetachedEnd { get; }
+        Single? UnknownFloat1 { get; }
+        Single? UnknownFloat2 { get; }
         ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
@@ -795,7 +869,9 @@ namespace Mutagen.Bethesda.Fallout4
         Thickness = 2,
         HalfExtents = 3,
         IsWindDetachedEnd = 4,
-        Unknown = 5,
+        UnknownFloat1 = 5,
+        UnknownFloat2 = 6,
+        Unknown = 7,
     }
     #endregion
 
@@ -806,9 +882,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 6;
+        public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 6;
+        public const ushort FieldCount = 8;
 
         public static readonly Type MaskType = typeof(PlacedObjectSpline.Mask<>);
 
@@ -886,6 +962,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.Thickness = default(Single);
             item.HalfExtents = default(P3Float);
             item.IsWindDetachedEnd = default(Boolean);
+            item.UnknownFloat1 = default;
+            item.UnknownFloat2 = default;
             item.Unknown = [];
         }
         
@@ -945,6 +1023,8 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Thickness = item.Thickness.EqualsWithin(rhs.Thickness);
             ret.HalfExtents = item.HalfExtents.Equals(rhs.HalfExtents);
             ret.IsWindDetachedEnd = item.IsWindDetachedEnd == rhs.IsWindDetachedEnd;
+            ret.UnknownFloat1 = item.UnknownFloat1.EqualsWithin(rhs.UnknownFloat1);
+            ret.UnknownFloat2 = item.UnknownFloat2.EqualsWithin(rhs.UnknownFloat2);
             ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
@@ -1010,6 +1090,16 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.IsWindDetachedEnd, "IsWindDetachedEnd");
             }
+            if ((printMask?.UnknownFloat1 ?? true)
+                && item.UnknownFloat1 is {} UnknownFloat1Item)
+            {
+                sb.AppendItem(UnknownFloat1Item, "UnknownFloat1");
+            }
+            if ((printMask?.UnknownFloat2 ?? true)
+                && item.UnknownFloat2 is {} UnknownFloat2Item)
+            {
+                sb.AppendItem(UnknownFloat2Item, "UnknownFloat2");
+            }
             if (printMask?.Unknown ?? true)
             {
                 sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
@@ -1043,6 +1133,14 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (lhs.IsWindDetachedEnd != rhs.IsWindDetachedEnd) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.UnknownFloat1) ?? true))
+            {
+                if (!lhs.UnknownFloat1.EqualsWithin(rhs.UnknownFloat1)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.UnknownFloat2) ?? true))
+            {
+                if (!lhs.UnknownFloat2.EqualsWithin(rhs.UnknownFloat2)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.Unknown) ?? true))
             {
                 if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
@@ -1058,6 +1156,14 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.Thickness);
             hash.Add(item.HalfExtents);
             hash.Add(item.IsWindDetachedEnd);
+            if (item.UnknownFloat1 is {} UnknownFloat1item)
+            {
+                hash.Add(UnknownFloat1item);
+            }
+            if (item.UnknownFloat2 is {} UnknownFloat2item)
+            {
+                hash.Add(UnknownFloat2item);
+            }
             hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
@@ -1111,6 +1217,14 @@ namespace Mutagen.Bethesda.Fallout4
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.IsWindDetachedEnd) ?? true))
             {
                 item.IsWindDetachedEnd = rhs.IsWindDetachedEnd;
+            }
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.UnknownFloat1) ?? true))
+            {
+                item.UnknownFloat1 = rhs.UnknownFloat1;
+            }
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.UnknownFloat2) ?? true))
+            {
+                item.UnknownFloat2 = rhs.UnknownFloat2;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.Unknown) ?? true))
             {
@@ -1251,11 +1365,23 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.HalfExtents);
             if (!item.Versioning.HasFlag(PlacedObjectSpline.VersioningBreaks.Break0))
             {
-                writer.Write(item.IsWindDetachedEnd);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                PlacedObjectSplineBinaryWriteTranslation.WriteBinaryTailParse(
                     writer: writer,
-                    item: item.Unknown);
+                    item: item);
             }
+        }
+
+        public static partial void WriteBinaryTailParseCustom(
+            MutagenWriter writer,
+            IPlacedObjectSplineGetter item);
+
+        public static void WriteBinaryTailParse(
+            MutagenWriter writer,
+            IPlacedObjectSplineGetter item)
+        {
+            WriteBinaryTailParseCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1310,13 +1436,16 @@ namespace Mutagen.Bethesda.Fallout4
                 item.Versioning |= PlacedObjectSpline.VersioningBreaks.Break0;
                 return;
             }
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsWindDetachedEnd");
-            item.IsWindDetachedEnd = frame.ReadBoolean();
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "TailParse");
+            PlacedObjectSplineBinaryCreateTranslation.FillBinaryTailParseCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryTailParseCustom(
+            MutagenFrame frame,
+            IPlacedObjectSpline item);
 
     }
 
@@ -1385,10 +1514,11 @@ namespace Mutagen.Bethesda.Fallout4
         public Single Slack => _structData.Slice(0x0, 0x4).Float();
         public Single Thickness => _structData.Slice(0x4, 0x4).Float();
         public P3Float HalfExtents => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x8, 0xC));
-        public Boolean IsWindDetachedEnd => _structData.Length <= 0x14 ? default(Boolean) : _structData.Slice(0x14, 0x1)[0] >= 1;
-        #region Unknown
-        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x15 ? [] : _structData.Span.Slice(0x15).ToArray();
-        protected int UnknownEndingPos;
+        #region TailParse
+        partial void TailParseCustomParse(
+            OverlayStream stream,
+            int offset);
+        protected int TailParseEndingPos;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
