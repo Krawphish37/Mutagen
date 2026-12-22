@@ -150,7 +150,9 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
                 ret = new ObjectModStringProperty<T>()
                 {
                     FunctionType = (ObjectModProperty.FloatFunctionType)enumVal,
-                    Value = data.Slice(12, 4).ToString(),
+                    // The 4 bytes as text, one character per byte so every byte comes back; trailing nulls are
+                    // the text's end and are written back as padding. (A span's ToString gave its C# type's name.)
+                    Value = System.Text.Encoding.Latin1.GetString(data.Slice(12, 4)).TrimEnd('\0'),
                     Unused = BinaryPrimitives.ReadUInt32LittleEndian(data[16..]),
                 };
                 break;
@@ -258,7 +260,14 @@ partial class ObjectTemplateBinaryWriteTranslation
                 break;
             case IObjectModStringPropertyGetter<T> stringProp:
                 WritePropertyFields(writer, property, ObjectModProperty.ValueType.String, stringProp.FunctionType);
-                StringBinaryTranslation.Instance.Write(writer, stringProp.Value.AsSpan().Slice(0, 4));
+                // Exactly 4 bytes, so the property stays 24 bytes (a null-ended write made it 25)
+                var text = System.Text.Encoding.Latin1.GetBytes(stringProp.Value ?? string.Empty);
+                if (text.Length > 4)
+                {
+                    throw new ArgumentException($"An object mod string property holds at most 4 bytes: \"{stringProp.Value}\"");
+                }
+                writer.Write(text);
+                writer.WriteZeros((uint)(4 - text.Length));
                 writer.Write(stringProp.Unused);
                 break;
             case IObjectModFormLinkIntPropertyGetter<T> linkIntProp:
