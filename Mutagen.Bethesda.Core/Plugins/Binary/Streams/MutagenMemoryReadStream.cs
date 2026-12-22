@@ -40,9 +40,10 @@ public sealed class MutagenMemoryReadStream : LittleEndianBinaryMemoryReadStream
     /// <returns>A new stream wrapping an internal array, set to position 0.</returns>
     public IMutagenReadStream ReadAndReframe(int length)
     {
+        var offset = OffsetReference + Position;
         return new MutagenMemoryReadStream(
-            Data, 
-            MetaData, 
-            offsetReference: OffsetReference + Position);
+            ReadMemory(length, readSafe: true),
+            MetaData,
+            offsetReference: offset);
     }
 }
