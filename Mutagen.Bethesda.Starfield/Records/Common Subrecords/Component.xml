@@ -168,7 +168,12 @@
   </Object>
   <Object name="VolumesComponent" objType="Subrecord" baseClass="AComponent" selectorValue="Volumes_Component" >
     <Fields>
-      <RefList name="Items" refName="VolumesComponentItem" counterLength="4" recordType="VLMS" />
+      <Data recordType="VLMS">
+        <Fields>
+          <RefList name="Items" refName="VolumesComponentItem" counterLength="4" />
+          <ByteArray name="Unknown" />
+        </Fields>
+      </Data>
     </Fields>
   </Object>
   <Object name="VolumesComponentItem" objType="Subrecord" >

@@ -9584,7 +9584,8 @@
     <Property name="Float4" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
   <Object name="VolumesComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
-    <Property name="Items" type="ExtendedList&lt;VolumesComponentItem&gt;" field="List" nullable="true" binary="Normal" subrecords="VLMS" />
+    <Property name="Items" type="ExtendedList&lt;VolumesComponentItem&gt;" field="List" nullable="false" binary="Normal" data="VLMS" offset="0" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="VLMS" />
   </Object>
   <Object name="VolumesComponentItem" objType="Subrecord">
     <Step name="TypeParse" fills="Ender" offset="0" length="4" />

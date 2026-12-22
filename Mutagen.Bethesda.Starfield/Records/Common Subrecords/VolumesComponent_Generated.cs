@@ -55,17 +55,28 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Items
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<VolumesComponentItem>? _Items;
-        public ExtendedList<VolumesComponentItem>? Items
+        private ExtendedList<VolumesComponentItem> _Items = new ExtendedList<VolumesComponentItem>();
+        public ExtendedList<VolumesComponentItem> Items
         {
             get => this._Items;
-            set => this._Items = value;
+            init => this._Items = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IVolumesComponentItemGetter>? IVolumesComponentGetter.Items => _Items;
+        IReadOnlyList<IVolumesComponentItemGetter> IVolumesComponentGetter.Items => _Items;
         #endregion
 
+        #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[0];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IVolumesComponentGetter.Unknown => this.Unknown;
         #endregion
 
         #region To String
@@ -105,10 +116,20 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem Items)
+            public Mask(TItem initialValue)
+            : base(initialValue)
+            {
+                this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, VolumesComponentItem.Mask<TItem>?>>?>(initialValue, []);
+                this.Unknown = initialValue;
+            }
+
+            public Mask(
+                TItem Items,
+                TItem Unknown)
             : base()
             {
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, VolumesComponentItem.Mask<TItem>?>>?>(Items, []);
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -121,6 +142,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, VolumesComponentItem.Mask<TItem>?>>?>? Items;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -135,12 +157,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Items, rhs.Items)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Items);
+                hash.Add(this.Unknown);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -163,6 +187,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -183,6 +208,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -213,6 +239,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -250,6 +277,10 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                 }
             }
             #endregion
@@ -262,6 +293,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, VolumesComponentItem.ErrorMask?>>?>? Items;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -272,6 +304,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case VolumesComponent_FieldIndex.Items:
                         return Items;
+                    case VolumesComponent_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -284,6 +318,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case VolumesComponent_FieldIndex.Items:
                         this.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, VolumesComponentItem.ErrorMask?>>?>(ex, null);
+                        break;
+                    case VolumesComponent_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -299,6 +336,9 @@ namespace Mutagen.Bethesda.Starfield
                     case VolumesComponent_FieldIndex.Items:
                         this.Items = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, VolumesComponentItem.ErrorMask?>>?>)obj;
                         break;
+                    case VolumesComponent_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -309,6 +349,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Items != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -353,6 +394,9 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -362,6 +406,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, VolumesComponentItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Items?.Overall, rhs.Items?.Overall), Noggog.ExceptionExt.Combine(this.Items?.Specific, rhs.Items?.Specific));
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -385,6 +430,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public VolumesComponentItem.TranslationMask? Items;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -393,6 +439,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -401,6 +448,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -472,7 +520,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IVolumesComponent>,
         IVolumesComponentGetter
     {
-        new ExtendedList<VolumesComponentItem>? Items { get; set; }
+        new ExtendedList<VolumesComponentItem> Items { get; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface IVolumesComponentGetter :
@@ -481,7 +530,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IVolumesComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => VolumesComponent_Registration.Instance;
-        IReadOnlyList<IVolumesComponentItemGetter>? Items { get; }
+        IReadOnlyList<IVolumesComponentItemGetter> Items { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -627,6 +677,7 @@ namespace Mutagen.Bethesda.Starfield
     internal enum VolumesComponent_FieldIndex
     {
         Items = 0,
+        Unknown = 1,
     }
     #endregion
 
@@ -637,9 +688,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 1;
+        public const ushort AdditionalFieldCount = 2;
 
-        public const ushort FieldCount = 1;
+        public const ushort FieldCount = 2;
 
         public static readonly Type MaskType = typeof(VolumesComponent.Mask<>);
 
@@ -717,7 +768,8 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IVolumesComponent item)
         {
             ClearPartial();
-            item.Items = null;
+            item.Items.Clear();
+            item.Unknown = [];
             base.Clear(item);
         }
         
@@ -789,6 +841,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Items,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -838,13 +891,12 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.Items?.Overall ?? true)
-                && item.Items is {} ItemsItem)
+            if (printMask?.Items?.Overall ?? true)
             {
                 sb.AppendLine("Items =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in ItemsItem)
+                    foreach (var subItem in item.Items)
                     {
                         using (sb.Brace())
                         {
@@ -852,6 +904,10 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+            }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
             }
         }
         
@@ -874,7 +930,11 @@ namespace Mutagen.Bethesda.Starfield
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)VolumesComponent_FieldIndex.Items) ?? true))
             {
-                if (!lhs.Items.SequenceEqualNullable(rhs.Items, (l, r) => ((VolumesComponentItemCommon)((IVolumesComponentItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)VolumesComponent_FieldIndex.Items)))) return false;
+                if (!lhs.Items.SequenceEqual(rhs.Items, (l, r) => ((VolumesComponentItemCommon)((IVolumesComponentItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)VolumesComponent_FieldIndex.Items)))) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)VolumesComponent_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
             }
             return true;
         }
@@ -893,13 +953,11 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IVolumesComponentGetter item)
         {
             var hash = new HashCode();
-            if (item.Items is {} Itemsitem)
+            foreach (var subItem in item.Items)
             {
-                foreach (var subItem in Itemsitem)
-                {
-                    hash.Add(subItem);
-                }
+                hash.Add(subItem);
             }
+            hash.AddBytes(item.Unknown);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -953,22 +1011,14 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VolumesComponent_FieldIndex.Items);
                 try
                 {
-                    if ((rhs.Items != null))
-                    {
-                        item.Items = 
-                            rhs.Items
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<VolumesComponentItem>();
-                    }
-                    else
-                    {
-                        item.Items = null;
-                    }
+                    item.Items.SetTo(
+                        rhs.Items
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -979,6 +1029,10 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     errorMask?.PopIndex();
                 }
+            }
+            if ((copyMask?.GetShouldTranslate((int)VolumesComponent_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1121,19 +1175,24 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IVolumesComponentItemGetter>.Instance.Write(
-                writer: writer,
-                items: item.Items,
-                recordType: translationParams.ConvertToCustom(RecordTypes.VLMS),
-                countLengthLength: 4,
-                transl: (MutagenWriter subWriter, IVolumesComponentItemGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((VolumesComponentItemBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
+            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.VLMS)))
+            {
+                Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IVolumesComponentItemGetter>.Instance.Write(
+                    writer: writer,
+                    items: item.Items,
+                    countLengthLength: 4,
+                    transl: (MutagenWriter subWriter, IVolumesComponentItemGetter subItem, TypedWriteParams conv) =>
+                    {
+                        var Item = subItem;
+                        ((VolumesComponentItemBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                            item: Item,
+                            writer: subWriter,
+                            translationParams: conv);
+                    });
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.Unknown);
+            }
         }
 
         public void Write(
@@ -1190,16 +1249,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VLMS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Items");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Items = 
+                    var dataFrame = frame.SpawnWithLength(contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(dataFrame, "Items");
+                    item.Items.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<VolumesComponentItem>.Instance.Parse(
                             amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                             reader: frame,
-                            transl: VolumesComponentItem.TryCreateFromBinary)
-                        .CastExtendedList<VolumesComponentItem>();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)VolumesComponent_FieldIndex.Items;
+                            transl: VolumesComponentItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
+                    item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    return (int)VolumesComponent_FieldIndex.Unknown;
                 }
                 default:
                     return AComponentBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1257,7 +1319,19 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public IReadOnlyList<IVolumesComponentItemGetter>? Items { get; private set; }
+        private RangeInt32? _VLMSLocation;
+        #region Items
+        private int _ItemsLocation => _VLMSLocation!.Value.Min;
+        private bool _Items_IsSet => _VLMSLocation.HasValue;
+        public IReadOnlyList<IVolumesComponentItemGetter> Items { get; private set; } = [];
+        protected int ItemsEndingPos;
+        #endregion
+        #region Unknown
+        private int _UnknownLocation => ItemsEndingPos;
+        private bool _Unknown_IsSet => _VLMSLocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, _VLMSLocation!.Value.Max - _UnknownLocation + 1).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
+        protected int UnknownEndingPos;
+        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1295,6 +1369,17 @@ namespace Mutagen.Bethesda.Starfield
                 offset: offset,
                 translationParams: translationParams,
                 fill: ret.FillRecordType);
+            if (ret._VLMSLocation.HasValue)
+            {
+                {
+                    var tempStream = new OverlayStream(ret._recordData, package)
+                    {
+                        Position = ret._ItemsLocation
+                    };
+                    ret.Items = BinaryOverlayList.EagerFactoryByPrependedCount(tempStream, package, 4, (s, p) => VolumesComponentItemBinaryOverlay.VolumesComponentItemFactory(s, p));
+                    ret.ItemsEndingPos = tempStream.Position;
+                }
+            }
             return ret;
         }
 
@@ -1323,14 +1408,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.VLMS:
                 {
-                    stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    var count = stream.ReadUInt32();
-                    this.Items = BinaryOverlayList.FactoryByCount<IVolumesComponentItemGetter>(
-                        stream: stream,
-                        package: _package,
-                        count: count,
-                        getter: (s, p) => VolumesComponentItemBinaryOverlay.VolumesComponentItemFactory(s, p));
-                    return (int)VolumesComponent_FieldIndex.Items;
+                    _VLMSLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
+                    return (int)VolumesComponent_FieldIndex.Unknown;
                 }
                 default:
                     return base.FillRecordType(
