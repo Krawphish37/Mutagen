@@ -10,7 +10,7 @@ using Mutagen.Bethesda;
 namespace Mutagen.Bethesda.Fallout3
 {
     /// <summary>
-    /// Implemented by: [Creature, Faction, Npc, PlacedNpc]
+    /// Implemented by: [Creature, Faction, Npc]
     /// </summary>
     public partial interface IOwner :
         IFallout3MajorRecordInternal,
@@ -19,7 +19,7 @@ namespace Mutagen.Bethesda.Fallout3
     }
 
     /// <summary>
-    /// Implemented by: [Creature, Faction, Npc, PlacedNpc]
+    /// Implemented by: [Creature, Faction, Npc]
     /// </summary>
     public partial interface IOwnerGetter : IFallout3MajorRecordGetter
     {

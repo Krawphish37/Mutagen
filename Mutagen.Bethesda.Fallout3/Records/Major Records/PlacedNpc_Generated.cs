@@ -1426,7 +1426,6 @@ namespace Mutagen.Bethesda.Fallout3
         IFallout3MajorRecordInternal,
         IFormLinkContainer,
         ILoquiObjectSetter<IPlacedNpcInternal>,
-        IOwner,
         IPlaced,
         IPlacedNpcGetter,
         IPositionRotation
@@ -1469,7 +1468,6 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkContainerGetter,
         ILoquiObject<IPlacedNpcGetter>,
         IMapsToGetter<IPlacedNpcGetter>,
-        IOwnerGetter,
         IPlacedGetter,
         IPositionRotationGetter
     {

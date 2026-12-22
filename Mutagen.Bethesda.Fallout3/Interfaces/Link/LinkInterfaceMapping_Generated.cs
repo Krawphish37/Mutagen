@@ -184,7 +184,6 @@ internal class Fallout3LinkInterfaceMapping : IInterfaceMapping
                 Creature_Registration.Instance,
                 Faction_Registration.Instance,
                 Npc_Registration.Instance,
-                PlacedNpc_Registration.Instance,
             },
             new InterfaceMappingTypes(
                 Setter: typeof(IOwner),

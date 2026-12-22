@@ -2929,12 +2929,6 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!Cell_Registration.SetterType.IsAssignableFrom(obj.GetType())) return;
                     this.Remove(obj, keys);
                     break;
-                case "IOwner":
-                case "IOwnerGetter":
-                    obj.Persistent.RemoveWhere(i => keys.Contains(i.FormKey) && i is IOwnerGetter);
-                    obj.Temporary.RemoveWhere(i => keys.Contains(i.FormKey) && i is IOwnerGetter);
-                    obj.VisibleWhenDistant.RemoveWhere(i => keys.Contains(i.FormKey) && i is IOwnerGetter);
-                    break;
                 case "IPlaced":
                 case "IPlacedGetter":
                     obj.Persistent.RemoveWhere(i => keys.Contains(i.FormKey));
