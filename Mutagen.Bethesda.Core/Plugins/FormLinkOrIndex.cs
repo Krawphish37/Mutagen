@@ -89,6 +89,11 @@ public class FormLinkOrIndex<TMajorGetter> : IFormLinkOrIndex<TMajorGetter>
     public IFormLinkNullable<TMajorGetter> Link { get; }
     public uint? Index { get; set; }
 
+    private const uint RemappedMark = 0xFF;
+
+    /// <summary>Read as a number whose first byte is past the master list: no FormID when the parent's flags say index</summary>
+    internal bool ReadPastTheList { get; set; }
+
     public FormLinkOrIndex(IFormLinkOrIndexFlagGetter parent)
     {
         _parent = parent;
@@ -148,14 +153,16 @@ public class FormLinkOrIndex<TMajorGetter> : IFormLinkOrIndex<TMajorGetter>
     /// A value whose parent's flags say index, that was read as a FormID all the same: its number is 0x800 or more, which
     /// no alias or package data index is, and Link still names it. Skyrim's plugins hold them: 02018FBD on the alias
     /// condition of 036898:Dragonborn.esm, and the second parameter of LocAliasIsLocation and HasAssociationType always.
-    /// It is listed as a link and moves with its master.
+    /// It is listed as a link and moves with its master. One whose first byte is past the master list as read is a number
+    /// (3F800000 is 1.0), and stays. FF as the first byte marks one remapped to an ID below 0x800 (see Relink).
     /// </summary>
     internal static bool HoldsFormID(IFormLinkOrIndexGetter<TMajorGetter> item)
     {
         return !item.UsesLink()
                && item.Index is { } index
                && index != uint.MaxValue
-               && (index & 0xFF_FFFF) >= 0x800
+               && ((index & 0xFF_FFFF) >= 0x800 || index >> 24 == RemappedMark)
+               && item is not FormLinkOrIndex<TMajorGetter> { ReadPastTheList: true }
                && !item.Link.IsNull
                && item.Link.FormKey.ID == (index & 0xFF_FFFF);
     }
@@ -244,6 +251,7 @@ public class FormLinkOrIndex<TMajorGetter> : IFormLinkOrIndex<TMajorGetter>
     {
         Index = rhs.Index ?? 0;
         Link.SetTo(rhs.Link);
+        ReadPastTheList = rhs is FormLinkOrIndex<TMajorRhs> { ReadPastTheList: true };
     }
 
     public void Relink(IReadOnlyDictionary<FormKey, FormKey> mapping)
@@ -251,6 +259,8 @@ public class FormLinkOrIndex<TMajorGetter> : IFormLinkOrIndex<TMajorGetter>
         var held = HoldsFormID(this);
         Link.Relink(mapping);
         // The number follows, so that the two still say the same record
-        if (held) Index = Link.IsNull ? 0 : (Index!.Value & 0xFF00_0000) | Link.FormKey.ID;
+        if (!held) return;
+        var id = Link.FormKey.ID;
+        Index = Link.IsNull ? 0 : ((id < 0x800 ? RemappedMark << 24 : Index!.Value & 0xFF00_0000) | id);
     }
 }

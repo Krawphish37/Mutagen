@@ -62,8 +62,8 @@ partial class DialogResponses
 /// <summary>
 /// A response's WEMFile (TRDA bytes 4-7) is a number whose top byte, in most responses, is the place of a master in the
 /// plugin's master list, as in a FormID: a write renumbers that byte when the master list changes (M42). A value whose
-/// byte names no master (Medium plugins store FD, a byte past their list, then 16 bits) is written as stored, and so is
-/// one set by hand.
+/// byte names no master, or is FD or FE (Medium and Small plugins hold them), is written as stored, and so is one set by
+/// hand.
 /// </summary>
 partial class DialogResponse
 {
@@ -81,6 +81,9 @@ partial class DialogResponse
     {
         var raw = item.WEMFile;
         if (raw == 0 || target == null || ReadUnder(item) is not { } read || read.Raw != raw) return raw;
+        // FD and FE start no FormID here: the byte after them runs evenly over 00-FF in SFBGS003.esm's 1,725 values, where a
+        // Medium or Small master's place would be one of a few. It is part of the voice file's number
+        if (raw >> 24 >= FormID.MediumMasterMarker) return raw;
         var source = read.Masters;
         if (ReferenceEquals(source, target)
             || UnknownSubrecordsWriting.SourceKey(source) == UnknownSubrecordsWriting.SourceKey(target)
@@ -98,16 +101,11 @@ partial class DialogResponse
         // Only the master's place is renumbered; the rest of the number is the voice file's. A Small or Medium plugin holds
         // its own lines under a full place (Useful Brigs.esm: 02E68081); where another plugin has it as a master it has no
         // full place, and its FormID form would cut the number: left as stored
-        if (raw >> 24 < FormID.MediumMasterMarker)
-        {
-            var full = target is not SeparatedMasterPackage t ? target.GetFormID(formKey).Raw >> 24
-                : formKey.ModKey == t.CurrentMod ? t.OwnIndex(MasterStyle.Full)
-                : t.Full.IndexOf(formKey.ModKey) is var at and >= 0 ? (uint)at
-                : (uint?)null;
-            return full is { } place && place < FormID.MediumMasterMarker ? (place << 24) | (raw & 0x00FF_FFFF) : raw;
-        }
-        var moved = target.GetFormID(formKey).Raw;
-        return moved >> 24 == raw >> 24 ? moved : raw;
+        var full = target is not SeparatedMasterPackage t ? target.GetFormID(formKey).Raw >> 24
+            : formKey.ModKey == t.CurrentMod ? t.OwnIndex(MasterStyle.Full)
+            : t.Full.IndexOf(formKey.ModKey) is var at and >= 0 ? (uint)at
+            : (uint?)null;
+        return full is { } place && place < FormID.MediumMasterMarker ? (place << 24) | (raw & 0x00FF_FFFF) : raw;
     }
 }
 

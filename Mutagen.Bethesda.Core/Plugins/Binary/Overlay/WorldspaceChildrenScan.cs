@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Meta;
 using Noggog;
 
@@ -44,6 +45,10 @@ internal sealed class WorldspaceChildrenScan
             if (type == Group)
             {
                 var group = _constants.GroupHeader(data.Slice(pos));
+                if (group.TotalLength < headerLength)
+                {
+                    throw new ModGroupsMalformedException(meta.ModKey, $"Group length {group.TotalLength} is shorter than its header");
+                }
                 if (_topCell.HasValue
                     && group.GroupType == cellChildren
                     && Key(group.ContainedRecordTypeData, meta) == topKey)

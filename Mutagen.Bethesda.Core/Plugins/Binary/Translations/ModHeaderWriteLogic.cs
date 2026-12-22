@@ -184,7 +184,7 @@ internal sealed class ModHeaderWriteLogic
             List<ModKey> withOld;
             try
             {
-                withOld = BuildMasterList(mod, _modKeys.Keys.Concat(counted.SelectMany(m => m)).Distinct(),
+                withOld = BuildMasterList(mod, UsedOr(counted),
                     counted.MaxBy(m => m.Count));
             }
             catch (Exception)
@@ -219,6 +219,12 @@ internal sealed class ModHeaderWriteLogic
         }));
         return ret;
     }
+
+    // The masters in use, and those of unread subrecords; a write that takes the header's list as it is adds none
+    private IEnumerable<ModKey> UsedOr(IEnumerable<IReadOnlyList<ModKey>> counted) =>
+        _params.MastersListContent == MastersListContentOption.NoCheck
+            ? _modKeys.Keys
+            : _modKeys.Keys.Concat(counted.SelectMany(m => m)).Distinct();
 
     /// <param name="readUnder">
     /// The master list unread subrecords were read under. When the write names no order, these masters stay in front in
@@ -336,6 +342,14 @@ internal sealed class ModHeaderWriteLogic
     #region Master Content Sync Logic
     private void AddMasterCollectionActions(IModGetter mod)
     {
+        // M1: the plugins and masters records' unread subrecords were read under
+        _recordIterationActions.Add(maj =>
+        {
+            if (maj.UnknownSubrecords != null && maj.UnknownSubrecordsSource is { } source)
+            {
+                _unknownSources.Add(source);
+            }
+        });
         switch (_params.MastersListContent)
         {
             case MastersListContentOption.NoCheck:
@@ -352,14 +366,6 @@ internal sealed class ModHeaderWriteLogic
                     }
                     if (_params.CleanNulls && formKey.IsNull) return;
                     _modKeys[formKey.ModKey] = formKey;
-                });
-                // M1: the plugins and masters records' unread subrecords were read under
-                _recordIterationActions.Add(maj =>
-                {
-                    if (maj.UnknownSubrecords != null && maj.UnknownSubrecordsSource is { } source)
-                    {
-                        _unknownSources.Add(source);
-                    }
                 });
                 _formLinkIterationActions.Add((maj, formLink) =>
                 {

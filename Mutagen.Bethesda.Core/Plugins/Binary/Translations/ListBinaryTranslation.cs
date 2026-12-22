@@ -574,12 +574,9 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
         
         var ret = new ExtendedList<T>(); 
         var startingPos = reader.Position; 
-        for (int i = 0; i < amount; i++) 
+        // The items are those the subrecord holds, whatever the count says, as in the overlay
+        for (int i = 0; loopReader.Remaining > 0 && (i < amount || !IsLoqui); i++) 
         { 
-            if (loopReader.Remaining == 0) 
-            { 
-                break; 
-            } 
             if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             if (transl(reader, out var subIitem)) 
             { 
@@ -587,6 +584,7 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
             else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
+            if (!IsLoqui) CheckInFrame(loopReader, i, amount);
         } 
         if (ret.Count != 0 && reader.Position == startingPos)  
         { 
@@ -783,12 +781,12 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
         bool nullIfZero = false,
         RecordType? endMarker = null) 
     { 
-        if (amount == 0 && nullIfZero) return []; 
         translationParams = translationParams.ShortCircuit(); 
         var ret = new ExtendedList<T>(); 
         // Plugins can count fewer entries than follow. An entry that can open with any of several subrecords
         // would read as two if its subrecords were out of order, so only a single-trigger list reads on.
         var readPastCount = triggeringRecord?.TriggeringRecordTypes.Count == 1;
+        if (amount == 0 && nullIfZero && (!readPastCount || endMarker != null)) return [];
         for (int i = 0; i < amount || (readPastCount && !reader.Complete); i++)
         { 
             var startingPos = reader.Position;
