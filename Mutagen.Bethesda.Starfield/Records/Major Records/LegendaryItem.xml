@@ -24,6 +24,8 @@
       <RefList name="KNAM" refName="LegendaryItemFnamEntry" recordType="KNAM" unknown="true" />
       <RefList name="GNAM" refName="LegendaryMod" recordType="GNAM" unknown="true" />
       <RefList name="HNAM" refName="LegendaryItemHNAMEntry" recordType="HNAM" unknown="true" />
+      <!-- In no official plugin; darkstar.esm has it on 4 records, in HNAM's shape (M71) -->
+      <RefList name="INAM" refName="LegendaryItemHNAMEntry" recordType="INAM" unknown="true" />
       <RefList name="JNAM" refName="LegendaryItemJnamEntry" recordType="JNAM" unknown="true" />
     </Fields>
     <LinkInterface>IItem</LinkInterface>

@@ -1451,6 +1451,7 @@
   <Object name="ConstructibleObject" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="COBJ">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
+    <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DESC" />
     <Property name="WorkbenchKeyword" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="BNAM" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
@@ -5824,6 +5825,7 @@
     <Property name="KNAM" type="ExtendedList&lt;LegendaryItemFnamEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="KNAM" />
     <Property name="GNAM" type="ExtendedList&lt;LegendaryMod&gt;" field="List" nullable="true" binary="Normal" subrecords="GNAM" />
     <Property name="HNAM" type="ExtendedList&lt;LegendaryItemHNAMEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="HNAM" />
+    <Property name="INAM" type="ExtendedList&lt;LegendaryItemHNAMEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="INAM" />
     <Property name="JNAM" type="ExtendedList&lt;LegendaryItemJnamEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="JNAM" />
   </Object>
   <Object name="LegendaryItemFnamEntry" objType="Subrecord">
