@@ -48,7 +48,9 @@ internal static class PresentFields
     /// A partial form's content without what the file didn't hold: a partial form holds only what it changes, but the fields
     /// that are never absent (a Fallout 4 topic's quest, priority and subtype) are written all the same, and laid over the
     /// record's earlier version they would take its values away (WhoIsTheGeneral.esp: 1EC570 has no subrecord at all). So a
-    /// subrecord goes when the record's bytes had none of its type and a blank record writes the very same one.
+    /// subrecord goes when the record's bytes had none of its type and a blank record writes the very same one.<br/>
+    /// Of a record copied or made in code it isn't known what the bytes had: there only a subrecord of nothing but zeros goes (the
+    /// null quest), and a default that is a value stays (the priority of 50, all that 22 topics of one mod hold).
     /// </summary>
     public static byte[] WithoutBlanks(IMajorRecordGetter record, ReadOnlySpan<byte> content, ReadOnlySpan<byte> blank, GameConstants constants)
     {
@@ -59,7 +61,10 @@ internal static class PresentFields
         foreach (var unit in Units(content, constants))
         {
             var bytes = content.Slice(unit.Start, unit.End - unit.Start);
-            if (held?.Contains(unit.Type) != true && IsOneOf(blanks, bytes)) continue;
+            var isUnheld = held == null
+                ? bytes.Slice(constants.SubConstants.HeaderLength).IndexOfAnyExcept((byte)0) < 0
+                : !held.Contains(unit.Type);
+            if (isUnheld && IsOneOf(blanks, bytes)) continue;
             ret.Write(bytes);
         }
         return ret.ToArray();

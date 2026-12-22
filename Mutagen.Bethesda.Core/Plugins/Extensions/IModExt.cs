@@ -4,9 +4,7 @@ using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Masters;
 using Mutagen.Bethesda.Plugins.Records;
-using Mutagen.Bethesda.Plugins.Binary.Streams;
-using Mutagen.Bethesda.Strings;
-using Mutagen.Bethesda.Strings.DI;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Noggog;
 using Noggog.IO;
 
@@ -118,11 +116,12 @@ public static class IModExt
         var fileSystemRoot = tmp.Dir;
         var oldModPath = new ModPath(oldModKey, fileSystem.Path.Combine(fileSystemRoot, oldModKey.FileName.String));
 
-        // Write mod to file system. In UTF-8, and read so below: the file is this method's own, and no letter is lost in it
+        // Write mod to file system. A text the encoding can't hold is written as it can be, as in official: a caller has no
+        // way to name another here
         mod.WriteToBinary(oldModPath, BinaryWriteParameters.Default with
         {
             FileSystem = fileSystem,
-            Encodings = new EncodingBundle(NonTranslated: MutagenEncoding._utf8, NonLocalized: MutagenEncoding._utf8)
+            UnencodableText = UnencodableTextOption.List
         });
 
         // Rename mod file
@@ -146,12 +145,7 @@ public static class IModExt
         // Read renamed mod as new mod
         var duplicateInto = ModFactory.ImportSetter(newModPath, mod.GameRelease, BinaryReadParameters.Default with
         {
-            FileSystem = fileSystem,
-            StringsParam = new StringsReadParameters()
-            {
-                NonTranslatedEncodingOverride = MutagenEncoding._utf8,
-                NonLocalizedEncodingOverride = MutagenEncoding._utf8,
-            }
+            FileSystem = fileSystem
         });
         return duplicateInto;
     }
