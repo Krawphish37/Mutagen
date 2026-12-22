@@ -65,7 +65,8 @@
   </Object>
   <Object name="PackageDataBool" objType="Subrecord" baseClass="APackageData">
     <Fields>
-      <Bool name="Data" binary="NoGeneration" />
+      <!-- A byte, not a yes/no: about 150 PACK of Skyrim.esm hold another value (62 on 083DAB) -->
+      <UInt8 name="Data" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="PackageDataInt" objType="Subrecord" baseClass="APackageData">

@@ -41,7 +41,8 @@
           <FormLink name="Target">
             <Interface>IPlaced</Interface>
           </FormLink>
-          <Bool name="CompassMarkerIgnoresLocks" byteLength="1" />
+          <!-- A byte, not a yes/no: FalloutNV.esm QUST 144124 holds E4 -->
+          <UInt8 name="CompassMarkerIgnoresLocks" />
           <ByteArray name="Unused" byteLength="3" nullable="False" />
         </Fields>
       </Data>

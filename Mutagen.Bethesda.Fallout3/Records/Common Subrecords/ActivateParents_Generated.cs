@@ -54,7 +54,7 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region ParentActivateOnly
-        public Boolean ParentActivateOnly { get; set; } = default(Boolean);
+        public Byte ParentActivateOnly { get; set; } = default(Byte);
         #endregion
         #region Parents
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -531,7 +531,7 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkContainer,
         ILoquiObjectSetter<IActivateParents>
     {
-        new Boolean ParentActivateOnly { get; set; }
+        new Byte ParentActivateOnly { get; set; }
         new ExtendedList<ActivateParent> Parents { get; }
     }
 
@@ -548,7 +548,7 @@ namespace Mutagen.Bethesda.Fallout3
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => ActivateParents_Registration.Instance;
-        Boolean ParentActivateOnly { get; }
+        Byte ParentActivateOnly { get; }
         IReadOnlyList<IActivateParentGetter> Parents { get; }
 
     }
@@ -811,7 +811,7 @@ namespace Mutagen.Bethesda.Fallout3
         public void Clear(IActivateParents item)
         {
             ClearPartial();
-            item.ParentActivateOnly = default(Boolean);
+            item.ParentActivateOnly = default(Byte);
             item.Parents.Clear();
         }
         
@@ -1147,7 +1147,7 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            BooleanBinaryTranslation<MutagenFrame>.Instance.Write(
+            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.ParentActivateOnly,
                 header: translationParams.ConvertToCustom(RecordTypes.XAPD));
@@ -1209,7 +1209,7 @@ namespace Mutagen.Bethesda.Fallout3
                     if (lastParsed.ShortCircuit((int)ActivateParents_FieldIndex.ParentActivateOnly, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParentActivateOnly");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ParentActivateOnly = frame.ReadBoolean();
+                    item.ParentActivateOnly = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ActivateParents_FieldIndex.ParentActivateOnly;
                 }
@@ -1296,7 +1296,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #region ParentActivateOnly
         private int? _ParentActivateOnlyLocation;
-        public Boolean ParentActivateOnly => _ParentActivateOnlyLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ParentActivateOnlyLocation.Value, _package.MetaData.Constants)[0] >= 1 : default(Boolean);
+        public Byte ParentActivateOnly => _ParentActivateOnlyLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ParentActivateOnlyLocation.Value, _package.MetaData.Constants)[0] : default(Byte);
         #endregion
         public IReadOnlyList<IActivateParentGetter> Parents { get; private set; } = [];
         partial void CustomFactoryEnd(

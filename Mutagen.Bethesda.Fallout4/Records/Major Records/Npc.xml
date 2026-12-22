@@ -65,7 +65,8 @@
           <UInt32 name="AggroRadiusWarn" />
           <UInt32 name="AggroRadiusWarnOrAttack" />
           <UInt32 name="AggroRadiusAttack" />
-          <Bool name="NoSlowApproach" byteLength="1" />
+          <!-- A byte, not a yes/no: 24 NPC_ of the official plugins hold 2, 60, 78 or 188 -->
+          <UInt8 name="NoSlowApproach" />
           <ByteArray name="Unknown2" byteLength="3" nullable="False" />
         </Fields>
       </Data>

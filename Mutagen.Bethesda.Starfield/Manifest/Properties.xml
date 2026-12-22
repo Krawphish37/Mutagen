@@ -6108,7 +6108,8 @@
     <Property name="Height" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Roundness" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Falloff" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="UsesRoundness" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="16" length="4" />
+    <Property name="UsesRoundness" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="16" length="1" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="17" length="3" />
   </Object>
   <Object name="LightingTemplate" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="LGTM">
     <Property name="AmbientColor" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />

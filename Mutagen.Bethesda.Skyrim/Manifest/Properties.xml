@@ -4564,7 +4564,7 @@
     <Property name="Unknown" type="SliceList&lt;byte&gt;" field="List" nullable="false" binary="Normal" subrecords="PFOR" />
   </Object>
   <Object name="PackageDataBool" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
-    <Property name="Data" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" />
+    <Property name="Data" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="PackageDataFloat" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
     <Property name="Data" type="Single" field="Float" nullable="false" binary="NoGeneration" />

@@ -58,7 +58,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Byte DESTCount { get; set; } = default(Byte);
         #endregion
         #region VATSTargetable
-        public Boolean VATSTargetable { get; set; } = default(Boolean);
+        public Byte VATSTargetable { get; set; } = default(Byte);
         #endregion
         #region Unused
         public UInt16 Unused { get; set; } = default(UInt16);
@@ -515,7 +515,7 @@ namespace Mutagen.Bethesda.Fallout3
     {
         new Int32 Health { get; set; }
         new Byte DESTCount { get; set; }
-        new Boolean VATSTargetable { get; set; }
+        new Byte VATSTargetable { get; set; }
         new UInt16 Unused { get; set; }
     }
 
@@ -533,7 +533,7 @@ namespace Mutagen.Bethesda.Fallout3
         static ILoquiRegistration StaticRegistration => DestructibleData_Registration.Instance;
         Int32 Health { get; }
         Byte DESTCount { get; }
-        Boolean VATSTargetable { get; }
+        Byte VATSTargetable { get; }
         UInt16 Unused { get; }
 
     }
@@ -795,7 +795,7 @@ namespace Mutagen.Bethesda.Fallout3
             ClearPartial();
             item.Health = default(Int32);
             item.DESTCount = default(Byte);
-            item.VATSTargetable = default(Boolean);
+            item.VATSTargetable = default(Byte);
             item.Unused = default(UInt16);
         }
         
@@ -1172,7 +1172,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.DESTCount = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VATSTargetable");
-            item.VATSTargetable = frame.ReadBoolean();
+            item.VATSTargetable = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
             item.Unused = frame.ReadUInt16();
@@ -1244,7 +1244,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public Int32 Health => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public Byte DESTCount => _structData.Span[0x4];
-        public Boolean VATSTargetable => _structData.Slice(0x5, 0x1)[0] >= 1;
+        public Byte VATSTargetable => _structData.Span[0x5];
         public UInt16 Unused => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x6, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,

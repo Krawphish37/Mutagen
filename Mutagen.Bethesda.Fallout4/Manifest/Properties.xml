@@ -2448,7 +2448,7 @@
     <Property name="AggroRadiusWarn" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="AIDT" offset="8" length="4" />
     <Property name="AggroRadiusWarnOrAttack" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="AIDT" offset="12" length="4" />
     <Property name="AggroRadiusAttack" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="AIDT" offset="16" length="4" />
-    <Property name="NoSlowApproach" type="Boolean" field="Bool" nullable="false" binary="Normal" data="AIDT" offset="20" length="1" />
+    <Property name="NoSlowApproach" type="Byte" field="UInt8" nullable="false" binary="Normal" data="AIDT" offset="20" length="1" />
     <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="AIDT" offset="21" length="3" />
     <Property name="Packages" type="ExtendedList&lt;IFormLinkGetter&lt;IPackageGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="PKID" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />

@@ -10,7 +10,8 @@
     <Fields>
       <Int32 name="Health" />
       <UInt8 name="DESTCount" />
-      <Bool name="VATSTargetable" byteLength="1" />
+      <!-- A byte, not a yes/no: Fallout3.esm holds CC, CD, 43 and D9 -->
+      <UInt8 name="VATSTargetable" />
       <UInt16 name="Unused" />
     </Fields>
   </Object>

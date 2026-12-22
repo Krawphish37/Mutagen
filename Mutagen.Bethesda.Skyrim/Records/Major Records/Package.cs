@@ -233,7 +233,7 @@ partial class PackageBinaryCreateTranslation
                     switch (lastPackage)
                     {
                         case PackageDataBool b:
-                            b.Data = subRecord.Content[0] > 0;
+                            b.Data = subRecord.Content[0];
                             break;
                         case PackageDataFloat f:
                             f.Data = subRecord.Content.Float();
@@ -430,7 +430,7 @@ partial class PackageBinaryWriteTranslation
                 case PackageDataBool b:
                     using (HeaderExport.Subrecord(writer, RecordTypes.CNAM))
                     {
-                        writer.Write((byte)(b.Data ? 1 : 0));
+                        writer.Write(b.Data);
                     }
                     break;
                 case PackageDataInt i:

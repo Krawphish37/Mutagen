@@ -55,7 +55,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
 
         #region Data
-        public Boolean Data { get; set; } = default(Boolean);
+        public Byte Data { get; set; } = default(Byte);
         #endregion
 
         #region To String
@@ -410,7 +410,7 @@ namespace Mutagen.Bethesda.Skyrim
         INamedRequired,
         IPackageDataBoolGetter
     {
-        new Boolean Data { get; set; }
+        new Byte Data { get; set; }
     }
 
     public partial interface IPackageDataBoolGetter :
@@ -421,7 +421,7 @@ namespace Mutagen.Bethesda.Skyrim
         INamedRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => PackageDataBool_Registration.Instance;
-        Boolean Data { get; }
+        Byte Data { get; }
 
     }
 
@@ -655,7 +655,7 @@ namespace Mutagen.Bethesda.Skyrim
         public void Clear(IPackageDataBool item)
         {
             ClearPartial();
-            item.Data = default(Boolean);
+            item.Data = default(Byte);
             base.Clear(item);
         }
         

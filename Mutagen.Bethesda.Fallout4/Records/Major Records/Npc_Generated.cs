@@ -461,7 +461,7 @@ namespace Mutagen.Bethesda.Fallout4
         public UInt32 AggroRadiusAttack { get; set; } = default(UInt32);
         #endregion
         #region NoSlowApproach
-        public Boolean NoSlowApproach { get; set; } = default(Boolean);
+        public Byte NoSlowApproach { get; set; } = default(Byte);
         #endregion
         #region Unknown2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -5059,7 +5059,7 @@ namespace Mutagen.Bethesda.Fallout4
         new UInt32 AggroRadiusWarn { get; set; }
         new UInt32 AggroRadiusWarnOrAttack { get; set; }
         new UInt32 AggroRadiusAttack { get; set; }
-        new Boolean NoSlowApproach { get; set; }
+        new Byte NoSlowApproach { get; set; }
         new MemorySlice<Byte> Unknown2 { get; set; }
         new ExtendedList<IFormLinkGetter<IPackageGetter>> Packages { get; }
         /// <summary>
@@ -5211,7 +5211,7 @@ namespace Mutagen.Bethesda.Fallout4
         UInt32 AggroRadiusWarn { get; }
         UInt32 AggroRadiusWarnOrAttack { get; }
         UInt32 AggroRadiusAttack { get; }
-        Boolean NoSlowApproach { get; }
+        Byte NoSlowApproach { get; }
         ReadOnlyMemorySlice<Byte> Unknown2 { get; }
         IReadOnlyList<IFormLinkGetter<IPackageGetter>> Packages { get; }
         #region Keywords
@@ -5761,7 +5761,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.AggroRadiusWarn = default(UInt32);
             item.AggroRadiusWarnOrAttack = default(UInt32);
             item.AggroRadiusAttack = default(UInt32);
-            item.NoSlowApproach = default(Boolean);
+            item.NoSlowApproach = default(Byte);
             item.Unknown2 = new byte[3];
             item.Packages.Clear();
             item.Keywords = null;
@@ -9725,7 +9725,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoSlowApproach");
-                    item.NoSlowApproach = dataFrame.ReadBoolean();
+                    item.NoSlowApproach = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
                     item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
@@ -10374,7 +10374,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region NoSlowApproach
         private int _NoSlowApproachLocation => _AIDTLocation!.Value.Min + 0x14;
         private bool _NoSlowApproach_IsSet => _AIDTLocation.HasValue && _AIDTLocation!.Value.Max - _NoSlowApproachLocation + 1 >= 1;
-        public Boolean NoSlowApproach => _NoSlowApproach_IsSet ? _recordData.Slice(_NoSlowApproachLocation, 1)[0] >= 1 : default(Boolean);
+        public Byte NoSlowApproach => _NoSlowApproach_IsSet ? _recordData.Span[_NoSlowApproachLocation] : default(Byte);
         #endregion
         #region Unknown2
         private int _Unknown2Location => _AIDTLocation!.Value.Min + 0x15;

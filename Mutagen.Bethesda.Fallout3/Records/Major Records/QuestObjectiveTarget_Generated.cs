@@ -64,7 +64,7 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkGetter<IPlacedGetter> IQuestObjectiveTargetGetter.Target => this.Target;
         #endregion
         #region CompassMarkerIgnoresLocks
-        public Boolean CompassMarkerIgnoresLocks { get; set; } = default(Boolean);
+        public Byte CompassMarkerIgnoresLocks { get; set; } = default(Byte);
         #endregion
         #region Unused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -613,7 +613,7 @@ namespace Mutagen.Bethesda.Fallout3
         IQuestObjectiveTargetGetter
     {
         new IFormLink<IPlacedGetter> Target { get; set; }
-        new Boolean CompassMarkerIgnoresLocks { get; set; }
+        new Byte CompassMarkerIgnoresLocks { get; set; }
         new MemorySlice<Byte> Unused { get; set; }
         new ExtendedList<Condition> Conditions { get; }
     }
@@ -632,7 +632,7 @@ namespace Mutagen.Bethesda.Fallout3
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => QuestObjectiveTarget_Registration.Instance;
         IFormLinkGetter<IPlacedGetter> Target { get; }
-        Boolean CompassMarkerIgnoresLocks { get; }
+        Byte CompassMarkerIgnoresLocks { get; }
         ReadOnlyMemorySlice<Byte> Unused { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
 
@@ -899,7 +899,7 @@ namespace Mutagen.Bethesda.Fallout3
         {
             ClearPartial();
             item.Target.Clear();
-            item.CompassMarkerIgnoresLocks = default(Boolean);
+            item.CompassMarkerIgnoresLocks = default(Byte);
             item.Unused = new byte[3];
             item.Conditions.Clear();
         }
@@ -1340,7 +1340,7 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CompassMarkerIgnoresLocks");
-                    item.CompassMarkerIgnoresLocks = dataFrame.ReadBoolean();
+                    item.CompassMarkerIgnoresLocks = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
                     item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
@@ -1437,7 +1437,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region CompassMarkerIgnoresLocks
         private int _CompassMarkerIgnoresLocksLocation => _QSTALocation!.Value.Min + 0x4;
         private bool _CompassMarkerIgnoresLocks_IsSet => _QSTALocation.HasValue && _QSTALocation!.Value.Max - _CompassMarkerIgnoresLocksLocation + 1 >= 1;
-        public Boolean CompassMarkerIgnoresLocks => _CompassMarkerIgnoresLocks_IsSet ? _recordData.Slice(_CompassMarkerIgnoresLocksLocation, 1)[0] >= 1 : default(Boolean);
+        public Byte CompassMarkerIgnoresLocks => _CompassMarkerIgnoresLocks_IsSet ? _recordData.Span[_CompassMarkerIgnoresLocksLocation] : default(Byte);
         #endregion
         #region Unused
         private int _UnusedLocation => _QSTALocation!.Value.Min + 0x5;

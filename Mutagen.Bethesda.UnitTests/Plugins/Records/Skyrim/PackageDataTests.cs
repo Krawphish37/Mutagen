@@ -113,7 +113,7 @@ public class PackageDataTests
         PackageBinaryCreateTranslation.FillPackageData(stream, expectedCount: 2, data);
 
         var boolData = data[0].ShouldBeOfType<PackageDataBool>();
-        boolData.Data.ShouldBeTrue();
+        boolData.Data.ShouldBe((byte)1);
 
         var intData = data[1].ShouldBeOfType<PackageDataInt>();
         intData.Data.ShouldBe(42u);

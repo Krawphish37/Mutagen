@@ -2,7 +2,8 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="ActivateParents" objType="Subrecord">
     <Fields>
-      <Bool name="ParentActivateOnly" recordType="XAPD" nullable="False" />
+      <!-- A byte, not a yes/no: Fallout3.esm holds CC and CD -->
+      <UInt8 name="ParentActivateOnly" recordType="XAPD" nullable="False" />
       <RefList name="Parents" refName="ActivateParent" />
     </Fields>
   </Object>
