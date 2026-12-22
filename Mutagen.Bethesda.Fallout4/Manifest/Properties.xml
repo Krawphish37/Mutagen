@@ -3054,7 +3054,7 @@
     <Property name="MapMarker" type="PlacedObjectMapMarker" field="Loqui" nullable="true" binary="Normal" subrecords="XMRK" />
     <Property name="AttachRef" type="IFormLinkNullable&lt;IPlacedGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XATR" />
     <Property name="SplineConnections" type="ExtendedList&lt;SplineLink&gt;" field="List" nullable="false" binary="Normal" subrecords="XPLK" />
-    <Property name="PowerGridConnections" type="ExtendedList&lt;PowerGridConnection&gt;" field="List" nullable="true" binary="Normal" subrecords="XWPN,XWPG" />
+    <Property name="PowerGrids" type="ExtendedList&lt;PowerGrid&gt;" field="List" nullable="false" binary="Normal" subrecords="XWPN,XWPG" />
     <Property name="XCVR" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCVR" />
     <Property name="XCVL" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCVL" />
     <Property name="CurrentZoneReference" type="IFormLinkNullable&lt;IPlacedGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCZR" />
@@ -3110,6 +3110,9 @@
   <Object name="Portal" objType="Subrecord">
     <Property name="Origin" type="IFormLink&lt;IPlacedObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Destination" type="IFormLink&lt;IPlacedObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
+  </Object>
+  <Object name="PowerGrid" objType="Subrecord" recordTypes="XWPN,XWPG">
+    <Property name="Connections" type="ExtendedList&lt;PowerGridConnection&gt;" field="List" nullable="true" binary="Normal" subrecords="XWPN,XWPG" />
   </Object>
   <Object name="PowerGridConnection" objType="Subrecord" recordTypes="XWPN">
     <Property name="NodeOne" type="IFormLink&lt;IPlacedSimpleGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />

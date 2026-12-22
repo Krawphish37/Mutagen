@@ -397,6 +397,7 @@ internal class ProtocolDefinition_Fallout4 : IProtocolRegistration
             PlacedPrimitive_Registration.Instance,
             PlacedTrap_Registration.Instance,
             Portal_Registration.Instance,
+            PowerGrid_Registration.Instance,
             PowerGridConnection_Registration.Instance,
             PreCutMapEntry_Registration.Instance,
             PreferredPathing_Registration.Instance,

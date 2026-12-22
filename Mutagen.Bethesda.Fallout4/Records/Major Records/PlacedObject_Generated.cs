@@ -633,17 +633,17 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #endregion
-        #region PowerGridConnections
+        #region PowerGrids
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<PowerGridConnection>? _PowerGridConnections;
-        public ExtendedList<PowerGridConnection>? PowerGridConnections
+        private ExtendedList<PowerGrid> _PowerGrids = new ExtendedList<PowerGrid>();
+        public ExtendedList<PowerGrid> PowerGrids
         {
-            get => this._PowerGridConnections;
-            set => this._PowerGridConnections = value;
+            get => this._PowerGrids;
+            init => this._PowerGrids = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IPowerGridConnectionGetter>? IPlacedObjectGetter.PowerGridConnections => _PowerGridConnections;
+        IReadOnlyList<IPowerGridGetter> IPlacedObjectGetter.PowerGrids => _PowerGrids;
         #endregion
 
         #endregion
@@ -817,7 +817,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.MapMarker = new MaskItem<TItem, PlacedObjectMapMarker.Mask<TItem>?>(initialValue, new PlacedObjectMapMarker.Mask<TItem>(initialValue));
                 this.AttachRef = initialValue;
                 this.SplineConnections = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, SplineLink.Mask<TItem>?>>?>(initialValue, []);
-                this.PowerGridConnections = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PowerGridConnection.Mask<TItem>?>>?>(initialValue, []);
+                this.PowerGrids = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PowerGrid.Mask<TItem>?>>?>(initialValue, []);
                 this.XCVR = initialValue;
                 this.XCVL = initialValue;
                 this.CurrentZoneReference = initialValue;
@@ -903,7 +903,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem MapMarker,
                 TItem AttachRef,
                 TItem SplineConnections,
-                TItem PowerGridConnections,
+                TItem PowerGrids,
                 TItem XCVR,
                 TItem XCVL,
                 TItem CurrentZoneReference,
@@ -988,7 +988,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.MapMarker = new MaskItem<TItem, PlacedObjectMapMarker.Mask<TItem>?>(MapMarker, new PlacedObjectMapMarker.Mask<TItem>(MapMarker));
                 this.AttachRef = AttachRef;
                 this.SplineConnections = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, SplineLink.Mask<TItem>?>>?>(SplineConnections, []);
-                this.PowerGridConnections = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PowerGridConnection.Mask<TItem>?>>?>(PowerGridConnections, []);
+                this.PowerGrids = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PowerGrid.Mask<TItem>?>>?>(PowerGrids, []);
                 this.XCVR = XCVR;
                 this.XCVL = XCVL;
                 this.CurrentZoneReference = CurrentZoneReference;
@@ -1072,7 +1072,7 @@ namespace Mutagen.Bethesda.Fallout4
             public MaskItem<TItem, PlacedObjectMapMarker.Mask<TItem>?>? MapMarker { get; set; }
             public TItem AttachRef;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, SplineLink.Mask<TItem>?>>?>? SplineConnections;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PowerGridConnection.Mask<TItem>?>>?>? PowerGridConnections;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PowerGrid.Mask<TItem>?>>?>? PowerGrids;
             public TItem XCVR;
             public TItem XCVL;
             public TItem CurrentZoneReference;
@@ -1158,7 +1158,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.MapMarker, rhs.MapMarker)) return false;
                 if (!object.Equals(this.AttachRef, rhs.AttachRef)) return false;
                 if (!object.Equals(this.SplineConnections, rhs.SplineConnections)) return false;
-                if (!object.Equals(this.PowerGridConnections, rhs.PowerGridConnections)) return false;
+                if (!object.Equals(this.PowerGrids, rhs.PowerGrids)) return false;
                 if (!object.Equals(this.XCVR, rhs.XCVR)) return false;
                 if (!object.Equals(this.XCVL, rhs.XCVL)) return false;
                 if (!object.Equals(this.CurrentZoneReference, rhs.CurrentZoneReference)) return false;
@@ -1236,7 +1236,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.MapMarker);
                 hash.Add(this.AttachRef);
                 hash.Add(this.SplineConnections);
-                hash.Add(this.PowerGridConnections);
+                hash.Add(this.PowerGrids);
                 hash.Add(this.XCVR);
                 hash.Add(this.XCVL);
                 hash.Add(this.CurrentZoneReference);
@@ -1465,12 +1465,12 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
-                if (this.PowerGridConnections != null)
+                if (this.PowerGrids != null)
                 {
-                    if (!eval(this.PowerGridConnections.Overall)) return false;
-                    if (this.PowerGridConnections.Specific != null)
+                    if (!eval(this.PowerGrids.Overall)) return false;
+                    if (this.PowerGrids.Specific != null)
                     {
-                        foreach (var item in this.PowerGridConnections.Specific)
+                        foreach (var item in this.PowerGrids.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -1713,12 +1713,12 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
-                if (this.PowerGridConnections != null)
+                if (this.PowerGrids != null)
                 {
-                    if (eval(this.PowerGridConnections.Overall)) return true;
-                    if (this.PowerGridConnections.Specific != null)
+                    if (eval(this.PowerGrids.Overall)) return true;
+                    if (this.PowerGrids.Specific != null)
                     {
-                        foreach (var item in this.PowerGridConnections.Specific)
+                        foreach (var item in this.PowerGrids.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -1917,16 +1917,16 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
-                if (PowerGridConnections != null)
+                if (PowerGrids != null)
                 {
-                    obj.PowerGridConnections = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PowerGridConnection.Mask<R>?>>?>(eval(this.PowerGridConnections.Overall), []);
-                    if (PowerGridConnections.Specific != null)
+                    obj.PowerGrids = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PowerGrid.Mask<R>?>>?>(eval(this.PowerGrids.Overall), []);
+                    if (PowerGrids.Specific != null)
                     {
-                        var l = new List<MaskItemIndexed<R, PowerGridConnection.Mask<R>?>>();
-                        obj.PowerGridConnections.Specific = l;
-                        foreach (var item in PowerGridConnections.Specific)
+                        var l = new List<MaskItemIndexed<R, PowerGrid.Mask<R>?>>();
+                        obj.PowerGrids.Specific = l;
+                        foreach (var item in PowerGrids.Specific)
                         {
-                            MaskItemIndexed<R, PowerGridConnection.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, PowerGridConnection.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            MaskItemIndexed<R, PowerGrid.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, PowerGrid.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
                             l.Add(mask);
                         }
@@ -2332,16 +2332,16 @@ namespace Mutagen.Bethesda.Fallout4
                             }
                         }
                     }
-                    if ((printMask?.PowerGridConnections?.Overall ?? true)
-                        && PowerGridConnections is {} PowerGridConnectionsItem)
+                    if ((printMask?.PowerGrids?.Overall ?? true)
+                        && PowerGrids is {} PowerGridsItem)
                     {
-                        sb.AppendLine("PowerGridConnections =>");
+                        sb.AppendLine("PowerGrids =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(PowerGridConnectionsItem.Overall);
-                            if (PowerGridConnectionsItem.Specific != null)
+                            sb.AppendItem(PowerGridsItem.Overall);
+                            if (PowerGridsItem.Specific != null)
                             {
-                                foreach (var subItem in PowerGridConnectionsItem.Specific)
+                                foreach (var subItem in PowerGridsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -2481,7 +2481,7 @@ namespace Mutagen.Bethesda.Fallout4
             public MaskItem<Exception?, PlacedObjectMapMarker.ErrorMask?>? MapMarker;
             public Exception? AttachRef;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, SplineLink.ErrorMask?>>?>? SplineConnections;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerGridConnection.ErrorMask?>>?>? PowerGridConnections;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerGrid.ErrorMask?>>?>? PowerGrids;
             public Exception? XCVR;
             public Exception? XCVL;
             public Exception? CurrentZoneReference;
@@ -2624,8 +2624,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return AttachRef;
                     case PlacedObject_FieldIndex.SplineConnections:
                         return SplineConnections;
-                    case PlacedObject_FieldIndex.PowerGridConnections:
-                        return PowerGridConnections;
+                    case PlacedObject_FieldIndex.PowerGrids:
+                        return PowerGrids;
                     case PlacedObject_FieldIndex.XCVR:
                         return XCVR;
                     case PlacedObject_FieldIndex.XCVL:
@@ -2842,8 +2842,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case PlacedObject_FieldIndex.SplineConnections:
                         this.SplineConnections = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, SplineLink.ErrorMask?>>?>(ex, null);
                         break;
-                    case PlacedObject_FieldIndex.PowerGridConnections:
-                        this.PowerGridConnections = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerGridConnection.ErrorMask?>>?>(ex, null);
+                    case PlacedObject_FieldIndex.PowerGrids:
+                        this.PowerGrids = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerGrid.ErrorMask?>>?>(ex, null);
                         break;
                     case PlacedObject_FieldIndex.XCVR:
                         this.XCVR = ex;
@@ -3072,8 +3072,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case PlacedObject_FieldIndex.SplineConnections:
                         this.SplineConnections = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, SplineLink.ErrorMask?>>?>)obj;
                         break;
-                    case PlacedObject_FieldIndex.PowerGridConnections:
-                        this.PowerGridConnections = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerGridConnection.ErrorMask?>>?>)obj;
+                    case PlacedObject_FieldIndex.PowerGrids:
+                        this.PowerGrids = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerGrid.ErrorMask?>>?>)obj;
                         break;
                     case PlacedObject_FieldIndex.XCVR:
                         this.XCVR = (Exception?)obj;
@@ -3176,7 +3176,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (MapMarker != null) return true;
                 if (AttachRef != null) return true;
                 if (SplineConnections != null) return true;
-                if (PowerGridConnections != null) return true;
+                if (PowerGrids != null) return true;
                 if (XCVR != null) return true;
                 if (XCVL != null) return true;
                 if (CurrentZoneReference != null) return true;
@@ -3474,15 +3474,15 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
-                if (PowerGridConnections is {} PowerGridConnectionsItem)
+                if (PowerGrids is {} PowerGridsItem)
                 {
-                    sb.AppendLine("PowerGridConnections =>");
+                    sb.AppendLine("PowerGrids =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(PowerGridConnectionsItem.Overall);
-                        if (PowerGridConnectionsItem.Specific != null)
+                        sb.AppendItem(PowerGridsItem.Overall);
+                        if (PowerGridsItem.Specific != null)
                         {
-                            foreach (var subItem in PowerGridConnectionsItem.Specific)
+                            foreach (var subItem in PowerGridsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -3609,7 +3609,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.MapMarker = this.MapMarker.Combine(rhs.MapMarker, (l, r) => l.Combine(r));
                 ret.AttachRef = this.AttachRef.Combine(rhs.AttachRef);
                 ret.SplineConnections = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, SplineLink.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.SplineConnections?.Overall, rhs.SplineConnections?.Overall), Noggog.ExceptionExt.Combine(this.SplineConnections?.Specific, rhs.SplineConnections?.Specific));
-                ret.PowerGridConnections = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerGridConnection.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.PowerGridConnections?.Overall, rhs.PowerGridConnections?.Overall), Noggog.ExceptionExt.Combine(this.PowerGridConnections?.Specific, rhs.PowerGridConnections?.Specific));
+                ret.PowerGrids = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PowerGrid.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.PowerGrids?.Overall, rhs.PowerGrids?.Overall), Noggog.ExceptionExt.Combine(this.PowerGrids?.Specific, rhs.PowerGrids?.Specific));
                 ret.XCVR = this.XCVR.Combine(rhs.XCVR);
                 ret.XCVL = this.XCVL.Combine(rhs.XCVL);
                 ret.CurrentZoneReference = this.CurrentZoneReference.Combine(rhs.CurrentZoneReference);
@@ -3704,7 +3704,7 @@ namespace Mutagen.Bethesda.Fallout4
             public PlacedObjectMapMarker.TranslationMask? MapMarker;
             public bool AttachRef;
             public SplineLink.TranslationMask? SplineConnections;
-            public PowerGridConnection.TranslationMask? PowerGridConnections;
+            public PowerGrid.TranslationMask? PowerGrids;
             public bool XCVR;
             public bool XCVL;
             public bool CurrentZoneReference;
@@ -3842,7 +3842,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((MapMarker != null ? MapMarker.OnOverall : DefaultOn, MapMarker?.GetCrystal()));
                 ret.Add((AttachRef, null));
                 ret.Add((SplineConnections == null ? DefaultOn : !SplineConnections.GetCrystal().CopyNothing, SplineConnections?.GetCrystal()));
-                ret.Add((PowerGridConnections == null ? DefaultOn : !PowerGridConnections.GetCrystal().CopyNothing, PowerGridConnections?.GetCrystal()));
+                ret.Add((PowerGrids == null ? DefaultOn : !PowerGrids.GetCrystal().CopyNothing, PowerGrids?.GetCrystal()));
                 ret.Add((XCVR, null));
                 ret.Add((XCVL, null));
                 ret.Add((CurrentZoneReference, null));
@@ -4074,7 +4074,7 @@ namespace Mutagen.Bethesda.Fallout4
         new PlacedObjectMapMarker? MapMarker { get; set; }
         new IFormLinkNullable<IPlacedGetter> AttachRef { get; set; }
         new ExtendedList<SplineLink> SplineConnections { get; }
-        new ExtendedList<PowerGridConnection>? PowerGridConnections { get; set; }
+        new ExtendedList<PowerGrid> PowerGrids { get; }
         new MemorySlice<Byte>? XCVR { get; set; }
         new MemorySlice<Byte>? XCVL { get; set; }
         new IFormLinkNullable<IPlacedGetter> CurrentZoneReference { get; set; }
@@ -4179,7 +4179,7 @@ namespace Mutagen.Bethesda.Fallout4
         IPlacedObjectMapMarkerGetter? MapMarker { get; }
         IFormLinkNullableGetter<IPlacedGetter> AttachRef { get; }
         IReadOnlyList<ISplineLinkGetter> SplineConnections { get; }
-        IReadOnlyList<IPowerGridConnectionGetter>? PowerGridConnections { get; }
+        IReadOnlyList<IPowerGridGetter> PowerGrids { get; }
         ReadOnlyMemorySlice<Byte>? XCVR { get; }
         ReadOnlyMemorySlice<Byte>? XCVL { get; }
         IFormLinkNullableGetter<IPlacedGetter> CurrentZoneReference { get; }
@@ -4431,7 +4431,7 @@ namespace Mutagen.Bethesda.Fallout4
         MapMarker = 69,
         AttachRef = 70,
         SplineConnections = 71,
-        PowerGridConnections = 72,
+        PowerGrids = 72,
         XCVR = 73,
         XCVL = 74,
         CurrentZoneReference = 75,
@@ -4666,7 +4666,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.MapMarker = null;
             item.AttachRef.Clear();
             item.SplineConnections.Clear();
-            item.PowerGridConnections = null;
+            item.PowerGrids.Clear();
             item.XCVR = default;
             item.XCVL = default;
             item.CurrentZoneReference.Clear();
@@ -4725,7 +4725,7 @@ namespace Mutagen.Bethesda.Fallout4
             obj.Patrol?.RemapLinks(mapping);
             obj.AttachRef.Relink(mapping);
             obj.SplineConnections.RemapLinks(mapping);
-            obj.PowerGridConnections?.RemapLinks(mapping);
+            obj.PowerGrids.RemapLinks(mapping);
             obj.CurrentZoneReference.Relink(mapping);
             obj.CurrentZoneCell.Relink(mapping);
         }
@@ -4738,7 +4738,6 @@ namespace Mutagen.Bethesda.Fallout4
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
-            item.Clear();
             PluginUtilityTranslation.MajorRecordParse<IPlacedObjectInternal>(
                 record: item,
                 frame: frame,
@@ -4951,8 +4950,8 @@ namespace Mutagen.Bethesda.Fallout4
                 rhs.SplineConnections,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.PowerGridConnections = item.PowerGridConnections.CollectionEqualsHelper(
-                rhs.PowerGridConnections,
+            ret.PowerGrids = item.PowerGrids.CollectionEqualsHelper(
+                rhs.PowerGrids,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.XCVR = MemorySliceExt.SequenceEqual(item.XCVR, rhs.XCVR);
@@ -5371,13 +5370,12 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
             }
-            if ((printMask?.PowerGridConnections?.Overall ?? true)
-                && item.PowerGridConnections is {} PowerGridConnectionsItem)
+            if (printMask?.PowerGrids?.Overall ?? true)
             {
-                sb.AppendLine("PowerGridConnections =>");
+                sb.AppendLine("PowerGrids =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in PowerGridConnectionsItem)
+                    foreach (var subItem in item.PowerGrids)
                     {
                         using (sb.Brace())
                         {
@@ -5824,9 +5822,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.SplineConnections.SequenceEqual(rhs.SplineConnections, (l, r) => ((SplineLinkCommon)((ISplineLinkGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlacedObject_FieldIndex.SplineConnections)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.PowerGridConnections) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.PowerGrids) ?? true))
             {
-                if (!lhs.PowerGridConnections.SequenceEqualNullable(rhs.PowerGridConnections, (l, r) => ((PowerGridConnectionCommon)((IPowerGridConnectionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlacedObject_FieldIndex.PowerGridConnections)))) return false;
+                if (!lhs.PowerGrids.SequenceEqual(rhs.PowerGrids, (l, r) => ((PowerGridCommon)((IPowerGridGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlacedObject_FieldIndex.PowerGrids)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XCVR) ?? true))
             {
@@ -6087,12 +6085,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 hash.Add(subItem);
             }
-            if (item.PowerGridConnections is {} PowerGridConnectionsitem)
+            foreach (var subItem in item.PowerGrids)
             {
-                foreach (var subItem in PowerGridConnectionsitem)
-                {
-                    hash.Add(subItem);
-                }
+                hash.Add(subItem);
             }
             if (item.XCVR is {} XCVRItem)
             {
@@ -6308,12 +6303,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 yield return FormLinkInformation.Factory(item);
             }
-            if (obj.PowerGridConnections is {} PowerGridConnectionsItem)
+            foreach (var item in obj.PowerGrids.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
-                foreach (var item in PowerGridConnectionsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
-                {
-                    yield return FormLinkInformation.Factory(item);
-                }
+                yield return FormLinkInformation.Factory(item);
             }
             if (FormLinkInformation.TryFactory(obj.CurrentZoneReference, out var CurrentZoneReferenceInfo))
             {
@@ -7226,27 +7218,19 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.PowerGridConnections) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.PowerGrids) ?? true))
             {
-                errorMask?.PushIndex((int)PlacedObject_FieldIndex.PowerGridConnections);
+                errorMask?.PushIndex((int)PlacedObject_FieldIndex.PowerGrids);
                 try
                 {
-                    if ((rhs.PowerGridConnections != null))
-                    {
-                        item.PowerGridConnections = 
-                            rhs.PowerGridConnections
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<PowerGridConnection>();
-                    }
-                    else
-                    {
-                        item.PowerGridConnections = null;
-                    }
+                    item.PowerGrids.SetTo(
+                        rhs.PowerGrids
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -7880,15 +7864,13 @@ namespace Mutagen.Bethesda.Fallout4
                         writer: subWriter,
                         translationParams: conv);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPowerGridConnectionGetter>.Instance.WriteWithCounter(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPowerGridGetter>.Instance.Write(
                 writer: writer,
-                items: item.PowerGridConnections,
-                counterType: RecordTypes.XWPG,
-                counterLength: 4,
-                transl: (MutagenWriter subWriter, IPowerGridConnectionGetter subItem, TypedWriteParams conv) =>
+                items: item.PowerGrids,
+                transl: (MutagenWriter subWriter, IPowerGridGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
-                    ((PowerGridConnectionBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                    ((PowerGridBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
                         item: Item,
                         writer: subWriter,
                         translationParams: conv);
@@ -8543,17 +8525,15 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.XWPN:
                 case RecordTypeInts.XWPG:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PowerGridConnections");
-                    (item.PowerGridConnections = (item.PowerGridConnections ?? new())).AddRange(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PowerGridConnection>.Instance.ParsePerItem(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PowerGrids");
+                    item.PowerGrids.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PowerGrid>.Instance.Parse(
                             reader: frame,
-                            countLengthLength: 4,
-                            countRecord: RecordTypes.XWPG,
-                            triggeringRecord: PowerGridConnection_Registration.TriggerSpecs,
+                            triggeringRecord: PowerGrid_Registration.TriggerSpecs,
                             translationParams: translationParams,
-                            transl: PowerGridConnection.TryCreateFromBinary));
+                            transl: PowerGrid.TryCreateFromBinary));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObject_FieldIndex.PowerGridConnections;
+                    return (int)PlacedObject_FieldIndex.PowerGrids;
                 }
                 case RecordTypeInts.XCVR:
                 {
@@ -8913,10 +8893,7 @@ namespace Mutagen.Bethesda.Fallout4
         public IFormLinkNullableGetter<IPlacedGetter> AttachRef => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedGetter>(_package, _recordData, _AttachRefLocation);
         #endregion
         public IReadOnlyList<ISplineLinkGetter> SplineConnections { get; private set; } = [];
-        #region PowerGridConnections
-        private ImmutableManyListWrapper<IPowerGridConnectionGetter>? _additivePowerGridConnections;
-        public IReadOnlyList<IPowerGridConnectionGetter>? PowerGridConnections => _additivePowerGridConnections;
-        #endregion
+        public IReadOnlyList<IPowerGridGetter> PowerGrids { get; private set; } = [];
         #region XCVR
         private int? _XCVRLocation;
         public ReadOnlyMemorySlice<Byte>? XCVR => _XCVRLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XCVRLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
@@ -9418,18 +9395,12 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.XWPN:
                 case RecordTypeInts.XWPG:
                 {
-                    _additivePowerGridConnections ??= new();
-                    var PowerGridConnectionsTmp = BinaryOverlayList.FactoryByCountPerItem<IPowerGridConnectionGetter>(
+                    this.PowerGrids = this.ParseRepeatedTypelessSubrecord<IPowerGridGetter>(
                         stream: stream,
-                        package: _package,
-                        itemLength: 0xC,
-                        countLength: 4,
-                        countType: RecordTypes.XWPG,
-                        trigger: RecordTypes.XWPN,
-                        getter: (s, p) => PowerGridConnectionBinaryOverlay.PowerGridConnectionFactory(s, p),
-                        skipHeader: false);
-                    _additivePowerGridConnections.AddList(PowerGridConnectionsTmp);
-                    return (int)PlacedObject_FieldIndex.PowerGridConnections;
+                        translationParams: translationParams,
+                        trigger: PowerGrid_Registration.TriggerSpecs,
+                        factory: PowerGridBinaryOverlay.PowerGridFactory);
+                    return (int)PlacedObject_FieldIndex.PowerGrids;
                 }
                 case RecordTypeInts.XCVR:
                 {

@@ -79,7 +79,7 @@
         <Interface>IPlaced</Interface>
       </FormLink>
       <RefList name="SplineConnections" refName="SplineLink" />
-      <RefList name="PowerGridConnections" refName="PowerGridConnection" counterRecType="XWPG" additive="true" />
+      <RefList name="PowerGrids" refName="PowerGrid" />
       <ByteArray name="XCVR" recordType="XCVR" />
       <ByteArray name="XCVL" recordType="XCVL" />
       <FormLink name="CurrentZoneReference" recordType="XCZR">
@@ -229,6 +229,11 @@
       </FormLink>
       <Break />
       <Int32 name="Unknown" />
+    </Fields>
+  </Object>
+  <Object name="PowerGrid" objType="Subrecord">
+    <Fields>
+      <RefList name="Connections" refName="PowerGridConnection" counterRecType="XWPG" />
     </Fields>
   </Object>
   <Object name="PowerGridConnection" objType="Subrecord" recordType="XWPN">
