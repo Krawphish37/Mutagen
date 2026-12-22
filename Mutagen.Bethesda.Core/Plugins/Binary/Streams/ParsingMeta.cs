@@ -179,7 +179,9 @@ public sealed class ParsingMeta
             // their text is used all the same (M86)
             Encodings = new EncodingBundle(
                 NonTranslated: texts.NonTranslatedEncodingOverride ?? Encodings.NonTranslated,
-                NonLocalized: texts.NonLocalizedEncodingOverride ?? Encodings.NonLocalized);
+                NonLocalized: texts.NonLocalizedEncodingOverride
+                    ?? texts.EncodingProvider?.GetEncoding(Constants.Release, texts.TargetLanguage ?? TranslatedTargetLanguage)
+                    ?? Encodings.NonLocalized);
         }
         ThrowOnUnknown = readParameters.ThrowOnUnknownSubrecord;
         Parallel = readParameters.Parallel;

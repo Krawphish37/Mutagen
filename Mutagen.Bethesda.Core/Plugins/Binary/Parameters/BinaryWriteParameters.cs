@@ -139,12 +139,13 @@ public sealed record BinaryWriteParameters
 
     /// <summary>
     /// What to do with a text that holds a character the write's encoding has no place for: write it as the encoding does
-    /// (a "?", often) and list it in <see cref="UnencodableTextReport"/> (the default), or refuse the write.<br/>
+    /// (a "?", often) and list it in <see cref="UnencodableTextReport"/>, or refuse the write. When this is not set, a write
+    /// with a report lists it, and one without refuses.<br/>
     /// A text stored in the plugin is written in the encoding of its language (<see cref="TargetLanguageOverride"/>, else
     /// the text's own: the one it was read in) for the game, unless <see cref="Encodings"/> names one. So name the
     /// plugin's language when it is read, as when it is written.
     /// </summary>
-    public UnencodableTextOption UnencodableText { get; init; } = UnencodableTextOption.List;
+    public UnencodableTextOption? UnencodableText { get; init; }
 
     /// <summary>
     /// Filled by the write with the texts that were not written as they are, each with its record

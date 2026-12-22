@@ -13,7 +13,7 @@ namespace Mutagen.Bethesda.Plugins.Binary.Translations;
 /// </summary>
 public enum UnencodableTextOption
 {
-    /// <summary>Write it as the encoding does ('?', or a letter near it), and list it in the report (the default)</summary>
+    /// <summary>Write it as the encoding does ('?', or a letter near it), and list it in the report if one is given</summary>
     List,
     /// <summary>Refuse the write (<see cref="UnencodableTextException"/>)</summary>
     Refuse,
@@ -52,7 +52,8 @@ public sealed class UnencodableTextException : Exception
 
     public UnencodableTextException(UnencodableText text)
         : base($"The encoding of this write has no place for a character of {text}. Name the plugin's language " +
-               $"({nameof(BinaryWriteParameters.TargetLanguageOverride)}) or an encoding ({nameof(BinaryWriteParameters.Encodings)}).")
+               $"({nameof(BinaryWriteParameters.TargetLanguageOverride)}) or an encoding ({nameof(BinaryWriteParameters.Encodings)}). " +
+               $"To write it all the same, give a report that lists such texts ({nameof(BinaryWriteParameters.UnencodableTextReport)}).")
     {
         Text = text;
     }
@@ -90,7 +91,8 @@ internal sealed class TextWriteContext
     public TextWriteContext(BinaryWriteParameters param)
     {
         _report = param.UnencodableTextReport;
-        _refuse = param.UnencodableText == UnencodableTextOption.Refuse;
+        // Never lost without a word: with no report to list it in, the write is refused, unless the caller said List
+        _refuse = param.UnencodableText is { } option ? option == UnencodableTextOption.Refuse : _report == null;
     }
 
     /// <summary>A text that goes to the strings files: each language is written in its own encoding (M85)</summary>
