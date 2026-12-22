@@ -1265,7 +1265,6 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
         using (HeaderExport.Subrecord(writer, counterType))
         {
             int maxCount;
-            // Fall back to 0 if overflow
             switch (counterLength)
             {
                 case 1:
@@ -1281,10 +1280,10 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
 
             if (count > maxCount)
             {
-                // Starfield's files hold the count's low bits then: 6A for the 618 entries of 009C0F:Starfield.esm in
-                // VariousCrewExtended.esm (M108). The game counts the entries themselves, in one byte too, so of such a list it
-                // keeps only the last ones: 106 there. No file of another game holds one; they keep official's 0
-                count = writer.MetaData.Constants.Release == GameRelease.Starfield ? count & maxCount : 0;
+                // The count's low bits, as the files hold it: 6A for the 618 entries of 009C0F:Starfield.esm in
+                // VariousCrewExtended.esm (M108; official writes 0). Starfield counts the entries themselves, in one byte too, so
+                // of such a list it keeps only the last ones: 106 there. No plugin of another game was found with one
+                count &= maxCount;
             }
             writer.Write(count, counterLength);
         } 
