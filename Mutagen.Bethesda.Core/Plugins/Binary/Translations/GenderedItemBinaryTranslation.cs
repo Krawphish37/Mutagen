@@ -462,10 +462,12 @@ internal sealed class GenderedItemBinaryTranslation
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, type == maleMarker ? "Male" : "Female");
             if (!transl(frame, out var item, p))
             {
+                // The markers with nothing of the item after them (Skyrim GTS Patches - Scion.esp, a race's female
+                // head data): the item is there and empty, as the overlay gives it, so the markers are written back
                 if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
-                continue;
             }
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (item is null) continue;
             if (type == maleMarker)
             {
                 male = item;
