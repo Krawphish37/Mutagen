@@ -59,10 +59,11 @@
     <Fields>
       <UInt32 name="Unknown1" />
       <FormLink name="Unknown2" refName="StarfieldMajorRecord" />
-      <!-- One of these follows Unknown2: Unknown3 when Unknown2 is null, else Unknown4. Read and written by
-           NavigationMapInfo. -->
+      <!-- One of these follows Unknown2: Unknown3 when Unknown2 is null, else Grid. Read and written by
+           NavigationMapInfo. Grid is stored Y then X: where Unknown2 names a world, the pair is the grid of the
+           navmesh's own cell (94,145 of 94,145 entries over the installed plugins, 0 against; M60). -->
       <FormLink name="Unknown3" refName="Cell" binary="NoGeneration" layoutOffset="8" layoutPresentWhen="field:Unknown2:null" />
-      <P2Int16 name="Unknown4" binary="NoGeneration" layoutOffset="8" layoutPresentWhen="field:Unknown2:notnull" />
+      <P2Int16 name="Grid" binary="NoGeneration" swapCoords="true" layoutOffset="8" layoutPresentWhen="field:Unknown2:notnull" />
     </Fields>
   </Object>
   <Object name="LinkedDoor" objType="Subrecord">

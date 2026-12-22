@@ -75,8 +75,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<ICellGetter> INavigationMapInfoUnknown4Getter.Unknown3 => this.Unknown3;
         #endregion
-        #region Unknown4
-        public P2Int16 Unknown4 { get; set; } = default(P2Int16);
+        #region Grid
+        public P2Int16 Grid { get; set; } = default(P2Int16);
         #endregion
 
         #region To String
@@ -120,19 +120,19 @@ namespace Mutagen.Bethesda.Starfield
                 this.Unknown1 = initialValue;
                 this.Unknown2 = initialValue;
                 this.Unknown3 = initialValue;
-                this.Unknown4 = initialValue;
+                this.Grid = initialValue;
             }
 
             public Mask(
                 TItem Unknown1,
                 TItem Unknown2,
                 TItem Unknown3,
-                TItem Unknown4)
+                TItem Grid)
             {
                 this.Unknown1 = Unknown1;
                 this.Unknown2 = Unknown2;
                 this.Unknown3 = Unknown3;
-                this.Unknown4 = Unknown4;
+                this.Grid = Grid;
             }
 
             #pragma warning disable CS8618
@@ -147,7 +147,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Unknown1;
             public TItem Unknown2;
             public TItem Unknown3;
-            public TItem Unknown4;
+            public TItem Grid;
             #endregion
 
             #region Equals
@@ -163,7 +163,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
                 if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
-                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Grid, rhs.Grid)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -172,7 +172,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Unknown1);
                 hash.Add(this.Unknown2);
                 hash.Add(this.Unknown3);
-                hash.Add(this.Unknown4);
+                hash.Add(this.Grid);
                 return hash.ToHashCode();
             }
 
@@ -184,7 +184,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Unknown1)) return false;
                 if (!eval(this.Unknown2)) return false;
                 if (!eval(this.Unknown3)) return false;
-                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Grid)) return false;
                 return true;
             }
             #endregion
@@ -195,7 +195,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Unknown1)) return true;
                 if (eval(this.Unknown2)) return true;
                 if (eval(this.Unknown3)) return true;
-                if (eval(this.Unknown4)) return true;
+                if (eval(this.Grid)) return true;
                 return false;
             }
             #endregion
@@ -213,7 +213,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Unknown1 = eval(this.Unknown1);
                 obj.Unknown2 = eval(this.Unknown2);
                 obj.Unknown3 = eval(this.Unknown3);
-                obj.Unknown4 = eval(this.Unknown4);
+                obj.Grid = eval(this.Grid);
             }
             #endregion
 
@@ -244,9 +244,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Unknown3, "Unknown3");
                     }
-                    if (printMask?.Unknown4 ?? true)
+                    if (printMask?.Grid ?? true)
                     {
-                        sb.AppendItem(Unknown4, "Unknown4");
+                        sb.AppendItem(Grid, "Grid");
                     }
                 }
             }
@@ -275,7 +275,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Unknown1;
             public Exception? Unknown2;
             public Exception? Unknown3;
-            public Exception? Unknown4;
+            public Exception? Grid;
             #endregion
 
             #region IErrorMask
@@ -290,8 +290,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Unknown2;
                     case NavigationMapInfoUnknown4_FieldIndex.Unknown3:
                         return Unknown3;
-                    case NavigationMapInfoUnknown4_FieldIndex.Unknown4:
-                        return Unknown4;
+                    case NavigationMapInfoUnknown4_FieldIndex.Grid:
+                        return Grid;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -311,8 +311,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMapInfoUnknown4_FieldIndex.Unknown3:
                         this.Unknown3 = ex;
                         break;
-                    case NavigationMapInfoUnknown4_FieldIndex.Unknown4:
-                        this.Unknown4 = ex;
+                    case NavigationMapInfoUnknown4_FieldIndex.Grid:
+                        this.Grid = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -333,8 +333,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMapInfoUnknown4_FieldIndex.Unknown3:
                         this.Unknown3 = (Exception?)obj;
                         break;
-                    case NavigationMapInfoUnknown4_FieldIndex.Unknown4:
-                        this.Unknown4 = (Exception?)obj;
+                    case NavigationMapInfoUnknown4_FieldIndex.Grid:
+                        this.Grid = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -347,7 +347,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Unknown1 != null) return true;
                 if (Unknown2 != null) return true;
                 if (Unknown3 != null) return true;
-                if (Unknown4 != null) return true;
+                if (Grid != null) return true;
                 return false;
             }
             #endregion
@@ -383,7 +383,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
-                    sb.AppendItem(Unknown4, "Unknown4");
+                    sb.AppendItem(Grid, "Grid");
                 }
             }
             #endregion
@@ -396,7 +396,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
                 ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
                 ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
-                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Grid = this.Grid.Combine(rhs.Grid);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -423,7 +423,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Unknown1;
             public bool Unknown2;
             public bool Unknown3;
-            public bool Unknown4;
+            public bool Grid;
             #endregion
 
             #region Ctors
@@ -436,7 +436,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Unknown1 = defaultOn;
                 this.Unknown2 = defaultOn;
                 this.Unknown3 = defaultOn;
-                this.Unknown4 = defaultOn;
+                this.Grid = defaultOn;
             }
 
             #endregion
@@ -455,7 +455,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Unknown1, null));
                 ret.Add((Unknown2, null));
                 ret.Add((Unknown3, null));
-                ret.Add((Unknown4, null));
+                ret.Add((Grid, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -537,7 +537,7 @@ namespace Mutagen.Bethesda.Starfield
         new UInt32 Unknown1 { get; set; }
         new IFormLink<IStarfieldMajorRecordGetter> Unknown2 { get; set; }
         new IFormLink<ICellGetter> Unknown3 { get; set; }
-        new P2Int16 Unknown4 { get; set; }
+        new P2Int16 Grid { get; set; }
     }
 
     public partial interface INavigationMapInfoUnknown4Getter :
@@ -556,7 +556,7 @@ namespace Mutagen.Bethesda.Starfield
         UInt32 Unknown1 { get; }
         IFormLinkGetter<IStarfieldMajorRecordGetter> Unknown2 { get; }
         IFormLinkGetter<ICellGetter> Unknown3 { get; }
-        P2Int16 Unknown4 { get; }
+        P2Int16 Grid { get; }
 
     }
 
@@ -729,7 +729,7 @@ namespace Mutagen.Bethesda.Starfield
         Unknown1 = 0,
         Unknown2 = 1,
         Unknown3 = 2,
-        Unknown4 = 3,
+        Grid = 3,
     }
     #endregion
 
@@ -811,7 +811,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Unknown1 = default(UInt32);
             item.Unknown2.Clear();
             item.Unknown3.Clear();
-            item.Unknown4 = default(P2Int16);
+            item.Grid = default(P2Int16);
         }
         
         #region Mutagen
@@ -866,7 +866,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
             ret.Unknown2 = item.Unknown2.Equals(rhs.Unknown2);
             ret.Unknown3 = item.Unknown3.Equals(rhs.Unknown3);
-            ret.Unknown4 = item.Unknown4.Equals(rhs.Unknown4);
+            ret.Grid = item.Grid.Equals(rhs.Grid);
         }
         
         public string Print(
@@ -923,9 +923,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Unknown3.FormKey, "Unknown3");
             }
-            if (printMask?.Unknown4 ?? true)
+            if (printMask?.Grid ?? true)
             {
-                sb.AppendItem(item.Unknown4, "Unknown4");
+                sb.AppendItem(item.Grid, "Grid");
             }
         }
         
@@ -948,9 +948,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Unknown3.Equals(rhs.Unknown3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfoUnknown4_FieldIndex.Unknown4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfoUnknown4_FieldIndex.Grid) ?? true))
             {
-                if (!lhs.Unknown4.Equals(rhs.Unknown4)) return false;
+                if (!lhs.Grid.Equals(rhs.Grid)) return false;
             }
             return true;
         }
@@ -961,7 +961,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Unknown1);
             hash.Add(item.Unknown2);
             hash.Add(item.Unknown3);
-            hash.Add(item.Unknown4);
+            hash.Add(item.Grid);
             return hash.ToHashCode();
         }
         
@@ -1008,9 +1008,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Unknown3.SetTo(rhs.Unknown3.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfoUnknown4_FieldIndex.Unknown4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfoUnknown4_FieldIndex.Grid) ?? true))
             {
-                item.Unknown4 = rhs.Unknown4;
+                item.Grid = rhs.Grid;
             }
             DeepCopyInCustom(
                 item: item,

@@ -11,7 +11,7 @@ namespace Mutagen.Bethesda.Starfield;
 // (Versioning), and the rest is then absent and written so (M8). Else: Unknown2 (UInt32-counted entries of 60 bytes, read
 // here so the overlay can tell), then a byte that says whether Unknown3 follows, then
 // Unknown3 when that byte is not 0, then Unknown4: a UInt32, a link, and after it a second link when the first is null,
-// else two Int16 (kept in stored order); then one byte, Unknown5. What is left is official's Unknown (in the files, a
+// else Grid (two Int16, stored Y then X); then one byte, Unknown5. What is left is official's Unknown (in the files, a
 // UInt32 count of 0).
 partial class NavigationMapInfoBinaryCreateTranslation
 {
@@ -58,8 +58,9 @@ partial class NavigationMapInfoBinaryCreateTranslation
         }
         else
         {
-            unknown4.Unknown4 = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(frame);
-            ValuePositionRecorder.Value(frame, nameof(unknown4.Unknown4), at);
+            // Stored Y then X
+            unknown4.Grid = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(frame, swapCoords: true);
+            ValuePositionRecorder.Value(frame, nameof(unknown4.Grid), at);
         }
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         at = ValuePositionRecorder.Here(frame);
@@ -96,7 +97,7 @@ partial class NavigationMapInfoBinaryWriteTranslation
         }
         else
         {
-            P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, unknown4.Unknown4);
+            P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, unknown4.Grid, swapCoords: true);
         }
         writer.Write(item.Unknown5);
     }
@@ -131,5 +132,5 @@ partial class NavigationMapInfoUnknown4BinaryOverlay
     // Read only through NavigationMapInfo (above), which builds the object fully; on its own the overlay can't tell
     // which of the two follows Unknown2.
     public IFormLinkGetter<ICellGetter> Unknown3 => FormLink<ICellGetter>.Null;
-    public P2Int16 Unknown4 => default;
+    public P2Int16 Grid => default;
 }

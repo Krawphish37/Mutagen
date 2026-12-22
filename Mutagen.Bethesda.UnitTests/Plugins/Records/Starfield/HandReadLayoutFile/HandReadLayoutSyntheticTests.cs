@@ -226,7 +226,7 @@ public class HandReadLayoutSyntheticTests
         var gridInfo = new NavigationMapInfo
         {
             Data = new byte[20],
-            Unknown4 = new NavigationMapInfoUnknown4 { Unknown1 = 6, Unknown4 = new P2Int16(3, -4) },
+            Unknown4 = new NavigationMapInfoUnknown4 { Unknown1 = 6, Grid = new P2Int16(3, -4) },
             Unknown5 = 1,
             Unknown = new byte[4],
         };

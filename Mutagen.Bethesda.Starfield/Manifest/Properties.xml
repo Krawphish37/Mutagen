@@ -6675,7 +6675,7 @@
     <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="NavigationMapInfo.TailParse" />
     <Property name="Unknown2" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="NavigationMapInfo.TailParse" />
     <Property name="Unknown3" type="IFormLink&lt;ICellGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="NavigationMapInfo.TailParse" />
-    <Property name="Unknown4" type="P2Int16" field="P2Int16" nullable="false" binary="NoGeneration" filledBy="NavigationMapInfo.TailParse" />
+    <Property name="Grid" type="P2Int16" field="P2Int16" nullable="false" binary="NoGeneration" filledBy="NavigationMapInfo.TailParse" />
   </Object>
   <Object name="NavigationMesh" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="NAVM">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
