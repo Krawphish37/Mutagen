@@ -3,132 +3,165 @@ using System.Collections.Concurrent;
 namespace Mutagen.Bethesda.Plugins.Records;
 
 /// <summary>
-/// Remembers every FormKey a mutable record was ever given in this process. All records get theirs through
-/// MajorRecord.FormKey, so an ID that isn't here can't be held by any record, however and wherever it was put in a mod.
-/// An ID that is here may be: only the mod can tell.
-/// Thread safe, and without locks once a plugin's set exists. A plugin's set costs 1.6 KB plus 0.5 KB for each 4,096 IDs
-/// it uses, 2.1 MB at most.
-/// A plugin's set lives as long as a record with one of its FormKeys or a mod of its name does: each holds it. Here it is
-/// only weakly held, so a long-running program that makes and drops mods doesn't keep their sets. Each thread keeps the
-/// last set it used at hand.
+/// Remembers when a record was last given each object ID, for every plugin name that a living mutable mod has. All
+/// records get their FormKey through MajorRecord.FormKey. A mod's allocator asks here whether an ID it comes to was given
+/// to a record since the mod object was made (ModIds): nested lists can't tell when one is added to them.
+/// Thread safe, and without locks once a name is known. A name's notes cost 4 bytes for each ID, in blocks of 256.
+/// They live as long as a mod of that name does. Here they are only weakly held, so a long-running program that makes
+/// and drops mods doesn't keep them. Each thread keeps the last ones it used at hand.
 /// </summary>
 internal static class AssignedFormKeys
 {
-    // The 24 bits of an object ID, split 6/6/12: 64 x 64 pages of 4,096 bits
-    internal sealed class IdSet
+    /// <summary>
+    /// What is known of one plugin name's IDs. Moments count up when a mod object is made or looked through
+    /// </summary>
+    internal sealed class Name
     {
-        private readonly ulong[]?[]?[] _pages = new ulong[]?[]?[64];
+        // The 24 bits of an object ID, split 8/8/8. Twice the moment, plus one for a record that was made with the ID
+        private int[]?[]?[]? _notes;
+        private int _moment = 1;
+        private int _newestMod;
+        private int _olderModAllocated;
 
-        public void Add(uint id)
+        public int NextMoment() => Interlocked.Increment(ref _moment);
+
+        /// <summary>
+        /// A mod object with this name was made
+        /// </summary>
+        /// <returns>The moment</returns>
+        public int NoteMod()
         {
-            var row = _pages[id >> 18 & 63] ?? Make(ref _pages[id >> 18 & 63], 64);
-            var page = row[id >> 12 & 63] ?? Make(ref row[id >> 12 & 63], 64);
-            ref var word = ref page[id >> 6 & 63];
-            var bit = 1UL << (int)(id & 63);
-            if ((Volatile.Read(ref word) & bit) == 0) Interlocked.Or(ref word, bit);
+            var moment = NextMoment();
+            int newest;
+            while ((newest = Volatile.Read(ref _newestMod)) < moment
+                   && Interlocked.CompareExchange(ref _newestMod, moment, newest) != newest)
+            {
+            }
+            return moment;
         }
 
-        public bool Contains(uint id)
+        /// <summary>
+        /// A mod object gives out an ID
+        /// </summary>
+        /// <param name="made">The moment the mod object was made</param>
+        /// <returns>Whether it is the only one of its name in use: no other was made since, nor gave out an ID</returns>
+        public bool NoteAllocating(int made)
         {
-            var page = Volatile.Read(ref _pages[id >> 18 & 63]) is { } row ? Volatile.Read(ref row[id >> 12 & 63]) : null;
-            return page != null && (Volatile.Read(ref page[id >> 6 & 63]) & 1UL << (int)(id & 63)) != 0;
+            if (Volatile.Read(ref _newestMod) == made) return Volatile.Read(ref _olderModAllocated) < made;
+            Volatile.Write(ref _olderModAllocated, Volatile.Read(ref _moment));
+            return false;
         }
 
-        private static T[] Make<T>(ref T[]? slot, int size)
+        public void Note(uint id, bool made)
         {
-            var made = new T[size];
+            if (id > FormID.FullIdMask) return;
+            var notes = _notes ?? Make(ref _notes);
+            var row = notes[id >> 16] ?? Make(ref notes[id >> 16]);
+            var block = row[id >> 8 & 0xFF] ?? Make(ref row[id >> 8 & 0xFF]);
+            Volatile.Write(ref block[id & 0xFF], Volatile.Read(ref _moment) << 1 | (made ? 1 : 0));
+        }
+
+        /// <summary>
+        /// When a record was last given the ID; 0 if none was
+        /// </summary>
+        /// <param name="id">Object ID</param>
+        /// <param name="made">Whether the record was made with it, rather than read, copied or renumbered</param>
+        public int When(uint id, out bool made)
+        {
+            var note = Volatile.Read(ref _notes) is { } notes
+                && Volatile.Read(ref notes[id >> 16]) is { } row
+                && Volatile.Read(ref row[id >> 8 & 0xFF]) is { } block
+                    ? Volatile.Read(ref block[id & 0xFF])
+                    : 0;
+            made = (note & 1) != 0;
+            return note >> 1;
+        }
+
+        private static T[] Make<T>(ref T[]? slot)
+        {
+            var made = new T[256];
             return Interlocked.CompareExchange(ref slot, made, null) ?? made;
         }
     }
 
-    /// <summary>
-    /// What is known of one plugin name's IDs
-    /// </summary>
-    internal sealed class Plugin
-    {
-        public readonly IdSet Given = new();
-
-        // The IDs records were given in place of another FormKey: a group's cache may list such a record under its old one
-        private IdSet? _changed;
-
-        public IdSet? Changed => Volatile.Read(ref _changed);
-
-        public void NoteChanged(uint id)
-        {
-            (_changed ?? Interlocked.CompareExchange(ref _changed, new IdSet(), null) ?? _changed)!.Add(id);
-        }
-    }
-
-    private static readonly ConcurrentDictionary<ModKey, WeakReference<Plugin>> _plugins = new();
+    private static readonly ConcurrentDictionary<ModKey, WeakReference<Name>> _names = new();
     private static readonly object _lock = new();
 
-    // Names whose sets are gone are taken out when the list has grown this far
+    // Names whose mods are gone are taken out when the list has grown this far
     private static int _pruneAt = 256;
 
-    // Records are made in long runs for one plugin: its set is kept at hand. ModKey names are interned
-    [ThreadStatic] private static string? _lastName;
-    [ThreadStatic] private static ModType _lastType;
-    [ThreadStatic] private static Plugin? _lastPlugin;
+    // How many names were ever listed: what a thread has at hand is looked up again when one came in
+    private static int _listed;
+
+    // Records are made in long runs for one plugin: its notes are kept at hand, or that there are none
+    private sealed class AtHand
+    {
+        public string? ModName;
+        public ModType ModType;
+        public int Listed;
+        public Name? Name;
+
+        // The last ID an allocator gave out on this thread: the record made with it isn't one with an ID of its own
+        public Name? GivenFor;
+        public uint GivenId;
+    }
+
+    [ThreadStatic] private static AtHand? _atHand;
 
     /// <summary>
-    /// The set of a plugin name, made if there is none. Whoever needs it to last holds it
+    /// The notes of a plugin name, made if there are none. Whoever needs them to last holds them
     /// </summary>
-    public static Plugin For(ModKey modKey)
+    public static Name For(ModKey modKey)
     {
-        if (_plugins.TryGetValue(modKey, out var weak) && weak.TryGetTarget(out var plugin)) return plugin;
+        if (_names.TryGetValue(modKey, out var weak) && weak.TryGetTarget(out var name)) return name;
         lock (_lock)
         {
-            if (_plugins.Count >= _pruneAt)
+            if (_names.Count >= _pruneAt)
             {
-                foreach (var entry in _plugins)
+                foreach (var entry in _names)
                 {
-                    if (!entry.Value.TryGetTarget(out _)) _plugins.TryRemove(entry);
+                    if (!entry.Value.TryGetTarget(out _)) _names.TryRemove(entry);
                 }
-                _pruneAt = Math.Max(256, _plugins.Count * 2);
+                _pruneAt = Math.Max(256, _names.Count * 2);
             }
-            // Looked up after the pruning, which takes out a name whose set is gone
-            if (_plugins.TryGetValue(modKey, out weak) && weak.TryGetTarget(out plugin)) return plugin;
-            plugin = new Plugin();
-            if (weak != null) weak.SetTarget(plugin);
-            else _plugins[modKey] = new WeakReference<Plugin>(plugin);
-            return plugin;
+            // Looked up after the pruning, which takes out a name whose notes are gone
+            if (_names.TryGetValue(modKey, out weak) && weak.TryGetTarget(out name)) return name;
+            name = new Name();
+            _names[modKey] = new WeakReference<Name>(name);
+            Interlocked.Increment(ref _listed);
+            return name;
         }
     }
-
-    private static Plugin? Find(ModKey modKey)
-    {
-        return _plugins.TryGetValue(modKey, out var weak) && weak.TryGetTarget(out var plugin) ? plugin : null;
-    }
-
-    /// <summary>
-    /// Whether every record with this FormKey is listed under it in the cache of the group it is in
-    /// </summary>
-    public static bool AreCachesRight(FormKey formKey) => Find(formKey.ModKey)?.Changed?.Contains(formKey.ID) != true;
 
     /// <summary>
     /// A record is given a FormKey
     /// </summary>
-    /// <param name="assigned">The FormKey</param>
-    /// <param name="mayBeListedElsewhere">Whether a group may list the record under another FormKey</param>
-    /// <returns>The set of its plugin name, for the record to hold</returns>
-    public static Plugin? Note(FormKey assigned, bool mayBeListedElsewhere)
+    /// <param name="formKey">The FormKey</param>
+    /// <param name="made">Whether the record is made with it, rather than read, copied or renumbered</param>
+    public static void Note(FormKey formKey, bool made)
     {
-        var name = assigned.ModKey.Name;
-        if (name.Length == 0) return null;
-        if (!ReferenceEquals(name, _lastName) || assigned.ModKey.Type != _lastType || _lastPlugin is not { } plugin)
+        var atHand = _atHand ??= new AtHand();
+        var modKey = formKey.ModKey;
+        var listed = Volatile.Read(ref _listed);
+        if (!ReferenceEquals(modKey.Name, atHand.ModName) || modKey.Type != atHand.ModType || listed != atHand.Listed)
         {
-            plugin = For(assigned.ModKey);
-            _lastName = name;
-            _lastType = assigned.ModKey.Type;
-            _lastPlugin = plugin;
+            atHand.Name = _names.TryGetValue(modKey, out var weak) && weak.TryGetTarget(out var name) ? name : null;
+            atHand.ModName = modKey.Name;
+            atHand.ModType = modKey.Type;
+            atHand.Listed = listed;
         }
-        plugin.Given.Add(assigned.ID);
-        if (mayBeListedElsewhere) plugin.NoteChanged(assigned.ID);
-        return plugin;
+        if (atHand.Name is not { } ids) return;
+        if (atHand.GivenId == formKey.ID && ReferenceEquals(atHand.GivenFor, ids)) return;
+        ids.Note(formKey.ID, made);
     }
 
     /// <summary>
-    /// Whether some record was given this FormKey, in any mod object or in none
+    /// An allocator gives out an ID on this thread
     /// </summary>
-    public static bool Contains(FormKey formKey) => Find(formKey.ModKey)?.Given.Contains(formKey.ID) == true;
+    public static void NoteGiven(Name name, uint id)
+    {
+        var atHand = _atHand ??= new AtHand();
+        atHand.GivenFor = name;
+        atHand.GivenId = id;
+    }
 }

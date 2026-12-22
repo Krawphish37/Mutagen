@@ -93,13 +93,15 @@ public sealed class TextFileSharedFormKeyAllocator : BaseSharedFormKeyAllocator
         }
     }
 
-    public override FormKey GetNextFormKey()
+    public override FormKey GetNextFormKey() => Next(blind: true);
+
+    private FormKey Next(bool blind)
     {
         lock (_lock)
         {
             lock (Mod)
             {
-                return NextFormKey(_state.Value.FormIDSet.Contains);
+                return NextFormKey(blind, _state.Value.FormIDSet.Contains);
             }
         }
     }
@@ -112,10 +114,10 @@ public sealed class TextFileSharedFormKeyAllocator : BaseSharedFormKeyAllocator
             {
                 if (rec.patcherName != ActivePatcherName)
                     throw new ConstraintException($"Attempted to allocate a unique FormKey for {editorID} when it was previously allocated by {rec.patcherName}");
-                return ConfirmSaved(editorID, rec.formKey);
+                return GiveSaved(editorID, rec.formKey);
             }
 
-            var formKey = GetNextFormKey();
+            var formKey = Next(blind: false);
 
             _state.Value.Cache.Add(editorID, (ActivePatcherName, formKey));
 

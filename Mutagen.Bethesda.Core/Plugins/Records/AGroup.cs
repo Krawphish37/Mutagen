@@ -114,7 +114,7 @@ public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
     // Tells the mod's FormKey allocator about an own record, so it never hands out an ID one already uses
     private void NoteOwn(TMajor record)
     {
-        if (SourceMod is AMod mod && record.FormKey.ModKey == mod.ModKey) mod.NoteOwnId(record.FormKey.ID);
+        if (SourceMod is AMod mod && record.FormKey.ModKey == mod.ModKey) mod.Ids.NoteOwn(record.FormKey.ID);
     }
 
     /// <inheritdoc />

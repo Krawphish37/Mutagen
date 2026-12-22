@@ -83,13 +83,15 @@ public sealed class TextFileFormKeyAllocator : BasePersistentFormKeyAllocator
     /// The Mod's header will be incremented to mark the allocated key as "used".
     /// </summary>
     /// <returns>The next FormKey from the Mod</returns>
-    public override FormKey GetNextFormKey()
+    public override FormKey GetNextFormKey() => Next(blind: true);
+
+    private FormKey Next(bool blind)
     {
         lock (_lock)
         {
             lock (Mod)
             {
-                return NextFormKey(_state.Value.FormIDSet.Contains);
+                return NextFormKey(blind, _state.Value.FormIDSet.Contains);
             }
         }
     }
@@ -99,9 +101,9 @@ public sealed class TextFileFormKeyAllocator : BasePersistentFormKeyAllocator
         lock (_lock)
         {
             if (_state.Value.Cache.TryGetValue(editorID, out var id))
-                return ConfirmSaved(editorID, id);
+                return GiveSaved(editorID, id);
 
-            var formKey = GetNextFormKey();
+            var formKey = Next(blind: false);
 
             _state.Value.Cache.Add(editorID, formKey);
 

@@ -58,6 +58,9 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
 
     private uint _patcherID;
 
+    // Not the connection itself: Rollback replaces it
+    private readonly object _lock = new();
+
     private SQLiteFormKeyAllocatorDbContext _connection;
 
     private bool _disposedValue;
@@ -80,23 +83,25 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
         _patcherID = GetOrAddPatcherID(ActivePatcherName);
     }
 
-    public override FormKey GetNextFormKey()
+    public override FormKey GetNextFormKey() => Next(blind: true);
+
+    private FormKey Next(bool blind)
     {
-        lock (_connection)
+        lock (_lock)
         {
             lock (Mod)
             {
                 // TODO maybe track ranges of allocated formIDs to make this go faster?
 
                 // should be $"select 1 from FormIDs where FormID = {id}"
-                return NextFormKey(id => _connection._formIDs.Any(r => r.FormID == id));
+                return NextFormKey(blind, id => _connection._formIDs.Any(r => r.FormID == id));
             }
         }
     }
 
     protected override FormKey GetNextFormKeyNotNull(string editorID)
     {
-        lock (_connection)
+        lock (_lock)
         {
             // should be $"select EditorID, FormID, PatcherID from FormIDs where EditorID = {editorID}"
             var rec = _connection._formIDs.AsNoTracking().FirstOrDefault(r => r.EditorID == editorID);
@@ -106,10 +111,10 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
                 if (_manyPatchers)
                     if (rec.PatcherID != _patcherID)
                         throw new ConstraintException($"Attempted to allocate a unique FormKey for {editorID} when it was previously allocated by {GetPatcherName(rec.PatcherID)}");
-                return ConfirmSaved(editorID, Mod.ModKey.MakeFormKey(rec.FormID));
+                return GiveSaved(editorID, Mod.ModKey.MakeFormKey(rec.FormID));
             }
 
-            var formKey = GetNextFormKey();
+            var formKey = Next(blind: false);
 
             _connection._formIDs.Add(new(editorID, formKey.ID, _patcherID));
 
@@ -119,7 +124,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
 
     private uint GetOrAddPatcherID(string patcherName)
     {
-        lock (_connection)
+        lock (_lock)
         {
             // TODO figure out how to get EF to generate this statement.
             _connection.Database.ExecuteSqlInterpolated($"insert or ignore into Patchers(PatcherName) values ({patcherName})");
@@ -131,7 +136,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
 
     private uint? GetPatcherID(string patcherName)
     {
-        lock (_connection)
+        lock (_lock)
         {
             // should be $"select PatcherID from Patchers where PatcherName = {patcherName}"
             return _connection._patchers.Where(r => r.PatcherName == patcherName).Select(r => r.PatcherID).FirstOrDefault();
@@ -140,7 +145,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
 
     private string GetPatcherName(uint patcherID)
     {
-        lock (_connection)
+        lock (_lock)
         {
             // should be $"select PatcherName from Patchers where PatcherID = {patcherID}"
             return _connection._patchers.Where(r => r.PatcherID == patcherID).Select(r => r.PatcherName).Single();
@@ -158,7 +163,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
 
     private void ClearPatcher(uint patcherID)
     {
-        lock (_connection)
+        lock (_lock)
         {
             // should be $"delete from FormIDs where PatcherID = {patcherID}", but probably isn't.
             _connection._formIDs.RemoveRange(_connection._formIDs.Where(r => r.PatcherID == patcherID));
@@ -167,7 +172,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
 
     public override void Commit()
     {
-        lock (_connection)
+        lock (_lock)
         {
             _connection.SaveChanges();
         }
@@ -184,7 +189,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
 
     public override void Rollback()
     {
-        lock (_connection)
+        lock (_lock)
         {
             lock (this.Mod)
             {

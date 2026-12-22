@@ -21,18 +21,14 @@ public abstract class AMod : IMod
     internal void SetModKey(ModKey modKey)
     {
         _modKey = modKey;
-        _ownIds = HoldOwnIds(modKey);
+        Ids = new ModIds(this, modKey);
     }
 
-    // What the register knows of this mod's own IDs, kept while the mod lives: a record in one of its groups can be listed
-    // under an ID it no longer has, and only this tells the allocator to look
-    private AssignedFormKeys.Plugin? _ownIds;
+    /// <summary>
+    /// What is known of this mod's own object IDs, shared by the allocators set on it
+    /// </summary>
+    internal ModIds Ids { get; private set; }
 
-    private static AssignedFormKeys.Plugin? HoldOwnIds(ModKey modKey)
-    {
-        return modKey.Name.Length == 0 ? null : AssignedFormKeys.For(modKey);
-    }
-    
     /// <inheritdoc />
     public abstract GameRelease GameRelease { get; }
 
@@ -41,6 +37,7 @@ public abstract class AMod : IMod
     protected AMod()
     {
         _modKey = ModKey.Null;
+        Ids = new ModIds(this, _modKey);
         _allocator = new SimpleFormKeyAllocator(this);
     }
 
@@ -51,7 +48,7 @@ public abstract class AMod : IMod
     public AMod(ModKey modKey)
     {
         _modKey = modKey;
-        _ownIds = HoldOwnIds(modKey);
+        Ids = new ModIds(this, modKey);
         _allocator = new SimpleFormKeyAllocator(this);
     }
 
@@ -115,55 +112,14 @@ public abstract class AMod : IMod
     /// <inheritdoc />
     public FormKey GetNextFormKey()
     {
-        var formKey = _allocator.GetNextFormKey();
-        NoteAllocated(formKey);
-        return formKey;
-    }
-
-    // The object IDs an allocator gave out for this mod: a group won't let another record replace one that has such an ID
-    private AssignedFormKeys.IdSet? _allocated;
-
-    /// <summary>
-    /// An allocator gave this FormKey out. Mutagen's own allocators say so themselves, for when they are asked directly
-    /// </summary>
-    internal void NoteAllocated(FormKey formKey)
-    {
-        if (formKey.ModKey != _modKey) return;
-        var allocated = _allocated ?? Interlocked.CompareExchange(ref _allocated, new AssignedFormKeys.IdSet(), null) ?? _allocated;
-        allocated!.Add(formKey.ID);
-    }
-
-    /// <summary>
-    /// Whether an allocator gave this FormKey out for this mod object
-    /// </summary>
-    internal bool WasAllocated(FormKey formKey)
-    {
-        return _allocated is { } allocated && allocated.Contains(formKey.ID) && formKey.ModKey == _modKey;
-    }
-
-    /// <summary>
-    /// An own record was added to a top-level group: the default allocator won't hand out its ID
-    /// </summary>
-    internal void NoteOwnId(uint id)
-    {
-        if (_allocator is SimpleFormKeyAllocator simple) simple.NoteOwnId(id);
-    }
-
-    /// <summary>
-    /// The mod's own records were renumbered (compaction): the default allocator measures them again
-    /// </summary>
-    internal void ResetOwnIds()
-    {
-        if (_allocator is SimpleFormKeyAllocator simple) simple.ResetOwnIds();
+        return _allocator.GetNextFormKey();
     }
 
     /// <inheritdoc />
     public FormKey GetNextFormKey(string? editorID)
     {
         if (editorID == null) return GetNextFormKey();
-        var formKey = _allocator.GetNextFormKey(editorID);
-        NoteAllocated(formKey);
-        return formKey;
+        return _allocator.GetNextFormKey(editorID);
     }
 
     /// <inheritdoc />

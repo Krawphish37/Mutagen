@@ -48,11 +48,11 @@ Persistent allocators (`TextFileFormKeyAllocator`, `TextFileSharedFormKeyAllocat
 3. If in use, increments and checks again until finding an unused FormID
 4. Returns the unused FormID
 
-The ID stays within the mod's size: up to `0xFFF` for a Small master and `0xFFFF` for a Medium one. When the end is reached, the IDs below it that no record of the plugin ever had in this program are used (a removed record's ID is not used again while the record exists), and only when there are none left the allocator throws. A load-order byte in the stored `NextFormID`, as the Creation Kit writes it (`03000800`), is kept there and left out of the count.
+A load-order byte in the stored `NextFormID`, as the Creation Kit writes it (`03000800`), is left out of the count. If the stored value is past the mod's size (the Creation Kit stores `FF001000` in Small masters), counting starts after the mod's highest FormID, or at `0x800`. FormIDs go on past the end of a Small or Medium master's range: writing the mod refuses them, unless it is made a larger master first.
 
 This means blind allocations will automatically skip over any FormIDs that were previously assigned to EditorID-based records. There is no risk of a blind allocation "stealing" a FormKey that the allocator had reserved for a specific EditorID.
 
-A record that is made with an ID of its own after the allocator gave that ID to another one is refused when it is put into a top-level group after the first one: `Set` throws and the record already in the group stays (if the record with its own ID went in first, it is the one that stays and the allocator's record is refused). A copy of the first record, or one with the same EditorID, replaces it as usual. To replace it with something else, remove the first one and add the other.
+A record that you make with a FormID of your own is skipped too, as soon as it is made, wherever you put it. If you make one with a FormID that was already given out, two records have the same FormKey: `Set` then replaces the first one in a top-level group, and writing the mod refuses the duplicate if one of them is nested in another record. To avoid that, take the FormKey from the mod (`GetNextFormKey`).
 
 ### Example Scenario
 Consider this workflow:
@@ -72,7 +72,7 @@ var anotherTemp = mod.Npcs.AddNew();                // Gets 0x803
 The blind allocations never interfere with the EditorID-mapped FormKeys, even if they're requested in a different order than the original run.
 
 ### When a Saved FormID Is Already Taken
-An EditorID always gets its saved FormID back. If a record with another EditorID (or none) already has that FormID in the mod, the allocator throws a `ConstraintException` naming both, rather than hand out a FormKey that two records would share or quietly change a saved one. If the record in the way has the EditorID you ask for, it is taken to be the same record from an earlier run, and the FormKey is given.
+An EditorID always gets its saved FormID back. A record in the mod that has it is taken to be the one from an earlier run, whatever its EditorID is now: you can rename it, or leave the EditorID out, and run again over your own output. The allocator throws a `ConstraintException` only if the same FormID was already given out without an EditorID for this mod, before the persistent allocator was set on it. Set the allocator first.
 
 ### SimpleFormKeyAllocator Caveat
 Note that `SimpleFormKeyAllocator` (the default non-persistent allocator) saves nothing between runs. It never hands out a FormID that a record in the mod holds, but it knows nothing of FormIDs that were saved for an EditorID in an earlier run. If you need to mix EditorID and blind allocations safely across runs, use one of the persistent allocators.

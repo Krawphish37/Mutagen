@@ -207,8 +207,6 @@ public class ModCompactor : IModCompactor
         // so the parent needs to still be there when they are moved
         foreach (var rec in outOfRange.OrderByDescending(GetDepth))
         {
-            // The new ID is given out as the old one was
-            if (rec.Record is MajorRecord { HasAllocatedId: true }) (mod as AMod)?.NoteAllocated(remapped[rec.Record.FormKey]);
             mod.Remove(rec.Record);
             var dup = rec.DuplicateIntoAsNewRecord(mod, remapped[rec.Record.FormKey]);
             // The original is handed back if it could not be removed
@@ -220,7 +218,7 @@ public class ModCompactor : IModCompactor
             }
         }
         // The allocator's measured highest own ID is from before the renumbering
-        (mod as AMod)?.ResetOwnIds();
+        (mod as AMod)?.Ids.Reset();
 
         return remapped;
     }
