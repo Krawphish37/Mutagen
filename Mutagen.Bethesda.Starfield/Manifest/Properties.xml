@@ -6291,9 +6291,9 @@
   <Object name="LocationOwnerData" objType="Subrecord" recordTypes="DATA">
     <Property name="Owner" type="IFormLink&lt;ILocationOwnerGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FactionRank" type="SByte" field="Int8" nullable="false" binary="Normal" offset="4" length="1" />
-    <Property name="EncounterMinLevel" type="SByte" field="Int8" nullable="false" binary="Normal" offset="5" length="1" />
+    <Property name="EncounterMinLevel" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="5" length="1" />
     <Property name="EncounterFlags" type="LocationOwnerData.EncounterFlag" field="Enum" nullable="false" binary="Normal" offset="6" length="1" />
-    <Property name="EncounterMaxLevel" type="SByte" field="Int8" nullable="false" binary="Normal" offset="7" length="1" />
+    <Property name="EncounterMaxLevel" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="7" length="1" />
   </Object>
   <Object name="LocationReference" objType="Subrecord">
     <Property name="Actor" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
