@@ -414,7 +414,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region TransDelta
         public Single TransDelta { get; set; } = default(Single);
-        public static RangeFloat TransDelta_Range = new RangeFloat(0, 1020f);
+        public static RangeFloat TransDelta_Range = new RangeFloat(0, 0.25f);
         #endregion
         #region SunGlare
         public Percent SunGlare { get; set; } = default(Percent);
@@ -451,11 +451,11 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region WindDirection
         public Single WindDirection { get; set; } = default(Single);
-        public static RangeFloat WindDirection_Range = new RangeFloat(0, 255f);
+        public static RangeFloat WindDirection_Range = new RangeFloat(0, 360f);
         #endregion
         #region WindDirectionRange
         public Single WindDirectionRange { get; set; } = default(Single);
-        public static RangeFloat WindDirectionRange_Range = new RangeFloat(0, 255f);
+        public static RangeFloat WindDirectionRange_Range = new RangeFloat(0, 180f);
         #endregion
         #region WindTurbulance
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -7363,8 +7363,8 @@ namespace Mutagen.Bethesda.Fallout4
                     writer: writer,
                     item: item.TransDelta,
                     integerType: FloatIntegerType.Byte,
-                    multiplier: null,
-                    divisor: 4f);
+                    multiplier: 255f,
+                    divisor: 0.25f);
                 PercentBinaryTranslation.Write(
                     writer: writer,
                     item: item.SunGlare,
@@ -7413,14 +7413,14 @@ namespace Mutagen.Bethesda.Fallout4
                     writer: writer,
                     item: item.WindDirection,
                     integerType: FloatIntegerType.Byte,
-                    multiplier: 360f,
-                    divisor: null);
+                    multiplier: 255f,
+                    divisor: 360f);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.WindDirectionRange,
                     integerType: FloatIntegerType.Byte,
-                    multiplier: 180f,
-                    divisor: null);
+                    multiplier: 255f,
+                    divisor: 180f);
                 if (!item.DATADataTypeState.HasFlag(Weather.DATADataType.Break0))
                 {
                     PercentBinaryTranslation.Write(
@@ -7980,8 +7980,8 @@ namespace Mutagen.Bethesda.Fallout4
                     item.TransDelta = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte,
-                        multiplier: 4f,
-                        divisor: null);
+                        multiplier: 0.25f,
+                        divisor: 255f);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SunGlare", true);
@@ -8052,16 +8052,16 @@ namespace Mutagen.Bethesda.Fallout4
                     item.WindDirection = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte,
-                        multiplier: null,
-                        divisor: 360f);
+                        multiplier: 360f,
+                        divisor: 255f);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WindDirectionRange", true);
                     item.WindDirectionRange = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         integerType: FloatIntegerType.Byte,
-                        multiplier: null,
-                        divisor: 180f);
+                        multiplier: 180f,
+                        divisor: 255f);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
@@ -8357,117 +8357,117 @@ namespace Mutagen.Bethesda.Fallout4
         public Weather.NAM0DataType NAM0DataTypeState { get; private set; }
         #region SkyUpperColor
         private int _SkyUpperColorLocation => _NAM0Location!.Value.Min;
-        private bool _SkyUpperColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _SkyUpperColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _SkyUpperColor => _SkyUpperColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_SkyUpperColorLocation).Slice(0, _NAM0Location!.Value.Width - 0), _package) : default;
-        public IWeatherColorGetter SkyUpperColor => _SkyUpperColor ?? new WeatherColor();
+        public partial IWeatherColorGetter GetSkyUpperColorCustom();
+        public IWeatherColorGetter SkyUpperColor => GetSkyUpperColorCustom();
+        partial void CustomSkyUpperColorEndPos();
         #endregion
         #region FogNearColor
-        private int _FogNearColorLocation => _NAM0Location!.Value.Min + 0x20;
-        private bool _FogNearColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _FogNearColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _FogNearColor => _FogNearColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_FogNearColorLocation).Slice(0, _NAM0Location!.Value.Width - 32), _package) : default;
-        public IWeatherColorGetter FogNearColor => _FogNearColor ?? new WeatherColor();
+        private int _FogNearColorLocation => SkyUpperColorEndingPos;
+        public partial IWeatherColorGetter GetFogNearColorCustom();
+        public IWeatherColorGetter FogNearColor => GetFogNearColorCustom();
+        partial void CustomFogNearColorEndPos();
         #endregion
         #region UnknownColor
-        private int _UnknownColorLocation => _NAM0Location!.Value.Min + 0x40;
-        private bool _UnknownColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _UnknownColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _UnknownColor => _UnknownColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_UnknownColorLocation).Slice(0, _NAM0Location!.Value.Width - 64), _package) : default;
-        public IWeatherColorGetter UnknownColor => _UnknownColor ?? new WeatherColor();
+        private int _UnknownColorLocation => FogNearColorEndingPos;
+        public partial IWeatherColorGetter GetUnknownColorCustom();
+        public IWeatherColorGetter UnknownColor => GetUnknownColorCustom();
+        partial void CustomUnknownColorEndPos();
         #endregion
         #region AmbientColor
-        private int _AmbientColorLocation => _NAM0Location!.Value.Min + 0x60;
-        private bool _AmbientColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _AmbientColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _AmbientColor => _AmbientColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_AmbientColorLocation).Slice(0, _NAM0Location!.Value.Width - 96), _package) : default;
-        public IWeatherColorGetter AmbientColor => _AmbientColor ?? new WeatherColor();
+        private int _AmbientColorLocation => UnknownColorEndingPos;
+        public partial IWeatherColorGetter GetAmbientColorCustom();
+        public IWeatherColorGetter AmbientColor => GetAmbientColorCustom();
+        partial void CustomAmbientColorEndPos();
         #endregion
         #region SunlightColor
-        private int _SunlightColorLocation => _NAM0Location!.Value.Min + 0x80;
-        private bool _SunlightColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _SunlightColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _SunlightColor => _SunlightColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_SunlightColorLocation).Slice(0, _NAM0Location!.Value.Width - 128), _package) : default;
-        public IWeatherColorGetter SunlightColor => _SunlightColor ?? new WeatherColor();
+        private int _SunlightColorLocation => AmbientColorEndingPos;
+        public partial IWeatherColorGetter GetSunlightColorCustom();
+        public IWeatherColorGetter SunlightColor => GetSunlightColorCustom();
+        partial void CustomSunlightColorEndPos();
         #endregion
         #region SunColor
-        private int _SunColorLocation => _NAM0Location!.Value.Min + 0xA0;
-        private bool _SunColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _SunColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _SunColor => _SunColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_SunColorLocation).Slice(0, _NAM0Location!.Value.Width - 160), _package) : default;
-        public IWeatherColorGetter SunColor => _SunColor ?? new WeatherColor();
+        private int _SunColorLocation => SunlightColorEndingPos;
+        public partial IWeatherColorGetter GetSunColorCustom();
+        public IWeatherColorGetter SunColor => GetSunColorCustom();
+        partial void CustomSunColorEndPos();
         #endregion
         #region StarsColor
-        private int _StarsColorLocation => _NAM0Location!.Value.Min + 0xC0;
-        private bool _StarsColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _StarsColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _StarsColor => _StarsColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_StarsColorLocation).Slice(0, _NAM0Location!.Value.Width - 192), _package) : default;
-        public IWeatherColorGetter StarsColor => _StarsColor ?? new WeatherColor();
+        private int _StarsColorLocation => SunColorEndingPos;
+        public partial IWeatherColorGetter GetStarsColorCustom();
+        public IWeatherColorGetter StarsColor => GetStarsColorCustom();
+        partial void CustomStarsColorEndPos();
         #endregion
         #region SkyLowerColor
-        private int _SkyLowerColorLocation => _NAM0Location!.Value.Min + 0xE0;
-        private bool _SkyLowerColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _SkyLowerColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _SkyLowerColor => _SkyLowerColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_SkyLowerColorLocation).Slice(0, _NAM0Location!.Value.Width - 224), _package) : default;
-        public IWeatherColorGetter SkyLowerColor => _SkyLowerColor ?? new WeatherColor();
+        private int _SkyLowerColorLocation => StarsColorEndingPos;
+        public partial IWeatherColorGetter GetSkyLowerColorCustom();
+        public IWeatherColorGetter SkyLowerColor => GetSkyLowerColorCustom();
+        partial void CustomSkyLowerColorEndPos();
         #endregion
         #region HorizonColor
-        private int _HorizonColorLocation => _NAM0Location!.Value.Min + 0x100;
-        private bool _HorizonColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _HorizonColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _HorizonColor => _HorizonColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_HorizonColorLocation).Slice(0, _NAM0Location!.Value.Width - 256), _package) : default;
-        public IWeatherColorGetter HorizonColor => _HorizonColor ?? new WeatherColor();
+        private int _HorizonColorLocation => SkyLowerColorEndingPos;
+        public partial IWeatherColorGetter GetHorizonColorCustom();
+        public IWeatherColorGetter HorizonColor => GetHorizonColorCustom();
+        partial void CustomHorizonColorEndPos();
         #endregion
         #region EffectLightingColor
-        private int _EffectLightingColorLocation => _NAM0Location!.Value.Min + 0x120;
-        private bool _EffectLightingColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _EffectLightingColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _EffectLightingColor => _EffectLightingColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_EffectLightingColorLocation).Slice(0, _NAM0Location!.Value.Width - 288), _package) : default;
-        public IWeatherColorGetter EffectLightingColor => _EffectLightingColor ?? new WeatherColor();
+        private int _EffectLightingColorLocation => HorizonColorEndingPos;
+        public partial IWeatherColorGetter GetEffectLightingColorCustom();
+        public IWeatherColorGetter EffectLightingColor => GetEffectLightingColorCustom();
+        partial void CustomEffectLightingColorEndPos();
         #endregion
         #region CloudLodDiffuseColor
-        private int _CloudLodDiffuseColorLocation => _NAM0Location!.Value.Min + 0x140;
-        private bool _CloudLodDiffuseColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _CloudLodDiffuseColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _CloudLodDiffuseColor => _CloudLodDiffuseColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_CloudLodDiffuseColorLocation).Slice(0, _NAM0Location!.Value.Width - 320), _package) : default;
-        public IWeatherColorGetter CloudLodDiffuseColor => _CloudLodDiffuseColor ?? new WeatherColor();
+        private int _CloudLodDiffuseColorLocation => EffectLightingColorEndingPos;
+        public partial IWeatherColorGetter GetCloudLodDiffuseColorCustom();
+        public IWeatherColorGetter CloudLodDiffuseColor => GetCloudLodDiffuseColorCustom();
+        partial void CustomCloudLodDiffuseColorEndPos();
         #endregion
         #region CloudLodAmbientColor
-        private int _CloudLodAmbientColorLocation => _NAM0Location!.Value.Min + 0x160;
-        private bool _CloudLodAmbientColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _CloudLodAmbientColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _CloudLodAmbientColor => _CloudLodAmbientColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_CloudLodAmbientColorLocation).Slice(0, _NAM0Location!.Value.Width - 352), _package) : default;
-        public IWeatherColorGetter CloudLodAmbientColor => _CloudLodAmbientColor ?? new WeatherColor();
+        private int _CloudLodAmbientColorLocation => CloudLodDiffuseColorEndingPos;
+        public partial IWeatherColorGetter GetCloudLodAmbientColorCustom();
+        public IWeatherColorGetter CloudLodAmbientColor => GetCloudLodAmbientColorCustom();
+        partial void CustomCloudLodAmbientColorEndPos();
         #endregion
         #region FogFarColor
-        private int _FogFarColorLocation => _NAM0Location!.Value.Min + 0x180;
-        private bool _FogFarColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _FogFarColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _FogFarColor => _FogFarColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_FogFarColorLocation).Slice(0, _NAM0Location!.Value.Width - 384), _package) : default;
-        public IWeatherColorGetter FogFarColor => _FogFarColor ?? new WeatherColor();
+        private int _FogFarColorLocation => CloudLodAmbientColorEndingPos;
+        public partial IWeatherColorGetter GetFogFarColorCustom();
+        public IWeatherColorGetter FogFarColor => GetFogFarColorCustom();
+        partial void CustomFogFarColorEndPos();
         #endregion
         #region SkyStaticsColor
-        private int _SkyStaticsColorLocation => _NAM0Location!.Value.Min + 0x1A0;
-        private bool _SkyStaticsColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _SkyStaticsColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _SkyStaticsColor => _SkyStaticsColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_SkyStaticsColorLocation).Slice(0, _NAM0Location!.Value.Width - 416), _package) : default;
-        public IWeatherColorGetter SkyStaticsColor => _SkyStaticsColor ?? new WeatherColor();
+        private int _SkyStaticsColorLocation => FogFarColorEndingPos;
+        public partial IWeatherColorGetter GetSkyStaticsColorCustom();
+        public IWeatherColorGetter SkyStaticsColor => GetSkyStaticsColorCustom();
+        partial void CustomSkyStaticsColorEndPos();
         #endregion
         #region WaterMultiplierColor
-        private int _WaterMultiplierColorLocation => _NAM0Location!.Value.Min + 0x1C0;
-        private bool _WaterMultiplierColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _WaterMultiplierColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _WaterMultiplierColor => _WaterMultiplierColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_WaterMultiplierColorLocation).Slice(0, _NAM0Location!.Value.Width - 448), _package) : default;
-        public IWeatherColorGetter WaterMultiplierColor => _WaterMultiplierColor ?? new WeatherColor();
+        private int _WaterMultiplierColorLocation => SkyStaticsColorEndingPos;
+        public partial IWeatherColorGetter GetWaterMultiplierColorCustom();
+        public IWeatherColorGetter WaterMultiplierColor => GetWaterMultiplierColorCustom();
+        partial void CustomWaterMultiplierColorEndPos();
         #endregion
         #region SunGlareColor
-        private int _SunGlareColorLocation => _NAM0Location!.Value.Min + 0x1E0;
-        private bool _SunGlareColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _SunGlareColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _SunGlareColor => _SunGlareColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_SunGlareColorLocation).Slice(0, _NAM0Location!.Value.Width - 480), _package) : default;
-        public IWeatherColorGetter SunGlareColor => _SunGlareColor ?? new WeatherColor();
+        private int _SunGlareColorLocation => WaterMultiplierColorEndingPos;
+        public partial IWeatherColorGetter GetSunGlareColorCustom();
+        public IWeatherColorGetter SunGlareColor => GetSunGlareColorCustom();
+        partial void CustomSunGlareColorEndPos();
         #endregion
         #region MoonGlareColor
-        private int _MoonGlareColorLocation => _NAM0Location!.Value.Min + 0x200;
-        private bool _MoonGlareColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0) && _NAM0Location!.Value.Max - _MoonGlareColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _MoonGlareColor => _MoonGlareColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_MoonGlareColorLocation).Slice(0, _NAM0Location!.Value.Width - 512), _package) : default;
-        public IWeatherColorGetter MoonGlareColor => _MoonGlareColor ?? new WeatherColor();
+        private int _MoonGlareColorLocation => SunGlareColorEndingPos;
+        public partial IWeatherColorGetter GetMoonGlareColorCustom();
+        public IWeatherColorGetter MoonGlareColor => GetMoonGlareColorCustom();
+        partial void CustomMoonGlareColorEndPos();
         #endregion
         #region FogNearHigh
-        private int _FogNearHighLocation => _NAM0Location!.Value.Min + 0x220;
-        private bool _FogNearHigh_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break1) && _NAM0Location!.Value.Max - _FogNearHighLocation + 1 >= 1;
-        private IWeatherColorGetter? _FogNearHigh => _FogNearHigh_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_FogNearHighLocation).Slice(0, _NAM0Location!.Value.Width - 544), _package) : default;
-        public IWeatherColorGetter FogNearHigh => _FogNearHigh ?? new WeatherColor();
+        private int _FogNearHighLocation => MoonGlareColorEndingPos;
+        public partial IWeatherColorGetter GetFogNearHighCustom();
+        public IWeatherColorGetter FogNearHigh => GetFogNearHighCustom();
+        partial void CustomFogNearHighEndPos();
         #endregion
         #region FogFarHigh
-        private int _FogFarHighLocation => _NAM0Location!.Value.Min + 0x240;
-        private bool _FogFarHigh_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break1) && _NAM0Location!.Value.Max - _FogFarHighLocation + 1 >= 1;
-        private IWeatherColorGetter? _FogFarHigh => _FogFarHigh_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_FogFarHighLocation).Slice(0, _NAM0Location!.Value.Width - 576), _package) : default;
-        public IWeatherColorGetter FogFarHigh => _FogFarHigh ?? new WeatherColor();
+        private int _FogFarHighLocation => FogNearHighEndingPos;
+        public partial IWeatherColorGetter GetFogFarHighCustom();
+        public IWeatherColorGetter FogFarHigh => GetFogFarHighCustom();
+        partial void CustomFogFarHighEndPos();
         #endregion
         #region NAM4
         private int? _NAM4Location;
@@ -8580,7 +8580,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region TransDelta
         private int _TransDeltaLocation => _DATALocation!.Value.Min + 0x3;
         private bool _TransDelta_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TransDeltaLocation + 1 >= 1;
-        public Single TransDelta => _TransDelta_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_TransDeltaLocation, 1), FloatIntegerType.Byte, multiplier: 4f, divisor: null) : default(Single);
+        public Single TransDelta => _TransDelta_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_TransDeltaLocation, 1), FloatIntegerType.Byte, multiplier: 0.25f, divisor: 255f) : default(Single);
         #endregion
         #region SunGlare
         private int _SunGlareLocation => _DATALocation!.Value.Min + 0x4;
@@ -8640,12 +8640,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region WindDirection
         private int _WindDirectionLocation => _DATALocation!.Value.Min + 0x11;
         private bool _WindDirection_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _WindDirectionLocation + 1 >= 1;
-        public Single WindDirection => _WindDirection_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_WindDirectionLocation, 1), FloatIntegerType.Byte, multiplier: null, divisor: 360f) : default(Single);
+        public Single WindDirection => _WindDirection_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_WindDirectionLocation, 1), FloatIntegerType.Byte, multiplier: 360f, divisor: 255f) : default(Single);
         #endregion
         #region WindDirectionRange
         private int _WindDirectionRangeLocation => _DATALocation!.Value.Min + 0x12;
         private bool _WindDirectionRange_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _WindDirectionRangeLocation + 1 >= 1;
-        public Single WindDirectionRange => _WindDirectionRange_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_WindDirectionRangeLocation, 1), FloatIntegerType.Byte, multiplier: null, divisor: 180f) : default(Single);
+        public Single WindDirectionRange => _WindDirectionRange_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_WindDirectionRangeLocation, 1), FloatIntegerType.Byte, multiplier: 180f, divisor: 255f) : default(Single);
         #endregion
         #region WindTurbulance
         private int _WindTurbulanceLocation => _DATALocation!.Value.Min + 0x13;
@@ -8855,11 +8855,13 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     _NAM0Location = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
                     var subLen = _package.MetaData.Constants.SubrecordHeader(_recordData.Slice((stream.Position - offset))).ContentLength;
-                    if (subLen <= 0x120)
+                    var ret = this;
+                    var package = _package;
+                    if (subLen <= ret.HorizonColorEndingPos - _NAM0Location!.Value.Min)
                     {
                         this.NAM0DataTypeState |= Weather.NAM0DataType.Break0;
                     }
-                    if (subLen <= 0x220)
+                    if (subLen <= ret.MoonGlareColorEndingPos - _NAM0Location!.Value.Min)
                     {
                         this.NAM0DataTypeState |= Weather.NAM0DataType.Break1;
                     }

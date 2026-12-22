@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public WeatherColor.VersioningBreaks Versioning { get; set; } = default(WeatherColor.VersioningBreaks);
-        #endregion
         #region Sunrise
         public Color Sunrise { get; set; } = default(Color);
         #endregion
@@ -118,7 +115,6 @@ namespace Mutagen.Bethesda.Fallout4
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Versioning = initialValue;
                 this.Sunrise = initialValue;
                 this.Day = initialValue;
                 this.Sunset = initialValue;
@@ -130,7 +126,6 @@ namespace Mutagen.Bethesda.Fallout4
             }
 
             public Mask(
-                TItem Versioning,
                 TItem Sunrise,
                 TItem Day,
                 TItem Sunset,
@@ -140,7 +135,6 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EarlySunset,
                 TItem LateSunset)
             {
-                this.Versioning = Versioning;
                 this.Sunrise = Sunrise;
                 this.Day = Day;
                 this.Sunset = Sunset;
@@ -160,7 +154,6 @@ namespace Mutagen.Bethesda.Fallout4
             #endregion
 
             #region Members
-            public TItem Versioning;
             public TItem Sunrise;
             public TItem Day;
             public TItem Sunset;
@@ -181,7 +174,6 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.Sunrise, rhs.Sunrise)) return false;
                 if (!object.Equals(this.Day, rhs.Day)) return false;
                 if (!object.Equals(this.Sunset, rhs.Sunset)) return false;
@@ -195,7 +187,6 @@ namespace Mutagen.Bethesda.Fallout4
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Versioning);
                 hash.Add(this.Sunrise);
                 hash.Add(this.Day);
                 hash.Add(this.Sunset);
@@ -212,7 +203,6 @@ namespace Mutagen.Bethesda.Fallout4
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Versioning)) return false;
                 if (!eval(this.Sunrise)) return false;
                 if (!eval(this.Day)) return false;
                 if (!eval(this.Sunset)) return false;
@@ -228,7 +218,6 @@ namespace Mutagen.Bethesda.Fallout4
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Versioning)) return true;
                 if (eval(this.Sunrise)) return true;
                 if (eval(this.Day)) return true;
                 if (eval(this.Sunset)) return true;
@@ -251,7 +240,6 @@ namespace Mutagen.Bethesda.Fallout4
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Versioning = eval(this.Versioning);
                 obj.Sunrise = eval(this.Sunrise);
                 obj.Day = eval(this.Day);
                 obj.Sunset = eval(this.Sunset);
@@ -278,10 +266,6 @@ namespace Mutagen.Bethesda.Fallout4
                 sb.AppendLine($"{nameof(WeatherColor.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Versioning ?? true)
-                    {
-                        sb.AppendItem(Versioning, "Versioning");
-                    }
                     if (printMask?.Sunrise ?? true)
                     {
                         sb.AppendItem(Sunrise, "Sunrise");
@@ -338,7 +322,6 @@ namespace Mutagen.Bethesda.Fallout4
                     return _warnings;
                 }
             }
-            public Exception? Versioning;
             public Exception? Sunrise;
             public Exception? Day;
             public Exception? Sunset;
@@ -355,8 +338,6 @@ namespace Mutagen.Bethesda.Fallout4
                 WeatherColor_FieldIndex enu = (WeatherColor_FieldIndex)index;
                 switch (enu)
                 {
-                    case WeatherColor_FieldIndex.Versioning:
-                        return Versioning;
                     case WeatherColor_FieldIndex.Sunrise:
                         return Sunrise;
                     case WeatherColor_FieldIndex.Day:
@@ -383,9 +364,6 @@ namespace Mutagen.Bethesda.Fallout4
                 WeatherColor_FieldIndex enu = (WeatherColor_FieldIndex)index;
                 switch (enu)
                 {
-                    case WeatherColor_FieldIndex.Versioning:
-                        this.Versioning = ex;
-                        break;
                     case WeatherColor_FieldIndex.Sunrise:
                         this.Sunrise = ex;
                         break;
@@ -420,9 +398,6 @@ namespace Mutagen.Bethesda.Fallout4
                 WeatherColor_FieldIndex enu = (WeatherColor_FieldIndex)index;
                 switch (enu)
                 {
-                    case WeatherColor_FieldIndex.Versioning:
-                        this.Versioning = (Exception?)obj;
-                        break;
                     case WeatherColor_FieldIndex.Sunrise:
                         this.Sunrise = (Exception?)obj;
                         break;
@@ -455,7 +430,6 @@ namespace Mutagen.Bethesda.Fallout4
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Versioning != null) return true;
                 if (Sunrise != null) return true;
                 if (Day != null) return true;
                 if (Sunset != null) return true;
@@ -490,9 +464,6 @@ namespace Mutagen.Bethesda.Fallout4
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Versioning, "Versioning");
-                }
-                {
                     sb.AppendItem(Sunrise, "Sunrise");
                 }
                 {
@@ -524,7 +495,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.Sunrise = this.Sunrise.Combine(rhs.Sunrise);
                 ret.Day = this.Day.Combine(rhs.Day);
                 ret.Sunset = this.Sunset.Combine(rhs.Sunset);
@@ -556,7 +526,6 @@ namespace Mutagen.Bethesda.Fallout4
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Versioning;
             public bool Sunrise;
             public bool Day;
             public bool Sunset;
@@ -574,7 +543,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Versioning = defaultOn;
                 this.Sunrise = defaultOn;
                 this.Day = defaultOn;
                 this.Sunset = defaultOn;
@@ -598,7 +566,6 @@ namespace Mutagen.Bethesda.Fallout4
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Versioning, null));
                 ret.Add((Sunrise, null));
                 ret.Add((Day, null));
                 ret.Add((Sunset, null));
@@ -614,14 +581,6 @@ namespace Mutagen.Bethesda.Fallout4
                 return new TranslationMask(defaultOn: defaultOn, onOverall: defaultOn);
             }
 
-        }
-        #endregion
-
-        #region Mutagen
-        [Flags]
-        public enum VersioningBreaks
-        {
-            Break0 = 1
         }
         #endregion
 
@@ -687,7 +646,6 @@ namespace Mutagen.Bethesda.Fallout4
         ILoquiObjectSetter<IWeatherColor>,
         IWeatherColorGetter
     {
-        new WeatherColor.VersioningBreaks Versioning { get; set; }
         new Color Sunrise { get; set; }
         new Color Day { get; set; }
         new Color Sunset { get; set; }
@@ -710,7 +668,6 @@ namespace Mutagen.Bethesda.Fallout4
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => WeatherColor_Registration.Instance;
-        WeatherColor.VersioningBreaks Versioning { get; }
         Color Sunrise { get; }
         Color Day { get; }
         Color Sunset { get; }
@@ -888,15 +845,14 @@ namespace Mutagen.Bethesda.Fallout4
     #region Field Index
     internal enum WeatherColor_FieldIndex
     {
-        Versioning = 0,
-        Sunrise = 1,
-        Day = 2,
-        Sunset = 3,
-        Night = 4,
-        EarlySunrise = 5,
-        LateSunrise = 6,
-        EarlySunset = 7,
-        LateSunset = 8,
+        Sunrise = 0,
+        Day = 1,
+        Sunset = 2,
+        Night = 3,
+        EarlySunrise = 4,
+        LateSunrise = 5,
+        EarlySunset = 6,
+        LateSunset = 7,
     }
     #endregion
 
@@ -907,9 +863,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 9;
+        public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 9;
+        public const ushort FieldCount = 8;
 
         public static readonly Type MaskType = typeof(WeatherColor.Mask<>);
 
@@ -975,7 +931,6 @@ namespace Mutagen.Bethesda.Fallout4
         public void Clear(IWeatherColor item)
         {
             ClearPartial();
-            item.Versioning = default(WeatherColor.VersioningBreaks);
             item.Sunrise = default(Color);
             item.Day = default(Color);
             item.Sunset = default(Color);
@@ -1033,7 +988,6 @@ namespace Mutagen.Bethesda.Fallout4
             WeatherColor.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Versioning = item.Versioning == rhs.Versioning;
             ret.Sunrise = item.Sunrise.ColorOnlyEquals(rhs.Sunrise);
             ret.Day = item.Day.ColorOnlyEquals(rhs.Day);
             ret.Sunset = item.Sunset.ColorOnlyEquals(rhs.Sunset);
@@ -1086,10 +1040,6 @@ namespace Mutagen.Bethesda.Fallout4
             StructuredStringBuilder sb,
             WeatherColor.Mask<bool>? printMask = null)
         {
-            if (printMask?.Versioning ?? true)
-            {
-                sb.AppendItem(item.Versioning, "Versioning");
-            }
             if (printMask?.Sunrise ?? true)
             {
                 sb.AppendItem(item.Sunrise, "Sunrise");
@@ -1131,10 +1081,6 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)WeatherColor_FieldIndex.Versioning) ?? true))
-            {
-                if (lhs.Versioning != rhs.Versioning) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)WeatherColor_FieldIndex.Sunrise) ?? true))
             {
                 if (!lhs.Sunrise.ColorOnlyEquals(rhs.Sunrise)) return false;
@@ -1173,7 +1119,6 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(IWeatherColorGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Versioning);
             hash.Add(item.Sunrise.ToArgb());
             hash.Add(item.Day.ToArgb());
             hash.Add(item.Sunset.ToArgb());
@@ -1214,10 +1159,6 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)WeatherColor_FieldIndex.Versioning) ?? true))
-            {
-                item.Versioning = rhs.Versioning;
-            }
             if ((copyMask?.GetShouldTranslate((int)WeatherColor_FieldIndex.Sunrise) ?? true))
             {
                 item.Sunrise = rhs.Sunrise;
@@ -1234,7 +1175,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Night = rhs.Night;
             }
-            if (rhs.Versioning.HasFlag(WeatherColor.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)WeatherColor_FieldIndex.EarlySunrise) ?? true))
             {
                 item.EarlySunrise = rhs.EarlySunrise;
@@ -1351,9 +1291,12 @@ namespace Mutagen.Bethesda.Fallout4
 #region Mutagen
 namespace Mutagen.Bethesda.Fallout4
 {
-    internal partial class WeatherColor_Registration : IBinaryFactory<WeatherColor>
+    internal partial class WeatherColor_Registration :
+        IBinaryFactory<WeatherColor>,
+        IBinaryOverlayFactory<IWeatherColorGetter>
     {
         WeatherColor IBinaryFactory<WeatherColor>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => WeatherColor.CreateFromBinary(frame, translationParams);
+        IWeatherColorGetter IBinaryOverlayFactory<IWeatherColorGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WeatherColorBinaryOverlay.WeatherColorFactory(stream, package, translationParams);
     }
 }
 
@@ -1382,17 +1325,26 @@ namespace Mutagen.Bethesda.Fallout4
             ColorBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Night);
-            if (!item.Versioning.HasFlag(WeatherColor.VersioningBreaks.Break0))
+            if (writer.MetaData.FormVersion!.Value >= 110)
             {
                 ColorBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.EarlySunrise);
+            }
+            if (writer.MetaData.FormVersion!.Value >= 110)
+            {
                 ColorBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.LateSunrise);
+            }
+            if (writer.MetaData.FormVersion!.Value >= 110)
+            {
                 ColorBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.EarlySunset);
+            }
+            if (writer.MetaData.FormVersion!.Value >= 110)
+            {
                 ColorBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.LateSunset);
@@ -1442,23 +1394,30 @@ namespace Mutagen.Bethesda.Fallout4
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Night");
             item.Night = frame.ReadColor(ColorBinaryType.Alpha);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (frame.Complete)
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 110)) ValuePositionRecorder.Field(frame, "EarlySunrise");
+            if (frame.MetaData.FormVersion!.Value >= 110)
             {
-                item.Versioning |= WeatherColor.VersioningBreaks.Break0;
-                return;
+                item.EarlySunrise = frame.ReadColor(ColorBinaryType.Alpha);
             }
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EarlySunrise");
-            item.EarlySunrise = frame.ReadColor(ColorBinaryType.Alpha);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LateSunrise");
-            item.LateSunrise = frame.ReadColor(ColorBinaryType.Alpha);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EarlySunset");
-            item.EarlySunset = frame.ReadColor(ColorBinaryType.Alpha);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LateSunset");
-            item.LateSunset = frame.ReadColor(ColorBinaryType.Alpha);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 110)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 110)) ValuePositionRecorder.Field(frame, "LateSunrise");
+            if (frame.MetaData.FormVersion!.Value >= 110)
+            {
+                item.LateSunrise = frame.ReadColor(ColorBinaryType.Alpha);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 110)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 110)) ValuePositionRecorder.Field(frame, "EarlySunset");
+            if (frame.MetaData.FormVersion!.Value >= 110)
+            {
+                item.EarlySunset = frame.ReadColor(ColorBinaryType.Alpha);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 110)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 110)) ValuePositionRecorder.Field(frame, "LateSunset");
+            if (frame.MetaData.FormVersion!.Value >= 110)
+            {
+                item.LateSunset = frame.ReadColor(ColorBinaryType.Alpha);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 110)) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1524,15 +1483,26 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
 
-        public WeatherColor.VersioningBreaks Versioning { get; private set; }
         public Color Sunrise => _structData.Slice(0x0, 0x4).ReadColor(ColorBinaryType.Alpha);
         public Color Day => _structData.Slice(0x4, 0x4).ReadColor(ColorBinaryType.Alpha);
         public Color Sunset => _structData.Slice(0x8, 0x4).ReadColor(ColorBinaryType.Alpha);
         public Color Night => _structData.Slice(0xC, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Color EarlySunrise => _structData.Length <= 0x10 ? default(Color) : _structData.Slice(0x10, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Color LateSunrise => _structData.Length <= 0x14 ? default(Color) : _structData.Slice(0x14, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Color EarlySunset => _structData.Length <= 0x18 ? default(Color) : _structData.Slice(0x18, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Color LateSunset => _structData.Length <= 0x1C ? default(Color) : _structData.Slice(0x1C, 0x4).ReadColor(ColorBinaryType.Alpha);
+        #region EarlySunrise
+        public Color EarlySunrise => _package.FormVersion!.FormVersion!.Value >= 110 ? _structData.Slice(0x10, 0x4).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        int EarlySunriseVersioningOffset => _package.FormVersion!.FormVersion!.Value < 110 ? -4 : 0;
+        #endregion
+        #region LateSunrise
+        public Color LateSunrise => _package.FormVersion!.FormVersion!.Value >= 110 ? _structData.Slice(EarlySunriseVersioningOffset + 0x14, 0x4).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        int LateSunriseVersioningOffset => EarlySunriseVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 110 ? -4 : 0);
+        #endregion
+        #region EarlySunset
+        public Color EarlySunset => _package.FormVersion!.FormVersion!.Value >= 110 ? _structData.Slice(LateSunriseVersioningOffset + 0x18, 0x4).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        int EarlySunsetVersioningOffset => LateSunriseVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 110 ? -4 : 0);
+        #endregion
+        #region LateSunset
+        public Color LateSunset => _package.FormVersion!.FormVersion!.Value >= 110 ? _structData.Slice(EarlySunsetVersioningOffset + 0x1C, 0x4).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        int LateSunsetVersioningOffset => EarlySunsetVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 110 ? -4 : 0);
+        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1552,23 +1522,19 @@ namespace Mutagen.Bethesda.Fallout4
         public static IWeatherColorGetter WeatherColorFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
-            int finalPos,
             TypedParseParams translationParams = default)
         {
             stream = ExtractTypelessSubrecordStructMemory(
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: finalPos - stream.Position,
+                length: 0x20,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
             var ret = new WeatherColorBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            if (ret._structData.Length <= 0x10)
-            {
-                ret.Versioning |= WeatherColor.VersioningBreaks.Break0;
-            }
+            stream.Position += ret.LateSunsetVersioningOffset + 0x20;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,
@@ -1584,7 +1550,6 @@ namespace Mutagen.Bethesda.Fallout4
             return WeatherColorFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
-                finalPos: slice.Length,
                 translationParams: translationParams);
         }
 

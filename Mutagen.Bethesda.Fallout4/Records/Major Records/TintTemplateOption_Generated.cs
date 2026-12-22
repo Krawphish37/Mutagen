@@ -157,6 +157,11 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Single? ITintTemplateOptionGetter.Default => this.Default;
         #endregion
+        #region DefaultIndex
+        public UInt32? DefaultIndex { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        UInt32? ITintTemplateOptionGetter.DefaultIndex => this.DefaultIndex;
+        #endregion
 
         #region To String
 
@@ -205,6 +210,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.BlendOperation = initialValue;
                 this.TemplateColors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TintTemplateColor.Mask<TItem>?>>?>(initialValue, []);
                 this.Default = initialValue;
+                this.DefaultIndex = initialValue;
             }
 
             public Mask(
@@ -216,7 +222,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Textures,
                 TItem BlendOperation,
                 TItem TemplateColors,
-                TItem Default)
+                TItem Default,
+                TItem DefaultIndex)
             {
                 this.Slot = Slot;
                 this.Index = Index;
@@ -227,6 +234,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.BlendOperation = BlendOperation;
                 this.TemplateColors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TintTemplateColor.Mask<TItem>?>>?>(TemplateColors, []);
                 this.Default = Default;
+                this.DefaultIndex = DefaultIndex;
             }
 
             #pragma warning disable CS8618
@@ -247,6 +255,7 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem BlendOperation;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TintTemplateColor.Mask<TItem>?>>?>? TemplateColors;
             public TItem Default;
+            public TItem DefaultIndex;
             #endregion
 
             #region Equals
@@ -268,6 +277,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.BlendOperation, rhs.BlendOperation)) return false;
                 if (!object.Equals(this.TemplateColors, rhs.TemplateColors)) return false;
                 if (!object.Equals(this.Default, rhs.Default)) return false;
+                if (!object.Equals(this.DefaultIndex, rhs.DefaultIndex)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -282,6 +292,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.BlendOperation);
                 hash.Add(this.TemplateColors);
                 hash.Add(this.Default);
+                hash.Add(this.DefaultIndex);
                 return hash.ToHashCode();
             }
 
@@ -331,6 +342,7 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
                 if (!eval(this.Default)) return false;
+                if (!eval(this.DefaultIndex)) return false;
                 return true;
             }
             #endregion
@@ -379,6 +391,7 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
                 if (eval(this.Default)) return true;
+                if (eval(this.DefaultIndex)) return true;
                 return false;
             }
             #endregion
@@ -443,6 +456,7 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
                 obj.Default = eval(this.Default);
+                obj.DefaultIndex = eval(this.DefaultIndex);
             }
             #endregion
 
@@ -544,6 +558,10 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(Default, "Default");
                     }
+                    if (printMask?.DefaultIndex ?? true)
+                    {
+                        sb.AppendItem(DefaultIndex, "DefaultIndex");
+                    }
                 }
             }
             #endregion
@@ -577,6 +595,7 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? BlendOperation;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TintTemplateColor.ErrorMask?>>?>? TemplateColors;
             public Exception? Default;
+            public Exception? DefaultIndex;
             #endregion
 
             #region IErrorMask
@@ -603,6 +622,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return TemplateColors;
                     case TintTemplateOption_FieldIndex.Default:
                         return Default;
+                    case TintTemplateOption_FieldIndex.DefaultIndex:
+                        return DefaultIndex;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -639,6 +660,9 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case TintTemplateOption_FieldIndex.Default:
                         this.Default = ex;
+                        break;
+                    case TintTemplateOption_FieldIndex.DefaultIndex:
+                        this.DefaultIndex = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -677,6 +701,9 @@ namespace Mutagen.Bethesda.Fallout4
                     case TintTemplateOption_FieldIndex.Default:
                         this.Default = (Exception?)obj;
                         break;
+                    case TintTemplateOption_FieldIndex.DefaultIndex:
+                        this.DefaultIndex = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -694,6 +721,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (BlendOperation != null) return true;
                 if (TemplateColors != null) return true;
                 if (Default != null) return true;
+                if (DefaultIndex != null) return true;
                 return false;
             }
             #endregion
@@ -793,6 +821,9 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     sb.AppendItem(Default, "Default");
                 }
+                {
+                    sb.AppendItem(DefaultIndex, "DefaultIndex");
+                }
             }
             #endregion
 
@@ -810,6 +841,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.BlendOperation = this.BlendOperation.Combine(rhs.BlendOperation);
                 ret.TemplateColors = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TintTemplateColor.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.TemplateColors?.Overall, rhs.TemplateColors?.Overall), Noggog.ExceptionExt.Combine(this.TemplateColors?.Specific, rhs.TemplateColors?.Specific));
                 ret.Default = this.Default.Combine(rhs.Default);
+                ret.DefaultIndex = this.DefaultIndex.Combine(rhs.DefaultIndex);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -842,6 +874,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool BlendOperation;
             public TintTemplateColor.TranslationMask? TemplateColors;
             public bool Default;
+            public bool DefaultIndex;
             #endregion
 
             #region Ctors
@@ -858,6 +891,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Textures = defaultOn;
                 this.BlendOperation = defaultOn;
                 this.Default = defaultOn;
+                this.DefaultIndex = defaultOn;
             }
 
             #endregion
@@ -882,6 +916,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((BlendOperation, null));
                 ret.Add((TemplateColors == null ? DefaultOn : !TemplateColors.GetCrystal().CopyNothing, TemplateColors?.GetCrystal()));
                 ret.Add((Default, null));
+                ret.Add((DefaultIndex, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -981,6 +1016,7 @@ namespace Mutagen.Bethesda.Fallout4
         new BlendOperation? BlendOperation { get; set; }
         new ExtendedList<TintTemplateColor>? TemplateColors { get; set; }
         new Single? Default { get; set; }
+        new UInt32? DefaultIndex { get; set; }
     }
 
     public partial interface ITintTemplateOptionGetter :
@@ -1015,6 +1051,7 @@ namespace Mutagen.Bethesda.Fallout4
         BlendOperation? BlendOperation { get; }
         IReadOnlyList<ITintTemplateColorGetter>? TemplateColors { get; }
         Single? Default { get; }
+        UInt32? DefaultIndex { get; }
 
     }
 
@@ -1193,6 +1230,7 @@ namespace Mutagen.Bethesda.Fallout4
         BlendOperation = 6,
         TemplateColors = 7,
         Default = 8,
+        DefaultIndex = 9,
     }
     #endregion
 
@@ -1203,9 +1241,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 9;
+        public const ushort AdditionalFieldCount = 10;
 
-        public const ushort FieldCount = 9;
+        public const ushort FieldCount = 10;
 
         public static readonly Type MaskType = typeof(TintTemplateOption.Mask<>);
 
@@ -1300,6 +1338,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.BlendOperation = default;
             item.TemplateColors = null;
             item.Default = default;
+            item.DefaultIndex = default;
         }
         
         #region Mutagen
@@ -1342,6 +1381,7 @@ namespace Mutagen.Bethesda.Fallout4
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
+                fillStructs: TintTemplateOptionBinaryCreateTranslation.FillBinaryStructs,
                 fillTyped: TintTemplateOptionBinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
@@ -1390,6 +1430,7 @@ namespace Mutagen.Bethesda.Fallout4
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Default = item.Default.EqualsWithin(rhs.Default);
+            ret.DefaultIndex = item.DefaultIndex == rhs.DefaultIndex;
         }
         
         public string Print(
@@ -1505,6 +1546,11 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(DefaultItem, "Default");
             }
+            if ((printMask?.DefaultIndex ?? true)
+                && item.DefaultIndex is {} DefaultIndexItem)
+            {
+                sb.AppendItem(DefaultIndexItem, "DefaultIndex");
+            }
         }
         
         #region Equals and Hash
@@ -1550,6 +1596,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.Default.EqualsWithin(rhs.Default)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)TintTemplateOption_FieldIndex.DefaultIndex) ?? true))
+            {
+                if (lhs.DefaultIndex != rhs.DefaultIndex) return false;
+            }
             return true;
         }
         
@@ -1588,6 +1638,10 @@ namespace Mutagen.Bethesda.Fallout4
             if (item.Default is {} Defaultitem)
             {
                 hash.Add(Defaultitem);
+            }
+            if (item.DefaultIndex is {} DefaultIndexitem)
+            {
+                hash.Add(DefaultIndexitem);
             }
             return hash.ToHashCode();
         }
@@ -1744,6 +1798,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Default = rhs.Default;
             }
+            if ((copyMask?.GetShouldTranslate((int)TintTemplateOption_FieldIndex.DefaultIndex) ?? true))
+            {
+                item.DefaultIndex = rhs.DefaultIndex;
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,
@@ -1864,6 +1922,12 @@ namespace Mutagen.Bethesda.Fallout4
     {
         public static readonly TintTemplateOptionBinaryWriteTranslation Instance = new();
 
+        public static void WriteEmbedded(
+            ITintTemplateOptionGetter item,
+            MutagenWriter writer)
+        {
+        }
+
         public static void WriteRecordTypes(
             ITintTemplateOptionGetter item,
             MutagenWriter writer,
@@ -1927,10 +1991,22 @@ namespace Mutagen.Bethesda.Fallout4
                         writer: subWriter,
                         translationParams: conv);
                 });
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            TintTemplateOptionBinaryWriteTranslation.WriteBinaryTTEDParsing(
                 writer: writer,
-                item: item.Default,
-                header: translationParams.ConvertToCustom(RecordTypes.TTED));
+                item: item);
+        }
+
+        public static partial void WriteBinaryTTEDParsingCustom(
+            MutagenWriter writer,
+            ITintTemplateOptionGetter item);
+
+        public static void WriteBinaryTTEDParsing(
+            MutagenWriter writer,
+            ITintTemplateOptionGetter item)
+        {
+            WriteBinaryTTEDParsingCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1938,6 +2014,9 @@ namespace Mutagen.Bethesda.Fallout4
             ITintTemplateOptionGetter item,
             TypedWriteParams translationParams)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer);
             WriteRecordTypes(
                 item: item,
                 writer: writer,
@@ -1960,6 +2039,12 @@ namespace Mutagen.Bethesda.Fallout4
     internal partial class TintTemplateOptionBinaryCreateTranslation
     {
         public static readonly TintTemplateOptionBinaryCreateTranslation Instance = new TintTemplateOptionBinaryCreateTranslation();
+
+        public static void FillBinaryStructs(
+            ITintTemplateOption item,
+            MutagenFrame frame)
+        {
+        }
 
         public static ParseResult FillBinaryRecordTypes(
             ITintTemplateOption item,
@@ -2065,16 +2150,22 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.TTED:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Default");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Default = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "TTEDParsing");
+                    return TintTemplateOptionBinaryCreateTranslation.FillBinaryTTEDParsingCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TintTemplateOption_FieldIndex.Default;
                 }
                 default:
                     return ParseResult.Stop;
             }
         }
+
+        public static partial ParseResult FillBinaryTTEDParsingCustom(
+            MutagenFrame frame,
+            ITintTemplateOption item,
+            PreviousParse lastParsed);
 
     }
 
@@ -2175,9 +2266,11 @@ namespace Mutagen.Bethesda.Fallout4
         public BlendOperation? BlendOperation => EnumBinaryTranslation<BlendOperation, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_BlendOperationLocation, _recordData, _package, 4);
         #endregion
         public IReadOnlyList<ITintTemplateColorGetter>? TemplateColors { get; private set; }
-        #region Default
-        private int? _DefaultLocation;
-        public Single? Default => _DefaultLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DefaultLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
+        #region TTEDParsing
+        public partial ParseResult TTEDParsingCustomParse(
+            OverlayStream stream,
+            int offset,
+            PreviousParse lastParsed);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2304,8 +2397,10 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.TTED:
                 {
-                    _DefaultLocation = (stream.Position - offset);
-                    return (int)TintTemplateOption_FieldIndex.Default;
+                    return TTEDParsingCustomParse(
+                        stream,
+                        offset,
+                        lastParsed: lastParsed);
                 }
                 default:
                     return ParseResult.Stop;

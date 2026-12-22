@@ -1116,12 +1116,13 @@
   <Object name="EnableParentReference" objType="Subrecord">
     <Property name="Actor" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Ref" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Grid" type="P2Int16" field="P2Int16" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="SetEnableStateToOppositeOfParent" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="8" length="1" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
   </Object>
   <Object name="EncounterZone" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="ECZN">
     <Property name="Owner" type="IFormLink&lt;IOwnerGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
     <Property name="Location" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
-    <Property name="Rank" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="8" length="1" />
+    <Property name="Rank" type="SByte" field="Int8" nullable="false" binary="Normal" data="DATA" offset="8" length="1" />
     <Property name="MinLevel" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="9" length="1" />
     <Property name="Flags" type="EncounterZone.Flag" field="Enum" nullable="false" binary="Normal" data="DATA" offset="10" length="1" />
     <Property name="MaxLevel" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="11" length="1" />
@@ -2238,33 +2239,42 @@
   <Object name="MovementType" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="MOVT">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="MNAM" />
     <Property name="LeftStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="0" length="4" />
-    <Property name="LeftWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="4" length="4" />
-    <Property name="LeftRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="8" length="4" />
-    <Property name="LeftSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="12" length="4" />
-    <Property name="RightStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="16" length="4" />
-    <Property name="RightWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="20" length="4" />
-    <Property name="RightRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="24" length="4" />
-    <Property name="RightSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="28" length="4" />
-    <Property name="ForwardStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="32" length="4" />
-    <Property name="ForwardWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="36" length="4" />
-    <Property name="ForwardRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="40" length="4" />
-    <Property name="ForwardSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="44" length="4" />
-    <Property name="BackStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="48" length="4" />
-    <Property name="BackWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="52" length="4" />
-    <Property name="BackRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="56" length="4" />
-    <Property name="BackSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="60" length="4" />
-    <Property name="PitchStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="64" length="4" />
-    <Property name="PitchWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="68" length="4" />
-    <Property name="PitchRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="72" length="4" />
-    <Property name="PitchSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="76" length="4" />
-    <Property name="RollStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="80" length="4" />
-    <Property name="RollWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="84" length="4" />
-    <Property name="RollRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="88" length="4" />
-    <Property name="RollSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="92" length="4" />
-    <Property name="YawStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="96" length="4" />
-    <Property name="YawWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="100" length="4" />
-    <Property name="YawRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="104" length="4" />
-    <Property name="YawSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" offset="108" length="4" />
+    <Property name="LeftWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="LeftRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="LeftSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="RightStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="RightWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="RightRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="RightSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="ForwardStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="ForwardWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="ForwardRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="ForwardSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="BackStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="BackWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="BackRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="Unknown1" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="Unknown3" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="Unknown4" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="Unknown5" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="Unknown6" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="Unknown7" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="Unknown8" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="Unknown9" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="BackSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="PitchStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="PitchWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="PitchRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="PitchSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="RollStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="RollWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="RollRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="RollSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="YawStanding" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="YawWalk" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="YawRun" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
+    <Property name="YawSprint" type="Single" field="Float" nullable="false" binary="Normal" data="SPED" />
     <Property name="AnimationChangeThresholds" type="AnimationChangeThresholds" field="Loqui" nullable="true" binary="Normal" subrecords="INAM" />
     <Property name="FloatHeight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="JNAM" />
     <Property name="FlightAngleGain" type="Single" field="Float" nullable="true" binary="Normal" subrecords="LNAM" />
@@ -2593,8 +2603,8 @@
     <Property name="DoNotUseAll" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="6" length="1" />
   </Object>
   <Object name="ObjectModIntProperty" baseClass="AObjectModProperty" objType="Subrecord" generics="T">
-    <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="5" length="4" />
-    <Property name="Value2" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="9" length="4" />
+    <Property name="Value" type="Int32" field="Int32" nullable="false" binary="Normal" offset="5" length="4" />
+    <Property name="Value2" type="Int32" field="Int32" nullable="false" binary="Normal" offset="9" length="4" />
     <Property name="FunctionType" type="ObjectModProperty.FloatFunctionType" field="Enum" nullable="false" binary="Normal" offset="13" length="4" />
   </Object>
   <Object name="ObjectModItem" objType="Subrecord">
@@ -3603,7 +3613,9 @@
     <Property name="Packages" type="ExtendedList&lt;IFormLinkGetter&lt;IPackageGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="PNAM" />
     <Property name="Topic" type="IFormLinkNullable&lt;IDialogTopicGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DATA" />
     <Step name="HTIDParsing" subrecords="HTID" />
-    <Property name="LoopingMax" type="Single" field="Float" nullable="true" binary="Normal" subrecords="DMAX" />
+    <Step name="DMAXParsing" fills="LoopingMax,OutputModel" subrecords="DMAX" />
+    <Property name="LoopingMax" type="Single" field="Float" nullable="true" binary="NoGeneration" filledBy="DMAXParsing" />
+    <Property name="OutputModel" type="IFormLinkNullable&lt;ISoundOutputModelGetter&gt;" field="FormLink" nullable="true" binary="NoGeneration" filledBy="DMAXParsing" />
     <Property name="LoopingMin" type="Single" field="Float" nullable="true" binary="Normal" subrecords="DMIN" />
     <Property name="Camera" type="SceneCamera" field="Loqui" nullable="true" binary="Normal" subrecords="CRIS" />
     <Property name="Emotion" type="Emotion" field="Enum" nullable="true" binary="Normal" subrecords="DEMO" />
@@ -3623,7 +3635,7 @@
     <Property name="PlaySound" type="IFormLinkNullable&lt;ISoundDescriptorGetter&gt;" field="FormLink" nullable="true" binary="Normal" offset="0" length="4" />
   </Object>
   <Object name="SceneActor" objType="Subrecord" recordTypes="ALID">
-    <Property name="ID" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="ALID" />
+    <Property name="ID" type="Int32" field="Int32" nullable="false" binary="Normal" subrecords="ALID" />
     <Property name="Flags" type="SceneActor.Flag" field="Enum" nullable="false" binary="Normal" subrecords="LNAM" />
     <Property name="BehaviorFlags" type="SceneActor.BehaviorFlag" field="Enum" nullable="false" binary="Normal" subrecords="DNAM" />
   </Object>
@@ -4103,7 +4115,9 @@
     <Property name="Textures" type="ExtendedList&lt;IAssetLink&lt;Fallout4TextureAssetType&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="TTET" />
     <Property name="BlendOperation" type="BlendOperation" field="Enum" nullable="true" binary="Normal" subrecords="TTEB" />
     <Property name="TemplateColors" type="ExtendedList&lt;TintTemplateColor&gt;" field="List" nullable="true" binary="Normal" subrecords="TTEC" />
-    <Property name="Default" type="Single" field="Float" nullable="true" binary="Normal" subrecords="TTED" />
+    <Step name="TTEDParsing" fills="Default,DefaultIndex" subrecords="TTED" />
+    <Property name="Default" type="Single" field="Float" nullable="true" binary="NoGeneration" filledBy="TTEDParsing" />
+    <Property name="DefaultIndex" type="UInt32" field="UInt32" nullable="true" binary="NoGeneration" filledBy="TTEDParsing" />
   </Object>
   <Object name="TopicReference" baseClass="ATopicReference" objType="Subrecord" recordTypes="PDTO">
     <Property name="Reference" type="IFormLink&lt;IDialogTopicGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -4365,25 +4379,25 @@
     <Step name="CloudXSpeeds" subrecords="QNAM" />
     <Step name="CloudColors" subrecords="PNAM" />
     <Step name="CloudAlphas" subrecords="JNAM" />
-    <Property name="SkyUpperColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="0" length="32" />
-    <Property name="FogNearColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="32" length="32" />
-    <Property name="UnknownColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="64" length="32" />
-    <Property name="AmbientColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="96" length="32" />
-    <Property name="SunlightColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="128" length="32" />
-    <Property name="SunColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="160" length="32" />
-    <Property name="StarsColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="192" length="32" />
-    <Property name="SkyLowerColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="224" length="32" />
-    <Property name="HorizonColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="256" length="32" />
-    <Property name="EffectLightingColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="288" length="32" />
-    <Property name="CloudLodDiffuseColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="320" length="32" />
-    <Property name="CloudLodAmbientColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="352" length="32" />
-    <Property name="FogFarColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="384" length="32" />
-    <Property name="SkyStaticsColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="416" length="32" />
-    <Property name="WaterMultiplierColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="448" length="32" />
-    <Property name="SunGlareColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="480" length="32" />
-    <Property name="MoonGlareColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="512" length="32" />
-    <Property name="FogNearHigh" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="544" length="32" />
-    <Property name="FogFarHigh" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="576" length="32" />
+    <Property name="SkyUpperColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" offset="0" />
+    <Property name="FogNearColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="UnknownColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="AmbientColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="SunlightColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="SunColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="StarsColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="SkyLowerColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="HorizonColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="EffectLightingColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="CloudLodDiffuseColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="CloudLodAmbientColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="FogFarColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="SkyStaticsColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="WaterMultiplierColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="SunGlareColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="MoonGlareColor" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="FogNearHigh" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
+    <Property name="FogFarHigh" type="WeatherColor" field="Loqui" nullable="false" binary="Normal" data="NAM0" />
     <Property name="NAM4" type="Single[]" field="Array" nullable="true" binary="Normal" subrecords="NAM4" />
     <Property name="FogDistanceDayNear" type="Single" field="Float" nullable="false" binary="Normal" data="FNAM" offset="0" length="4" />
     <Property name="FogDistanceDayFar" type="Single" field="Float" nullable="false" binary="Normal" data="FNAM" offset="4" length="4" />
@@ -4464,16 +4478,14 @@
     <Property name="LateSunset" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="WeatherColor" objType="Subrecord">
-    <Property name="Versioning" type="WeatherColor.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="Sunrise" type="Color" field="Color" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Day" type="Color" field="Color" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Sunset" type="Color" field="Color" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Night" type="Color" field="Color" nullable="false" binary="Normal" offset="12" length="4" />
-    <Break />
     <Property name="EarlySunrise" type="Color" field="Color" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="LateSunrise" type="Color" field="Color" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="EarlySunset" type="Color" field="Color" nullable="false" binary="Normal" offset="24" length="4" />
-    <Property name="LateSunset" type="Color" field="Color" nullable="false" binary="Normal" offset="28" length="4" />
+    <Property name="LateSunrise" type="Color" field="Color" nullable="false" binary="Normal" />
+    <Property name="EarlySunset" type="Color" field="Color" nullable="false" binary="Normal" />
+    <Property name="LateSunset" type="Color" field="Color" nullable="false" binary="Normal" />
   </Object>
   <Object name="WeatherGodRays" objType="Subrecord" recordTypes="WGDR">
     <Property name="GodRaySunrise" type="IFormLink&lt;IGodRaysGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -4504,7 +4516,7 @@
     <Property name="Global" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="WorldDefaultLevelData" objType="Subrecord" recordTypes="WLEV">
-    <Property name="NorthwestCellCoords" type="P2UInt8" field="P2UInt8" nullable="false" binary="Normal" data="WLEV" offset="0" length="2" />
+    <Property name="NorthwestCellCoords" type="P2Int16" field="P2Int16" nullable="false" binary="Custom" data="WLEV" offset="0" length="2" reader="NorthwestCellCoords" />
     <Property name="NorthwestCellSize" type="P2UInt8" field="P2UInt8" nullable="false" binary="Normal" data="WLEV" offset="2" length="2" />
     <Property name="Data" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="WLEV" />
   </Object>

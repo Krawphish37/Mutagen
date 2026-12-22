@@ -104,7 +104,8 @@
     <Fields>
       <Data recordType="WLEV">
         <Fields>
-          <P2UInt8 name="NorthwestCellCoords" />
+          <!-- Two signed bytes (000B0F:DLCCoast.esm holds F0 10, -16 and 16, as its MNAM says) -->
+          <P2Int16 name="NorthwestCellCoords" binary="Custom" byteLength="2" />
           <P2UInt8 name="NorthwestCellSize" />
         </Fields>
       </Data>

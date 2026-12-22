@@ -52,7 +52,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region ID
-        public UInt32 ID { get; set; } = default(UInt32);
+        public Int32 ID { get; set; } = default(Int32);
         #endregion
         #region Flags
         public SceneActor.Flag Flags { get; set; } = default(SceneActor.Flag);
@@ -480,7 +480,7 @@ namespace Mutagen.Bethesda.Fallout4
         ILoquiObjectSetter<ISceneActor>,
         ISceneActorGetter
     {
-        new UInt32 ID { get; set; }
+        new Int32 ID { get; set; }
         new SceneActor.Flag Flags { get; set; }
         new SceneActor.BehaviorFlag BehaviorFlags { get; set; }
     }
@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Fallout4
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => SceneActor_Registration.Instance;
-        UInt32 ID { get; }
+        Int32 ID { get; }
         SceneActor.Flag Flags { get; }
         SceneActor.BehaviorFlag BehaviorFlags { get; }
 
@@ -763,7 +763,7 @@ namespace Mutagen.Bethesda.Fallout4
         public void Clear(ISceneActor item)
         {
             ClearPartial();
-            item.ID = default(UInt32);
+            item.ID = default(Int32);
             item.Flags = default(SceneActor.Flag);
             item.BehaviorFlags = default(SceneActor.BehaviorFlag);
         }
@@ -1073,7 +1073,7 @@ namespace Mutagen.Bethesda.Fallout4
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.ID,
                 header: translationParams.ConvertToCustom(RecordTypes.ALID));
@@ -1134,7 +1134,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (lastParsed.ShortCircuit((int)SceneActor_FieldIndex.ID, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ID");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ID = frame.ReadUInt32();
+                    item.ID = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SceneActor_FieldIndex.ID;
                 }
@@ -1228,7 +1228,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         #region ID
         private int? _IDLocation;
-        public UInt32 ID => _IDLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _IDLocation.Value, _package.MetaData.Constants)) : default(UInt32);
+        public Int32 ID => _IDLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _IDLocation.Value, _package.MetaData.Constants)) : default(Int32);
         #endregion
         #region Flags
         private int? _FlagsLocation;

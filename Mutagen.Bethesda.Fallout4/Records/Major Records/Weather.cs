@@ -31,9 +31,13 @@ partial class WeatherBinaryCreateTranslation
 {
     public const int TextureIntBase = 0x58543030;
     public static uint OldVersion = 109;
-    public static int NumLayersOld => 16;
     public static int NumLayersNew => 32;
-    public static int NumLayers(uint formVersion) => formVersion <= OldVersion ? NumLayersOld : NumLayersNew;
+
+    /// <summary>
+    /// An old weather stores 4 times of day a color, not 8 (M102): in DefaultWeather (00015E:Fallout4.esm, version 109) the
+    /// layers NAM1 enables, 0 to 3 and 12, are the ones filled at 16 bytes a layer. Its 32 layers are as many as a new one's.
+    /// </summary>
+    public static bool HasFourTimes(uint formVersion) => formVersion <= OldVersion;
 
     public static float ConvertToSpeed(byte b)
     {
@@ -61,9 +65,20 @@ partial class WeatherBinaryCreateTranslation
     public static void FillBinaryCloudAlphas(MutagenFrame frame, CloudLayer[] clouds, uint formVersion)
     {
         frame.ReadSubrecordHeader();
-        for (int i = 0; i < NumLayers(formVersion); i++)
+        for (int i = 0; i < NumLayersNew; i++)
         {
             if (frame.Complete) break;
+            if (HasFourTimes(formVersion))
+            {
+                clouds[i].Alphas = new WeatherAlpha()
+                {
+                    Sunrise = frame.ReadFloat(),
+                    Day = frame.ReadFloat(),
+                    Sunset = frame.ReadFloat(),
+                    Night = frame.ReadFloat(),
+                };
+                continue;
+            }
             clouds[i].Alphas = new WeatherAlpha()
             {
                 Sunrise = frame.ReadFloat(),
@@ -88,9 +103,20 @@ partial class WeatherBinaryCreateTranslation
     {
         var rec = frame.ReadSubrecordHeader();
         frame = frame.SpawnWithLength(rec.ContentLength);
-        for (int i = 0; i < NumLayers(formVersion); i++)
+        for (int i = 0; i < NumLayersNew; i++)
         {
             if (frame.Complete) return;
+            if (HasFourTimes(formVersion))
+            {
+                clouds[i].Colors = new WeatherColor()
+                {
+                    Sunrise = frame.ReadColor(ColorBinaryType.Alpha),
+                    Day = frame.ReadColor(ColorBinaryType.Alpha),
+                    Sunset = frame.ReadColor(ColorBinaryType.Alpha),
+                    Night = frame.ReadColor(ColorBinaryType.Alpha),
+                };
+                continue;
+            }
             clouds[i].Colors = new WeatherColor()
             {
                 Sunrise = frame.ReadColor(ColorBinaryType.Alpha),
@@ -280,7 +306,8 @@ partial class WeatherBinaryWriteTranslation
             }
         }
 
-        var numLayers = WeatherBinaryCreateTranslation.NumLayers(item.FormVersion);
+        var numLayers = WeatherBinaryCreateTranslation.NumLayersNew;
+        var fourTimes = WeatherBinaryCreateTranslation.HasFourTimes(item.FormVersion);
 
         // Write colors
         if (colors.Any(a => a != null))
@@ -292,7 +319,7 @@ partial class WeatherBinaryWriteTranslation
                     var color = colors[i];
                     if (color == null)
                     {
-                        writer.WriteZeros((uint)numLayers);
+                        writer.WriteZeros(fourTimes ? 16u : 32u);
                     }
                     else
                     {
@@ -300,6 +327,7 @@ partial class WeatherBinaryWriteTranslation
                         ColorBinaryTranslation.Instance.Write(writer, color.Day);
                         ColorBinaryTranslation.Instance.Write(writer, color.Sunset);
                         ColorBinaryTranslation.Instance.Write(writer, color.Night);
+                        if (fourTimes) continue;
                         ColorBinaryTranslation.Instance.Write(writer, color.EarlySunrise);
                         ColorBinaryTranslation.Instance.Write(writer, color.LateSunrise);
                         ColorBinaryTranslation.Instance.Write(writer, color.EarlySunset);
@@ -319,7 +347,7 @@ partial class WeatherBinaryWriteTranslation
                     var alpha = alphas[i];
                     if (alpha == null)
                     {
-                        writer.WriteZeros(32);
+                        writer.WriteZeros(fourTimes ? 16u : 32u);
                     }
                     else
                     {
@@ -327,6 +355,7 @@ partial class WeatherBinaryWriteTranslation
                         writer.Write(alpha.Day);
                         writer.Write(alpha.Sunset);
                         writer.Write(alpha.Night);
+                        if (fourTimes) continue;
                         writer.Write(alpha.EarlySunrise);
                         writer.Write(alpha.LateSunrise);
                         writer.Write(alpha.EarlySunset);
@@ -429,6 +458,55 @@ partial class WeatherBinaryOverlay
     public IReadOnlyList<ICloudLayerGetter> Clouds => _clouds;
 
     int? _directionalLoc;
+
+    // NAM0's colors stand one after another, each as long as the form version's times of day
+    private int ColorsEnd(int count) => (_NAM0Location?.Min ?? 0)
+        + count * (WeatherBinaryCreateTranslation.HasFourTimes(FormVersion) ? 16 : 32);
+
+    private IWeatherColorGetter ColorAt(int index)
+    {
+        if (_NAM0Location is not { } loc || ColorsEnd(index) > loc.Max) return new WeatherColor();
+        return WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(ColorsEnd(index), loc.Max + 1 - ColorsEnd(index)), _package);
+    }
+
+    public partial IWeatherColorGetter GetSkyUpperColorCustom() => ColorAt(0);
+    public partial IWeatherColorGetter GetFogNearColorCustom() => ColorAt(1);
+    public partial IWeatherColorGetter GetUnknownColorCustom() => ColorAt(2);
+    public partial IWeatherColorGetter GetAmbientColorCustom() => ColorAt(3);
+    public partial IWeatherColorGetter GetSunlightColorCustom() => ColorAt(4);
+    public partial IWeatherColorGetter GetSunColorCustom() => ColorAt(5);
+    public partial IWeatherColorGetter GetStarsColorCustom() => ColorAt(6);
+    public partial IWeatherColorGetter GetSkyLowerColorCustom() => ColorAt(7);
+    public partial IWeatherColorGetter GetHorizonColorCustom() => ColorAt(8);
+    public partial IWeatherColorGetter GetEffectLightingColorCustom() => ColorAt(9);
+    public partial IWeatherColorGetter GetCloudLodDiffuseColorCustom() => ColorAt(10);
+    public partial IWeatherColorGetter GetCloudLodAmbientColorCustom() => ColorAt(11);
+    public partial IWeatherColorGetter GetFogFarColorCustom() => ColorAt(12);
+    public partial IWeatherColorGetter GetSkyStaticsColorCustom() => ColorAt(13);
+    public partial IWeatherColorGetter GetWaterMultiplierColorCustom() => ColorAt(14);
+    public partial IWeatherColorGetter GetSunGlareColorCustom() => ColorAt(15);
+    public partial IWeatherColorGetter GetMoonGlareColorCustom() => ColorAt(16);
+    public partial IWeatherColorGetter GetFogNearHighCustom() => ColorAt(17);
+    public partial IWeatherColorGetter GetFogFarHighCustom() => ColorAt(18);
+
+    private int SkyUpperColorEndingPos => ColorsEnd(1);
+    private int FogNearColorEndingPos => ColorsEnd(2);
+    private int UnknownColorEndingPos => ColorsEnd(3);
+    private int AmbientColorEndingPos => ColorsEnd(4);
+    private int SunlightColorEndingPos => ColorsEnd(5);
+    private int SunColorEndingPos => ColorsEnd(6);
+    private int StarsColorEndingPos => ColorsEnd(7);
+    private int SkyLowerColorEndingPos => ColorsEnd(8);
+    private int HorizonColorEndingPos => ColorsEnd(9);
+    private int EffectLightingColorEndingPos => ColorsEnd(10);
+    private int CloudLodDiffuseColorEndingPos => ColorsEnd(11);
+    private int CloudLodAmbientColorEndingPos => ColorsEnd(12);
+    private int FogFarColorEndingPos => ColorsEnd(13);
+    private int SkyStaticsColorEndingPos => ColorsEnd(14);
+    private int WaterMultiplierColorEndingPos => ColorsEnd(15);
+    private int SunGlareColorEndingPos => ColorsEnd(16);
+    private int MoonGlareColorEndingPos => ColorsEnd(17);
+    private int FogNearHighEndingPos => ColorsEnd(18);
 
     partial void CloudsCustomParse(OverlayStream stream, int finalPos, int offset, RecordType type, PreviousParse lastParsed)
     {

@@ -33,7 +33,8 @@ partial class NavigationMapInfoBinaryCreateTranslation
             item.Parent = new NavigationMapInfoWorldspaceParent()
             {
                 Worldspace = worldspace.ToLink<IWorldspaceGetter>(),
-                Coord = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(frame),
+                // Stored Y then X: 19,888 entries fit their own location so, none the other way (M102)
+                Coord = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(frame, swapCoords: true),
             };
         }
     }
@@ -60,7 +61,7 @@ partial class NavigationMapInfoBinaryWriteTranslation
         {
             case INavigationMapInfoWorldspaceParentGetter wrldSpace:
                 FormKeyBinaryTranslation.Instance.Write(writer, wrldSpace.Worldspace);
-                P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, wrldSpace.Coord);
+                P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, wrldSpace.Coord, swapCoords: true);
                 break;
             case INavigationMapInfoCellParentGetter cellParent:
                 FormKeyBinaryTranslation.Instance.Write(writer, FormLinkInformation.Null);
@@ -98,9 +99,7 @@ partial class NavigationMapInfoBinaryOverlay
             return new NavigationMapInfoWorldspaceParent()
             {
                 Worldspace = worldspace.ToLink<IWorldspaceGetter>(),
-                Coord = new P2Int16(
-                    BinaryPrimitives.ReadInt16LittleEndian(_structData.Span.Slice(IslandEndingPos + 0x8)),
-                    BinaryPrimitives.ReadInt16LittleEndian(_structData.Span.Slice(IslandEndingPos + 0xA)))
+                Coord = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Span.Slice(IslandEndingPos + 0x8, 4), swapCoords: true)
             };
         }
     }

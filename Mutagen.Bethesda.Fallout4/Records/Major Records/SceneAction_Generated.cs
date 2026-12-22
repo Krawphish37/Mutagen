@@ -350,6 +350,16 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Single? ISceneActionGetter.LoopingMax => this.LoopingMax;
         #endregion
+        #region OutputModel
+        private readonly IFormLinkNullable<ISoundOutputModelGetter> _OutputModel = new FormLinkNullable<ISoundOutputModelGetter>();
+        public IFormLinkNullable<ISoundOutputModelGetter> OutputModel
+        {
+            get => _OutputModel;
+            set => _OutputModel.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<ISoundOutputModelGetter> ISceneActionGetter.OutputModel => this.OutputModel;
+        #endregion
         #region LoopingMin
         public Single? LoopingMin { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -503,6 +513,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Packages = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Topic = initialValue;
                 this.LoopingMax = initialValue;
+                this.OutputModel = initialValue;
                 this.LoopingMin = initialValue;
                 this.Camera = new MaskItem<TItem, SceneCamera.Mask<TItem>?>(initialValue, new SceneCamera.Mask<TItem>(initialValue));
                 this.Emotion = initialValue;
@@ -548,6 +559,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Packages,
                 TItem Topic,
                 TItem LoopingMax,
+                TItem OutputModel,
                 TItem LoopingMin,
                 TItem Camera,
                 TItem Emotion,
@@ -591,6 +603,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Packages = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Packages, []);
                 this.Topic = Topic;
                 this.LoopingMax = LoopingMax;
+                this.OutputModel = OutputModel;
                 this.LoopingMin = LoopingMin;
                 this.Camera = new MaskItem<TItem, SceneCamera.Mask<TItem>?>(Camera, new SceneCamera.Mask<TItem>(Camera));
                 this.Emotion = Emotion;
@@ -644,6 +657,7 @@ namespace Mutagen.Bethesda.Fallout4
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Packages;
             public TItem Topic;
             public TItem LoopingMax;
+            public TItem OutputModel;
             public TItem LoopingMin;
             public MaskItem<TItem, SceneCamera.Mask<TItem>?>? Camera { get; set; }
             public TItem Emotion;
@@ -698,6 +712,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.Packages, rhs.Packages)) return false;
                 if (!object.Equals(this.Topic, rhs.Topic)) return false;
                 if (!object.Equals(this.LoopingMax, rhs.LoopingMax)) return false;
+                if (!object.Equals(this.OutputModel, rhs.OutputModel)) return false;
                 if (!object.Equals(this.LoopingMin, rhs.LoopingMin)) return false;
                 if (!object.Equals(this.Camera, rhs.Camera)) return false;
                 if (!object.Equals(this.Emotion, rhs.Emotion)) return false;
@@ -745,6 +760,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.Packages);
                 hash.Add(this.Topic);
                 hash.Add(this.LoopingMax);
+                hash.Add(this.OutputModel);
                 hash.Add(this.LoopingMin);
                 hash.Add(this.Camera);
                 hash.Add(this.Emotion);
@@ -830,6 +846,7 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 if (!eval(this.Topic)) return false;
                 if (!eval(this.LoopingMax)) return false;
+                if (!eval(this.OutputModel)) return false;
                 if (!eval(this.LoopingMin)) return false;
                 if (Camera != null)
                 {
@@ -932,6 +949,7 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 if (eval(this.Topic)) return true;
                 if (eval(this.LoopingMax)) return true;
+                if (eval(this.OutputModel)) return true;
                 if (eval(this.LoopingMin)) return true;
                 if (Camera != null)
                 {
@@ -1046,6 +1064,7 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 obj.Topic = eval(this.Topic);
                 obj.LoopingMax = eval(this.LoopingMax);
+                obj.OutputModel = eval(this.OutputModel);
                 obj.LoopingMin = eval(this.LoopingMin);
                 obj.Camera = this.Camera == null ? null : new MaskItem<R, SceneCamera.Mask<R>?>(eval(this.Camera.Overall), this.Camera.Specific?.Translate(eval));
                 obj.Emotion = eval(this.Emotion);
@@ -1267,6 +1286,10 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(LoopingMax, "LoopingMax");
                     }
+                    if (printMask?.OutputModel ?? true)
+                    {
+                        sb.AppendItem(OutputModel, "OutputModel");
+                    }
                     if (printMask?.LoopingMin ?? true)
                     {
                         sb.AppendItem(LoopingMin, "LoopingMin");
@@ -1377,6 +1400,7 @@ namespace Mutagen.Bethesda.Fallout4
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Packages;
             public Exception? Topic;
             public Exception? LoopingMax;
+            public Exception? OutputModel;
             public Exception? LoopingMin;
             public MaskItem<Exception?, SceneCamera.ErrorMask?>? Camera;
             public Exception? Emotion;
@@ -1460,6 +1484,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return Topic;
                     case SceneAction_FieldIndex.LoopingMax:
                         return LoopingMax;
+                    case SceneAction_FieldIndex.OutputModel:
+                        return OutputModel;
                     case SceneAction_FieldIndex.LoopingMin:
                         return LoopingMin;
                     case SceneAction_FieldIndex.Camera:
@@ -1586,6 +1612,9 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case SceneAction_FieldIndex.LoopingMax:
                         this.LoopingMax = ex;
+                        break;
+                    case SceneAction_FieldIndex.OutputModel:
+                        this.OutputModel = ex;
                         break;
                     case SceneAction_FieldIndex.LoopingMin:
                         this.LoopingMin = ex;
@@ -1723,6 +1752,9 @@ namespace Mutagen.Bethesda.Fallout4
                     case SceneAction_FieldIndex.LoopingMax:
                         this.LoopingMax = (Exception?)obj;
                         break;
+                    case SceneAction_FieldIndex.OutputModel:
+                        this.OutputModel = (Exception?)obj;
+                        break;
                     case SceneAction_FieldIndex.LoopingMin:
                         this.LoopingMin = (Exception?)obj;
                         break;
@@ -1791,6 +1823,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Packages != null) return true;
                 if (Topic != null) return true;
                 if (LoopingMax != null) return true;
+                if (OutputModel != null) return true;
                 if (LoopingMin != null) return true;
                 if (Camera != null) return true;
                 if (Emotion != null) return true;
@@ -1972,6 +2005,9 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(LoopingMax, "LoopingMax");
                 }
                 {
+                    sb.AppendItem(OutputModel, "OutputModel");
+                }
+                {
                     sb.AppendItem(LoopingMin, "LoopingMin");
                 }
                 Camera?.Print(sb);
@@ -2052,6 +2088,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Packages = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Packages?.Overall, rhs.Packages?.Overall), Noggog.ExceptionExt.Combine(this.Packages?.Specific, rhs.Packages?.Specific));
                 ret.Topic = this.Topic.Combine(rhs.Topic);
                 ret.LoopingMax = this.LoopingMax.Combine(rhs.LoopingMax);
+                ret.OutputModel = this.OutputModel.Combine(rhs.OutputModel);
                 ret.LoopingMin = this.LoopingMin.Combine(rhs.LoopingMin);
                 ret.Camera = this.Camera.Combine(rhs.Camera, (l, r) => l.Combine(r));
                 ret.Emotion = this.Emotion.Combine(rhs.Emotion);
@@ -2117,6 +2154,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Packages;
             public bool Topic;
             public bool LoopingMax;
+            public bool OutputModel;
             public bool LoopingMin;
             public SceneCamera.TranslationMask? Camera;
             public bool Emotion;
@@ -2166,6 +2204,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Packages = defaultOn;
                 this.Topic = defaultOn;
                 this.LoopingMax = defaultOn;
+                this.OutputModel = defaultOn;
                 this.LoopingMin = defaultOn;
                 this.Emotion = defaultOn;
                 this.EmotionValue = defaultOn;
@@ -2221,6 +2260,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Packages, null));
                 ret.Add((Topic, null));
                 ret.Add((LoopingMax, null));
+                ret.Add((OutputModel, null));
                 ret.Add((LoopingMin, null));
                 ret.Add((Camera != null ? Camera.OnOverall : DefaultOn, Camera?.GetCrystal()));
                 ret.Add((Emotion, null));
@@ -2346,6 +2386,7 @@ namespace Mutagen.Bethesda.Fallout4
         new ExtendedList<IFormLinkGetter<IPackageGetter>> Packages { get; }
         new IFormLinkNullable<IDialogTopicGetter> Topic { get; set; }
         new Single? LoopingMax { get; set; }
+        new IFormLinkNullable<ISoundOutputModelGetter> OutputModel { get; set; }
         new Single? LoopingMin { get; set; }
         new SceneCamera? Camera { get; set; }
         new Emotion? Emotion { get; set; }
@@ -2410,6 +2451,7 @@ namespace Mutagen.Bethesda.Fallout4
         IReadOnlyList<IFormLinkGetter<IPackageGetter>> Packages { get; }
         IFormLinkNullableGetter<IDialogTopicGetter> Topic { get; }
         Single? LoopingMax { get; }
+        IFormLinkNullableGetter<ISoundOutputModelGetter> OutputModel { get; }
         Single? LoopingMin { get; }
         ISceneCameraGetter? Camera { get; }
         Emotion? Emotion { get; }
@@ -2621,15 +2663,16 @@ namespace Mutagen.Bethesda.Fallout4
         Packages = 30,
         Topic = 31,
         LoopingMax = 32,
-        LoopingMin = 33,
-        Camera = 34,
-        Emotion = 35,
-        EmotionValue = 36,
-        PlayerHeadTrackingActorIds = 37,
-        DialogueSubtype = 38,
-        AnimArchType = 39,
-        AudioOutputOverride = 40,
-        Unused = 41,
+        OutputModel = 33,
+        LoopingMin = 34,
+        Camera = 35,
+        Emotion = 36,
+        EmotionValue = 37,
+        PlayerHeadTrackingActorIds = 38,
+        DialogueSubtype = 39,
+        AnimArchType = 40,
+        AudioOutputOverride = 41,
+        Unused = 42,
     }
     #endregion
 
@@ -2640,9 +2683,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 42;
+        public const ushort AdditionalFieldCount = 43;
 
-        public const ushort FieldCount = 42;
+        public const ushort FieldCount = 43;
 
         public static readonly Type MaskType = typeof(SceneAction.Mask<>);
 
@@ -2800,6 +2843,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.Packages.Clear();
             item.Topic.Clear();
             item.LoopingMax = default;
+            item.OutputModel.Clear();
             item.LoopingMin = default;
             item.Camera = null;
             item.Emotion = default;
@@ -2834,6 +2878,7 @@ namespace Mutagen.Bethesda.Fallout4
             obj.NpcQuestionSubtype.Relink(mapping);
             obj.Packages.RemapLinks(mapping);
             obj.Topic.Relink(mapping);
+            obj.OutputModel.Relink(mapping);
             obj.DialogueSubtype.Relink(mapping);
             obj.AnimArchType.Relink(mapping);
             obj.AudioOutputOverride.Relink(mapping);
@@ -2851,6 +2896,7 @@ namespace Mutagen.Bethesda.Fallout4
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
+                fillStructs: SceneActionBinaryCreateTranslation.FillBinaryStructs,
                 fillTyped: SceneActionBinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
@@ -2923,6 +2969,7 @@ namespace Mutagen.Bethesda.Fallout4
                 include);
             ret.Topic = item.Topic.Equals(rhs.Topic);
             ret.LoopingMax = item.LoopingMax.EqualsWithin(rhs.LoopingMax);
+            ret.OutputModel = item.OutputModel.Equals(rhs.OutputModel);
             ret.LoopingMin = item.LoopingMin.EqualsWithin(rhs.LoopingMin);
             ret.Camera = EqualsMaskHelper.EqualsHelper(
                 item.Camera,
@@ -3162,6 +3209,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(LoopingMaxItem, "LoopingMax");
             }
+            if (printMask?.OutputModel ?? true)
+            {
+                sb.AppendItem(item.OutputModel.FormKeyNullable, "OutputModel");
+            }
             if ((printMask?.LoopingMin ?? true)
                 && item.LoopingMin is {} LoopingMinItem)
             {
@@ -3359,6 +3410,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.LoopingMax.EqualsWithin(rhs.LoopingMax)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.OutputModel) ?? true))
+            {
+                if (!lhs.OutputModel.Equals(rhs.OutputModel)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.LoopingMin) ?? true))
             {
                 if (!lhs.LoopingMin.EqualsWithin(rhs.LoopingMin)) return false;
@@ -3490,6 +3545,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 hash.Add(LoopingMaxitem);
             }
+            hash.Add(item.OutputModel);
             if (item.LoopingMin is {} LoopingMinitem)
             {
                 hash.Add(LoopingMinitem);
@@ -3616,6 +3672,10 @@ namespace Mutagen.Bethesda.Fallout4
             if (FormLinkInformation.TryFactory(obj.Topic, out var TopicInfo))
             {
                 yield return TopicInfo;
+            }
+            if (FormLinkInformation.TryFactory(obj.OutputModel, out var OutputModelInfo))
+            {
+                yield return OutputModelInfo;
             }
             if (FormLinkInformation.TryFactory(obj.DialogueSubtype, out var DialogueSubtypeInfo))
             {
@@ -3861,6 +3921,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.LoopingMax = rhs.LoopingMax;
             }
+            if ((copyMask?.GetShouldTranslate((int)SceneAction_FieldIndex.OutputModel) ?? true))
+            {
+                item.OutputModel.SetTo(rhs.OutputModel.FormKeyNullable);
+            }
             if ((copyMask?.GetShouldTranslate((int)SceneAction_FieldIndex.LoopingMin) ?? true))
             {
                 item.LoopingMin = rhs.LoopingMin;
@@ -4083,6 +4147,12 @@ namespace Mutagen.Bethesda.Fallout4
     {
         public static readonly SceneActionBinaryWriteTranslation Instance = new();
 
+        public static void WriteEmbedded(
+            ISceneActionGetter item,
+            MutagenWriter writer)
+        {
+        }
+
         public static void WriteRecordTypes(
             ISceneActionGetter item,
             MutagenWriter writer,
@@ -4234,10 +4304,9 @@ namespace Mutagen.Bethesda.Fallout4
             SceneActionBinaryWriteTranslation.WriteBinaryHTIDParsing(
                 writer: writer,
                 item: item);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            SceneActionBinaryWriteTranslation.WriteBinaryDMAXParsing(
                 writer: writer,
-                item: item.LoopingMax,
-                header: translationParams.ConvertToCustom(RecordTypes.DMAX));
+                item: item);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.LoopingMin,
@@ -4311,11 +4380,27 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item);
         }
 
+        public static partial void WriteBinaryDMAXParsingCustom(
+            MutagenWriter writer,
+            ISceneActionGetter item);
+
+        public static void WriteBinaryDMAXParsing(
+            MutagenWriter writer,
+            ISceneActionGetter item)
+        {
+            WriteBinaryDMAXParsingCustom(
+                writer: writer,
+                item: item);
+        }
+
         public void Write(
             MutagenWriter writer,
             ISceneActionGetter item,
             TypedWriteParams translationParams)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer);
             WriteRecordTypes(
                 item: item,
                 writer: writer,
@@ -4338,6 +4423,12 @@ namespace Mutagen.Bethesda.Fallout4
     internal partial class SceneActionBinaryCreateTranslation
     {
         public static readonly SceneActionBinaryCreateTranslation Instance = new SceneActionBinaryCreateTranslation();
+
+        public static void FillBinaryStructs(
+            ISceneAction item,
+            MutagenFrame frame)
+        {
+        }
 
         public static ParseResult FillBinaryRecordTypes(
             ISceneAction item,
@@ -4801,11 +4892,12 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.DMAX:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LoopingMax");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.LoopingMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "DMAXParsing");
+                    return SceneActionBinaryCreateTranslation.FillBinaryDMAXParsingCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SceneAction_FieldIndex.LoopingMax;
                 }
                 case RecordTypeInts.DMIN:
                 {
@@ -4872,6 +4964,11 @@ namespace Mutagen.Bethesda.Fallout4
             PreviousParse lastParsed);
 
         public static partial ParseResult FillBinaryHTIDParsingCustom(
+            MutagenFrame frame,
+            ISceneAction item,
+            PreviousParse lastParsed);
+
+        public static partial ParseResult FillBinaryDMAXParsingCustom(
             MutagenFrame frame,
             ISceneAction item,
             PreviousParse lastParsed);
@@ -5073,9 +5170,11 @@ namespace Mutagen.Bethesda.Fallout4
             int offset,
             PreviousParse lastParsed);
         #endregion
-        #region LoopingMax
-        private int? _LoopingMaxLocation;
-        public Single? LoopingMax => _LoopingMaxLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _LoopingMaxLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
+        #region DMAXParsing
+        public partial ParseResult DMAXParsingCustomParse(
+            OverlayStream stream,
+            int offset,
+            PreviousParse lastParsed);
         #endregion
         #region LoopingMin
         private int? _LoopingMinLocation;
@@ -5519,8 +5618,10 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.DMAX:
                 {
-                    _LoopingMaxLocation = (stream.Position - offset);
-                    return (int)SceneAction_FieldIndex.LoopingMax;
+                    return DMAXParsingCustomParse(
+                        stream,
+                        offset,
+                        lastParsed: lastParsed);
                 }
                 case RecordTypeInts.DMIN:
                 {

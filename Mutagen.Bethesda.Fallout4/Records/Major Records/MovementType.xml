@@ -3,39 +3,107 @@
   <Object name="MovementType" recordType="MOVT" baseClass="Fallout4MajorRecord" objType="Record">
     <Fields>
       <String name="Name" recordType="MNAM" />
+      <!-- Before form version 105 (22 records of Fallout4.esm, versions 24 to 102; every record from 105 on has all 28): walk and
+           run for left, right, forward and back, then 2, 3 or 9 decimals whose places the files don't show, kept as Unknown1 to 9 (M102) -->
       <Data recordType="SPED">
         <Fields>
-          <Float name="LeftStanding" />
+          <Float name="LeftStanding">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
           <Float name="LeftWalk" />
           <Float name="LeftRun" />
-          <Float name="LeftSprint" />
-          <Float name="RightStanding" />
+          <Float name="LeftSprint">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="RightStanding">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
           <Float name="RightWalk" />
           <Float name="RightRun" />
-          <Float name="RightSprint" />
-          <Float name="ForwardStanding" />
+          <Float name="RightSprint">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="ForwardStanding">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
           <Float name="ForwardWalk" />
-          <Break />
           <Float name="ForwardRun" />
-          <Break />
-          <Float name="ForwardSprint" />
-          <Float name="BackStanding" />
+          <Float name="ForwardSprint">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="BackStanding">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
           <Float name="BackWalk" />
           <Float name="BackRun" />
-          <Float name="BackSprint" />
-          <Float name="PitchStanding" isRotation="true" />
+          <Float name="Unknown1">
+            <Versioning formVersion="105" action="Remove" />
+          </Float>
+          <Float name="Unknown2">
+            <Versioning formVersion="105" action="Remove" />
+          </Float>
           <Break />
-          <Float name="PitchWalk" isRotation="true" />
-          <Float name="PitchRun" isRotation="true" />
-          <Float name="PitchSprint" isRotation="true" />
-          <Float name="RollStanding" isRotation="true" />
-          <Float name="RollWalk" isRotation="true" />
-          <Float name="RollRun" isRotation="true" />
-          <Float name="RollSprint" isRotation="true" />
-          <Float name="YawStanding" isRotation="true" />
-          <Float name="YawWalk" isRotation="true" />
-          <Float name="YawRun" isRotation="true" />
-          <Float name="YawSprint" isRotation="true" />
+          <Float name="Unknown3">
+            <Versioning formVersion="105" action="Remove" />
+          </Float>
+          <Break />
+          <Float name="Unknown4">
+            <Versioning formVersion="105" action="Remove" />
+          </Float>
+          <Float name="Unknown5">
+            <Versioning formVersion="105" action="Remove" />
+          </Float>
+          <Float name="Unknown6">
+            <Versioning formVersion="105" action="Remove" />
+          </Float>
+          <Float name="Unknown7">
+            <Versioning formVersion="105" action="Remove" />
+          </Float>
+          <Float name="Unknown8">
+            <Versioning formVersion="105" action="Remove" />
+          </Float>
+          <Float name="Unknown9">
+            <Versioning formVersion="105" action="Remove" />
+          </Float>
+          <Float name="BackSprint">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="PitchStanding" isRotation="true">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="PitchWalk" isRotation="true">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="PitchRun" isRotation="true">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="PitchSprint" isRotation="true">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="RollStanding" isRotation="true">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="RollWalk" isRotation="true">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="RollRun" isRotation="true">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="RollSprint" isRotation="true">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="YawStanding" isRotation="true">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="YawWalk" isRotation="true">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="YawRun" isRotation="true">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
+          <Float name="YawSprint" isRotation="true">
+            <Versioning formVersion="105" action="Add" />
+          </Float>
         </Fields>
       </Data>
       <RefDirect name="AnimationChangeThresholds" refName="AnimationChangeThresholds" />

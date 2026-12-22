@@ -104,71 +104,120 @@ namespace Mutagen.Bethesda.Fallout4
         public Single ForwardWalk { get; set; } = default(Single);
         #endregion
         #region ForwardRun
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _ForwardRun;
-        public Single ForwardRun
-        {
-            get => this._ForwardRun;
-            set
-            {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this._ForwardRun = value;
-            }
-        }
+        public Single ForwardRun { get; set; } = default(Single);
         #endregion
         #region ForwardSprint
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _ForwardSprint;
-        public Single ForwardSprint
-        {
-            get => this._ForwardSprint;
-            set
-            {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this._ForwardSprint = value;
-            }
-        }
+        public Single ForwardSprint { get; set; } = default(Single);
         #endregion
         #region BackStanding
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _BackStanding;
-        public Single BackStanding
-        {
-            get => this._BackStanding;
-            set
-            {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this._BackStanding = value;
-            }
-        }
+        public Single BackStanding { get; set; } = default(Single);
         #endregion
         #region BackWalk
+        public Single BackWalk { get; set; } = default(Single);
+        #endregion
+        #region BackRun
+        public Single BackRun { get; set; } = default(Single);
+        #endregion
+        #region Unknown1
+        public Single Unknown1 { get; set; } = default(Single);
+        #endregion
+        #region Unknown2
+        public Single Unknown2 { get; set; } = default(Single);
+        #endregion
+        #region Unknown3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _BackWalk;
-        public Single BackWalk
+        private Single _Unknown3;
+        public Single Unknown3
         {
-            get => this._BackWalk;
+            get => this._Unknown3;
             set
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this._BackWalk = value;
+                this._Unknown3 = value;
             }
         }
         #endregion
-        #region BackRun
+        #region Unknown4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _BackRun;
-        public Single BackRun
+        private Single _Unknown4;
+        public Single Unknown4
         {
-            get => this._BackRun;
+            get => this._Unknown4;
             set
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
                 this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this._BackRun = value;
+                this._Unknown4 = value;
+            }
+        }
+        #endregion
+        #region Unknown5
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Single _Unknown5;
+        public Single Unknown5
+        {
+            get => this._Unknown5;
+            set
+            {
+                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                this._Unknown5 = value;
+            }
+        }
+        #endregion
+        #region Unknown6
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Single _Unknown6;
+        public Single Unknown6
+        {
+            get => this._Unknown6;
+            set
+            {
+                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                this._Unknown6 = value;
+            }
+        }
+        #endregion
+        #region Unknown7
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Single _Unknown7;
+        public Single Unknown7
+        {
+            get => this._Unknown7;
+            set
+            {
+                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                this._Unknown7 = value;
+            }
+        }
+        #endregion
+        #region Unknown8
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Single _Unknown8;
+        public Single Unknown8
+        {
+            get => this._Unknown8;
+            set
+            {
+                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                this._Unknown8 = value;
+            }
+        }
+        #endregion
+        #region Unknown9
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Single _Unknown9;
+        public Single Unknown9
+        {
+            get => this._Unknown9;
+            set
+            {
+                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                this._Unknown9 = value;
             }
         }
         #endregion
@@ -210,7 +259,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
                 this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break2;
                 this._PitchWalk = value;
             }
         }
@@ -225,7 +273,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
                 this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break2;
                 this._PitchRun = value;
             }
         }
@@ -240,7 +287,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
                 this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break2;
                 this._PitchSprint = value;
             }
         }
@@ -255,7 +301,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
                 this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break2;
                 this._RollStanding = value;
             }
         }
@@ -270,7 +315,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
                 this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break2;
                 this._RollWalk = value;
             }
         }
@@ -285,7 +329,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
                 this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break2;
                 this._RollRun = value;
             }
         }
@@ -300,7 +343,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
                 this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break2;
                 this._RollSprint = value;
             }
         }
@@ -315,7 +357,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
                 this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break2;
                 this._YawStanding = value;
             }
         }
@@ -330,7 +371,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
                 this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break2;
                 this._YawWalk = value;
             }
         }
@@ -345,7 +385,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
                 this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break2;
                 this._YawRun = value;
             }
         }
@@ -360,7 +399,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.SPEDDataTypeState &= ~SPEDDataType.Break0;
                 this.SPEDDataTypeState &= ~SPEDDataType.Break1;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break2;
                 this._YawSprint = value;
             }
         }
@@ -430,6 +468,15 @@ namespace Mutagen.Bethesda.Fallout4
                 this.BackStanding = initialValue;
                 this.BackWalk = initialValue;
                 this.BackRun = initialValue;
+                this.Unknown1 = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.Unknown4 = initialValue;
+                this.Unknown5 = initialValue;
+                this.Unknown6 = initialValue;
+                this.Unknown7 = initialValue;
+                this.Unknown8 = initialValue;
+                this.Unknown9 = initialValue;
                 this.BackSprint = initialValue;
                 this.PitchStanding = initialValue;
                 this.PitchWalk = initialValue;
@@ -476,6 +523,15 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem BackStanding,
                 TItem BackWalk,
                 TItem BackRun,
+                TItem Unknown1,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem Unknown4,
+                TItem Unknown5,
+                TItem Unknown6,
+                TItem Unknown7,
+                TItem Unknown8,
+                TItem Unknown9,
                 TItem BackSprint,
                 TItem PitchStanding,
                 TItem PitchWalk,
@@ -521,6 +577,15 @@ namespace Mutagen.Bethesda.Fallout4
                 this.BackStanding = BackStanding;
                 this.BackWalk = BackWalk;
                 this.BackRun = BackRun;
+                this.Unknown1 = Unknown1;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.Unknown4 = Unknown4;
+                this.Unknown5 = Unknown5;
+                this.Unknown6 = Unknown6;
+                this.Unknown7 = Unknown7;
+                this.Unknown8 = Unknown8;
+                this.Unknown9 = Unknown9;
                 this.BackSprint = BackSprint;
                 this.PitchStanding = PitchStanding;
                 this.PitchWalk = PitchWalk;
@@ -565,6 +630,15 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem BackStanding;
             public TItem BackWalk;
             public TItem BackRun;
+            public TItem Unknown1;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem Unknown4;
+            public TItem Unknown5;
+            public TItem Unknown6;
+            public TItem Unknown7;
+            public TItem Unknown8;
+            public TItem Unknown9;
             public TItem BackSprint;
             public TItem PitchStanding;
             public TItem PitchWalk;
@@ -611,6 +685,15 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.BackStanding, rhs.BackStanding)) return false;
                 if (!object.Equals(this.BackWalk, rhs.BackWalk)) return false;
                 if (!object.Equals(this.BackRun, rhs.BackRun)) return false;
+                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
+                if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
+                if (!object.Equals(this.Unknown7, rhs.Unknown7)) return false;
+                if (!object.Equals(this.Unknown8, rhs.Unknown8)) return false;
+                if (!object.Equals(this.Unknown9, rhs.Unknown9)) return false;
                 if (!object.Equals(this.BackSprint, rhs.BackSprint)) return false;
                 if (!object.Equals(this.PitchStanding, rhs.PitchStanding)) return false;
                 if (!object.Equals(this.PitchWalk, rhs.PitchWalk)) return false;
@@ -649,6 +732,15 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.BackStanding);
                 hash.Add(this.BackWalk);
                 hash.Add(this.BackRun);
+                hash.Add(this.Unknown1);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.Unknown4);
+                hash.Add(this.Unknown5);
+                hash.Add(this.Unknown6);
+                hash.Add(this.Unknown7);
+                hash.Add(this.Unknown8);
+                hash.Add(this.Unknown9);
                 hash.Add(this.BackSprint);
                 hash.Add(this.PitchStanding);
                 hash.Add(this.PitchWalk);
@@ -692,6 +784,15 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.BackStanding)) return false;
                 if (!eval(this.BackWalk)) return false;
                 if (!eval(this.BackRun)) return false;
+                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Unknown5)) return false;
+                if (!eval(this.Unknown6)) return false;
+                if (!eval(this.Unknown7)) return false;
+                if (!eval(this.Unknown8)) return false;
+                if (!eval(this.Unknown9)) return false;
                 if (!eval(this.BackSprint)) return false;
                 if (!eval(this.PitchStanding)) return false;
                 if (!eval(this.PitchWalk)) return false;
@@ -737,6 +838,15 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.BackStanding)) return true;
                 if (eval(this.BackWalk)) return true;
                 if (eval(this.BackRun)) return true;
+                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unknown4)) return true;
+                if (eval(this.Unknown5)) return true;
+                if (eval(this.Unknown6)) return true;
+                if (eval(this.Unknown7)) return true;
+                if (eval(this.Unknown8)) return true;
+                if (eval(this.Unknown9)) return true;
                 if (eval(this.BackSprint)) return true;
                 if (eval(this.PitchStanding)) return true;
                 if (eval(this.PitchWalk)) return true;
@@ -789,6 +899,15 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.BackStanding = eval(this.BackStanding);
                 obj.BackWalk = eval(this.BackWalk);
                 obj.BackRun = eval(this.BackRun);
+                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unknown4 = eval(this.Unknown4);
+                obj.Unknown5 = eval(this.Unknown5);
+                obj.Unknown6 = eval(this.Unknown6);
+                obj.Unknown7 = eval(this.Unknown7);
+                obj.Unknown8 = eval(this.Unknown8);
+                obj.Unknown9 = eval(this.Unknown9);
                 obj.BackSprint = eval(this.BackSprint);
                 obj.PitchStanding = eval(this.PitchStanding);
                 obj.PitchWalk = eval(this.PitchWalk);
@@ -888,6 +1007,42 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(BackRun, "BackRun");
                     }
+                    if (printMask?.Unknown1 ?? true)
+                    {
+                        sb.AppendItem(Unknown1, "Unknown1");
+                    }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
+                    }
+                    if (printMask?.Unknown3 ?? true)
+                    {
+                        sb.AppendItem(Unknown3, "Unknown3");
+                    }
+                    if (printMask?.Unknown4 ?? true)
+                    {
+                        sb.AppendItem(Unknown4, "Unknown4");
+                    }
+                    if (printMask?.Unknown5 ?? true)
+                    {
+                        sb.AppendItem(Unknown5, "Unknown5");
+                    }
+                    if (printMask?.Unknown6 ?? true)
+                    {
+                        sb.AppendItem(Unknown6, "Unknown6");
+                    }
+                    if (printMask?.Unknown7 ?? true)
+                    {
+                        sb.AppendItem(Unknown7, "Unknown7");
+                    }
+                    if (printMask?.Unknown8 ?? true)
+                    {
+                        sb.AppendItem(Unknown8, "Unknown8");
+                    }
+                    if (printMask?.Unknown9 ?? true)
+                    {
+                        sb.AppendItem(Unknown9, "Unknown9");
+                    }
                     if (printMask?.BackSprint ?? true)
                     {
                         sb.AppendItem(BackSprint, "BackSprint");
@@ -983,6 +1138,15 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? BackStanding;
             public Exception? BackWalk;
             public Exception? BackRun;
+            public Exception? Unknown1;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? Unknown4;
+            public Exception? Unknown5;
+            public Exception? Unknown6;
+            public Exception? Unknown7;
+            public Exception? Unknown8;
+            public Exception? Unknown9;
             public Exception? BackSprint;
             public Exception? PitchStanding;
             public Exception? PitchWalk;
@@ -1040,6 +1204,24 @@ namespace Mutagen.Bethesda.Fallout4
                         return BackWalk;
                     case MovementType_FieldIndex.BackRun:
                         return BackRun;
+                    case MovementType_FieldIndex.Unknown1:
+                        return Unknown1;
+                    case MovementType_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case MovementType_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case MovementType_FieldIndex.Unknown4:
+                        return Unknown4;
+                    case MovementType_FieldIndex.Unknown5:
+                        return Unknown5;
+                    case MovementType_FieldIndex.Unknown6:
+                        return Unknown6;
+                    case MovementType_FieldIndex.Unknown7:
+                        return Unknown7;
+                    case MovementType_FieldIndex.Unknown8:
+                        return Unknown8;
+                    case MovementType_FieldIndex.Unknown9:
+                        return Unknown9;
                     case MovementType_FieldIndex.BackSprint:
                         return BackSprint;
                     case MovementType_FieldIndex.PitchStanding:
@@ -1131,6 +1313,33 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case MovementType_FieldIndex.BackRun:
                         this.BackRun = ex;
+                        break;
+                    case MovementType_FieldIndex.Unknown1:
+                        this.Unknown1 = ex;
+                        break;
+                    case MovementType_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
+                        break;
+                    case MovementType_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
+                        break;
+                    case MovementType_FieldIndex.Unknown4:
+                        this.Unknown4 = ex;
+                        break;
+                    case MovementType_FieldIndex.Unknown5:
+                        this.Unknown5 = ex;
+                        break;
+                    case MovementType_FieldIndex.Unknown6:
+                        this.Unknown6 = ex;
+                        break;
+                    case MovementType_FieldIndex.Unknown7:
+                        this.Unknown7 = ex;
+                        break;
+                    case MovementType_FieldIndex.Unknown8:
+                        this.Unknown8 = ex;
+                        break;
+                    case MovementType_FieldIndex.Unknown9:
+                        this.Unknown9 = ex;
                         break;
                     case MovementType_FieldIndex.BackSprint:
                         this.BackSprint = ex;
@@ -1242,6 +1451,33 @@ namespace Mutagen.Bethesda.Fallout4
                     case MovementType_FieldIndex.BackRun:
                         this.BackRun = (Exception?)obj;
                         break;
+                    case MovementType_FieldIndex.Unknown1:
+                        this.Unknown1 = (Exception?)obj;
+                        break;
+                    case MovementType_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
+                        break;
+                    case MovementType_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
+                        break;
+                    case MovementType_FieldIndex.Unknown4:
+                        this.Unknown4 = (Exception?)obj;
+                        break;
+                    case MovementType_FieldIndex.Unknown5:
+                        this.Unknown5 = (Exception?)obj;
+                        break;
+                    case MovementType_FieldIndex.Unknown6:
+                        this.Unknown6 = (Exception?)obj;
+                        break;
+                    case MovementType_FieldIndex.Unknown7:
+                        this.Unknown7 = (Exception?)obj;
+                        break;
+                    case MovementType_FieldIndex.Unknown8:
+                        this.Unknown8 = (Exception?)obj;
+                        break;
+                    case MovementType_FieldIndex.Unknown9:
+                        this.Unknown9 = (Exception?)obj;
+                        break;
                     case MovementType_FieldIndex.BackSprint:
                         this.BackSprint = (Exception?)obj;
                         break;
@@ -1318,6 +1554,15 @@ namespace Mutagen.Bethesda.Fallout4
                 if (BackStanding != null) return true;
                 if (BackWalk != null) return true;
                 if (BackRun != null) return true;
+                if (Unknown1 != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (Unknown4 != null) return true;
+                if (Unknown5 != null) return true;
+                if (Unknown6 != null) return true;
+                if (Unknown7 != null) return true;
+                if (Unknown8 != null) return true;
+                if (Unknown9 != null) return true;
                 if (BackSprint != null) return true;
                 if (PitchStanding != null) return true;
                 if (PitchWalk != null) return true;
@@ -1410,6 +1655,33 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(BackRun, "BackRun");
                 }
                 {
+                    sb.AppendItem(Unknown1, "Unknown1");
+                }
+                {
+                    sb.AppendItem(Unknown2, "Unknown2");
+                }
+                {
+                    sb.AppendItem(Unknown3, "Unknown3");
+                }
+                {
+                    sb.AppendItem(Unknown4, "Unknown4");
+                }
+                {
+                    sb.AppendItem(Unknown5, "Unknown5");
+                }
+                {
+                    sb.AppendItem(Unknown6, "Unknown6");
+                }
+                {
+                    sb.AppendItem(Unknown7, "Unknown7");
+                }
+                {
+                    sb.AppendItem(Unknown8, "Unknown8");
+                }
+                {
+                    sb.AppendItem(Unknown9, "Unknown9");
+                }
+                {
                     sb.AppendItem(BackSprint, "BackSprint");
                 }
                 {
@@ -1482,6 +1754,15 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.BackStanding = this.BackStanding.Combine(rhs.BackStanding);
                 ret.BackWalk = this.BackWalk.Combine(rhs.BackWalk);
                 ret.BackRun = this.BackRun.Combine(rhs.BackRun);
+                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
+                ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
+                ret.Unknown7 = this.Unknown7.Combine(rhs.Unknown7);
+                ret.Unknown8 = this.Unknown8.Combine(rhs.Unknown8);
+                ret.Unknown9 = this.Unknown9.Combine(rhs.Unknown9);
                 ret.BackSprint = this.BackSprint.Combine(rhs.BackSprint);
                 ret.PitchStanding = this.PitchStanding.Combine(rhs.PitchStanding);
                 ret.PitchWalk = this.PitchWalk.Combine(rhs.PitchWalk);
@@ -1537,6 +1818,15 @@ namespace Mutagen.Bethesda.Fallout4
             public bool BackStanding;
             public bool BackWalk;
             public bool BackRun;
+            public bool Unknown1;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool Unknown4;
+            public bool Unknown5;
+            public bool Unknown6;
+            public bool Unknown7;
+            public bool Unknown8;
+            public bool Unknown9;
             public bool BackSprint;
             public bool PitchStanding;
             public bool PitchWalk;
@@ -1578,6 +1868,15 @@ namespace Mutagen.Bethesda.Fallout4
                 this.BackStanding = defaultOn;
                 this.BackWalk = defaultOn;
                 this.BackRun = defaultOn;
+                this.Unknown1 = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.Unknown4 = defaultOn;
+                this.Unknown5 = defaultOn;
+                this.Unknown6 = defaultOn;
+                this.Unknown7 = defaultOn;
+                this.Unknown8 = defaultOn;
+                this.Unknown9 = defaultOn;
                 this.BackSprint = defaultOn;
                 this.PitchStanding = defaultOn;
                 this.PitchWalk = defaultOn;
@@ -1617,6 +1916,15 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((BackStanding, null));
                 ret.Add((BackWalk, null));
                 ret.Add((BackRun, null));
+                ret.Add((Unknown1, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((Unknown4, null));
+                ret.Add((Unknown5, null));
+                ret.Add((Unknown6, null));
+                ret.Add((Unknown7, null));
+                ret.Add((Unknown8, null));
+                ret.Add((Unknown9, null));
                 ret.Add((BackSprint, null));
                 ret.Add((PitchStanding, null));
                 ret.Add((PitchWalk, null));
@@ -1699,8 +2007,7 @@ namespace Mutagen.Bethesda.Fallout4
         public enum SPEDDataType
         {
             Break0 = 1,
-            Break1 = 2,
-            Break2 = 4
+            Break1 = 2
         }
         #region Equals and Hash
         public override bool Equals(object? obj)
@@ -1806,6 +2113,15 @@ namespace Mutagen.Bethesda.Fallout4
         new Single BackStanding { get; set; }
         new Single BackWalk { get; set; }
         new Single BackRun { get; set; }
+        new Single Unknown1 { get; set; }
+        new Single Unknown2 { get; set; }
+        new Single Unknown3 { get; set; }
+        new Single Unknown4 { get; set; }
+        new Single Unknown5 { get; set; }
+        new Single Unknown6 { get; set; }
+        new Single Unknown7 { get; set; }
+        new Single Unknown8 { get; set; }
+        new Single Unknown9 { get; set; }
         new Single BackSprint { get; set; }
         new Single PitchStanding { get; set; }
         new Single PitchWalk { get; set; }
@@ -1863,6 +2179,15 @@ namespace Mutagen.Bethesda.Fallout4
         Single BackStanding { get; }
         Single BackWalk { get; }
         Single BackRun { get; }
+        Single Unknown1 { get; }
+        Single Unknown2 { get; }
+        Single Unknown3 { get; }
+        Single Unknown4 { get; }
+        Single Unknown5 { get; }
+        Single Unknown6 { get; }
+        Single Unknown7 { get; }
+        Single Unknown8 { get; }
+        Single Unknown9 { get; }
         Single BackSprint { get; }
         Single PitchStanding { get; }
         Single PitchWalk { get; }
@@ -2075,23 +2400,32 @@ namespace Mutagen.Bethesda.Fallout4
         BackStanding = 23,
         BackWalk = 24,
         BackRun = 25,
-        BackSprint = 26,
-        PitchStanding = 27,
-        PitchWalk = 28,
-        PitchRun = 29,
-        PitchSprint = 30,
-        RollStanding = 31,
-        RollWalk = 32,
-        RollRun = 33,
-        RollSprint = 34,
-        YawStanding = 35,
-        YawWalk = 36,
-        YawRun = 37,
-        YawSprint = 38,
-        AnimationChangeThresholds = 39,
-        FloatHeight = 40,
-        FlightAngleGain = 41,
-        SPEDDataTypeState = 42,
+        Unknown1 = 26,
+        Unknown2 = 27,
+        Unknown3 = 28,
+        Unknown4 = 29,
+        Unknown5 = 30,
+        Unknown6 = 31,
+        Unknown7 = 32,
+        Unknown8 = 33,
+        Unknown9 = 34,
+        BackSprint = 35,
+        PitchStanding = 36,
+        PitchWalk = 37,
+        PitchRun = 38,
+        PitchSprint = 39,
+        RollStanding = 40,
+        RollWalk = 41,
+        RollRun = 42,
+        RollSprint = 43,
+        YawStanding = 44,
+        YawWalk = 45,
+        YawRun = 46,
+        YawSprint = 47,
+        AnimationChangeThresholds = 48,
+        FloatHeight = 49,
+        FlightAngleGain = 50,
+        SPEDDataTypeState = 51,
     }
     #endregion
 
@@ -2102,9 +2436,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 33;
+        public const ushort AdditionalFieldCount = 42;
 
-        public const ushort FieldCount = 43;
+        public const ushort FieldCount = 52;
 
         public static readonly Type MaskType = typeof(MovementType.Mask<>);
 
@@ -2202,6 +2536,15 @@ namespace Mutagen.Bethesda.Fallout4
             item.BackStanding = default(Single);
             item.BackWalk = default(Single);
             item.BackRun = default(Single);
+            item.Unknown1 = default(Single);
+            item.Unknown2 = default(Single);
+            item.Unknown3 = default(Single);
+            item.Unknown4 = default(Single);
+            item.Unknown5 = default(Single);
+            item.Unknown6 = default(Single);
+            item.Unknown7 = default(Single);
+            item.Unknown8 = default(Single);
+            item.Unknown9 = default(Single);
             item.BackSprint = default(Single);
             item.PitchStanding = default(Single);
             item.PitchWalk = default(Single);
@@ -2319,6 +2662,15 @@ namespace Mutagen.Bethesda.Fallout4
             ret.BackStanding = item.BackStanding.EqualsWithin(rhs.BackStanding);
             ret.BackWalk = item.BackWalk.EqualsWithin(rhs.BackWalk);
             ret.BackRun = item.BackRun.EqualsWithin(rhs.BackRun);
+            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
+            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
+            ret.Unknown5 = item.Unknown5.EqualsWithin(rhs.Unknown5);
+            ret.Unknown6 = item.Unknown6.EqualsWithin(rhs.Unknown6);
+            ret.Unknown7 = item.Unknown7.EqualsWithin(rhs.Unknown7);
+            ret.Unknown8 = item.Unknown8.EqualsWithin(rhs.Unknown8);
+            ret.Unknown9 = item.Unknown9.EqualsWithin(rhs.Unknown9);
             ret.BackSprint = item.BackSprint.EqualsWithin(rhs.BackSprint);
             ret.PitchStanding = item.PitchStanding.EqualsWithin(rhs.PitchStanding);
             ret.PitchWalk = item.PitchWalk.EqualsWithin(rhs.PitchWalk);
@@ -2453,6 +2805,42 @@ namespace Mutagen.Bethesda.Fallout4
             if (printMask?.BackRun ?? true)
             {
                 sb.AppendItem(item.BackRun, "BackRun");
+            }
+            if (printMask?.Unknown1 ?? true)
+            {
+                sb.AppendItem(item.Unknown1, "Unknown1");
+            }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendItem(item.Unknown2, "Unknown2");
+            }
+            if (printMask?.Unknown3 ?? true)
+            {
+                sb.AppendItem(item.Unknown3, "Unknown3");
+            }
+            if (printMask?.Unknown4 ?? true)
+            {
+                sb.AppendItem(item.Unknown4, "Unknown4");
+            }
+            if (printMask?.Unknown5 ?? true)
+            {
+                sb.AppendItem(item.Unknown5, "Unknown5");
+            }
+            if (printMask?.Unknown6 ?? true)
+            {
+                sb.AppendItem(item.Unknown6, "Unknown6");
+            }
+            if (printMask?.Unknown7 ?? true)
+            {
+                sb.AppendItem(item.Unknown7, "Unknown7");
+            }
+            if (printMask?.Unknown8 ?? true)
+            {
+                sb.AppendItem(item.Unknown8, "Unknown8");
+            }
+            if (printMask?.Unknown9 ?? true)
+            {
+                sb.AppendItem(item.Unknown9, "Unknown9");
             }
             if (printMask?.BackSprint ?? true)
             {
@@ -2651,6 +3039,42 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.BackRun.EqualsWithin(rhs.BackRun)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown1) ?? true))
+            {
+                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown2) ?? true))
+            {
+                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown3) ?? true))
+            {
+                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown4) ?? true))
+            {
+                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown5) ?? true))
+            {
+                if (!lhs.Unknown5.EqualsWithin(rhs.Unknown5)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown6) ?? true))
+            {
+                if (!lhs.Unknown6.EqualsWithin(rhs.Unknown6)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown7) ?? true))
+            {
+                if (!lhs.Unknown7.EqualsWithin(rhs.Unknown7)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown8) ?? true))
+            {
+                if (!lhs.Unknown8.EqualsWithin(rhs.Unknown8)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown9) ?? true))
+            {
+                if (!lhs.Unknown9.EqualsWithin(rhs.Unknown9)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)MovementType_FieldIndex.BackSprint) ?? true))
             {
                 if (!lhs.BackSprint.EqualsWithin(rhs.BackSprint)) return false;
@@ -2770,6 +3194,15 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.BackStanding);
             hash.Add(item.BackWalk);
             hash.Add(item.BackRun);
+            hash.Add(item.Unknown1);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.Unknown4);
+            hash.Add(item.Unknown5);
+            hash.Add(item.Unknown6);
+            hash.Add(item.Unknown7);
+            hash.Add(item.Unknown8);
+            hash.Add(item.Unknown9);
             hash.Add(item.BackSprint);
             hash.Add(item.PitchStanding);
             hash.Add(item.PitchWalk);
@@ -2984,6 +3417,42 @@ namespace Mutagen.Bethesda.Fallout4
             if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.BackRun) ?? true))
             {
                 item.BackRun = rhs.BackRun;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown1) ?? true))
+            {
+                item.Unknown1 = rhs.Unknown1;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown3) ?? true))
+            {
+                item.Unknown3 = rhs.Unknown3;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown4) ?? true))
+            {
+                item.Unknown4 = rhs.Unknown4;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown5) ?? true))
+            {
+                item.Unknown5 = rhs.Unknown5;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown6) ?? true))
+            {
+                item.Unknown6 = rhs.Unknown6;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown7) ?? true))
+            {
+                item.Unknown7 = rhs.Unknown7;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown8) ?? true))
+            {
+                item.Unknown8 = rhs.Unknown8;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.Unknown9) ?? true))
+            {
+                item.Unknown9 = rhs.Unknown9;
             }
             if ((copyMask?.GetShouldTranslate((int)MovementType_FieldIndex.BackSprint) ?? true))
             {
@@ -3280,115 +3749,226 @@ namespace Mutagen.Bethesda.Fallout4
                 binaryType: StringBinaryType.NullTerminate);
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.SPED)))
             {
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.LeftStanding);
+                if (writer.MetaData.FormVersion!.Value >= 105)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.LeftStanding);
+                }
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.LeftWalk);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.LeftRun);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.LeftSprint);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.RightStanding);
+                if (writer.MetaData.FormVersion!.Value >= 105)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.LeftSprint);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 105)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.RightStanding);
+                }
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.RightWalk);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.RightRun);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.RightSprint);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.ForwardStanding);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.ForwardWalk);
-                if (!item.SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break0))
+                if (writer.MetaData.FormVersion!.Value >= 105)
                 {
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
-                        item: item.ForwardRun);
-                    if (!item.SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1))
+                        item: item.RightSprint);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 105)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.ForwardStanding);
+                }
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.ForwardWalk);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.ForwardRun);
+                if (writer.MetaData.FormVersion!.Value >= 105)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.ForwardSprint);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 105)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.BackStanding);
+                }
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.BackWalk);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.BackRun);
+                if (writer.MetaData.FormVersion!.Value < 105)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.Unknown1);
+                }
+                if (writer.MetaData.FormVersion!.Value < 105)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.Unknown2);
+                }
+                if (!item.SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break0))
+                {
+                    if (writer.MetaData.FormVersion!.Value < 105)
                     {
                         FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                             writer: writer,
-                            item: item.ForwardSprint);
-                        FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                            writer: writer,
-                            item: item.BackStanding);
-                        FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                            writer: writer,
-                            item: item.BackWalk);
-                        FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                            writer: writer,
-                            item: item.BackRun);
-                        FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                            writer: writer,
-                            item: item.BackSprint);
-                        FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                            writer: writer,
-                            item: item.PitchStanding,
-                            divisor: 57.295799255371094f,
-                            multiplier: null);
-                        if (!item.SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2))
+                            item: item.Unknown3);
+                    }
+                    if (!item.SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1))
+                    {
+                        if (writer.MetaData.FormVersion!.Value < 105)
+                        {
+                            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                writer: writer,
+                                item: item.Unknown4);
+                        }
+                        if (writer.MetaData.FormVersion!.Value < 105)
+                        {
+                            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                writer: writer,
+                                item: item.Unknown5);
+                        }
+                        if (writer.MetaData.FormVersion!.Value < 105)
+                        {
+                            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                writer: writer,
+                                item: item.Unknown6);
+                        }
+                        if (writer.MetaData.FormVersion!.Value < 105)
+                        {
+                            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                writer: writer,
+                                item: item.Unknown7);
+                        }
+                        if (writer.MetaData.FormVersion!.Value < 105)
+                        {
+                            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                writer: writer,
+                                item: item.Unknown8);
+                        }
+                        if (writer.MetaData.FormVersion!.Value < 105)
+                        {
+                            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                writer: writer,
+                                item: item.Unknown9);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
+                        {
+                            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                writer: writer,
+                                item: item.BackSprint);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
+                        {
+                            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                writer: writer,
+                                item: item.PitchStanding,
+                                divisor: 57.295799255371094f,
+                                multiplier: null);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
                         {
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.PitchWalk,
                                 divisor: 57.295799255371094f,
                                 multiplier: null);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
+                        {
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.PitchRun,
                                 divisor: 57.295799255371094f,
                                 multiplier: null);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
+                        {
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.PitchSprint,
                                 divisor: 57.295799255371094f,
                                 multiplier: null);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
+                        {
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.RollStanding,
                                 divisor: 57.295799255371094f,
                                 multiplier: null);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
+                        {
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.RollWalk,
                                 divisor: 57.295799255371094f,
                                 multiplier: null);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
+                        {
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.RollRun,
                                 divisor: 57.295799255371094f,
                                 multiplier: null);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
+                        {
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.RollSprint,
                                 divisor: 57.295799255371094f,
                                 multiplier: null);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
+                        {
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.YawStanding,
                                 divisor: 57.295799255371094f,
                                 multiplier: null);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
+                        {
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.YawWalk,
                                 divisor: 57.295799255371094f,
                                 multiplier: null);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
+                        {
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.YawRun,
                                 divisor: 57.295799255371094f,
                                 multiplier: null);
+                        }
+                        if (writer.MetaData.FormVersion!.Value >= 105)
+                        {
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.YawSprint,
@@ -3506,9 +4086,12 @@ namespace Mutagen.Bethesda.Fallout4
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeftStanding");
-                    item.LeftStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "LeftStanding");
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.LeftStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeftWalk");
                     item.LeftWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
@@ -3518,13 +4101,19 @@ namespace Mutagen.Bethesda.Fallout4
                     item.LeftRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeftSprint");
-                    item.LeftSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "LeftSprint");
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.LeftSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RightStanding");
-                    item.RightStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "RightStanding");
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.RightStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RightWalk");
                     item.RightWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
@@ -3534,42 +4123,41 @@ namespace Mutagen.Bethesda.Fallout4
                     item.RightRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RightSprint");
-                    item.RightSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "RightSprint");
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.RightSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardStanding");
-                    item.ForwardStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "ForwardStanding");
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.ForwardStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardWalk");
                     item.ForwardWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Complete)
-                    {
-                        item.SPEDDataTypeState |= MovementType.SPEDDataType.Break0;
-                        item.SPEDDataTypeState |= MovementType.SPEDDataType.Break1;
-                        item.SPEDDataTypeState |= MovementType.SPEDDataType.Break2;
-                        return (int)MovementType_FieldIndex.ForwardWalk;
-                    }
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardRun");
                     item.ForwardRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Complete)
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "ForwardSprint");
+                    if (frame.MetaData.FormVersion!.Value >= 105)
                     {
-                        item.SPEDDataTypeState |= MovementType.SPEDDataType.Break1;
-                        item.SPEDDataTypeState |= MovementType.SPEDDataType.Break2;
-                        return (int)MovementType_FieldIndex.ForwardRun;
+                        item.ForwardSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardSprint");
-                    item.ForwardSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackStanding");
-                    item.BackStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "BackStanding");
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.BackStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackWalk");
                     item.BackWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
@@ -3579,98 +4167,206 @@ namespace Mutagen.Bethesda.Fallout4
                     item.BackRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackSprint");
-                    item.BackSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown1");
+                    if (frame.MetaData.FormVersion!.Value < 105)
+                    {
+                        item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PitchStanding", true);
-                    item.PitchStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        multiplier: 57.295799255371094f,
-                        divisor: null);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown2");
+                    if (frame.MetaData.FormVersion!.Value < 105)
+                    {
+                        item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
-                        item.SPEDDataTypeState |= MovementType.SPEDDataType.Break2;
-                        return (int)MovementType_FieldIndex.PitchStanding;
+                        item.SPEDDataTypeState |= MovementType.SPEDDataType.Break0;
+                        item.SPEDDataTypeState |= MovementType.SPEDDataType.Break1;
+                        return (int)MovementType_FieldIndex.Unknown2;
                     }
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PitchWalk", true);
-                    item.PitchWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        multiplier: 57.295799255371094f,
-                        divisor: null);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown3");
+                    if (frame.MetaData.FormVersion!.Value < 105)
+                    {
+                        item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Complete)
+                    {
+                        item.SPEDDataTypeState |= MovementType.SPEDDataType.Break1;
+                        return (int)MovementType_FieldIndex.Unknown3;
+                    }
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PitchRun", true);
-                    item.PitchRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        multiplier: 57.295799255371094f,
-                        divisor: null);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown4");
+                    if (frame.MetaData.FormVersion!.Value < 105)
+                    {
+                        item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PitchSprint", true);
-                    item.PitchSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        multiplier: 57.295799255371094f,
-                        divisor: null);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown5");
+                    if (frame.MetaData.FormVersion!.Value < 105)
+                    {
+                        item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RollStanding", true);
-                    item.RollStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        multiplier: 57.295799255371094f,
-                        divisor: null);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown6");
+                    if (frame.MetaData.FormVersion!.Value < 105)
+                    {
+                        item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RollWalk", true);
-                    item.RollWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        multiplier: 57.295799255371094f,
-                        divisor: null);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown7");
+                    if (frame.MetaData.FormVersion!.Value < 105)
+                    {
+                        item.Unknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RollRun", true);
-                    item.RollRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        multiplier: 57.295799255371094f,
-                        divisor: null);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown8");
+                    if (frame.MetaData.FormVersion!.Value < 105)
+                    {
+                        item.Unknown8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RollSprint", true);
-                    item.RollSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        multiplier: 57.295799255371094f,
-                        divisor: null);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown9");
+                    if (frame.MetaData.FormVersion!.Value < 105)
+                    {
+                        item.Unknown9 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "YawStanding", true);
-                    item.YawStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        multiplier: 57.295799255371094f,
-                        divisor: null);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "BackSprint");
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.BackSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "YawWalk", true);
-                    item.YawWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        multiplier: 57.295799255371094f,
-                        divisor: null);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "PitchStanding", true);
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.PitchStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: dataFrame,
+                            multiplier: 57.295799255371094f,
+                            divisor: null);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "YawRun", true);
-                    item.YawRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        multiplier: 57.295799255371094f,
-                        divisor: null);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "PitchWalk", true);
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.PitchWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: dataFrame,
+                            multiplier: 57.295799255371094f,
+                            divisor: null);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "YawSprint", true);
-                    item.YawSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        multiplier: 57.295799255371094f,
-                        divisor: null);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "PitchRun", true);
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.PitchRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: dataFrame,
+                            multiplier: 57.295799255371094f,
+                            divisor: null);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "PitchSprint", true);
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.PitchSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: dataFrame,
+                            multiplier: 57.295799255371094f,
+                            divisor: null);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "RollStanding", true);
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.RollStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: dataFrame,
+                            multiplier: 57.295799255371094f,
+                            divisor: null);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "RollWalk", true);
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.RollWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: dataFrame,
+                            multiplier: 57.295799255371094f,
+                            divisor: null);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "RollRun", true);
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.RollRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: dataFrame,
+                            multiplier: 57.295799255371094f,
+                            divisor: null);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "RollSprint", true);
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.RollSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: dataFrame,
+                            multiplier: 57.295799255371094f,
+                            divisor: null);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "YawStanding", true);
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.YawStanding = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: dataFrame,
+                            multiplier: 57.295799255371094f,
+                            divisor: null);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "YawWalk", true);
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.YawWalk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: dataFrame,
+                            multiplier: 57.295799255371094f,
+                            divisor: null);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "YawRun", true);
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.YawRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: dataFrame,
+                            multiplier: 57.295799255371094f,
+                            divisor: null);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "YawSprint", true);
+                    if (frame.MetaData.FormVersion!.Value >= 105)
+                    {
+                        item.YawSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                            reader: dataFrame,
+                            multiplier: 57.295799255371094f,
+                            divisor: null);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
                     return (int)MovementType_FieldIndex.YawSprint;
                 }
                 case RecordTypeInts.INAM:
@@ -3766,143 +4462,217 @@ namespace Mutagen.Bethesda.Fallout4
         public MovementType.SPEDDataType SPEDDataTypeState { get; private set; }
         #region LeftStanding
         private int _LeftStandingLocation => _SPEDLocation!.Value.Min;
-        private bool _LeftStanding_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _LeftStandingLocation + 1 >= 4;
+        private bool _LeftStanding_IsSet => _SPEDLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _LeftStandingLocation + 1 >= 4;
         public Single LeftStanding => _LeftStanding_IsSet ? _recordData.Slice(_LeftStandingLocation, 4).Float() : default(Single);
+        int LeftStandingVersioningOffset => _package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0;
         #endregion
         #region LeftWalk
-        private int _LeftWalkLocation => _SPEDLocation!.Value.Min + 0x4;
+        private int _LeftWalkLocation => _SPEDLocation!.Value.Min + LeftStandingVersioningOffset + 0x4;
         private bool _LeftWalk_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _LeftWalkLocation + 1 >= 4;
         public Single LeftWalk => _LeftWalk_IsSet ? _recordData.Slice(_LeftWalkLocation, 4).Float() : default(Single);
         #endregion
         #region LeftRun
-        private int _LeftRunLocation => _SPEDLocation!.Value.Min + 0x8;
+        private int _LeftRunLocation => _SPEDLocation!.Value.Min + LeftStandingVersioningOffset + 0x8;
         private bool _LeftRun_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _LeftRunLocation + 1 >= 4;
         public Single LeftRun => _LeftRun_IsSet ? _recordData.Slice(_LeftRunLocation, 4).Float() : default(Single);
         #endregion
         #region LeftSprint
-        private int _LeftSprintLocation => _SPEDLocation!.Value.Min + 0xC;
-        private bool _LeftSprint_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _LeftSprintLocation + 1 >= 4;
+        private int _LeftSprintLocation => _SPEDLocation!.Value.Min + LeftStandingVersioningOffset + 0xC;
+        private bool _LeftSprint_IsSet => _SPEDLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _LeftSprintLocation + 1 >= 4;
         public Single LeftSprint => _LeftSprint_IsSet ? _recordData.Slice(_LeftSprintLocation, 4).Float() : default(Single);
+        int LeftSprintVersioningOffset => LeftStandingVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region RightStanding
-        private int _RightStandingLocation => _SPEDLocation!.Value.Min + 0x10;
-        private bool _RightStanding_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _RightStandingLocation + 1 >= 4;
+        private int _RightStandingLocation => _SPEDLocation!.Value.Min + LeftSprintVersioningOffset + 0x10;
+        private bool _RightStanding_IsSet => _SPEDLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _RightStandingLocation + 1 >= 4;
         public Single RightStanding => _RightStanding_IsSet ? _recordData.Slice(_RightStandingLocation, 4).Float() : default(Single);
+        int RightStandingVersioningOffset => LeftSprintVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region RightWalk
-        private int _RightWalkLocation => _SPEDLocation!.Value.Min + 0x14;
+        private int _RightWalkLocation => _SPEDLocation!.Value.Min + RightStandingVersioningOffset + 0x14;
         private bool _RightWalk_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _RightWalkLocation + 1 >= 4;
         public Single RightWalk => _RightWalk_IsSet ? _recordData.Slice(_RightWalkLocation, 4).Float() : default(Single);
         #endregion
         #region RightRun
-        private int _RightRunLocation => _SPEDLocation!.Value.Min + 0x18;
+        private int _RightRunLocation => _SPEDLocation!.Value.Min + RightStandingVersioningOffset + 0x18;
         private bool _RightRun_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _RightRunLocation + 1 >= 4;
         public Single RightRun => _RightRun_IsSet ? _recordData.Slice(_RightRunLocation, 4).Float() : default(Single);
         #endregion
         #region RightSprint
-        private int _RightSprintLocation => _SPEDLocation!.Value.Min + 0x1C;
-        private bool _RightSprint_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _RightSprintLocation + 1 >= 4;
+        private int _RightSprintLocation => _SPEDLocation!.Value.Min + RightStandingVersioningOffset + 0x1C;
+        private bool _RightSprint_IsSet => _SPEDLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _RightSprintLocation + 1 >= 4;
         public Single RightSprint => _RightSprint_IsSet ? _recordData.Slice(_RightSprintLocation, 4).Float() : default(Single);
+        int RightSprintVersioningOffset => RightStandingVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region ForwardStanding
-        private int _ForwardStandingLocation => _SPEDLocation!.Value.Min + 0x20;
-        private bool _ForwardStanding_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _ForwardStandingLocation + 1 >= 4;
+        private int _ForwardStandingLocation => _SPEDLocation!.Value.Min + RightSprintVersioningOffset + 0x20;
+        private bool _ForwardStanding_IsSet => _SPEDLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _ForwardStandingLocation + 1 >= 4;
         public Single ForwardStanding => _ForwardStanding_IsSet ? _recordData.Slice(_ForwardStandingLocation, 4).Float() : default(Single);
+        int ForwardStandingVersioningOffset => RightSprintVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region ForwardWalk
-        private int _ForwardWalkLocation => _SPEDLocation!.Value.Min + 0x24;
+        private int _ForwardWalkLocation => _SPEDLocation!.Value.Min + ForwardStandingVersioningOffset + 0x24;
         private bool _ForwardWalk_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _ForwardWalkLocation + 1 >= 4;
         public Single ForwardWalk => _ForwardWalk_IsSet ? _recordData.Slice(_ForwardWalkLocation, 4).Float() : default(Single);
         #endregion
         #region ForwardRun
-        private int _ForwardRunLocation => _SPEDLocation!.Value.Min + 0x28;
-        private bool _ForwardRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break0) && _SPEDLocation!.Value.Max - _ForwardRunLocation + 1 >= 4;
+        private int _ForwardRunLocation => _SPEDLocation!.Value.Min + ForwardStandingVersioningOffset + 0x28;
+        private bool _ForwardRun_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _ForwardRunLocation + 1 >= 4;
         public Single ForwardRun => _ForwardRun_IsSet ? _recordData.Slice(_ForwardRunLocation, 4).Float() : default(Single);
         #endregion
         #region ForwardSprint
-        private int _ForwardSprintLocation => _SPEDLocation!.Value.Min + 0x2C;
-        private bool _ForwardSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _SPEDLocation!.Value.Max - _ForwardSprintLocation + 1 >= 4;
+        private int _ForwardSprintLocation => _SPEDLocation!.Value.Min + ForwardStandingVersioningOffset + 0x2C;
+        private bool _ForwardSprint_IsSet => _SPEDLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _ForwardSprintLocation + 1 >= 4;
         public Single ForwardSprint => _ForwardSprint_IsSet ? _recordData.Slice(_ForwardSprintLocation, 4).Float() : default(Single);
+        int ForwardSprintVersioningOffset => ForwardStandingVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region BackStanding
-        private int _BackStandingLocation => _SPEDLocation!.Value.Min + 0x30;
-        private bool _BackStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _SPEDLocation!.Value.Max - _BackStandingLocation + 1 >= 4;
+        private int _BackStandingLocation => _SPEDLocation!.Value.Min + ForwardSprintVersioningOffset + 0x30;
+        private bool _BackStanding_IsSet => _SPEDLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _BackStandingLocation + 1 >= 4;
         public Single BackStanding => _BackStanding_IsSet ? _recordData.Slice(_BackStandingLocation, 4).Float() : default(Single);
+        int BackStandingVersioningOffset => ForwardSprintVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region BackWalk
-        private int _BackWalkLocation => _SPEDLocation!.Value.Min + 0x34;
-        private bool _BackWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _SPEDLocation!.Value.Max - _BackWalkLocation + 1 >= 4;
+        private int _BackWalkLocation => _SPEDLocation!.Value.Min + BackStandingVersioningOffset + 0x34;
+        private bool _BackWalk_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _BackWalkLocation + 1 >= 4;
         public Single BackWalk => _BackWalk_IsSet ? _recordData.Slice(_BackWalkLocation, 4).Float() : default(Single);
         #endregion
         #region BackRun
-        private int _BackRunLocation => _SPEDLocation!.Value.Min + 0x38;
-        private bool _BackRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _SPEDLocation!.Value.Max - _BackRunLocation + 1 >= 4;
+        private int _BackRunLocation => _SPEDLocation!.Value.Min + BackStandingVersioningOffset + 0x38;
+        private bool _BackRun_IsSet => _SPEDLocation.HasValue && _SPEDLocation!.Value.Max - _BackRunLocation + 1 >= 4;
         public Single BackRun => _BackRun_IsSet ? _recordData.Slice(_BackRunLocation, 4).Float() : default(Single);
         #endregion
+        #region Unknown1
+        private int _Unknown1Location => _SPEDLocation!.Value.Min + BackStandingVersioningOffset + 0x3C;
+        private bool _Unknown1_IsSet => _SPEDLocation.HasValue && _package.FormVersion!.FormVersion!.Value < 105 && _SPEDLocation!.Value.Max - _Unknown1Location + 1 >= 4;
+        public Single Unknown1 => _Unknown1_IsSet ? _recordData.Slice(_Unknown1Location, 4).Float() : default(Single);
+        int Unknown1VersioningOffset => BackStandingVersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 105 ? -4 : 0);
+        #endregion
+        #region Unknown2
+        private int _Unknown2Location => _SPEDLocation!.Value.Min + Unknown1VersioningOffset + 0x40;
+        private bool _Unknown2_IsSet => _SPEDLocation.HasValue && _package.FormVersion!.FormVersion!.Value < 105 && _SPEDLocation!.Value.Max - _Unknown2Location + 1 >= 4;
+        public Single Unknown2 => _Unknown2_IsSet ? _recordData.Slice(_Unknown2Location, 4).Float() : default(Single);
+        int Unknown2VersioningOffset => Unknown1VersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 105 ? -4 : 0);
+        #endregion
+        #region Unknown3
+        private int _Unknown3Location => _SPEDLocation!.Value.Min + Unknown2VersioningOffset + 0x44;
+        private bool _Unknown3_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break0) && _package.FormVersion!.FormVersion!.Value < 105 && _SPEDLocation!.Value.Max - _Unknown3Location + 1 >= 4;
+        public Single Unknown3 => _Unknown3_IsSet ? _recordData.Slice(_Unknown3Location, 4).Float() : default(Single);
+        int Unknown3VersioningOffset => Unknown2VersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 105 ? -4 : 0);
+        #endregion
+        #region Unknown4
+        private int _Unknown4Location => _SPEDLocation!.Value.Min + Unknown3VersioningOffset + 0x48;
+        private bool _Unknown4_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value < 105 && _SPEDLocation!.Value.Max - _Unknown4Location + 1 >= 4;
+        public Single Unknown4 => _Unknown4_IsSet ? _recordData.Slice(_Unknown4Location, 4).Float() : default(Single);
+        int Unknown4VersioningOffset => Unknown3VersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 105 ? -4 : 0);
+        #endregion
+        #region Unknown5
+        private int _Unknown5Location => _SPEDLocation!.Value.Min + Unknown4VersioningOffset + 0x4C;
+        private bool _Unknown5_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value < 105 && _SPEDLocation!.Value.Max - _Unknown5Location + 1 >= 4;
+        public Single Unknown5 => _Unknown5_IsSet ? _recordData.Slice(_Unknown5Location, 4).Float() : default(Single);
+        int Unknown5VersioningOffset => Unknown4VersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 105 ? -4 : 0);
+        #endregion
+        #region Unknown6
+        private int _Unknown6Location => _SPEDLocation!.Value.Min + Unknown5VersioningOffset + 0x50;
+        private bool _Unknown6_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value < 105 && _SPEDLocation!.Value.Max - _Unknown6Location + 1 >= 4;
+        public Single Unknown6 => _Unknown6_IsSet ? _recordData.Slice(_Unknown6Location, 4).Float() : default(Single);
+        int Unknown6VersioningOffset => Unknown5VersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 105 ? -4 : 0);
+        #endregion
+        #region Unknown7
+        private int _Unknown7Location => _SPEDLocation!.Value.Min + Unknown6VersioningOffset + 0x54;
+        private bool _Unknown7_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value < 105 && _SPEDLocation!.Value.Max - _Unknown7Location + 1 >= 4;
+        public Single Unknown7 => _Unknown7_IsSet ? _recordData.Slice(_Unknown7Location, 4).Float() : default(Single);
+        int Unknown7VersioningOffset => Unknown6VersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 105 ? -4 : 0);
+        #endregion
+        #region Unknown8
+        private int _Unknown8Location => _SPEDLocation!.Value.Min + Unknown7VersioningOffset + 0x58;
+        private bool _Unknown8_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value < 105 && _SPEDLocation!.Value.Max - _Unknown8Location + 1 >= 4;
+        public Single Unknown8 => _Unknown8_IsSet ? _recordData.Slice(_Unknown8Location, 4).Float() : default(Single);
+        int Unknown8VersioningOffset => Unknown7VersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 105 ? -4 : 0);
+        #endregion
+        #region Unknown9
+        private int _Unknown9Location => _SPEDLocation!.Value.Min + Unknown8VersioningOffset + 0x5C;
+        private bool _Unknown9_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value < 105 && _SPEDLocation!.Value.Max - _Unknown9Location + 1 >= 4;
+        public Single Unknown9 => _Unknown9_IsSet ? _recordData.Slice(_Unknown9Location, 4).Float() : default(Single);
+        int Unknown9VersioningOffset => Unknown8VersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 105 ? -4 : 0);
+        #endregion
         #region BackSprint
-        private int _BackSprintLocation => _SPEDLocation!.Value.Min + 0x3C;
-        private bool _BackSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _SPEDLocation!.Value.Max - _BackSprintLocation + 1 >= 4;
+        private int _BackSprintLocation => _SPEDLocation!.Value.Min + Unknown9VersioningOffset + 0x60;
+        private bool _BackSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _BackSprintLocation + 1 >= 4;
         public Single BackSprint => _BackSprint_IsSet ? _recordData.Slice(_BackSprintLocation, 4).Float() : default(Single);
+        int BackSprintVersioningOffset => Unknown9VersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region PitchStanding
-        private int _PitchStandingLocation => _SPEDLocation!.Value.Min + 0x40;
-        private bool _PitchStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _SPEDLocation!.Value.Max - _PitchStandingLocation + 1 >= 4;
+        private int _PitchStandingLocation => _SPEDLocation!.Value.Min + BackSprintVersioningOffset + 0x64;
+        private bool _PitchStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _PitchStandingLocation + 1 >= 4;
         public Single PitchStanding => _PitchStanding_IsSet ? _recordData.Slice(_PitchStandingLocation, 4).Float() * 57.2958f : default(Single);
+        int PitchStandingVersioningOffset => BackSprintVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region PitchWalk
-        private int _PitchWalkLocation => _SPEDLocation!.Value.Min + 0x44;
-        private bool _PitchWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _PitchWalkLocation + 1 >= 4;
+        private int _PitchWalkLocation => _SPEDLocation!.Value.Min + PitchStandingVersioningOffset + 0x68;
+        private bool _PitchWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _PitchWalkLocation + 1 >= 4;
         public Single PitchWalk => _PitchWalk_IsSet ? _recordData.Slice(_PitchWalkLocation, 4).Float() * 57.2958f : default(Single);
+        int PitchWalkVersioningOffset => PitchStandingVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region PitchRun
-        private int _PitchRunLocation => _SPEDLocation!.Value.Min + 0x48;
-        private bool _PitchRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _PitchRunLocation + 1 >= 4;
+        private int _PitchRunLocation => _SPEDLocation!.Value.Min + PitchWalkVersioningOffset + 0x6C;
+        private bool _PitchRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _PitchRunLocation + 1 >= 4;
         public Single PitchRun => _PitchRun_IsSet ? _recordData.Slice(_PitchRunLocation, 4).Float() * 57.2958f : default(Single);
+        int PitchRunVersioningOffset => PitchWalkVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region PitchSprint
-        private int _PitchSprintLocation => _SPEDLocation!.Value.Min + 0x4C;
-        private bool _PitchSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _PitchSprintLocation + 1 >= 4;
+        private int _PitchSprintLocation => _SPEDLocation!.Value.Min + PitchRunVersioningOffset + 0x70;
+        private bool _PitchSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _PitchSprintLocation + 1 >= 4;
         public Single PitchSprint => _PitchSprint_IsSet ? _recordData.Slice(_PitchSprintLocation, 4).Float() * 57.2958f : default(Single);
+        int PitchSprintVersioningOffset => PitchRunVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region RollStanding
-        private int _RollStandingLocation => _SPEDLocation!.Value.Min + 0x50;
-        private bool _RollStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _RollStandingLocation + 1 >= 4;
+        private int _RollStandingLocation => _SPEDLocation!.Value.Min + PitchSprintVersioningOffset + 0x74;
+        private bool _RollStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _RollStandingLocation + 1 >= 4;
         public Single RollStanding => _RollStanding_IsSet ? _recordData.Slice(_RollStandingLocation, 4).Float() * 57.2958f : default(Single);
+        int RollStandingVersioningOffset => PitchSprintVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region RollWalk
-        private int _RollWalkLocation => _SPEDLocation!.Value.Min + 0x54;
-        private bool _RollWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _RollWalkLocation + 1 >= 4;
+        private int _RollWalkLocation => _SPEDLocation!.Value.Min + RollStandingVersioningOffset + 0x78;
+        private bool _RollWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _RollWalkLocation + 1 >= 4;
         public Single RollWalk => _RollWalk_IsSet ? _recordData.Slice(_RollWalkLocation, 4).Float() * 57.2958f : default(Single);
+        int RollWalkVersioningOffset => RollStandingVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region RollRun
-        private int _RollRunLocation => _SPEDLocation!.Value.Min + 0x58;
-        private bool _RollRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _RollRunLocation + 1 >= 4;
+        private int _RollRunLocation => _SPEDLocation!.Value.Min + RollWalkVersioningOffset + 0x7C;
+        private bool _RollRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _RollRunLocation + 1 >= 4;
         public Single RollRun => _RollRun_IsSet ? _recordData.Slice(_RollRunLocation, 4).Float() * 57.2958f : default(Single);
+        int RollRunVersioningOffset => RollWalkVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region RollSprint
-        private int _RollSprintLocation => _SPEDLocation!.Value.Min + 0x5C;
-        private bool _RollSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _RollSprintLocation + 1 >= 4;
+        private int _RollSprintLocation => _SPEDLocation!.Value.Min + RollRunVersioningOffset + 0x80;
+        private bool _RollSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _RollSprintLocation + 1 >= 4;
         public Single RollSprint => _RollSprint_IsSet ? _recordData.Slice(_RollSprintLocation, 4).Float() * 57.2958f : default(Single);
+        int RollSprintVersioningOffset => RollRunVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region YawStanding
-        private int _YawStandingLocation => _SPEDLocation!.Value.Min + 0x60;
-        private bool _YawStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _YawStandingLocation + 1 >= 4;
+        private int _YawStandingLocation => _SPEDLocation!.Value.Min + RollSprintVersioningOffset + 0x84;
+        private bool _YawStanding_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _YawStandingLocation + 1 >= 4;
         public Single YawStanding => _YawStanding_IsSet ? _recordData.Slice(_YawStandingLocation, 4).Float() * 57.2958f : default(Single);
+        int YawStandingVersioningOffset => RollSprintVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region YawWalk
-        private int _YawWalkLocation => _SPEDLocation!.Value.Min + 0x64;
-        private bool _YawWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _YawWalkLocation + 1 >= 4;
+        private int _YawWalkLocation => _SPEDLocation!.Value.Min + YawStandingVersioningOffset + 0x88;
+        private bool _YawWalk_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _YawWalkLocation + 1 >= 4;
         public Single YawWalk => _YawWalk_IsSet ? _recordData.Slice(_YawWalkLocation, 4).Float() * 57.2958f : default(Single);
+        int YawWalkVersioningOffset => YawStandingVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region YawRun
-        private int _YawRunLocation => _SPEDLocation!.Value.Min + 0x68;
-        private bool _YawRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _YawRunLocation + 1 >= 4;
+        private int _YawRunLocation => _SPEDLocation!.Value.Min + YawWalkVersioningOffset + 0x8C;
+        private bool _YawRun_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _YawRunLocation + 1 >= 4;
         public Single YawRun => _YawRun_IsSet ? _recordData.Slice(_YawRunLocation, 4).Float() * 57.2958f : default(Single);
+        int YawRunVersioningOffset => YawWalkVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region YawSprint
-        private int _YawSprintLocation => _SPEDLocation!.Value.Min + 0x6C;
-        private bool _YawSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break2) && _SPEDLocation!.Value.Max - _YawSprintLocation + 1 >= 4;
+        private int _YawSprintLocation => _SPEDLocation!.Value.Min + YawRunVersioningOffset + 0x90;
+        private bool _YawSprint_IsSet => _SPEDLocation.HasValue && !SPEDDataTypeState.HasFlag(MovementType.SPEDDataType.Break1) && _package.FormVersion!.FormVersion!.Value >= 105 && _SPEDLocation!.Value.Max - _YawSprintLocation + 1 >= 4;
         public Single YawSprint => _YawSprint_IsSet ? _recordData.Slice(_YawSprintLocation, 4).Float() * 57.2958f : default(Single);
+        int YawSprintVersioningOffset => YawRunVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 105 ? -4 : 0);
         #endregion
         #region AnimationChangeThresholds
         private RangeInt32? _AnimationChangeThresholdsLocation;
@@ -3994,17 +4764,13 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     _SPEDLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
                     var subLen = _package.MetaData.Constants.SubrecordHeader(_recordData.Slice((stream.Position - offset))).ContentLength;
-                    if (subLen <= 0x28)
+                    if (subLen <= Unknown2VersioningOffset + 0x44)
                     {
                         this.SPEDDataTypeState |= MovementType.SPEDDataType.Break0;
                     }
-                    if (subLen <= 0x2C)
+                    if (subLen <= Unknown3VersioningOffset + 0x48)
                     {
                         this.SPEDDataTypeState |= MovementType.SPEDDataType.Break1;
-                    }
-                    if (subLen <= 0x44)
-                    {
-                        this.SPEDDataTypeState |= MovementType.SPEDDataType.Break2;
                     }
                     return (int)MovementType_FieldIndex.YawSprint;
                 }

@@ -371,7 +371,10 @@
       </List>
       <Enum name="BlendOperation" enumName="BlendOperation" byteLength="4" recordType="TTEB" />
       <RefList name="TemplateColors" refName="TintTemplateColor" recordType="TTEC" />
-      <Float name="Default" recordType="TTED" />
+      <!-- Where the option has colors TTED is a whole number (7 of 22 on HumanRace's lipstick, 013746), else a decimal (M102) -->
+      <CustomLogic name="TTEDParsing" recordType="TTED" fills="Default,DefaultIndex" />
+      <Float name="Default" nullable="true" binary="NoGeneration" />
+      <UInt32 name="DefaultIndex" nullable="true" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="TintTemplateColor" objType="Subrecord">

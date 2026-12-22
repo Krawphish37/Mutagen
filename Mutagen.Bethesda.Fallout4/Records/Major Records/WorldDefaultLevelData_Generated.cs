@@ -52,7 +52,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region NorthwestCellCoords
-        public P2UInt8 NorthwestCellCoords { get; set; } = default(P2UInt8);
+        public P2Int16 NorthwestCellCoords { get; set; } = default(P2Int16);
         #endregion
         #region NorthwestCellSize
         public P2UInt8 NorthwestCellSize { get; set; } = default(P2UInt8);
@@ -488,7 +488,7 @@ namespace Mutagen.Bethesda.Fallout4
         ILoquiObjectSetter<IWorldDefaultLevelData>,
         IWorldDefaultLevelDataGetter
     {
-        new P2UInt8 NorthwestCellCoords { get; set; }
+        new P2Int16 NorthwestCellCoords { get; set; }
         new P2UInt8 NorthwestCellSize { get; set; }
         new MemorySlice<Byte>? Data { get; set; }
     }
@@ -505,7 +505,7 @@ namespace Mutagen.Bethesda.Fallout4
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => WorldDefaultLevelData_Registration.Instance;
-        P2UInt8 NorthwestCellCoords { get; }
+        P2Int16 NorthwestCellCoords { get; }
         P2UInt8 NorthwestCellSize { get; }
         ReadOnlyMemorySlice<Byte>? Data { get; }
 
@@ -770,7 +770,7 @@ namespace Mutagen.Bethesda.Fallout4
         public void Clear(IWorldDefaultLevelData item)
         {
             ClearPartial();
-            item.NorthwestCellCoords = default(P2UInt8);
+            item.NorthwestCellCoords = default(P2Int16);
             item.NorthwestCellSize = default(P2UInt8);
             item.Data = default;
         }
@@ -1093,9 +1093,9 @@ namespace Mutagen.Bethesda.Fallout4
         {
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WLEV)))
             {
-                P2UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                WorldDefaultLevelDataBinaryWriteTranslation.WriteBinaryNorthwestCellCoords(
                     writer: writer,
-                    item: item.NorthwestCellCoords);
+                    item: item);
                 P2UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.NorthwestCellSize);
@@ -1105,6 +1105,19 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.Data,
                 header: translationParams.ConvertToCustom(RecordTypes.WLEV),
                 overflowRecord: RecordTypes.XXXX);
+        }
+
+        public static partial void WriteBinaryNorthwestCellCoordsCustom(
+            MutagenWriter writer,
+            IWorldDefaultLevelDataGetter item);
+
+        public static void WriteBinaryNorthwestCellCoords(
+            MutagenWriter writer,
+            IWorldDefaultLevelDataGetter item)
+        {
+            WriteBinaryNorthwestCellCoordsCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1154,9 +1167,10 @@ namespace Mutagen.Bethesda.Fallout4
                         if (lastParsed.ShortCircuit((int)WorldDefaultLevelData_FieldIndex.NorthwestCellSize, translationParams)) return ParseResult.Stop;
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                         var dataFrame = frame.SpawnWithLength(contentLength);
-                        if (dataFrame.Remaining < 2) return null;
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NorthwestCellCoords");
-                        item.NorthwestCellCoords = P2UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "NorthwestCellCoords");
+                        WorldDefaultLevelDataBinaryCreateTranslation.FillBinaryNorthwestCellCoordsCustom(
+                            frame: dataFrame,
+                            item: item);
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                         if (dataFrame.Remaining < 2) return null;
                         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NorthwestCellSize");
@@ -1180,9 +1194,10 @@ namespace Mutagen.Bethesda.Fallout4
                                 if (lastParsed.ShortCircuit((int)WorldDefaultLevelData_FieldIndex.NorthwestCellSize, translationParams)) return ParseResult.Stop;
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                                 var dataFrame = frame.SpawnWithLength(contentLength);
-                                if (dataFrame.Remaining < 2) return null;
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NorthwestCellCoords");
-                                item.NorthwestCellCoords = P2UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "NorthwestCellCoords");
+                                WorldDefaultLevelDataBinaryCreateTranslation.FillBinaryNorthwestCellCoordsCustom(
+                                    frame: dataFrame,
+                                    item: item);
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                                 if (dataFrame.Remaining < 2) return null;
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NorthwestCellSize");
@@ -1209,6 +1224,10 @@ namespace Mutagen.Bethesda.Fallout4
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryNorthwestCellCoordsCustom(
+            MutagenFrame frame,
+            IWorldDefaultLevelData item);
 
     }
 
@@ -1276,8 +1295,8 @@ namespace Mutagen.Bethesda.Fallout4
         private RangeInt32? _WLEVLocation;
         #region NorthwestCellCoords
         private int _NorthwestCellCoordsLocation => _WLEVLocation!.Value.Min;
-        private bool _NorthwestCellCoords_IsSet => _WLEVLocation.HasValue && _WLEVLocation!.Value.Max - _NorthwestCellCoordsLocation + 1 >= 2;
-        public P2UInt8 NorthwestCellCoords => _NorthwestCellCoords_IsSet ? P2UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_NorthwestCellCoordsLocation, 2)) : default(P2UInt8);
+        public partial P2Int16 GetNorthwestCellCoordsCustom();
+        public P2Int16 NorthwestCellCoords => GetNorthwestCellCoordsCustom();
         #endregion
         #region NorthwestCellSize
         private int _NorthwestCellSizeLocation => _WLEVLocation!.Value.Min + 0x2;

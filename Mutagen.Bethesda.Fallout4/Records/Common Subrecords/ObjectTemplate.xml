@@ -40,8 +40,8 @@
   </Object>
   <Object name="ObjectModIntProperty" baseClass="AObjectModProperty" objType="Subrecord">
     <Fields>
-      <UInt32 name="Value" />
-      <UInt32 name="Value2" />
+      <Int32 name="Value" />
+      <Int32 name="Value2" />
       <Enum name="FunctionType" enumName="ObjectModProperty.FloatFunctionType" />
     </Fields>
   </Object>

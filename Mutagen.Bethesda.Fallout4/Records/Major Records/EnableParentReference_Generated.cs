@@ -72,8 +72,19 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IPlacedGetter> IEnableParentReferenceGetter.Ref => this.Ref;
         #endregion
-        #region Grid
-        public P2Int16 Grid { get; set; } = default(P2Int16);
+        #region SetEnableStateToOppositeOfParent
+        public Boolean SetEnableStateToOppositeOfParent { get; set; } = default(Boolean);
+        #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[3];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IEnableParentReferenceGetter.Unknown => this.Unknown;
         #endregion
 
         #region To String
@@ -116,17 +127,20 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.Actor = initialValue;
                 this.Ref = initialValue;
-                this.Grid = initialValue;
+                this.SetEnableStateToOppositeOfParent = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Actor,
                 TItem Ref,
-                TItem Grid)
+                TItem SetEnableStateToOppositeOfParent,
+                TItem Unknown)
             {
                 this.Actor = Actor;
                 this.Ref = Ref;
-                this.Grid = Grid;
+                this.SetEnableStateToOppositeOfParent = SetEnableStateToOppositeOfParent;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -140,7 +154,8 @@ namespace Mutagen.Bethesda.Fallout4
             #region Members
             public TItem Actor;
             public TItem Ref;
-            public TItem Grid;
+            public TItem SetEnableStateToOppositeOfParent;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -155,7 +170,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (rhs == null) return false;
                 if (!object.Equals(this.Actor, rhs.Actor)) return false;
                 if (!object.Equals(this.Ref, rhs.Ref)) return false;
-                if (!object.Equals(this.Grid, rhs.Grid)) return false;
+                if (!object.Equals(this.SetEnableStateToOppositeOfParent, rhs.SetEnableStateToOppositeOfParent)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -163,7 +179,8 @@ namespace Mutagen.Bethesda.Fallout4
                 var hash = new HashCode();
                 hash.Add(this.Actor);
                 hash.Add(this.Ref);
-                hash.Add(this.Grid);
+                hash.Add(this.SetEnableStateToOppositeOfParent);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -174,7 +191,8 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!eval(this.Actor)) return false;
                 if (!eval(this.Ref)) return false;
-                if (!eval(this.Grid)) return false;
+                if (!eval(this.SetEnableStateToOppositeOfParent)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -184,7 +202,8 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (eval(this.Actor)) return true;
                 if (eval(this.Ref)) return true;
-                if (eval(this.Grid)) return true;
+                if (eval(this.SetEnableStateToOppositeOfParent)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -201,7 +220,8 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 obj.Actor = eval(this.Actor);
                 obj.Ref = eval(this.Ref);
-                obj.Grid = eval(this.Grid);
+                obj.SetEnableStateToOppositeOfParent = eval(this.SetEnableStateToOppositeOfParent);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -228,9 +248,13 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(Ref, "Ref");
                     }
-                    if (printMask?.Grid ?? true)
+                    if (printMask?.SetEnableStateToOppositeOfParent ?? true)
                     {
-                        sb.AppendItem(Grid, "Grid");
+                        sb.AppendItem(SetEnableStateToOppositeOfParent, "SetEnableStateToOppositeOfParent");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -258,7 +282,8 @@ namespace Mutagen.Bethesda.Fallout4
             }
             public Exception? Actor;
             public Exception? Ref;
-            public Exception? Grid;
+            public Exception? SetEnableStateToOppositeOfParent;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -271,8 +296,10 @@ namespace Mutagen.Bethesda.Fallout4
                         return Actor;
                     case EnableParentReference_FieldIndex.Ref:
                         return Ref;
-                    case EnableParentReference_FieldIndex.Grid:
-                        return Grid;
+                    case EnableParentReference_FieldIndex.SetEnableStateToOppositeOfParent:
+                        return SetEnableStateToOppositeOfParent;
+                    case EnableParentReference_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -289,8 +316,11 @@ namespace Mutagen.Bethesda.Fallout4
                     case EnableParentReference_FieldIndex.Ref:
                         this.Ref = ex;
                         break;
-                    case EnableParentReference_FieldIndex.Grid:
-                        this.Grid = ex;
+                    case EnableParentReference_FieldIndex.SetEnableStateToOppositeOfParent:
+                        this.SetEnableStateToOppositeOfParent = ex;
+                        break;
+                    case EnableParentReference_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -308,8 +338,11 @@ namespace Mutagen.Bethesda.Fallout4
                     case EnableParentReference_FieldIndex.Ref:
                         this.Ref = (Exception?)obj;
                         break;
-                    case EnableParentReference_FieldIndex.Grid:
-                        this.Grid = (Exception?)obj;
+                    case EnableParentReference_FieldIndex.SetEnableStateToOppositeOfParent:
+                        this.SetEnableStateToOppositeOfParent = (Exception?)obj;
+                        break;
+                    case EnableParentReference_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -321,7 +354,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Overall != null) return true;
                 if (Actor != null) return true;
                 if (Ref != null) return true;
-                if (Grid != null) return true;
+                if (SetEnableStateToOppositeOfParent != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -354,7 +388,10 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(Ref, "Ref");
                 }
                 {
-                    sb.AppendItem(Grid, "Grid");
+                    sb.AppendItem(SetEnableStateToOppositeOfParent, "SetEnableStateToOppositeOfParent");
+                }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -366,7 +403,8 @@ namespace Mutagen.Bethesda.Fallout4
                 var ret = new ErrorMask();
                 ret.Actor = this.Actor.Combine(rhs.Actor);
                 ret.Ref = this.Ref.Combine(rhs.Ref);
-                ret.Grid = this.Grid.Combine(rhs.Grid);
+                ret.SetEnableStateToOppositeOfParent = this.SetEnableStateToOppositeOfParent.Combine(rhs.SetEnableStateToOppositeOfParent);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -392,7 +430,8 @@ namespace Mutagen.Bethesda.Fallout4
             public bool OnOverall;
             public bool Actor;
             public bool Ref;
-            public bool Grid;
+            public bool SetEnableStateToOppositeOfParent;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -404,7 +443,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.OnOverall = onOverall;
                 this.Actor = defaultOn;
                 this.Ref = defaultOn;
-                this.Grid = defaultOn;
+                this.SetEnableStateToOppositeOfParent = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -422,7 +462,8 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 ret.Add((Actor, null));
                 ret.Add((Ref, null));
-                ret.Add((Grid, null));
+                ret.Add((SetEnableStateToOppositeOfParent, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -503,7 +544,8 @@ namespace Mutagen.Bethesda.Fallout4
     {
         new IFormLink<IPlacedGetter> Actor { get; set; }
         new IFormLink<IPlacedGetter> Ref { get; set; }
-        new P2Int16 Grid { get; set; }
+        new Boolean SetEnableStateToOppositeOfParent { get; set; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface IEnableParentReferenceGetter :
@@ -521,7 +563,8 @@ namespace Mutagen.Bethesda.Fallout4
         static ILoquiRegistration StaticRegistration => EnableParentReference_Registration.Instance;
         IFormLinkGetter<IPlacedGetter> Actor { get; }
         IFormLinkGetter<IPlacedGetter> Ref { get; }
-        P2Int16 Grid { get; }
+        Boolean SetEnableStateToOppositeOfParent { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -693,7 +736,8 @@ namespace Mutagen.Bethesda.Fallout4
     {
         Actor = 0,
         Ref = 1,
-        Grid = 2,
+        SetEnableStateToOppositeOfParent = 2,
+        Unknown = 3,
     }
     #endregion
 
@@ -704,9 +748,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 3;
+        public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 3;
+        public const ushort FieldCount = 4;
 
         public static readonly Type MaskType = typeof(EnableParentReference.Mask<>);
 
@@ -774,7 +818,8 @@ namespace Mutagen.Bethesda.Fallout4
             ClearPartial();
             item.Actor.Clear();
             item.Ref.Clear();
-            item.Grid = default(P2Int16);
+            item.SetEnableStateToOppositeOfParent = default(Boolean);
+            item.Unknown = new byte[3];
         }
         
         #region Mutagen
@@ -828,7 +873,8 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ret.Actor = item.Actor.Equals(rhs.Actor);
             ret.Ref = item.Ref.Equals(rhs.Ref);
-            ret.Grid = item.Grid.Equals(rhs.Grid);
+            ret.SetEnableStateToOppositeOfParent = item.SetEnableStateToOppositeOfParent == rhs.SetEnableStateToOppositeOfParent;
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
         public string Print(
@@ -881,9 +927,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.Ref.FormKey, "Ref");
             }
-            if (printMask?.Grid ?? true)
+            if (printMask?.SetEnableStateToOppositeOfParent ?? true)
             {
-                sb.AppendItem(item.Grid, "Grid");
+                sb.AppendItem(item.SetEnableStateToOppositeOfParent, "SetEnableStateToOppositeOfParent");
+            }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
             }
         }
         
@@ -902,9 +952,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.Ref.Equals(rhs.Ref)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)EnableParentReference_FieldIndex.Grid) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)EnableParentReference_FieldIndex.SetEnableStateToOppositeOfParent) ?? true))
             {
-                if (!lhs.Grid.Equals(rhs.Grid)) return false;
+                if (lhs.SetEnableStateToOppositeOfParent != rhs.SetEnableStateToOppositeOfParent) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)EnableParentReference_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
             }
             return true;
         }
@@ -914,7 +968,8 @@ namespace Mutagen.Bethesda.Fallout4
             var hash = new HashCode();
             hash.Add(item.Actor);
             hash.Add(item.Ref);
-            hash.Add(item.Grid);
+            hash.Add(item.SetEnableStateToOppositeOfParent);
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -957,9 +1012,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Ref.SetTo(rhs.Ref.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)EnableParentReference_FieldIndex.Grid) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)EnableParentReference_FieldIndex.SetEnableStateToOppositeOfParent) ?? true))
             {
-                item.Grid = rhs.Grid;
+                item.SetEnableStateToOppositeOfParent = rhs.SetEnableStateToOppositeOfParent;
+            }
+            if ((copyMask?.GetShouldTranslate((int)EnableParentReference_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1089,10 +1148,10 @@ namespace Mutagen.Bethesda.Fallout4
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Ref);
-            P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            writer.Write(item.SetEnableStateToOppositeOfParent);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Grid,
-                swapCoords: true);
+                item: item.Unknown);
         }
 
         public void Write(
@@ -1132,10 +1191,11 @@ namespace Mutagen.Bethesda.Fallout4
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Ref");
             item.Ref.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Grid", true);
-            item.Grid = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                swapCoords: true);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SetEnableStateToOppositeOfParent");
+            item.SetEnableStateToOppositeOfParent = frame.ReadBoolean();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1205,7 +1265,8 @@ namespace Mutagen.Bethesda.Fallout4
 
         public IFormLinkGetter<IPlacedGetter> Actor => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public IFormLinkGetter<IPlacedGetter> Ref => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x4, 0x4));
-        public P2Int16 Grid => P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x8, 0x4), swapCoords: true);
+        public Boolean SetEnableStateToOppositeOfParent => _structData.Slice(0x8, 0x1)[0] >= 1;
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x9, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

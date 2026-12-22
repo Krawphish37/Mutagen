@@ -64,7 +64,7 @@
   </Object>
   <Object name="SceneActor" objType="Subrecord">
     <Fields>
-      <UInt32 name="ID" recordType="ALID" nullable="False" />
+      <Int32 name="ID" recordType="ALID" nullable="False" />
       <Enum name="Flags" enumName="SceneActor.Flag" recordType="LNAM" byteLength="4" nullable="False" />
       <Enum name="BehaviorFlags" enumName="SceneActor.BehaviorFlag" recordType="DNAM" byteLength="4" nullable="False" />
     </Fields>
@@ -108,7 +108,10 @@
       </List>
       <FormLink name="Topic" recordType="DATA" refName="DialogTopic" />
       <CustomLogic name="HTIDParsing" recordType="HTID" />
-      <Float name="LoopingMax" recordType="DMAX" />
+      <!-- On a Radio action DMAX is a link to a SoundOutputModel (all 1,204 that aren't 0, M102), else a decimal -->
+      <CustomLogic name="DMAXParsing" recordType="DMAX" fills="LoopingMax,OutputModel" />
+      <Float name="LoopingMax" nullable="true" binary="NoGeneration" />
+      <FormLink name="OutputModel" refName="SoundOutputModel" nullable="true" binary="NoGeneration" />
       <Float name="LoopingMin" recordType="DMIN" />
       <RefDirect name="Camera" refName="SceneCamera" />
       <Enum name="Emotion" enumName="Emotion" byteLength="4" recordType="DEMO" />

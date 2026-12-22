@@ -332,3 +332,27 @@ partial class WorldspaceBinaryOverlay
         }
     }
 }
+
+partial class WorldDefaultLevelDataBinaryCreateTranslation
+{
+    public static partial void FillBinaryNorthwestCellCoordsCustom(MutagenFrame frame, IWorldDefaultLevelData item)
+    {
+        item.NorthwestCellCoords = new P2Int16(frame.ReadInt8(), frame.ReadInt8());
+    }
+}
+
+partial class WorldDefaultLevelDataBinaryWriteTranslation
+{
+    public static partial void WriteBinaryNorthwestCellCoordsCustom(MutagenWriter writer, IWorldDefaultLevelDataGetter item)
+    {
+        writer.Write(checked((sbyte)item.NorthwestCellCoords.X));
+        writer.Write(checked((sbyte)item.NorthwestCellCoords.Y));
+    }
+}
+
+partial class WorldDefaultLevelDataBinaryOverlay
+{
+    public partial P2Int16 GetNorthwestCellCoordsCustom() => _WLEVLocation is { } loc
+        ? new P2Int16((sbyte)_recordData[loc.Min], (sbyte)_recordData[loc.Min + 1])
+        : default;
+}

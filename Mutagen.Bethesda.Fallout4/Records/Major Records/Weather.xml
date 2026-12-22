@@ -18,27 +18,27 @@
       <CustomLogic name="CloudAlphas" recordType="JNAM" />
       <Data recordType="NAM0">
         <Fields>
-          <RefDirect name="SkyUpperColor" refName="WeatherColor" />
-          <RefDirect name="FogNearColor" refName="WeatherColor" />
-          <RefDirect name="UnknownColor" refName="WeatherColor" />
-          <RefDirect name="AmbientColor" refName="WeatherColor" />
-          <RefDirect name="SunlightColor" refName="WeatherColor" />
-          <RefDirect name="SunColor" refName="WeatherColor" />
-          <RefDirect name="StarsColor" refName="WeatherColor" />
-          <RefDirect name="SkyLowerColor" refName="WeatherColor" />
-          <RefDirect name="HorizonColor" refName="WeatherColor" />
+          <RefDirect name="SkyUpperColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="FogNearColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="UnknownColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="AmbientColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="SunlightColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="SunColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="StarsColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="SkyLowerColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="HorizonColor" refName="WeatherColor" binaryOverlay="Custom" />
           <Break />
-          <RefDirect name="EffectLightingColor" refName="WeatherColor" />
-          <RefDirect name="CloudLodDiffuseColor" refName="WeatherColor" />
-          <RefDirect name="CloudLodAmbientColor" refName="WeatherColor" />
-          <RefDirect name="FogFarColor" refName="WeatherColor" />
-          <RefDirect name="SkyStaticsColor" refName="WeatherColor" />
-          <RefDirect name="WaterMultiplierColor" refName="WeatherColor" />
-          <RefDirect name="SunGlareColor" refName="WeatherColor" />
-          <RefDirect name="MoonGlareColor" refName="WeatherColor" />
+          <RefDirect name="EffectLightingColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="CloudLodDiffuseColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="CloudLodAmbientColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="FogFarColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="SkyStaticsColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="WaterMultiplierColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="SunGlareColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="MoonGlareColor" refName="WeatherColor" binaryOverlay="Custom" />
           <Break />
-          <RefDirect name="FogNearHigh" refName="WeatherColor" />
-          <RefDirect name="FogFarHigh" refName="WeatherColor" />
+          <RefDirect name="FogNearHigh" refName="WeatherColor" binaryOverlay="Custom" />
+          <RefDirect name="FogFarHigh" refName="WeatherColor" binaryOverlay="Custom" />
         </Fields>
       </Data>
       <Array name="NAM4" recordType="NAM4" fixedSize="32" default="NAM4Default">
@@ -72,7 +72,7 @@
         <Fields>
           <Percent name="WindSpeed" integerType="Byte" />
           <UInt16 name="Unknown" />
-          <Float name="TransDelta" integerType="Byte" min="0" max="0.25" multiplier="4" />
+          <Float name="TransDelta" integerType="Byte" min="0" max="0.25" multiplier="0.25" divisor="255" />
           <Percent name="SunGlare" integerType="Byte" />
           <Percent name="SunDamage" integerType="Byte" />
           <Percent name="PrecipitationBeginFadeIn" integerType="Byte" />
@@ -84,8 +84,8 @@
           <Color name="LightningColor" binaryType="NoAlpha" />
           <Percent name="VisualEffectBegin" integerType="Byte" />
           <Percent name="VisualEffectEnd" integerType="Byte" />
-          <Float name="WindDirection" integerType="Byte" min="0" max="360" divisor="360" />
-          <Float name="WindDirectionRange" integerType="Byte" min="0" max="180" divisor="180" />
+          <Float name="WindDirection" integerType="Byte" min="0" max="360" multiplier="360" divisor="255" />
+          <Float name="WindDirectionRange" integerType="Byte" min="0" max="180" multiplier="180" divisor="255" />
           <Break />
           <Percent name="WindTurbulance" integerType="Byte" />
         </Fields>
@@ -126,17 +126,25 @@
       <RefDirect name="Alphas" refName="WeatherAlpha" nullable="True" binary="NoGeneration" />
     </Fields>
   </Object>
+  <!-- Before form version 110 (4 weathers of Fallout4.esm) 4 times of day, not 8 (M102) -->
   <Object name="WeatherColor" objType="Subrecord">
     <Fields>
       <Color name="Sunrise" binaryType="Alpha" />
       <Color name="Day" binaryType="Alpha" />
       <Color name="Sunset" binaryType="Alpha" />
       <Color name="Night" binaryType="Alpha" />
-      <Break />
-      <Color name="EarlySunrise" binaryType="Alpha" />
-      <Color name="LateSunrise" binaryType="Alpha" />
-      <Color name="EarlySunset" binaryType="Alpha" />
-      <Color name="LateSunset" binaryType="Alpha" />
+      <Color name="EarlySunrise" binaryType="Alpha">
+        <Versioning formVersion="110" action="Add" />
+      </Color>
+      <Color name="LateSunrise" binaryType="Alpha">
+        <Versioning formVersion="110" action="Add" />
+      </Color>
+      <Color name="EarlySunset" binaryType="Alpha">
+        <Versioning formVersion="110" action="Add" />
+      </Color>
+      <Color name="LateSunset" binaryType="Alpha">
+        <Versioning formVersion="110" action="Add" />
+      </Color>
     </Fields>
   </Object>
   <Object name="WeatherGodRays" objType="Subrecord" recordType="WGDR">

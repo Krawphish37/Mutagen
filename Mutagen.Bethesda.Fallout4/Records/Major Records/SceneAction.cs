@@ -1,3 +1,5 @@
+using System.Buffers.Binary;
+using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Fallout4.Internals;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -82,10 +84,45 @@ partial class SceneActionBinaryCreateTranslation
         }
         return lastParsed;
     }
+
+    public static bool IsRadio(IASceneActionTypeGetter type) => type is ISceneActionTypicalTypeGetter { Type: SceneAction.TypeEnum.Radio };
+
+    public static partial ParseResult FillBinaryDMAXParsingCustom(
+        MutagenFrame frame,
+        ISceneAction item,
+        PreviousParse lastParsed)
+    {
+        var subRec = frame.ReadSubrecord(RecordTypes.DMAX);
+        if (IsRadio(item.Type))
+        {
+            item.OutputModel.SetTo(FormKeyBinaryTranslation.Instance.Parse(subRec.Content, frame.MetaData.MasterReferences));
+        }
+        else
+        {
+            item.LoopingMax = subRec.AsFloat();
+        }
+        return (int)SceneAction_FieldIndex.OutputModel;
+    }
 }
 
 partial class SceneActionBinaryWriteTranslation
 {
+    public static partial void WriteBinaryDMAXParsingCustom(
+        MutagenWriter writer,
+        ISceneActionGetter item)
+    {
+        if (SceneActionBinaryCreateTranslation.IsRadio(item.Type) && item.OutputModel.FormKeyNullable.HasValue)
+        {
+            FormKeyBinaryTranslation.Instance.Write(writer, item.OutputModel, RecordTypes.DMAX);
+        }
+        else if (item.LoopingMax is { } max)
+        {
+            using (HeaderExport.Subrecord(writer, RecordTypes.DMAX))
+            {
+                writer.Write(max);
+            }
+        }
+    }
 
     public static partial void WriteBinaryTypeCustom(
         MutagenWriter writer,
@@ -170,5 +207,28 @@ partial class SceneActionBinaryOverlay
                 throw new NotImplementedException();
         }
         return lastParsed;
+    }
+
+    private int? _DMAXLocation;
+
+    private ReadOnlySpan<byte> DMAXContent => _DMAXLocation is { } loc
+        ? HeaderTranslation.ExtractSubrecordMemory(_recordData, loc, _package.MetaData.Constants).Span
+        : default;
+
+    public float? LoopingMax => _DMAXLocation.HasValue && !SceneActionBinaryCreateTranslation.IsRadio(Type)
+        ? BinaryPrimitives.ReadSingleLittleEndian(DMAXContent)
+        : null;
+
+    public IFormLinkNullableGetter<ISoundOutputModelGetter> OutputModel => _DMAXLocation.HasValue && SceneActionBinaryCreateTranslation.IsRadio(Type)
+        ? new FormLinkNullable<ISoundOutputModelGetter>(FormKeyBinaryTranslation.Instance.Parse(DMAXContent, _package.MetaData.MasterReferences))
+        : FormLinkNullableGetter<ISoundOutputModelGetter>.Null;
+
+    public partial ParseResult DMAXParsingCustomParse(
+        OverlayStream stream,
+        int offset,
+        PreviousParse lastParsed)
+    {
+        _DMAXLocation = stream.Position - offset;
+        return (int)SceneAction_FieldIndex.OutputModel;
     }
 }
