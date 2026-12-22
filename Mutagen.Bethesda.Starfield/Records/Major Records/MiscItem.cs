@@ -5,7 +5,7 @@ public partial class MiscItem
     [Flags]
     public enum MajorFlag
     {
-        CalcFromComponents = 11,
-        PackInUseOnly = 13
+        CalcFromComponents = 0x0000_0800,
+        PackInUseOnly = 0x0000_2000
     }
 }
