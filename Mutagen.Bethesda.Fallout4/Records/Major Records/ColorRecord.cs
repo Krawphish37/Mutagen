@@ -16,7 +16,7 @@ partial class ColorRecord
     [Flags]
     public enum MajorFlag
     {
-        NonPlayable = 0x02,
+        NonPlayable = 0x04,
     }
     
     [Flags]
