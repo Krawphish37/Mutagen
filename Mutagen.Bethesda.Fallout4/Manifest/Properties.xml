@@ -3137,6 +3137,7 @@
   </Object>
   <Object name="Projectile" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="PROJ">
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
+    <Property name="PreviewTransform" type="IFormLinkNullable&lt;ITransformGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PTRN" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODC,MODT,MODS" />
     <Property name="Destructible" type="Destructible" field="Loqui" nullable="true" binary="Normal" subrecords="DEST,DAMC,DSTD" />

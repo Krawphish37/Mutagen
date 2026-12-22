@@ -80,6 +80,16 @@ namespace Mutagen.Bethesda.Fallout4
         IObjectBoundsGetter? IObjectBoundedOptionalGetter.ObjectBounds => this.ObjectBounds;
         #endregion
         #endregion
+        #region PreviewTransform
+        private readonly IFormLinkNullable<ITransformGetter> _PreviewTransform = new FormLinkNullable<ITransformGetter>();
+        public IFormLinkNullable<ITransformGetter> PreviewTransform
+        {
+            get => _PreviewTransform;
+            set => _PreviewTransform.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<ITransformGetter> IProjectileGetter.PreviewTransform => this.PreviewTransform;
+        #endregion
         #region Name
         /// <summary>
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
@@ -352,6 +362,7 @@ namespace Mutagen.Bethesda.Fallout4
             : base(initialValue)
             {
                 this.ObjectBounds = new MaskItem<TItem, ObjectBounds.Mask<TItem>?>(initialValue, new ObjectBounds.Mask<TItem>(initialValue));
+                this.PreviewTransform = initialValue;
                 this.Name = initialValue;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
                 this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(initialValue, new Destructible.Mask<TItem>(initialValue));
@@ -398,6 +409,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
                 TItem ObjectBounds,
+                TItem PreviewTransform,
                 TItem Name,
                 TItem Model,
                 TItem Destructible,
@@ -443,6 +455,7 @@ namespace Mutagen.Bethesda.Fallout4
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
             {
                 this.ObjectBounds = new MaskItem<TItem, ObjectBounds.Mask<TItem>?>(ObjectBounds, new ObjectBounds.Mask<TItem>(ObjectBounds));
+                this.PreviewTransform = PreviewTransform;
                 this.Name = Name;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
                 this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(Destructible, new Destructible.Mask<TItem>(Destructible));
@@ -487,6 +500,7 @@ namespace Mutagen.Bethesda.Fallout4
 
             #region Members
             public MaskItem<TItem, ObjectBounds.Mask<TItem>?>? ObjectBounds { get; set; }
+            public TItem PreviewTransform;
             public TItem Name;
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
             public MaskItem<TItem, Destructible.Mask<TItem>?>? Destructible { get; set; }
@@ -533,6 +547,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.ObjectBounds, rhs.ObjectBounds)) return false;
+                if (!object.Equals(this.PreviewTransform, rhs.PreviewTransform)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.Model, rhs.Model)) return false;
                 if (!object.Equals(this.Destructible, rhs.Destructible)) return false;
@@ -571,6 +586,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 var hash = new HashCode();
                 hash.Add(this.ObjectBounds);
+                hash.Add(this.PreviewTransform);
                 hash.Add(this.Name);
                 hash.Add(this.Model);
                 hash.Add(this.Destructible);
@@ -618,6 +634,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (!eval(this.ObjectBounds.Overall)) return false;
                     if (this.ObjectBounds.Specific != null && !this.ObjectBounds.Specific.All(eval)) return false;
                 }
+                if (!eval(this.PreviewTransform)) return false;
                 if (!eval(this.Name)) return false;
                 if (Model != null)
                 {
@@ -671,6 +688,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (eval(this.ObjectBounds.Overall)) return true;
                     if (this.ObjectBounds.Specific != null && this.ObjectBounds.Specific.Any(eval)) return true;
                 }
+                if (eval(this.PreviewTransform)) return true;
                 if (eval(this.Name)) return true;
                 if (Model != null)
                 {
@@ -727,6 +745,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.ObjectBounds = this.ObjectBounds == null ? null : new MaskItem<R, ObjectBounds.Mask<R>?>(eval(this.ObjectBounds.Overall), this.ObjectBounds.Specific?.Translate(eval));
+                obj.PreviewTransform = eval(this.PreviewTransform);
                 obj.Name = eval(this.Name);
                 obj.Model = this.Model == null ? null : new MaskItem<R, Model.Mask<R>?>(eval(this.Model.Overall), this.Model.Specific?.Translate(eval));
                 obj.Destructible = this.Destructible == null ? null : new MaskItem<R, Destructible.Mask<R>?>(eval(this.Destructible.Overall), this.Destructible.Specific?.Translate(eval));
@@ -780,6 +799,10 @@ namespace Mutagen.Bethesda.Fallout4
                     if (printMask?.ObjectBounds?.Overall ?? true)
                     {
                         ObjectBounds?.Print(sb);
+                    }
+                    if (printMask?.PreviewTransform ?? true)
+                    {
+                        sb.AppendItem(PreviewTransform, "PreviewTransform");
                     }
                     if (printMask?.Name ?? true)
                     {
@@ -921,6 +944,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             #region Members
             public MaskItem<Exception?, ObjectBounds.ErrorMask?>? ObjectBounds;
+            public Exception? PreviewTransform;
             public Exception? Name;
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
             public MaskItem<Exception?, Destructible.ErrorMask?>? Destructible;
@@ -963,6 +987,8 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     case Projectile_FieldIndex.ObjectBounds:
                         return ObjectBounds;
+                    case Projectile_FieldIndex.PreviewTransform:
+                        return PreviewTransform;
                     case Projectile_FieldIndex.Name:
                         return Name;
                     case Projectile_FieldIndex.Model:
@@ -1039,6 +1065,9 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     case Projectile_FieldIndex.ObjectBounds:
                         this.ObjectBounds = new MaskItem<Exception?, ObjectBounds.ErrorMask?>(ex, null);
+                        break;
+                    case Projectile_FieldIndex.PreviewTransform:
+                        this.PreviewTransform = ex;
                         break;
                     case Projectile_FieldIndex.Name:
                         this.Name = ex;
@@ -1150,6 +1179,9 @@ namespace Mutagen.Bethesda.Fallout4
                     case Projectile_FieldIndex.ObjectBounds:
                         this.ObjectBounds = (MaskItem<Exception?, ObjectBounds.ErrorMask?>?)obj;
                         break;
+                    case Projectile_FieldIndex.PreviewTransform:
+                        this.PreviewTransform = (Exception?)obj;
+                        break;
                     case Projectile_FieldIndex.Name:
                         this.Name = (Exception?)obj;
                         break;
@@ -1256,6 +1288,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (Overall != null) return true;
                 if (ObjectBounds != null) return true;
+                if (PreviewTransform != null) return true;
                 if (Name != null) return true;
                 if (Model != null) return true;
                 if (Destructible != null) return true;
@@ -1315,6 +1348,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 base.PrintFillInternal(sb);
                 ObjectBounds?.Print(sb);
+                {
+                    sb.AppendItem(PreviewTransform, "PreviewTransform");
+                }
                 {
                     sb.AppendItem(Name, "Name");
                 }
@@ -1416,6 +1452,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.ObjectBounds = this.ObjectBounds.Combine(rhs.ObjectBounds, (l, r) => l.Combine(r));
+                ret.PreviewTransform = this.PreviewTransform.Combine(rhs.PreviewTransform);
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
                 ret.Destructible = this.Destructible.Combine(rhs.Destructible, (l, r) => l.Combine(r));
@@ -1471,6 +1508,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             #region Members
             public ObjectBounds.TranslationMask? ObjectBounds;
+            public bool PreviewTransform;
             public bool Name;
             public Model.TranslationMask? Model;
             public Destructible.TranslationMask? Destructible;
@@ -1511,6 +1549,7 @@ namespace Mutagen.Bethesda.Fallout4
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
+                this.PreviewTransform = defaultOn;
                 this.Name = defaultOn;
                 this.Unused = defaultOn;
                 this.Flags = defaultOn;
@@ -1549,6 +1588,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 base.GetCrystal(ret);
                 ret.Add((ObjectBounds != null ? ObjectBounds.OnOverall : DefaultOn, ObjectBounds?.GetCrystal()));
+                ret.Add((PreviewTransform, null));
                 ret.Add((Name, null));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
                 ret.Add((Destructible != null ? Destructible.OnOverall : DefaultOn, Destructible?.GetCrystal()));
@@ -1749,6 +1789,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// Aspects: IObjectBounded
         /// </summary>
         new ObjectBounds ObjectBounds { get; set; }
+        new IFormLinkNullable<ITransformGetter> PreviewTransform { get; set; }
         /// <summary>
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
@@ -1827,6 +1868,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// </summary>
         IObjectBoundsGetter ObjectBounds { get; }
         #endregion
+        IFormLinkNullableGetter<ITransformGetter> PreviewTransform { get; }
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
@@ -2054,38 +2096,39 @@ namespace Mutagen.Bethesda.Fallout4
         Version2 = 8,
         Fallout4MajorRecordFlags = 9,
         ObjectBounds = 10,
-        Name = 11,
-        Model = 12,
-        Destructible = 13,
-        Unused = 14,
-        Flags = 15,
-        Type = 16,
-        Gravity = 17,
-        Speed = 18,
-        Range = 19,
-        Light = 20,
-        MuzzleFlash = 21,
-        ExplosionAltTriggerProximity = 22,
-        ExplosionAltTriggerTimer = 23,
-        Explosion = 24,
-        Sound = 25,
-        MuzzleFlashDuration = 26,
-        FadeDuration = 27,
-        ImpactForce = 28,
-        CountdownSound = 29,
-        DisaleSound = 30,
-        DefaultWeaponSource = 31,
-        ConeSpread = 32,
-        CollisionRadius = 33,
-        Lifetime = 34,
-        RelaunchInterval = 35,
-        DecalData = 36,
-        CollisionLayer = 37,
-        TracerFrequency = 38,
-        VATSProjectile = 39,
-        MuzzleFlashModel = 40,
-        TextureFilesHashes = 41,
-        SoundLevel = 42,
+        PreviewTransform = 11,
+        Name = 12,
+        Model = 13,
+        Destructible = 14,
+        Unused = 15,
+        Flags = 16,
+        Type = 17,
+        Gravity = 18,
+        Speed = 19,
+        Range = 20,
+        Light = 21,
+        MuzzleFlash = 22,
+        ExplosionAltTriggerProximity = 23,
+        ExplosionAltTriggerTimer = 24,
+        Explosion = 25,
+        Sound = 26,
+        MuzzleFlashDuration = 27,
+        FadeDuration = 28,
+        ImpactForce = 29,
+        CountdownSound = 30,
+        DisaleSound = 31,
+        DefaultWeaponSource = 32,
+        ConeSpread = 33,
+        CollisionRadius = 34,
+        Lifetime = 35,
+        RelaunchInterval = 36,
+        DecalData = 37,
+        CollisionLayer = 38,
+        TracerFrequency = 39,
+        VATSProjectile = 40,
+        MuzzleFlashModel = 41,
+        TextureFilesHashes = 42,
+        SoundLevel = 43,
     }
     #endregion
 
@@ -2096,9 +2139,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 33;
+        public const ushort AdditionalFieldCount = 34;
 
-        public const ushort FieldCount = 43;
+        public const ushort FieldCount = 44;
 
         public static readonly Type MaskType = typeof(Projectile.Mask<>);
 
@@ -2132,6 +2175,7 @@ namespace Mutagen.Bethesda.Fallout4
             var all = RecordCollection.Factory(
                 RecordTypes.PROJ,
                 RecordTypes.OBND,
+                RecordTypes.PTRN,
                 RecordTypes.FULL,
                 RecordTypes.MODL,
                 RecordTypes.MODC,
@@ -2190,6 +2234,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ClearPartial();
             item.ObjectBounds.Clear();
+            item.PreviewTransform.Clear();
             item.Name = default;
             item.Model = null;
             item.Destructible = null;
@@ -2239,6 +2284,7 @@ namespace Mutagen.Bethesda.Fallout4
         public void RemapLinks(IProjectile obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
+            obj.PreviewTransform.Relink(mapping);
             obj.Model?.RemapLinks(mapping);
             obj.Destructible?.RemapLinks(mapping);
             obj.Light.Relink(mapping);
@@ -2358,6 +2404,7 @@ namespace Mutagen.Bethesda.Fallout4
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.ObjectBounds = MaskItemExt.Factory(item.ObjectBounds.GetEqualsMask(rhs.ObjectBounds, include), include);
+            ret.PreviewTransform = item.PreviewTransform.Equals(rhs.PreviewTransform);
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.Model = EqualsMaskHelper.EqualsHelper(
                 item.Model,
@@ -2450,6 +2497,10 @@ namespace Mutagen.Bethesda.Fallout4
             if (printMask?.ObjectBounds?.Overall ?? true)
             {
                 item.ObjectBounds?.Print(sb, "ObjectBounds");
+            }
+            if (printMask?.PreviewTransform ?? true)
+            {
+                sb.AppendItem(item.PreviewTransform.FormKeyNullable, "PreviewTransform");
             }
             if ((printMask?.Name ?? true)
                 && item.Name is {} NameItem)
@@ -2654,6 +2705,10 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 else if (!isObjectBoundsEqual) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.PreviewTransform) ?? true))
+            {
+                if (!lhs.PreviewTransform.Equals(rhs.PreviewTransform)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Projectile_FieldIndex.Name) ?? true))
             {
                 if (!object.Equals(lhs.Name, rhs.Name)) return false;
@@ -2819,6 +2874,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             var hash = new HashCode();
             hash.Add(item.ObjectBounds);
+            hash.Add(item.PreviewTransform);
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
@@ -2894,6 +2950,10 @@ namespace Mutagen.Bethesda.Fallout4
             foreach (var item in base.EnumerateFormLinks(obj, iterateNestedRecords))
             {
                 yield return item;
+            }
+            if (FormLinkInformation.TryFactory(obj.PreviewTransform, out var PreviewTransformInfo))
+            {
+                yield return PreviewTransformInfo;
             }
             if (obj.Model is {} ModelItems)
             {
@@ -3063,6 +3123,10 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     errorMask?.PopIndex();
                 }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.PreviewTransform) ?? true))
+            {
+                item.PreviewTransform.SetTo(rhs.PreviewTransform.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.Name) ?? true))
             {
@@ -3441,6 +3505,10 @@ namespace Mutagen.Bethesda.Fallout4
                 item: ObjectBoundsItem,
                 writer: writer,
                 translationParams: translationParams);
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.PreviewTransform,
+                header: translationParams.ConvertToCustom(RecordTypes.PTRN));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Name,
@@ -3630,6 +3698,14 @@ namespace Mutagen.Bethesda.Fallout4
                     item.ObjectBounds = Mutagen.Bethesda.Fallout4.ObjectBounds.CreateFromBinary(frame: frame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Projectile_FieldIndex.ObjectBounds;
+                }
+                case RecordTypeInts.PTRN:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PreviewTransform");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.PreviewTransform.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Projectile_FieldIndex.PreviewTransform;
                 }
                 case RecordTypeInts.FULL:
                 {
@@ -3877,6 +3953,10 @@ namespace Mutagen.Bethesda.Fallout4
         private IObjectBoundsGetter? _ObjectBounds => _ObjectBoundsLocation.HasValue ? ObjectBoundsBinaryOverlay.ObjectBoundsFactory(_recordData.Slice(_ObjectBoundsLocation!.Value.Min), _package) : default;
         public IObjectBoundsGetter ObjectBounds => _ObjectBounds ?? new ObjectBounds();
         #endregion
+        #region PreviewTransform
+        private int? _PreviewTransformLocation;
+        public IFormLinkNullableGetter<ITransformGetter> PreviewTransform => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ITransformGetter>(_package, _recordData, _PreviewTransformLocation);
+        #endregion
         #region Name
         private int? _NameLocation;
         public ITranslatedStringGetter? Name => _NameLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NameLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
@@ -4106,6 +4186,11 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     _ObjectBoundsLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
                     return (int)Projectile_FieldIndex.ObjectBounds;
+                }
+                case RecordTypeInts.PTRN:
+                {
+                    _PreviewTransformLocation = (stream.Position - offset);
+                    return (int)Projectile_FieldIndex.PreviewTransform;
                 }
                 case RecordTypeInts.FULL:
                 {
