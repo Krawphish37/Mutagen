@@ -225,6 +225,10 @@ public interface IGroup<TMajor> : IGroupGetter<TMajor>, IGroup, IGroupCommon<TMa
     /// <summary>
     /// Adds or replaces the major record
     /// </summary>
+    /// <remarks>
+    /// A record in the group with the same FormKey is replaced without a word. Use Add where that would be a mistake: it
+    /// throws then.
+    /// </remarks>
     /// <param name="record">The record</param>
     void Set(TMajor record);
 

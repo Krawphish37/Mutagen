@@ -4,8 +4,8 @@ namespace Mutagen.Bethesda.Plugins.Records;
 
 /// <summary>
 /// Remembers when a record was last given each object ID, for every plugin name that a living mutable mod has. All
-/// records get their FormKey through MajorRecord.FormKey. A mod's allocator asks here whether an ID it comes to was given
-/// to a record since the mod object was made (ModIds): nested lists can't tell when one is added to them.
+/// records get their FormKey through MajorRecord.FormKey. A mod's allocator asks here whether some record was given the ID
+/// it comes to, so it knows when the mod has to be asked (ModIds): nested lists can't tell when a record is added to them.
 /// Thread safe, and without locks once a name is known. A name's notes cost 4 bytes for each ID, in blocks of 256.
 /// They live as long as a mod of that name does. Here they are only weakly held, so a long-running program that makes
 /// and drops mods doesn't keep them. Each thread keeps the last ones it used at hand.
@@ -17,11 +17,10 @@ internal static class AssignedFormKeys
     /// </summary>
     internal sealed class Name
     {
-        // The 24 bits of an object ID, split 8/8/8. Twice the moment, plus one for a record that was made with the ID
+        // The 24 bits of an object ID, split 8/8/8. Twice the moment, plus one for a record that was made or copied with the ID
         private int[]?[]?[]? _notes;
         private int _moment = 1;
         private int _newestMod;
-        private int _olderModAllocated;
 
         public int NextMoment() => Interlocked.Increment(ref _moment);
 
@@ -32,24 +31,8 @@ internal static class AssignedFormKeys
         public int NoteMod()
         {
             var moment = NextMoment();
-            int newest;
-            while ((newest = Volatile.Read(ref _newestMod)) < moment
-                   && Interlocked.CompareExchange(ref _newestMod, moment, newest) != newest)
-            {
-            }
+            Volatile.Write(ref _newestMod, moment);
             return moment;
-        }
-
-        /// <summary>
-        /// A mod object gives out an ID
-        /// </summary>
-        /// <param name="made">The moment the mod object was made</param>
-        /// <returns>Whether it is the only one of its name in use: no other was made since, nor gave out an ID</returns>
-        public bool NoteAllocating(int made)
-        {
-            if (Volatile.Read(ref _newestMod) == made) return Volatile.Read(ref _olderModAllocated) < made;
-            Volatile.Write(ref _olderModAllocated, Volatile.Read(ref _moment));
-            return false;
         }
 
         public void Note(uint id, bool made)
@@ -58,14 +41,18 @@ internal static class AssignedFormKeys
             var notes = _notes ?? Make(ref _notes);
             var row = notes[id >> 16] ?? Make(ref notes[id >> 16]);
             var block = row[id >> 8 & 0xFF] ?? Make(ref row[id >> 8 & 0xFF]);
-            Volatile.Write(ref block[id & 0xFF], Volatile.Read(ref _moment) << 1 | (made ? 1 : 0));
+            ref var note = ref block[id & 0xFF];
+            // A record that is read with the ID doesn't hide one that was made with it for the mod in use
+            var before = Volatile.Read(ref note);
+            made |= (before & 1) != 0 && before >> 1 >= Volatile.Read(ref _newestMod);
+            Volatile.Write(ref note, Volatile.Read(ref _moment) << 1 | (made ? 1 : 0));
         }
 
         /// <summary>
         /// When a record was last given the ID; 0 if none was
         /// </summary>
         /// <param name="id">Object ID</param>
-        /// <param name="made">Whether the record was made with it, rather than read, copied or renumbered</param>
+        /// <param name="made">Whether the record was made or copied with it, rather than read or renumbered</param>
         public int When(uint id, out bool made)
         {
             var note = Volatile.Read(ref _notes) is { } notes
@@ -101,9 +88,11 @@ internal static class AssignedFormKeys
         public int Listed;
         public Name? Name;
 
-        // The last ID an allocator gave out on this thread: the record made with it isn't one with an ID of its own
+        // The last ID an allocator gave out on this thread, and whether a record was made with it: that one isn't noted, as
+        // its mod knows it. It would only make other mod objects of the name look for it
         public Name? GivenFor;
         public uint GivenId;
+        public bool GivenUsed;
     }
 
     [ThreadStatic] private static AtHand? _atHand;
@@ -137,7 +126,7 @@ internal static class AssignedFormKeys
     /// A record is given a FormKey
     /// </summary>
     /// <param name="formKey">The FormKey</param>
-    /// <param name="made">Whether the record is made with it, rather than read, copied or renumbered</param>
+    /// <param name="made">Whether the record is made or copied with it, rather than read or renumbered</param>
     public static void Note(FormKey formKey, bool made)
     {
         var atHand = _atHand ??= new AtHand();
@@ -151,17 +140,22 @@ internal static class AssignedFormKeys
             atHand.Listed = listed;
         }
         if (atHand.Name is not { } ids) return;
-        if (atHand.GivenId == formKey.ID && ReferenceEquals(atHand.GivenFor, ids)) return;
+        if (atHand.GivenId == formKey.ID && ReferenceEquals(atHand.GivenFor, ids) && !(made && atHand.GivenUsed))
+        {
+            atHand.GivenUsed = true;
+            return;
+        }
         ids.Note(formKey.ID, made);
     }
 
     /// <summary>
-    /// An allocator gives out an ID on this thread
+    /// An allocator gives out an ID on this thread; null when a new mod object is made
     /// </summary>
-    public static void NoteGiven(Name name, uint id)
+    public static void NoteGiven(Name? name, uint id = 0)
     {
         var atHand = _atHand ??= new AtHand();
         atHand.GivenFor = name;
         atHand.GivenId = id;
+        atHand.GivenUsed = false;
     }
 }

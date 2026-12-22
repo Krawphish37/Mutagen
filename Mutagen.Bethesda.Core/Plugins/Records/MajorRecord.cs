@@ -8,6 +8,8 @@ using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Masters;
+using ErrorMaskBuilder = Loqui.Internal.ErrorMaskBuilder;
+using TranslationCrystal = Loqui.Internal.TranslationCrystal;
 
 namespace Mutagen.Bethesda.Plugins.Records;
 
@@ -72,8 +74,8 @@ public partial class MajorRecord : IFormLinkContainer
     #endregion
 
     #region FormKey
-    // Every record is given its FormKey here, so the mod's allocator can know which IDs are taken: by the constructors and
-    // subclasses through the property, by reading, copying and renumbering through the interface
+    // Every record is given its FormKey here, so the mod's allocator can know which IDs to look for: by the constructors and
+    // subclasses through the property, by reading, copying (see DeepCopyInCustom) and renumbering through the interface
     private FormKey _formKey = FormKey.Null;
     public FormKey FormKey
     {
@@ -236,5 +238,19 @@ internal abstract partial class MajorRecordBinaryOverlay : IMajorRecordGetter
     {
         if (other == null) return false;
         return other.Equals(this);
+    }
+}
+
+internal partial class MajorRecordSetterTranslationCommon
+{
+    partial void DeepCopyInCustom(
+        IMajorRecord item,
+        IMajorRecordGetter rhs,
+        ErrorMaskBuilder? errorMask,
+        TranslationCrystal? copyMask,
+        bool deepCopy)
+    {
+        // A copy that has the FormKey too is a record of its own, as one made with it
+        if (deepCopy) AssignedFormKeys.Note(item.FormKey, made: true);
     }
 }

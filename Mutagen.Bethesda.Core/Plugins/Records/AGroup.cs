@@ -163,7 +163,7 @@ public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
     }
 
     /// <inheritdoc />
-    public void SetUntyped(IEnumerable<IMajorRecord> records) => SetUntyped(records.Select(r => ConfirmCorrectType(r, nameof(records))));
+    public void SetUntyped(IEnumerable<IMajorRecord> records) => Set(records.Select(r => ConfirmCorrectType(r, nameof(records))));
 
     /// <inheritdoc />
     public bool Remove(FormKey key) => InternalCache.Remove(key);

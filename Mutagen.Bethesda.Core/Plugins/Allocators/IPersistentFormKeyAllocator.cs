@@ -9,8 +9,9 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// <remarks>
 /// Which IDs are left out, and what isn't seen, is the same as in SimpleFormKeyAllocator. IDs saved for an EditorID are left
 /// out too.
-/// The same EditorID gets the same ID in every run. A record in the mod that has the saved ID is taken to be the one from an
-/// earlier run, whatever its EditorID is now.
+/// The same EditorID gets the same ID in every run. A saved ID is trusted, as in official Mutagen: a record in the mod that
+/// has it is taken to be the one from an earlier run, whatever its EditorID is now. If it is another record, Set and AddNew
+/// replace it in a top-level group.
 /// </remarks>
 public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPersistentFormKeyAllocator
 {

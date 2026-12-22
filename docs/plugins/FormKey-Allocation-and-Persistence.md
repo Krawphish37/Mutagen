@@ -52,7 +52,7 @@ A load-order byte in the stored `NextFormID`, as the Creation Kit writes it (`03
 
 This means blind allocations will automatically skip over any FormIDs that were previously assigned to EditorID-based records. There is no risk of a blind allocation "stealing" a FormKey that the allocator had reserved for a specific EditorID.
 
-A record that you make with a FormID of your own is skipped too, as soon as it is made, wherever you put it. If you make one with a FormID that was already given out, two records have the same FormKey: `Set` then replaces the first one in a top-level group, and writing the mod refuses the duplicate if one of them is nested in another record. To avoid that, take the FormKey from the mod (`GetNextFormKey`).
+A FormID that a record in the mod holds is skipped, also if you chose it yourself and wherever the record is nested. A record that isn't in the mod doesn't count: put a record with a FormID of your own in as soon as it is made. If its FormID was given out before that, two records have the same FormKey: `Set` then replaces the first one in a top-level group (`Add` throws instead), and writing the mod refuses the duplicate if one of them is nested in another record. To avoid that, take the FormKey from the mod (`GetNextFormKey`).
 
 ### Example Scenario
 Consider this workflow:

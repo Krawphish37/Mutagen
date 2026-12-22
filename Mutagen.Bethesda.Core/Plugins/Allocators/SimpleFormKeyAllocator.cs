@@ -8,14 +8,14 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// This class is thread safe. 
 /// </summary> 
 /// <remarks>
-/// It leaves out every object ID that a record in the mod has at the first allocation, nested ones included: the mod is gone
-/// through once, then. After that it leaves out every ID a record is given in another way (made with an ID of its own, read,
-/// copied or renumbered), also when the record is put into another record's list, and every own record's ID that is added to
-/// a top-level group (ModIds). Other threads may change the mod meanwhile.
-/// What it does not see, as official Mutagen doesn't:
-/// - A record that got its ID before the mod object was made (or was read or copied before the first allocation) and is put
-///   into another record after the first allocation.
-/// - A record made with an ID after that ID was given out. In a top-level group, Set then replaces the first record.
+/// It gives out the IDs from the mod's stored next ID on, and leaves out every one that a record in the mod holds, nested ones
+/// included, however it came in (ModIds). Other threads may change the mod meanwhile.
+/// A record that isn't in the mod doesn't count. What can still meet, as in official Mutagen:
+/// - A record of your own FormKey that is put in after its ID was given out. In a top-level group, Set then replaces the
+///   first record without a word: that is what Set is for, and nothing on the record tells a mistake from an edited copy.
+///   Use Add where a replacement would be a mistake: it throws if the FormKey is taken.
+/// - A record that got its ID before the mod object was made, or was read from a file before the first allocation, and is put
+///   in after it inside another record, or holding others.
 /// Writing the mod refuses two records with one FormKey, naming both, as long as the write's uniqueness check is on, which
 /// is the default. With it turned off (NoFormIDUniquenessCheck, or FormIDUniqueness = NoCheck), both are written under one
 /// FormKey, without a word.

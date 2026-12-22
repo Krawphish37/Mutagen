@@ -4,19 +4,18 @@ using Mutagen.Bethesda.Plugins.Records;
 namespace Mutagen.Bethesda.Plugins.Allocators;
 
 /// <summary>
-/// What one mod object knows of its own object IDs, shared by all allocators set on it. It never gives out an ID twice, nor
-/// one that is taken:
-/// - by a record that is in the mod at the first allocation, nested ones included (the mod is gone through once);
-/// - by a record that was made, read, copied or renumbered with the ID since then, wherever it is: the ID is left out. One
-///   made with its ID since the mod object was made counts too, also when it is put in the mod later;
-/// - by an own record that is added to a top-level group.
-/// The mod isn't gone through again and its lists aren't looked at, so an allocation takes the same time in a mod of any size
-/// and other threads may change the mod meanwhile.
-/// Not known, as in official Mutagen: a record that got its ID before the mod object was made (or by reading or copying,
-/// before its first allocation) and is put into another record after it. Writing the mod refuses two records with one
-/// FormKey.
-/// When several mod objects of one name are in use at once, an ID that was given to some record since could be the other
-/// object's. Only then the mod is gone through again, once for all IDs given up to that moment.
+/// What one mod object knows of its own object IDs, shared by all allocators set on it. IDs are given out from the mod's
+/// stored next ID on, as in official Mutagen, except that one is left out when
+/// - it was given out before for this mod object, or
+/// - a record in the mod holds it, wherever it is nested.
+/// The mod is gone through once, at the first allocation. After that it is gone through again only when an allocation comes
+/// to an ID that a record was given since (AssignedFormKeys), and for all such IDs at once. Records made with a new ID from
+/// the mod never cause that. Other threads may change the mod meanwhile.
+/// A record that isn't in the mod doesn't count, so a copy or a template that is thrown away changes no ID. If one is put in
+/// after its ID was given out, two records have the same FormKey, as in official Mutagen: Set replaces the first one in a
+/// top-level group, and writing the mod refuses the duplicate otherwise. The same goes for a record that got its ID before
+/// the mod object was made, or was read from a file before the mod was last gone through, and is put in after that, unless
+/// it was itself added to a top-level group.
 /// </summary>
 internal sealed class ModIds
 {
@@ -27,31 +26,28 @@ internal sealed class ModIds
     private readonly ModKey _modKey;
     private readonly AssignedFormKeys.Name _name;
 
-    // The moment the mod object was made
+    // The moment the mod object was made, and the one it was last gone through at
     private readonly int _made;
-
-    // Records made with an ID from this moment on count, and all others from _lookedAt on
-    private int _since;
     private int _lookedAt;
 
-    // The IDs of the mod's own records when it was gone through, and of those added to a top-level group since. Null before
+    // The IDs of the mod's own records then, and of those added to a top-level group since. Null before
     private IdSet? _held;
     private uint _highestHeld;
     private bool _looked;
 
-    // The highest ID given out in turn; -1 before the first
-    private long _highestGiven = -1;
-
-    // IDs given out for no EditorID, and saved ones given out again for theirs
+    // All IDs given out, those given for no EditorID, and saved ones given out again for theirs
+    private IdSet? _given;
     private IdSet? _givenBlind;
     private IdSet? _givenSaved;
+    private long _highestGiven = -1;
 
     public ModIds(IMod mod, ModKey modKey)
     {
         _mod = mod;
         _modKey = modKey;
         _name = AssignedFormKeys.For(modKey);
-        _made = _since = _name.NoteMod();
+        _made = _name.NoteMod();
+        AssignedFormKeys.NoteGiven(null);
     }
 
     /// <summary>
@@ -72,11 +68,10 @@ internal sealed class ModIds
     {
         if (!_looked)
         {
-            // If other threads keep adding records: all that were given an ID since the mod object was made are known
-            if (!Look()) _lookedAt = _since;
+            // If other threads keep adding records: each ID given to one since the mod object was made is looked for again
+            if (!Look()) _lookedAt = _made;
             _looked = true;
         }
-        var alone = _name.NoteAllocating(_made);
         var next = _mod.NextFormID;
         long id = next & FormID.FullIdMask;
         var limit = _mod.GetMasterStyle() switch
@@ -85,20 +80,25 @@ internal sealed class ModIds
             MasterStyle.Medium => FormID.MediumIdMask,
             _ => FormID.FullIdMask,
         };
-        // A next ID past the size's range: a Small plugin storing the Creation Kit's FF001000, or one that outgrew its size.
-        // 0: none is stored, or the last ID was given out (counting past 0xFFFFFF leaves 0 under the next load-order byte).
-        // It starts after the mod's highest one then, or at 0x800 if that doesn't fit, and goes on after the last one given
-        // out. That may be past the range too: the write says so, if the mod still has that size then
-        if (id == 0 || id > limit) id = _highestHeld >= 0x800 && _highestHeld < limit ? _highestHeld + 1 : 0x800;
-        id = Math.Max(id, _highestGiven + 1);
-        while (id <= FormID.FullIdMask && (IsTaken((uint)id, alone) || (isSaved != null && isSaved((uint)id)))) id++;
+        if (id > limit || (id == 0 && next != 0))
+        {
+            // Past the size's range: a Small plugin storing the Creation Kit's FF001000, or one that outgrew its size. Or
+            // 0xFFFFFF was given out, which leaves 0 under the next load-order byte. It goes on after the last ID given
+            // out; before the first it starts after the mod's highest one, or at 0x800 if that doesn't fit. IDs past the
+            // range are refused by the write, if the mod still has that size then
+            id = _highestGiven >= 0 ? _highestGiven + 1
+                : _highestHeld >= 0x800 && _highestHeld < limit ? _highestHeld + 1
+                : 0x800;
+        }
+        while (id <= FormID.FullIdMask && (IsTaken((uint)id) || (isSaved != null && isSaved((uint)id)))) id++;
         if (id > FormID.FullIdMask)
         {
             throw new OverflowException($"{_modKey} has no free object ID left: they are used up to 0x{FormID.FullIdMask:X}.");
         }
         // The Creation Kit stores the load-order byte with the next ID (03000800): it is kept
         _mod.NextFormID = unchecked(((next & ~FormID.FullIdMask) | (uint)id) + 1);
-        _highestGiven = id;
+        _highestGiven = Math.Max(_highestGiven, id);
+        IdSet.Add(ref _given, (uint)id);
         if (blind) IdSet.Add(ref _givenBlind, (uint)id);
         AssignedFormKeys.NoteGiven(_name, (uint)id);
         return new FormKey(_modKey, (uint)id);
@@ -122,7 +122,7 @@ internal sealed class ModIds
     }
 
     /// <summary>
-    /// An own record was added to a top-level group. Needs no lock
+    /// An own record was added to a top-level group: the mod needn't be asked for its ID. Needs no lock
     /// </summary>
     public void NoteOwn(uint id)
     {
@@ -130,29 +130,25 @@ internal sealed class ModIds
     }
 
     /// <summary>
-    /// The mod's records were renumbered, or the last saved state is back: the mod is gone through again at the next
-    /// allocation, and only what it holds then is taken. Called with the mod locked
+    /// The mod's records were renumbered, or the last saved state is back: only what the mod holds then is taken, and the
+    /// IDs given out before may come again. Called with the mod locked
     /// </summary>
     public void Reset()
     {
-        _since = _name.NextMoment();
         _looked = false;
-        _held = null;
+        _held = _given = _givenBlind = _givenSaved = null;
         _highestGiven = -1;
-        _givenBlind = _givenSaved = null;
     }
 
-    private bool IsTaken(uint id, bool alone)
+    private bool IsTaken(uint id)
     {
-        if (_held?.Contains(id) == true || _givenSaved?.Contains(id) == true) return true;
+        if (_held?.Contains(id) == true || _given?.Contains(id) == true || _givenSaved?.Contains(id) == true) return true;
         var when = _name.When(id, out var made);
-        if (when >= _lookedAt)
-        {
-            // Given to a record since the mod was gone through. With one mod object of the name in use it is this mod's,
-            // or will be
-            return alone || !Look() || _held!.Contains(id);
-        }
-        return made && alone && when >= _since;
+        // A record that was made or copied with the ID may have been loose at the last look and put in since. One that was
+        // read before it isn't looked for again: a plugin read beside this one would cost a look for each of its IDs
+        if (when < _made || (when < _lookedAt && !made)) return false;
+        // If other threads keep changing the mod, it can't be told: leaving an ID out does no harm
+        return !Look() || _held!.Contains(id);
     }
 
     // Goes through the mod for its own IDs. False if other threads kept changing it
