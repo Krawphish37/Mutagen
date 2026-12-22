@@ -1,7 +1,13 @@
 ﻿using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Masters;
+using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Translations.Binary;
+using Mutagen.Bethesda.Starfield.Internals;
 using Noggog;
+using Loqui.Internal;
 
 namespace Mutagen.Bethesda.Starfield;
 
@@ -51,4 +57,84 @@ partial class DialogResponses
         High = 3,
         Force = 4,
     }
+}
+
+/// <summary>
+/// A response's WEMFile (TRDA bytes 4-7) is a number whose top byte, in most responses, is the place of a master in the
+/// plugin's master list, as in a FormID: a write renumbers that byte when the master list changes (M42). A value whose
+/// byte names no master (Medium plugins store FD, a byte past their list, then 16 bits) is written as stored, and so is
+/// one set by hand.
+/// </summary>
+partial class DialogResponse
+{
+    /// <summary>The value read and the master list it was read under; null for a made response</summary>
+    internal (uint Raw, IReadOnlySeparatedMasterPackage Masters)? WEMFileReadUnder { get; set; }
+
+    internal static (uint Raw, IReadOnlySeparatedMasterPackage Masters)? ReadUnder(IDialogResponseGetter item) => item switch
+    {
+        DialogResponse response => response.WEMFileReadUnder,
+        DialogResponseBinaryOverlay overlay => (overlay.WEMFile, overlay.MastersReadUnder),
+        _ => null,
+    };
+
+    internal static uint WEMFileToWrite(IDialogResponseGetter item, IReadOnlySeparatedMasterPackage? target)
+    {
+        var raw = item.WEMFile;
+        if (raw == 0 || target == null || ReadUnder(item) is not { } read || read.Raw != raw) return raw;
+        var source = read.Masters;
+        if (ReferenceEquals(source, target)
+            || UnknownSubrecordsWriting.SourceKey(source) == UnknownSubrecordsWriting.SourceKey(target)
+            || source is not SeparatedMasterPackage separated
+            || separated.Classify(raw, out _) == StoredFormIdForm.PastTheList)
+        {
+            return raw;
+        }
+        var formKey = separated.GetFormKey(new FormID(raw), reference: true);
+        // A master the written plugin doesn't list: left as stored
+        if (formKey.ModKey != target.CurrentMod && !target.TryLookupModKey(formKey.ModKey, reference: true, out _, out _))
+        {
+            return raw;
+        }
+        return target.GetFormID(formKey).Raw;
+    }
+}
+
+partial class DialogResponseSetterTranslationCommon
+{
+    partial void DeepCopyInCustom(
+        IDialogResponse item,
+        IDialogResponseGetter rhs,
+        ErrorMaskBuilder? errorMask,
+        TranslationCrystal? copyMask,
+        bool deepCopy)
+    {
+        if (item is DialogResponse response) response.WEMFileReadUnder = DialogResponse.ReadUnder(rhs);
+    }
+}
+
+partial class DialogResponseBinaryCreateTranslation
+{
+    public static partial void FillBinaryWEMFileCustom(MutagenFrame frame, IDialogResponse item)
+    {
+        item.WEMFile = frame.ReadUInt32();
+        if (item is DialogResponse response) response.WEMFileReadUnder = (item.WEMFile, frame.MetaData.MasterReferences);
+    }
+}
+
+partial class DialogResponseBinaryWriteTranslation
+{
+    public static partial void WriteBinaryWEMFileCustom(MutagenWriter writer, IDialogResponseGetter item)
+    {
+        writer.Write(DialogResponse.WEMFileToWrite(item, writer.MetaData.SeparatedMasterPackage));
+    }
+}
+
+partial class DialogResponseBinaryOverlay
+{
+    internal IReadOnlySeparatedMasterPackage MastersReadUnder => _package.MetaData.MasterReferences;
+
+    public partial uint GetWEMFileCustom() =>
+        _TRDALocation.HasValue && _TRDALocation.Value.Max - _WEMFileLocation + 1 >= 4
+            ? System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Span.Slice(_WEMFileLocation, 4))
+            : 0;
 }

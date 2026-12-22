@@ -1921,7 +1921,9 @@ namespace Mutagen.Bethesda.Starfield
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.Emotion);
-                writer.Write(item.WEMFile);
+                DialogResponseBinaryWriteTranslation.WriteBinaryWEMFile(
+                    writer: writer,
+                    item: item);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.EmotionOut);
@@ -1992,6 +1994,19 @@ namespace Mutagen.Bethesda.Starfield
             }
         }
 
+        public static partial void WriteBinaryWEMFileCustom(
+            MutagenWriter writer,
+            IDialogResponseGetter item);
+
+        public static void WriteBinaryWEMFile(
+            MutagenWriter writer,
+            IDialogResponseGetter item)
+        {
+            WriteBinaryWEMFileCustom(
+                writer: writer,
+                item: item);
+        }
+
         public void Write(
             MutagenWriter writer,
             IDialogResponseGetter item,
@@ -2044,9 +2059,10 @@ namespace Mutagen.Bethesda.Starfield
                             reader: frame,
                             maxIsNone: true));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WEMFile");
-                    item.WEMFile = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "WEMFile");
+                    DialogResponseBinaryCreateTranslation.FillBinaryWEMFileCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EmotionOut");
@@ -2159,6 +2175,10 @@ namespace Mutagen.Bethesda.Starfield
             }
         }
 
+        public static partial void FillBinaryWEMFileCustom(
+            MutagenFrame frame,
+            IDialogResponse item);
+
     }
 
 }
@@ -2231,8 +2251,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region WEMFile
         private int _WEMFileLocation => _TRDALocation!.Value.Min + 0x4;
-        private bool _WEMFile_IsSet => _TRDALocation.HasValue && _TRDALocation!.Value.Max - _WEMFileLocation + 1 >= 4;
-        public UInt32 WEMFile => _WEMFile_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_WEMFileLocation, 4)) : default(UInt32);
+        public partial UInt32 GetWEMFileCustom();
+        public UInt32 WEMFile => GetWEMFileCustom();
         #endregion
         #region EmotionOut
         private int _EmotionOutLocation => _TRDALocation!.Value.Min + 0x8;

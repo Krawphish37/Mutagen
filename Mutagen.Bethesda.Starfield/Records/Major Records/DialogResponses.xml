@@ -41,7 +41,7 @@
       <Data recordType="TRDA">
         <Fields>
           <FormLink name="Emotion" refName="Keyword" maxIsNone="true" />
-          <UInt32 name="WEMFile" />
+          <UInt32 name="WEMFile" binary="Custom" byteLength="4" />
           <Float name="EmotionOut" />
         </Fields>
       </Data>
