@@ -94,7 +94,8 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
                 // TODO maybe track ranges of allocated formIDs to make this go faster?
 
                 // should be $"select 1 from FormIDs where FormID = {id}"
-                return NextFormKey(blind, id => _connection._formIDs.Any(r => r.FormID == id));
+                // The database takes 0 for a row without a FormID
+                return NextFormKey(blind, id => id == 0 || _connection._formIDs.Any(r => r.FormID == id));
             }
         }
     }

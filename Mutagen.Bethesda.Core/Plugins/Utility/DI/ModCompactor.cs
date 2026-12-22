@@ -218,7 +218,13 @@ public class ModCompactor : IModCompactor
             }
         }
         // What the allocators know of the mod's IDs is from before the renumbering
-        (mod as AMod)?.Ids.Reset();
+        if (mod is AMod aMod)
+        {
+            lock (mod)
+            {
+                aMod.Ids.Reset(keepSaved: true);
+            }
+        }
 
         return remapped;
     }

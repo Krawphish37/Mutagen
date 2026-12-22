@@ -34,18 +34,18 @@ public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPe
     /// The next free FormKey from the mod's header on. Called with the mod locked
     /// </summary>
     /// <exception cref="OverflowException">All 0xFFFFFF object IDs are used up</exception>
-    private protected FormKey NextFormKey(bool blind, Func<uint, bool> isSaved) => Ids.Next(blind, isSaved);
+    private protected FormKey NextFormKey(bool blind, Func<uint, bool> isSaved) => Ids.Next(blind, saves: !blind, isSaved);
 
     /// <summary>
-    /// The last committed state is back: IDs given since then may be given again, unless a record in the mod has them.
+    /// The last saved state is back: IDs that aren't saved may be given again, unless a record in the mod has them.
     /// Called with the mod locked
     /// </summary>
-    private protected void ForgetGiven() => Ids.Reset();
+    private protected void ForgetGiven() => Ids.Reset(keepSaved: false);
 
     /// <summary>
     /// Returns the FormKey saved for an EditorID
     /// </summary>
-    /// <exception cref="ConstraintException">It was already given out without an EditorID</exception>
+    /// <exception cref="ConstraintException">It was already given out without an EditorID, and a record in the mod has it</exception>
     private protected FormKey GiveSaved(string editorID, FormKey saved)
     {
         Ids.GiveSaved(editorID, saved, _saveLocation);

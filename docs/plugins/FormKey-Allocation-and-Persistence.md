@@ -72,7 +72,7 @@ var anotherTemp = mod.Npcs.AddNew();                // Gets 0x803
 The blind allocations never interfere with the EditorID-mapped FormKeys, even if they're requested in a different order than the original run.
 
 ### When a Saved FormID Is Already Taken
-An EditorID always gets its saved FormID back. A record in the mod that has it is taken to be the one from an earlier run, whatever its EditorID is now: you can rename it, or leave the EditorID out, and run again over your own output. The allocator throws a `ConstraintException` only if the same FormID was already given out without an EditorID for this mod, before the persistent allocator was set on it. Set the allocator first.
+An EditorID always gets its saved FormID back. A record in the mod that has it is taken to be the one from an earlier run, whatever its EditorID is now: you can rename it, or leave the EditorID out, and run again over your own output. The allocator throws a `ConstraintException` only if the same FormID was given out without an EditorID before, and a record in the mod has it. That can happen when a persistent allocator is set on a mod that already got records from another one. Set the allocator first.
 
 ### SimpleFormKeyAllocator Caveat
 Note that `SimpleFormKeyAllocator` (the default non-persistent allocator) saves nothing between runs. It never hands out a FormID that a record in the mod holds, but it knows nothing of FormIDs that were saved for an EditorID in an earlier run. If you need to mix EditorID and blind allocations safely across runs, use one of the persistent allocators.

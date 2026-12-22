@@ -17,8 +17,11 @@ internal static class AssignedFormKeys
     /// </summary>
     internal sealed class Name
     {
-        // The 24 bits of an object ID, split 8/8/8. Twice the moment, plus one for a record that was made or copied with the ID
+        // The 24 bits of an object ID, split 8/8/8. A note is four times the moment, plus one of these
         private int[]?[]?[]? _notes;
+        private const int Made = 1;
+        private const int Given = 2;
+
         private int _moment = 1;
         private int _newestMod;
 
@@ -35,17 +38,38 @@ internal static class AssignedFormKeys
             return moment;
         }
 
+        /// <summary>
+        /// A record is given the ID
+        /// </summary>
         public void Note(uint id, bool made)
         {
             if (id > FormID.FullIdMask) return;
-            var notes = _notes ?? Make(ref _notes);
-            var row = notes[id >> 16] ?? Make(ref notes[id >> 16]);
-            var block = row[id >> 8 & 0xFF] ?? Make(ref row[id >> 8 & 0xFF]);
-            ref var note = ref block[id & 0xFF];
-            // A record that is read with the ID doesn't hide one that was made with it for the mod in use
+            ref var note = ref At(id);
             var before = Volatile.Read(ref note);
-            made |= (before & 1) != 0 && before >> 1 >= Volatile.Read(ref _newestMod);
-            Volatile.Write(ref note, Volatile.Read(ref _moment) << 1 | (made ? 1 : 0));
+            // The record a new ID from a mod is for: that mod knows it, and others of the name needn't look for it
+            if ((before & Given) != 0 && before >> 2 >= Volatile.Read(ref _newestMod) && Interlocked.CompareExchange(ref note, 0, before) == before) return;
+            // One that is read with the ID doesn't hide one that was made with it
+            made |= (before & Made) != 0;
+            int moment;
+            do
+            {
+                moment = Volatile.Read(ref _moment);
+                Volatile.Write(ref note, moment << 2 | (made ? Made : 0));
+                Interlocked.MemoryBarrier();
+            }
+            while (moment != Volatile.Read(ref _moment));
+        }
+
+        /// <summary>
+        /// A mod object gives out the ID. The next record with it is the one it is for
+        /// </summary>
+        public void NoteGiven(uint id)
+        {
+            ref var note = ref At(id);
+            var before = Volatile.Read(ref note);
+            // A record that has it stays noted: another mod object of the name may hold it
+            if (before != 0 && (before & Given) == 0 && before >> 2 >= Volatile.Read(ref _newestMod)) return;
+            Interlocked.CompareExchange(ref note, Volatile.Read(ref _moment) << 2 | Given, before);
         }
 
         /// <summary>
@@ -60,8 +84,16 @@ internal static class AssignedFormKeys
                 && Volatile.Read(ref row[id >> 8 & 0xFF]) is { } block
                     ? Volatile.Read(ref block[id & 0xFF])
                     : 0;
-            made = (note & 1) != 0;
-            return note >> 1;
+            made = (note & Made) != 0;
+            return (note & Given) != 0 ? 0 : note >> 2;
+        }
+
+        private ref int At(uint id)
+        {
+            var notes = _notes ?? Make(ref _notes);
+            var row = notes[id >> 16] ?? Make(ref notes[id >> 16]);
+            var block = row[id >> 8 & 0xFF] ?? Make(ref row[id >> 8 & 0xFF]);
+            return ref block[id & 0xFF];
         }
 
         private static T[] Make<T>(ref T[]? slot)
@@ -87,12 +119,6 @@ internal static class AssignedFormKeys
         public ModType ModType;
         public int Listed;
         public Name? Name;
-
-        // The last ID an allocator gave out on this thread, and whether a record was made with it: that one isn't noted, as
-        // its mod knows it. It would only make other mod objects of the name look for it
-        public Name? GivenFor;
-        public uint GivenId;
-        public bool GivenUsed;
     }
 
     [ThreadStatic] private static AtHand? _atHand;
@@ -139,23 +165,6 @@ internal static class AssignedFormKeys
             atHand.ModType = modKey.Type;
             atHand.Listed = listed;
         }
-        if (atHand.Name is not { } ids) return;
-        if (atHand.GivenId == formKey.ID && ReferenceEquals(atHand.GivenFor, ids) && !(made && atHand.GivenUsed))
-        {
-            atHand.GivenUsed = true;
-            return;
-        }
-        ids.Note(formKey.ID, made);
-    }
-
-    /// <summary>
-    /// An allocator gives out an ID on this thread; null when a new mod object is made
-    /// </summary>
-    public static void NoteGiven(Name? name, uint id = 0)
-    {
-        var atHand = _atHand ??= new AtHand();
-        atHand.GivenFor = name;
-        atHand.GivenId = id;
-        atHand.GivenUsed = false;
+        atHand.Name?.Note(formKey.ID, made);
     }
 }

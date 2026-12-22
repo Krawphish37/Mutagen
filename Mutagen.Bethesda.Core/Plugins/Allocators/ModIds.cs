@@ -6,7 +6,7 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// <summary>
 /// What one mod object knows of its own object IDs, shared by all allocators set on it. IDs are given out from the mod's
 /// stored next ID on, as in official Mutagen, except that one is left out when
-/// - it was given out before for this mod object, or
+/// - it was given out before for this mod object (unless the program sets the next ID back itself), or
 /// - a record in the mod holds it, wherever it is nested.
 /// The mod is gone through once, at the first allocation. After that it is gone through again only when an allocation comes
 /// to an ID that a record was given since (AssignedFormKeys), and for all such IDs at once. Records made with a new ID from
@@ -35,11 +35,25 @@ internal sealed class ModIds
     private uint _highestHeld;
     private bool _looked;
 
-    // All IDs given out, those given for no EditorID, and saved ones given out again for theirs
+    // While other threads kept the first look from ending: how many allocations until it is tried again, and the last wait
+    private int _lookAgainIn;
+    private int _waited;
+
+    // Whether the mod is being gone through
+    private volatile bool _looking;
+
+    // All IDs given out, and those given for no EditorID
     private IdSet? _given;
     private IdSet? _givenBlind;
-    private IdSet? _givenSaved;
     private long _highestGiven = -1;
+
+    // IDs that are saved outside of the mod for an EditorID and were given out for it. They stay with it
+    private IdSet? _givenSaved;
+
+    // The next ID the mod should store, and whether the program has set it back since: it starts over then, as in official
+    // Mutagen, and IDs that no record in the mod holds any more are free again
+    private uint _next;
+    private bool _setBack;
 
     public ModIds(IMod mod, ModKey modKey)
     {
@@ -47,7 +61,6 @@ internal sealed class ModIds
         _modKey = modKey;
         _name = AssignedFormKeys.For(modKey);
         _made = _name.NoteMod();
-        AssignedFormKeys.NoteGiven(null);
     }
 
     /// <summary>
@@ -62,24 +75,20 @@ internal sealed class ModIds
     /// Gives out the next free ID from the mod's header on, and moves the header past it. Called with the mod locked
     /// </summary>
     /// <param name="blind">Whether it is given for no EditorID</param>
+    /// <param name="saves">Whether it will be saved for an EditorID</param>
     /// <param name="isSaved">Whether an ID is reserved outside of the mod</param>
     /// <exception cref="OverflowException">All 0xFFFFFF object IDs are used up</exception>
-    public FormKey Next(bool blind, Func<uint, bool>? isSaved = null)
+    public FormKey Next(bool blind, bool saves = false, Func<uint, bool>? isSaved = null)
     {
-        if (!_looked)
+        if (!_looked && --_lookAgainIn < 0)
         {
-            // If other threads keep adding records: each ID given to one since the mod object was made is looked for again
-            if (!Look()) _lookedAt = _made;
-            _looked = true;
+            // Each ID that was given to a record since the mod object was made is looked for all the same
+            if (!Look()) _lookAgainIn = _waited = Math.Max(1, _waited * 2);
         }
         var next = _mod.NextFormID;
         long id = next & FormID.FullIdMask;
-        var limit = _mod.GetMasterStyle() switch
-        {
-            MasterStyle.Small => FormID.SmallIdMask,
-            MasterStyle.Medium => FormID.MediumIdMask,
-            _ => FormID.FullIdMask,
-        };
+        if (IsSetBack(next)) _setBack = true;
+        var limit = _mod.IsSmallMaster ? FormID.SmallIdMask : _mod.IsMediumMaster ? FormID.MediumIdMask : FormID.FullIdMask;
         if (id > limit || (id == 0 && next != 0))
         {
             // Past the size's range: a Small plugin storing the Creation Kit's FF001000, or one that outgrew its size. Or
@@ -90,59 +99,94 @@ internal sealed class ModIds
                 : _highestHeld >= 0x800 && _highestHeld < limit ? _highestHeld + 1
                 : 0x800;
         }
-        while (id <= FormID.FullIdMask && (IsTaken((uint)id) || (isSaved != null && isSaved((uint)id)))) id++;
+        while (id <= FormID.FullIdMask && (IsTaken((uint)id) || (isSaved != null && isSaved((uint)id)) || !Give((uint)id, blind))) id++;
         if (id > FormID.FullIdMask)
         {
             throw new OverflowException($"{_modKey} has no free object ID left: they are used up to 0x{FormID.FullIdMask:X}.");
         }
         // The Creation Kit stores the load-order byte with the next ID (03000800): it is kept
-        _mod.NextFormID = unchecked(((next & ~FormID.FullIdMask) | (uint)id) + 1);
+        _next = unchecked(((next & ~FormID.FullIdMask) | (uint)id) + 1);
+        _mod.NextFormID = _next;
         _highestGiven = Math.Max(_highestGiven, id);
-        IdSet.Add(ref _given, (uint)id);
-        if (blind) IdSet.Add(ref _givenBlind, (uint)id);
-        AssignedFormKeys.NoteGiven(_name, (uint)id);
+        if (saves) IdSet.Add(ref _givenSaved, (uint)id);
         return new FormKey(_modKey, (uint)id);
+    }
+
+    private bool IsSetBack(uint next) => (next & FormID.FullIdMask) < (_next & FormID.FullIdMask);
+
+    // False if the ID was given as a saved one at this moment. GiveSaved notes it first and looks here then: one of both sees
+    // the other
+    private bool Give(uint id, bool blind)
+    {
+        IdSet.Add(ref _given, id);
+        if (blind) IdSet.Add(ref _givenBlind, id);
+        Interlocked.MemoryBarrier();
+        if (Volatile.Read(ref _givenSaved)?.Contains(id) == true) return false;
+        _name.NoteGiven(id);
+        return true;
     }
 
     /// <summary>
     /// A saved ID is given out again for its EditorID. A record of the mod may have it: it is the one of an earlier run,
-    /// whatever its EditorID is now. Needs no lock
+    /// whatever its EditorID is now
     /// </summary>
-    /// <exception cref="ConstraintException">The same ID was already given out for something else</exception>
+    /// <exception cref="ConstraintException">The same ID was given out for something else, and a record in the mod has it</exception>
     public void GiveSaved(string editorID, FormKey saved, string saveLocation)
     {
-        if (saved.ModKey != _modKey) return;
-        if (Volatile.Read(ref _givenBlind)?.Contains(saved.ID) == true)
-        {
-            throw new ConstraintException(
-                $"{saved} is saved for {editorID} in {saveLocation}, but it was already given out without an EditorID for {_modKey}. " +
-                "Set the allocator on the mod before the first FormKey is asked for.");
-        }
+        if (saved.ModKey != _modKey || saved.ID > FormID.FullIdMask) return;
         IdSet.Add(ref _givenSaved, saved.ID);
+        Interlocked.MemoryBarrier();
+        if (Volatile.Read(ref _givenBlind)?.Contains(saved.ID) != true) return;
+        // The mod is only locked and gone through in this rare case
+        lock (_mod)
+        {
+            if (!Look() || !_held!.Contains(saved.ID)) return;
+        }
+        throw new ConstraintException(
+            $"{saved} is saved for {editorID} in {saveLocation}, but it was already given out without an EditorID, and a record in {_modKey} has it. " +
+            "Set the allocator on the mod before the first record is added.");
     }
 
     /// <summary>
-    /// An own record was added to a top-level group: the mod needn't be asked for its ID. Needs no lock
+    /// An own record was added to a top-level group: the mod needn't be gone through for its ID. Needs no lock
     /// </summary>
     public void NoteOwn(uint id)
     {
-        if (id <= FormID.FullIdMask) Volatile.Read(ref _held)?.Add(id);
+        if (id > FormID.FullIdMask) return;
+        Volatile.Read(ref _held)?.Add(id);
+        // The mod may be gone through at this moment, past this group: it is looked for then
+        if (_looking) _name.Note(id, made: true);
     }
 
     /// <summary>
     /// The mod's records were renumbered, or the last saved state is back: only what the mod holds then is taken, and the
     /// IDs given out before may come again. Called with the mod locked
     /// </summary>
-    public void Reset()
+    /// <param name="keepSaved">Whether IDs that were given out for an EditorID they are saved for stay with it</param>
+    public void Reset(bool keepSaved)
     {
+        // Records are made anew from here on, also with IDs that were given out and not used
+        _name.NoteMod();
         _looked = false;
-        _held = _given = _givenBlind = _givenSaved = null;
+        _lookAgainIn = _waited = 0;
+        _held = _given = _givenBlind = null;
+        if (!keepSaved) _givenSaved = null;
         _highestGiven = -1;
+        _next = 0;
+        _setBack = false;
     }
 
     private bool IsTaken(uint id)
     {
-        if (_held?.Contains(id) == true || _given?.Contains(id) == true || _givenSaved?.Contains(id) == true) return true;
+        if (_givenSaved?.Contains(id) == true) return true;
+        if (_held?.Contains(id) == true || _given?.Contains(id) == true)
+        {
+            if (!_setBack || !Look()) return true;
+            // The program started over: from here on only what the mod holds is taken
+            _setBack = false;
+            _given = _givenBlind = null;
+            return _held!.Contains(id);
+        }
         var when = _name.When(id, out var made);
         // A record that was made or copied with the ID may have been loose at the last look and put in since. One that was
         // read before it isn't looked for again: a plugin read beside this one would cost a look for each of its IDs
@@ -151,33 +195,42 @@ internal sealed class ModIds
         return !Look() || _held!.Contains(id);
     }
 
-    // Goes through the mod for its own IDs. False if other threads kept changing it
+    // Goes through the mod for its own IDs. False if other threads kept changing it: what was seen is kept then too
     private bool Look()
     {
-        var moment = _name.NextMoment();
-        for (var i = 0; i < Tries; i++)
+        var held = new IdSet();
+        _looking = true;
+        try
         {
-            try
+            var moment = _name.NextMoment();
+            for (var i = 0; i < Tries; i++)
             {
-                var held = new IdSet();
-                uint highest = 0;
-                foreach (var rec in _mod.EnumerateMajorRecords())
+                try
                 {
-                    if (rec.FormKey.ModKey != _modKey) continue;
-                    held.Add(rec.FormKey.ID);
-                    highest = Math.Max(highest, rec.FormKey.ID);
+                    // One set for all tries: a record that was in the mod just now does no harm in it
+                    foreach (var rec in _mod.EnumerateMajorRecords())
+                    {
+                        if (rec.FormKey.ModKey != _modKey) continue;
+                        held.Add(rec.FormKey.ID);
+                        _highestHeld = Math.Max(_highestHeld, rec.FormKey.ID);
+                    }
+                    Volatile.Write(ref _held, held);
+                    _lookedAt = moment;
+                    _looked = true;
+                    return true;
                 }
-                Volatile.Write(ref _held, held);
-                _highestHeld = highest;
-                _lookedAt = moment;
-                return true;
+                catch (Exception)
+                {
+                    // A list changed under the loop
+                }
             }
-            catch (Exception)
-            {
-                // A list changed under the loop
-            }
+            if (_held == null) Volatile.Write(ref _held, held);
+            return false;
         }
-        return false;
+        finally
+        {
+            _looking = false;
+        }
     }
 
     // The 24 bits of an object ID, split 6/6/12: 64 x 64 pages of 4,096 bits
