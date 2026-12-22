@@ -107,7 +107,9 @@
       <String name="Note" recordType="NAM2" />
       <String name="ScriptFlagComment" recordType="SCFC" />
       <String name="Entry" recordType="CNAM" translated="DL" />
-      <RefList name="StageCompleteDatas" refName="QuestStageCompleteData" />
+      <!-- Read and written by hand (QuestLogEntry.cs): each one runs from its count QSRD to its empty QSRD and the
+           NAM1 after it, so more than one in an entry is told apart (M25) -->
+      <RefList name="StageCompleteDatas" refName="QuestStageCompleteData" binary="Custom" />
     </Fields>
   </Object>
   <Object name="QuestStageCompleteData" objType="Subrecord">

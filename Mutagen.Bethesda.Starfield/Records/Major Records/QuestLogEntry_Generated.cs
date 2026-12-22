@@ -1540,17 +1540,22 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.DL);
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IQuestStageCompleteDataGetter>.Instance.Write(
+            QuestLogEntryBinaryWriteTranslation.WriteBinaryStageCompleteDatas(
                 writer: writer,
-                items: item.StageCompleteDatas,
-                transl: (MutagenWriter subWriter, IQuestStageCompleteDataGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((QuestStageCompleteDataBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
+                item: item);
+        }
+
+        public static partial void WriteBinaryStageCompleteDatasCustom(
+            MutagenWriter writer,
+            IQuestLogEntryGetter item);
+
+        public static void WriteBinaryStageCompleteDatas(
+            MutagenWriter writer,
+            IQuestLogEntryGetter item)
+        {
+            WriteBinaryStageCompleteDatasCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1659,13 +1664,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.NAM1:
                 {
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.StageCompleteDatas, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "StageCompleteDatas");
-                    item.StageCompleteDatas.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<QuestStageCompleteData>.Instance.Parse(
-                            reader: frame,
-                            triggeringRecord: QuestStageCompleteData_Registration.TriggerSpecs,
-                            translationParams: translationParams,
-                            transl: QuestStageCompleteData.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "StageCompleteDatas");
+                    QuestLogEntryBinaryCreateTranslation.FillBinaryStageCompleteDatasCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestLogEntry_FieldIndex.StageCompleteDatas;
                 }
@@ -1673,6 +1676,11 @@ namespace Mutagen.Bethesda.Starfield
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryStageCompleteDatasCustom(
+            MutagenFrame frame,
+            IQuestLogEntry item,
+            PreviousParse lastParsed);
 
     }
 
@@ -1755,7 +1763,14 @@ namespace Mutagen.Bethesda.Starfield
         private int? _EntryLocation;
         public ITranslatedStringGetter? Entry => _EntryLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EntryLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
         #endregion
-        public IReadOnlyList<IQuestStageCompleteDataGetter> StageCompleteDatas { get; private set; } = [];
+        #region StageCompleteDatas
+        partial void StageCompleteDatasCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset,
+            RecordType type,
+            PreviousParse lastParsed);
+        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1863,11 +1878,12 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.NAM1:
                 {
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.StageCompleteDatas, translationParams)) return ParseResult.Stop;
-                    this.StageCompleteDatas = this.ParseRepeatedTypelessSubrecord<IQuestStageCompleteDataGetter>(
+                    StageCompleteDatasCustomParse(
                         stream: stream,
-                        translationParams: translationParams,
-                        trigger: QuestStageCompleteData_Registration.TriggerSpecs,
-                        factory: QuestStageCompleteDataBinaryOverlay.QuestStageCompleteDataFactory);
+                        finalPos: finalPos,
+                        offset: offset,
+                        type: type,
+                        lastParsed: lastParsed);
                     return (int)QuestLogEntry_FieldIndex.StageCompleteDatas;
                 }
                 default:

@@ -21,6 +21,7 @@ public class HandReadLayoutCompletenessTests
     {
         ["APerkEffect.Conditions"] = "conditions (CTDA, then CIS1, CIS2) by the condition reader; the PERK layout passes over them",
         ["Quest.DialogConditions"] = "conditions (CTDA, then CIS1, CIS2) by the condition reader",
+        ["QuestLogEntry.StageCompleteDatas"] = "each is found by hand (its count QSRD, the rewards, the empty QSRD, NAM1) and read by its own generated reader",
         ["ScenePhase.StartConditions"] = "conditions (CTDA, then CIS1, CIS2) by the condition reader",
         ["ScenePhase.CompletionConditions"] = "conditions (CTDA, then CIS1, CIS2) by the condition reader, between NEXT markers",
         ["Activity.ConfigurationLinks"] = "the decimal FormIDs of ATAV's JSON \"Stream\" array, text in the Configuration string, not bytes of their own",

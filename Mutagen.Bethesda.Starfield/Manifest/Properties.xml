@@ -8170,7 +8170,7 @@
     <Property name="Note" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM2" />
     <Property name="ScriptFlagComment" type="String" field="String" nullable="true" binary="Normal" subrecords="SCFC" />
     <Property name="Entry" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="CNAM" />
-    <Property name="StageCompleteDatas" type="ExtendedList&lt;QuestStageCompleteData&gt;" field="List" nullable="false" binary="Normal" subrecords="QSRD,NAM1" />
+    <Property name="StageCompleteDatas" type="ExtendedList&lt;QuestStageCompleteData&gt;" field="List" nullable="false" binary="Custom" subrecords="QSRD,NAM1" reader="StageCompleteDatas" />
   </Object>
   <Object name="QuestMissionBoardPanel" objType="Subrecord" recordTypes="QMDT,QMDP,QMDS">
     <Property name="Header" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="QMDT" />
