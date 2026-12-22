@@ -2226,6 +2226,7 @@ namespace Mutagen.Bethesda.Fallout3
         INamedRequired,
         INpcSpawn,
         IObjectBounded,
+        IOwner,
         IPackageLocationObject,
         IPackageTargetObject
     {
@@ -2301,6 +2302,7 @@ namespace Mutagen.Bethesda.Fallout3
         INamedRequiredGetter,
         INpcSpawnGetter,
         IObjectBoundedGetter,
+        IOwnerGetter,
         IPackageLocationObjectGetter,
         IPackageTargetObjectGetter
     {

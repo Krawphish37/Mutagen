@@ -126,6 +126,7 @@ internal class SkyrimLinkInterfaceMapping : IInterfaceMapping
                 LeveledNpc_Registration.Instance,
                 LeveledSpell_Registration.Instance,
                 Light_Registration.Instance,
+                MiscItem_Registration.Instance,
                 MoveableStatic_Registration.Instance,
                 Npc_Registration.Instance,
                 ObjectEffect_Registration.Instance,

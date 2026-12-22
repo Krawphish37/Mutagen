@@ -2626,6 +2626,19 @@ namespace Mutagen.Bethesda.Fallout3
                         }
                     }
                     break;
+                case "IOwner":
+                case "IOwnerGetter":
+                    {
+                        if (obj.TopCell is {} TopCellitem)
+                        {
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
+                        }
+                    }
+                    foreach (var subItem in obj.SubCells)
+                    {
+                        subItem.Remove(keys, type, throwIfUnknown: false);
+                    }
+                    break;
                 case "IPlaced":
                 case "IPlacedGetter":
                     {

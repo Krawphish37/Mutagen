@@ -10,7 +10,7 @@ using Mutagen.Bethesda;
 namespace Mutagen.Bethesda.Starfield
 {
     /// <summary>
-    /// Implemented by: [ActionRecord, Activator, Ammunition, AObjectModification, Armor, Book, Container, FormList, Furniture, GenericBaseForm, Ingestible, LeveledItem, MiscItem, MoveableStatic, Npc, PackIn, Static, Terminal, Weapon]
+    /// Implemented by: [ActionRecord, Activator, Ammunition, AObjectModification, Armor, Book, Container, FormList, Furniture, GenericBaseForm, Ingestible, Key, LeveledItem, MiscItem, MoveableStatic, Npc, PackIn, Static, Terminal, Weapon]
     /// </summary>
     public partial interface IConstructibleObjectTarget :
         IConstructibleObjectTargetGetter,
@@ -19,7 +19,7 @@ namespace Mutagen.Bethesda.Starfield
     }
 
     /// <summary>
-    /// Implemented by: [ActionRecord, Activator, Ammunition, AObjectModification, Armor, Book, Container, FormList, Furniture, GenericBaseForm, Ingestible, LeveledItem, MiscItem, MoveableStatic, Npc, PackIn, Static, Terminal, Weapon]
+    /// Implemented by: [ActionRecord, Activator, Ammunition, AObjectModification, Armor, Book, Container, FormList, Furniture, GenericBaseForm, Ingestible, Key, LeveledItem, MiscItem, MoveableStatic, Npc, PackIn, Static, Terminal, Weapon]
     /// </summary>
     public partial interface IConstructibleObjectTargetGetter : IStarfieldMajorRecordGetter
     {

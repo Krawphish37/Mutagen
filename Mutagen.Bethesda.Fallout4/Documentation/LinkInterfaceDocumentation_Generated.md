@@ -47,6 +47,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Npc
 - Static
 - StaticCollection
+- TalkingActivator
 - Terminal
 - Weapon
 ### IEffectRecord
@@ -277,6 +278,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Flora
 - LandscapeTexture
 - MovableStatic
+- StaticCollection
 - Tree
 ### IRelatable
 - Faction
@@ -593,8 +595,10 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IConstructibleObjectTarget
 - IPlaceableObject
 - IReferenceableObject
+- IRegionTarget
 - IStaticObject
 ### TalkingActivator
+- IConstructibleObjectTarget
 - IExplodeSpawn
 - IPlaceableObject
 - IReferenceableObject

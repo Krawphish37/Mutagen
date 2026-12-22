@@ -98,6 +98,7 @@ internal class Fallout4LinkInterfaceMapping : IInterfaceMapping
                 Npc_Registration.Instance,
                 Static_Registration.Instance,
                 StaticCollection_Registration.Instance,
+                TalkingActivator_Registration.Instance,
                 Terminal_Registration.Instance,
                 Weapon_Registration.Instance,
             },
@@ -496,6 +497,7 @@ internal class Fallout4LinkInterfaceMapping : IInterfaceMapping
                 Flora_Registration.Instance,
                 LandscapeTexture_Registration.Instance,
                 MovableStatic_Registration.Instance,
+                StaticCollection_Registration.Instance,
                 Tree_Registration.Instance,
             },
             new InterfaceMappingTypes(

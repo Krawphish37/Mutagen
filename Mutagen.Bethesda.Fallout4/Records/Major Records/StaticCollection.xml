@@ -14,6 +14,7 @@
     <LinkInterface>IReferenceableObject</LinkInterface>
     <LinkInterface>IStaticObject</LinkInterface>
     <LinkInterface>IConstructibleObjectTarget</LinkInterface>
+    <LinkInterface>IRegionTarget</LinkInterface>
   </Object>
   <Object name="StaticPart" objType="Subrecord">
     <Fields>

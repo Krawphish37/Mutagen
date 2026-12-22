@@ -36,5 +36,6 @@
     <LinkInterface>IConstructibleObjectTarget</LinkInterface>
     <LinkInterface>IBaseObject</LinkInterface>
     <LinkInterface>IPlaceableObject</LinkInterface>
+    <LinkInterface>IObjectId</LinkInterface>
   </Object>
 </Loqui>

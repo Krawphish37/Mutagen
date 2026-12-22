@@ -1011,6 +1011,7 @@ namespace Mutagen.Bethesda.Fallout4
     #region Interface
     public partial interface ITalkingActivator :
         IAssetLinkContainer,
+        IConstructibleObjectTarget,
         IExplodeSpawn,
         IFallout4MajorRecordInternal,
         IFormLinkContainer,
@@ -1076,6 +1077,7 @@ namespace Mutagen.Bethesda.Fallout4
         IFallout4MajorRecordGetter,
         IAssetLinkContainerGetter,
         IBinaryItem,
+        IConstructibleObjectTargetGetter,
         IExplodeSpawnGetter,
         IFormLinkContainerGetter,
         IHasDestructibleGetter,

@@ -82,6 +82,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Furniture
 - GenericBaseForm
 - Ingestible
+- Key
 - LeveledItem
 - MiscItem
 - MoveableStatic
@@ -98,6 +99,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - Region
 ### IExplodeSpawn
 - Activator
+- Container
 - Explosion
 - Hazard
 - MiscItem
@@ -154,8 +156,16 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - LeveledNpc
 - Npc
 ### IObjectId
+- Activator
 - Faction
+- FormList
+- Furniture
+- Ingestible
+- PackIn
+- Spell
+- Static
 - TextureSet
+- Weapon
 ### IOutfitTarget
 - Armor
 - LeveledItem
@@ -275,6 +285,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IConstructibleObjectTarget
 - IExplodeSpawn
 - IItem
+- IObjectId
 - IPlaceableObject
 - IStaticTarget
 ### AddonNode
@@ -331,6 +342,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### Container
 - IBaseObject
 - IConstructibleObjectTarget
+- IExplodeSpawn
 - IItem
 - IPlaceableObject
 - IStaticTarget
@@ -358,11 +370,13 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IAliasVoiceType
 - IBaseObject
 - IConstructibleObjectTarget
+- IObjectId
 - IPlaceableObject
 - IVoiceTypeOrList
 ### Furniture
 - IBaseObject
 - IConstructibleObjectTarget
+- IObjectId
 - IPlaceableObject
 - IStaticTarget
 ### GenericBaseForm
@@ -386,10 +400,12 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IBaseObject
 - IConstructibleObjectTarget
 - IItem
+- IObjectId
 - IPlaceableObject
 - IResearchResourceTarget
 - IStaticTarget
 ### Key
+- IConstructibleObjectTarget
 - IItem
 - IPlaceableObject
 - IResearchResourceTarget
@@ -462,6 +478,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IConstructibleObjectTarget
 - IExplodeSpawn
 - ILeveledPackInTarget
+- IObjectId
 - IPlaceableObject
 - IPlanetContentTarget
 ### PlacedNpc
@@ -508,11 +525,13 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### Spell
 - IBaseObject
 - IEffectRecord
+- IObjectId
 - ISpellRecord
 ### Static
 - IBaseObject
 - IConstructibleObjectTarget
 - IItem
+- IObjectId
 - IPlaceableObject
 - IStaticTarget
 ### StaticCollection
@@ -543,6 +562,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IBindableEquipment
 - IConstructibleObjectTarget
 - IItem
+- IObjectId
 - IPlaceableObject
 - IResearchResourceTarget
 - IStaticTarget

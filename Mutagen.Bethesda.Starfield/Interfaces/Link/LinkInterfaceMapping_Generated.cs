@@ -149,6 +149,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 Furniture_Registration.Instance,
                 GenericBaseForm_Registration.Instance,
                 Ingestible_Registration.Instance,
+                Key_Registration.Instance,
                 LeveledItem_Registration.Instance,
                 MiscItem_Registration.Instance,
                 MoveableStatic_Registration.Instance,
@@ -189,6 +190,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             new ILoquiRegistration[]
             {
                 Activator_Registration.Instance,
+                Container_Registration.Instance,
                 Explosion_Registration.Instance,
                 Hazard_Registration.Instance,
                 MiscItem_Registration.Instance,
@@ -341,8 +343,16 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
             true,
             new ILoquiRegistration[]
             {
+                Activator_Registration.Instance,
                 Faction_Registration.Instance,
+                FormList_Registration.Instance,
+                Furniture_Registration.Instance,
+                Ingestible_Registration.Instance,
+                PackIn_Registration.Instance,
+                Spell_Registration.Instance,
+                Static_Registration.Instance,
                 TextureSet_Registration.Instance,
+                Weapon_Registration.Instance,
             },
             new InterfaceMappingTypes(
                 Setter: typeof(IObjectId),

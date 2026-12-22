@@ -43,5 +43,6 @@
     <LinkInterface>IBaseObject</LinkInterface>
     <LinkInterface>IResearchResourceTarget</LinkInterface>
     <LinkInterface>IPlaceableObject</LinkInterface>
+    <LinkInterface>IObjectId</LinkInterface>
   </Object>
 </Loqui>

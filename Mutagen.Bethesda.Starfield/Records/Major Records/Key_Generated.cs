@@ -1555,6 +1555,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Interface
     public partial interface IKey :
         IAssetLinkContainer,
+        IConstructibleObjectTarget,
         IFormLinkContainer,
         IHasDestructible,
         IHaveVirtualMachineAdapter,
@@ -1630,6 +1631,7 @@ namespace Mutagen.Bethesda.Starfield
         IStarfieldMajorRecordGetter,
         IAssetLinkContainerGetter,
         IBinaryItem,
+        IConstructibleObjectTargetGetter,
         IFormLinkContainerGetter,
         IHasDestructibleGetter,
         IHaveVirtualMachineAdapterGetter,

@@ -15,6 +15,7 @@
     <LinkInterface>IBaseObject</LinkInterface>
     <LinkInterface>IPlaceableObject</LinkInterface>
     <LinkInterface>IAliasVoiceType</LinkInterface>
+    <LinkInterface>IObjectId</LinkInterface>
   </Object>
   <Object name="FormListConditionalEntry" objType="Subrecord" >
     <Fields>

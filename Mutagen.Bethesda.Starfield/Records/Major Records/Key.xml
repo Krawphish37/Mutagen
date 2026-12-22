@@ -34,5 +34,6 @@
     <LinkInterface>IItem</LinkInterface>
     <LinkInterface>IResearchResourceTarget</LinkInterface>
     <LinkInterface>IPlaceableObject</LinkInterface>
+    <LinkInterface>IConstructibleObjectTarget</LinkInterface>
   </Object>
 </Loqui>

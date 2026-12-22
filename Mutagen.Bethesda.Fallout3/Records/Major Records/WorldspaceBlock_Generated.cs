@@ -1324,6 +1324,13 @@ namespace Mutagen.Bethesda.Fallout3
                     }
                     obj.Items.RemoveWhere(i => i.Items.Count == 0);
                     break;
+                case "IOwner":
+                case "IOwnerGetter":
+                    foreach (var subItem in obj.Items)
+                    {
+                        subItem.Remove(keys, type, throwIfUnknown: false);
+                    }
+                    break;
                 case "IPlaced":
                 case "IPlacedGetter":
                     foreach (var subItem in obj.Items)

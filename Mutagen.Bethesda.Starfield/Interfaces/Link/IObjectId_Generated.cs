@@ -10,7 +10,7 @@ using Mutagen.Bethesda;
 namespace Mutagen.Bethesda.Starfield
 {
     /// <summary>
-    /// Implemented by: [Faction, TextureSet]
+    /// Implemented by: [Activator, Faction, FormList, Furniture, Ingestible, PackIn, Spell, Static, TextureSet, Weapon]
     /// </summary>
     public partial interface IObjectId :
         IObjectIdGetter,
@@ -19,7 +19,7 @@ namespace Mutagen.Bethesda.Starfield
     }
 
     /// <summary>
-    /// Implemented by: [Faction, TextureSet]
+    /// Implemented by: [Activator, Faction, FormList, Furniture, Ingestible, PackIn, Spell, Static, TextureSet, Weapon]
     /// </summary>
     public partial interface IObjectIdGetter : IStarfieldMajorRecordGetter
     {

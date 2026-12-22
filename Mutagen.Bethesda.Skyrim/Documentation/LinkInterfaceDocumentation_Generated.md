@@ -59,6 +59,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - LeveledNpc
 - LeveledSpell
 - Light
+- MiscItem
 - MoveableStatic
 - Npc
 - ObjectEffect
@@ -429,6 +430,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IKnowable
 ### MiscItem
 - IConstructible
+- IExplodeSpawn
 - IHarvestTarget
 - IItem
 - IItemOrList

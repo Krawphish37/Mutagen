@@ -3622,8 +3622,8 @@
     <Property name="EmotionValue" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="DEVA" />
     <Property name="PlayerHeadTrackingActorIds" type="ExtendedList&lt;Int32&gt;" field="List" nullable="true" binary="Normal" subrecords="HTID" />
     <Property name="DialogueSubtype" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="VENC" />
-    <Property name="AnimArchType" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PNAM" />
     <Property name="AudioOutputOverride" type="IFormLinkNullable&lt;ISoundOutputModelGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ONAM" />
+    <Property name="AnimArchType" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PNAM" />
     <Property name="Unused" type="ScenePhaseUnusedData" field="Loqui" nullable="true" binary="Normal" subrecords="SCHR,SCDA,SCTX,QNAM,SCRO" />
     <Marker subrecord="ANAM" />
   </Object>

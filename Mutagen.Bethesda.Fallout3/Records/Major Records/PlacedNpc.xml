@@ -35,5 +35,6 @@
       </Data>
     </Fields>
     <LinkInterface>IPlaced</LinkInterface>
+    <LinkInterface>IOwner</LinkInterface>
   </Object>
 </Loqui>

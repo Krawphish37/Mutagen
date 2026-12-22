@@ -36,5 +36,6 @@
     <LinkInterface>IBiomeObjectPackInTarget</LinkInterface>
     <LinkInterface>IPlaceableObject</LinkInterface>
     <LinkInterface>IExplodeSpawn</LinkInterface>
+    <LinkInterface>IObjectId</LinkInterface>
   </Object>
 </Loqui>

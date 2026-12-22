@@ -33,5 +33,6 @@
     <LinkInterface>ISpellRecord</LinkInterface>
     <LinkInterface>IEffectRecord</LinkInterface>
     <LinkInterface>IBaseObject</LinkInterface>
+    <LinkInterface>IObjectId</LinkInterface>
   </Object>
 </Loqui>

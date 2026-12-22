@@ -82,8 +82,10 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - LeveledNpc
 - Npc
 ### IOwner
+- Creature
 - Faction
 - Npc
+- PlacedNpc
 ### IPackageLocationObject
 - Activator
 - Ammunition
@@ -263,6 +265,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### Creature
 - IActorBase
 - INpcSpawn
+- IOwner
 - IPackageLocationObject
 - IPackageTargetObject
 ### Door
@@ -370,6 +373,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 ### PlacedMissile
 - IPlaced
 ### PlacedNpc
+- IOwner
 - IPlaced
 ### PlacedObject
 - IPlaced

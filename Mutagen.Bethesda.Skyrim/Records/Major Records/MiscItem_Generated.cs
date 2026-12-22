@@ -1061,6 +1061,7 @@ namespace Mutagen.Bethesda.Skyrim
     public partial interface IMiscItem :
         IAssetLinkContainer,
         IConstructible,
+        IExplodeSpawn,
         IFormLinkContainer,
         IHarvestTarget,
         IHasDestructible,
@@ -1135,6 +1136,7 @@ namespace Mutagen.Bethesda.Skyrim
         IAssetLinkContainerGetter,
         IBinaryItem,
         IConstructibleGetter,
+        IExplodeSpawnGetter,
         IFormLinkContainerGetter,
         IHarvestTargetGetter,
         IHasDestructibleGetter,
