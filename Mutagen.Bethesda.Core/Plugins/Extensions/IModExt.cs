@@ -1,10 +1,14 @@
+using System.Collections.Concurrent;
 using System.IO.Abstractions;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Masters;
 using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Strings;
+using Mutagen.Bethesda.Strings.DI;
 using Noggog;
 using Noggog.IO;
 
@@ -116,12 +120,19 @@ public static class IModExt
         var fileSystemRoot = tmp.Dir;
         var oldModPath = new ModPath(oldModKey, fileSystem.Path.Combine(fileSystemRoot, oldModKey.FileName.String));
 
-        // Write mod to file system. A text the encoding can't hold is written as it can be, as in official: a caller has no
-        // way to name another here
+        // Write mod to file system. All in UTF-8, the strings files too, and read so below: the files are this method's own, and
+        // no letter of any language is lost in them
+        var utf8 = new MutagenEncodingProvider(MutagenEncoding._utf8);
+        var languages = new ConcurrentDictionary<Language, byte>();
         mod.WriteToBinary(oldModPath, BinaryWriteParameters.Default with
         {
             FileSystem = fileSystem,
-            UnencodableText = UnencodableTextOption.List
+            UnencodableText = UnencodableTextOption.List,
+            Encodings = new EncodingBundle(NonTranslated: MutagenEncoding._utf8, NonLocalized: MutagenEncoding._utf8),
+            StringsWriter = mod.UsingLocalization
+                ? new StringsWriter(mod.GameRelease, oldModKey, fileSystem.Path.Combine(fileSystemRoot, "Strings"), utf8, fileSystem)
+                : null,
+            TextLanguages = languages
         });
 
         // Rename mod file
@@ -145,7 +156,15 @@ public static class IModExt
         // Read renamed mod as new mod
         var duplicateInto = ModFactory.ImportSetter(newModPath, mod.GameRelease, BinaryReadParameters.Default with
         {
-            FileSystem = fileSystem
+            FileSystem = fileSystem,
+            StringsParam = new StringsReadParameters()
+            {
+                EncodingProvider = utf8,
+                NonTranslatedEncodingOverride = MutagenEncoding._utf8,
+                NonLocalizedEncodingOverride = MutagenEncoding._utf8,
+                // The language the mod's texts are marked with, where it is one
+                TargetLanguage = languages.Count == 1 ? languages.Keys.Single() : null
+            }
         });
         return duplicateInto;
     }

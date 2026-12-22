@@ -81,6 +81,12 @@ public sealed record BinaryWriteParameters
     /// Optional StringsWriter override, for mods that are able to localize.
     /// </summary>
     public StringsWriter? StringsWriter { get; init; }
+
+    /// <summary>Takes the texts of a localized mod that is written to nowhere (UnencodableTexts.List)</summary>
+    internal StringsWriter? ListingStringsWriter { get; init; }
+
+    /// <summary>Filled by the write with the languages its texts are marked with (IModExt.Duplicate)</summary>
+    internal System.Collections.Concurrent.ConcurrentDictionary<Language, byte>? TextLanguages { get; init; }
         
     /// <summary>
     /// If writing a localizable mod that has localization off, which language to output as the embedded strings.
@@ -149,7 +155,8 @@ public sealed record BinaryWriteParameters
 
     /// <summary>
     /// Filled by the write with the texts that were not written as they are, and those whose string ID no strings file had a text
-    /// for (<see cref="Mutagen.Bethesda.Plugins.Binary.Translations.UnencodableText.MissingStringsKey"/>), each with its record
+    /// for (<see cref="Mutagen.Bethesda.Plugins.Binary.Translations.UnencodableText.MissingStringsKey"/>) or that have none in the
+    /// language a plugin that isn't localized is written in, each with its record
     /// (<see cref="UnencodableTexts.List"/> runs a write to nowhere for it)
     /// </summary>
     public UnencodableTextReport? UnencodableTextReport { get; init; }

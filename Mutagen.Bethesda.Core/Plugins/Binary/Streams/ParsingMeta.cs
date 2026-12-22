@@ -174,7 +174,9 @@ public sealed class ParsingMeta
         if (readParameters == null) return;
         if (Constants.UsesStrings)
         {
-            Absorb(readParameters.StringsParam);
+            // With none given, the default language's encoding, as the write goes by it: read as 1252 and written as French, a
+            // text changed with each pass
+            Absorb(readParameters.StringsParam ?? new StringsReadParameters());
         }
         else if (readParameters.StringsParam is { } texts)
         {

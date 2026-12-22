@@ -265,6 +265,21 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
     {
         lock (_lock)
         {
+            if (str == null && _stringsKey != null)
+            {
+                TakeOut(() => SetText(language, null));
+            }
+            else
+            {
+                SetText(language, str);
+            }
+        }
+    }
+
+    private void SetText(Language language, string? str)
+    {
+        lock (_lock)
+        {
             if (_localization == null)
             {
                 if (language == TargetLanguage
@@ -280,17 +295,28 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
         }
     }
 
+    // A text that is taken out in code isn't one that was never found: with the last of it, the ID it had goes too
+    private void TakeOut(Action takeOut)
+    {
+        ResolveAllStringSources();
+        var had = HasText;
+        takeOut();
+        if (had && !HasText) _stringsKey = null;
+    }
+
+    private bool HasText => _directString != null || (_localization?.Values.Any(x => x != null) ?? false);
+
     /// <inheritdoc />
     public void RemoveNonDefault(Language language)
     {
         if (language == TargetLanguage) return;
         lock (_lock)
         {
-            if (_localization == null)
+            TakeOut(() =>
             {
-                _localization = CreateLocalization();
-            }
-            _localization[language] = null;
+                _localization ??= CreateLocalization();
+                _localization[language] = null;
+            });
         }
     }
 
@@ -312,20 +338,30 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
     {
         lock (_lock)
         {
-            if (_localization == null) return;
-            if (!_localization.TryGetValue(TargetLanguage, out _directString))
+            // A text still looked up from its tables is read in full first: the lookup would bring back what is cleared
+            TakeOut(() =>
             {
-                _directString = null;
-            }
-            _localization = null;
+                if (_localization == null) return;
+                if (!_localization.TryGetValue(TargetLanguage, out _directString))
+                {
+                    _directString = null;
+                }
+                _localization = null;
+            });
         }
     }
 
     /// <inheritdoc />
     public void Clear()
     {
-        ClearNonDefault();
-        _directString = null;
+        lock (_lock)
+        {
+            TakeOut(() =>
+            {
+                _localization = null;
+                _directString = null;
+            });
+        }
     }
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
@@ -401,9 +437,18 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
     {
         if (_directString == null)
         {
-            return new TranslatedString(
+            var strs = this.ToArray();
+            var ret = new TranslatedString(
                 targetLanguage: TargetLanguage,
-                strs: this.ToArray());
+                strs: strs);
+            if (strs.Length == 0 && _stringsKey != null)
+            {
+                // No strings file had a text for the ID: the copy still says so, for the write that lists it (M106)
+                ret._stringsKey = _stringsKey;
+                ret.StringsSource = StringsSource;
+                ret._resolvedFromMod = StringsMod;
+            }
+            return ret;
         }
         else
         {

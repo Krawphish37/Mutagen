@@ -359,22 +359,20 @@ public sealed class StringBinaryTranslation
         StringBinaryType binaryType,
         StringsSource source)
     {
+        writer.MetaData.TextWriting?.Note(item.TargetLanguage);
         if (writer.MetaData.StringsWriter == null)
         {
             string? str;
-            if (writer.MetaData.TargetLanguageOverride == null)
+            // A text without the language asked for is written as it is: an empty one would lose it without a word
+            if (writer.MetaData.TargetLanguageOverride is not { } language || !item.TryLookup(language, out str))
             {
-                str = item.String ?? string.Empty;
+                str = item.String;
             }
-            else
+            if (str == null)
             {
-                // A text without that language is written as it is: an empty one would lose it without a word
-                if (!item.TryLookup(writer.MetaData.TargetLanguageOverride.Value, out str))
-                {
-                    str = item.String ?? string.Empty;
-                }
+                writer.MetaData.TextWriting?.CheckMissing(item);
+                str = string.Empty;
             }
-            if (str.Length == 0 && item.String == null) writer.MetaData.TextWriting?.CheckMissing(item);
             writer.Write(
                 str,
                 encoding: writer.MetaData.NonLocalizedEncoding(writer.MetaData.TargetLanguageOverride ?? item.TargetLanguage),

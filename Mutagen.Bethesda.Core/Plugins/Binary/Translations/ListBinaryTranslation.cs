@@ -1281,7 +1281,10 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
 
             if (count > maxCount)
             {
-                count = 0;
+                // Starfield's files hold the count's low bits then: 6A for the 618 entries of 009C0F:Starfield.esm in
+                // VariousCrewExtended.esm (M108). The game counts the entries themselves, in one byte too, so of such a list it
+                // keeps only the last ones: 106 there. No file of another game holds one; they keep official's 0
+                count = writer.MetaData.Constants.Release == GameRelease.Starfield ? count & maxCount : 0;
             }
             writer.Write(count, counterLength);
         } 

@@ -541,7 +541,7 @@ public class StarfieldProcessor : Processor
         {
             int loc = 0;
             ProcessZeroFloats(xprm, fileOffset, ref loc, 3);
-            ProcessColorFloat(xprm, fileOffset, ref loc, alpha: false);
+            ProcessZeroFloats(xprm, fileOffset, ref loc, 3);
             ProcessZeroFloats(xprm, fileOffset, ref loc, 1);
         }
 

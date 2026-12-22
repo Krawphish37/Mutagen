@@ -70,6 +70,7 @@ internal sealed class ModHeaderWriteLogic
         writer.MetaData.TextWriting = new TextWriteContext(param);
         writer.MetaData.TargetLanguageOverride ??= param.TargetLanguageOverride;
         if (param.Encodings != null) writer.MetaData.Encodings = param.Encodings;
+        writer.MetaData.StringsWriter ??= param.ListingStringsWriter;
         modHeaderWriter.AddProcessors(mod, modHeader);
         modHeaderWriter.RunProcessors(mod);
         modHeaderWriter.PostProcessAdjustments(writer, mod, modHeader, 

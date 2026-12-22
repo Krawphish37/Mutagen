@@ -29,7 +29,8 @@ public sealed record UnencodableText(FormKey? FormKey, Type? RecordType, string?
 {
     /// <summary>
     /// Set where the text itself wasn't found: the record's string ID, for which no strings file that was read has a text. It is
-    /// written as no text (ID 0), and <see cref="Text"/> and <see cref="Written"/> are empty (M106)
+    /// written as no text (ID 0), and <see cref="Text"/> and <see cref="Written"/> are empty (M106). A copy of the record has it
+    /// too; a text taken out in code hasn't
     /// </summary>
     public uint? MissingStringsKey { get; init; }
 
@@ -80,11 +81,17 @@ public static class UnencodableTexts
     public static IReadOnlyList<UnencodableText> List(IModGetter mod, BinaryWriteParameters? param = null)
     {
         var report = new UnencodableTextReport();
-        mod.WriteToBinary(Stream.Null, (param ?? BinaryWriteParameters.Default) with
+        param ??= BinaryWriteParameters.Default;
+        mod.WriteToBinary(Stream.Null, param with
         {
             UnencodableTextReport = report,
             UnencodableText = UnencodableTextOption.List,
             StringsWriter = null,
+            // A localized mod's texts go to strings files, each language in its own encoding. This writer is never disposed, so
+            // it writes none
+            ListingStringsWriter = mod.UsingLocalization
+                ? new StringsWriter(mod.GameRelease, mod.ModKey, "Strings", param.StringsWriter?.EncodingProvider ?? MutagenEncoding.Default)
+                : null,
         });
         return report.Texts;
     }
@@ -99,6 +106,7 @@ internal sealed class TextWriteContext
     private readonly bool _refuse;
     private readonly bool _refuseMissing;
     private readonly UnencodableTextReport? _report;
+    private readonly ConcurrentDictionary<Language, byte>? _languages;
 
     public TextWriteContext(BinaryWriteParameters param)
     {
@@ -107,14 +115,27 @@ internal sealed class TextWriteContext
         _refuse = param.UnencodableText is { } option ? option == UnencodableTextOption.Refuse : _report == null;
         // A text that was never found was lost before the write: it goes on, as in official, unless the caller said Refuse
         _refuseMissing = param.UnencodableText == UnencodableTextOption.Refuse;
+        _languages = param.TextLanguages;
     }
 
-    /// <summary>A text written as none: listed when the record has a string ID, and so should have had one (M106)</summary>
+    /// <summary>The language of a text that is written, for a caller that asked for them (IModExt.Duplicate)</summary>
+    public void Note(Language language) => _languages?.TryAdd(language, 0);
+
+    /// <summary>
+    /// A text written as none: listed when it has one in another language only, or when the record has a string ID, and so
+    /// should have had one (M106)
+    /// </summary>
     public void CheckMissing(ITranslatedStringGetter item)
     {
         if (!_refuseMissing && _report == null) return;
-        if (item is not IOptionalStringsKeyGetter { StringsKey: > 0 and { } key }) return;
-        var lost = new UnencodableText(Record?.FormKey, Record?.Registration.GetterType, Record?.EditorID, string.Empty, string.Empty)
+        var other = item.Select(x => x.Value).FirstOrDefault(x => x.Length > 0);
+        uint? key = null;
+        if (other == null)
+        {
+            if (item.Any() || item is not IOptionalStringsKeyGetter { StringsKey: > 0 and { } id }) return;
+            key = id;
+        }
+        var lost = new UnencodableText(Record?.FormKey, Record?.Registration.GetterType, Record?.EditorID, other ?? string.Empty, string.Empty)
         {
             MissingStringsKey = key
         };
