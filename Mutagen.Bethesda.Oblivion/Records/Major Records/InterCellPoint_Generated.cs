@@ -52,7 +52,7 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region PointID
-        public UInt16 PointID { get; set; } = default(UInt16);
+        public Int16 PointID { get; set; } = default(Int16);
         #endregion
         #region Unknown
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -488,7 +488,7 @@ namespace Mutagen.Bethesda.Oblivion
         IInterCellPointGetter,
         ILoquiObjectSetter<IInterCellPoint>
     {
-        new UInt16 PointID { get; set; }
+        new Int16 PointID { get; set; }
         new MemorySlice<Byte> Unknown { get; set; }
         new P3Float Point { get; set; }
     }
@@ -505,7 +505,7 @@ namespace Mutagen.Bethesda.Oblivion
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => InterCellPoint_Registration.Instance;
-        UInt16 PointID { get; }
+        Int16 PointID { get; }
         ReadOnlyMemorySlice<Byte> Unknown { get; }
         P3Float Point { get; }
 
@@ -758,7 +758,7 @@ namespace Mutagen.Bethesda.Oblivion
         public void Clear(IInterCellPoint item)
         {
             ClearPartial();
-            item.PointID = default(UInt16);
+            item.PointID = default(Int16);
             item.Unknown = new byte[2];
             item.Point = default(P3Float);
         }
@@ -1106,7 +1106,7 @@ namespace Mutagen.Bethesda.Oblivion
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PointID");
-            item.PointID = frame.ReadUInt16();
+            item.PointID = frame.ReadInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(2));
@@ -1179,7 +1179,7 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
-        public UInt16 PointID => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x0, 0x2));
+        public Int16 PointID => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x0, 0x2));
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x2, 0x2).ToArray();
         public P3Float Point => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x4, 0xC));
         partial void CustomFactoryEnd(

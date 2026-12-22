@@ -696,7 +696,7 @@
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="5" length="3" />
   </Object>
   <Object name="InterCellPoint" objType="Subrecord">
-    <Property name="PointID" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="0" length="2" />
+    <Property name="PointID" type="Int16" field="Int16" nullable="false" binary="Normal" offset="0" length="2" />
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="2" length="2" />
     <Property name="Point" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="4" length="12" />
   </Object>

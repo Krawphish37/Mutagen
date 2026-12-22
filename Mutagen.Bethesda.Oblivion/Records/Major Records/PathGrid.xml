@@ -22,7 +22,7 @@
   <Object name="InterCellPoint" objType="Subrecord">
     <Fields>
       <!-- Two bytes: so read, all 294,541 are numbers of the record's own points; 32,260 hold something in the two after -->
-      <UInt16 name="PointID" />
+      <Int16 name="PointID" />
       <ByteArray name="Unknown" byteLength="2" nullable="False" />
       <P3Float name="Point" />
     </Fields>
