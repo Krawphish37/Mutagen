@@ -10,7 +10,7 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// <remarks>
 /// The IDs are official Mutagen's, except where official would repeat one: from the mod's stored next ID on, without those a
 /// record in the mod holds, nested ones included, however it came in (ModIds). If the stored one is past the range of a Small
-/// or Medium master, they start after the mod's highest ID, or at 0x800. Other threads may change the mod meanwhile.
+/// or Medium master, or 0 under a load-order byte, they start after the mod's highest ID, or at 0x800. Other threads may change the mod meanwhile.
 /// A record that isn't in the mod doesn't count. What can still meet, as in official Mutagen:
 /// - A record of your own FormKey that is put in after its ID was given out. In a top-level group, Set then replaces the
 ///   first record without a word: that is what Set is for, and nothing on the record tells a mistake from an edited copy.

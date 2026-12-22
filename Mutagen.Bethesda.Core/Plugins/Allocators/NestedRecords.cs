@@ -214,7 +214,9 @@ internal sealed class NestedRecords
     // A program's own subclass can have properties that lead to other records. They hold none, for EnumerateMajorRecords
     // neither
     private static bool IsOwn(MethodInfo getter) =>
-        getter.GetBaseDefinition().DeclaringType?.Assembly.GetName().Name?.StartsWith("Mutagen.Bethesda.", StringComparison.Ordinal) == true;
+        getter.GetBaseDefinition().DeclaringType?.Assembly is { } assembly
+        // The same assembly: Mutagen's libraries merged into a program's own
+        && (assembly == typeof(NestedRecords).Assembly || assembly.GetName().Name?.StartsWith("Mutagen.Bethesda.", StringComparison.Ordinal) == true);
 
     private static bool HoldsRecords(Type type) =>
         (type.IsClass || type.IsInterface) && typeof(IMajorRecordGetterEnumerable).IsAssignableFrom(type);

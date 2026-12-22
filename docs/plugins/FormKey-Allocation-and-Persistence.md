@@ -48,13 +48,13 @@ Persistent allocators (`TextFileFormKeyAllocator`, `TextFileSharedFormKeyAllocat
 3. If in use, increments and checks again until finding an unused FormID
 4. Returns the unused FormID
 
-A load-order byte in the stored `NextFormID`, as the Creation Kit writes it (`03000800`), is left out of the count. If the stored value is past the mod's size (the Creation Kit stores `FF001000` in Small masters), counting starts after the mod's highest FormID, or at `0x800`. FormIDs go on past the end of a Small or Medium master's range: writing the mod refuses them, unless it is made a larger master first.
+A load-order byte in the stored `NextFormID`, as the Creation Kit writes it (`03000800`), is left out of the count. If the stored value is past the mod's size (the Creation Kit stores `FF001000` in Small masters), or `0` under a load-order byte, counting starts after the mod's highest FormID, or at `0x800`. FormIDs go on past the end of a Small or Medium master's range: writing the mod refuses them, unless it is made a larger master first.
 
 This means blind allocations will automatically skip over any FormIDs that were previously assigned to EditorID-based records. There is no risk of a blind allocation "stealing" a FormKey that the allocator had reserved for a specific EditorID.
 
 A FormID that a record in the mod holds is skipped, also if you chose it yourself and wherever the record is nested. A record that isn't in the mod doesn't count: put a record with a FormID of your own in as soon as it is made. If its FormID was given out before that, two records have the same FormKey: `Set` then replaces the first one in a top-level group (`Add` throws instead), and writing the mod refuses the duplicate if one of them is nested in another record. To avoid that, take the FormKey from the mod (`GetNextFormKey`). The same goes for a record that was made or read before the mod object was made, and is put in after the mod's first new FormKey: put it in before, or add it to its top-level group with `Add` or `Set`.
 
-If an earlier version of the same plugin is open too, read it before you make the new mod object. The records that are read after it make the allocator check their FormIDs in the new mod one by one, which takes seconds in a mod with thousands of cells.
+If an earlier version of the same plugin is open too as a mutable mod, read it before you make the new mod object. (Opened read-only it makes no difference.) The records that are read after it make the allocator check their FormIDs in the new mod one by one. What a check costs depends on how many cells, dialog topics and quests the new mod has, as those hold other records: about a quarter of a millisecond for each new FormKey with 5,000 cells, so seconds for a large patch. A mod with only top-level records, such as items, NPCs and keywords, isn't slowed down noticeably. Two mod objects of the same name that are filled at the same time cost the same.
 
 ### Example Scenario
 Consider this workflow:

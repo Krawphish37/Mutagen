@@ -7,7 +7,8 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// on, and one is left out when
 /// - it was given out before for this mod object (unless the program sets the next ID back itself), or
 /// - a record in the mod holds it, wherever it is nested.
-/// The other exception: a stored next ID past the size's range (Small, Medium) starts after the mod's highest ID, or at 0x800.
+/// The other exception: a stored next ID past the size's range (Small, Medium), or 0 under a load-order byte, starts after the
+/// mod's highest ID, or at 0x800.
 /// This is what one mod object knows of its own object IDs, shared by all allocators set on it.
 /// The mod is gone through once, at the first allocation. After that it is asked again only when an allocation comes to an ID
 /// that some record was given since the mod object was made (AssignedFormKeys). It is gone through again then or, once that
