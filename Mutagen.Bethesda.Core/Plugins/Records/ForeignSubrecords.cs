@@ -213,7 +213,7 @@ internal static class ForeignSubrecords
             stream.Position = start;
             var first = stream.GetSubrecordHeader();
             throw new MalformedDataException(
-                $"{first.RecordType} of {end - start - headerLength} bytes is shorter than what it has to hold: reading it ran into what follows");
+                $"What starts with {first.RecordType}, of {end - start - headerLength} bytes, ends inside another subrecord: one of its subrecords hasn't the length that its fields need");
         }
         finally
         {

@@ -179,12 +179,11 @@ public sealed class ParsingMeta
         else if (readParameters.StringsParam is { } texts)
         {
             // Oblivion, Fallout 3 and New Vegas have no strings files and no language of their own; an encoding named for
-            // their text is used all the same (M86)
+            // their text is used all the same (M86). An EncodingProvider goes by language, and isn't asked, as in official: it
+            // would reach only the few texts that have a language, and leave them marked with another
             Encodings = new EncodingBundle(
                 NonTranslated: texts.NonTranslatedEncodingOverride ?? Encodings.NonTranslated,
-                NonLocalized: texts.NonLocalizedEncodingOverride
-                    ?? texts.EncodingProvider?.GetEncoding(Constants.Release, texts.TargetLanguage ?? TranslatedTargetLanguage)
-                    ?? Encodings.NonLocalized);
+                NonLocalized: texts.NonLocalizedEncodingOverride ?? Encodings.NonLocalized);
         }
         ThrowOnUnknown = readParameters.ThrowOnUnknownSubrecord;
         Parallel = readParameters.Parallel;
