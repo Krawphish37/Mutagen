@@ -18,8 +18,9 @@ internal static class AssignedFormKeys
     /// </summary>
     internal sealed class Name
     {
-        // The 24 bits of an object ID, split 8/8/8. Twice the moment, plus one if a record was renumbered to the ID
+        // The moments, by the 24 bits of an object ID, split 8/8/8. Apart: when a record last got it in place of another one
         private int[]?[]?[]? _notes;
+        private int[]?[]?[]? _renumbered;
         private int _moment = 1;
 
         public int NextMoment() => Interlocked.Increment(ref _moment);
@@ -30,19 +31,22 @@ internal static class AssignedFormKeys
         public void Note(uint id, bool renumbered)
         {
             if (id > FormID.FullIdMask) return;
-            ref var note = ref At(id);
+            if (renumbered) Note(ref At(ref _renumbered, id));
+            Note(ref At(ref _notes, id));
+        }
+
+        private void Note(ref int note)
+        {
             int moment;
             do
             {
                 int before;
-                int after;
                 do
                 {
                     moment = Volatile.Read(ref _moment);
                     before = Volatile.Read(ref note);
-                    after = moment << 1 | before & 1 | (renumbered ? 1 : 0);
                 }
-                while (after != before && Interlocked.CompareExchange(ref note, after, before) != before);
+                while (moment != before && Interlocked.CompareExchange(ref note, moment, before) != before);
                 Interlocked.MemoryBarrier();
             }
             // A mod that is gone through from a later moment on may have missed the record
@@ -53,21 +57,26 @@ internal static class AssignedFormKeys
         /// When a record was last given the ID; 0 if none was
         /// </summary>
         /// <param name="id">Object ID</param>
-        /// <param name="renumbered">Whether one ever got it in place of another one</param>
-        public int When(uint id, out bool renumbered)
+        /// <param name="renumbered">When one last got it in place of another one; 0 if none did</param>
+        public int When(uint id, out int renumbered)
         {
-            var note = Volatile.Read(ref _notes) is { } notes
+            var when = Read(ref _notes, id);
+            renumbered = Read(ref _renumbered, id);
+            return when;
+        }
+
+        private static int Read(ref int[]?[]?[]? all, uint id)
+        {
+            return Volatile.Read(ref all) is { } notes
                 && Volatile.Read(ref notes[id >> 16]) is { } row
                 && Volatile.Read(ref row[id >> 8 & 0xFF]) is { } block
                     ? Volatile.Read(ref block[id & 0xFF])
                     : 0;
-            renumbered = (note & 1) != 0;
-            return note >> 1;
         }
 
-        private ref int At(uint id)
+        private static ref int At(ref int[]?[]?[]? all, uint id)
         {
-            var notes = _notes ?? Make(ref _notes);
+            var notes = all ?? Make(ref all);
             var row = notes[id >> 16] ?? Make(ref notes[id >> 16]);
             var block = row[id >> 8 & 0xFF] ?? Make(ref row[id >> 8 & 0xFF]);
             return ref block[id & 0xFF];
@@ -137,7 +146,8 @@ internal static class AssignedFormKeys
     /// <summary>
     /// A record's FormKey is set: it is made, read, copied or renumbered
     /// </summary>
-    public static void NoteSet(object record, FormKey before, FormKey after)
+    /// <returns>Whether the record is renumbered: Note is to be called once more when it has the new one</returns>
+    public static bool NoteSet(object record, FormKey before, FormKey after)
     {
         // Looked up first: that takes no lock, and Remove does
         var renumbered = before.IsNull
@@ -145,6 +155,7 @@ internal static class AssignedFormKeys
             : before != after;
         if (after.IsNull) NoteWithoutOne(record);
         Note(after, renumbered);
+        return renumbered;
     }
 
     private static void NoteWithoutOne(object record)
@@ -153,7 +164,10 @@ internal static class AssignedFormKeys
         _anyWithoutOne = true;
     }
 
-    private static void Note(FormKey formKey, bool renumbered)
+    /// <summary>
+    /// A record has the FormKey
+    /// </summary>
+    public static void Note(FormKey formKey, bool renumbered)
     {
         var atHand = _atHand ??= new AtHand();
         var modKey = formKey.ModKey;

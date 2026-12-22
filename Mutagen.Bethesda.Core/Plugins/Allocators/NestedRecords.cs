@@ -33,7 +33,6 @@ internal sealed class NestedRecords
         public Seen?[] Below = [];
         public int Changes;
         public int Count;
-        public object? Last;
         public Func<object, int>? ChangesOf;
     }
 
@@ -41,6 +40,9 @@ internal sealed class NestedRecords
     private readonly ModKey _modKey;
     private readonly Seen _seen = new();
     private readonly Action<uint> _nested;
+
+    // Whether another thread changed a list or a group while it was gone through
+    private bool _missed;
 
     /// <param name="mod">The mod</param>
     /// <param name="modKey">Its ModKey</param>
@@ -53,11 +55,12 @@ internal sealed class NestedRecords
     }
 
     /// <summary>
-    /// Whether a record in a top-level group has the FormKey. If not, the IDs of all own nested records that came in are handed over
+    /// Whether a record in a top-level group has the FormKey. If not, the IDs of all own nested records that came in are handed
+    /// over. Null if another thread changed a list or a group meanwhile: those of all others are handed over then
     /// </summary>
-    /// <exception cref="Exception">Another thread changed a list or a group meanwhile</exception>
-    public bool Find(FormKey formKey)
+    public bool? Find(FormKey formKey)
     {
+        _missed = false;
         var places = PlacesOf(_mod.GetType());
         foreach (var place in places)
         {
@@ -70,13 +73,20 @@ internal sealed class NestedRecords
             if (places[i].IsFlat || places[i].Get(_mod) is not IGroupCommonGetter group) continue;
             var below = SeenOf(group, ref _seen.Below[i]);
             var at = 0;
-            foreach (var record in group.Records)
+            try
             {
-                if (at == below.Below.Length) Array.Resize(ref below.Below, Math.Max(4, at * 2));
-                EnterRecord(record, ref below.Below[at++]);
+                foreach (var record in group.Records)
+                {
+                    if (at == below.Below.Length) Array.Resize(ref below.Below, Math.Max(4, at * 2));
+                    EnterRecord(record, ref below.Below[at++]);
+                }
+            }
+            catch (Exception)
+            {
+                _missed = true;
             }
         }
-        return false;
+        return _missed ? null : false;
     }
 
     private static Seen SeenOf(object of, ref Seen? seen)
@@ -121,38 +131,57 @@ internal sealed class NestedRecords
         var changes = changesOf?.Invoke(list) ?? -1;
         if (changes < 0 || changes != seen.Changes || count != seen.Count)
         {
-            // One change, one record more and the last one still in its place, with another one behind it: that was added
-            var from = seen.Changes >= 0 && changes == seen.Changes + 1 && count == seen.Count + 1
-                       && ReferenceEquals(list[seen.Count - 1], seen.Last) && !ReferenceEquals(list[count - 1], seen.Last)
-                ? seen.Count
-                : 0;
-            var holders = from != 0 && seen.Below.Length != 0;
-            seen.ChangesOf = changesOf;
-            seen.Changes = -1;
+            var holders = false;
+            var whole = true;
             Type? type = null;
-            for (var i = from; i < count; i++)
+            try
             {
-                object? item = list[i];
-                if (item == null) continue;
-                Note(item);
-                if (item.GetType() != type)
+                for (var i = 0; i < count; i++)
                 {
-                    type = item.GetType();
-                    holders |= PlacesOf(type).Length != 0;
+                    object? item = list[i];
+                    if (item == null)
+                    {
+                        // List counts an added record before it stores it: it may be on its way in
+                        whole = false;
+                        continue;
+                    }
+                    Note(item);
+                    if (item.GetType() != type)
+                    {
+                        type = item.GetType();
+                        holders |= PlacesOf(type).Length != 0;
+                    }
                 }
+                // Another thread changed it meanwhile: a record may have moved past the loop
+                if (changesOf != null && changesOf(list) != changes)
+                {
+                    whole = false;
+                    _missed = true;
+                }
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                whole = false;
+                _missed = true;
             }
             if (!holders) seen.Below = [];
             else if (seen.Below.Length < count) Array.Resize(ref seen.Below, Math.Max(count, seen.Below.Length * 2));
-            seen.Last = list[count - 1];
+            seen.ChangesOf = changesOf;
             seen.Count = count;
-            // Another thread changed it meanwhile: a record may have moved past the loop
-            if (changesOf != null && changesOf(list) != changes) throw new InvalidOperationException("The list was changed while it was gone through");
-            seen.Changes = changes;
+            // Otherwise it is gone through again next time
+            seen.Changes = whole ? changes : -1;
         }
         if (seen.Below.Length == 0) return;
-        for (var i = 0; i < count; i++)
+        try
         {
-            if (list[i] is { } item) EnterRecord(item, ref seen.Below[i]);
+            for (var i = 0; i < count; i++)
+            {
+                if (list[i] is { } item) EnterRecord(item, ref seen.Below[i]);
+            }
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            _missed = true;
         }
     }
 

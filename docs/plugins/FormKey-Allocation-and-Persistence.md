@@ -52,7 +52,9 @@ A load-order byte in the stored `NextFormID`, as the Creation Kit writes it (`03
 
 This means blind allocations will automatically skip over any FormIDs that were previously assigned to EditorID-based records. There is no risk of a blind allocation "stealing" a FormKey that the allocator had reserved for a specific EditorID.
 
-A FormID that a record in the mod holds is skipped, also if you chose it yourself and wherever the record is nested. A record that isn't in the mod doesn't count: put a record with a FormID of your own in as soon as it is made. If its FormID was given out before that, two records have the same FormKey: `Set` then replaces the first one in a top-level group (`Add` throws instead), and writing the mod refuses the duplicate if one of them is nested in another record. To avoid that, take the FormKey from the mod (`GetNextFormKey`).
+A FormID that a record in the mod holds is skipped, also if you chose it yourself and wherever the record is nested. A record that isn't in the mod doesn't count: put a record with a FormID of your own in as soon as it is made. If its FormID was given out before that, two records have the same FormKey: `Set` then replaces the first one in a top-level group (`Add` throws instead), and writing the mod refuses the duplicate if one of them is nested in another record. To avoid that, take the FormKey from the mod (`GetNextFormKey`). The same goes for a record that was made or read before the mod object was made, and is put in after the mod's first new FormKey: put it in before, or add it to its top-level group with `Add` or `Set`.
+
+If an earlier version of the same plugin is open too, read it before you make the new mod object. The records that are read after it make the allocator check their FormIDs in the new mod one by one, which takes seconds in a mod with thousands of cells.
 
 ### Example Scenario
 Consider this workflow:
@@ -75,7 +77,7 @@ The blind allocations never interfere with the EditorID-mapped FormKeys, even if
 An EditorID always gets its saved FormID back. A record in the mod that has it is taken to be the one from an earlier run, whatever its EditorID is now: you can rename it, or leave the EditorID out, and run again over your own output. If it is really another record, `AddNew` and `Set` replace it in a top-level group, and writing the mod refuses the duplicate otherwise. That can happen when a persistent allocator is set on a mod that already got records from another one: set the allocator first.
 
 ### SimpleFormKeyAllocator Caveat
-Note that `SimpleFormKeyAllocator` (the default non-persistent allocator) saves nothing between runs. It never hands out a FormID that a record in the mod holds, but it knows nothing of FormIDs that were saved for an EditorID in an earlier run. If you need to mix EditorID and blind allocations safely across runs, use one of the persistent allocators.
+Note that `SimpleFormKeyAllocator` (the default non-persistent allocator) saves nothing between runs. It hands out no FormID that a record in the mod holds, with the exception above, but it knows nothing of FormIDs that were saved for an EditorID in an earlier run. If you need to mix EditorID and blind allocations safely across runs, use one of the persistent allocators.
 
 ## Persistence and Allocation
 The other half that needs to be considered is where the mapping information is stored, and how that data gets imported/used to fulfill the allocation requests described above.

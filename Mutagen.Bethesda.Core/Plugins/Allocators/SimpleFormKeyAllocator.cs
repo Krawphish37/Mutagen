@@ -9,13 +9,14 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// </summary> 
 /// <remarks>
 /// The IDs are official Mutagen's, except where official would repeat one: from the mod's stored next ID on, without those a
-/// record in the mod holds, nested ones included, however it came in (ModIds). Other threads may change the mod meanwhile.
+/// record in the mod holds, nested ones included, however it came in (ModIds). If the stored one is past the range of a Small
+/// or Medium master, they start after the mod's highest ID, or at 0x800. Other threads may change the mod meanwhile.
 /// A record that isn't in the mod doesn't count. What can still meet, as in official Mutagen:
 /// - A record of your own FormKey that is put in after its ID was given out. In a top-level group, Set then replaces the
 ///   first record without a word: that is what Set is for, and nothing on the record tells a mistake from an edited copy.
 ///   Use Add where a replacement would be a mistake: it throws if the FormKey is taken.
 /// - A record that got its ID before the mod object was made and is put in after the first allocation, unless it was itself
-///   added to a top-level group.
+///   added to a top-level group with the group's Add or Set.
 /// Writing the mod refuses two records with one FormKey, naming both, as long as the write's uniqueness check is on, which
 /// is the default. With it turned off (NoFormIDUniquenessCheck, or FormIDUniqueness = NoCheck), both are written under one
 /// FormKey, without a word.

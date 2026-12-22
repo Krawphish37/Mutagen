@@ -78,21 +78,21 @@ public partial class MajorRecord : IFormLinkContainer
     public FormKey FormKey
     {
         get => _formKey;
-        protected set
-        {
-            AssignedFormKeys.NoteSet(this, _formKey, value);
-            _formKey = value;
-        }
+        protected set => SetFormKey(value);
     }
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     FormKey IMajorRecordInternal.FormKey
     {
         get => _formKey;
-        set
-        {
-            AssignedFormKeys.NoteSet(this, _formKey, value);
-            _formKey = value;
-        }
+        set => SetFormKey(value);
+    }
+
+    private void SetFormKey(FormKey value)
+    {
+        var renumbered = AssignedFormKeys.NoteSet(this, _formKey, value);
+        _formKey = value;
+        // Again: another thread may have gone through the mod in between and seen the old one
+        if (renumbered) AssignedFormKeys.Note(value, renumbered);
     }
     #endregion
 

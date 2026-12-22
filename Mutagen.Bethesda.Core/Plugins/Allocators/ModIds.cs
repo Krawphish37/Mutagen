@@ -7,15 +7,18 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// on, and one is left out when
 /// - it was given out before for this mod object (unless the program sets the next ID back itself), or
 /// - a record in the mod holds it, wherever it is nested.
+/// The other exception: a stored next ID past the size's range (Small, Medium) starts after the mod's highest ID, or at 0x800.
 /// This is what one mod object knows of its own object IDs, shared by all allocators set on it.
 /// The mod is gone through once, at the first allocation. After that it is asked again only when an allocation comes to an ID
-/// that some record was given since the mod object was made (AssignedFormKeys), and then only the lists that changed are gone
-/// through (NestedRecords). Other threads may change the mod meanwhile: only while they change the very lists that could
-/// hold the ID, it is left out although nobody may hold it.
+/// that some record was given since the mod object was made (AssignedFormKeys). It is gone through again then or, once that
+/// adds up, only its lists that changed are (NestedRecords). Other threads may change the mod meanwhile. While they change a
+/// list of nested records, or a group whose records hold others, an ID some record was given is left out although nobody in
+/// the mod may hold it, and a record in the very list they change may be missed.
 /// A record that isn't in the mod doesn't count, so a copy or a template that is thrown away changes no ID. If one is put in
 /// after its ID was given out, two records have the same FormKey, as in official Mutagen: Set replaces the first one in a
 /// top-level group, and writing the mod refuses the duplicate otherwise. The same goes for a record that got its ID before
-/// the mod object was made and is put in after the first allocation, unless it was itself added to a top-level group.
+/// the mod object was made and is put in after the first allocation, unless it was itself added to a top-level group with
+/// the group's Add or Set (its RecordCache tells nothing).
 /// </summary>
 internal sealed class ModIds
 {
@@ -109,8 +112,8 @@ internal sealed class ModIds
         }
         var from = id;
         id = FirstFree(from, isSaved);
-        // Before it leaves the range: IDs of records that were removed since are free again
-        if (from <= limit && id > limit && Look()) id = FirstFree(from, isSaved);
+        // Before it leaves the range, or there is none left: IDs of records that were removed since are free again
+        if (((from <= limit && id > limit) || id > FormID.FullIdMask) && Look()) id = FirstFree(from, isSaved);
         if (id > FormID.FullIdMask)
         {
             throw new OverflowException($"{_modKey} has no free object ID left: they are used up to 0x{FormID.FullIdMask:X}.");
@@ -170,15 +173,16 @@ internal sealed class ModIds
     {
         if (IsKnownTaken(id)) return true;
         if (_held?.Contains(id) == true) return !Look() || _held!.Contains(id);
-        var when = _name.When(id, out var renumbered);
+        var when = _name.When(id, out var renumberedAt);
         if (when < _made)
         {
             // Not given to a record since the mod object was made: it wasn't in the mod at the first look. If there was none
-            // yet, as other threads kept changing the mod, it is asked for each ID
+            // yet, as other threads kept changing the mod, it is asked for each ID. Only a record in the very list or group
+            // they change may be missed then
             return !_looked && _mod is AMod && CameIn(id) == true;
         }
         // One that was renumbered since the last look may have been in the mod before, and no list shows that
-        var inPlace = renumbered && when >= _lookedAt;
+        var inPlace = renumberedAt >= Math.Max(_made, _lookedAt);
         if (inPlace || _goneThrough <= _goThroughUpTo || _mod is not AMod)
         {
             if (Look()) return _held!.Contains(id);
@@ -199,7 +203,9 @@ internal sealed class ModIds
         {
             try
             {
-                return _nested.Find(new FormKey(_modKey, id)) || _held.Contains(id);
+                var found = _nested.Find(new FormKey(_modKey, id));
+                if (found == true || _held.Contains(id)) return true;
+                if (found == false) return false;
             }
             catch (Exception)
             {
