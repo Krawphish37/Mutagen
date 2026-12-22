@@ -107,6 +107,20 @@ partial class PathGridBinaryWriteTranslation
     public static partial void WriteBinaryPointToPointConnectionsCustom(MutagenWriter writer, IPathGridGetter item)
     {
         if (item.PointToPointConnections is not { } ptToPt) return;
+        foreach (var pt in ptToPt)
+        {
+            // Each would be written as a file that reads back wrong or not at all
+            if (pt.Connections.Count > byte.MaxValue)
+            {
+                throw new ArgumentException(
+                    $"PathGrid {item.FormKey} has a point with {pt.Connections.Count} connections. A plugin stores their count in one byte: at most {byte.MaxValue} fit.");
+            }
+            if (pt.Unused.Length != 3)
+            {
+                throw new ArgumentException(
+                    $"PathGrid {item.FormKey} has a point with {pt.Unused.Length} bytes in {nameof(pt.Unused)}. It must have 3.");
+            }
+        }
 
         using (HeaderExport.Subrecord(writer, RecordTypes.DATA))
         {

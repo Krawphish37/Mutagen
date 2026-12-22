@@ -18,7 +18,8 @@ partial class RoadBinaryCreateTranslation
         if (!frame.Reader.TryReadSubrecordHeader(PGRP, out var subMeta)) return;
         var pointBytes = frame.Reader.ReadSpan(subMeta.ContentLength);
 
-        // PGRR is absent when no point has a connection. PGRP can then be the last subrecord of the file
+        // PGRR may be missing (the writer leaves it out when no point has a connection). PGRP can then be the last
+        // subrecord of the file
         switch (frame.Reader.TryReadSubrecordHeader(PGRR, out subMeta))
         {
             case true:
@@ -79,6 +80,20 @@ partial class RoadBinaryWriteTranslation
     {
         // No points at all is a road without PGRP; an empty list is an empty PGRP
         if (item.Points == null) return;
+        foreach (var pt in item.Points)
+        {
+            // Each would be written as a file that reads back wrong or not at all
+            if (pt.Connections.Count > byte.MaxValue)
+            {
+                throw new ArgumentException(
+                    $"Road {item.FormKey} has a point with {pt.Connections.Count} connections. A plugin stores their count in one byte: at most {byte.MaxValue} fit.");
+            }
+            if (pt.NumConnectionsFluffBytes.Length != 3)
+            {
+                throw new ArgumentException(
+                    $"Road {item.FormKey} has a point with {pt.NumConnectionsFluffBytes.Length} bytes in {nameof(pt.NumConnectionsFluffBytes)}. It must have 3.");
+            }
+        }
         bool anyConnections = false;
         using (HeaderExport.Subrecord(writer, RoadBinaryCreateTranslation.PGRP))
         {

@@ -406,6 +406,25 @@ partial class CellBinaryOverlay
                     throw new ArgumentException();
                 }
 
+                // Another record among them (a Landscape, which belongs among the temporary ones) would hide itself and
+                // all records behind it. The full read refuses it too
+                IReadOnlyList<int> ParsePlacedLocations(ReadOnlyMemorySlice<byte> span)
+                {
+                    var placedStream = new OverlayStream(span, stream.MetaData);
+                    var locs = ParseLocationsRecordPerTrigger(
+                        stream: placedStream,
+                        triggers: TypicalPlacedTypes,
+                        constants: GameConstants.Oblivion.MajorConstants,
+                        skipHeader: false,
+                        translationParams: default);
+                    if (!placedStream.Complete)
+                    {
+                        throw new MalformedDataException(
+                            $"The cell's {(GroupTypeEnum)subGroupMeta.GroupType} group holds a {stream.MetaData.Constants.GetVariableHeader(placedStream, GameConstants.Oblivion.MajorConstants).RecordType}, which can't be there.");
+                    }
+                    return locs;
+                }
+
                 IPlacedGetter TypicalGetter(
                     ReadOnlyMemorySlice<byte> span,
                     BinaryOverlayFactoryPackage package)
@@ -454,12 +473,7 @@ partial class CellBinaryOverlay
                             _package,
                             getter: TypicalGetter,
                             typeGetter: TypicalType,
-                            locs: ParseLocationsRecordPerTrigger(
-                                stream: new OverlayStream(contentSpan, stream.MetaData),
-                                triggers: TypicalPlacedTypes,
-                                constants: GameConstants.Oblivion.MajorConstants,
-                                skipHeader: false,
-                                translationParams: default));
+                            locs: ParsePlacedLocations(contentSpan));
                         break;
                     }
                     case GroupTypeEnum.CellTemporaryChildren:
@@ -510,12 +524,7 @@ partial class CellBinaryOverlay
                             _package,
                             getter: TypicalGetter,
                             typeGetter: TypicalType,
-                            locs: ParseLocationsRecordPerTrigger(
-                                stream: new OverlayStream(contentSpan, stream.MetaData),
-                                triggers: TypicalPlacedTypes,
-                                constants: GameConstants.Oblivion.MajorConstants,
-                                skipHeader: false,
-                                translationParams: default));
+                            locs: ParsePlacedLocations(contentSpan));
                         break;
                     }
                     default:
