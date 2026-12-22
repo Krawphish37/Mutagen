@@ -337,7 +337,9 @@ partial class WorldDefaultLevelDataBinaryCreateTranslation
 {
     public static partial void FillBinaryNorthwestCellCoordsCustom(MutagenFrame frame, IWorldDefaultLevelData item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         item.NorthwestCellCoords = new P2Int16(frame.ReadInt8(), frame.ReadInt8());
+        ValuePositionRecorder.Value(frame, nameof(item.NorthwestCellCoords), at);
     }
 }
 

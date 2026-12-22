@@ -345,11 +345,6 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IDialogTopicGetter> ISceneActionGetter.Topic => this.Topic;
         #endregion
-        #region LoopingMax
-        public Single? LoopingMax { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? ISceneActionGetter.LoopingMax => this.LoopingMax;
-        #endregion
         #region OutputModel
         private readonly IFormLinkNullable<ISoundOutputModelGetter> _OutputModel = new FormLinkNullable<ISoundOutputModelGetter>();
         public IFormLinkNullable<ISoundOutputModelGetter> OutputModel

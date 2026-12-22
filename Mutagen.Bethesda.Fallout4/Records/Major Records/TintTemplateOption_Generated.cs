@@ -152,16 +152,6 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #endregion
-        #region Default
-        public Single? Default { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? ITintTemplateOptionGetter.Default => this.Default;
-        #endregion
-        #region DefaultIndex
-        public UInt32? DefaultIndex { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? ITintTemplateOptionGetter.DefaultIndex => this.DefaultIndex;
-        #endregion
 
         #region To String
 

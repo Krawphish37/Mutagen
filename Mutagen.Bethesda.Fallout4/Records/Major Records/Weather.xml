@@ -133,6 +133,8 @@
       <Color name="Day" binaryType="Alpha" />
       <Color name="Sunset" binaryType="Alpha" />
       <Color name="Night" binaryType="Alpha" />
+      <!-- Official's: a later weather may hold an old one's short NAM0 all the same, once its form version was raised by a tool -->
+      <Break />
       <Color name="EarlySunrise" binaryType="Alpha">
         <Versioning formVersion="110" action="Add" />
       </Color>

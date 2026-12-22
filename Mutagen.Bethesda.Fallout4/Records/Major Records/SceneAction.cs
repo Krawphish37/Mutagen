@@ -43,6 +43,25 @@ partial class SceneAction
     }
 }
 
+partial class SceneAction
+{
+    private float? _loopingMax;
+
+    /// <summary>
+    /// A decimal, on every action but a Radio one, whose subrecord holds <see cref="OutputModel"/> instead. The file has one
+    /// place for the two: setting this takes the output model away.
+    /// </summary>
+    public float? LoopingMax
+    {
+        get => _loopingMax;
+        set
+        {
+            _loopingMax = value;
+            if (value != null) OutputModel.Clear();
+        }
+    }
+}
+
 partial class SceneActionBinaryCreateTranslation
 {
     public static partial void FillBinaryTypeCustom(
@@ -92,14 +111,17 @@ partial class SceneActionBinaryCreateTranslation
         ISceneAction item,
         PreviousParse lastParsed)
     {
+        var at = ValuePositionRecorder.Here(frame);
         var subRec = frame.ReadSubrecord(RecordTypes.DMAX);
         if (IsRadio(item.Type))
         {
             item.OutputModel.SetTo(FormKeyBinaryTranslation.Instance.Parse(subRec.Content, frame.MetaData.MasterReferences));
+            if (at >= 0) ValuePositionRecorder.At(nameof(item.OutputModel), at + subRec.HeaderLength, 4);
         }
         else
         {
             item.LoopingMax = subRec.AsFloat();
+            if (at >= 0) ValuePositionRecorder.At(nameof(item.LoopingMax), at + subRec.HeaderLength, 4);
         }
         return (int)SceneAction_FieldIndex.OutputModel;
     }
@@ -111,7 +133,11 @@ partial class SceneActionBinaryWriteTranslation
         MutagenWriter writer,
         ISceneActionGetter item)
     {
-        if (SceneActionBinaryCreateTranslation.IsRadio(item.Type) && item.OutputModel.FormKeyNullable.HasValue)
+        // Nothing that is set goes missing: a decimal that a caller put on a Radio action is written, as official does, and so is
+        // an output model on another action. Setting LoopingMax clears OutputModel; where both hold a value all the same (the
+        // model was set last), a Radio action's is the model
+        if (item.OutputModel.FormKeyNullable.HasValue
+            && (item.LoopingMax == null || SceneActionBinaryCreateTranslation.IsRadio(item.Type)))
         {
             FormKeyBinaryTranslation.Instance.Write(writer, item.OutputModel, RecordTypes.DMAX);
         }

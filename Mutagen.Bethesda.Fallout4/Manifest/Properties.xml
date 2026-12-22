@@ -3614,7 +3614,7 @@
     <Property name="Topic" type="IFormLinkNullable&lt;IDialogTopicGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DATA" />
     <Step name="HTIDParsing" subrecords="HTID" />
     <Step name="DMAXParsing" fills="LoopingMax,OutputModel" subrecords="DMAX" />
-    <Property name="LoopingMax" type="Single" field="Float" nullable="true" binary="NoGeneration" filledBy="DMAXParsing" />
+    <Property name="LoopingMax" type="Single" field="Float" nullable="true" binary="NoGeneration" filledBy="DMAXParsing" classMember="handWritten" />
     <Property name="OutputModel" type="IFormLinkNullable&lt;ISoundOutputModelGetter&gt;" field="FormLink" nullable="true" binary="NoGeneration" filledBy="DMAXParsing" />
     <Property name="LoopingMin" type="Single" field="Float" nullable="true" binary="Normal" subrecords="DMIN" />
     <Property name="Camera" type="SceneCamera" field="Loqui" nullable="true" binary="Normal" subrecords="CRIS" />
@@ -4116,8 +4116,8 @@
     <Property name="BlendOperation" type="BlendOperation" field="Enum" nullable="true" binary="Normal" subrecords="TTEB" />
     <Property name="TemplateColors" type="ExtendedList&lt;TintTemplateColor&gt;" field="List" nullable="true" binary="Normal" subrecords="TTEC" />
     <Step name="TTEDParsing" fills="Default,DefaultIndex" subrecords="TTED" />
-    <Property name="Default" type="Single" field="Float" nullable="true" binary="NoGeneration" filledBy="TTEDParsing" />
-    <Property name="DefaultIndex" type="UInt32" field="UInt32" nullable="true" binary="NoGeneration" filledBy="TTEDParsing" />
+    <Property name="Default" type="Single" field="Float" nullable="true" binary="NoGeneration" filledBy="TTEDParsing" classMember="handWritten" />
+    <Property name="DefaultIndex" type="UInt32" field="UInt32" nullable="true" binary="NoGeneration" filledBy="TTEDParsing" classMember="handWritten" />
   </Object>
   <Object name="TopicReference" baseClass="ATopicReference" objType="Subrecord" recordTypes="PDTO">
     <Property name="Reference" type="IFormLink&lt;IDialogTopicGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -4478,10 +4478,12 @@
     <Property name="LateSunset" type="AmbientColors" field="Loqui" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="WeatherColor" objType="Subrecord">
+    <Property name="Versioning" type="WeatherColor.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="Sunrise" type="Color" field="Color" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Day" type="Color" field="Color" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Sunset" type="Color" field="Color" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Night" type="Color" field="Color" nullable="false" binary="Normal" offset="12" length="4" />
+    <Break />
     <Property name="EarlySunrise" type="Color" field="Color" nullable="false" binary="Normal" offset="16" length="4" />
     <Property name="LateSunrise" type="Color" field="Color" nullable="false" binary="Normal" />
     <Property name="EarlySunset" type="Color" field="Color" nullable="false" binary="Normal" />

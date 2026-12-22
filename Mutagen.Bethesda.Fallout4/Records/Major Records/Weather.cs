@@ -466,7 +466,21 @@ partial class WeatherBinaryOverlay
     private IWeatherColorGetter ColorAt(int index)
     {
         if (_NAM0Location is not { } loc || ColorsEnd(index) > loc.Max) return new WeatherColor();
-        return WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(ColorsEnd(index), loc.Max + 1 - ColorsEnd(index)), _package);
+        // Never past NAM0's own end
+        var left = _recordData.Slice(ColorsEnd(index), loc.Max + 1 - ColorsEnd(index));
+        if (!WeatherBinaryCreateTranslation.HasFourTimes(FormVersion) || left.Length < 16)
+        {
+            return WeatherColorBinaryOverlay.WeatherColorFactory(left, _package);
+        }
+        return new WeatherColor()
+        {
+            Sunrise = left.Slice(0, 4).ReadColor(ColorBinaryType.Alpha),
+            Day = left.Slice(4, 4).ReadColor(ColorBinaryType.Alpha),
+            Sunset = left.Slice(8, 4).ReadColor(ColorBinaryType.Alpha),
+            Night = left.Slice(12, 4).ReadColor(ColorBinaryType.Alpha),
+            // As the full reader has it: the last one ends with NAM0
+            Versioning = left.Length == 16 ? WeatherColor.VersioningBreaks.Break0 : default,
+        };
     }
 
     public partial IWeatherColorGetter GetSkyUpperColorCustom() => ColorAt(0);
