@@ -148,19 +148,31 @@ public class CachedArchiveListingDetailsProvider : IArchiveListingDetailsProvide
                 return index;
             }
 
-            if (_modKey.HasValue && _modKey.Value.FileName.NameWithoutExtension.Equals(strippedFileName.NameWithoutExtension, StringComparison.OrdinalIgnoreCase))
+            if (_modKey.HasValue && IsNamedAfter(_modKey.Value.Name, fileName, strippedFileName, ref suffix))
             {
                 return int.MaxValue;
             }
 
             // A plugin of blueprint ships has its texts in the archives of the plugin it belongs to (CheckArchiveApplicability)
             if (_modKey.HasValue && CheckArchiveApplicability.PluginOfBlueprintShips(_modKey.Value) is { } owner
-                && owner.Equals(strippedFileName.NameWithoutExtension, StringComparison.OrdinalIgnoreCase))
+                && IsNamedAfter(owner, fileName, strippedFileName, ref suffix))
             {
                 return int.MaxValue - 1;
             }
 
             return _d._payload.Value.ListedPriority[strippedFileName];
+        }
+
+        // "Firelance2.5.ba2" and "Firelance2.5 - Main.ba2" for Firelance2.5.esp, "A - B.bsa" for "A - B.esp". The part before
+        // the " - " is a name already: cut at its dot as if it ended in an extension, it was "Firelance2" (M114)
+        private static bool IsNamedAfter(string plugin, FileName fileName, FileName strippedFileName, ref string? suffix)
+        {
+            if (plugin.Equals(fileName.NameWithoutExtension, StringComparison.OrdinalIgnoreCase))
+            {
+                suffix = null;
+                return true;
+            }
+            return suffix != null && plugin.Equals(strippedFileName.String, StringComparison.OrdinalIgnoreCase);
         }
         
         public int Compare(FileName x, FileName y)
