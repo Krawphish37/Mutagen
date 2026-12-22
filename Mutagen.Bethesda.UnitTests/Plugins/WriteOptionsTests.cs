@@ -1,4 +1,5 @@
 using System.IO.Abstractions;
+using System.IO.Abstractions.TestingHelpers;
 using Shouldly;
 using Mutagen.Bethesda.Oblivion;
 using Mutagen.Bethesda.Oblivion.Internals;
@@ -127,6 +128,34 @@ public class WriteOptionsTests
                 .WithFileSystem(fileSystem)
                 .WriteAsync();
         });
+    }
+
+    /// <summary>
+    /// A game's own main master may hold IDs below 0x800 without a master, as Skyrim.esm does, but not ID 0: FormID 00000000
+    /// is no record, so the record would be gone when the plugin is read. Official refuses it (M104).
+    /// </summary>
+    [Theory]
+    [InlineData(0u, true)]
+    [InlineData(1u, false)]
+    [InlineData(0x7FFu, false)]
+    public void BaseMasterMayHoldTheLowerRangeButNotZero(uint id, bool refused)
+    {
+        var fileSystem = new MockFileSystem();
+        var dir = new DirectoryPath(Path.Combine(Path.GetTempPath(), "BaseMasterZero"));
+        fileSystem.Directory.CreateDirectory(dir);
+        var mod = new SkyrimMod(Mutagen.Bethesda.Skyrim.Constants.Skyrim, SkyrimRelease.SkyrimSE);
+        mod.Npcs.Add(new Mutagen.Bethesda.Skyrim.Npc(new FormKey(mod.ModKey, id), SkyrimRelease.SkyrimSE));
+        var path = Path.Combine(dir, mod.ModKey.FileName);
+        void Write() => mod.WriteToBinary(path, new BinaryWriteParameters { FileSystem = fileSystem });
+
+        if (refused)
+        {
+            Assert.Throws<LowerFormKeyRangeDisallowedException>(Write);
+            return;
+        }
+        Write();
+        using var reimport = SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE, new BinaryReadParameters { FileSystem = fileSystem });
+        reimport.Npcs.Single().FormKey.ID.ShouldBe(id);
     }
 
     [Theory, MutagenModAutoData(GameRelease.SkyrimSE)]

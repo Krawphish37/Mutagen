@@ -610,8 +610,9 @@ internal sealed class ModHeaderWriteLogic
 
     private void AddDisallowedLowerFormIDs()
     {
-        // Base masters are allowed to own the lower range without any masters
-        if (Implicits.Get(_mod.GameRelease).BaseMasters.Contains(_modKey)) return;
+        // Base masters are allowed to own the lower range without any masters, all but 0: FormID 00000000 means no record, so
+        // a record of ID 0 would be gone when the plugin is read (M104)
+        var lowestAllowed = Implicits.Get(_mod.GameRelease).BaseMasters.Contains(_modKey) ? 1u : _higherFormIDRange;
         switch (_params.LowerRangeDisallowedHandler)
         {
             case NoCheckIfLowerRangeDisallowed:
@@ -620,7 +621,7 @@ internal sealed class ModHeaderWriteLogic
                 _recordIterationActions.Add(maj =>
                 {
                     if (maj.FormKey.ModKey != _modKey) return;
-                    if (_higherFormIDRange > maj.FormKey.ID)
+                    if (lowestAllowed > maj.FormKey.ID)
                     {
                         _disallowedLowerFormKey = maj.FormKey;
                     }
