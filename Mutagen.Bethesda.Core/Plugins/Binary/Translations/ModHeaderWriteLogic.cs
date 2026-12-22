@@ -184,7 +184,8 @@ internal sealed class ModHeaderWriteLogic
             List<ModKey> withOld;
             try
             {
-                withOld = BuildMasterList(mod, _modKeys.Keys.Concat(counted.SelectMany(m => m)).Distinct());
+                withOld = BuildMasterList(mod, _modKeys.Keys.Concat(counted.SelectMany(m => m)).Distinct(),
+                    counted.MaxBy(m => m.Count));
             }
             catch (Exception)
             {
@@ -219,7 +220,11 @@ internal sealed class ModHeaderWriteLogic
         return ret;
     }
 
-    private List<ModKey> BuildMasterList(IModGetter mod, IEnumerable<ModKey> keys)
+    /// <param name="readUnder">
+    /// The master list unread subrecords were read under. When the write names no order, these masters stay in front in
+    /// that order, as the bytes only hold under it: by name, a plugin whose masters aren't in name order would lose them
+    /// </param>
+    private List<ModKey> BuildMasterList(IModGetter mod, IEnumerable<ModKey> keys, IReadOnlyList<ModKey>? readUnder = null)
     {
         var modKeysList = keys.Where(k => k != mod.ModKey && !k.IsNull).ToList();
         SortMasters(modKeysList);
@@ -227,6 +232,10 @@ internal sealed class ModHeaderWriteLogic
         {
             modKeysList = _params.MastersContentCustomOverride(modKeysList).ToList();
             SortMasters(modKeysList);
+        }
+        if (readUnder != null && _params.MastersListOrdering == null)
+        {
+            modKeysList = readUnder.Where(modKeysList.Contains).Concat(modKeysList.Where(m => !readUnder.Contains(m))).ToList();
         }
         return SpellMasters(mod, modKeysList);
     }
