@@ -148,7 +148,14 @@
   <Object name="DisplayCaseComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSDisplayCase">
     <Fields>
       <RefList name="Items" recordType="DCSD" refName="DisplayCaseComponentItem" />
-      <List name="DCED" recordType="DCED" >
+      <!-- One list for each of Items, in their order (all 140 records of the official plugins); each has its count before it.
+           Numbers of display slots: on the rifle cases the first holds 1 and the second 0 (M52) -->
+      <RefList name="DCED" recordType="DCED" refName="DisplayCaseComponentDCEDItem" />
+    </Fields>
+  </Object>
+  <Object name="DisplayCaseComponentDCEDItem" objType="Subrecord" >
+    <Fields>
+      <List name="Slots" counterLength="4">
         <UInt32 />
       </List>
     </Fields>

@@ -1765,7 +1765,10 @@
   </Object>
   <Object name="DisplayCaseComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Items" type="ExtendedList&lt;DisplayCaseComponentItem&gt;" field="List" nullable="true" binary="Normal" subrecords="DCSD" />
-    <Property name="DCED" type="ExtendedList&lt;UInt32&gt;" field="List" nullable="true" binary="Normal" subrecords="DCED" />
+    <Property name="DCED" type="ExtendedList&lt;DisplayCaseComponentDCEDItem&gt;" field="List" nullable="true" binary="Normal" subrecords="DCED" />
+  </Object>
+  <Object name="DisplayCaseComponentDCEDItem" objType="Subrecord">
+    <Property name="Slots" type="ExtendedList&lt;UInt32&gt;" field="List" nullable="false" binary="Normal" offset="0" />
   </Object>
   <Object name="DisplayCaseComponentItem" objType="Subrecord">
     <Property name="DisplayFilter" type="IFormLink&lt;IFormListGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />

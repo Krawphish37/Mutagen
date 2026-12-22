@@ -6996,5 +6996,8 @@
     <Compile Include="Records\Common Subrecords\AdaptiveTriggerWfirWaimEntry_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\DisplayCaseComponentDCEDItem_Generated.cs">
+      <DependentUpon>Component.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

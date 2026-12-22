@@ -225,6 +225,7 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             DialogTopic_Registration.Instance,
             DialogueSceneAction_Registration.Instance,
             DisplayCaseComponent_Registration.Instance,
+            DisplayCaseComponentDCEDItem_Registration.Instance,
             DisplayCaseComponentItem_Registration.Instance,
             DoesNotExistConditionData_Registration.Instance,
             Door_Registration.Instance,
