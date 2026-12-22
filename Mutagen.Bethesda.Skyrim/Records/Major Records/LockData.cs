@@ -5,6 +5,6 @@ public partial class LockData
     [Flags]
     public enum Flag
     {
-        LeveledLock = 0x1
+        LeveledLock = 0x4
     }
 }
