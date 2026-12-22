@@ -25,7 +25,8 @@
   </Object>
   <Object name="AIPackageLocation" objType="Subrecord" recordTypes="PLDT">
     <Property name="Type" type="AIPackageLocation.LocationType" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="LocationReference" type="IFormLink&lt;IOblivionMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="LocationReference" type="IFormLink&lt;IOblivionMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Custom" offset="4" length="4" reader="LocationReference" />
+    <Property name="Object" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="Radius" type="Int32" field="Int32" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
   <Object name="AIPackageSchedule" objType="Subrecord" recordTypes="PSDT">

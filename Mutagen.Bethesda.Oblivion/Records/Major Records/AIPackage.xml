@@ -12,9 +12,10 @@
   <Object name="AIPackageLocation" objType="Subrecord" recordType="PLDT">
     <Fields>
       <Enum name="Type" enumName="AIPackageLocation.LocationType" byteLength="4" />
-      <FormLink name="LocationReference">
+      <FormLink name="LocationReference" binary="Custom" byteLength="4">
         <Interface>IOblivionMajorRecord</Interface>
       </FormLink>
+      <Int32 name="Object" binary="NoGeneration" />
       <Int32 name="Radius" />
     </Fields>
   </Object>

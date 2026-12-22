@@ -65,6 +65,9 @@ namespace Mutagen.Bethesda.Oblivion
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IOblivionMajorRecordGetter> IAIPackageLocationGetter.LocationReference => this.LocationReference;
         #endregion
+        #region Object
+        public Int32 Object { get; set; } = default(Int32);
+        #endregion
         #region Radius
         public Int32 Radius { get; set; } = default(Int32);
         #endregion
@@ -109,16 +112,19 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 this.Type = initialValue;
                 this.LocationReference = initialValue;
+                this.Object = initialValue;
                 this.Radius = initialValue;
             }
 
             public Mask(
                 TItem Type,
                 TItem LocationReference,
+                TItem Object,
                 TItem Radius)
             {
                 this.Type = Type;
                 this.LocationReference = LocationReference;
+                this.Object = Object;
                 this.Radius = Radius;
             }
 
@@ -133,6 +139,7 @@ namespace Mutagen.Bethesda.Oblivion
             #region Members
             public TItem Type;
             public TItem LocationReference;
+            public TItem Object;
             public TItem Radius;
             #endregion
 
@@ -148,6 +155,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return false;
                 if (!object.Equals(this.Type, rhs.Type)) return false;
                 if (!object.Equals(this.LocationReference, rhs.LocationReference)) return false;
+                if (!object.Equals(this.Object, rhs.Object)) return false;
                 if (!object.Equals(this.Radius, rhs.Radius)) return false;
                 return true;
             }
@@ -156,6 +164,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var hash = new HashCode();
                 hash.Add(this.Type);
                 hash.Add(this.LocationReference);
+                hash.Add(this.Object);
                 hash.Add(this.Radius);
                 return hash.ToHashCode();
             }
@@ -167,6 +176,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!eval(this.Type)) return false;
                 if (!eval(this.LocationReference)) return false;
+                if (!eval(this.Object)) return false;
                 if (!eval(this.Radius)) return false;
                 return true;
             }
@@ -177,6 +187,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (eval(this.Type)) return true;
                 if (eval(this.LocationReference)) return true;
+                if (eval(this.Object)) return true;
                 if (eval(this.Radius)) return true;
                 return false;
             }
@@ -194,6 +205,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 obj.Type = eval(this.Type);
                 obj.LocationReference = eval(this.LocationReference);
+                obj.Object = eval(this.Object);
                 obj.Radius = eval(this.Radius);
             }
             #endregion
@@ -220,6 +232,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.LocationReference ?? true)
                     {
                         sb.AppendItem(LocationReference, "LocationReference");
+                    }
+                    if (printMask?.Object ?? true)
+                    {
+                        sb.AppendItem(Object, "Object");
                     }
                     if (printMask?.Radius ?? true)
                     {
@@ -251,6 +267,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             public Exception? Type;
             public Exception? LocationReference;
+            public Exception? Object;
             public Exception? Radius;
             #endregion
 
@@ -264,6 +281,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return Type;
                     case AIPackageLocation_FieldIndex.LocationReference:
                         return LocationReference;
+                    case AIPackageLocation_FieldIndex.Object:
+                        return Object;
                     case AIPackageLocation_FieldIndex.Radius:
                         return Radius;
                     default:
@@ -281,6 +300,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case AIPackageLocation_FieldIndex.LocationReference:
                         this.LocationReference = ex;
+                        break;
+                    case AIPackageLocation_FieldIndex.Object:
+                        this.Object = ex;
                         break;
                     case AIPackageLocation_FieldIndex.Radius:
                         this.Radius = ex;
@@ -301,6 +323,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case AIPackageLocation_FieldIndex.LocationReference:
                         this.LocationReference = (Exception?)obj;
                         break;
+                    case AIPackageLocation_FieldIndex.Object:
+                        this.Object = (Exception?)obj;
+                        break;
                     case AIPackageLocation_FieldIndex.Radius:
                         this.Radius = (Exception?)obj;
                         break;
@@ -314,6 +339,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Overall != null) return true;
                 if (Type != null) return true;
                 if (LocationReference != null) return true;
+                if (Object != null) return true;
                 if (Radius != null) return true;
                 return false;
             }
@@ -347,6 +373,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(LocationReference, "LocationReference");
                 }
                 {
+                    sb.AppendItem(Object, "Object");
+                }
+                {
                     sb.AppendItem(Radius, "Radius");
                 }
             }
@@ -359,6 +388,7 @@ namespace Mutagen.Bethesda.Oblivion
                 var ret = new ErrorMask();
                 ret.Type = this.Type.Combine(rhs.Type);
                 ret.LocationReference = this.LocationReference.Combine(rhs.LocationReference);
+                ret.Object = this.Object.Combine(rhs.Object);
                 ret.Radius = this.Radius.Combine(rhs.Radius);
                 return ret;
             }
@@ -385,6 +415,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool OnOverall;
             public bool Type;
             public bool LocationReference;
+            public bool Object;
             public bool Radius;
             #endregion
 
@@ -397,6 +428,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.OnOverall = onOverall;
                 this.Type = defaultOn;
                 this.LocationReference = defaultOn;
+                this.Object = defaultOn;
                 this.Radius = defaultOn;
             }
 
@@ -415,6 +447,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 ret.Add((Type, null));
                 ret.Add((LocationReference, null));
+                ret.Add((Object, null));
                 ret.Add((Radius, null));
             }
 
@@ -496,6 +529,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         new AIPackageLocation.LocationType Type { get; set; }
         new IFormLink<IOblivionMajorRecordGetter> LocationReference { get; set; }
+        new Int32 Object { get; set; }
         new Int32 Radius { get; set; }
     }
 
@@ -514,6 +548,7 @@ namespace Mutagen.Bethesda.Oblivion
         static ILoquiRegistration StaticRegistration => AIPackageLocation_Registration.Instance;
         AIPackageLocation.LocationType Type { get; }
         IFormLinkGetter<IOblivionMajorRecordGetter> LocationReference { get; }
+        Int32 Object { get; }
         Int32 Radius { get; }
 
     }
@@ -686,7 +721,8 @@ namespace Mutagen.Bethesda.Oblivion
     {
         Type = 0,
         LocationReference = 1,
-        Radius = 2,
+        Object = 2,
+        Radius = 3,
     }
     #endregion
 
@@ -697,9 +733,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 3;
+        public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 3;
+        public const ushort FieldCount = 4;
 
         public static readonly Type MaskType = typeof(AIPackageLocation.Mask<>);
 
@@ -774,6 +810,7 @@ namespace Mutagen.Bethesda.Oblivion
             ClearPartial();
             item.Type = default(AIPackageLocation.LocationType);
             item.LocationReference.Clear();
+            item.Object = default(Int32);
             item.Radius = default(Int32);
         }
         
@@ -831,6 +868,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ret.Type = item.Type == rhs.Type;
             ret.LocationReference = item.LocationReference.Equals(rhs.LocationReference);
+            ret.Object = item.Object == rhs.Object;
             ret.Radius = item.Radius == rhs.Radius;
         }
         
@@ -884,6 +922,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.LocationReference.FormKey, "LocationReference");
             }
+            if (printMask?.Object ?? true)
+            {
+                sb.AppendItem(item.Object, "Object");
+            }
             if (printMask?.Radius ?? true)
             {
                 sb.AppendItem(item.Radius, "Radius");
@@ -905,6 +947,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!lhs.LocationReference.Equals(rhs.LocationReference)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)AIPackageLocation_FieldIndex.Object) ?? true))
+            {
+                if (lhs.Object != rhs.Object) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)AIPackageLocation_FieldIndex.Radius) ?? true))
             {
                 if (lhs.Radius != rhs.Radius) return false;
@@ -917,6 +963,7 @@ namespace Mutagen.Bethesda.Oblivion
             var hash = new HashCode();
             hash.Add(item.Type);
             hash.Add(item.LocationReference);
+            hash.Add(item.Object);
             hash.Add(item.Radius);
             return hash.ToHashCode();
         }
@@ -958,6 +1005,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)AIPackageLocation_FieldIndex.LocationReference) ?? true))
             {
                 item.LocationReference.SetTo(rhs.LocationReference.FormKey);
+            }
+            if ((copyMask?.GetShouldTranslate((int)AIPackageLocation_FieldIndex.Object) ?? true))
+            {
+                item.Object = rhs.Object;
             }
             if ((copyMask?.GetShouldTranslate((int)AIPackageLocation_FieldIndex.Radius) ?? true))
             {
@@ -1091,10 +1142,23 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.Type,
                 length: 4);
-            FormLinkBinaryTranslation.Instance.Write(
+            AIPackageLocationBinaryWriteTranslation.WriteBinaryLocationReference(
                 writer: writer,
-                item: item.LocationReference);
+                item: item);
             writer.Write(item.Radius);
+        }
+
+        public static partial void WriteBinaryLocationReferenceCustom(
+            MutagenWriter writer,
+            IAIPackageLocationGetter item);
+
+        public static void WriteBinaryLocationReference(
+            MutagenWriter writer,
+            IAIPackageLocationGetter item)
+        {
+            WriteBinaryLocationReferenceCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1140,13 +1204,19 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LocationReference");
-            item.LocationReference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "LocationReference");
+            AIPackageLocationBinaryCreateTranslation.FillBinaryLocationReferenceCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Radius");
             item.Radius = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryLocationReferenceCustom(
+            MutagenFrame frame,
+            IAIPackageLocation item);
 
     }
 
@@ -1213,7 +1283,10 @@ namespace Mutagen.Bethesda.Oblivion
         }
 
         public AIPackageLocation.LocationType Type => (AIPackageLocation.LocationType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
-        public IFormLinkGetter<IOblivionMajorRecordGetter> LocationReference => FormLinkBinaryTranslation.Instance.OverlayFactory<IOblivionMajorRecordGetter>(_package, _structData.Span.Slice(0x4, 0x4));
+        #region LocationReference
+        public partial IFormLinkGetter<IOblivionMajorRecordGetter> GetLocationReferenceCustom(int location);
+        public IFormLinkGetter<IOblivionMajorRecordGetter> LocationReference => GetLocationReferenceCustom(location: 0x4);
+        #endregion
         public Int32 Radius => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x8, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
