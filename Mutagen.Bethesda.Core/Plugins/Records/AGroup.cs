@@ -124,8 +124,7 @@ public abstract class AGroup<TMajor> : IEnumerable<TMajor>, IGroup<TMajor>
     /// </summary>
     internal FormKey KeyOf(TMajor record)
     {
-        // Before the first allocation nothing needs to be told: the mod is gone through then
-        if (SourceMod is AMod { Ids.IsLookedAt: true }) NoteOwn(record);
+        if (SourceMod is AMod mod && record.FormKey.ModKey == mod.ModKey) mod.Ids.NoteComingIn(record.FormKey.ID);
         return record.FormKey;
     }
 

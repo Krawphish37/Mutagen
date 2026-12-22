@@ -155,9 +155,14 @@ internal sealed class ModIds
     private bool IsSetBack(uint stored) => stored != _stored && (stored & FormID.FullIdMask) < Volatile.Read(ref _next);
 
     /// <summary>
-    /// Whether the mod was gone through: records that are put in from then on may have to be told. Needs no lock
+    /// An own record is about to be put into a top-level group: it may have got its ID before this mod object was made. Told
+    /// before the first look too, as another thread may be at it and be past the group already. Needs no lock
     /// </summary>
-    public bool IsLookedAt => Volatile.Read(ref _looked);
+    public void NoteComingIn(uint id)
+    {
+        if (Volatile.Read(ref _looked)) NoteOwn(id);
+        else _name.Note(id, renumbered: false);
+    }
 
     /// <summary>
     /// An own record was added to a top-level group: it may have got its ID before this mod object was made. Needs no lock
@@ -186,7 +191,7 @@ internal sealed class ModIds
 
     private bool IsTaken(uint id)
     {
-        if (IsKnownTaken(id)) return true;
+        if (IsKnownTaken(id) || (_name.WasLeft(id) && IsKey(id))) return true;
         if (_held?.Contains(id) == true) return !Look() || _held!.Contains(id);
         var when = _name.When(id, out var renumberedAt);
         if (when < _made)
@@ -207,6 +212,10 @@ internal sealed class ModIds
         // It was taken out of its group again, or the group is being filled at this moment: it may not find a record then
         return _added?.Contains(id) == true && (!Look() || _held!.Contains(id));
     }
+
+    // Whether a record that was renumbered in its top-level group is still listed there under the ID. A new record of the ID
+    // would take its place
+    private bool IsKey(uint id) => _mod is AMod && NestedRecords.IsKey(_mod, new FormKey(_modKey, id));
 
     // Whether a record with the ID was put in since the last look; null if other threads kept changing the lists. Groups whose
     // records hold no others are only asked for the ID, so they may be filled meanwhile

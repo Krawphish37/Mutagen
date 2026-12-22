@@ -89,6 +89,21 @@ internal sealed class NestedRecords
         return _missed ? null : false;
     }
 
+    /// <summary>
+    /// Whether a top-level group lists a record under the FormKey, whatever FormKey the record has by now. Not if it lists it
+    /// under its new one too: then nothing is lost with this place
+    /// </summary>
+    public static bool IsKey(IMod mod, FormKey formKey)
+    {
+        foreach (var place in PlacesOf(mod.GetType()))
+        {
+            if (place.Get(mod) is not IGroupGetter group || !group.ContainsKey(formKey)) continue;
+            var record = group[formKey];
+            if (record.FormKey == formKey || !group.ContainsKey(record.FormKey) || !ReferenceEquals(group[record.FormKey], record)) return true;
+        }
+        return false;
+    }
+
     private static Seen SeenOf(object of, ref Seen? seen)
     {
         if (seen != null && ReferenceEquals(seen.Of, of)) return seen;

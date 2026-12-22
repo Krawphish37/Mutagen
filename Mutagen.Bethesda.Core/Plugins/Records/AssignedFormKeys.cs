@@ -21,6 +21,9 @@ internal static class AssignedFormKeys
         // The moments, by the 24 bits of an object ID, split 8/8/8. Apart: when a record last got it in place of another one
         private int[]?[]?[]? _notes;
         private int[]?[]?[]? _renumbered;
+
+        // The IDs records had before they were renumbered, noted the same way
+        private int[]?[]?[]? _left;
         private int _moment = 1;
 
         public int NextMoment() => Interlocked.Increment(ref _moment);
@@ -34,6 +37,19 @@ internal static class AssignedFormKeys
             if (renumbered) Note(ref At(ref _renumbered, id));
             Note(ref At(ref _notes, id));
         }
+
+        /// <summary>
+        /// A record that had the ID is renumbered. A top-level group it sits in goes on listing it under the ID
+        /// </summary>
+        public void NoteLeft(uint id)
+        {
+            if (id <= FormID.FullIdMask) Note(ref At(ref _left, id));
+        }
+
+        /// <summary>
+        /// Whether a record that had the ID was renumbered
+        /// </summary>
+        public bool WasLeft(uint id) => Read(ref _left, id) != 0;
 
         private void Note(ref int note)
         {
@@ -154,6 +170,7 @@ internal static class AssignedFormKeys
             ? !after.IsNull && _anyWithoutOne && _withoutOne.TryGetValue(record, out _) && _withoutOne.Remove(record)
             : before != after;
         if (after.IsNull) NoteWithoutOne(record);
+        if (!before.IsNull && before != after && _names.TryGetValue(before.ModKey, out var weak) && weak.TryGetTarget(out var name)) name.NoteLeft(before.ID);
         Note(after, renumbered);
         return renumbered;
     }
