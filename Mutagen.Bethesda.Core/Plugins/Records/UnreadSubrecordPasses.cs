@@ -186,6 +186,9 @@ internal static class UnreadSubrecordPasses
         var pos = end;
         try
         {
+            // A field that starts at an XXXX takes the subrecord it is for along (BlueprintShips-SFBGS050.esm)
+            stream.Position = start;
+            if (stream.GetSubrecordHeader().RecordType == RecordTypes.XXXX) pos = start;
             while (pos < at && pos + headerLength <= recordEnd)
             {
                 stream.Position = pos;
