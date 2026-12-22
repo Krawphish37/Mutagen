@@ -381,6 +381,7 @@ public sealed class StringBinaryTranslation
         }
         else
         {
+            writer.MetaData.TextWriting?.CheckAll(item, writer.MetaData.StringsWriter.EncodingProvider, writer.MetaData.Constants.Release);
             writer.Write(writer.MetaData.StringsWriter.Register(item, source));
         }
     }

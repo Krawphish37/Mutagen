@@ -3,10 +3,14 @@ using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Strings;
+using Mutagen.Bethesda.Strings.DI;
 
 namespace Mutagen.Bethesda.Plugins.Binary.Translations;
 
-/// <summary>What a write does with a text that holds a character its encoding has no place for (M20)</summary>
+/// <summary>
+/// What a write does with a text that holds a character its encoding has no place for (M20): the plugin's own text, and
+/// the texts it writes to strings files, each in its language's encoding (M85)
+/// </summary>
 public enum UnencodableTextOption
 {
     /// <summary>Write it as the encoding does ('?', or a letter near it), and list it in the report (the default)</summary>
@@ -87,6 +91,20 @@ internal sealed class TextWriteContext
     {
         _report = param.UnencodableTextReport;
         _refuse = param.UnencodableText == UnencodableTextOption.Refuse;
+    }
+
+    /// <summary>A text that goes to the strings files: each language is written in its own encoding (M85)</summary>
+    public void CheckAll(ITranslatedStringGetter item, IMutagenEncodingProvider encodings, GameRelease release)
+    {
+        if (!_refuse && _report == null) return;
+        foreach (var (language, text) in item)
+        {
+            if (text.AsSpan().IndexOfAnyExceptInRange('\0', '\x7f') < 0) continue;
+            var encoding = encodings.GetEncoding(release, language);
+            var bytes = new byte[encoding.GetByteCount(text)];
+            encoding.GetBytes(text, bytes);
+            Check(text, bytes, encoding);
+        }
     }
 
     public void Check(ReadOnlySpan<char> text, ReadOnlySpan<byte> written, IMutagenEncoding encoding)

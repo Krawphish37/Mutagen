@@ -173,6 +173,14 @@ public sealed class ParsingMeta
         {
             Absorb(readParameters.StringsParam);
         }
+        else if (readParameters.StringsParam is { } texts)
+        {
+            // Oblivion, Fallout 3 and New Vegas have no strings files and no language of their own; an encoding named for
+            // their text is used all the same (M86)
+            Encodings = new EncodingBundle(
+                NonTranslated: texts.NonTranslatedEncodingOverride ?? Encodings.NonTranslated,
+                NonLocalized: texts.NonLocalizedEncodingOverride ?? Encodings.NonLocalized);
+        }
         ThrowOnUnknown = readParameters.ThrowOnUnknownSubrecord;
         Parallel = readParameters.Parallel;
         FileSystem = readParameters.FileSystem.GetOrDefault();

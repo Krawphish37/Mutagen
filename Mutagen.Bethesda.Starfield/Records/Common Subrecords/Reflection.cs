@@ -23,7 +23,10 @@ public partial class Reflection
 public static partial class ReflectionMixIn
 {
     /// <summary>A parsed view of the reflection data, or null if the bytes aren't a reflection blob.</summary>
-    public static ReflectionData? Parse(this IReflectionGetter item) => ReflectionData.TryParse(item.Data);
+    /// <param name="item">The reflection field</param>
+    /// <param name="textEncoding">How the text values in it are read; Latin-1 when none is given</param>
+    public static ReflectionData? Parse(this IReflectionGetter item, Mutagen.Bethesda.Strings.IMutagenEncoding? textEncoding = null) =>
+        ReflectionData.TryParse(item.Data, textEncoding);
 
     internal static IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>> ReadFormLinks(
         ReadOnlySpan<byte> data,

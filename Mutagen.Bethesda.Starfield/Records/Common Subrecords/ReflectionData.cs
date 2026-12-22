@@ -1,3 +1,4 @@
+using Mutagen.Bethesda.Strings;
 using System.Buffers.Binary;
 using System.Text;
 
@@ -149,7 +150,9 @@ public sealed class ReflectionData
         data.Length >= 16 && data[0] == (byte)'B' && data[1] == (byte)'E' && data[2] == (byte)'T' && data[3] == (byte)'H';
 
     /// <summary>Parses a reflection blob. Returns null if it isn't one (no BETH header or a broken chunk layout).</summary>
-    public static ReflectionData? TryParse(ReadOnlySpan<byte> data)
+    /// <param name="data">The blob</param>
+    /// <param name="textEncoding">How the text values in it are read; Latin-1 when none is given (M86)</param>
+    public static ReflectionData? TryParse(ReadOnlySpan<byte> data, IMutagenEncoding? textEncoding = null)
     {
         if (!IsReflection(data)) return null;
         var span = data;
@@ -210,7 +213,7 @@ public sealed class ReflectionData
             classes.Add(new ReflectionClass(NameOf(strtSpan, strings, nameId), nameId, form, (ReflectionClassFlag)flags, fields));
         }
 
-        var parser = new Parser(data, chunks, chunkIndex, classes, TypeName);
+        var parser = new Parser(data, chunks, chunkIndex, classes, TypeName, textEncoding);
         var objects = new List<ReflectionValue>();
         string? error = null;
         try
@@ -315,17 +318,19 @@ public sealed class ReflectionData
         private readonly List<ReflectionChunk> _chunks;
         private readonly Dictionary<uint, ReflectionClass> _classes = new();
         private readonly Func<uint, string> _typeName;
+        private readonly IMutagenEncoding? _textEncoding;
         public readonly List<ReflectionFormIdLocation> FormIds = new();
         public int NextChunk;
 
         public Parser(ReadOnlySpan<byte> data, List<ReflectionChunk> chunks, int firstObjectChunk,
-            List<ReflectionClass> classes, Func<uint, string> typeName)
+            List<ReflectionClass> classes, Func<uint, string> typeName, IMutagenEncoding? textEncoding = null)
         {
             _data = data;
             _chunks = chunks;
             NextChunk = firstObjectChunk;
             foreach (var c in classes) _classes[c.NameId] = c;
             _typeName = typeName;
+            _textEncoding = textEncoding;
         }
 
         private ReadOnlySpan<byte> Span => _data;
@@ -384,7 +389,7 @@ public sealed class ReflectionData
                         var s = Span.Slice(cur.Pos, len);
                         if (len > 0 && s[^1] == 0) s = s.Slice(0, len - 1);
                         cur.Pos += len;
-                        return new ReflectionScalar(type, pos, Latin1.GetString(s));
+                        return new ReflectionScalar(type, pos, _textEncoding?.GetString(s) ?? Latin1.GetString(s));
                     }
                     case ReflectionBuiltInType.List: return ReadList(type, pos, diff, path);
                     case ReflectionBuiltInType.Map: return ReadMap(type, pos, diff, path);
