@@ -825,6 +825,7 @@
         <Compile Include="Plugins\Meta\GameConstants.cs" />
         <Compile Include="Plugins\Binary\Processing\BinaryFileProcessor.cs" />
         <Compile Include="Plugins\Binary\Translations\BinaryStringUtility.cs" />
+        <Compile Include="Plugins\Binary\Translations\UnencodableText.cs" />
         <Compile Include="Plugins\Internals\Constants.cs" />
         <Compile Include="Extensions\IBinaryStreamExt.cs" />
         <Compile Include="Plugins\Binary\Streams\IMutagenReadStream.cs" />

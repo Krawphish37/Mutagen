@@ -66,6 +66,10 @@ internal sealed class ModHeaderWriteLogic
             mod: mod);
         // M1: what the records' writes need to put unread subrecords back, or list them
         writer.MetaData.UnknownSubrecords = new UnknownSubrecordsWriteContext(mod, param);
+        // M20: the language and encodings also of a write to a stream, which takes them from nowhere else
+        writer.MetaData.TextWriting = new TextWriteContext(param);
+        writer.MetaData.TargetLanguageOverride ??= param.TargetLanguageOverride;
+        if (param.Encodings != null) writer.MetaData.Encodings = param.Encodings;
         modHeaderWriter.AddProcessors(mod, modHeader);
         modHeaderWriter.RunProcessors(mod);
         modHeaderWriter.PostProcessAdjustments(writer, mod, modHeader, 

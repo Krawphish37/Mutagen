@@ -142,10 +142,11 @@ public sealed class StringBinaryTranslation
         }
         else
         {
-            return Parse(reader,
+            // In the language it was read in, so a write can use that language's encoding (M20)
+            return new TranslatedString(reader.MetaData.TranslatedTargetLanguage, Parse(reader,
                 reader.MetaData.Encodings.NonLocalized,
                 stringBinaryType: stringBinaryType,
-                parseWhole: parseWhole);
+                parseWhole: parseWhole));
         }
     }
 
@@ -193,7 +194,8 @@ public sealed class StringBinaryTranslation
         }
         else
         {
-            return BinaryStringUtility.ProcessWholeToZString(data, parsingBundle.Encodings.NonLocalized);
+            return new TranslatedString(parsingBundle.TranslatedTargetLanguage,
+                BinaryStringUtility.ProcessWholeToZString(data, parsingBundle.Encodings.NonLocalized));
         }
     }
 
@@ -373,7 +375,7 @@ public sealed class StringBinaryTranslation
             }
             writer.Write(
                 str,
-                encoding: writer.MetaData.Encodings.NonLocalized,
+                encoding: writer.MetaData.NonLocalizedEncoding(writer.MetaData.TargetLanguageOverride ?? item.TargetLanguage),
                 binaryType: binaryType);
         }
         else

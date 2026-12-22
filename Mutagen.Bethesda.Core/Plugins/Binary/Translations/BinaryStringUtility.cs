@@ -1,6 +1,7 @@
 using Noggog;
 using System.Buffers;
 using System.Buffers.Binary;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Strings;
 
 namespace Mutagen.Bethesda.Plugins.Binary.Translations;
@@ -237,13 +238,20 @@ public static class BinaryStringUtility
         Write(stream, str, encoding, encoding.GetByteCount(str));
     }
 
+    // A character the encoding has no place for is listed or refused by a mod's write, never lost in silence (M20)
+    private static void Check<TStream>(TStream stream, ReadOnlySpan<char> str, ReadOnlySpan<byte> written, IMutagenEncoding encoding)
+    {
+        // A strings file's writer has no bundle
+        if (stream is MutagenWriter { MetaData: { TextWriting: { } text } }) text.Check(str, written, encoding);
+    }
+
     public static void Write<TStream>(TStream stream, ReadOnlySpan<char> str, IMutagenEncoding encoding, int byteCount)
         where TStream : IBinaryWriteStream
     {
         if (byteCount <= MaxStackAllocBytes)
         {
             Span<byte> bytes = stackalloc byte[byteCount];
-            encoding.GetBytes(str, bytes);
+            Check(stream, str, bytes.Slice(0, encoding.GetBytes(str, bytes)), encoding);
             stream.Write(bytes);
             return;
         }
@@ -256,6 +264,7 @@ public static class BinaryStringUtility
             var written = encoding.GetBytes(str, bytes);
             // Callers may reserve trailing bytes (eg a null terminator) that must be zero
             bytes.Slice(written).Clear();
+            Check(stream, str, bytes.Slice(0, written), encoding);
             stream.Write(bytes);
         }
         finally
@@ -282,6 +291,7 @@ public static class BinaryStringUtility
         if (encoded > 0)
         {
             encoding.GetBytes(str, bytes.Slice(0, encoded));
+            Check(stream, str, bytes.Slice(0, encoded), encoding);
         }
         stream.Write(bytes);
     }

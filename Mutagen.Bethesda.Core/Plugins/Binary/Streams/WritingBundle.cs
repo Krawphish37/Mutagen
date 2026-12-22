@@ -1,3 +1,4 @@
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Masters;
 using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Records;
@@ -50,7 +51,21 @@ public sealed record WritingBundle(GameConstants Constants)
     
     public Language? TargetLanguageOverride { get; set; }
 
-    public EncodingBundle Encodings { get; set; } = Constants.Encodings;
+    private EncodingBundle? _encodings;
+
+    /// <summary>The encodings to write with: the ones set, else the game's</summary>
+    public EncodingBundle Encodings
+    {
+        get => _encodings ?? Constants.Encodings;
+        set => _encodings = value;
+    }
+
+    /// <summary>The encoding of a text stored in the plugin: the one set, else the game's for the language (M20)</summary>
+    internal IMutagenEncoding NonLocalizedEncoding(Language language) =>
+        _encodings?.NonLocalized ?? Mutagen.Bethesda.Strings.DI.MutagenEncoding.Default.GetEncoding(Constants.Release, language);
+
+    /// <summary>What the mod's write does about texts its encoding can't hold (M20)</summary>
+    internal TextWriteContext? TextWriting { get; set; }
     
     public IModFlagsGetter? Header { get; set; }
 

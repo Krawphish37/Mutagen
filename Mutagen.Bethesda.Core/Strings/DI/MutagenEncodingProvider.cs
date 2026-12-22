@@ -75,6 +75,7 @@ public static class MutagenEncoding
     {
         switch (release)
         {
+            case GameRelease.Oblivion:
             case GameRelease.Fallout3:
             case GameRelease.FalloutNV:
             case GameRelease.EnderalLE:

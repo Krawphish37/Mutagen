@@ -665,6 +665,8 @@ internal static class PluginUtilityTranslation
     {
         // A stand-in for an orphaned child group: only its group is written (by the record's own writer, after this)
         if (OrphanedSubgroupStandIns.IsStandIn(item)) return;
+        var outer = TextWriteContext.Record;
+        TextWriteContext.Record = item;
         try
         {
             using (HeaderExport.Record(
@@ -712,6 +714,10 @@ internal static class PluginUtilityTranslation
         {
             RecordException.EnrichAndThrow(ex, item);
             throw;
+        }
+        finally
+        {
+            TextWriteContext.Record = outer;
         }
     }
 }

@@ -1,5 +1,6 @@
 using System.IO.Abstractions;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Order;
 using Mutagen.Bethesda.Strings;
 using Mutagen.Bethesda.Plugins.Records;
@@ -135,6 +136,20 @@ public sealed record BinaryWriteParameters
     /// (<see cref="UnknownSubrecordsWriting.ListDropped"/> runs a write to nowhere for it)
     /// </summary>
     public UnknownSubrecordsReport? UnknownSubrecordsReport { get; init; }
+
+    /// <summary>
+    /// What to do with a text that holds a character the write's encoding has no place for: write it as the encoding does
+    /// and list it in <see cref="UnencodableTextReport"/>, or refuse the write. Left null: listed when a report is given,
+    /// else refused.<br/>
+    /// A text stored in the plugin is written in the encoding of its language (<see cref="TargetLanguageOverride"/>, else
+    /// the text's own) for the game, unless <see cref="Encodings"/> names one.
+    /// </summary>
+    public UnencodableTextOption? UnencodableText { get; init; }
+
+    /// <summary>
+    /// Filled by the write with the texts that were not written as they are
+    /// </summary>
+    public UnencodableTextReport? UnencodableTextReport { get; init; }
 
     /// <summary>
     /// Aligns a mod's ModKey to a path's implied ModKey.
