@@ -70,13 +70,17 @@ partial class QuestLogEntryBinaryCreateTranslation
     {
         // A subrecord parse goes on past its frame, up to the end of its stream, so each one gets a stream of its own
         var reader = new MutagenFrame(frame.Reader);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(reader, nameof(item.StageCompleteDatas));
         int len;
         while ((len = CompleteDataLength(reader)) > 0)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, item.StageCompleteDatas.Count);
             var data = reader.ReadAndReframe(len);
             item.StageCompleteDatas.Add(QuestStageCompleteData.CreateFromBinary(data));
             if (!data.Complete) throw RewardsPastTheCount();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
     }
 }
 

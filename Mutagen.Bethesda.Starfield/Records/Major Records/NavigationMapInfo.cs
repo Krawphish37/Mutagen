@@ -17,7 +17,9 @@ partial class NavigationMapInfoBinaryCreateTranslation
 {
     public static partial void FillBinaryTailParseCustom(MutagenFrame frame, INavigationMapInfo item)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Unknown2));
         item.Unknown2.SetTo(ReadUnknown2(frame));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         ReadTail(frame, out var unknown3, out var pathingCell, out var unknown5);
         item.Unknown3 = unknown3;
         item.PathingCell = pathingCell;
@@ -26,7 +28,7 @@ partial class NavigationMapInfoBinaryCreateTranslation
 
     internal static IEnumerable<NavigationMapInfoUnknown2> ReadUnknown2(MutagenFrame frame) =>
         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<NavigationMapInfoUnknown2>.Instance.Parse(
-            amount: checked((int)frame.ReadUInt32()),
+            amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
             reader: frame,
             transl: NavigationMapInfoUnknown2.TryCreateFromBinary);
 

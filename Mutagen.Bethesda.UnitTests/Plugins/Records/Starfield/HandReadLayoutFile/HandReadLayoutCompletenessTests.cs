@@ -70,7 +70,7 @@ public class HandReadLayoutCompletenessTests
     }
 
     // Class.Field of every field the layout file names, following the classes as the file does
-    public static HashSet<string> LaidOut(XDocument layout)
+    public static HashSet<string> LaidOut(XDocument layout, List<string>? missing = null)
     {
         var defines = layout.Root!.Elements("Define").ToDictionary(d => (string)d.Attribute("name")!);
         var ret = new HashSet<string>();
@@ -113,6 +113,7 @@ public class HandReadLayoutCompletenessTests
                     }
                     foreach (var part in field.Split('.'))
                     {
+                        var holder = type;
                         var prop = Property(type, part);
                         if (prop == null && type != null)
                         {
@@ -125,6 +126,10 @@ public class HandReadLayoutCompletenessTests
                         }
                         if (prop == null)
                         {
+                            if ((holder != null || any) && !ExistsElsewhere(holder, part, field))
+                            {
+                                missing?.Add($"{(holder == null ? "any record" : Name(holder))}.{part}");
+                            }
                             type = null;
                             break;
                         }
@@ -148,6 +153,20 @@ public class HandReadLayoutCompletenessTests
         return ret;
     }
 
+    // Where the walk doesn't look: a list's own Count, a field that is no property, a base interface's property, a class
+    // below a generic one
+    private static bool ExistsElsewhere(Type? type, string part, string field)
+    {
+        if (type == null) return false;
+        if (part == "Count" && field.EndsWith(".Count")) return true;
+        if (type.GetField(part, BindingFlags.Public | BindingFlags.Instance) != null) return true;
+        if (type.GetInterfaces().Any(i => Property(i, part) != null)) return true;
+        if (!type.IsGenericType) return false;
+        var definition = type.GetGenericTypeDefinition();
+        return Starfield.GetTypes().Any(t => Property(t, part) != null
+            && t.BaseType is { IsGenericType: true } b && b.GetGenericTypeDefinition() == definition);
+    }
+
     private static string Name(Type t) => t.IsGenericType ? t.Name[..t.Name.IndexOf('`')] : t.Name;
 
     private static PropertyInfo? Property(Type? type, string name) =>
@@ -162,6 +181,16 @@ public class HandReadLayoutCompletenessTests
         if (dict != null) return dict.GetGenericArguments()[1];
         var list = type.GetInterfaces().Append(type).FirstOrDefault(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IEnumerable<>));
         return list?.GetGenericArguments()[0] ?? type;
+    }
+
+    // A field the classes don't have finds nothing to compare in the check of real records unless one holds that part (REGN's
+    // map block and PERS were such)
+    [Fact]
+    public void EveryFieldTheLayoutNamesExists()
+    {
+        var missing = new List<string>();
+        LaidOut(XDocument.Load(HandReadLayoutFileTests.LayoutPath()), missing);
+        missing.Distinct().ShouldBeEmpty("fields that Layouts/HandReadLayouts.xml names and no class has");
     }
 
     [Fact]
