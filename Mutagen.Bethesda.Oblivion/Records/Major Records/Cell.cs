@@ -205,7 +205,8 @@ partial class CellBinaryCreateTranslation
                 placed = null!;
                 return false;
             });
-        obj.Temporary.SetTo(new ExtendedList<IPlaced>(items));
+        // Added, as the persistent ones are: a top cell can have a second children group (Worldspace.cs)
+        obj.Temporary.AddRange(items);
     }
 }
 

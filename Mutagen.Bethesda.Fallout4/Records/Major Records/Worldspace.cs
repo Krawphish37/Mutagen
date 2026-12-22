@@ -292,24 +292,9 @@ partial class WorldspaceBinaryOverlay
     
     private ReadOnlyMemorySlice<byte>? _grupData;
 
-    private int? _topCellLocation;
-    // Where the top cell's children group is when it comes after the blocks instead of right after the cell
-    private int? _topCellChildrenLocation;
-    public ICellGetter? TopCell => _topCellLocation.HasValue ? CellBinaryOverlay.CellFactory(new OverlayStream(TopCellData(), _package), _package, insideWorldspace: true) : default;
-
-    private ReadOnlyMemorySlice<byte> TopCellData()
-    {
-        var from = _grupData!.Value.Slice(_topCellLocation!.Value);
-        if (_topCellChildrenLocation is not { } childrenAt) return from;
-        // The cell, then its children group, as the cell's reader expects them
-        var cellLength = checked((int)_package.MetaData.Constants.MajorRecordHeader(from).TotalLength);
-        var children = _grupData.Value.Slice(childrenAt);
-        var childrenLength = checked((int)_package.MetaData.Constants.GroupHeader(children).TotalLength);
-        var bytes = new byte[cellLength + childrenLength];
-        from.Span.Slice(0, cellLength).CopyTo(bytes);
-        children.Span.Slice(0, childrenLength).CopyTo(bytes.AsSpan(cellLength));
-        return bytes;
-    }
+    // Where the top cell, its children and the blocks are; the full read takes them in any order too
+    private WorldspaceChildrenScan? _children;
+    public ICellGetter? TopCell => _children is { HasTopCell: true } ? CellBinaryOverlay.CellFactory(new OverlayStream(_children.TopCellData(), _package), _package, insideWorldspace: true) : default;
 
     public int SubCellsTimestamp => _grupData != null ? BinaryPrimitives.ReadInt32LittleEndian(_package.MetaData.Constants.GroupHeader(_grupData.Value).LastModifiedData) : 0;
 
@@ -333,67 +318,12 @@ partial class WorldspaceBinaryOverlay
             }
 
             this._grupData = stream.ReadMemory(checked((int)groupMeta.TotalLength));
-            stream = new OverlayStream(this._grupData.Value, stream.MetaData);
-            stream.Position += groupMeta.HeaderLength;
-
-            for (int i = 0; i < 2; i++)
-            {
-                if (stream.Complete) return;
-                var varMeta = stream.GetVariableHeader(subRecords: false);
-                switch (varMeta.RecordTypeInt)
-                {
-                    case RecordTypeInts.CELL:
-                        this._topCellLocation = checked((int)stream.Position);
-                        stream.Position += checked((int)varMeta.TotalLength);
-                        if (!stream.Complete)
-                        {
-                            var subCellGroup = stream.GetGroupHeader();
-                            if (subCellGroup.IsGroup && subCellGroup.GroupType == (int)GroupTypeEnum.CellChildren)
-                            {
-                                stream.Position += checked((int)subCellGroup.TotalLength);
-                            }
-                        }
-                        break;
-                    case RecordTypeInts.GRUP:
-                    {
-                        // The blocks. The top cell's children group can come after them instead of right after the
-                        // cell (LootableCars-Exiguous.esp, WRLD 00003C): it is noted for the top cell, not read as a block
-                        var rest = stream.RemainingMemory;
-                        uint? topCellId = _topCellLocation is { } cellAt && _topCellChildrenLocation == null
-                            ? _package.MetaData.Constants.MajorRecordHeader(_grupData!.Value.Slice(cellAt)).FormID.Raw
-                            : null;
-                        var locs = new List<int>();
-                        var at = 0;
-                        while (at < rest.Length)
-                        {
-                            var group = _package.MetaData.Constants.GroupHeader(rest.Slice(at));
-                            if (!group.IsGroup) break;
-                            if (topCellId != null
-                                && group.GroupType == (int)GroupTypeEnum.CellChildren
-                                && BinaryPrimitives.ReadUInt32LittleEndian(group.ContainedRecordTypeData) == topCellId)
-                            {
-                                _topCellChildrenLocation = checked((int)stream.Position + at);
-                                topCellId = null;
-                            }
-                            else
-                            {
-                                locs.Add(at);
-                            }
-                            at += checked((int)group.TotalLength);
-                        }
-                        this.SubCells = BinaryOverlayList.FactoryByArray<IWorldspaceBlockGetter>(
-                            rest,
-                            _package,
-                            getter: (s, p) => WorldspaceBlockBinaryOverlay.WorldspaceBlockFactory(new OverlayStream(s, p), p),
-                            locs: locs.ToArray());
-                        stream.Position += at;
-                        break;
-                    }
-                    default:
-                        i = 2; // Break out
-                        break;
-                }
-            }
+            _children = new WorldspaceChildrenScan(this._grupData.Value, _package.MetaData, (int)GroupTypeEnum.CellChildren);
+            this.SubCells = BinaryOverlayList.FactoryByArray<IWorldspaceBlockGetter>(
+                this._grupData.Value,
+                _package,
+                getter: (s, p) => WorldspaceBlockBinaryOverlay.WorldspaceBlockFactory(new OverlayStream(s, p), p),
+                locs: _children.BlockLocations);
         }
         catch (Exception ex)
         {

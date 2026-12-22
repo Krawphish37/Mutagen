@@ -256,7 +256,8 @@ partial class CellBinaryCreateTranslation
                         throw new NotImplementedException();
                 }
             });
-        obj.Temporary.SetTo(new ExtendedList<IPlaced>(items));
+        // Added, as the persistent ones are: a top cell can have a second children group (Worldspace.cs)
+        obj.Temporary.AddRange(items);
     }
 
     static bool ParseTemporaryOutliers(MutagenFrame frame, ICellInternal obj)
