@@ -37,7 +37,6 @@ using RecordTypes = Mutagen.Bethesda.Fallout4.Internals.RecordTypes;
 using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Drawing;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
 #endregion
@@ -789,9 +788,15 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<ITextureSetGetter> INpcGetter.HeadTexture => this.HeadTexture;
         #endregion
         #region TextureLighting
-        public Color? TextureLighting { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Color? INpcGetter.TextureLighting => this.TextureLighting;
+        private NpcTextureLighting? _TextureLighting;
+        public NpcTextureLighting? TextureLighting
+        {
+            get => _TextureLighting;
+            set => _TextureLighting = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        INpcTextureLightingGetter? INpcGetter.TextureLighting => this.TextureLighting;
         #endregion
         #region Morphs
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -964,7 +969,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.DefaultPackageList = initialValue;
                 this.CrimeFaction = initialValue;
                 this.HeadTexture = initialValue;
-                this.TextureLighting = initialValue;
+                this.TextureLighting = new MaskItem<TItem, NpcTextureLighting.Mask<TItem>?>(initialValue, new NpcTextureLighting.Mask<TItem>(initialValue));
                 this.Morphs = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcMorph.Mask<TItem>?>>?>(initialValue, []);
                 this.FaceTintingLayers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcFaceTintingLayer.Mask<TItem>?>>?>(initialValue, []);
                 this.BodyMorphRegionValues = new MaskItem<TItem, NpcBodyMorphRegionValues.Mask<TItem>?>(initialValue, new NpcBodyMorphRegionValues.Mask<TItem>(initialValue));
@@ -1169,7 +1174,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.DefaultPackageList = DefaultPackageList;
                 this.CrimeFaction = CrimeFaction;
                 this.HeadTexture = HeadTexture;
-                this.TextureLighting = TextureLighting;
+                this.TextureLighting = new MaskItem<TItem, NpcTextureLighting.Mask<TItem>?>(TextureLighting, new NpcTextureLighting.Mask<TItem>(TextureLighting));
                 this.Morphs = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcMorph.Mask<TItem>?>>?>(Morphs, []);
                 this.FaceTintingLayers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcFaceTintingLayer.Mask<TItem>?>>?>(FaceTintingLayers, []);
                 this.BodyMorphRegionValues = new MaskItem<TItem, NpcBodyMorphRegionValues.Mask<TItem>?>(BodyMorphRegionValues, new NpcBodyMorphRegionValues.Mask<TItem>(BodyMorphRegionValues));
@@ -1270,7 +1275,7 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem DefaultPackageList;
             public TItem CrimeFaction;
             public TItem HeadTexture;
-            public TItem TextureLighting;
+            public MaskItem<TItem, NpcTextureLighting.Mask<TItem>?>? TextureLighting { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcMorph.Mask<TItem>?>>?>? Morphs;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcFaceTintingLayer.Mask<TItem>?>>?>? FaceTintingLayers;
             public MaskItem<TItem, NpcBodyMorphRegionValues.Mask<TItem>?>? BodyMorphRegionValues { get; set; }
@@ -1719,7 +1724,11 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.DefaultPackageList)) return false;
                 if (!eval(this.CrimeFaction)) return false;
                 if (!eval(this.HeadTexture)) return false;
-                if (!eval(this.TextureLighting)) return false;
+                if (TextureLighting != null)
+                {
+                    if (!eval(this.TextureLighting.Overall)) return false;
+                    if (this.TextureLighting.Specific != null && !this.TextureLighting.Specific.All(eval)) return false;
+                }
                 if (this.Morphs != null)
                 {
                     if (!eval(this.Morphs.Overall)) return false;
@@ -2005,7 +2014,11 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.DefaultPackageList)) return true;
                 if (eval(this.CrimeFaction)) return true;
                 if (eval(this.HeadTexture)) return true;
-                if (eval(this.TextureLighting)) return true;
+                if (TextureLighting != null)
+                {
+                    if (eval(this.TextureLighting.Overall)) return true;
+                    if (this.TextureLighting.Specific != null && this.TextureLighting.Specific.Any(eval)) return true;
+                }
                 if (this.Morphs != null)
                 {
                     if (eval(this.Morphs.Overall)) return true;
@@ -2310,7 +2323,7 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.DefaultPackageList = eval(this.DefaultPackageList);
                 obj.CrimeFaction = eval(this.CrimeFaction);
                 obj.HeadTexture = eval(this.HeadTexture);
-                obj.TextureLighting = eval(this.TextureLighting);
+                obj.TextureLighting = this.TextureLighting == null ? null : new MaskItem<R, NpcTextureLighting.Mask<R>?>(eval(this.TextureLighting.Overall), this.TextureLighting.Specific?.Translate(eval));
                 if (Morphs != null)
                 {
                     obj.Morphs = new MaskItem<R, IEnumerable<MaskItemIndexed<R, NpcMorph.Mask<R>?>>?>(eval(this.Morphs.Overall), []);
@@ -2899,9 +2912,9 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(HeadTexture, "HeadTexture");
                     }
-                    if (printMask?.TextureLighting ?? true)
+                    if (printMask?.TextureLighting?.Overall ?? true)
                     {
-                        sb.AppendItem(TextureLighting, "TextureLighting");
+                        TextureLighting?.Print(sb);
                     }
                     if ((printMask?.Morphs?.Overall ?? true)
                         && Morphs is {} MorphsItem)
@@ -3066,7 +3079,7 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? DefaultPackageList;
             public Exception? CrimeFaction;
             public Exception? HeadTexture;
-            public Exception? TextureLighting;
+            public MaskItem<Exception?, NpcTextureLighting.ErrorMask?>? TextureLighting;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcMorph.ErrorMask?>>?>? Morphs;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcFaceTintingLayer.ErrorMask?>>?>? FaceTintingLayers;
             public MaskItem<Exception?, NpcBodyMorphRegionValues.ErrorMask?>? BodyMorphRegionValues;
@@ -3521,7 +3534,7 @@ namespace Mutagen.Bethesda.Fallout4
                         this.HeadTexture = ex;
                         break;
                     case Npc_FieldIndex.TextureLighting:
-                        this.TextureLighting = ex;
+                        this.TextureLighting = new MaskItem<Exception?, NpcTextureLighting.ErrorMask?>(ex, null);
                         break;
                     case Npc_FieldIndex.Morphs:
                         this.Morphs = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcMorph.ErrorMask?>>?>(ex, null);
@@ -3802,7 +3815,7 @@ namespace Mutagen.Bethesda.Fallout4
                         this.HeadTexture = (Exception?)obj;
                         break;
                     case Npc_FieldIndex.TextureLighting:
-                        this.TextureLighting = (Exception?)obj;
+                        this.TextureLighting = (MaskItem<Exception?, NpcTextureLighting.ErrorMask?>?)obj;
                         break;
                     case Npc_FieldIndex.Morphs:
                         this.Morphs = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcMorph.ErrorMask?>>?>)obj;
@@ -4374,9 +4387,7 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     sb.AppendItem(HeadTexture, "HeadTexture");
                 }
-                {
-                    sb.AppendItem(TextureLighting, "TextureLighting");
-                }
+                TextureLighting?.Print(sb);
                 if (Morphs is {} MorphsItem)
                 {
                     sb.AppendLine("Morphs =>");
@@ -4529,7 +4540,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.DefaultPackageList = this.DefaultPackageList.Combine(rhs.DefaultPackageList);
                 ret.CrimeFaction = this.CrimeFaction.Combine(rhs.CrimeFaction);
                 ret.HeadTexture = this.HeadTexture.Combine(rhs.HeadTexture);
-                ret.TextureLighting = this.TextureLighting.Combine(rhs.TextureLighting);
+                ret.TextureLighting = this.TextureLighting.Combine(rhs.TextureLighting, (l, r) => l.Combine(r));
                 ret.Morphs = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcMorph.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Morphs?.Overall, rhs.Morphs?.Overall), Noggog.ExceptionExt.Combine(this.Morphs?.Specific, rhs.Morphs?.Specific));
                 ret.FaceTintingLayers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcFaceTintingLayer.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.FaceTintingLayers?.Overall, rhs.FaceTintingLayers?.Overall), Noggog.ExceptionExt.Combine(this.FaceTintingLayers?.Specific, rhs.FaceTintingLayers?.Specific));
                 ret.BodyMorphRegionValues = this.BodyMorphRegionValues.Combine(rhs.BodyMorphRegionValues, (l, r) => l.Combine(r));
@@ -4641,7 +4652,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool DefaultPackageList;
             public bool CrimeFaction;
             public bool HeadTexture;
-            public bool TextureLighting;
+            public NpcTextureLighting.TranslationMask? TextureLighting;
             public NpcMorph.TranslationMask? Morphs;
             public NpcFaceTintingLayer.TranslationMask? FaceTintingLayers;
             public NpcBodyMorphRegionValues.TranslationMask? BodyMorphRegionValues;
@@ -4726,7 +4737,6 @@ namespace Mutagen.Bethesda.Fallout4
                 this.DefaultPackageList = defaultOn;
                 this.CrimeFaction = defaultOn;
                 this.HeadTexture = defaultOn;
-                this.TextureLighting = defaultOn;
                 this.FacialMorphIntensity = defaultOn;
                 this.ActivateTextOverride = defaultOn;
             }
@@ -4819,7 +4829,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((DefaultPackageList, null));
                 ret.Add((CrimeFaction, null));
                 ret.Add((HeadTexture, null));
-                ret.Add((TextureLighting, null));
+                ret.Add((TextureLighting != null ? TextureLighting.OnOverall : DefaultOn, TextureLighting?.GetCrystal()));
                 ret.Add((Morphs == null ? DefaultOn : !Morphs.GetCrystal().CopyNothing, Morphs?.GetCrystal()));
                 ret.Add((FaceTintingLayers == null ? DefaultOn : !FaceTintingLayers.GetCrystal().CopyNothing, FaceTintingLayers?.GetCrystal()));
                 ret.Add((BodyMorphRegionValues != null ? BodyMorphRegionValues.OnOverall : DefaultOn, BodyMorphRegionValues?.GetCrystal()));
@@ -5099,7 +5109,7 @@ namespace Mutagen.Bethesda.Fallout4
         new IFormLinkNullable<IFormListGetter> DefaultPackageList { get; set; }
         new IFormLinkNullable<IFactionGetter> CrimeFaction { get; set; }
         new IFormLinkNullable<ITextureSetGetter> HeadTexture { get; set; }
-        new Color? TextureLighting { get; set; }
+        new NpcTextureLighting? TextureLighting { get; set; }
         new ExtendedList<NpcMorph> Morphs { get; }
         new ExtendedList<NpcFaceTintingLayer> FaceTintingLayers { get; }
         new NpcBodyMorphRegionValues? BodyMorphRegionValues { get; set; }
@@ -5255,7 +5265,7 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<IFormListGetter> DefaultPackageList { get; }
         IFormLinkNullableGetter<IFactionGetter> CrimeFaction { get; }
         IFormLinkNullableGetter<ITextureSetGetter> HeadTexture { get; }
-        Color? TextureLighting { get; }
+        INpcTextureLightingGetter? TextureLighting { get; }
         IReadOnlyList<INpcMorphGetter> Morphs { get; }
         IReadOnlyList<INpcFaceTintingLayerGetter> FaceTintingLayers { get; }
         INpcBodyMorphRegionValuesGetter? BodyMorphRegionValues { get; }
@@ -5795,7 +5805,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.DefaultPackageList.Clear();
             item.CrimeFaction.Clear();
             item.HeadTexture.Clear();
-            item.TextureLighting = default;
+            item.TextureLighting = null;
             item.Morphs.Clear();
             item.FaceTintingLayers.Clear();
             item.BodyMorphRegionValues = null;
@@ -6093,7 +6103,11 @@ namespace Mutagen.Bethesda.Fallout4
             ret.DefaultPackageList = item.DefaultPackageList.Equals(rhs.DefaultPackageList);
             ret.CrimeFaction = item.CrimeFaction.Equals(rhs.CrimeFaction);
             ret.HeadTexture = item.HeadTexture.Equals(rhs.HeadTexture);
-            ret.TextureLighting = item.TextureLighting.ColorOnlyEquals(rhs.TextureLighting);
+            ret.TextureLighting = EqualsMaskHelper.EqualsHelper(
+                item.TextureLighting,
+                rhs.TextureLighting,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
             ret.Morphs = item.Morphs.CollectionEqualsHelper(
                 rhs.Morphs,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -6631,10 +6645,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.HeadTexture.FormKeyNullable, "HeadTexture");
             }
-            if ((printMask?.TextureLighting ?? true)
+            if ((printMask?.TextureLighting?.Overall ?? true)
                 && item.TextureLighting is {} TextureLightingItem)
             {
-                sb.AppendItem(TextureLightingItem, "TextureLighting");
+                TextureLightingItem?.Print(sb, "TextureLighting");
             }
             if (printMask?.Morphs?.Overall ?? true)
             {
@@ -7113,7 +7127,11 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.TextureLighting) ?? true))
             {
-                if (!lhs.TextureLighting.ColorOnlyEquals(rhs.TextureLighting)) return false;
+                if (EqualsMaskHelper.RefEquality(lhs.TextureLighting, rhs.TextureLighting, out var lhsTextureLighting, out var rhsTextureLighting, out var isTextureLightingEqual))
+                {
+                    if (!((NpcTextureLightingCommon)((INpcTextureLightingGetter)lhsTextureLighting).CommonInstance()!).Equals(lhsTextureLighting, rhsTextureLighting, equalsMask?.GetSubCrystal((int)Npc_FieldIndex.TextureLighting))) return false;
+                }
+                else if (!isTextureLightingEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Morphs) ?? true))
             {
@@ -7343,7 +7361,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.HeadTexture);
             if (item.TextureLighting is {} TextureLightingitem)
             {
-                hash.Add(TextureLightingitem.ToArgb());
+                hash.Add(TextureLightingitem);
             }
             foreach (var subItem in item.Morphs)
             {
@@ -8476,7 +8494,29 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.TextureLighting) ?? true))
             {
-                item.TextureLighting = rhs.TextureLighting;
+                errorMask?.PushIndex((int)Npc_FieldIndex.TextureLighting);
+                try
+                {
+                    if(rhs.TextureLighting is {} rhsTextureLighting)
+                    {
+                        item.TextureLighting = rhsTextureLighting.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)Npc_FieldIndex.TextureLighting));
+                    }
+                    else
+                    {
+                        item.TextureLighting = default;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Morphs) ?? true))
             {
@@ -9180,11 +9220,13 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.HeadTexture,
                 header: translationParams.ConvertToCustom(RecordTypes.FTST));
-            ColorBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.TextureLighting,
-                header: translationParams.ConvertToCustom(RecordTypes.QNAM),
-                binaryType: ColorBinaryType.AlphaFloat);
+            if (item.TextureLighting is {} TextureLightingItem)
+            {
+                ((NpcTextureLightingBinaryWriteTranslation)((IBinaryItem)TextureLightingItem).BinaryWriteTranslator).Write(
+                    item: TextureLightingItem,
+                    writer: writer,
+                    translationParams: translationParams);
+            }
             NpcBinaryWriteTranslation.WriteBinaryMorphParsing(
                 writer: writer,
                 item: item);
@@ -10028,8 +10070,7 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.QNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TextureLighting");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TextureLighting = frame.ReadColor(ColorBinaryType.AlphaFloat);
+                    item.TextureLighting = Mutagen.Bethesda.Fallout4.NpcTextureLighting.CreateFromBinary(frame: frame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Npc_FieldIndex.TextureLighting;
                 }
@@ -10509,8 +10550,8 @@ namespace Mutagen.Bethesda.Fallout4
         public IFormLinkNullableGetter<ITextureSetGetter> HeadTexture => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ITextureSetGetter>(_package, _recordData, _HeadTextureLocation);
         #endregion
         #region TextureLighting
-        private int? _TextureLightingLocation;
-        public Color? TextureLighting => _TextureLightingLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _TextureLightingLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.AlphaFloat) : default(Color?);
+        private RangeInt32? _TextureLightingLocation;
+        public INpcTextureLightingGetter? TextureLighting => _TextureLightingLocation.HasValue ? NpcTextureLightingBinaryOverlay.NpcTextureLightingFactory(_recordData.Slice(_TextureLightingLocation!.Value.Min), _package) : default;
         #endregion
         #region MorphParsing
         public partial ParseResult MorphParsingCustomParse(
@@ -11010,7 +11051,7 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.QNAM:
                 {
-                    _TextureLightingLocation = (stream.Position - offset);
+                    _TextureLightingLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
                     return (int)Npc_FieldIndex.TextureLighting;
                 }
                 case RecordTypeInts.MSDK:

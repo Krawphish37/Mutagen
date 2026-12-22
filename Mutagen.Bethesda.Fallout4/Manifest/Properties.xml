@@ -2493,7 +2493,7 @@
     <Property name="DefaultPackageList" type="IFormLinkNullable&lt;IFormListGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DPLT" />
     <Property name="CrimeFaction" type="IFormLinkNullable&lt;IFactionGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CRIF" />
     <Property name="HeadTexture" type="IFormLinkNullable&lt;ITextureSetGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="FTST" />
-    <Property name="TextureLighting" type="Color" field="Color" nullable="true" binary="Normal" subrecords="QNAM" />
+    <Property name="TextureLighting" type="NpcTextureLighting" field="Loqui" nullable="true" binary="Normal" subrecords="QNAM" />
     <Step name="MorphParsing" subrecords="MSDK,MSDV" />
     <Property name="Morphs" type="ExtendedList&lt;NpcMorph&gt;" field="List" nullable="false" binary="NoGeneration" />
     <Property name="FaceTintingLayers" type="ExtendedList&lt;NpcFaceTintingLayer&gt;" field="List" nullable="false" binary="Normal" subrecords="TETI" />
@@ -2542,6 +2542,10 @@
   <Object name="NpcSound" objType="Subrecord" recordTypes="CS2K,CS2D">
     <Property name="Keyword" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CS2K" />
     <Property name="Sound" type="IFormLinkNullable&lt;ISoundDescriptorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CS2D" />
+  </Object>
+  <Object name="NpcTextureLighting" objType="Subrecord" recordTypes="QNAM">
+    <Property name="Color" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
+    <Property name="Alpha" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
   <Object name="NpcWeight" objType="Subrecord" recordTypes="MWGT">
     <Property name="Thin" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />

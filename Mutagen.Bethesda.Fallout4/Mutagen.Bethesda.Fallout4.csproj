@@ -2525,6 +2525,9 @@
     <Compile Include="Records\Major Records\PowerGrid_Generated.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\NpcTextureLighting_Generated.cs">
+      <DependentUpon>Npc.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Loqui" />

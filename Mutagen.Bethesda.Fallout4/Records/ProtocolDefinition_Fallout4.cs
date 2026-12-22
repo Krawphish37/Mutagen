@@ -310,6 +310,7 @@ internal class ProtocolDefinition_Fallout4 : IProtocolRegistration
             NpcMorph_Registration.Instance,
             NpcOwner_Registration.Instance,
             NpcSound_Registration.Instance,
+            NpcTextureLighting_Registration.Instance,
             NpcWeight_Registration.Instance,
             ObjectBounds_Registration.Instance,
             ObjectBoundsFloat_Registration.Instance,

@@ -213,7 +213,7 @@ public class Fallout4Processor : Processor
         if (majorFrame.TryFindSubrecord(RecordTypes.QNAM, out var frame))
         {
             int offset = 0;
-            ProcessColorFloat(frame, fileOffset, ref offset, alpha: true);
+            ProcessZeroFloats(frame, fileOffset, ref offset, 4);
         }
         if (majorFrame.TryFindSubrecord(RecordTypes.AIDT, out frame))
         {

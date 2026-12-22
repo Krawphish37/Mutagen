@@ -121,7 +121,9 @@
       <FormLink name="DefaultPackageList" recordType="DPLT" refName="FormList" />
       <FormLink name="CrimeFaction" recordType="CRIF" refName="Faction" />
       <FormLink name="HeadTexture" recordType="FTST" refName="TextureSet" />
-      <Color name="TextureLighting" binaryType="AlphaFloat" recordType="QNAM" />
+      <!-- Decimals, no Color: the fourth is 1.05 in five NPCs (01A00C:Fallout4.esm in SuperMutantRedux.esp), and a Color cut it
+           to 1 on write (C-F4-121) -->
+      <RefDirect name="TextureLighting" refName="NpcTextureLighting" />
       <CustomLogic name="MorphParsing">
         <RecordType>MSDK</RecordType>
         <RecordType>MSDV</RecordType>
@@ -163,6 +165,12 @@
     <Fields>
       <FormLink name="Perk" refName="Perk" />
       <UInt8 name="Rank" />
+    </Fields>
+  </Object>
+  <Object name="NpcTextureLighting" objType="Subrecord" recordType="QNAM">
+    <Fields>
+      <P3Float name="Color" />
+      <Float name="Alpha" />
     </Fields>
   </Object>
   <Object name="NpcWeight" objType="Subrecord" recordType="MWGT">
