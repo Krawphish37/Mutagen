@@ -301,7 +301,8 @@ public static class ValuePositionMixIn
         var meta = overlay._package.MetaData;
         var constants = meta.Constants;
         var structData = overlay._structData;
-        var recordData = overlay._recordData;
+        // As the file holds it, also where the overlay was read without some of it
+        var recordData = (overlay as MajorRecordBinaryOverlay)?.WholeContent ?? overlay._recordData;
         var typeAndLength = constants.MajorConstants.TypeAndLengthLength;
         var bytes = new byte[typeAndLength + structData.Length + recordData.Length];
         BinaryPrimitives.WriteInt32LittleEndian(bytes, recordType.TypeInt);

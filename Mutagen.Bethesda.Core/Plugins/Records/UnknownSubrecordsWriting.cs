@@ -226,7 +226,7 @@ public static class UnknownSubrecordsWriting
     #region Place note (read)
     [ThreadStatic] private static PlaceScan? _scan;
 
-    /// <summary>A record is read again: the scan of its last reading doesn't count</summary>
+    /// <summary>Another content of the same record comes: the scan of the last one doesn't count</summary>
     internal static void ForgetPlaces()
     {
         if (_scan != null) _scan.Item = null;

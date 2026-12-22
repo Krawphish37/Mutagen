@@ -149,39 +149,16 @@ internal static class PluginUtilityTranslation
             }
 
             if (ValuePositionRecorder.On) ValuePositionRecorder.ContentStart(record, targetFrame);
-            var contentAt = targetFrame.Position;
-            var log = ReadSubrecords(record, targetFrame, translationParams, fillTyped, present);
-            // Unread subrecords that broke a list or an object apart: read again without them (M93). Not when the caller
-            // asked for value positions, which are places in the content as it is
-            if (log.Broken && record is IMajorRecordInternal item && ValuePositionRecorder.Current is not { PresenceOnly: false })
+            // Not where the caller asked for value positions, which are places in the content as it is
+            if (ValuePositionRecorder.Current is not { PresenceOnly: false }
+                && record is IMajorRecordInternal item
+                && ForeignSubrecords.Find(targetFrame, targetFrame.FinalLocation, record) is { } foreign)
             {
-                targetFrame.Position = contentAt;
-                ReadOnlyMemorySlice<byte> content = targetFrame.ReadBytes(checked((int)targetFrame.Remaining));
-                var structsFrame = frame;
-                var units = UnreadSubrecordPasses.Resolve(content, log, bytes =>
-                {
-                    ((IClearable)item).Clear();
-                    MajorRecordUnknownSubrecords.Forget();
-                    structsFrame.Position = structsFrame.InitialPosition;
-                    fillStructs(record: record, frame: structsFrame);
-                    MajorRecordUnknownSubrecords.ContentAlone = true;
-                    try
-                    {
-                        return ReadSubrecords(record, new MutagenFrame(new MutagenMemoryReadStream(bytes, structsFrame.MetaData)), translationParams, fillTyped, present);
-                    }
-                    finally
-                    {
-                        MajorRecordUnknownSubrecords.ContentAlone = false;
-                    }
-                });
-                if (units != null)
-                {
-                    var (bytes, place) = UnreadSubrecordPasses.Keep(item, content.Span, units, frame.MetaData.Constants);
-                    item.UnknownSubrecords = bytes;
-                    item.UnknownSubrecordsSource = MajorRecordUnknownSubrecords.SourceKey(frame.MetaData.MasterReferences);
-                    item.UnknownSubrecordsPlace = place;
-                }
-                MajorRecordUnknownSubrecords.Forget();
+                ReadWithoutForeign(record, item, targetFrame, foreign, translationParams, fillTyped, present);
+            }
+            else
+            {
+                ReadSubrecords(record, targetFrame, translationParams, fillTyped, present);
             }
             if (present != null)
             {
@@ -199,8 +176,44 @@ internal static class PluginUtilityTranslation
         }
     }
 
-    // One pass over a record's subrecords; returns those no field claimed
-    private static UnreadSubrecordLog ReadSubrecords<M>(
+    private static void ReadWithoutForeign<M>(
+        M record,
+        IMajorRecordInternal item,
+        MutagenFrame targetFrame,
+        List<ForeignSubrecords.Unit> foreign,
+        TypedParseParams translationParams,
+        MajorRecordFill<M> fillTyped,
+        List<int>? present)
+        where M : IMajorRecordGetter
+    {
+        var content = targetFrame.ReadBytes(checked((int)targetFrame.Remaining));
+        var meta = targetFrame.MetaData;
+        var outerKept = ForeignSubrecords.Kept;
+        var outerAlone = MajorRecordUnknownSubrecords.ContentAlone;
+        var kept = ForeignSubrecords.Kept = new List<ForeignSubrecords.Unit>();
+        MajorRecordUnknownSubrecords.ContentAlone = true;
+        MajorRecordUnknownSubrecords.Forget();
+        try
+        {
+            ReadSubrecords(
+                record,
+                new MutagenFrame(new MutagenMemoryReadStream(ForeignSubrecords.Without(content, foreign), meta)),
+                translationParams,
+                fillTyped,
+                present);
+        }
+        finally
+        {
+            ForeignSubrecords.Kept = outerKept;
+            MajorRecordUnknownSubrecords.ContentAlone = outerAlone;
+        }
+        var (bytes, place) = ForeignSubrecords.Keep(item, content, foreign, kept, meta.Constants);
+        item.UnknownSubrecords = bytes;
+        item.UnknownSubrecordsSource = MajorRecordUnknownSubrecords.SourceKey(meta.MasterReferences);
+        item.UnknownSubrecordsPlace = place;
+    }
+
+    private static void ReadSubrecords<M>(
         M record,
         MutagenFrame targetFrame,
         TypedParseParams translationParams,
@@ -212,10 +225,7 @@ internal static class PluginUtilityTranslation
         var lastParsed = new PreviousParse();
         // A hand-read field is given its subrecord alone: this lets it keep one as unread (KeepRepeat)
         var outerRecordFrame = MajorRecordUnknownSubrecords.RecordFrame;
-        var outerLog = UnreadSubrecordLog.Current;
-        var log = new UnreadSubrecordLog();
         MajorRecordUnknownSubrecords.RecordFrame = targetFrame;
-        UnreadSubrecordLog.Current = log;
         try
         {
             while (!targetFrame.Complete)
@@ -225,7 +235,6 @@ internal static class PluginUtilityTranslation
                 ParseResult parsed;
                 var positionsMark = ValuePositionRecorder.On ? ValuePositionRecorder.Mark() : 0;
                 var subStart = targetFrame.Position;
-                var unread = log.Units.Count;
                 try
                 {
                     parsed = fillTyped(
@@ -240,7 +249,7 @@ internal static class PluginUtilityTranslation
                     if (targetFrame.Position > finalPos)
                     {
                         var length = lastParsed.LengthOverride ?? subMeta.ContentLength;
-                        UnreadSubrecordPasses.CheckEnd(targetFrame, subStart, subStart + subMeta.HeaderLength + length, targetFrame.FinalLocation);
+                        ForeignSubrecords.CheckEnd(targetFrame, subStart, subStart + subMeta.HeaderLength + length, targetFrame.FinalLocation);
                     }
                 }
                 catch (Exception ex)
@@ -256,7 +265,6 @@ internal static class PluginUtilityTranslation
                 }
 
                 if (!parsed.KeepParsing) break;
-                log.Stepped(parsed, unread);
                 if (present != null && parsed.ParsedIndex is { } presentIndex) present.Add(presentIndex);
                 if (parsed.DuplicateParseMarker != null)
                 {
@@ -276,12 +284,10 @@ internal static class PluginUtilityTranslation
 
                 lastParsed = parsed;
             }
-            return log;
         }
         finally
         {
             MajorRecordUnknownSubrecords.RecordFrame = outerRecordFrame;
-            UnreadSubrecordLog.Current = outerLog;
         }
     }
 

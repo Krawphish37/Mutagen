@@ -160,10 +160,10 @@ public static class MajorRecordUnknownSubrecords
         return ret;
     }
 
-    /// <summary>The record is being read again from its content alone (<see cref="UnreadSubrecordPasses"/>)</summary>
+    /// <summary>The record is being read from its content alone (<see cref="ForeignSubrecords"/>)</summary>
     [ThreadStatic] internal static bool ContentAlone;
 
-    /// <summary>A record is read again: what is known of its last reading doesn't count</summary>
+    /// <summary>Another content of the same record comes: what was noted of the last one doesn't count</summary>
     internal static void Forget()
     {
         _contentOf = null;
@@ -226,7 +226,7 @@ public static class MajorRecordUnknownSubrecords
         if (pos - overflow >= contentStart && frame.FinalLocation > contentStart)
         {
             var content = ContentOf(item, frame, contentStart);
-            UnreadSubrecordLog.Current?.Note(checked((int)(pos - overflow - contentStart)), checked((int)(pos + total - contentStart)));
+            ForeignSubrecords.Kept?.Add(new(checked((int)(pos - overflow - contentStart)), checked((int)(pos + total - contentStart))));
             item.UnknownSubrecordsPlace = UnknownSubrecordsWriting.NotePlace(item, content.Span,
                 checked((int)(pos - overflow - contentStart)), checked((int)(pos + total - contentStart)),
                 constants, item.UnknownSubrecordsPlace);
@@ -282,16 +282,17 @@ internal abstract partial class MajorRecordBinaryOverlay : IMajorRecordGetter
         UnknownSubrecordsSource = MajorRecordUnknownSubrecords.SourceKey(_package.MetaData.MasterReferences);
         UnknownSubrecordsPlace = UnknownSubrecordsWriting.NotePlace(this, _recordData.Span, unitStart,
             unitStart + overflow + total, _package.MetaData.Constants, UnknownSubrecordsPlace);
-        UnreadSubrecordLog.Current?.Note(unitStart, unitStart + overflow + total);
+        ForeignSubrecords.Kept?.Add(new(unitStart, unitStart + overflow + total));
     }
 
-    /// <summary>The record is read again from content (<see cref="UnreadSubrecordPasses"/>)</summary>
-    internal void StartAgain(ReadOnlyMemorySlice<byte> content)
+    /// <summary>The record's content as the file holds it, when it was read without its foreign subrecords</summary>
+    internal ReadOnlyMemorySlice<byte>? WholeContent { get; private set; }
+
+    /// <summary>The record is read from content, its own without the foreign subrecords</summary>
+    internal void ReadFrom(ReadOnlyMemorySlice<byte> content)
     {
+        WholeContent = _recordData;
         _recordData = content;
-        _unknownSubrecords = null;
-        UnknownSubrecordsSource = null;
-        UnknownSubrecordsPlace = null;
         MajorRecordUnknownSubrecords.Forget();
     }
 

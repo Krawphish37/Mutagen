@@ -10,7 +10,7 @@ namespace Mutagen.Bethesda.Skyrim;
 
 partial class AvailableMorphsBinaryCreateTranslation
 {
-    public static readonly RecordType MPAV = new RecordType("MPAV");
+    public static readonly RecordType MPAV = RecordTypes.MPAV;
 
     public enum MorphEnum
     {
