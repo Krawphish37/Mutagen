@@ -16,6 +16,12 @@
               <Bool />
             </Fields>
           </Gendered>
+          <!-- The other bits of the two weight slider bytes (01 in 000832 and 000833:ccvsvsse001-winter.esl); read and written with them -->
+          <Gendered name="WeightSliderUnknown" binary="NoGeneration">
+            <Fields>
+              <UInt8 />
+            </Fields>
+          </Gendered>
           <UInt16 name="Unknown" />
           <UInt8 name="DetectionSoundValue" />
           <UInt8 name="Unknown2" />

@@ -2,11 +2,9 @@ using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Records;
 using Noggog;
-using System.Collections;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Skyrim.Assets;
-using Noggog.StructuredStrings;
 
 namespace Mutagen.Bethesda.Skyrim;
 
@@ -14,66 +12,6 @@ public partial class ArmorAddon
 {
     public IGenderedItem<Boolean> WeightSliderEnabled { get; set; } = new GenderedItem<Boolean>(default, default);
     IGenderedItemGetter<Boolean> IArmorAddonGetter.WeightSliderEnabled => this.WeightSliderEnabled;
-}
-
-internal class ArmorAddonWeightSliderContainer : IGenderedItem<bool>, IGenderedItemEquality
-{
-    internal byte _male;
-    public bool Male 
-    {
-        get => ArmorAddonBinaryCreateTranslation.IsEnabled(_male);
-        set => _male = (byte)(value ? 2 : 0);
-    }
-
-    internal byte _female;
-    public bool Female
-    {
-        get => ArmorAddonBinaryCreateTranslation.IsEnabled(_female);
-        set => _female = (byte)(value ? 2 : 0);
-    }
-
-    public bool this[MaleFemaleGender gender]
-    {
-        get => gender == MaleFemaleGender.Male ? Male : Female;
-        set
-        {
-            if (gender == MaleFemaleGender.Male)
-            {
-                Male = value;
-            }
-            else
-            {
-                Female = value;
-            }
-        }
-    }
-
-    public ArmorAddonWeightSliderContainer(byte male, byte female)
-    {
-        _male = male;
-        _female = female;
-    }
-
-    public IEnumerator<bool> GetEnumerator()
-    {
-        yield return Male;
-        yield return Female;
-    }
-
-    public void Print(StructuredStringBuilder fg, string? name = null)
-    {
-        GenderedItem.Print(this, fg, name);
-    }
-
-    // Equal, like GenderedItem, by the male and female values (C118): the overlay gives these as a GenderedItem<bool>
-    object? IGenderedItemEquality.MaleItem => Male;
-    object? IGenderedItemEquality.FemaleItem => Female;
-
-    public override bool Equals(object? obj) => GenderedItem.ItemsEqual(Male, Female, obj);
-
-    public override int GetHashCode() => GenderedItem.ItemsHash(Male, Female);
-
-    IEnumerator IEnumerable.GetEnumerator() => this.GetEnumerator();
 }
 
 partial class ArmorAddonCommon
@@ -156,9 +94,17 @@ partial class ArmorAddonBinaryCreateTranslation
 {
     public static bool IsEnabled(byte b) => Enums.HasFlag(b, (byte)2);
 
+    internal static byte OtherBits(byte b) => (byte)(b & ~2);
+
+    internal static byte Stored(bool enabled, byte other) => (byte)(OtherBits(other) | (enabled ? 2 : 0));
+
     public static partial void FillBinaryWeightSliderEnabledCustom(MutagenFrame frame, IArmorAddonInternal item)
     {
-        item.WeightSliderEnabled = new ArmorAddonWeightSliderContainer(frame.ReadUInt8(), frame.ReadUInt8());
+        // Bit 0x02 is WeightSliderEnabled; the other bits are kept in WeightSliderUnknown, as in Fallout 4 (M113)
+        var male = frame.ReadUInt8();
+        var female = frame.ReadUInt8();
+        item.WeightSliderEnabled = new GenderedItem<bool>(IsEnabled(male), IsEnabled(female));
+        item.WeightSliderUnknown = new GenderedItem<byte>(OtherBits(male), OtherBits(female));
     }
 
     public static partial void FillBinaryBodyTemplateCustom(MutagenFrame frame, IArmorAddonInternal item, PreviousParse lastParsed)
@@ -172,16 +118,9 @@ partial class ArmorAddonBinaryWriteTranslation
     public static partial void WriteBinaryWeightSliderEnabledCustom(MutagenWriter writer, IArmorAddonGetter item)
     {
         var weightSlider = item.WeightSliderEnabled;
-        if (weightSlider is ArmorAddonWeightSliderContainer special)
-        {
-            writer.Write(special._male);
-            writer.Write(special._female);
-        }
-        else
-        {
-            writer.Write(weightSlider.Male ? (byte)2 : default(byte));
-            writer.Write(weightSlider.Female ? (byte)2 : default(byte));
-        }
+        var other = item.WeightSliderUnknown;
+        writer.Write(ArmorAddonBinaryCreateTranslation.Stored(weightSlider.Male, other.Male));
+        writer.Write(ArmorAddonBinaryCreateTranslation.Stored(weightSlider.Female, other.Female));
     }
 
     public static partial void WriteBinaryBodyTemplateCustom(MutagenWriter writer, IArmorAddonGetter item)
@@ -197,10 +136,15 @@ partial class ArmorAddonBinaryOverlay
 {
     public IGenderedItemGetter<Boolean> WeightSliderEnabled => GetWeightSliderEnabledCustom();
     
-    // The bytes as they are, as in the full read: 000832 and 000833:ccvsvsse001-winter.esl hold 01, which a write changed to 00
-    public IGenderedItemGetter<Boolean> GetWeightSliderEnabledCustom() => new ArmorAddonWeightSliderContainer(
-        _recordData[_DNAMLocation!.Value.Min + 2],
-        _recordData[_DNAMLocation!.Value.Min + 3]);
+    public IGenderedItemGetter<Boolean> GetWeightSliderEnabledCustom() => new GenderedItem<bool>(
+        ArmorAddonBinaryCreateTranslation.IsEnabled(_recordData[_DNAMLocation!.Value.Min + 2]),
+        ArmorAddonBinaryCreateTranslation.IsEnabled(_recordData[_DNAMLocation!.Value.Min + 3]));
+
+    public IGenderedItemGetter<Byte> WeightSliderUnknown => _DNAMLocation.HasValue
+        ? new GenderedItem<byte>(
+            ArmorAddonBinaryCreateTranslation.OtherBits(_recordData[_DNAMLocation.Value.Min + 2]),
+            ArmorAddonBinaryCreateTranslation.OtherBits(_recordData[_DNAMLocation.Value.Min + 3]))
+        : new GenderedItem<byte>(default, default);
 
     private int? _BodyTemplateLocation;
     public partial IBodyTemplateGetter? GetBodyTemplateCustom() => _BodyTemplateLocation.HasValue ? BodyTemplateBinaryOverlay.CustomFactory(new OverlayStream(_recordData.Slice(_BodyTemplateLocation!.Value), _package), _package) : default;
