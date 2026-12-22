@@ -5,6 +5,7 @@ using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Plugins.Utility;
 using Noggog;
 using System.Buffers.Binary;
 using System.Diagnostics.CodeAnalysis;
@@ -149,6 +150,11 @@ internal static class PluginUtilityTranslation
             }
 
             if (ValuePositionRecorder.On) ValuePositionRecorder.ContentStart(record, targetFrame);
+            if (present != null && record.IsPartialForm())
+            {
+                PresentFields.RememberTypes(record,
+                    targetFrame.Reader.GetSpan(checked((int)targetFrame.Remaining), readSafe: false), targetFrame.MetaData.Constants);
+            }
             if (record is IMajorRecordInternal item
                 && ForeignSubrecords.Find(targetFrame, targetFrame.FinalLocation, record) is { } foreign)
             {
@@ -722,6 +728,29 @@ internal static class PluginUtilityTranslation
         };
     }
 
+    // See PresentFields.WithoutBlanks
+    private static Action<TMajor, MutagenWriter, TypedWriteParams> WithoutBlanks<TMajor>(
+        Action<TMajor, MutagenWriter, TypedWriteParams> writeRecordTypes)
+        where TMajor : IMajorRecordGetter
+    {
+        return (item, writer, translationParams) =>
+        {
+            byte[] Written(TMajor record)
+            {
+                using var buffer = new MemoryStream();
+                using (var bufferWriter = new MutagenWriter(buffer, writer.MetaData, dispose: false))
+                {
+                    writeRecordTypes(record, bufferWriter, translationParams);
+                }
+                return buffer.ToArray();
+            }
+
+            var blank = MajorRecordInstantiator.Activator(item.FormKey, writer.MetaData.Constants.Release, item.Registration.ClassType);
+            writer.Write(PresentFields.WithoutBlanks(
+                item, Written(item), blank is TMajor made ? Written(made) : [], writer.MetaData.Constants));
+        };
+    }
+
     internal static void WriteMajorRecord<TMajor>(
         MutagenWriter writer,
         TypedWriteParams translationParams,
@@ -754,6 +783,7 @@ internal static class PluginUtilityTranslation
                 {
                     unknown = null;
                 }
+                if (item.IsPartialForm()) writeRecordTypes = WithoutBlanks(writeRecordTypes);
                 using (CompressionExport.Compression(item.IsCompressed, writer, out var writerToUse))
                 {
                     if (unknown == null)

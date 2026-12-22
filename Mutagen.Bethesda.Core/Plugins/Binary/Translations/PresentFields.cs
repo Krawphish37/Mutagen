@@ -7,6 +7,8 @@ using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Plugins.Records.Internals;
+using Mutagen.Bethesda.Plugins.Meta;
 
 namespace Mutagen.Bethesda.Plugins.Binary.Translations;
 
@@ -21,6 +23,78 @@ namespace Mutagen.Bethesda.Plugins.Binary.Translations;
 internal static class PresentFields
 {
     private static readonly ConditionalWeakTable<object, int[]> Noted = new();
+
+    // The types of the subrecords a partial form's bytes held, for its write (WithoutBlanks)
+    private static readonly ConditionalWeakTable<object, HashSet<int>> NotedTypes = new();
+
+    /// <summary>While a partial form is read by a full import: the types of its subrecords</summary>
+    public static void RememberTypes(IMajorRecordGetter record, ReadOnlySpan<byte> content, GameConstants constants)
+    {
+        NotedTypes.AddOrUpdate(record, Units(content, constants).Select(x => x.Type).ToHashSet());
+    }
+
+    /// <summary>Whether a record's bytes held a subrecord of a type; null when that isn't known (a record made or copied in code)</summary>
+    public static bool? Held(IMajorRecordGetter record, RecordType type) => HeldTypes(record)?.Contains(type.TypeInt);
+
+    private static HashSet<int>? HeldTypes(IMajorRecordGetter record)
+    {
+        if (NotedTypes.TryGetValue(record, out var found)) return found;
+        return record is PluginBinaryOverlay overlay
+            ? Units(overlay._recordData.Span, overlay._package.MetaData.Constants).Select(x => x.Type).ToHashSet()
+            : null;
+    }
+
+    /// <summary>
+    /// A partial form's content without what the file didn't hold: a partial form holds only what it changes, but the fields
+    /// that are never absent (a Fallout 4 topic's quest, priority and subtype) are written all the same, and laid over the
+    /// record's earlier version they would take its values away (WhoIsTheGeneral.esp: 1EC570 has no subrecord at all). So a
+    /// subrecord goes when the record's bytes had none of its type and a blank record writes the very same one.
+    /// </summary>
+    public static byte[] WithoutBlanks(IMajorRecordGetter record, ReadOnlySpan<byte> content, ReadOnlySpan<byte> blank, GameConstants constants)
+    {
+        var held = HeldTypes(record);
+        var blanks = new List<byte[]>();
+        foreach (var unit in Units(blank, constants)) blanks.Add(blank.Slice(unit.Start, unit.End - unit.Start).ToArray());
+        using var ret = new MemoryStream(content.Length);
+        foreach (var unit in Units(content, constants))
+        {
+            var bytes = content.Slice(unit.Start, unit.End - unit.Start);
+            if (held?.Contains(unit.Type) != true && IsOneOf(blanks, bytes)) continue;
+            ret.Write(bytes);
+        }
+        return ret.ToArray();
+    }
+
+    private static bool IsOneOf(List<byte[]> blanks, ReadOnlySpan<byte> bytes)
+    {
+        foreach (var blank in blanks)
+        {
+            if (bytes.SequenceEqual(blank)) return true;
+        }
+        return false;
+    }
+
+    // A record's subrecords, an XXXX with the one it is for
+    private static List<(int Type, int Start, int End)> Units(ReadOnlySpan<byte> content, GameConstants constants)
+    {
+        var ret = new List<(int, int, int)>();
+        var header = constants.SubConstants.HeaderLength;
+        for (var pos = 0; pos + header <= content.Length;)
+        {
+            var start = pos;
+            var type = BinaryPrimitives.ReadInt32LittleEndian(content.Slice(pos));
+            long length = BinaryPrimitives.ReadUInt16LittleEndian(content.Slice(pos + 4));
+            if (type == RecordTypeInts.XXXX && length == 4 && pos + 2 * header + 4 <= content.Length)
+            {
+                length = BinaryPrimitives.ReadUInt32LittleEndian(content.Slice(pos + header));
+                pos += header + 4;
+                type = BinaryPrimitives.ReadInt32LittleEndian(content.Slice(pos));
+            }
+            pos = (int)Math.Min(content.Length, pos + header + length);
+            ret.Add((type, start, pos));
+        }
+        return ret;
+    }
 
     // Set while an overlay record's bytes are read again: the next record parsed on this thread notes its fields
     [ThreadStatic] private static bool _noteNext;

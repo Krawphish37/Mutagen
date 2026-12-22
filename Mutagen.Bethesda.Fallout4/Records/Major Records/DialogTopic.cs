@@ -6,6 +6,7 @@ using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Meta;
+using Mutagen.Bethesda.Plugins.Records;
 using Noggog;
 using System.Buffers.Binary;
 using System.Diagnostics.CodeAnalysis;
@@ -222,6 +223,8 @@ partial class DialogTopicBinaryWriteTranslation
 {
     public static partial void WriteBinaryInfoCountCustom(MutagenWriter writer, IDialogTopicGetter item)
     {
+        // A partial form holds only what it changes: 216866 of "Simple Everyone's Best Friend.esp" has 12 lines and no count
+        if (item.IsPartialForm() && PresentFields.Held(item, RecordTypes.TIFC) == false) return;
         if (item.Responses is not { } resp
             || resp.Count == 0)
         {
