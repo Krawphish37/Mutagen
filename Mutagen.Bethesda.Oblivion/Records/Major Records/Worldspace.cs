@@ -84,28 +84,44 @@ partial class WorldspaceBinaryCreateTranslation
                 return;
             }
             var subFrame = MutagenFrame.ByLength(frame.Reader, groupHeader.ContentLength);
-            for (int i = 0; i < 3; i++)
+            var blocks = new List<WorldspaceBlock>();
+            try
             {
-                if (subFrame.Complete) return;
-                var subType = HeaderTranslation.GetNextSubrecordType(frame.Reader, out var subLen);
-                switch (subType.TypeInt)
+                while (!subFrame.Complete)
                 {
-                    case RecordTypeInts.ROAD:
-                        obj.Road = Road.CreateFromBinary(subFrame);
-                        break;
-                    case RecordTypeInts.CELL:
-                        obj.TopCell = Cell.CreateFromBinary(subFrame);
-                        break;
-                    case RecordTypeInts.GRUP:
-                        obj.SubCells.SetTo(
-                            ListBinaryTranslation<WorldspaceBlock>.Instance.Parse(
-                                reader: frame,
-                                triggeringRecord: RecordTypes.GRUP,
-                                transl: LoquiBinaryTranslation<WorldspaceBlock>.Instance.Parse));
-                        break;
-                    default:
-                        return;
+                    var subType = HeaderTranslation.GetNextSubrecordType(frame.Reader, out var subLen);
+                    switch (subType.TypeInt)
+                    {
+                        case RecordTypeInts.ROAD:
+                            obj.Road = Road.CreateFromBinary(subFrame);
+                            break;
+                        case RecordTypeInts.CELL:
+                            obj.TopCell = Cell.CreateFromBinary(subFrame);
+                            break;
+                        case RecordTypeInts.GRUP:
+                            // The top cell's children group can come after the blocks instead of right after the cell
+                            // (as in Fallout 4's LootableCars-Exiguous.esp, WRLD 00003C): it is read into the top cell,
+                            // not as a block
+                            var group = frame.GetGroupHeader();
+                            if (group.GroupType == (int)GroupTypeEnum.CellChildren
+                                && obj.TopCell is { } top
+                                && Mutagen.Bethesda.Plugins.FormKey.Factory(frame.MetaData.MasterReferences, new FormID(BinaryPrimitives.ReadUInt32LittleEndian(group.ContainedRecordTypeData)), reference: true) == top.FormKey)
+                            {
+                                CellBinaryCreateTranslation.CustomBinaryEndImport(frame, top);
+                            }
+                            else if (LoquiBinaryTranslation<WorldspaceBlock>.Instance.Parse(frame, out var block))
+                            {
+                                blocks.Add(block);
+                            }
+                            break;
+                        default:
+                            return;
+                    }
                 }
+            }
+            finally
+            {
+                obj.SubCells.SetTo(blocks);
             }
         }
         catch (Exception ex)
@@ -124,7 +140,23 @@ partial class WorldspaceBinaryOverlay
     public IRoadGetter? Road => _RoadLocation.HasValue ? RoadBinaryOverlay.RoadFactory(new OverlayStream(_grupData!.Value.Slice(_RoadLocation!.Value), _package), _package) : default;
 
     private int? _TopCellLocation;
-    public ICellGetter? TopCell => _TopCellLocation.HasValue ? CellBinaryOverlay.CellFactory(new OverlayStream(_grupData!.Value.Slice(_TopCellLocation!.Value), _package), _package) : default;
+    // Where the top cell's children group is when it comes after the blocks instead of right after the cell
+    private int? _topCellChildrenLocation;
+    public ICellGetter? TopCell => _TopCellLocation.HasValue ? CellBinaryOverlay.CellFactory(new OverlayStream(TopCellData(), _package), _package) : default;
+
+    private ReadOnlyMemorySlice<byte> TopCellData()
+    {
+        var from = _grupData!.Value.Slice(_TopCellLocation!.Value);
+        if (_topCellChildrenLocation is not { } childrenAt) return from;
+        // The cell, then its children group, as the cell's reader expects them
+        var cellLength = checked((int)_package.MetaData.Constants.MajorRecordHeader(from).TotalLength);
+        var children = _grupData.Value.Slice(childrenAt);
+        var childrenLength = checked((int)_package.MetaData.Constants.GroupHeader(children).TotalLength);
+        var bytes = new byte[cellLength + childrenLength];
+        from.Span.Slice(0, cellLength).CopyTo(bytes);
+        children.Span.Slice(0, childrenLength).CopyTo(bytes.AsSpan(cellLength));
+        return bytes;
+    }
 
     public int SubCellsTimestamp => _grupData != null ? BinaryPrimitives.ReadInt32LittleEndian(_package.MetaData.Constants.GroupHeader(_grupData.Value).LastModifiedData) : 0;
 
@@ -172,16 +204,40 @@ partial class WorldspaceBinaryOverlay
                         }
                         break;
                     case RecordTypeInts.GRUP:
+                    {
+                        // The blocks. The top cell's children group can come after them instead of right after the
+                        // cell: it is noted for the top cell, not read as a block
+                        var rest = stream.RemainingMemory;
+                        uint? topCellId = _TopCellLocation is { } cellAt && _topCellChildrenLocation == null
+                            ? _package.MetaData.Constants.MajorRecordHeader(_grupData!.Value.Slice(cellAt)).FormID.Raw
+                            : null;
+                        var locs = new List<int>();
+                        var at = 0;
+                        while (at < rest.Length)
+                        {
+                            var group = _package.MetaData.Constants.GroupHeader(rest.Slice(at));
+                            if (!group.IsGroup) break;
+                            if (topCellId != null
+                                && group.GroupType == (int)GroupTypeEnum.CellChildren
+                                && BinaryPrimitives.ReadUInt32LittleEndian(group.ContainedRecordTypeData) == topCellId)
+                            {
+                                _topCellChildrenLocation = checked((int)stream.Position + at);
+                                topCellId = null;
+                            }
+                            else
+                            {
+                                locs.Add(at);
+                            }
+                            at += checked((int)group.TotalLength);
+                        }
                         this.SubCells = BinaryOverlayList.FactoryByArray<IWorldspaceBlockGetter>(
-                            stream.RemainingMemory,
+                            rest,
                             _package,
                             getter: (s, p) => WorldspaceBlockBinaryOverlay.WorldspaceBlockFactory(new OverlayStream(s, p), p),
-                            locs: ParseRecordLocations(
-                                stream: new OverlayStream(stream.RemainingMemory, _package),
-                                trigger: RecordTypes.GRUP,
-                                constants: GameConstants.Oblivion.GroupConstants,
-                                skipHeader: false));
+                            locs: locs.ToArray());
+                        stream.Position += at;
                         break;
+                    }
                     default:
                         i = 3; // Break out
                         break;
