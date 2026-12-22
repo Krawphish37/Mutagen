@@ -160,6 +160,21 @@ internal static class ValuePositionRecorder
         });
     }
 
+    /// <summary>The notes from <paramref name="from"/> on were made in bytes with some left out: puts them where the values are in all of them</summary>
+    /// <param name="where">Where a byte is, from where it was noted</param>
+    public static void Move(Recording recording, int from, Func<long, long> where)
+    {
+        for (int i = from; i < recording.Nodes.Count; i++)
+        {
+            var n = recording.Nodes[i];
+            if (n.Start < 0) continue;
+            var start = where(n.Start);
+            n.End = n.End > n.Start ? where(n.End - 1) + 1 : n.End == n.Start ? start : n.End;
+            n.Start = start;
+            recording.Nodes[i] = n;
+        }
+    }
+
     public static void Stop(Recording recording)
     {
         if (ReferenceEquals(_current, recording)) _current = null;

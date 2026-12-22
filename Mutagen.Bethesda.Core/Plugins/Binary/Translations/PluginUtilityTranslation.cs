@@ -149,9 +149,7 @@ internal static class PluginUtilityTranslation
             }
 
             if (ValuePositionRecorder.On) ValuePositionRecorder.ContentStart(record, targetFrame);
-            // Not where the caller asked for value positions, which are places in the content as it is
-            if (ValuePositionRecorder.Current is not { PresenceOnly: false }
-                && record is IMajorRecordInternal item
+            if (record is IMajorRecordInternal item
                 && ForeignSubrecords.Find(targetFrame, targetFrame.FinalLocation, record) is { } foreign)
             {
                 ReadWithoutForeign(record, item, targetFrame, foreign, translationParams, fillTyped, present);
@@ -186,8 +184,11 @@ internal static class PluginUtilityTranslation
         List<int>? present)
         where M : IMajorRecordGetter
     {
+        var contentAt = targetFrame.PositionWithOffset;
         var content = targetFrame.ReadBytes(checked((int)targetFrame.Remaining));
         var meta = targetFrame.MetaData;
+        var recording = ValuePositionRecorder.On ? ValuePositionRecorder.Current : null;
+        var notedFrom = recording?.Nodes.Count ?? 0;
         var outerKept = ForeignSubrecords.Kept;
         var outerAlone = MajorRecordUnknownSubrecords.ContentAlone;
         var kept = ForeignSubrecords.Kept = new List<ForeignSubrecords.Unit>();
@@ -197,7 +198,7 @@ internal static class PluginUtilityTranslation
         {
             ReadSubrecords(
                 record,
-                new MutagenFrame(new MutagenMemoryReadStream(ForeignSubrecords.Without(content, foreign), meta)),
+                new MutagenFrame(new MutagenMemoryReadStream(ForeignSubrecords.Without(content, foreign), meta, offsetReference: contentAt)),
                 translationParams,
                 fillTyped,
                 present);
@@ -206,6 +207,10 @@ internal static class PluginUtilityTranslation
         {
             ForeignSubrecords.Kept = outerKept;
             MajorRecordUnknownSubrecords.ContentAlone = outerAlone;
+        }
+        if (recording != null)
+        {
+            ValuePositionRecorder.Move(recording, notedFrom, pos => contentAt + ForeignSubrecords.InWhole((int)(pos - contentAt), foreign));
         }
         var (bytes, place) = ForeignSubrecords.Keep(item, content, foreign, kept, meta.Constants);
         item.UnknownSubrecords = bytes;
@@ -762,6 +767,12 @@ internal static class PluginUtilityTranslation
                         using (var bufferWriter = new MutagenWriter(buffer, writerToUse.MetaData, dispose: false))
                         {
                             writeRecordTypes(item, bufferWriter, translationParams);
+                            // One can stand after the end marker (made: Starfield FURN, after its STOP)
+                            if (endMarker != null && item.UnknownSubrecordsPlace != null)
+                            {
+                                using (HeaderExport.Subrecord(bufferWriter, endMarker.Value)) {}
+                                endMarker = null;
+                            }
                         }
                         UnknownSubrecordsWriting.Splice(writerToUse, buffer.GetBuffer().AsSpan(0, checked((int)buffer.Length)),
                             unknown.Value.Span, item.UnknownSubrecordsPlace, writerToUse.MetaData.Constants);

@@ -90,23 +90,23 @@ internal static class ForeignSubrecords
         return ret;
     }
 
+    /// <summary>Where a byte of the content without the foreign subrecords is in the whole content</summary>
+    internal static int InWhole(int pos, List<Unit> foreign)
+    {
+        foreach (var unit in foreign)
+        {
+            if (unit.Start > pos) break;
+            pos += unit.End - unit.Start;
+        }
+        return pos;
+    }
+
     /// <summary>The bytes and place note of the record's unread subrecords: the foreign ones, and those kept in its reading</summary>
     internal static (byte[] Bytes, string? Place) Keep(object item, ReadOnlySpan<byte> content, List<Unit> foreign,
         List<Unit> kept, GameConstants constants)
     {
         var units = foreign.ToList();
-        var skipped = 0;
-        var next = 0;
-        foreach (var unit in kept)
-        {
-            // Where it is in the whole content
-            while (next < foreign.Count && foreign[next].Start <= unit.Start + skipped)
-            {
-                skipped += foreign[next].End - foreign[next].Start;
-                next++;
-            }
-            units.Add(new Unit(unit.Start + skipped, unit.End + skipped));
-        }
+        units.AddRange(kept.Select(unit => new Unit(InWhole(unit.Start, foreign), InWhole(unit.End - 1, foreign) + 1)));
         units.Sort((a, b) => a.Start.CompareTo(b.Start));
         MajorRecordUnknownSubrecords.Forget();
         var bytes = new MemoryStream();
