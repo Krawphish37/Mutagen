@@ -196,7 +196,9 @@ partial class NpcBinaryOverlay
 
     public partial IPlayerSkillsGetter? GetPlayerSkillsCustom()
     {
-        if (_playerSkillsLocation.HasValue)
+        // Where a record has both, the later one counts, as in the full read (and in the game, which reads both into one block)
+        if (_playerSkillsLocation.HasValue
+            && !(_dataLocation > _playerSkillsLocation && NpcBinaryCreateTranslation.OldSkills(DataContent) != null))
         {
             return PlayerSkillsBinaryOverlay.PlayerSkillsFactory(_recordData.Slice(_playerSkillsLocation.Value), _package);
         }
