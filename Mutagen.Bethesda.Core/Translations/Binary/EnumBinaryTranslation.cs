@@ -88,7 +88,8 @@ public sealed class EnumBinaryTranslation<TEnum, TReader, TWriter>
             2 => reader.ReadUInt16(),
             4 => reader.ReadInt32(),
             8 => reader.ReadInt64(),
-            _ => throw new NotImplementedException(),
+            _ => throw new Mutagen.Bethesda.Plugins.Exceptions.MalformedDataException(
+                $"A value of type {typeof(TEnum).FullName?.Split('.')[^1].Replace('+', '.')} is {length} bytes in the file; it has to be 1, 2, 4 or 8. The record is damaged."),
         };
         return Enums<TEnum>.Convert(NoneOfNarrow(i, length));
     }
