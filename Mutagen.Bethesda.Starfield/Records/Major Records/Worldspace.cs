@@ -1,4 +1,5 @@
 ﻿using System.Buffers.Binary;
+using Loqui.Internal;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
@@ -39,6 +40,26 @@ partial class Worldspace
     // back exactly: dividing by 100 is not exact for every float, and two stored values can give the same cells
     internal P2Float? StoredBoundsMin;
     internal P2Float? StoredBoundsMax;
+}
+
+partial class WorldspaceSetterTranslationCommon
+{
+    partial void DeepCopyInCustom(
+        IWorldspace item,
+        IWorldspaceGetter rhs,
+        ErrorMaskBuilder? errorMask,
+        TranslationCrystal? copyMask,
+        bool deepCopy)
+    {
+        // The stored units go with a copy: they are written only while the bounds still have their value
+        if (item is not Worldspace w) return;
+        (w.StoredBoundsMin, w.StoredBoundsMax) = rhs switch
+        {
+            Worldspace r => (r.StoredBoundsMin, r.StoredBoundsMax),
+            WorldspaceBinaryOverlay o => (o.StoredBoundsMin, o.StoredBoundsMax),
+            _ => (null, null),
+        };
+    }
 }
 
 internal static class WorldspaceStoredBounds
