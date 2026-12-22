@@ -8,14 +8,14 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// This class is thread safe. 
 /// </summary> 
 /// <remarks>
-/// It gives out the IDs from the mod's stored next ID on, and leaves out every one that a record in the mod holds, nested ones
-/// included, however it came in (ModIds). Other threads may change the mod meanwhile.
+/// The IDs are official Mutagen's, except where official would repeat one: from the mod's stored next ID on, without those a
+/// record in the mod holds, nested ones included, however it came in (ModIds). Other threads may change the mod meanwhile.
 /// A record that isn't in the mod doesn't count. What can still meet, as in official Mutagen:
 /// - A record of your own FormKey that is put in after its ID was given out. In a top-level group, Set then replaces the
 ///   first record without a word: that is what Set is for, and nothing on the record tells a mistake from an edited copy.
 ///   Use Add where a replacement would be a mistake: it throws if the FormKey is taken.
-/// - A record that got its ID before the mod object was made, or was read from a file before the first allocation, and is put
-///   in after it inside another record, or holding others.
+/// - A record that got its ID before the mod object was made and is put in after the first allocation, unless it was itself
+///   added to a top-level group.
 /// Writing the mod refuses two records with one FormKey, naming both, as long as the write's uniqueness check is on, which
 /// is the default. With it turned off (NoFormIDUniquenessCheck, or FormIDUniqueness = NoCheck), both are written under one
 /// FormKey, without a word.
@@ -46,15 +46,13 @@ public sealed class SimpleFormKeyAllocator : IFormKeyAllocator
     /// </summary> 
     /// <returns>The next FormKey from the Mod</returns> 
     /// <exception cref="OverflowException">All 0xFFFFFF object IDs are used up</exception>
-    public FormKey GetNextFormKey() => Next(blind: true);
-
-    public FormKey GetNextFormKey(string? editorID) => Next(blind: editorID == null);
-
-    private FormKey Next(bool blind)
+    public FormKey GetNextFormKey()
     {
         lock (Mod)
         {
-            return ModIds.Of(Mod, ref _ids).Next(blind);
+            return ModIds.Of(Mod, ref _ids).Next();
         }
     }
+
+    public FormKey GetNextFormKey(string? editorID) => GetNextFormKey();
 }

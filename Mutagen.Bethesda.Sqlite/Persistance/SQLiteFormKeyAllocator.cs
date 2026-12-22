@@ -61,6 +61,9 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
     // Not the connection itself: Rollback replaces it
     private readonly object _lock = new();
 
+    // IDs given out for an EditorID that aren't in the database until Commit
+    private readonly HashSet<uint> _named = new();
+
     private SQLiteFormKeyAllocatorDbContext _connection;
 
     private bool _disposedValue;
@@ -83,9 +86,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
         _patcherID = GetOrAddPatcherID(ActivePatcherName);
     }
 
-    public override FormKey GetNextFormKey() => Next(blind: true);
-
-    private FormKey Next(bool blind)
+    public override FormKey GetNextFormKey()
     {
         lock (_lock)
         {
@@ -95,7 +96,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
 
                 // should be $"select 1 from FormIDs where FormID = {id}"
                 // The database takes 0 for a row without a FormID
-                return NextFormKey(blind, id => id == 0 || _connection._formIDs.Any(r => r.FormID == id));
+                return NextFormKey(id => id == 0 || _named.Contains(id) || _connection._formIDs.Any(r => r.FormID == id));
             }
         }
     }
@@ -112,12 +113,13 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
                 if (_manyPatchers)
                     if (rec.PatcherID != _patcherID)
                         throw new ConstraintException($"Attempted to allocate a unique FormKey for {editorID} when it was previously allocated by {GetPatcherName(rec.PatcherID)}");
-                return GiveSaved(editorID, Mod.ModKey.MakeFormKey(rec.FormID));
+                return GiveSaved(Mod.ModKey.MakeFormKey(rec.FormID));
             }
 
-            var formKey = Next(blind: false);
+            var formKey = GetNextFormKey();
 
             _connection._formIDs.Add(new(editorID, formKey.ID, _patcherID));
+            _named.Add(formKey.ID);
 
             return formKey;
         }
@@ -167,6 +169,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
         lock (_lock)
         {
             // should be $"delete from FormIDs where PatcherID = {patcherID}", but probably isn't.
+            if (patcherID == _patcherID) _named.Clear();
             _connection._formIDs.RemoveRange(_connection._formIDs.Where(r => r.PatcherID == patcherID));
         }
     }
@@ -197,6 +200,7 @@ public sealed class SQLiteFormKeyAllocator : BaseSharedFormKeyAllocator
                 this.Mod.NextFormID = _initialNextFormID;
                 ForgetGiven();
             }
+            _named.Clear();
             _connection?.Dispose();
             _connection = new SQLiteFormKeyAllocatorDbContext(_saveLocation);
             _patcherID = GetOrAddPatcherID(ActivePatcherName);

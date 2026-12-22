@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 
 namespace Mutagen.Bethesda.Plugins.Records;
 
@@ -17,75 +18,51 @@ internal static class AssignedFormKeys
     /// </summary>
     internal sealed class Name
     {
-        // The 24 bits of an object ID, split 8/8/8. A note is four times the moment, plus one of these
+        // The 24 bits of an object ID, split 8/8/8. Twice the moment, plus one if a record was renumbered to the ID
         private int[]?[]?[]? _notes;
-        private const int Made = 1;
-        private const int Given = 2;
-
         private int _moment = 1;
-        private int _newestMod;
 
         public int NextMoment() => Interlocked.Increment(ref _moment);
 
         /// <summary>
-        /// A mod object with this name was made
-        /// </summary>
-        /// <returns>The moment</returns>
-        public int NoteMod()
-        {
-            var moment = NextMoment();
-            Volatile.Write(ref _newestMod, moment);
-            return moment;
-        }
-
-        /// <summary>
         /// A record is given the ID
         /// </summary>
-        public void Note(uint id, bool made)
+        public void Note(uint id, bool renumbered)
         {
             if (id > FormID.FullIdMask) return;
             ref var note = ref At(id);
-            var before = Volatile.Read(ref note);
-            // The record a new ID from a mod is for: that mod knows it, and others of the name needn't look for it
-            if ((before & Given) != 0 && before >> 2 >= Volatile.Read(ref _newestMod) && Interlocked.CompareExchange(ref note, 0, before) == before) return;
-            // One that is read with the ID doesn't hide one that was made with it
-            made |= (before & Made) != 0;
             int moment;
             do
             {
-                moment = Volatile.Read(ref _moment);
-                Volatile.Write(ref note, moment << 2 | (made ? Made : 0));
+                int before;
+                int after;
+                do
+                {
+                    moment = Volatile.Read(ref _moment);
+                    before = Volatile.Read(ref note);
+                    after = moment << 1 | before & 1 | (renumbered ? 1 : 0);
+                }
+                while (after != before && Interlocked.CompareExchange(ref note, after, before) != before);
                 Interlocked.MemoryBarrier();
             }
+            // A mod that is gone through from a later moment on may have missed the record
             while (moment != Volatile.Read(ref _moment));
-        }
-
-        /// <summary>
-        /// A mod object gives out the ID. The next record with it is the one it is for
-        /// </summary>
-        public void NoteGiven(uint id)
-        {
-            ref var note = ref At(id);
-            var before = Volatile.Read(ref note);
-            // A record that has it stays noted: another mod object of the name may hold it
-            if (before != 0 && (before & Given) == 0 && before >> 2 >= Volatile.Read(ref _newestMod)) return;
-            Interlocked.CompareExchange(ref note, Volatile.Read(ref _moment) << 2 | Given, before);
         }
 
         /// <summary>
         /// When a record was last given the ID; 0 if none was
         /// </summary>
         /// <param name="id">Object ID</param>
-        /// <param name="made">Whether the record was made or copied with it, rather than read or renumbered</param>
-        public int When(uint id, out bool made)
+        /// <param name="renumbered">Whether one ever got it in place of another one</param>
+        public int When(uint id, out bool renumbered)
         {
             var note = Volatile.Read(ref _notes) is { } notes
                 && Volatile.Read(ref notes[id >> 16]) is { } row
                 && Volatile.Read(ref row[id >> 8 & 0xFF]) is { } block
                     ? Volatile.Read(ref block[id & 0xFF])
                     : 0;
-            made = (note & Made) != 0;
-            return (note & Given) != 0 ? 0 : note >> 2;
+            renumbered = (note & 1) != 0;
+            return note >> 1;
         }
 
         private ref int At(uint id)
@@ -148,12 +125,37 @@ internal static class AssignedFormKeys
         }
     }
 
+    // Records that were given FormKey.Null: they may be in a mod when they get another one. A record that is being read has
+    // none yet, and isn't here. Rare
+    private static readonly ConditionalWeakTable<object, object> _withoutOne = new();
+    private static volatile bool _anyWithoutOne;
+
     /// <summary>
-    /// A record is given a FormKey
+    /// A record is made with a FormKey
     /// </summary>
-    /// <param name="formKey">The FormKey</param>
-    /// <param name="made">Whether the record is made or copied with it, rather than read or renumbered</param>
-    public static void Note(FormKey formKey, bool made)
+    public static void NoteMade(object record, FormKey formKey)
+    {
+        if (formKey.IsNull) NoteWithoutOne(record);
+        Note(formKey, renumbered: false);
+    }
+
+    /// <summary>
+    /// The FormKey of a record that exists is set: it is read, copied or renumbered
+    /// </summary>
+    public static void NoteSet(object record, FormKey before, FormKey after)
+    {
+        var renumbered = before.IsNull ? !after.IsNull && _anyWithoutOne && _withoutOne.Remove(record) : before != after;
+        if (after.IsNull) NoteWithoutOne(record);
+        Note(after, renumbered);
+    }
+
+    private static void NoteWithoutOne(object record)
+    {
+        _withoutOne.AddOrUpdate(record, _lock);
+        _anyWithoutOne = true;
+    }
+
+    private static void Note(FormKey formKey, bool renumbered)
     {
         var atHand = _atHand ??= new AtHand();
         var modKey = formKey.ModKey;
@@ -165,6 +167,6 @@ internal static class AssignedFormKeys
             atHand.ModType = modKey.Type;
             atHand.Listed = listed;
         }
-        atHand.Name?.Note(formKey.ID, made);
+        atHand.Name?.Note(formKey.ID, renumbered);
     }
 }

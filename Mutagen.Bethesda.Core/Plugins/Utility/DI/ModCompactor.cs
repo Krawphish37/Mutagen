@@ -222,7 +222,7 @@ public class ModCompactor : IModCompactor
         {
             lock (mod)
             {
-                aMod.Ids.Reset(keepSaved: true);
+                aMod.Ids.Reset();
             }
         }
 
