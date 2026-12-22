@@ -2,6 +2,7 @@ using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
 using System.Buffers.Binary;
 
@@ -39,9 +40,8 @@ partial class NavigationMapInfoBinaryCreateTranslation
             return new NavigationMapInfoWorldParent()
             {
                 ParentWorldspace = FormKeyBinaryTranslation.Instance.Parse(frame.ReadSpan(4), frame.MetaData.MasterReferences).ToLink<IWorldspaceGetter>(),
-                ParentWorldspaceCoord = new P2Int16(
-                    frame.ReadInt16(),
-                    frame.ReadInt16())
+                // Stored Y then X: 18,004 entries fit their own location so, none the other way (M102)
+                ParentWorldspaceCoord = P2Int16BinaryTranslation<TStream, MutagenWriter>.Instance.Parse(frame, swapCoords: true)
             };
         }
     }
@@ -77,9 +77,7 @@ partial class NavigationMapInfoBinaryOverlay
     {
         get
         {
-            return new P2Int16(
-                BinaryPrimitives.ReadInt16LittleEndian(_structData.Span.Slice(IslandEndingPos + 0x8)),
-                BinaryPrimitives.ReadInt16LittleEndian(_structData.Span.Slice(IslandEndingPos + 0xA)));
+            return P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Span.Slice(IslandEndingPos + 0x8, 4), swapCoords: true);
         }
     }
 

@@ -70,13 +70,13 @@ namespace Mutagen.Bethesda.Skyrim
 
         #endregion
         #region Health
-        public UInt16 Health { get; set; } = default(UInt16);
+        public Int16 Health { get; set; } = default(Int16);
         #endregion
         #region Magicka
-        public UInt16 Magicka { get; set; } = default(UInt16);
+        public Int16 Magicka { get; set; } = default(Int16);
         #endregion
         #region Stamina
-        public UInt16 Stamina { get; set; } = default(UInt16);
+        public Int16 Stamina { get; set; } = default(Int16);
         #endregion
         #region Unused
         public UInt16 Unused { get; set; } = default(UInt16);
@@ -904,9 +904,9 @@ namespace Mutagen.Bethesda.Skyrim
     {
         new IDictionary<Skill, Byte> SkillValues { get; }
         new IDictionary<Skill, Byte> SkillOffsets { get; }
-        new UInt16 Health { get; set; }
-        new UInt16 Magicka { get; set; }
-        new UInt16 Stamina { get; set; }
+        new Int16 Health { get; set; }
+        new Int16 Magicka { get; set; }
+        new Int16 Stamina { get; set; }
         new UInt16 Unused { get; set; }
         new Single FarAwayModelDistance { get; set; }
         new Byte GearedUpWeapons { get; set; }
@@ -927,9 +927,9 @@ namespace Mutagen.Bethesda.Skyrim
         static ILoquiRegistration StaticRegistration => PlayerSkills_Registration.Instance;
         IReadOnlyDictionary<Skill, Byte> SkillValues { get; }
         IReadOnlyDictionary<Skill, Byte> SkillOffsets { get; }
-        UInt16 Health { get; }
-        UInt16 Magicka { get; }
-        UInt16 Stamina { get; }
+        Int16 Health { get; }
+        Int16 Magicka { get; }
+        Int16 Stamina { get; }
         UInt16 Unused { get; }
         Single FarAwayModelDistance { get; }
         Byte GearedUpWeapons { get; }
@@ -1199,9 +1199,9 @@ namespace Mutagen.Bethesda.Skyrim
             ClearPartial();
             item.SkillValues.Clear();
             item.SkillOffsets.Clear();
-            item.Health = default(UInt16);
-            item.Magicka = default(UInt16);
-            item.Stamina = default(UInt16);
+            item.Health = default(Int16);
+            item.Magicka = default(Int16);
+            item.Stamina = default(Int16);
             item.Unused = default(UInt16);
             item.FarAwayModelDistance = default(Single);
             item.GearedUpWeapons = default(Byte);
@@ -1710,13 +1710,13 @@ namespace Mutagen.Bethesda.Skyrim
                 transl: ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Health");
-            item.Health = frame.ReadUInt16();
+            item.Health = frame.ReadInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Magicka");
-            item.Magicka = frame.ReadUInt16();
+            item.Magicka = frame.ReadInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Stamina");
-            item.Stamina = frame.ReadUInt16();
+            item.Stamina = frame.ReadInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
             item.Unused = frame.ReadUInt16();
@@ -1807,9 +1807,9 @@ namespace Mutagen.Bethesda.Skyrim
             new Dictionary<Skill, Byte>(),
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
         #endregion
-        public UInt16 Health => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x24, 0x2));
-        public UInt16 Magicka => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x26, 0x2));
-        public UInt16 Stamina => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x28, 0x2));
+        public Int16 Health => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x24, 0x2));
+        public Int16 Magicka => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x26, 0x2));
+        public Int16 Stamina => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x28, 0x2));
         public UInt16 Unused => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x2A, 0x2));
         public Single FarAwayModelDistance => _structData.Slice(0x2C, 0x4).Float();
         public Byte GearedUpWeapons => _structData.Span[0x30];

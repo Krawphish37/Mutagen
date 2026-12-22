@@ -9,7 +9,7 @@
           </FormLink>
           <FormLink name="Location" refName="Location" />
           <Break />
-          <UInt8 name="Rank" />
+          <Int8 name="Rank" />
           <UInt8 name="MinLevel" />
           <Enum name="Flags" enumName="EncounterZone.Flag" byteLength="1" />
           <UInt8 name="MaxLevel" />

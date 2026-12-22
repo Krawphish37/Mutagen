@@ -1058,7 +1058,8 @@ namespace Mutagen.Bethesda.Skyrim
                 item: item.ParentWorldspace);
             P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ParentWorldspaceCoord);
+                item: item.ParentWorldspaceCoord,
+                swapCoords: true);
         }
 
         public void Write(
@@ -1106,8 +1107,10 @@ namespace Mutagen.Bethesda.Skyrim
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParentWorldspace");
             item.ParentWorldspace.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParentWorldspaceCoord");
-            item.ParentWorldspaceCoord = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParentWorldspaceCoord", true);
+            item.ParentWorldspaceCoord = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                swapCoords: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1157,7 +1160,7 @@ namespace Mutagen.Bethesda.Skyrim
         }
 
         public IFormLinkGetter<IWorldspaceGetter> ParentWorldspace => FormLinkBinaryTranslation.Instance.OverlayFactory<IWorldspaceGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public P2Int16 ParentWorldspaceCoord => P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x4, 0x4));
+        public P2Int16 ParentWorldspaceCoord => P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x4, 0x4), swapCoords: true);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

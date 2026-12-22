@@ -143,9 +143,10 @@
           <UInt8 />
         </Value>
       </Dict>
-      <UInt16 name="Health" />
-      <UInt16 name="Magicka" />
-      <UInt16 name="Stamina" />
+      <!-- Signed: 37 NPCs hold their own negative offset (dunbwpSkeever, 0481A0:Skyrim.esm, Magicka -45; M99) -->
+      <Int16 name="Health" />
+      <Int16 name="Magicka" />
+      <Int16 name="Stamina" />
       <UInt16 name="Unused" />
       <Float name="FarAwayModelDistance" />
       <UInt8 name="GearedUpWeapons" />

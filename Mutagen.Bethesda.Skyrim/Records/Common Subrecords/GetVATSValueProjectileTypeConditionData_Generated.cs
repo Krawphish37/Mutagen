@@ -54,7 +54,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
 
         #region Value
-        public Projectile.TypeEnum Value { get; set; } = default(Projectile.TypeEnum);
+        public Projectile.VatsTypeEnum Value { get; set; } = default(Projectile.VatsTypeEnum);
         #endregion
 
         #region To String
@@ -417,7 +417,7 @@ namespace Mutagen.Bethesda.Skyrim
         IGetVATSValueProjectileTypeConditionDataGetter,
         ILoquiObjectSetter<IGetVATSValueProjectileTypeConditionData>
     {
-        new Projectile.TypeEnum Value { get; set; }
+        new Projectile.VatsTypeEnum Value { get; set; }
     }
 
     public partial interface IGetVATSValueProjectileTypeConditionDataGetter :
@@ -426,7 +426,7 @@ namespace Mutagen.Bethesda.Skyrim
         ILoquiObject<IGetVATSValueProjectileTypeConditionDataGetter>
     {
         static new ILoquiRegistration StaticRegistration => GetVATSValueProjectileTypeConditionData_Registration.Instance;
-        Projectile.TypeEnum Value { get; }
+        Projectile.VatsTypeEnum Value { get; }
 
     }
 
@@ -657,7 +657,7 @@ namespace Mutagen.Bethesda.Skyrim
         public void Clear(IGetVATSValueProjectileTypeConditionData item)
         {
             ClearPartial();
-            item.Value = default(Projectile.TypeEnum);
+            item.Value = default(Projectile.VatsTypeEnum);
             base.Clear(item);
         }
         
@@ -1087,7 +1087,7 @@ namespace Mutagen.Bethesda.Skyrim
             AGetVATSValueConditionDataBinaryWriteTranslation.WriteEmbedded(
                 item: item,
                 writer: writer);
-            EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.Instance.Write(
+            EnumBinaryTranslation<Projectile.VatsTypeEnum, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Value,
                 length: 4);
@@ -1150,7 +1150,7 @@ namespace Mutagen.Bethesda.Skyrim
                 item: item,
                 frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value");
-            item.Value = EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
+            item.Value = EnumBinaryTranslation<Projectile.VatsTypeEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);

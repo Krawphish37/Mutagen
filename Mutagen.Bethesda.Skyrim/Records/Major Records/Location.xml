@@ -103,7 +103,9 @@
       <FormLink name="Ref">
         <Interface>IPlaced</Interface>
       </FormLink>
-      <P2Int16 name="Grid" swapCoords="true" />
+      <!-- The reference's own enable parent flag, not a grid: 301 of 301 agree in Skyrim, 1,053 of 1,053 in Fallout 4 (M99) -->
+      <Bool name="SetEnableStateToOppositeOfParent" byteLength="1" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" />
     </Fields>
   </Object>
 </Loqui>

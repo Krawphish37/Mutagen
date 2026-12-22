@@ -73,6 +73,11 @@ namespace Mutagen.Bethesda.Skyrim
         #region Distance
         public Single Distance { get; set; } = default(Single);
         #endregion
+        #region DistanceIndex
+        public UInt32? DistanceIndex { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        UInt32? IGetWithinDistanceConditionDataGetter.DistanceIndex => this.DistanceIndex;
+        #endregion
         #region SecondUnusedStringParameter
         public String? SecondUnusedStringParameter { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -122,6 +127,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.Target = initialValue;
                 this.FirstUnusedStringParameter = initialValue;
                 this.Distance = initialValue;
+                this.DistanceIndex = initialValue;
                 this.SecondUnusedStringParameter = initialValue;
             }
 
@@ -134,6 +140,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem Target,
                 TItem FirstUnusedStringParameter,
                 TItem Distance,
+                TItem DistanceIndex,
                 TItem SecondUnusedStringParameter)
             : base(
                 RunOnType: RunOnType,
@@ -145,6 +152,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.Target = Target;
                 this.FirstUnusedStringParameter = FirstUnusedStringParameter;
                 this.Distance = Distance;
+                this.DistanceIndex = DistanceIndex;
                 this.SecondUnusedStringParameter = SecondUnusedStringParameter;
             }
 
@@ -160,6 +168,7 @@ namespace Mutagen.Bethesda.Skyrim
             public TItem Target;
             public TItem FirstUnusedStringParameter;
             public TItem Distance;
+            public TItem DistanceIndex;
             public TItem SecondUnusedStringParameter;
             #endregion
 
@@ -177,6 +186,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!object.Equals(this.Target, rhs.Target)) return false;
                 if (!object.Equals(this.FirstUnusedStringParameter, rhs.FirstUnusedStringParameter)) return false;
                 if (!object.Equals(this.Distance, rhs.Distance)) return false;
+                if (!object.Equals(this.DistanceIndex, rhs.DistanceIndex)) return false;
                 if (!object.Equals(this.SecondUnusedStringParameter, rhs.SecondUnusedStringParameter)) return false;
                 return true;
             }
@@ -186,6 +196,7 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(this.Target);
                 hash.Add(this.FirstUnusedStringParameter);
                 hash.Add(this.Distance);
+                hash.Add(this.DistanceIndex);
                 hash.Add(this.SecondUnusedStringParameter);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -200,6 +211,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!eval(this.Target)) return false;
                 if (!eval(this.FirstUnusedStringParameter)) return false;
                 if (!eval(this.Distance)) return false;
+                if (!eval(this.DistanceIndex)) return false;
                 if (!eval(this.SecondUnusedStringParameter)) return false;
                 return true;
             }
@@ -212,6 +224,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (eval(this.Target)) return true;
                 if (eval(this.FirstUnusedStringParameter)) return true;
                 if (eval(this.Distance)) return true;
+                if (eval(this.DistanceIndex)) return true;
                 if (eval(this.SecondUnusedStringParameter)) return true;
                 return false;
             }
@@ -231,6 +244,7 @@ namespace Mutagen.Bethesda.Skyrim
                 obj.Target = eval(this.Target);
                 obj.FirstUnusedStringParameter = eval(this.FirstUnusedStringParameter);
                 obj.Distance = eval(this.Distance);
+                obj.DistanceIndex = eval(this.DistanceIndex);
                 obj.SecondUnusedStringParameter = eval(this.SecondUnusedStringParameter);
             }
             #endregion
@@ -262,6 +276,10 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         sb.AppendItem(Distance, "Distance");
                     }
+                    if (printMask?.DistanceIndex ?? true)
+                    {
+                        sb.AppendItem(DistanceIndex, "DistanceIndex");
+                    }
                     if (printMask?.SecondUnusedStringParameter ?? true)
                     {
                         sb.AppendItem(SecondUnusedStringParameter, "SecondUnusedStringParameter");
@@ -280,6 +298,7 @@ namespace Mutagen.Bethesda.Skyrim
             public Exception? Target;
             public Exception? FirstUnusedStringParameter;
             public Exception? Distance;
+            public Exception? DistanceIndex;
             public Exception? SecondUnusedStringParameter;
             #endregion
 
@@ -295,6 +314,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return FirstUnusedStringParameter;
                     case GetWithinDistanceConditionData_FieldIndex.Distance:
                         return Distance;
+                    case GetWithinDistanceConditionData_FieldIndex.DistanceIndex:
+                        return DistanceIndex;
                     case GetWithinDistanceConditionData_FieldIndex.SecondUnusedStringParameter:
                         return SecondUnusedStringParameter;
                     default:
@@ -315,6 +336,9 @@ namespace Mutagen.Bethesda.Skyrim
                         break;
                     case GetWithinDistanceConditionData_FieldIndex.Distance:
                         this.Distance = ex;
+                        break;
+                    case GetWithinDistanceConditionData_FieldIndex.DistanceIndex:
+                        this.DistanceIndex = ex;
                         break;
                     case GetWithinDistanceConditionData_FieldIndex.SecondUnusedStringParameter:
                         this.SecondUnusedStringParameter = ex;
@@ -339,6 +363,9 @@ namespace Mutagen.Bethesda.Skyrim
                     case GetWithinDistanceConditionData_FieldIndex.Distance:
                         this.Distance = (Exception?)obj;
                         break;
+                    case GetWithinDistanceConditionData_FieldIndex.DistanceIndex:
+                        this.DistanceIndex = (Exception?)obj;
+                        break;
                     case GetWithinDistanceConditionData_FieldIndex.SecondUnusedStringParameter:
                         this.SecondUnusedStringParameter = (Exception?)obj;
                         break;
@@ -354,6 +381,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (Target != null) return true;
                 if (FirstUnusedStringParameter != null) return true;
                 if (Distance != null) return true;
+                if (DistanceIndex != null) return true;
                 if (SecondUnusedStringParameter != null) return true;
                 return false;
             }
@@ -391,6 +419,9 @@ namespace Mutagen.Bethesda.Skyrim
                     sb.AppendItem(Distance, "Distance");
                 }
                 {
+                    sb.AppendItem(DistanceIndex, "DistanceIndex");
+                }
+                {
                     sb.AppendItem(SecondUnusedStringParameter, "SecondUnusedStringParameter");
                 }
             }
@@ -404,6 +435,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Target = this.Target.Combine(rhs.Target);
                 ret.FirstUnusedStringParameter = this.FirstUnusedStringParameter.Combine(rhs.FirstUnusedStringParameter);
                 ret.Distance = this.Distance.Combine(rhs.Distance);
+                ret.DistanceIndex = this.DistanceIndex.Combine(rhs.DistanceIndex);
                 ret.SecondUnusedStringParameter = this.SecondUnusedStringParameter.Combine(rhs.SecondUnusedStringParameter);
                 return ret;
             }
@@ -430,6 +462,7 @@ namespace Mutagen.Bethesda.Skyrim
             public bool Target;
             public bool FirstUnusedStringParameter;
             public bool Distance;
+            public bool DistanceIndex;
             public bool SecondUnusedStringParameter;
             #endregion
 
@@ -442,6 +475,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.Target = defaultOn;
                 this.FirstUnusedStringParameter = defaultOn;
                 this.Distance = defaultOn;
+                this.DistanceIndex = defaultOn;
                 this.SecondUnusedStringParameter = defaultOn;
             }
 
@@ -453,6 +487,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((Target, null));
                 ret.Add((FirstUnusedStringParameter, null));
                 ret.Add((Distance, null));
+                ret.Add((DistanceIndex, null));
                 ret.Add((SecondUnusedStringParameter, null));
             }
 
@@ -560,6 +595,7 @@ namespace Mutagen.Bethesda.Skyrim
         new IFormLinkOrIndex<IPlacedSimpleGetter> Target { get; set; }
         new String? FirstUnusedStringParameter { get; set; }
         new Single Distance { get; set; }
+        new UInt32? DistanceIndex { get; set; }
         new String? SecondUnusedStringParameter { get; set; }
     }
 
@@ -573,6 +609,7 @@ namespace Mutagen.Bethesda.Skyrim
         IFormLinkOrIndexGetter<IPlacedSimpleGetter> Target { get; }
         String? FirstUnusedStringParameter { get; }
         Single Distance { get; }
+        UInt32? DistanceIndex { get; }
         String? SecondUnusedStringParameter { get; }
 
     }
@@ -726,7 +763,8 @@ namespace Mutagen.Bethesda.Skyrim
         Target = 5,
         FirstUnusedStringParameter = 6,
         Distance = 7,
-        SecondUnusedStringParameter = 8,
+        DistanceIndex = 8,
+        SecondUnusedStringParameter = 9,
     }
     #endregion
 
@@ -737,9 +775,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 9;
+        public const ushort FieldCount = 10;
 
         public static readonly Type MaskType = typeof(GetWithinDistanceConditionData.Mask<>);
 
@@ -808,6 +846,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.Target.Clear();
             item.FirstUnusedStringParameter = default;
             item.Distance = default(Single);
+            item.DistanceIndex = default;
             item.SecondUnusedStringParameter = default;
             base.Clear(item);
         }
@@ -880,6 +919,7 @@ namespace Mutagen.Bethesda.Skyrim
             ret.Target = item.Target.Equals(rhs.Target);
             ret.FirstUnusedStringParameter = string.Equals(item.FirstUnusedStringParameter, rhs.FirstUnusedStringParameter);
             ret.Distance = item.Distance.EqualsWithin(rhs.Distance);
+            ret.DistanceIndex = item.DistanceIndex == rhs.DistanceIndex;
             ret.SecondUnusedStringParameter = string.Equals(item.SecondUnusedStringParameter, rhs.SecondUnusedStringParameter);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -943,6 +983,11 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 sb.AppendItem(item.Distance, "Distance");
             }
+            if ((printMask?.DistanceIndex ?? true)
+                && item.DistanceIndex is {} DistanceIndexItem)
+            {
+                sb.AppendItem(DistanceIndexItem, "DistanceIndex");
+            }
             if ((printMask?.SecondUnusedStringParameter ?? true)
                 && item.SecondUnusedStringParameter is {} SecondUnusedStringParameterItem)
             {
@@ -989,6 +1034,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!lhs.Distance.EqualsWithin(rhs.Distance)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)GetWithinDistanceConditionData_FieldIndex.DistanceIndex) ?? true))
+            {
+                if (lhs.DistanceIndex != rhs.DistanceIndex) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)GetWithinDistanceConditionData_FieldIndex.SecondUnusedStringParameter) ?? true))
             {
                 if (!string.Equals(lhs.SecondUnusedStringParameter, rhs.SecondUnusedStringParameter)) return false;
@@ -1016,6 +1065,10 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(FirstUnusedStringParameteritem);
             }
             hash.Add(item.Distance);
+            if (item.DistanceIndex is {} DistanceIndexitem)
+            {
+                hash.Add(DistanceIndexitem);
+            }
             if (item.SecondUnusedStringParameter is {} SecondUnusedStringParameteritem)
             {
                 hash.Add(SecondUnusedStringParameteritem);
@@ -1083,6 +1136,10 @@ namespace Mutagen.Bethesda.Skyrim
             if ((copyMask?.GetShouldTranslate((int)GetWithinDistanceConditionData_FieldIndex.Distance) ?? true))
             {
                 item.Distance = rhs.Distance;
+            }
+            if ((copyMask?.GetShouldTranslate((int)GetWithinDistanceConditionData_FieldIndex.DistanceIndex) ?? true))
+            {
+                item.DistanceIndex = rhs.DistanceIndex;
             }
             if ((copyMask?.GetShouldTranslate((int)GetWithinDistanceConditionData_FieldIndex.SecondUnusedStringParameter) ?? true))
             {
@@ -1225,9 +1282,22 @@ namespace Mutagen.Bethesda.Skyrim
             FormLinkOrIndexBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Target);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            GetWithinDistanceConditionDataBinaryWriteTranslation.WriteBinaryDistance(
                 writer: writer,
-                item: item.Distance);
+                item: item);
+        }
+
+        public static partial void WriteBinaryDistanceCustom(
+            MutagenWriter writer,
+            IGetWithinDistanceConditionDataGetter item);
+
+        public static void WriteBinaryDistance(
+            MutagenWriter writer,
+            IGetWithinDistanceConditionDataGetter item)
+        {
+            WriteBinaryDistanceCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1280,10 +1350,16 @@ namespace Mutagen.Bethesda.Skyrim
                 reader: frame,
                 item: item.Target);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Distance");
-            item.Distance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Distance");
+            GetWithinDistanceConditionDataBinaryCreateTranslation.FillBinaryDistanceCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryDistanceCustom(
+            MutagenFrame frame,
+            IGetWithinDistanceConditionData item);
 
     }
 

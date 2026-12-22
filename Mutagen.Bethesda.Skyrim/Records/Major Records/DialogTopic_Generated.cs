@@ -176,6 +176,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.Quest = initialValue;
                 this.TopicFlags = initialValue;
                 this.Subtype = initialValue;
+                this.Category = initialValue;
                 this.Timestamp = initialValue;
                 this.Unknown = initialValue;
                 this.Responses = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DialogResponses.Mask<TItem>?>>?>(initialValue, []);
@@ -198,6 +199,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem Quest,
                 TItem TopicFlags,
                 TItem Subtype,
+                TItem Category,
                 TItem Timestamp,
                 TItem Unknown,
                 TItem Responses)
@@ -219,6 +221,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.Quest = Quest;
                 this.TopicFlags = TopicFlags;
                 this.Subtype = Subtype;
+                this.Category = Category;
                 this.Timestamp = Timestamp;
                 this.Unknown = Unknown;
                 this.Responses = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DialogResponses.Mask<TItem>?>>?>(Responses, []);
@@ -239,6 +242,7 @@ namespace Mutagen.Bethesda.Skyrim
             public TItem Quest;
             public TItem TopicFlags;
             public TItem Subtype;
+            public TItem Category;
             public TItem Timestamp;
             public TItem Unknown;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DialogResponses.Mask<TItem>?>>?>? Responses;
@@ -261,6 +265,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!object.Equals(this.Quest, rhs.Quest)) return false;
                 if (!object.Equals(this.TopicFlags, rhs.TopicFlags)) return false;
                 if (!object.Equals(this.Subtype, rhs.Subtype)) return false;
+                if (!object.Equals(this.Category, rhs.Category)) return false;
                 if (!object.Equals(this.Timestamp, rhs.Timestamp)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Responses, rhs.Responses)) return false;
@@ -275,6 +280,7 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(this.Quest);
                 hash.Add(this.TopicFlags);
                 hash.Add(this.Subtype);
+                hash.Add(this.Category);
                 hash.Add(this.Timestamp);
                 hash.Add(this.Unknown);
                 hash.Add(this.Responses);
@@ -294,6 +300,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!eval(this.Quest)) return false;
                 if (!eval(this.TopicFlags)) return false;
                 if (!eval(this.Subtype)) return false;
+                if (!eval(this.Category)) return false;
                 if (!eval(this.Timestamp)) return false;
                 if (!eval(this.Unknown)) return false;
                 if (this.Responses != null)
@@ -322,6 +329,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (eval(this.Quest)) return true;
                 if (eval(this.TopicFlags)) return true;
                 if (eval(this.Subtype)) return true;
+                if (eval(this.Category)) return true;
                 if (eval(this.Timestamp)) return true;
                 if (eval(this.Unknown)) return true;
                 if (this.Responses != null)
@@ -357,6 +365,7 @@ namespace Mutagen.Bethesda.Skyrim
                 obj.Quest = eval(this.Quest);
                 obj.TopicFlags = eval(this.TopicFlags);
                 obj.Subtype = eval(this.Subtype);
+                obj.Category = eval(this.Category);
                 obj.Timestamp = eval(this.Timestamp);
                 obj.Unknown = eval(this.Unknown);
                 if (Responses != null)
@@ -416,6 +425,10 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         sb.AppendItem(Subtype, "Subtype");
                     }
+                    if (printMask?.Category ?? true)
+                    {
+                        sb.AppendItem(Category, "Category");
+                    }
                     if (printMask?.Timestamp ?? true)
                     {
                         sb.AppendItem(Timestamp, "Timestamp");
@@ -460,6 +473,7 @@ namespace Mutagen.Bethesda.Skyrim
             public Exception? Quest;
             public Exception? TopicFlags;
             public Exception? Subtype;
+            public Exception? Category;
             public Exception? Timestamp;
             public Exception? Unknown;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DialogResponses.ErrorMask?>>?>? Responses;
@@ -483,6 +497,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return TopicFlags;
                     case DialogTopic_FieldIndex.Subtype:
                         return Subtype;
+                    case DialogTopic_FieldIndex.Category:
+                        return Category;
                     case DialogTopic_FieldIndex.Timestamp:
                         return Timestamp;
                     case DialogTopic_FieldIndex.Unknown:
@@ -516,6 +532,9 @@ namespace Mutagen.Bethesda.Skyrim
                         break;
                     case DialogTopic_FieldIndex.Subtype:
                         this.Subtype = ex;
+                        break;
+                    case DialogTopic_FieldIndex.Category:
+                        this.Category = ex;
                         break;
                     case DialogTopic_FieldIndex.Timestamp:
                         this.Timestamp = ex;
@@ -555,6 +574,9 @@ namespace Mutagen.Bethesda.Skyrim
                     case DialogTopic_FieldIndex.Subtype:
                         this.Subtype = (Exception?)obj;
                         break;
+                    case DialogTopic_FieldIndex.Category:
+                        this.Category = (Exception?)obj;
+                        break;
                     case DialogTopic_FieldIndex.Timestamp:
                         this.Timestamp = (Exception?)obj;
                         break;
@@ -579,6 +601,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (Quest != null) return true;
                 if (TopicFlags != null) return true;
                 if (Subtype != null) return true;
+                if (Category != null) return true;
                 if (Timestamp != null) return true;
                 if (Unknown != null) return true;
                 if (Responses != null) return true;
@@ -627,6 +650,9 @@ namespace Mutagen.Bethesda.Skyrim
                     sb.AppendItem(Subtype, "Subtype");
                 }
                 {
+                    sb.AppendItem(Category, "Category");
+                }
+                {
                     sb.AppendItem(Timestamp, "Timestamp");
                 }
                 {
@@ -664,6 +690,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Quest = this.Quest.Combine(rhs.Quest);
                 ret.TopicFlags = this.TopicFlags.Combine(rhs.TopicFlags);
                 ret.Subtype = this.Subtype.Combine(rhs.Subtype);
+                ret.Category = this.Category.Combine(rhs.Category);
                 ret.Timestamp = this.Timestamp.Combine(rhs.Timestamp);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Responses = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DialogResponses.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Responses?.Overall, rhs.Responses?.Overall), Noggog.ExceptionExt.Combine(this.Responses?.Specific, rhs.Responses?.Specific));
@@ -695,6 +722,7 @@ namespace Mutagen.Bethesda.Skyrim
             public bool Quest;
             public bool TopicFlags;
             public bool Subtype;
+            public bool Category;
             public bool Timestamp;
             public bool Unknown;
             public DialogResponses.TranslationMask? Responses;
@@ -712,6 +740,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.Quest = defaultOn;
                 this.TopicFlags = defaultOn;
                 this.Subtype = defaultOn;
+                this.Category = defaultOn;
                 this.Timestamp = defaultOn;
                 this.Unknown = defaultOn;
             }
@@ -727,6 +756,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((Quest, null));
                 ret.Add((TopicFlags, null));
                 ret.Add((Subtype, null));
+                ret.Add((Category, null));
                 ret.Add((Timestamp, null));
                 ret.Add((Unknown, null));
                 ret.Add((Responses == null ? DefaultOn : !Responses.GetCrystal().CopyNothing, Responses?.GetCrystal()));
@@ -934,6 +964,7 @@ namespace Mutagen.Bethesda.Skyrim
         new IFormLinkNullable<IQuestGetter> Quest { get; set; }
         new DialogTopic.TopicFlag TopicFlags { get; set; }
         new DialogTopic.SubtypeEnum Subtype { get; set; }
+        new DialogTopic.CategoryEnum Category { get; set; }
         new Int32 Timestamp { get; set; }
         new Int32 Unknown { get; set; }
         new ExtendedList<DialogResponses> Responses { get; }
@@ -972,6 +1003,7 @@ namespace Mutagen.Bethesda.Skyrim
         IFormLinkNullableGetter<IQuestGetter> Quest { get; }
         DialogTopic.TopicFlag TopicFlags { get; }
         DialogTopic.SubtypeEnum Subtype { get; }
+        DialogTopic.CategoryEnum Category { get; }
         Int32 Timestamp { get; }
         Int32 Unknown { get; }
         IReadOnlyList<IDialogResponsesGetter> Responses { get; }
@@ -1386,9 +1418,10 @@ namespace Mutagen.Bethesda.Skyrim
         Quest = 13,
         TopicFlags = 14,
         Subtype = 15,
-        Timestamp = 16,
-        Unknown = 17,
-        Responses = 18,
+        Category = 16,
+        Timestamp = 17,
+        Unknown = 18,
+        Responses = 19,
     }
     #endregion
 
@@ -1399,9 +1432,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 9;
+        public const ushort AdditionalFieldCount = 10;
 
-        public const ushort FieldCount = 19;
+        public const ushort FieldCount = 20;
 
         public static readonly Type MaskType = typeof(DialogTopic.Mask<>);
 
@@ -1513,6 +1546,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.Quest.Clear();
             item.TopicFlags = default(DialogTopic.TopicFlag);
             item.Subtype = default(DialogTopic.SubtypeEnum);
+            item.Category = default(DialogTopic.CategoryEnum);
             item.Timestamp = default(Int32);
             item.Unknown = default(Int32);
             item.Responses.Clear();
@@ -1732,6 +1766,7 @@ namespace Mutagen.Bethesda.Skyrim
             ret.Quest = item.Quest.Equals(rhs.Quest);
             ret.TopicFlags = item.TopicFlags == rhs.TopicFlags;
             ret.Subtype = item.Subtype == rhs.Subtype;
+            ret.Category = item.Category == rhs.Category;
             ret.Timestamp = item.Timestamp == rhs.Timestamp;
             ret.Unknown = item.Unknown == rhs.Unknown;
             ret.Responses = item.Responses.CollectionEqualsHelper(
@@ -1811,6 +1846,10 @@ namespace Mutagen.Bethesda.Skyrim
             if (printMask?.Subtype ?? true)
             {
                 sb.AppendItem(item.Subtype, "Subtype");
+            }
+            if (printMask?.Category ?? true)
+            {
+                sb.AppendItem(item.Category, "Category");
             }
             if (printMask?.Timestamp ?? true)
             {
@@ -1920,6 +1959,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (lhs.Subtype != rhs.Subtype) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Category) ?? true))
+            {
+                if (lhs.Category != rhs.Category) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Timestamp) ?? true))
             {
                 if (lhs.Timestamp != rhs.Timestamp) return false;
@@ -1969,6 +2012,7 @@ namespace Mutagen.Bethesda.Skyrim
             hash.Add(item.Quest);
             hash.Add(item.TopicFlags);
             hash.Add(item.Subtype);
+            hash.Add(item.Category);
             hash.Add(item.Timestamp);
             hash.Add(item.Unknown);
             foreach (var subItem in item.Responses)
@@ -2392,6 +2436,10 @@ namespace Mutagen.Bethesda.Skyrim
             if ((copyMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Subtype) ?? true))
             {
                 item.Subtype = rhs.Subtype;
+            }
+            if ((copyMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Category) ?? true))
+            {
+                item.Category = rhs.Category;
             }
             if ((copyMask?.GetShouldTranslate((int)DialogTopic_FieldIndex.Timestamp) ?? true))
             {

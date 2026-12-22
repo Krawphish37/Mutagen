@@ -33,7 +33,7 @@
   <Object name="NavigationMapInfoWorldParent" baseClass="ANavigationMapInfoParent" objType="Subrecord">
     <Fields>
       <FormLink name="ParentWorldspace" refName="Worldspace" />
-      <P2Int16 name="ParentWorldspaceCoord" />
+      <P2Int16 name="ParentWorldspaceCoord" swapCoords="true" />
     </Fields>
   </Object>
   <Object name="NavigationMapInfoCellParent" baseClass="ANavigationMapInfoParent" objType="Subrecord">

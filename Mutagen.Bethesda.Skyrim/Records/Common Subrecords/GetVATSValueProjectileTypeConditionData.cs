@@ -17,7 +17,7 @@ public partial class GetVATSValueProjectileTypeConditionData
     object? IConditionParameters.Parameter2
     {
         get => null;
-        set => Value = value is Projectile.TypeEnum v ? v : throw new ArgumentException();
+        set => Value = value is Projectile.VatsTypeEnum v ? v : throw new ArgumentException();
     }
-    Type? IConditionParametersGetter.Parameter2Type => typeof(Projectile.TypeEnum);
+    Type? IConditionParametersGetter.Parameter2Type => typeof(Projectile.VatsTypeEnum);
 }

@@ -77,8 +77,8 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region Rank
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Byte _Rank;
-        public Byte Rank
+        private SByte _Rank;
+        public SByte Rank
         {
             get => this._Rank;
             set
@@ -744,7 +744,7 @@ namespace Mutagen.Bethesda.Skyrim
     {
         new IFormLink<IOwnerGetter> Owner { get; set; }
         new IFormLink<ILocationGetter> Location { get; set; }
-        new Byte Rank { get; set; }
+        new SByte Rank { get; set; }
         new Byte MinLevel { get; set; }
         new EncounterZone.Flag Flags { get; set; }
         new Byte MaxLevel { get; set; }
@@ -769,7 +769,7 @@ namespace Mutagen.Bethesda.Skyrim
         static new ILoquiRegistration StaticRegistration => EncounterZone_Registration.Instance;
         IFormLinkGetter<IOwnerGetter> Owner { get; }
         IFormLinkGetter<ILocationGetter> Location { get; }
-        Byte Rank { get; }
+        SByte Rank { get; }
         Byte MinLevel { get; }
         EncounterZone.Flag Flags { get; }
         Byte MaxLevel { get; }
@@ -1052,7 +1052,7 @@ namespace Mutagen.Bethesda.Skyrim
             ClearPartial();
             item.Owner.Clear();
             item.Location.Clear();
-            item.Rank = default(Byte);
+            item.Rank = default(SByte);
             item.MinLevel = default(Byte);
             item.Flags = default(EncounterZone.Flag);
             item.MaxLevel = default(Byte);
@@ -1820,7 +1820,7 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Rank");
-                    item.Rank = dataFrame.ReadUInt8();
+                    item.Rank = dataFrame.ReadInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MinLevel");
@@ -1912,7 +1912,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region Rank
         private int _RankLocation => _DATALocation!.Value.Min + 0x8;
         private bool _Rank_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(EncounterZone.DATADataType.Break0) && _DATALocation!.Value.Max - _RankLocation + 1 >= 1;
-        public Byte Rank => _Rank_IsSet ? _recordData.Span[_RankLocation] : default(Byte);
+        public SByte Rank => _Rank_IsSet ? (sbyte)_recordData.Slice(_RankLocation, 1)[0] : default(SByte);
         #endregion
         #region MinLevel
         private int _MinLevelLocation => _DATALocation!.Value.Min + 0x9;

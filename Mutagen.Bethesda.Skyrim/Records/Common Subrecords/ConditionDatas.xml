@@ -132,7 +132,7 @@
   </Object>
   <Object name="GetVATSValueProjectileTypeConditionData" objType="Subrecord" baseClass="AGetVATSValueConditionData" binaryOverlay="NoGeneration" generateConditionData="false">
     <Fields>
-      <Enum name="Value" enumName="Projectile.TypeEnum" />
+      <Enum name="Value" enumName="Projectile.VatsTypeEnum" />
     </Fields>
   </Object>
   <Object name="GetVATSValueDeliveryTypeConditionData" objType="Subrecord" baseClass="AGetVATSValueConditionData" binaryOverlay="NoGeneration" generateConditionData="false">
@@ -2853,7 +2853,9 @@
         <Interface>IPlacedSimple</Interface>
       </FormLinkOrIndex>
       <String nullable="true" name="FirstUnusedStringParameter" binary="NoGeneration" />
-      <Float name="Distance" />
+      <!-- With UsePackageData, the number of an input of the package (all 27 such conditions in files, M99): DistanceIndex -->
+      <Float name="Distance" binary="Custom" byteLength="4" />
+      <UInt32 name="DistanceIndex" nullable="true" binary="NoGeneration" />
       <String nullable="true" name="SecondUnusedStringParameter" binary="NoGeneration" />
     </Fields>
   </Object>

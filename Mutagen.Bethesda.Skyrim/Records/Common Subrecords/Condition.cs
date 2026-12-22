@@ -750,6 +750,7 @@ public partial class Condition
 
         ret.Data.UseAliases = flag.HasFlag((Condition.Flag)ParametersUseAliases);
         ret.Data.UsePackageData = flag.HasFlag((Condition.Flag)ParametersUsePackData);
+        (ret.Data as GetWithinDistanceConditionData)?.TakeIndex();
         ret.Flags = ret.Flags.SetFlag((Condition.Flag)ParametersUseAliases, false);
         ret.Flags = ret.Flags.SetFlag((Condition.Flag)ParametersUsePackData, false);
         return ret;
@@ -2717,6 +2718,7 @@ abstract partial class ConditionBinaryOverlay
         ConditionBinaryCreateTranslation.CustomStringImports(stream, data);
         data.UseAliases = flag.HasFlag((Condition.Flag)ParametersUseAliases);
         data.UsePackageData = flag.HasFlag((Condition.Flag)ParametersUsePackData);
+        (data as GetWithinDistanceConditionData)?.TakeIndex();
 
         return ret;
     }

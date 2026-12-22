@@ -43,22 +43,22 @@ public class FloatType : Loqui.Generation.FloatType
             {
                 case FloatIntegerType.UInt:
                     Min = "0";
-                    Max = GetValueString(uint.MaxValue * Multiplier);
+                    Max = GetValueString(uint.MaxValue * Multiplier / Divisor);
                     data.Length = 4;
                     break;
                 case FloatIntegerType.UShort:
                     Min = "0";
-                    Max = GetValueString(ushort.MaxValue * Multiplier);
+                    Max = GetValueString(ushort.MaxValue * Multiplier / Divisor);
                     data.Length = 2;
                     break;
                 case FloatIntegerType.Byte:
                     Min = "0";
-                    Max = GetValueString(byte.MaxValue * Multiplier);
+                    Max = GetValueString(byte.MaxValue * Multiplier / Divisor);
                     data.Length = 1;
                     break;
                 case FloatIntegerType.ByteHundred:
                     Min = "0";
-                    Max = GetValueString(100 * Multiplier);
+                    Max = GetValueString(100 * Multiplier / Divisor);
                     data.Length = 1;
                     break;
                 default:

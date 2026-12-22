@@ -812,6 +812,7 @@
     <Property name="Quest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
     <Property name="TopicFlags" type="DialogTopic.TopicFlag" field="Enum" nullable="false" binary="NoGeneration" />
     <Property name="Subtype" type="DialogTopic.SubtypeEnum" field="Enum" nullable="false" binary="NoGeneration" />
+    <Property name="Category" type="DialogTopic.CategoryEnum" field="Enum" nullable="false" binary="NoGeneration" classMember="handWritten" />
     <Step name="Data" subrecords="DATA" />
     <Step name="SubtypeMarker" subrecords="SNAM" />
     <Step name="ResponseCount" subrecords="TIFC" />
@@ -1052,12 +1053,13 @@
   <Object name="EnableParentReference" objType="Subrecord">
     <Property name="Actor" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Ref" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Grid" type="P2Int16" field="P2Int16" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="SetEnableStateToOppositeOfParent" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="8" length="1" />
+    <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
   </Object>
   <Object name="EncounterZone" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="ECZN">
     <Property name="Owner" type="IFormLink&lt;IOwnerGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
     <Property name="Location" type="IFormLink&lt;ILocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
-    <Property name="Rank" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="8" length="1" />
+    <Property name="Rank" type="SByte" field="Int8" nullable="false" binary="Normal" data="DATA" offset="8" length="1" />
     <Property name="MinLevel" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="9" length="1" />
     <Property name="Flags" type="EncounterZone.Flag" field="Enum" nullable="false" binary="Normal" data="DATA" offset="10" length="1" />
     <Property name="MaxLevel" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="11" length="1" />
@@ -2578,7 +2580,7 @@
     <Property name="Unused" type="Int32" field="Int32" nullable="false" binary="Normal" />
   </Object>
   <Object name="GetVATSValueProjectileTypeConditionData" baseClass="AGetVATSValueConditionData" objType="Subrecord">
-    <Property name="Value" type="Projectile.TypeEnum" field="Enum" nullable="false" binary="Normal" />
+    <Property name="Value" type="Projectile.VatsTypeEnum" field="Enum" nullable="false" binary="Normal" />
   </Object>
   <Object name="GetVATSValueTargetConditionData" baseClass="AGetVATSValueConditionData" objType="Subrecord">
     <Property name="Value" type="IFormLink&lt;INpcGetter&gt;" field="FormLink" nullable="false" binary="Normal" />
@@ -2662,7 +2664,8 @@
   <Object name="GetWithinDistanceConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="Target" type="IFormLinkOrIndex&lt;IPlacedSimpleGetter&gt;" field="FormLinkOrIndex" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="FirstUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
-    <Property name="Distance" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Distance" type="Single" field="Float" nullable="false" binary="Custom" offset="4" length="4" reader="Distance" />
+    <Property name="DistanceIndex" type="UInt32" field="UInt32" nullable="true" binary="NoGeneration" />
     <Property name="SecondUnusedStringParameter" type="String" field="String" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="GetWithinPackageLocationConditionData" baseClass="ConditionData" objType="Subrecord">
@@ -4925,9 +4928,9 @@
   <Object name="PlayerSkills" objType="Subrecord" recordTypes="DNAM">
     <Property name="SkillValues" type="Dictionary&lt;Skill, Byte&gt;" field="Dict" nullable="false" binary="Normal" offset="0" length="18" />
     <Property name="SkillOffsets" type="Dictionary&lt;Skill, Byte&gt;" field="Dict" nullable="false" binary="Normal" offset="18" length="18" />
-    <Property name="Health" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="36" length="2" />
-    <Property name="Magicka" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="38" length="2" />
-    <Property name="Stamina" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="40" length="2" />
+    <Property name="Health" type="Int16" field="Int16" nullable="false" binary="Normal" offset="36" length="2" />
+    <Property name="Magicka" type="Int16" field="Int16" nullable="false" binary="Normal" offset="38" length="2" />
+    <Property name="Stamina" type="Int16" field="Int16" nullable="false" binary="Normal" offset="40" length="2" />
     <Property name="Unused" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="42" length="2" />
     <Property name="FarAwayModelDistance" type="Single" field="Float" nullable="false" binary="Normal" offset="44" length="4" />
     <Property name="GearedUpWeapons" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="48" length="1" />

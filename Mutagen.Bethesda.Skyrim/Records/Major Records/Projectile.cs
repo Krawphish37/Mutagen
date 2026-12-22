@@ -28,4 +28,19 @@ public partial class Projectile
         Barrier = 0x20,
         Arrow = 0x40,
     }
+
+    /// <summary>
+    /// A projectile's type as the condition GetVATSValue counts it: from 0, where a projectile itself holds a bit
+    /// (<see cref="TypeEnum"/>). Files show Beam: "SpecialBeamShots" (0008FE:Update.esm) tests for 2 (M99).
+    /// </summary>
+    public enum VatsTypeEnum
+    {
+        Missile = 0,
+        Lobber = 1,
+        Beam = 2,
+        Flame = 3,
+        Cone = 4,
+        Barrier = 5,
+        Arrow = 6,
+    }
 }
