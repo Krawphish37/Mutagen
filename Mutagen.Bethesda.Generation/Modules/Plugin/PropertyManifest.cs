@@ -327,9 +327,12 @@ internal static class PropertyManifest
             return p;
         }
         p.Add(new XAttribute("binary", data.Binary.ToString()));
-        if (data.TriggeringRecordTypes.Count > 0)
+        var types = data.TriggeringRecordTypes.Select(t => t.Type).ToList();
+        // One that comes behind a marker is read from its own subrecord too (Starfield FACT FormationRadius: CRGP, then GRPH)
+        if (data.MarkerType != null && data.RecordType is { } own && !types.Contains(own.Type)) types.Add(own.Type);
+        if (types.Count > 0)
         {
-            p.Add(new XAttribute("subrecords", string.Join(",", data.TriggeringRecordTypes.Select(t => t.Type))));
+            p.Add(new XAttribute("subrecords", string.Join(",", types)));
         }
         if (dataRecord != null) p.Add(new XAttribute("data", dataRecord));
         if (offsets.TryGetValue(field, out var fieldAt) && !PlacedElsewhereByItsReader(obj, field, fieldAt.Offset)) AddOffset(p, fieldAt);

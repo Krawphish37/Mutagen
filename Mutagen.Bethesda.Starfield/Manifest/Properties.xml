@@ -2093,8 +2093,8 @@
     <Property name="VendorLocation" type="LocationTargetRadius" field="Loqui" nullable="true" binary="Normal" subrecords="PLVD" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="Normal" subrecords="CTDA,CITC" />
     <Property name="VoiceType" type="IFormLinkNullable&lt;IVoiceTypeOrListGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="VTCK" />
-    <Property name="Herd" type="FactionHerd" field="Loqui" nullable="true" binary="Normal" subrecords="CRHR" />
-    <Property name="FormationRadius" type="Single" field="Float" nullable="true" binary="Normal" subrecords="CRGP" />
+    <Property name="Herd" type="FactionHerd" field="Loqui" nullable="true" binary="Normal" subrecords="CRHR,HERD" />
+    <Property name="FormationRadius" type="Single" field="Float" nullable="true" binary="Normal" subrecords="CRGP,GRPH" />
   </Object>
   <Object name="FactionHerd" objType="Subrecord" recordTypes="HERD">
     <Property name="SearchRadius" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
