@@ -368,9 +368,10 @@ public sealed class StringBinaryTranslation
             }
             else
             {
+                // A text without that language is written as it is: an empty one would lose it without a word
                 if (!item.TryLookup(writer.MetaData.TargetLanguageOverride.Value, out str))
                 {
-                    str = string.Empty;
+                    str = item.String ?? string.Empty;
                 }
             }
             writer.Write(

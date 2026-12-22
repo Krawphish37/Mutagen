@@ -86,7 +86,7 @@ public sealed class ParsingMeta
 
     public EncodingBundle Encodings { get; set; } = new(MutagenEncoding._1252, MutagenEncoding._1252);
 
-    public Language TranslatedTargetLanguage { get; set; } = Language.English;
+    public Language TranslatedTargetLanguage { get; set; } = TranslatedString.DefaultLanguage;
 
     public bool ThrowOnUnknown { get; set; }
 
