@@ -4,6 +4,7 @@ using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
+using Loqui.Internal;
 using Noggog;
 
 namespace Mutagen.Bethesda.Fallout4;
@@ -70,6 +71,10 @@ partial class MaterialSwapBinaryCreateTranslation
                 reader: frame.SpawnAll(),
                 triggeringRecord: MaterialSubstitution_Registration.TriggerSpecs,
                 transl: MaterialSubstitution.TryCreateFromBinary));
+        if (MaterialSwapBinaryCreateTranslation.SubstitutionFnamIsTreeFolder(frame.MetaData.FormVersion))
+        {
+            foreach (var sub in item.Substitutions) sub.HeldTreeFolder ??= false;
+        }
     }
 }
 
@@ -126,7 +131,11 @@ partial class MaterialSwapBinaryWriteTranslation
                         item: Item,
                         writer: subWriter,
                         translationParams: conv);
-                    StringBinaryTranslation.Instance.Write(writer, treeFolder, RecordTypes.FNAM, StringBinaryType.NullTerminate);
+                    // One that was read without an FNAM gets none (aSWLOD - Master.esm: 67 records). A made one gets it. (M67)
+                    if (MaterialSubstitution.HeldTreeFolderOf(subItem) != false)
+                    {
+                        StringBinaryTranslation.Instance.Write(writer, treeFolder, RecordTypes.FNAM, StringBinaryType.NullTerminate);
+                    }
                 });
         }
     }
@@ -182,6 +191,33 @@ partial class MaterialSwapBinaryOverlay
     }
 }
 
+partial class MaterialSubstitution
+{
+    // Below form version 112 each substitution's FNAM is the record's TreeFolder, and not every substitution has one:
+    // whether this one was read with it. Null: made in code, or read from a newer record.
+    internal bool? HeldTreeFolder;
+
+    internal static bool? HeldTreeFolderOf(IMaterialSubstitutionGetter item) => item switch
+    {
+        MaterialSubstitution sub => sub.HeldTreeFolder,
+        MaterialSubstitutionBinaryOverlay overlay => overlay.HeldTreeFolder,
+        _ => null,
+    };
+}
+
+partial class MaterialSubstitutionSetterTranslationCommon
+{
+    partial void DeepCopyInCustom(
+        IMaterialSubstitution item,
+        IMaterialSubstitutionGetter rhs,
+        ErrorMaskBuilder? errorMask,
+        TranslationCrystal? copyMask,
+        bool deepCopy)
+    {
+        if (item is MaterialSubstitution sub) sub.HeldTreeFolder = MaterialSubstitution.HeldTreeFolderOf(rhs);
+    }
+}
+
 partial class MaterialSubstitutionBinaryCreateTranslation
 {
     public static partial void FillBinaryObsoleteTreeFolderCustom(
@@ -189,7 +225,11 @@ partial class MaterialSubstitutionBinaryCreateTranslation
         IMaterialSubstitution item,
         PreviousParse lastParsed)
     {
-        if (MaterialSwapBinaryCreateTranslation.SubstitutionFnamIsTreeFolder(frame.MetaData.FormVersion)) return;
+        if (MaterialSwapBinaryCreateTranslation.SubstitutionFnamIsTreeFolder(frame.MetaData.FormVersion))
+        {
+            if (item is MaterialSubstitution sub) sub.HeldTreeFolder = true;
+            return;
+        }
         var header = frame.ReadSubrecordHeader();
         item.ObsoleteTreeFolder = StringBinaryTranslation.Instance.Parse(
             reader: frame.SpawnWithLength(header.ContentLength),
@@ -216,13 +256,21 @@ partial class MaterialSubstitutionBinaryWriteTranslation
 partial class MaterialSubstitutionBinaryOverlay
 {
     private int? _obsoleteTreeFolderLocation;
+    private bool _holdsTreeFolder;
+
+    internal bool? HeldTreeFolder =>
+        MaterialSwapBinaryCreateTranslation.SubstitutionFnamIsTreeFolder(_package.FormVersion?.FormVersion) ? _holdsTreeFolder : null;
 
     partial void ObsoleteTreeFolderCustomParse(
         OverlayStream stream,
         int finalPos,
         int offset)
     {
-        if (MaterialSwapBinaryCreateTranslation.SubstitutionFnamIsTreeFolder(_package.FormVersion?.FormVersion)) return;
+        if (MaterialSwapBinaryCreateTranslation.SubstitutionFnamIsTreeFolder(_package.FormVersion?.FormVersion))
+        {
+            _holdsTreeFolder = true;
+            return;
+        }
         _obsoleteTreeFolderLocation = stream.Position - offset;
     }
 

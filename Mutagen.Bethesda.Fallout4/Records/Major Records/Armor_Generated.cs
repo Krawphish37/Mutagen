@@ -308,13 +308,43 @@ namespace Mutagen.Bethesda.Fallout4
         public UInt32 Health { get; set; } = default(UInt32);
         #endregion
         #region ArmorRating
-        public UInt16 ArmorRating { get; set; } = default(UInt16);
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private UInt16 _ArmorRating;
+        public UInt16 ArmorRating
+        {
+            get => this._ArmorRating;
+            set
+            {
+                this.FNAMDataTypeState &= ~FNAMDataType.Absent;
+                this._ArmorRating = value;
+            }
+        }
         #endregion
         #region BaseAddonIndex
-        public UInt16 BaseAddonIndex { get; set; } = default(UInt16);
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private UInt16 _BaseAddonIndex;
+        public UInt16 BaseAddonIndex
+        {
+            get => this._BaseAddonIndex;
+            set
+            {
+                this.FNAMDataTypeState &= ~FNAMDataType.Absent;
+                this._BaseAddonIndex = value;
+            }
+        }
         #endregion
         #region StaggerRating
-        public Byte StaggerRating { get; set; } = default(Byte);
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Byte _StaggerRating;
+        public Byte StaggerRating
+        {
+            get => this._StaggerRating;
+            set
+            {
+                this.FNAMDataTypeState &= ~FNAMDataType.Absent;
+                this._StaggerRating = value;
+            }
+        }
         #endregion
         #region Unused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1960,7 +1990,8 @@ namespace Mutagen.Bethesda.Fallout4
         [Flags]
         public enum FNAMDataType
         {
-            Break0 = 1
+            Break0 = 1,
+            Absent = 2
         }
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => ArmorCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => ArmorSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
@@ -2694,6 +2725,7 @@ namespace Mutagen.Bethesda.Fallout4
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
+            item.FNAMDataTypeState |= Armor.FNAMDataType.Absent;
             PluginUtilityTranslation.MajorRecordParse<IArmorInternal>(
                 record: item,
                 frame: frame,
@@ -4245,16 +4277,19 @@ namespace Mutagen.Bethesda.Fallout4
                     item: item.Weight);
                 writer.Write(item.Health);
             }
-            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.FNAM)))
+            if (!item.FNAMDataTypeState.HasFlag(Armor.FNAMDataType.Absent))
             {
-                writer.Write(item.ArmorRating);
-                writer.Write(item.BaseAddonIndex);
-                writer.Write(item.StaggerRating);
-                if (!item.FNAMDataTypeState.HasFlag(Armor.FNAMDataType.Break0))
+                using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.FNAM)))
                 {
-                    ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                        writer: writer,
-                        item: item.Unused);
+                    writer.Write(item.ArmorRating);
+                    writer.Write(item.BaseAddonIndex);
+                    writer.Write(item.StaggerRating);
+                    if (!item.FNAMDataTypeState.HasFlag(Armor.FNAMDataType.Break0))
+                    {
+                        ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                            writer: writer,
+                            item: item.Unused);
+                    }
                 }
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IArmorResistanceGetter>.Instance.Write(
@@ -4579,6 +4614,7 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
+                    item.FNAMDataTypeState &= ~Armor.FNAMDataType.Absent;
                     if (dataFrame.Remaining < 2) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ArmorRating");
                     item.ArmorRating = dataFrame.ReadUInt16();
@@ -4809,7 +4845,7 @@ namespace Mutagen.Bethesda.Fallout4
         public UInt32 Health => _Health_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_HealthLocation, 4)) : default(UInt32);
         #endregion
         private RangeInt32? _FNAMLocation;
-        public Armor.FNAMDataType FNAMDataTypeState { get; private set; }
+        public Armor.FNAMDataType FNAMDataTypeState { get; private set; } = Armor.FNAMDataType.Absent;
         #region ArmorRating
         private int _ArmorRatingLocation => _FNAMLocation!.Value.Min;
         private bool _ArmorRating_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _ArmorRatingLocation + 1 >= 2;
@@ -5044,6 +5080,7 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.FNAM:
                 {
                     _FNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
+                    this.FNAMDataTypeState &= ~Armor.FNAMDataType.Absent;
                     var subLen = _package.MetaData.Constants.SubrecordHeader(_recordData.Slice((stream.Position - offset))).ContentLength;
                     if (subLen <= 0x5)
                     {
