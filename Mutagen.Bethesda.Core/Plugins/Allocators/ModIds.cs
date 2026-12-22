@@ -125,9 +125,13 @@ internal sealed class ModIds
 
     private long FirstFree(long id, Func<uint, bool>? isSaved)
     {
-        while (id <= FormID.FullIdMask && ((isSaved != null && isSaved((uint)id)) || IsTaken((uint)id))) id++;
+        while (id <= FormID.FullIdMask && (IsKnownTaken((uint)id) || (isSaved != null && isSaved((uint)id)) || IsTaken((uint)id))) id++;
         return id;
     }
+
+    // Without asking the mod, or a database for a saved ID
+    private bool IsKnownTaken(uint id) =>
+        _given?.Contains(id) == true || _givenSaved?.Contains(id) == true || (!_heldIsOld && _held?.Contains(id) == true);
 
     /// <summary>
     /// A saved ID is given out again for its EditorID. It is trusted, as in official Mutagen, whoever has it now. Needs no lock
@@ -164,8 +168,8 @@ internal sealed class ModIds
 
     private bool IsTaken(uint id)
     {
-        if (_given?.Contains(id) == true || _givenSaved?.Contains(id) == true) return true;
-        if (_held?.Contains(id) == true) return !_heldIsOld || !Look() || _held!.Contains(id);
+        if (IsKnownTaken(id)) return true;
+        if (_held?.Contains(id) == true) return !Look() || _held!.Contains(id);
         var when = _name.When(id, out var renumbered);
         if (when < _made)
         {

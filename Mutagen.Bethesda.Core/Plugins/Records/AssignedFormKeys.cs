@@ -139,7 +139,10 @@ internal static class AssignedFormKeys
     /// </summary>
     public static void NoteSet(object record, FormKey before, FormKey after)
     {
-        var renumbered = before.IsNull ? !after.IsNull && _anyWithoutOne && _withoutOne.Remove(record) : before != after;
+        // Looked up first: that takes no lock, and Remove does
+        var renumbered = before.IsNull
+            ? !after.IsNull && _anyWithoutOne && _withoutOne.TryGetValue(record, out _) && _withoutOne.Remove(record)
+            : before != after;
         if (after.IsNull) NoteWithoutOne(record);
         Note(after, renumbered);
     }
