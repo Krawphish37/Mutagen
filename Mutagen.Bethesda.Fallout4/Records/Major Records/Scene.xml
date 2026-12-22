@@ -120,8 +120,10 @@
         <Int32 />
       </List>
       <FormLink name="DialogueSubtype" recordType="VENC" refName="Keyword" />
-      <FormLink name="AnimArchType" refName="Keyword" recordType="PNAM" />
+      <!-- ONAM before PNAM, as the Creation Kit writes them (0010F7:mfc2026_endalz_archive.esm); a PNAM after ONAM was read as a
+           package -->
       <FormLink name="AudioOutputOverride" recordType="ONAM" refName="SoundOutputModel" />
+      <FormLink name="AnimArchType" refName="Keyword" recordType="PNAM" />
       <RefDirect name="Unused" refName="ScenePhaseUnusedData" />
       <Marker name="EndMarker" recordType="ANAM" />
     </Fields>

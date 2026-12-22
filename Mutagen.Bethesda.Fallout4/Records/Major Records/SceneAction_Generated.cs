@@ -410,16 +410,6 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IKeywordGetter> ISceneActionGetter.DialogueSubtype => this.DialogueSubtype;
         #endregion
-        #region AnimArchType
-        private readonly IFormLinkNullable<IKeywordGetter> _AnimArchType = new FormLinkNullable<IKeywordGetter>();
-        public IFormLinkNullable<IKeywordGetter> AnimArchType
-        {
-            get => _AnimArchType;
-            set => _AnimArchType.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<IKeywordGetter> ISceneActionGetter.AnimArchType => this.AnimArchType;
-        #endregion
         #region AudioOutputOverride
         private readonly IFormLinkNullable<ISoundOutputModelGetter> _AudioOutputOverride = new FormLinkNullable<ISoundOutputModelGetter>();
         public IFormLinkNullable<ISoundOutputModelGetter> AudioOutputOverride
@@ -429,6 +419,16 @@ namespace Mutagen.Bethesda.Fallout4
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ISoundOutputModelGetter> ISceneActionGetter.AudioOutputOverride => this.AudioOutputOverride;
+        #endregion
+        #region AnimArchType
+        private readonly IFormLinkNullable<IKeywordGetter> _AnimArchType = new FormLinkNullable<IKeywordGetter>();
+        public IFormLinkNullable<IKeywordGetter> AnimArchType
+        {
+            get => _AnimArchType;
+            set => _AnimArchType.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<IKeywordGetter> ISceneActionGetter.AnimArchType => this.AnimArchType;
         #endregion
         #region Unused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -520,8 +520,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.EmotionValue = initialValue;
                 this.PlayerHeadTrackingActorIds = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.DialogueSubtype = initialValue;
-                this.AnimArchType = initialValue;
                 this.AudioOutputOverride = initialValue;
+                this.AnimArchType = initialValue;
                 this.Unused = new MaskItem<TItem, ScenePhaseUnusedData.Mask<TItem>?>(initialValue, new ScenePhaseUnusedData.Mask<TItem>(initialValue));
             }
 
@@ -566,8 +566,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EmotionValue,
                 TItem PlayerHeadTrackingActorIds,
                 TItem DialogueSubtype,
-                TItem AnimArchType,
                 TItem AudioOutputOverride,
+                TItem AnimArchType,
                 TItem Unused)
             {
                 this.Type = new MaskItem<TItem, ASceneActionType.Mask<TItem>?>(Type, new ASceneActionType.Mask<TItem>(Type));
@@ -610,8 +610,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.EmotionValue = EmotionValue;
                 this.PlayerHeadTrackingActorIds = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(PlayerHeadTrackingActorIds, []);
                 this.DialogueSubtype = DialogueSubtype;
-                this.AnimArchType = AnimArchType;
                 this.AudioOutputOverride = AudioOutputOverride;
+                this.AnimArchType = AnimArchType;
                 this.Unused = new MaskItem<TItem, ScenePhaseUnusedData.Mask<TItem>?>(Unused, new ScenePhaseUnusedData.Mask<TItem>(Unused));
             }
 
@@ -664,8 +664,8 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem EmotionValue;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? PlayerHeadTrackingActorIds;
             public TItem DialogueSubtype;
-            public TItem AnimArchType;
             public TItem AudioOutputOverride;
+            public TItem AnimArchType;
             public MaskItem<TItem, ScenePhaseUnusedData.Mask<TItem>?>? Unused { get; set; }
             #endregion
 
@@ -719,8 +719,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.EmotionValue, rhs.EmotionValue)) return false;
                 if (!object.Equals(this.PlayerHeadTrackingActorIds, rhs.PlayerHeadTrackingActorIds)) return false;
                 if (!object.Equals(this.DialogueSubtype, rhs.DialogueSubtype)) return false;
-                if (!object.Equals(this.AnimArchType, rhs.AnimArchType)) return false;
                 if (!object.Equals(this.AudioOutputOverride, rhs.AudioOutputOverride)) return false;
+                if (!object.Equals(this.AnimArchType, rhs.AnimArchType)) return false;
                 if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 return true;
             }
@@ -767,8 +767,8 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.EmotionValue);
                 hash.Add(this.PlayerHeadTrackingActorIds);
                 hash.Add(this.DialogueSubtype);
-                hash.Add(this.AnimArchType);
                 hash.Add(this.AudioOutputOverride);
+                hash.Add(this.AnimArchType);
                 hash.Add(this.Unused);
                 return hash.ToHashCode();
             }
@@ -867,8 +867,8 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
                 if (!eval(this.DialogueSubtype)) return false;
-                if (!eval(this.AnimArchType)) return false;
                 if (!eval(this.AudioOutputOverride)) return false;
+                if (!eval(this.AnimArchType)) return false;
                 if (Unused != null)
                 {
                     if (!eval(this.Unused.Overall)) return false;
@@ -970,8 +970,8 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
                 if (eval(this.DialogueSubtype)) return true;
-                if (eval(this.AnimArchType)) return true;
                 if (eval(this.AudioOutputOverride)) return true;
+                if (eval(this.AnimArchType)) return true;
                 if (Unused != null)
                 {
                     if (eval(this.Unused.Overall)) return true;
@@ -1084,8 +1084,8 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
                 obj.DialogueSubtype = eval(this.DialogueSubtype);
-                obj.AnimArchType = eval(this.AnimArchType);
                 obj.AudioOutputOverride = eval(this.AudioOutputOverride);
+                obj.AnimArchType = eval(this.AnimArchType);
                 obj.Unused = this.Unused == null ? null : new MaskItem<R, ScenePhaseUnusedData.Mask<R>?>(eval(this.Unused.Overall), this.Unused.Specific?.Translate(eval));
             }
             #endregion
@@ -1331,13 +1331,13 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(DialogueSubtype, "DialogueSubtype");
                     }
-                    if (printMask?.AnimArchType ?? true)
-                    {
-                        sb.AppendItem(AnimArchType, "AnimArchType");
-                    }
                     if (printMask?.AudioOutputOverride ?? true)
                     {
                         sb.AppendItem(AudioOutputOverride, "AudioOutputOverride");
+                    }
+                    if (printMask?.AnimArchType ?? true)
+                    {
+                        sb.AppendItem(AnimArchType, "AnimArchType");
                     }
                     if (printMask?.Unused?.Overall ?? true)
                     {
@@ -1407,8 +1407,8 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? EmotionValue;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? PlayerHeadTrackingActorIds;
             public Exception? DialogueSubtype;
-            public Exception? AnimArchType;
             public Exception? AudioOutputOverride;
+            public Exception? AnimArchType;
             public MaskItem<Exception?, ScenePhaseUnusedData.ErrorMask?>? Unused;
             #endregion
 
@@ -1498,10 +1498,10 @@ namespace Mutagen.Bethesda.Fallout4
                         return PlayerHeadTrackingActorIds;
                     case SceneAction_FieldIndex.DialogueSubtype:
                         return DialogueSubtype;
-                    case SceneAction_FieldIndex.AnimArchType:
-                        return AnimArchType;
                     case SceneAction_FieldIndex.AudioOutputOverride:
                         return AudioOutputOverride;
+                    case SceneAction_FieldIndex.AnimArchType:
+                        return AnimArchType;
                     case SceneAction_FieldIndex.Unused:
                         return Unused;
                     default:
@@ -1634,11 +1634,11 @@ namespace Mutagen.Bethesda.Fallout4
                     case SceneAction_FieldIndex.DialogueSubtype:
                         this.DialogueSubtype = ex;
                         break;
-                    case SceneAction_FieldIndex.AnimArchType:
-                        this.AnimArchType = ex;
-                        break;
                     case SceneAction_FieldIndex.AudioOutputOverride:
                         this.AudioOutputOverride = ex;
+                        break;
+                    case SceneAction_FieldIndex.AnimArchType:
+                        this.AnimArchType = ex;
                         break;
                     case SceneAction_FieldIndex.Unused:
                         this.Unused = new MaskItem<Exception?, ScenePhaseUnusedData.ErrorMask?>(ex, null);
@@ -1773,11 +1773,11 @@ namespace Mutagen.Bethesda.Fallout4
                     case SceneAction_FieldIndex.DialogueSubtype:
                         this.DialogueSubtype = (Exception?)obj;
                         break;
-                    case SceneAction_FieldIndex.AnimArchType:
-                        this.AnimArchType = (Exception?)obj;
-                        break;
                     case SceneAction_FieldIndex.AudioOutputOverride:
                         this.AudioOutputOverride = (Exception?)obj;
+                        break;
+                    case SceneAction_FieldIndex.AnimArchType:
+                        this.AnimArchType = (Exception?)obj;
                         break;
                     case SceneAction_FieldIndex.Unused:
                         this.Unused = (MaskItem<Exception?, ScenePhaseUnusedData.ErrorMask?>?)obj;
@@ -1830,8 +1830,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (EmotionValue != null) return true;
                 if (PlayerHeadTrackingActorIds != null) return true;
                 if (DialogueSubtype != null) return true;
-                if (AnimArchType != null) return true;
                 if (AudioOutputOverride != null) return true;
+                if (AnimArchType != null) return true;
                 if (Unused != null) return true;
                 return false;
             }
@@ -2041,10 +2041,10 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(DialogueSubtype, "DialogueSubtype");
                 }
                 {
-                    sb.AppendItem(AnimArchType, "AnimArchType");
+                    sb.AppendItem(AudioOutputOverride, "AudioOutputOverride");
                 }
                 {
-                    sb.AppendItem(AudioOutputOverride, "AudioOutputOverride");
+                    sb.AppendItem(AnimArchType, "AnimArchType");
                 }
                 Unused?.Print(sb);
             }
@@ -2095,8 +2095,8 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.EmotionValue = this.EmotionValue.Combine(rhs.EmotionValue);
                 ret.PlayerHeadTrackingActorIds = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.PlayerHeadTrackingActorIds?.Overall, rhs.PlayerHeadTrackingActorIds?.Overall), Noggog.ExceptionExt.Combine(this.PlayerHeadTrackingActorIds?.Specific, rhs.PlayerHeadTrackingActorIds?.Specific));
                 ret.DialogueSubtype = this.DialogueSubtype.Combine(rhs.DialogueSubtype);
-                ret.AnimArchType = this.AnimArchType.Combine(rhs.AnimArchType);
                 ret.AudioOutputOverride = this.AudioOutputOverride.Combine(rhs.AudioOutputOverride);
+                ret.AnimArchType = this.AnimArchType.Combine(rhs.AnimArchType);
                 ret.Unused = this.Unused.Combine(rhs.Unused, (l, r) => l.Combine(r));
                 return ret;
             }
@@ -2161,8 +2161,8 @@ namespace Mutagen.Bethesda.Fallout4
             public bool EmotionValue;
             public bool PlayerHeadTrackingActorIds;
             public bool DialogueSubtype;
-            public bool AnimArchType;
             public bool AudioOutputOverride;
+            public bool AnimArchType;
             public ScenePhaseUnusedData.TranslationMask? Unused;
             #endregion
 
@@ -2210,8 +2210,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.EmotionValue = defaultOn;
                 this.PlayerHeadTrackingActorIds = defaultOn;
                 this.DialogueSubtype = defaultOn;
-                this.AnimArchType = defaultOn;
                 this.AudioOutputOverride = defaultOn;
+                this.AnimArchType = defaultOn;
             }
 
             #endregion
@@ -2267,8 +2267,8 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((EmotionValue, null));
                 ret.Add((PlayerHeadTrackingActorIds, null));
                 ret.Add((DialogueSubtype, null));
-                ret.Add((AnimArchType, null));
                 ret.Add((AudioOutputOverride, null));
+                ret.Add((AnimArchType, null));
                 ret.Add((Unused != null ? Unused.OnOverall : DefaultOn, Unused?.GetCrystal()));
             }
 
@@ -2393,8 +2393,8 @@ namespace Mutagen.Bethesda.Fallout4
         new UInt32? EmotionValue { get; set; }
         new ExtendedList<Int32>? PlayerHeadTrackingActorIds { get; set; }
         new IFormLinkNullable<IKeywordGetter> DialogueSubtype { get; set; }
-        new IFormLinkNullable<IKeywordGetter> AnimArchType { get; set; }
         new IFormLinkNullable<ISoundOutputModelGetter> AudioOutputOverride { get; set; }
+        new IFormLinkNullable<IKeywordGetter> AnimArchType { get; set; }
         new ScenePhaseUnusedData? Unused { get; set; }
     }
 
@@ -2458,8 +2458,8 @@ namespace Mutagen.Bethesda.Fallout4
         UInt32? EmotionValue { get; }
         IReadOnlyList<Int32>? PlayerHeadTrackingActorIds { get; }
         IFormLinkNullableGetter<IKeywordGetter> DialogueSubtype { get; }
-        IFormLinkNullableGetter<IKeywordGetter> AnimArchType { get; }
         IFormLinkNullableGetter<ISoundOutputModelGetter> AudioOutputOverride { get; }
+        IFormLinkNullableGetter<IKeywordGetter> AnimArchType { get; }
         IScenePhaseUnusedDataGetter? Unused { get; }
 
     }
@@ -2670,8 +2670,8 @@ namespace Mutagen.Bethesda.Fallout4
         EmotionValue = 37,
         PlayerHeadTrackingActorIds = 38,
         DialogueSubtype = 39,
-        AnimArchType = 40,
-        AudioOutputOverride = 41,
+        AudioOutputOverride = 40,
+        AnimArchType = 41,
         Unused = 42,
     }
     #endregion
@@ -2850,8 +2850,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.EmotionValue = default;
             item.PlayerHeadTrackingActorIds = null;
             item.DialogueSubtype.Clear();
-            item.AnimArchType.Clear();
             item.AudioOutputOverride.Clear();
+            item.AnimArchType.Clear();
             item.Unused = null;
         }
         
@@ -2880,8 +2880,8 @@ namespace Mutagen.Bethesda.Fallout4
             obj.Topic.Relink(mapping);
             obj.OutputModel.Relink(mapping);
             obj.DialogueSubtype.Relink(mapping);
-            obj.AnimArchType.Relink(mapping);
             obj.AudioOutputOverride.Relink(mapping);
+            obj.AnimArchType.Relink(mapping);
         }
         
         #endregion
@@ -2983,8 +2983,8 @@ namespace Mutagen.Bethesda.Fallout4
                 (l, r) => l == r,
                 include);
             ret.DialogueSubtype = item.DialogueSubtype.Equals(rhs.DialogueSubtype);
-            ret.AnimArchType = item.AnimArchType.Equals(rhs.AnimArchType);
             ret.AudioOutputOverride = item.AudioOutputOverride.Equals(rhs.AudioOutputOverride);
+            ret.AnimArchType = item.AnimArchType.Equals(rhs.AnimArchType);
             ret.Unused = EqualsMaskHelper.EqualsHelper(
                 item.Unused,
                 rhs.Unused,
@@ -3252,13 +3252,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.DialogueSubtype.FormKeyNullable, "DialogueSubtype");
             }
-            if (printMask?.AnimArchType ?? true)
-            {
-                sb.AppendItem(item.AnimArchType.FormKeyNullable, "AnimArchType");
-            }
             if (printMask?.AudioOutputOverride ?? true)
             {
                 sb.AppendItem(item.AudioOutputOverride.FormKeyNullable, "AudioOutputOverride");
+            }
+            if (printMask?.AnimArchType ?? true)
+            {
+                sb.AppendItem(item.AnimArchType.FormKeyNullable, "AnimArchType");
             }
             if ((printMask?.Unused?.Overall ?? true)
                 && item.Unused is {} UnusedItem)
@@ -3442,13 +3442,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.DialogueSubtype.Equals(rhs.DialogueSubtype)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.AnimArchType) ?? true))
-            {
-                if (!lhs.AnimArchType.Equals(rhs.AnimArchType)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.AudioOutputOverride) ?? true))
             {
                 if (!lhs.AudioOutputOverride.Equals(rhs.AudioOutputOverride)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.AnimArchType) ?? true))
+            {
+                if (!lhs.AnimArchType.Equals(rhs.AnimArchType)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SceneAction_FieldIndex.Unused) ?? true))
             {
@@ -3570,8 +3570,8 @@ namespace Mutagen.Bethesda.Fallout4
                 }
             }
             hash.Add(item.DialogueSubtype);
-            hash.Add(item.AnimArchType);
             hash.Add(item.AudioOutputOverride);
+            hash.Add(item.AnimArchType);
             if (item.Unused is {} Unuseditem)
             {
                 hash.Add(Unuseditem);
@@ -3681,13 +3681,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 yield return DialogueSubtypeInfo;
             }
-            if (FormLinkInformation.TryFactory(obj.AnimArchType, out var AnimArchTypeInfo))
-            {
-                yield return AnimArchTypeInfo;
-            }
             if (FormLinkInformation.TryFactory(obj.AudioOutputOverride, out var AudioOutputOverrideInfo))
             {
                 yield return AudioOutputOverrideInfo;
+            }
+            if (FormLinkInformation.TryFactory(obj.AnimArchType, out var AnimArchTypeInfo))
+            {
+                yield return AnimArchTypeInfo;
             }
             yield break;
         }
@@ -3993,13 +3993,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.DialogueSubtype.SetTo(rhs.DialogueSubtype.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)SceneAction_FieldIndex.AnimArchType) ?? true))
-            {
-                item.AnimArchType.SetTo(rhs.AnimArchType.FormKeyNullable);
-            }
             if ((copyMask?.GetShouldTranslate((int)SceneAction_FieldIndex.AudioOutputOverride) ?? true))
             {
                 item.AudioOutputOverride.SetTo(rhs.AudioOutputOverride.FormKeyNullable);
+            }
+            if ((copyMask?.GetShouldTranslate((int)SceneAction_FieldIndex.AnimArchType) ?? true))
+            {
+                item.AnimArchType.SetTo(rhs.AnimArchType.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)SceneAction_FieldIndex.Unused) ?? true))
             {
@@ -4338,12 +4338,12 @@ namespace Mutagen.Bethesda.Fallout4
                 header: translationParams.ConvertToCustom(RecordTypes.VENC));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.AnimArchType,
-                header: translationParams.ConvertToCustom(RecordTypes.PNAM));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
                 item: item.AudioOutputOverride,
                 header: translationParams.ConvertToCustom(RecordTypes.ONAM));
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.AnimArchType,
+                header: translationParams.ConvertToCustom(RecordTypes.PNAM));
             if (item.Unused is {} UnusedItem)
             {
                 ((ScenePhaseUnusedDataBinaryWriteTranslation)((IBinaryItem)UnusedItem).BinaryWriteTranslator).Write(
@@ -4800,7 +4800,7 @@ namespace Mutagen.Bethesda.Fallout4
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)SceneAction_FieldIndex.Packages, nextRecordType);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)SceneAction_FieldIndex.DialogueSubtype)
+                    else if (lastParsed.ParsedIndex.Value <= (int)SceneAction_FieldIndex.AudioOutputOverride)
                     {
                         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AnimArchType");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -5197,13 +5197,13 @@ namespace Mutagen.Bethesda.Fallout4
         private int? _DialogueSubtypeLocation;
         public IFormLinkNullableGetter<IKeywordGetter> DialogueSubtype => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IKeywordGetter>(_package, _recordData, _DialogueSubtypeLocation);
         #endregion
-        #region AnimArchType
-        private int? _AnimArchTypeLocation;
-        public IFormLinkNullableGetter<IKeywordGetter> AnimArchType => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IKeywordGetter>(_package, _recordData, _AnimArchTypeLocation);
-        #endregion
         #region AudioOutputOverride
         private int? _AudioOutputOverrideLocation;
         public IFormLinkNullableGetter<ISoundOutputModelGetter> AudioOutputOverride => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISoundOutputModelGetter>(_package, _recordData, _AudioOutputOverrideLocation);
+        #endregion
+        #region AnimArchType
+        private int? _AnimArchTypeLocation;
+        public IFormLinkNullableGetter<IKeywordGetter> AnimArchType => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IKeywordGetter>(_package, _recordData, _AnimArchTypeLocation);
         #endregion
         public IScenePhaseUnusedDataGetter? Unused { get; private set; }
         partial void CustomFactoryEnd(
@@ -5532,7 +5532,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 translationParams: translationParams));
                         return new ParseResult((int)SceneAction_FieldIndex.Packages, type);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)SceneAction_FieldIndex.DialogueSubtype)
+                    else if (lastParsed.ParsedIndex.Value <= (int)SceneAction_FieldIndex.AudioOutputOverride)
                     {
                         _AnimArchTypeLocation = (stream.Position - offset);
                         return new ParseResult((int)SceneAction_FieldIndex.AnimArchType, type);

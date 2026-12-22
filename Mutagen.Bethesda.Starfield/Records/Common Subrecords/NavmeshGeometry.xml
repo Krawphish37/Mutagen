@@ -88,6 +88,8 @@
       </Int32>
     </Fields>
   </Object>
+  <!-- With bit 7 (Vertex1) or 8 (Vertex2) of Data set, the number is no vertex: it is past the navmesh's vertices (217,103 of 368,940 in three plugins), and looks like a place
+       along the edge, in 65535ths. Not tested in the game -->
   <Object name="NavmeshCover" objType="Subrecord">
     <Fields>
       <UInt16 name="Vertex1" />

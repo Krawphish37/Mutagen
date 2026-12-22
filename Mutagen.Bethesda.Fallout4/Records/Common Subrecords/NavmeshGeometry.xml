@@ -76,6 +76,8 @@
       </List>
     </Fields>
   </Object>
+  <!-- With bit 0 (Vertex1) or 1 (Vertex2) of Data set, the number is no vertex: it is past the navmesh's vertices (9,572 of the 9,594 that have one in DLCRobot.esm), and looks like a place
+       along the edge, in 65535ths. Not tested in the game -->
   <Object name="NavmeshCover" objType="Subrecord">
     <Fields>
       <UInt16 name="Vertex1" />
