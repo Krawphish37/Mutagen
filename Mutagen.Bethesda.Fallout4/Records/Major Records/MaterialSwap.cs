@@ -32,14 +32,13 @@ partial class MaterialSwapBinaryCreateTranslation
         var pos = frame.Position;
         // This runs before the record's own read inflates a compressed record: look into it inflated
         var scan = item.IsCompressed ? frame.Decompress() : frame;
-        scan.TryReadSubrecord(RecordTypes.EDID, out _);
         string? str = null;
-        while (scan.SpawnAll().TryScanToRecord(
-                   RecordTypes.FNAM, 
-                   out var foundRecord, 
-                   MaterialSubstitution_Registration.TriggerSpecs.AllRecordTypes))
+        // Every FNAM to the record's end, whatever stands between them
+        while (!scan.Complete)
         {
-            var fnamStr = foundRecord.AsString(frame.MetaData.Encodings.NonTranslated);
+            var subrecord = scan.ReadSubrecord();
+            if (subrecord.RecordType != RecordTypes.FNAM) continue;
+            var fnamStr = subrecord.AsString(frame.MetaData.Encodings.NonTranslated);
             if (str != null && !str.Equals(fnamStr))
             {
                 throw new MalformedDataException($"All FNAM strings should be the same");

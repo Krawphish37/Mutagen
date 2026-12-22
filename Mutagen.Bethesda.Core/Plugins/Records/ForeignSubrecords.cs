@@ -1,4 +1,6 @@
+using System.Buffers.Binary;
 using System.Collections.Concurrent;
+using System.Collections.Frozen;
 using System.Reflection;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -25,10 +27,10 @@ internal static class ForeignSubrecords
     /// <summary>While a record is read without its foreign subrecords: the units kept as unread, in that content</summary>
     [ThreadStatic] internal static List<Unit>? Kept;
 
-    private static readonly ConcurrentDictionary<Assembly, HashSet<int>?> KnownTypes = new();
+    private static readonly ConcurrentDictionary<Assembly, FrozenSet<int>?> KnownTypes = new();
 
     /// <summary>Every record and subrecord type the game's definitions and readers name (its RecordTypes class), and Core's</summary>
-    private static HashSet<int>? Known(ParsingMeta meta, object record)
+    private static FrozenSet<int>? Known(ParsingMeta meta, object record)
     {
         return meta.KnownSubrecordTypes ??= KnownTypes.GetOrAdd(record.GetType().Assembly, static assembly =>
         {
@@ -36,7 +38,7 @@ internal static class ForeignSubrecords
             var types = assembly.GetType($"{name}.Internals.RecordTypes");
             if (types == null) return null;
             var byHand = types.GetProperty("ReadByHand", BindingFlags.NonPublic | BindingFlags.Static)?.GetValue(null) as IEnumerable<RecordType>;
-            return Named(types).Concat(Named(typeof(RecordTypes))).Concat((byHand ?? []).Select(t => t.TypeInt)).ToHashSet();
+            return Named(types).Concat(Named(typeof(RecordTypes))).Concat((byHand ?? []).Select(t => t.TypeInt)).ToFrozenSet();
         });
     }
 
@@ -50,29 +52,33 @@ internal static class ForeignSubrecords
         where TStream : IMutagenReadStream
     {
         if (stream.MetaData.ThrowOnUnknown || Known(stream.MetaData, record) is not { } known) return null;
+        var length = checked((int)(end - stream.Position));
+        if (length <= 0) return null;
+        // Looked at where it is, before the stream moves again
+        return Find(stream.GetSpan(length, readSafe: false), known, stream.MetaData.Constants);
+    }
+
+    // Every record comes through here: a walk over the headers and nothing else
+    private static List<Unit>? Find(ReadOnlySpan<byte> content, FrozenSet<int> known, GameConstants constants)
+    {
         List<Unit>? ret = null;
-        var headerLength = stream.MetaData.Constants.SubConstants.HeaderLength;
-        var start = stream.Position;
-        var pos = start;
-        while (pos + headerLength <= end)
+        var headerLength = constants.SubConstants.HeaderLength;
+        var pos = 0;
+        while (pos + headerLength <= content.Length)
         {
-            stream.Position = pos;
-            var header = stream.GetSubrecordHeader();
+            var type = BinaryPrimitives.ReadInt32LittleEndian(content.Slice(pos));
             var unitStart = pos;
-            var next = pos + header.TotalLength;
-            if (header.RecordType == RecordTypes.XXXX && header.ContentLength == 4 && next + headerLength <= end)
+            long next = pos + headerLength + BinaryPrimitives.ReadUInt16LittleEndian(content.Slice(pos + 4));
+            if (type == RecordTypeInts.XXXX && next == pos + headerLength + 4 && next + headerLength <= content.Length)
             {
-                stream.Position = pos + headerLength;
-                var length = stream.ReadUInt32();
-                header = stream.GetSubrecordHeader();
-                next += headerLength + length;
+                type = BinaryPrimitives.ReadInt32LittleEndian(content.Slice((int)next));
+                next += headerLength + (long)BinaryPrimitives.ReadUInt32LittleEndian(content.Slice(pos + headerLength));
             }
             // A length past the record's end: no whole subrecord, so nothing is sure from here on
-            if (next > end) break;
-            if (!known.Contains(header.RecordTypeInt)) (ret ??= new()).Add(new Unit((int)(unitStart - start), (int)(next - start)));
-            pos = next;
+            if (next > content.Length) break;
+            if (!known.Contains(type)) (ret ??= new()).Add(new Unit(unitStart, (int)next));
+            pos = (int)next;
         }
-        stream.Position = start;
         return ret;
     }
 

@@ -91,7 +91,7 @@ public sealed class ParsingMeta
     public bool ThrowOnUnknown { get; set; }
 
     /// <summary>The subrecord types the game's definitions name (<see cref="Mutagen.Bethesda.Plugins.Records.ForeignSubrecords"/>)</summary>
-    internal HashSet<int>? KnownSubrecordTypes { get; set; }
+    internal System.Collections.Frozen.FrozenSet<int>? KnownSubrecordTypes { get; set; }
 
     public IFileSystem FileSystem { get; set; } = IFileSystemExt.DefaultFilesystem;
 

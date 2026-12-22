@@ -256,12 +256,14 @@ public static class RecordSpanExtensions
                 }
             }
 
-            overflow = null;
-
             if (breakOut)
             {
+                // An XXXX before it is that subrecord's, not one of those looked for
+                if (overflow is { } itsOwn) lenParsed = itsOwn.Location;
                 return ret;
             }
+
+            overflow = null;
 
             lenParsed += subMeta.TotalLength;
         }

@@ -8,7 +8,7 @@ public partial class RecordTypes
 {
     public static readonly RecordType RBPC = new("RBPC");
 
-    /// <summary>The types a hand-written reader works out instead of naming: the weather's cloud textures, 00TX on</summary>
+    /// <summary>The types a hand-written reader works out instead of naming: the weather's 29 cloud textures, 00TX to L0TX</summary>
     internal static IEnumerable<RecordType> ReadByHand =>
-        Enumerable.Range(0, WeatherBinaryCreateTranslation.NumLayersNew).Select(i => new RecordType(WeatherBinaryCreateTranslation.TextureIntBase + i));
+        Enumerable.Range(0, 29).Select(i => new RecordType(WeatherBinaryCreateTranslation.TextureIntBase + i));
 }
