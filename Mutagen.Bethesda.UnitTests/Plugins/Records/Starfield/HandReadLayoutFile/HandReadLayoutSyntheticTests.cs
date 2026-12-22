@@ -41,8 +41,8 @@ public class HandReadLayoutSyntheticTests
         "RecordINNR/ObjectRules/Switch/Case47",
         "RecordNAVI/SubRepeatNVMI/IfMore/RepeatUnknown2/U32Unknown7",
         "RecordNAVI/SubRepeatNVMI/IfMore/Switch/Default/ObjectUnknown3/RepeatUnknown3/P3I16.", "RecordNAVI/SubRepeatNVMI/IfMore/Switch/Case0/NullUnknown3",
-        "RecordNAVI/SubRepeatNVMI/IfMore/ObjectUnknown4/Switch/Case0/FormIDUnknown3",
-        "RecordNAVI/SubRepeatNVMI/IfMore/ObjectUnknown4/Switch/Default/ObjectGrid/I16X", "RecordNAVI/SubRepeatNVMI/IfMore/U8Unknown5",
+        "RecordNAVI/SubRepeatNVMI/IfMore/ObjectPathingCell/Switch/Case0/FormIDParentCell",
+        "RecordNAVI/SubRepeatNVMI/IfMore/ObjectPathingCell/Switch/Default/ObjectGrid/I16X", "RecordNAVI/SubRepeatNVMI/IfMore/U8Unknown5",
         "AnyRecordBFCB/SegmentsComponents/TypeSwitch/CaseVolumesComponent/SubVLMS/RepeatItems/ObjectEnder/Switch/Case11",
         // C57: the record header of every record written, and the plugin header
         "Header/I32MajorRecordFlagsRaw", "Header/BitIsDeleted", "Header/BitIsCompressed", "Header/ViewStarfieldMajorRecordFlags",
@@ -208,30 +208,30 @@ public class HandReadLayoutSyntheticTests
         mod.InstanceNamingRules.Add(new InstanceNamingRules(mod) { EditorID = "LayoutRulesFlora", Rules = new FloraInstanceNamingRules() });
         mod.InstanceNamingRules.Add(new InstanceNamingRules(mod) { EditorID = "LayoutRulesFurniture", Rules = new FurnitureInstanceNamingRules() });
 
-        // NVMI's tail both ways: with Unknown3 and a cell link in Unknown4, without Unknown3 and a grid in Unknown4; and an
+        // NVMI's tail both ways: with Unknown3 and a cell in PathingCell, without Unknown3 and a grid in PathingCell; and an
         // NVMI that ends after its linked doors
         var mapInfo = new NavigationMapInfo
         {
             Data = new byte[20],
             Unknown3 = new NavigationMapInfoUnknown3 { Unknown1 = new P3Float(1, 2, 3), Unknown2 = new P3Float(4, 5, 6) },
-            Unknown4 = new NavigationMapInfoUnknown4 { Unknown1 = 5 },
+            PathingCell = new NavmeshPathingCell { Unknown1 = 5 },
             Unknown5 = 2,
             Unknown = new byte[4],
         };
         mapInfo.Unknown3.Unknown3.Add(new P3Int16(1, 2, 3));
         mapInfo.Unknown3.Unknown4.Add(new P3Float(7, 8, 9));
-        mapInfo.Unknown4.Unknown3.SetTo(target);
+        mapInfo.PathingCell.ParentCell.SetTo(target);
         var entry = new NavigationMapInfoUnknown2 { Unknown1 = 1, Unknown4 = new P3Float(1, 1, 1), Unknown7 = 7 };
         entry.Unknown2.SetTo(target);
         mapInfo.Unknown2.Add(entry);
         var gridInfo = new NavigationMapInfo
         {
             Data = new byte[20],
-            Unknown4 = new NavigationMapInfoUnknown4 { Unknown1 = 6, Grid = new P2Int16(3, -4) },
+            PathingCell = new NavmeshPathingCell { Unknown1 = 6, Grid = new P2Int16(3, -4) },
             Unknown5 = 1,
             Unknown = new byte[4],
         };
-        gridInfo.Unknown4.Unknown2.SetTo(target);
+        gridInfo.PathingCell.ParentWorld.SetTo(target);
         var navi = new NavigationMeshInfoMap(mod) { EditorID = "LayoutNavi" };
         navi.MapInfos.Add(mapInfo);
         navi.MapInfos.Add(gridInfo);

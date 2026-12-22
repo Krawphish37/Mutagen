@@ -144,10 +144,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         INavigationMapInfoUnknown3Getter? INavigationMapInfoGetter.Unknown3 => this.Unknown3;
         #endregion
-        #region Unknown4
-        public NavigationMapInfoUnknown4 Unknown4 { get; set; } = new NavigationMapInfoUnknown4();
+        #region PathingCell
+        public NavmeshPathingCell PathingCell { get; set; } = new NavmeshPathingCell();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        INavigationMapInfoUnknown4Getter INavigationMapInfoGetter.Unknown4 => Unknown4;
+        INavmeshPathingCellGetter INavigationMapInfoGetter.PathingCell => PathingCell;
         #endregion
         #region Unknown5
         public Byte Unknown5 { get; set; } = default(Byte);
@@ -210,7 +210,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.LinkedDoors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>(initialValue, []);
                 this.Unknown2 = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMapInfoUnknown2.Mask<TItem>?>>?>(initialValue, []);
                 this.Unknown3 = new MaskItem<TItem, NavigationMapInfoUnknown3.Mask<TItem>?>(initialValue, new NavigationMapInfoUnknown3.Mask<TItem>(initialValue));
-                this.Unknown4 = new MaskItem<TItem, NavigationMapInfoUnknown4.Mask<TItem>?>(initialValue, new NavigationMapInfoUnknown4.Mask<TItem>(initialValue));
+                this.PathingCell = new MaskItem<TItem, NavmeshPathingCell.Mask<TItem>?>(initialValue, new NavmeshPathingCell.Mask<TItem>(initialValue));
                 this.Unknown5 = initialValue;
                 this.Unknown = initialValue;
             }
@@ -224,7 +224,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem LinkedDoors,
                 TItem Unknown2,
                 TItem Unknown3,
-                TItem Unknown4,
+                TItem PathingCell,
                 TItem Unknown5,
                 TItem Unknown)
             {
@@ -236,7 +236,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.LinkedDoors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>(LinkedDoors, []);
                 this.Unknown2 = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMapInfoUnknown2.Mask<TItem>?>>?>(Unknown2, []);
                 this.Unknown3 = new MaskItem<TItem, NavigationMapInfoUnknown3.Mask<TItem>?>(Unknown3, new NavigationMapInfoUnknown3.Mask<TItem>(Unknown3));
-                this.Unknown4 = new MaskItem<TItem, NavigationMapInfoUnknown4.Mask<TItem>?>(Unknown4, new NavigationMapInfoUnknown4.Mask<TItem>(Unknown4));
+                this.PathingCell = new MaskItem<TItem, NavmeshPathingCell.Mask<TItem>?>(PathingCell, new NavmeshPathingCell.Mask<TItem>(PathingCell));
                 this.Unknown5 = Unknown5;
                 this.Unknown = Unknown;
             }
@@ -258,7 +258,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>? LinkedDoors;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMapInfoUnknown2.Mask<TItem>?>>?>? Unknown2;
             public MaskItem<TItem, NavigationMapInfoUnknown3.Mask<TItem>?>? Unknown3 { get; set; }
-            public MaskItem<TItem, NavigationMapInfoUnknown4.Mask<TItem>?>? Unknown4 { get; set; }
+            public MaskItem<TItem, NavmeshPathingCell.Mask<TItem>?>? PathingCell { get; set; }
             public TItem Unknown5;
             public TItem Unknown;
             #endregion
@@ -281,7 +281,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.LinkedDoors, rhs.LinkedDoors)) return false;
                 if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
                 if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
-                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.PathingCell, rhs.PathingCell)) return false;
                 if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
@@ -297,7 +297,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.LinkedDoors);
                 hash.Add(this.Unknown2);
                 hash.Add(this.Unknown3);
-                hash.Add(this.Unknown4);
+                hash.Add(this.PathingCell);
                 hash.Add(this.Unknown5);
                 hash.Add(this.Unknown);
                 return hash.ToHashCode();
@@ -362,10 +362,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.Unknown3.Overall)) return false;
                     if (this.Unknown3.Specific != null && !this.Unknown3.Specific.All(eval)) return false;
                 }
-                if (Unknown4 != null)
+                if (PathingCell != null)
                 {
-                    if (!eval(this.Unknown4.Overall)) return false;
-                    if (this.Unknown4.Specific != null && !this.Unknown4.Specific.All(eval)) return false;
+                    if (!eval(this.PathingCell.Overall)) return false;
+                    if (this.PathingCell.Specific != null && !this.PathingCell.Specific.All(eval)) return false;
                 }
                 if (!eval(this.Unknown5)) return false;
                 if (!eval(this.Unknown)) return false;
@@ -430,10 +430,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.Unknown3.Overall)) return true;
                     if (this.Unknown3.Specific != null && this.Unknown3.Specific.Any(eval)) return true;
                 }
-                if (Unknown4 != null)
+                if (PathingCell != null)
                 {
-                    if (eval(this.Unknown4.Overall)) return true;
-                    if (this.Unknown4.Specific != null && this.Unknown4.Specific.Any(eval)) return true;
+                    if (eval(this.PathingCell.Overall)) return true;
+                    if (this.PathingCell.Specific != null && this.PathingCell.Specific.Any(eval)) return true;
                 }
                 if (eval(this.Unknown5)) return true;
                 if (eval(this.Unknown)) return true;
@@ -513,7 +513,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Unknown3 = this.Unknown3 == null ? null : new MaskItem<R, NavigationMapInfoUnknown3.Mask<R>?>(eval(this.Unknown3.Overall), this.Unknown3.Specific?.Translate(eval));
-                obj.Unknown4 = this.Unknown4 == null ? null : new MaskItem<R, NavigationMapInfoUnknown4.Mask<R>?>(eval(this.Unknown4.Overall), this.Unknown4.Specific?.Translate(eval));
+                obj.PathingCell = this.PathingCell == null ? null : new MaskItem<R, NavmeshPathingCell.Mask<R>?>(eval(this.PathingCell.Overall), this.PathingCell.Specific?.Translate(eval));
                 obj.Unknown5 = eval(this.Unknown5);
                 obj.Unknown = eval(this.Unknown);
             }
@@ -630,9 +630,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Unknown3?.Print(sb);
                     }
-                    if (printMask?.Unknown4?.Overall ?? true)
+                    if (printMask?.PathingCell?.Overall ?? true)
                     {
-                        Unknown4?.Print(sb);
+                        PathingCell?.Print(sb);
                     }
                     if (printMask?.Unknown5 ?? true)
                     {
@@ -674,7 +674,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>? LinkedDoors;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMapInfoUnknown2.ErrorMask?>>?>? Unknown2;
             public MaskItem<Exception?, NavigationMapInfoUnknown3.ErrorMask?>? Unknown3;
-            public MaskItem<Exception?, NavigationMapInfoUnknown4.ErrorMask?>? Unknown4;
+            public MaskItem<Exception?, NavmeshPathingCell.ErrorMask?>? PathingCell;
             public Exception? Unknown5;
             public Exception? Unknown;
             #endregion
@@ -701,8 +701,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Unknown2;
                     case NavigationMapInfo_FieldIndex.Unknown3:
                         return Unknown3;
-                    case NavigationMapInfo_FieldIndex.Unknown4:
-                        return Unknown4;
+                    case NavigationMapInfo_FieldIndex.PathingCell:
+                        return PathingCell;
                     case NavigationMapInfo_FieldIndex.Unknown5:
                         return Unknown5;
                     case NavigationMapInfo_FieldIndex.Unknown:
@@ -741,8 +741,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMapInfo_FieldIndex.Unknown3:
                         this.Unknown3 = new MaskItem<Exception?, NavigationMapInfoUnknown3.ErrorMask?>(ex, null);
                         break;
-                    case NavigationMapInfo_FieldIndex.Unknown4:
-                        this.Unknown4 = new MaskItem<Exception?, NavigationMapInfoUnknown4.ErrorMask?>(ex, null);
+                    case NavigationMapInfo_FieldIndex.PathingCell:
+                        this.PathingCell = new MaskItem<Exception?, NavmeshPathingCell.ErrorMask?>(ex, null);
                         break;
                     case NavigationMapInfo_FieldIndex.Unknown5:
                         this.Unknown5 = ex;
@@ -784,8 +784,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMapInfo_FieldIndex.Unknown3:
                         this.Unknown3 = (MaskItem<Exception?, NavigationMapInfoUnknown3.ErrorMask?>?)obj;
                         break;
-                    case NavigationMapInfo_FieldIndex.Unknown4:
-                        this.Unknown4 = (MaskItem<Exception?, NavigationMapInfoUnknown4.ErrorMask?>?)obj;
+                    case NavigationMapInfo_FieldIndex.PathingCell:
+                        this.PathingCell = (MaskItem<Exception?, NavmeshPathingCell.ErrorMask?>?)obj;
                         break;
                     case NavigationMapInfo_FieldIndex.Unknown5:
                         this.Unknown5 = (Exception?)obj;
@@ -809,7 +809,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (LinkedDoors != null) return true;
                 if (Unknown2 != null) return true;
                 if (Unknown3 != null) return true;
-                if (Unknown4 != null) return true;
+                if (PathingCell != null) return true;
                 if (Unknown5 != null) return true;
                 if (Unknown != null) return true;
                 return false;
@@ -923,7 +923,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 Unknown3?.Print(sb);
-                Unknown4?.Print(sb);
+                PathingCell?.Print(sb);
                 {
                     sb.AppendItem(Unknown5, "Unknown5");
                 }
@@ -946,7 +946,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.LinkedDoors = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.LinkedDoors?.Overall, rhs.LinkedDoors?.Overall), Noggog.ExceptionExt.Combine(this.LinkedDoors?.Specific, rhs.LinkedDoors?.Specific));
                 ret.Unknown2 = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMapInfoUnknown2.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Unknown2?.Overall, rhs.Unknown2?.Overall), Noggog.ExceptionExt.Combine(this.Unknown2?.Specific, rhs.Unknown2?.Specific));
                 ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3, (l, r) => l.Combine(r));
-                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4, (l, r) => l.Combine(r));
+                ret.PathingCell = this.PathingCell.Combine(rhs.PathingCell, (l, r) => l.Combine(r));
                 ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
@@ -980,7 +980,7 @@ namespace Mutagen.Bethesda.Starfield
             public LinkedDoor.TranslationMask? LinkedDoors;
             public NavigationMapInfoUnknown2.TranslationMask? Unknown2;
             public NavigationMapInfoUnknown3.TranslationMask? Unknown3;
-            public NavigationMapInfoUnknown4.TranslationMask? Unknown4;
+            public NavmeshPathingCell.TranslationMask? PathingCell;
             public bool Unknown5;
             public bool Unknown;
             #endregion
@@ -1022,7 +1022,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((LinkedDoors == null ? DefaultOn : !LinkedDoors.GetCrystal().CopyNothing, LinkedDoors?.GetCrystal()));
                 ret.Add((Unknown2 == null ? DefaultOn : !Unknown2.GetCrystal().CopyNothing, Unknown2?.GetCrystal()));
                 ret.Add((Unknown3 != null ? Unknown3.OnOverall : DefaultOn, Unknown3?.GetCrystal()));
-                ret.Add((Unknown4 != null ? Unknown4.OnOverall : DefaultOn, Unknown4?.GetCrystal()));
+                ret.Add((PathingCell != null ? PathingCell.OnOverall : DefaultOn, PathingCell?.GetCrystal()));
                 ret.Add((Unknown5, null));
                 ret.Add((Unknown, null));
             }
@@ -1116,7 +1116,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<LinkedDoor> LinkedDoors { get; }
         new ExtendedList<NavigationMapInfoUnknown2> Unknown2 { get; }
         new NavigationMapInfoUnknown3? Unknown3 { get; set; }
-        new NavigationMapInfoUnknown4 Unknown4 { get; set; }
+        new NavmeshPathingCell PathingCell { get; set; }
         new Byte Unknown5 { get; set; }
         new MemorySlice<Byte> Unknown { get; set; }
     }
@@ -1142,7 +1142,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<ILinkedDoorGetter> LinkedDoors { get; }
         IReadOnlyList<INavigationMapInfoUnknown2Getter> Unknown2 { get; }
         INavigationMapInfoUnknown3Getter? Unknown3 { get; }
-        INavigationMapInfoUnknown4Getter Unknown4 { get; }
+        INavmeshPathingCellGetter PathingCell { get; }
         Byte Unknown5 { get; }
         ReadOnlyMemorySlice<Byte> Unknown { get; }
 
@@ -1322,7 +1322,7 @@ namespace Mutagen.Bethesda.Starfield
         LinkedDoors = 5,
         Unknown2 = 6,
         Unknown3 = 7,
-        Unknown4 = 8,
+        PathingCell = 8,
         Unknown5 = 9,
         Unknown = 10,
     }
@@ -1418,7 +1418,7 @@ namespace Mutagen.Bethesda.Starfield
             item.LinkedDoors.Clear();
             item.Unknown2.Clear();
             item.Unknown3 = null;
-            item.Unknown4.Clear();
+            item.PathingCell.Clear();
             item.Unknown5 = default(Byte);
             item.Unknown = [];
         }
@@ -1432,7 +1432,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.LinkedDoors.RemapLinks(mapping);
             if (obj.Versioning.HasFlag(NavigationMapInfo.VersioningBreaks.Break0)) return;
             obj.Unknown2.RemapLinks(mapping);
-            obj.Unknown4.RemapLinks(mapping);
+            obj.PathingCell.RemapLinks(mapping);
         }
         
         #endregion
@@ -1505,7 +1505,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Unknown3,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Unknown4 = MaskItemExt.Factory(item.Unknown4.GetEqualsMask(rhs.Unknown4, include), include);
+            ret.PathingCell = MaskItemExt.Factory(item.PathingCell.GetEqualsMask(rhs.PathingCell, include), include);
             ret.Unknown5 = item.Unknown5 == rhs.Unknown5;
             ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
@@ -1625,9 +1625,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 Unknown3Item?.Print(sb, "Unknown3");
             }
-            if (printMask?.Unknown4?.Overall ?? true)
+            if (printMask?.PathingCell?.Overall ?? true)
             {
-                item.Unknown4?.Print(sb, "Unknown4");
+                item.PathingCell?.Print(sb, "PathingCell");
             }
             if (printMask?.Unknown5 ?? true)
             {
@@ -1682,13 +1682,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isUnknown3Equal) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.PathingCell) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Unknown4, rhs.Unknown4, out var lhsUnknown4, out var rhsUnknown4, out var isUnknown4Equal))
+                if (EqualsMaskHelper.RefEquality(lhs.PathingCell, rhs.PathingCell, out var lhsPathingCell, out var rhsPathingCell, out var isPathingCellEqual))
                 {
-                    if (!((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)lhsUnknown4).CommonInstance()!).Equals(lhsUnknown4, rhsUnknown4, equalsMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.Unknown4))) return false;
+                    if (!((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)lhsPathingCell).CommonInstance()!).Equals(lhsPathingCell, rhsPathingCell, equalsMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.PathingCell))) return false;
                 }
-                else if (!isUnknown4Equal) return false;
+                else if (!isPathingCellEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown5) ?? true))
             {
@@ -1727,7 +1727,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Unknown3item);
             }
-            hash.Add(item.Unknown4);
+            hash.Add(item.PathingCell);
             hash.Add(item.Unknown5);
             hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
@@ -1762,7 +1762,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return FormLinkInformation.Factory(item);
             }
-            foreach (var item in obj.Unknown4.EnumerateFormLinks(iterateNestedRecords))
+            foreach (var item in obj.PathingCell.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }
@@ -1909,15 +1909,15 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.PathingCell) ?? true))
             {
-                errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.Unknown4);
+                errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.PathingCell);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown4) ?? true))
+                    if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.PathingCell) ?? true))
                     {
-                        item.Unknown4 = rhs.Unknown4.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.Unknown4),
+                        item.PathingCell = rhs.PathingCell.DeepCopy(
+                            copyMask: copyMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.PathingCell),
                             errorMask: errorMask);
                     }
                 }

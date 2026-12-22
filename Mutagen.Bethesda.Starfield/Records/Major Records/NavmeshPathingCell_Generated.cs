@@ -39,13 +39,13 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class NavigationMapInfoUnknown4 :
-        IEquatable<INavigationMapInfoUnknown4Getter>,
-        ILoquiObjectSetter<NavigationMapInfoUnknown4>,
-        INavigationMapInfoUnknown4
+    public partial class NavmeshPathingCell :
+        IEquatable<INavmeshPathingCellGetter>,
+        ILoquiObjectSetter<NavmeshPathingCell>,
+        INavmeshPathingCell
     {
         #region Ctor
-        public NavigationMapInfoUnknown4()
+        public NavmeshPathingCell()
         {
             CustomCtor();
         }
@@ -55,25 +55,25 @@ namespace Mutagen.Bethesda.Starfield
         #region Unknown1
         public UInt32 Unknown1 { get; set; } = default(UInt32);
         #endregion
-        #region Unknown2
-        private readonly IFormLink<IStarfieldMajorRecordGetter> _Unknown2 = new FormLink<IStarfieldMajorRecordGetter>();
-        public IFormLink<IStarfieldMajorRecordGetter> Unknown2
+        #region ParentWorld
+        private readonly IFormLink<IStarfieldMajorRecordGetter> _ParentWorld = new FormLink<IStarfieldMajorRecordGetter>();
+        public IFormLink<IStarfieldMajorRecordGetter> ParentWorld
         {
-            get => _Unknown2;
-            set => _Unknown2.SetTo(value);
+            get => _ParentWorld;
+            set => _ParentWorld.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IStarfieldMajorRecordGetter> INavigationMapInfoUnknown4Getter.Unknown2 => this.Unknown2;
+        IFormLinkGetter<IStarfieldMajorRecordGetter> INavmeshPathingCellGetter.ParentWorld => this.ParentWorld;
         #endregion
-        #region Unknown3
-        private readonly IFormLink<ICellGetter> _Unknown3 = new FormLink<ICellGetter>();
-        public IFormLink<ICellGetter> Unknown3
+        #region ParentCell
+        private readonly IFormLink<ICellGetter> _ParentCell = new FormLink<ICellGetter>();
+        public IFormLink<ICellGetter> ParentCell
         {
-            get => _Unknown3;
-            set => _Unknown3.SetTo(value);
+            get => _ParentCell;
+            set => _ParentCell.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<ICellGetter> INavigationMapInfoUnknown4Getter.Unknown3 => this.Unknown3;
+        IFormLinkGetter<ICellGetter> INavmeshPathingCellGetter.ParentCell => this.ParentCell;
         #endregion
         #region Grid
         public P2Int16 Grid { get; set; } = default(P2Int16);
@@ -85,7 +85,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            NavigationMapInfoUnknown4MixIn.Print(
+            NavmeshPathingCellMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -96,16 +96,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not INavigationMapInfoUnknown4Getter rhs) return false;
-            return ((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not INavmeshPathingCellGetter rhs) return false;
+            return ((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(INavigationMapInfoUnknown4Getter? obj)
+        public bool Equals(INavmeshPathingCellGetter? obj)
         {
-            return ((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -118,20 +118,20 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Unknown1 = initialValue;
-                this.Unknown2 = initialValue;
-                this.Unknown3 = initialValue;
+                this.ParentWorld = initialValue;
+                this.ParentCell = initialValue;
                 this.Grid = initialValue;
             }
 
             public Mask(
                 TItem Unknown1,
-                TItem Unknown2,
-                TItem Unknown3,
+                TItem ParentWorld,
+                TItem ParentCell,
                 TItem Grid)
             {
                 this.Unknown1 = Unknown1;
-                this.Unknown2 = Unknown2;
-                this.Unknown3 = Unknown3;
+                this.ParentWorld = ParentWorld;
+                this.ParentCell = ParentCell;
                 this.Grid = Grid;
             }
 
@@ -145,8 +145,8 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Unknown1;
-            public TItem Unknown2;
-            public TItem Unknown3;
+            public TItem ParentWorld;
+            public TItem ParentCell;
             public TItem Grid;
             #endregion
 
@@ -161,8 +161,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
-                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.ParentWorld, rhs.ParentWorld)) return false;
+                if (!object.Equals(this.ParentCell, rhs.ParentCell)) return false;
                 if (!object.Equals(this.Grid, rhs.Grid)) return false;
                 return true;
             }
@@ -170,8 +170,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Unknown1);
-                hash.Add(this.Unknown2);
-                hash.Add(this.Unknown3);
+                hash.Add(this.ParentWorld);
+                hash.Add(this.ParentCell);
                 hash.Add(this.Grid);
                 return hash.ToHashCode();
             }
@@ -182,8 +182,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Unknown1)) return false;
-                if (!eval(this.Unknown2)) return false;
-                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.ParentWorld)) return false;
+                if (!eval(this.ParentCell)) return false;
                 if (!eval(this.Grid)) return false;
                 return true;
             }
@@ -193,8 +193,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Unknown1)) return true;
-                if (eval(this.Unknown2)) return true;
-                if (eval(this.Unknown3)) return true;
+                if (eval(this.ParentWorld)) return true;
+                if (eval(this.ParentCell)) return true;
                 if (eval(this.Grid)) return true;
                 return false;
             }
@@ -203,7 +203,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new NavigationMapInfoUnknown4.Mask<R>();
+                var ret = new NavmeshPathingCell.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
@@ -211,8 +211,8 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Unknown1 = eval(this.Unknown1);
-                obj.Unknown2 = eval(this.Unknown2);
-                obj.Unknown3 = eval(this.Unknown3);
+                obj.ParentWorld = eval(this.ParentWorld);
+                obj.ParentCell = eval(this.ParentCell);
                 obj.Grid = eval(this.Grid);
             }
             #endregion
@@ -220,29 +220,29 @@ namespace Mutagen.Bethesda.Starfield
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(NavigationMapInfoUnknown4.Mask<bool>? printMask = null)
+            public string Print(NavmeshPathingCell.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, NavigationMapInfoUnknown4.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, NavmeshPathingCell.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(NavigationMapInfoUnknown4.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(NavmeshPathingCell.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
                     if (printMask?.Unknown1 ?? true)
                     {
                         sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.ParentWorld ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(ParentWorld, "ParentWorld");
                     }
-                    if (printMask?.Unknown3 ?? true)
+                    if (printMask?.ParentCell ?? true)
                     {
-                        sb.AppendItem(Unknown3, "Unknown3");
+                        sb.AppendItem(ParentCell, "ParentCell");
                     }
                     if (printMask?.Grid ?? true)
                     {
@@ -273,24 +273,24 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Unknown1;
-            public Exception? Unknown2;
-            public Exception? Unknown3;
+            public Exception? ParentWorld;
+            public Exception? ParentCell;
             public Exception? Grid;
             #endregion
 
             #region IErrorMask
             public object? GetNthMask(int index)
             {
-                NavigationMapInfoUnknown4_FieldIndex enu = (NavigationMapInfoUnknown4_FieldIndex)index;
+                NavmeshPathingCell_FieldIndex enu = (NavmeshPathingCell_FieldIndex)index;
                 switch (enu)
                 {
-                    case NavigationMapInfoUnknown4_FieldIndex.Unknown1:
+                    case NavmeshPathingCell_FieldIndex.Unknown1:
                         return Unknown1;
-                    case NavigationMapInfoUnknown4_FieldIndex.Unknown2:
-                        return Unknown2;
-                    case NavigationMapInfoUnknown4_FieldIndex.Unknown3:
-                        return Unknown3;
-                    case NavigationMapInfoUnknown4_FieldIndex.Grid:
+                    case NavmeshPathingCell_FieldIndex.ParentWorld:
+                        return ParentWorld;
+                    case NavmeshPathingCell_FieldIndex.ParentCell:
+                        return ParentCell;
+                    case NavmeshPathingCell_FieldIndex.Grid:
                         return Grid;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -299,19 +299,19 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthException(int index, Exception ex)
             {
-                NavigationMapInfoUnknown4_FieldIndex enu = (NavigationMapInfoUnknown4_FieldIndex)index;
+                NavmeshPathingCell_FieldIndex enu = (NavmeshPathingCell_FieldIndex)index;
                 switch (enu)
                 {
-                    case NavigationMapInfoUnknown4_FieldIndex.Unknown1:
+                    case NavmeshPathingCell_FieldIndex.Unknown1:
                         this.Unknown1 = ex;
                         break;
-                    case NavigationMapInfoUnknown4_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case NavmeshPathingCell_FieldIndex.ParentWorld:
+                        this.ParentWorld = ex;
                         break;
-                    case NavigationMapInfoUnknown4_FieldIndex.Unknown3:
-                        this.Unknown3 = ex;
+                    case NavmeshPathingCell_FieldIndex.ParentCell:
+                        this.ParentCell = ex;
                         break;
-                    case NavigationMapInfoUnknown4_FieldIndex.Grid:
+                    case NavmeshPathingCell_FieldIndex.Grid:
                         this.Grid = ex;
                         break;
                     default:
@@ -321,19 +321,19 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthMask(int index, object obj)
             {
-                NavigationMapInfoUnknown4_FieldIndex enu = (NavigationMapInfoUnknown4_FieldIndex)index;
+                NavmeshPathingCell_FieldIndex enu = (NavmeshPathingCell_FieldIndex)index;
                 switch (enu)
                 {
-                    case NavigationMapInfoUnknown4_FieldIndex.Unknown1:
+                    case NavmeshPathingCell_FieldIndex.Unknown1:
                         this.Unknown1 = (Exception?)obj;
                         break;
-                    case NavigationMapInfoUnknown4_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case NavmeshPathingCell_FieldIndex.ParentWorld:
+                        this.ParentWorld = (Exception?)obj;
                         break;
-                    case NavigationMapInfoUnknown4_FieldIndex.Unknown3:
-                        this.Unknown3 = (Exception?)obj;
+                    case NavmeshPathingCell_FieldIndex.ParentCell:
+                        this.ParentCell = (Exception?)obj;
                         break;
-                    case NavigationMapInfoUnknown4_FieldIndex.Grid:
+                    case NavmeshPathingCell_FieldIndex.Grid:
                         this.Grid = (Exception?)obj;
                         break;
                     default:
@@ -345,8 +345,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Unknown1 != null) return true;
-                if (Unknown2 != null) return true;
-                if (Unknown3 != null) return true;
+                if (ParentWorld != null) return true;
+                if (ParentCell != null) return true;
                 if (Grid != null) return true;
                 return false;
             }
@@ -377,10 +377,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(ParentWorld, "ParentWorld");
                 }
                 {
-                    sb.AppendItem(Unknown3, "Unknown3");
+                    sb.AppendItem(ParentCell, "ParentCell");
                 }
                 {
                     sb.AppendItem(Grid, "Grid");
@@ -394,8 +394,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
-                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.ParentWorld = this.ParentWorld.Combine(rhs.ParentWorld);
+                ret.ParentCell = this.ParentCell.Combine(rhs.ParentCell);
                 ret.Grid = this.Grid.Combine(rhs.Grid);
                 return ret;
             }
@@ -421,8 +421,8 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Unknown1;
-            public bool Unknown2;
-            public bool Unknown3;
+            public bool ParentWorld;
+            public bool ParentCell;
             public bool Grid;
             #endregion
 
@@ -434,8 +434,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Unknown1 = defaultOn;
-                this.Unknown2 = defaultOn;
-                this.Unknown3 = defaultOn;
+                this.ParentWorld = defaultOn;
+                this.ParentCell = defaultOn;
                 this.Grid = defaultOn;
             }
 
@@ -453,8 +453,8 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Unknown1, null));
-                ret.Add((Unknown2, null));
-                ret.Add((Unknown3, null));
+                ret.Add((ParentWorld, null));
+                ret.Add((ParentCell, null));
                 ret.Add((Grid, null));
             }
 
@@ -467,31 +467,31 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => NavigationMapInfoUnknown4Common.Instance.EnumerateFormLinks(this, iterateNestedRecords);
-        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => NavigationMapInfoUnknown4SetterCommon.Instance.RemapLinks(this, mapping);
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => NavmeshPathingCellCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => NavmeshPathingCellSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
 
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => NavigationMapInfoUnknown4BinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => NavmeshPathingCellBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((NavigationMapInfoUnknown4BinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((NavmeshPathingCellBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public static NavigationMapInfoUnknown4 CreateFromBinary(
+        public static NavmeshPathingCell CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new NavigationMapInfoUnknown4();
-            ((NavigationMapInfoUnknown4SetterCommon)((INavigationMapInfoUnknown4Getter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new NavmeshPathingCell();
+            ((NavmeshPathingCellSetterCommon)((INavmeshPathingCellGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -502,7 +502,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out NavigationMapInfoUnknown4 item,
+            out NavmeshPathingCell item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -517,34 +517,34 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((NavigationMapInfoUnknown4SetterCommon)((INavigationMapInfoUnknown4Getter)this).CommonSetterInstance()!).Clear(this);
+            ((NavmeshPathingCellSetterCommon)((INavmeshPathingCellGetter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static NavigationMapInfoUnknown4 GetNew()
+        internal static NavmeshPathingCell GetNew()
         {
-            return new NavigationMapInfoUnknown4();
+            return new NavmeshPathingCell();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface INavigationMapInfoUnknown4 :
+    public partial interface INavmeshPathingCell :
         IFormLinkContainer,
-        ILoquiObjectSetter<INavigationMapInfoUnknown4>,
-        INavigationMapInfoUnknown4Getter
+        ILoquiObjectSetter<INavmeshPathingCell>,
+        INavmeshPathingCellGetter
     {
         new UInt32 Unknown1 { get; set; }
-        new IFormLink<IStarfieldMajorRecordGetter> Unknown2 { get; set; }
-        new IFormLink<ICellGetter> Unknown3 { get; set; }
+        new IFormLink<IStarfieldMajorRecordGetter> ParentWorld { get; set; }
+        new IFormLink<ICellGetter> ParentCell { get; set; }
         new P2Int16 Grid { get; set; }
     }
 
-    public partial interface INavigationMapInfoUnknown4Getter :
+    public partial interface INavmeshPathingCellGetter :
         ILoquiObject,
         IBinaryItem,
         IFormLinkContainerGetter,
-        ILoquiObject<INavigationMapInfoUnknown4Getter>
+        ILoquiObject<INavmeshPathingCellGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -552,10 +552,10 @@ namespace Mutagen.Bethesda.Starfield
         object? CommonSetterInstance();
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
-        static ILoquiRegistration StaticRegistration => NavigationMapInfoUnknown4_Registration.Instance;
+        static ILoquiRegistration StaticRegistration => NavmeshPathingCell_Registration.Instance;
         UInt32 Unknown1 { get; }
-        IFormLinkGetter<IStarfieldMajorRecordGetter> Unknown2 { get; }
-        IFormLinkGetter<ICellGetter> Unknown3 { get; }
+        IFormLinkGetter<IStarfieldMajorRecordGetter> ParentWorld { get; }
+        IFormLinkGetter<ICellGetter> ParentCell { get; }
         P2Int16 Grid { get; }
 
     }
@@ -563,42 +563,42 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common MixIn
-    public static partial class NavigationMapInfoUnknown4MixIn
+    public static partial class NavmeshPathingCellMixIn
     {
-        public static void Clear(this INavigationMapInfoUnknown4 item)
+        public static void Clear(this INavmeshPathingCell item)
         {
-            ((NavigationMapInfoUnknown4SetterCommon)((INavigationMapInfoUnknown4Getter)item).CommonSetterInstance()!).Clear(item: item);
+            ((NavmeshPathingCellSetterCommon)((INavmeshPathingCellGetter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static NavigationMapInfoUnknown4.Mask<bool> GetEqualsMask(
-            this INavigationMapInfoUnknown4Getter item,
-            INavigationMapInfoUnknown4Getter rhs,
+        public static NavmeshPathingCell.Mask<bool> GetEqualsMask(
+            this INavmeshPathingCellGetter item,
+            INavmeshPathingCellGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)item).CommonInstance()!).GetEqualsMask(
+            return ((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this INavigationMapInfoUnknown4Getter item,
+            this INavmeshPathingCellGetter item,
             string? name = null,
-            NavigationMapInfoUnknown4.Mask<bool>? printMask = null)
+            NavmeshPathingCell.Mask<bool>? printMask = null)
         {
-            return ((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)item).CommonInstance()!).Print(
+            return ((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this INavigationMapInfoUnknown4Getter item,
+            this INavmeshPathingCellGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            NavigationMapInfoUnknown4.Mask<bool>? printMask = null)
+            NavmeshPathingCell.Mask<bool>? printMask = null)
         {
-            ((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)item).CommonInstance()!).Print(
+            ((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -606,21 +606,21 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this INavigationMapInfoUnknown4Getter item,
-            INavigationMapInfoUnknown4Getter rhs,
-            NavigationMapInfoUnknown4.TranslationMask? equalsMask = null)
+            this INavmeshPathingCellGetter item,
+            INavmeshPathingCellGetter rhs,
+            NavmeshPathingCell.TranslationMask? equalsMask = null)
         {
-            return ((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)item).CommonInstance()!).Equals(
+            return ((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this INavigationMapInfoUnknown4 lhs,
-            INavigationMapInfoUnknown4Getter rhs)
+            this INavmeshPathingCell lhs,
+            INavmeshPathingCellGetter rhs)
         {
-            ((NavigationMapInfoUnknown4SetterTranslationCommon)((INavigationMapInfoUnknown4Getter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NavmeshPathingCellSetterTranslationCommon)((INavmeshPathingCellGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -629,11 +629,11 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this INavigationMapInfoUnknown4 lhs,
-            INavigationMapInfoUnknown4Getter rhs,
-            NavigationMapInfoUnknown4.TranslationMask? copyMask = null)
+            this INavmeshPathingCell lhs,
+            INavmeshPathingCellGetter rhs,
+            NavmeshPathingCell.TranslationMask? copyMask = null)
         {
-            ((NavigationMapInfoUnknown4SetterTranslationCommon)((INavigationMapInfoUnknown4Getter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NavmeshPathingCellSetterTranslationCommon)((INavmeshPathingCellGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -642,28 +642,28 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this INavigationMapInfoUnknown4 lhs,
-            INavigationMapInfoUnknown4Getter rhs,
-            out NavigationMapInfoUnknown4.ErrorMask errorMask,
-            NavigationMapInfoUnknown4.TranslationMask? copyMask = null)
+            this INavmeshPathingCell lhs,
+            INavmeshPathingCellGetter rhs,
+            out NavmeshPathingCell.ErrorMask errorMask,
+            NavmeshPathingCell.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((NavigationMapInfoUnknown4SetterTranslationCommon)((INavigationMapInfoUnknown4Getter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NavmeshPathingCellSetterTranslationCommon)((INavmeshPathingCellGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = NavigationMapInfoUnknown4.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = NavmeshPathingCell.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this INavigationMapInfoUnknown4 lhs,
-            INavigationMapInfoUnknown4Getter rhs,
+            this INavmeshPathingCell lhs,
+            INavmeshPathingCellGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((NavigationMapInfoUnknown4SetterTranslationCommon)((INavigationMapInfoUnknown4Getter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((NavmeshPathingCellSetterTranslationCommon)((INavmeshPathingCellGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -671,32 +671,32 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static NavigationMapInfoUnknown4 DeepCopy(
-            this INavigationMapInfoUnknown4Getter item,
-            NavigationMapInfoUnknown4.TranslationMask? copyMask = null)
+        public static NavmeshPathingCell DeepCopy(
+            this INavmeshPathingCellGetter item,
+            NavmeshPathingCell.TranslationMask? copyMask = null)
         {
-            return ((NavigationMapInfoUnknown4SetterTranslationCommon)((INavigationMapInfoUnknown4Getter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((NavmeshPathingCellSetterTranslationCommon)((INavmeshPathingCellGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static NavigationMapInfoUnknown4 DeepCopy(
-            this INavigationMapInfoUnknown4Getter item,
-            out NavigationMapInfoUnknown4.ErrorMask errorMask,
-            NavigationMapInfoUnknown4.TranslationMask? copyMask = null)
+        public static NavmeshPathingCell DeepCopy(
+            this INavmeshPathingCellGetter item,
+            out NavmeshPathingCell.ErrorMask errorMask,
+            NavmeshPathingCell.TranslationMask? copyMask = null)
         {
-            return ((NavigationMapInfoUnknown4SetterTranslationCommon)((INavigationMapInfoUnknown4Getter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((NavmeshPathingCellSetterTranslationCommon)((INavmeshPathingCellGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static NavigationMapInfoUnknown4 DeepCopy(
-            this INavigationMapInfoUnknown4Getter item,
+        public static NavmeshPathingCell DeepCopy(
+            this INavmeshPathingCellGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((NavigationMapInfoUnknown4SetterTranslationCommon)((INavigationMapInfoUnknown4Getter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((NavmeshPathingCellSetterTranslationCommon)((INavmeshPathingCellGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
@@ -704,11 +704,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this INavigationMapInfoUnknown4 item,
+            this INavmeshPathingCell item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((NavigationMapInfoUnknown4SetterCommon)((INavigationMapInfoUnknown4Getter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((NavmeshPathingCellSetterCommon)((INavmeshPathingCellGetter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -724,19 +724,19 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum NavigationMapInfoUnknown4_FieldIndex
+    internal enum NavmeshPathingCell_FieldIndex
     {
         Unknown1 = 0,
-        Unknown2 = 1,
-        Unknown3 = 2,
+        ParentWorld = 1,
+        ParentCell = 2,
         Grid = 3,
     }
     #endregion
 
     #region Registration
-    internal partial class NavigationMapInfoUnknown4_Registration : ILoquiRegistration
+    internal partial class NavmeshPathingCell_Registration : ILoquiRegistration
     {
-        public static readonly NavigationMapInfoUnknown4_Registration Instance = new NavigationMapInfoUnknown4_Registration();
+        public static readonly NavmeshPathingCell_Registration Instance = new NavmeshPathingCell_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
@@ -744,23 +744,23 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort FieldCount = 4;
 
-        public static readonly Type MaskType = typeof(NavigationMapInfoUnknown4.Mask<>);
+        public static readonly Type MaskType = typeof(NavmeshPathingCell.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(NavigationMapInfoUnknown4.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(NavmeshPathingCell.ErrorMask);
 
-        public static readonly Type ClassType = typeof(NavigationMapInfoUnknown4);
+        public static readonly Type ClassType = typeof(NavmeshPathingCell);
 
-        public static readonly Type GetterType = typeof(INavigationMapInfoUnknown4Getter);
+        public static readonly Type GetterType = typeof(INavmeshPathingCellGetter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(INavigationMapInfoUnknown4);
+        public static readonly Type SetterType = typeof(INavmeshPathingCell);
 
         public static readonly Type? InternalSetterType = null;
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.NavigationMapInfoUnknown4";
+        public const string FullName = "Mutagen.Bethesda.Starfield.NavmeshPathingCell";
 
-        public const string Name = "NavigationMapInfoUnknown4";
+        public const string Name = "NavmeshPathingCell";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -768,7 +768,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
-        public static readonly Type BinaryWriteTranslation = typeof(NavigationMapInfoUnknown4BinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(NavmeshPathingCellBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -799,33 +799,33 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class NavigationMapInfoUnknown4SetterCommon
+    internal partial class NavmeshPathingCellSetterCommon
     {
-        public static readonly NavigationMapInfoUnknown4SetterCommon Instance = new NavigationMapInfoUnknown4SetterCommon();
+        public static readonly NavmeshPathingCellSetterCommon Instance = new NavmeshPathingCellSetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(INavigationMapInfoUnknown4 item)
+        public void Clear(INavmeshPathingCell item)
         {
             ClearPartial();
             item.Unknown1 = default(UInt32);
-            item.Unknown2.Clear();
-            item.Unknown3.Clear();
+            item.ParentWorld.Clear();
+            item.ParentCell.Clear();
             item.Grid = default(P2Int16);
         }
         
         #region Mutagen
-        public void RemapLinks(INavigationMapInfoUnknown4 obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(INavmeshPathingCell obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.Unknown2.Relink(mapping);
-            obj.Unknown3.Relink(mapping);
+            obj.ParentWorld.Relink(mapping);
+            obj.ParentCell.Relink(mapping);
         }
         
         #endregion
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            INavigationMapInfoUnknown4 item,
+            INavmeshPathingCell item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
@@ -833,23 +833,23 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: NavigationMapInfoUnknown4BinaryCreateTranslation.FillBinaryStructs);
+                fillStructs: NavmeshPathingCellBinaryCreateTranslation.FillBinaryStructs);
         }
         
         #endregion
         
     }
-    internal partial class NavigationMapInfoUnknown4Common
+    internal partial class NavmeshPathingCellCommon
     {
-        public static readonly NavigationMapInfoUnknown4Common Instance = new NavigationMapInfoUnknown4Common();
+        public static readonly NavmeshPathingCellCommon Instance = new NavmeshPathingCellCommon();
 
-        public NavigationMapInfoUnknown4.Mask<bool> GetEqualsMask(
-            INavigationMapInfoUnknown4Getter item,
-            INavigationMapInfoUnknown4Getter rhs,
+        public NavmeshPathingCell.Mask<bool> GetEqualsMask(
+            INavmeshPathingCellGetter item,
+            INavmeshPathingCellGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new NavigationMapInfoUnknown4.Mask<bool>(false);
-            ((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new NavmeshPathingCell.Mask<bool>(false);
+            ((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -858,21 +858,21 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            INavigationMapInfoUnknown4Getter item,
-            INavigationMapInfoUnknown4Getter rhs,
-            NavigationMapInfoUnknown4.Mask<bool> ret,
+            INavmeshPathingCellGetter item,
+            INavmeshPathingCellGetter rhs,
+            NavmeshPathingCell.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
-            ret.Unknown2 = item.Unknown2.Equals(rhs.Unknown2);
-            ret.Unknown3 = item.Unknown3.Equals(rhs.Unknown3);
+            ret.ParentWorld = item.ParentWorld.Equals(rhs.ParentWorld);
+            ret.ParentCell = item.ParentCell.Equals(rhs.ParentCell);
             ret.Grid = item.Grid.Equals(rhs.Grid);
         }
         
         public string Print(
-            INavigationMapInfoUnknown4Getter item,
+            INavmeshPathingCellGetter item,
             string? name = null,
-            NavigationMapInfoUnknown4.Mask<bool>? printMask = null)
+            NavmeshPathingCell.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -884,18 +884,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            INavigationMapInfoUnknown4Getter item,
+            INavmeshPathingCellGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            NavigationMapInfoUnknown4.Mask<bool>? printMask = null)
+            NavmeshPathingCell.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"NavigationMapInfoUnknown4 =>");
+                sb.AppendLine($"NavmeshPathingCell =>");
             }
             else
             {
-                sb.AppendLine($"{name} (NavigationMapInfoUnknown4) =>");
+                sb.AppendLine($"{name} (NavmeshPathingCell) =>");
             }
             using (sb.Brace())
             {
@@ -907,21 +907,21 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            INavigationMapInfoUnknown4Getter item,
+            INavmeshPathingCellGetter item,
             StructuredStringBuilder sb,
-            NavigationMapInfoUnknown4.Mask<bool>? printMask = null)
+            NavmeshPathingCell.Mask<bool>? printMask = null)
         {
             if (printMask?.Unknown1 ?? true)
             {
                 sb.AppendItem(item.Unknown1, "Unknown1");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.ParentWorld ?? true)
             {
-                sb.AppendItem(item.Unknown2.FormKey, "Unknown2");
+                sb.AppendItem(item.ParentWorld.FormKey, "ParentWorld");
             }
-            if (printMask?.Unknown3 ?? true)
+            if (printMask?.ParentCell ?? true)
             {
-                sb.AppendItem(item.Unknown3.FormKey, "Unknown3");
+                sb.AppendItem(item.ParentCell.FormKey, "ParentCell");
             }
             if (printMask?.Grid ?? true)
             {
@@ -931,36 +931,36 @@ namespace Mutagen.Bethesda.Starfield
         
         #region Equals and Hash
         public virtual bool Equals(
-            INavigationMapInfoUnknown4Getter? lhs,
-            INavigationMapInfoUnknown4Getter? rhs,
+            INavmeshPathingCellGetter? lhs,
+            INavmeshPathingCellGetter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfoUnknown4_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshPathingCell_FieldIndex.Unknown1) ?? true))
             {
                 if (lhs.Unknown1 != rhs.Unknown1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfoUnknown4_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshPathingCell_FieldIndex.ParentWorld) ?? true))
             {
-                if (!lhs.Unknown2.Equals(rhs.Unknown2)) return false;
+                if (!lhs.ParentWorld.Equals(rhs.ParentWorld)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfoUnknown4_FieldIndex.Unknown3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshPathingCell_FieldIndex.ParentCell) ?? true))
             {
-                if (!lhs.Unknown3.Equals(rhs.Unknown3)) return false;
+                if (!lhs.ParentCell.Equals(rhs.ParentCell)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfoUnknown4_FieldIndex.Grid) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshPathingCell_FieldIndex.Grid) ?? true))
             {
                 if (!lhs.Grid.Equals(rhs.Grid)) return false;
             }
             return true;
         }
         
-        public virtual int GetHashCode(INavigationMapInfoUnknown4Getter item)
+        public virtual int GetHashCode(INavmeshPathingCellGetter item)
         {
             var hash = new HashCode();
             hash.Add(item.Unknown1);
-            hash.Add(item.Unknown2);
-            hash.Add(item.Unknown3);
+            hash.Add(item.ParentWorld);
+            hash.Add(item.ParentCell);
             hash.Add(item.Grid);
             return hash.ToHashCode();
         }
@@ -970,45 +970,45 @@ namespace Mutagen.Bethesda.Starfield
         
         public object GetNew()
         {
-            return NavigationMapInfoUnknown4.GetNew();
+            return NavmeshPathingCell.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INavigationMapInfoUnknown4Getter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INavmeshPathingCellGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.Unknown2);
-            yield return FormLinkInformation.Factory(obj.Unknown3);
+            yield return FormLinkInformation.Factory(obj.ParentWorld);
+            yield return FormLinkInformation.Factory(obj.ParentCell);
             yield break;
         }
         
         #endregion
         
     }
-    internal partial class NavigationMapInfoUnknown4SetterTranslationCommon
+    internal partial class NavmeshPathingCellSetterTranslationCommon
     {
-        public static readonly NavigationMapInfoUnknown4SetterTranslationCommon Instance = new NavigationMapInfoUnknown4SetterTranslationCommon();
+        public static readonly NavmeshPathingCellSetterTranslationCommon Instance = new NavmeshPathingCellSetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            INavigationMapInfoUnknown4 item,
-            INavigationMapInfoUnknown4Getter rhs,
+            INavmeshPathingCell item,
+            INavmeshPathingCellGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfoUnknown4_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshPathingCell_FieldIndex.Unknown1) ?? true))
             {
                 item.Unknown1 = rhs.Unknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfoUnknown4_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshPathingCell_FieldIndex.ParentWorld) ?? true))
             {
-                item.Unknown2.SetTo(rhs.Unknown2.FormKey);
+                item.ParentWorld.SetTo(rhs.ParentWorld.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfoUnknown4_FieldIndex.Unknown3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshPathingCell_FieldIndex.ParentCell) ?? true))
             {
-                item.Unknown3.SetTo(rhs.Unknown3.FormKey);
+                item.ParentCell.SetTo(rhs.ParentCell.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfoUnknown4_FieldIndex.Grid) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshPathingCell_FieldIndex.Grid) ?? true))
             {
                 item.Grid = rhs.Grid;
             }
@@ -1021,19 +1021,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            INavigationMapInfoUnknown4 item,
-            INavigationMapInfoUnknown4Getter rhs,
+            INavmeshPathingCell item,
+            INavmeshPathingCellGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
         #endregion
         
-        public NavigationMapInfoUnknown4 DeepCopy(
-            INavigationMapInfoUnknown4Getter item,
-            NavigationMapInfoUnknown4.TranslationMask? copyMask = null)
+        public NavmeshPathingCell DeepCopy(
+            INavmeshPathingCellGetter item,
+            NavmeshPathingCell.TranslationMask? copyMask = null)
         {
-            NavigationMapInfoUnknown4 ret = (NavigationMapInfoUnknown4)((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)item).CommonInstance()!).GetNew();
-            ((NavigationMapInfoUnknown4SetterTranslationCommon)((INavigationMapInfoUnknown4Getter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            NavmeshPathingCell ret = (NavmeshPathingCell)((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)item).CommonInstance()!).GetNew();
+            ((NavmeshPathingCellSetterTranslationCommon)((INavmeshPathingCellGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -1042,30 +1042,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public NavigationMapInfoUnknown4 DeepCopy(
-            INavigationMapInfoUnknown4Getter item,
-            out NavigationMapInfoUnknown4.ErrorMask errorMask,
-            NavigationMapInfoUnknown4.TranslationMask? copyMask = null)
+        public NavmeshPathingCell DeepCopy(
+            INavmeshPathingCellGetter item,
+            out NavmeshPathingCell.ErrorMask errorMask,
+            NavmeshPathingCell.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            NavigationMapInfoUnknown4 ret = (NavigationMapInfoUnknown4)((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)item).CommonInstance()!).GetNew();
-            ((NavigationMapInfoUnknown4SetterTranslationCommon)((INavigationMapInfoUnknown4Getter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            NavmeshPathingCell ret = (NavmeshPathingCell)((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)item).CommonInstance()!).GetNew();
+            ((NavmeshPathingCellSetterTranslationCommon)((INavmeshPathingCellGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = NavigationMapInfoUnknown4.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = NavmeshPathingCell.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public NavigationMapInfoUnknown4 DeepCopy(
-            INavigationMapInfoUnknown4Getter item,
+        public NavmeshPathingCell DeepCopy(
+            INavmeshPathingCellGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            NavigationMapInfoUnknown4 ret = (NavigationMapInfoUnknown4)((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)item).CommonInstance()!).GetNew();
-            ((NavigationMapInfoUnknown4SetterTranslationCommon)((INavigationMapInfoUnknown4Getter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            NavmeshPathingCell ret = (NavmeshPathingCell)((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)item).CommonInstance()!).GetNew();
+            ((NavmeshPathingCellSetterTranslationCommon)((INavmeshPathingCellGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -1081,27 +1081,27 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class NavigationMapInfoUnknown4
+    public partial class NavmeshPathingCell
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => NavigationMapInfoUnknown4_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => NavigationMapInfoUnknown4_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => NavmeshPathingCell_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => NavmeshPathingCell_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => NavigationMapInfoUnknown4Common.Instance;
+        protected object CommonInstance() => NavmeshPathingCellCommon.Instance;
         [DebuggerStepThrough]
         protected object CommonSetterInstance()
         {
-            return NavigationMapInfoUnknown4SetterCommon.Instance;
+            return NavmeshPathingCellSetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => NavigationMapInfoUnknown4SetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => NavmeshPathingCellSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object INavigationMapInfoUnknown4Getter.CommonInstance() => this.CommonInstance();
+        object INavmeshPathingCellGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object INavigationMapInfoUnknown4Getter.CommonSetterInstance() => this.CommonSetterInstance();
+        object INavmeshPathingCellGetter.CommonSetterInstance() => this.CommonSetterInstance();
         [DebuggerStepThrough]
-        object INavigationMapInfoUnknown4Getter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object INavmeshPathingCellGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
@@ -1112,12 +1112,12 @@ namespace Mutagen.Bethesda.Starfield
 #region Mutagen
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class NavigationMapInfoUnknown4_Registration :
-        IBinaryFactory<NavigationMapInfoUnknown4>,
-        IBinaryOverlayFactory<INavigationMapInfoUnknown4Getter>
+    internal partial class NavmeshPathingCell_Registration :
+        IBinaryFactory<NavmeshPathingCell>,
+        IBinaryOverlayFactory<INavmeshPathingCellGetter>
     {
-        NavigationMapInfoUnknown4 IBinaryFactory<NavigationMapInfoUnknown4>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavigationMapInfoUnknown4.CreateFromBinary(frame, translationParams);
-        INavigationMapInfoUnknown4Getter IBinaryOverlayFactory<INavigationMapInfoUnknown4Getter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavigationMapInfoUnknown4BinaryOverlay.NavigationMapInfoUnknown4Factory(stream, package, translationParams);
+        NavmeshPathingCell IBinaryFactory<NavmeshPathingCell>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => NavmeshPathingCell.CreateFromBinary(frame, translationParams);
+        INavmeshPathingCellGetter IBinaryOverlayFactory<INavmeshPathingCellGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NavmeshPathingCellBinaryOverlay.NavmeshPathingCellFactory(stream, package, translationParams);
     }
 }
 
@@ -1126,23 +1126,23 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class NavigationMapInfoUnknown4BinaryWriteTranslation : IBinaryWriteTranslator
+    public partial class NavmeshPathingCellBinaryWriteTranslation : IBinaryWriteTranslator
     {
-        public static readonly NavigationMapInfoUnknown4BinaryWriteTranslation Instance = new();
+        public static readonly NavmeshPathingCellBinaryWriteTranslation Instance = new();
 
         public static void WriteEmbedded(
-            INavigationMapInfoUnknown4Getter item,
+            INavmeshPathingCellGetter item,
             MutagenWriter writer)
         {
             writer.Write(item.Unknown1);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Unknown2);
+                item: item.ParentWorld);
         }
 
         public void Write(
             MutagenWriter writer,
-            INavigationMapInfoUnknown4Getter item,
+            INavmeshPathingCellGetter item,
             TypedWriteParams translationParams)
         {
             WriteEmbedded(
@@ -1156,26 +1156,26 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (INavigationMapInfoUnknown4Getter)item,
+                item: (INavmeshPathingCellGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class NavigationMapInfoUnknown4BinaryCreateTranslation
+    internal partial class NavmeshPathingCellBinaryCreateTranslation
     {
-        public static readonly NavigationMapInfoUnknown4BinaryCreateTranslation Instance = new NavigationMapInfoUnknown4BinaryCreateTranslation();
+        public static readonly NavmeshPathingCellBinaryCreateTranslation Instance = new NavmeshPathingCellBinaryCreateTranslation();
 
         public static void FillBinaryStructs(
-            INavigationMapInfoUnknown4 item,
+            INavmeshPathingCell item,
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
             item.Unknown1 = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParentWorld");
+            item.ParentWorld.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1185,14 +1185,14 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class NavigationMapInfoUnknown4BinaryTranslationMixIn
+    public static class NavmeshPathingCellBinaryTranslationMixIn
     {
         public static void WriteToBinary(
-            this INavigationMapInfoUnknown4Getter item,
+            this INavmeshPathingCellGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((NavigationMapInfoUnknown4BinaryWriteTranslation)item.BinaryWriteTranslator).Write(
+            ((NavmeshPathingCellBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1205,53 +1205,53 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class NavigationMapInfoUnknown4BinaryOverlay :
+    internal partial class NavmeshPathingCellBinaryOverlay :
         PluginBinaryOverlay,
-        INavigationMapInfoUnknown4Getter
+        INavmeshPathingCellGetter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => NavigationMapInfoUnknown4_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => NavigationMapInfoUnknown4_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => NavmeshPathingCell_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => NavmeshPathingCell_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => NavigationMapInfoUnknown4Common.Instance;
+        protected object CommonInstance() => NavmeshPathingCellCommon.Instance;
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => NavigationMapInfoUnknown4SetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => NavmeshPathingCellSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object INavigationMapInfoUnknown4Getter.CommonInstance() => this.CommonInstance();
+        object INavmeshPathingCellGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object? INavigationMapInfoUnknown4Getter.CommonSetterInstance() => null;
+        object? INavmeshPathingCellGetter.CommonSetterInstance() => null;
         [DebuggerStepThrough]
-        object INavigationMapInfoUnknown4Getter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object INavmeshPathingCellGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => NavigationMapInfoUnknown4Common.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => NavmeshPathingCellCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => NavigationMapInfoUnknown4BinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => NavmeshPathingCellBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((NavigationMapInfoUnknown4BinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((NavmeshPathingCellBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
 
         public UInt32 Unknown1 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
-        public IFormLinkGetter<IStarfieldMajorRecordGetter> Unknown2 => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x4, 0x4));
+        public IFormLinkGetter<IStarfieldMajorRecordGetter> ParentWorld => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
             int offset);
 
         partial void CustomCtor();
-        protected NavigationMapInfoUnknown4BinaryOverlay(
+        protected NavmeshPathingCellBinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1261,7 +1261,7 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static INavigationMapInfoUnknown4Getter NavigationMapInfoUnknown4Factory(
+        public static INavmeshPathingCellGetter NavmeshPathingCellFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
@@ -1273,7 +1273,7 @@ namespace Mutagen.Bethesda.Starfield
                 length: 0x8,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
-            var ret = new NavigationMapInfoUnknown4BinaryOverlay(
+            var ret = new NavmeshPathingCellBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
             stream.Position += 0x8;
@@ -1284,12 +1284,12 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
 
-        public static INavigationMapInfoUnknown4Getter NavigationMapInfoUnknown4Factory(
+        public static INavmeshPathingCellGetter NavmeshPathingCellFactory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return NavigationMapInfoUnknown4Factory(
+            return NavmeshPathingCellFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1301,7 +1301,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            NavigationMapInfoUnknown4MixIn.Print(
+            NavmeshPathingCellMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1312,16 +1312,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not INavigationMapInfoUnknown4Getter rhs) return false;
-            return ((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not INavmeshPathingCellGetter rhs) return false;
+            return ((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(INavigationMapInfoUnknown4Getter? obj)
+        public bool Equals(INavmeshPathingCellGetter? obj)
         {
-            return ((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((NavigationMapInfoUnknown4Common)((INavigationMapInfoUnknown4Getter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((NavmeshPathingCellCommon)((INavmeshPathingCellGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

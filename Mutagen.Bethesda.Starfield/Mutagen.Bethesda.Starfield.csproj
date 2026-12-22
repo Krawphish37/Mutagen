@@ -6978,7 +6978,7 @@
     <Compile Include="Records\Major Records\NavigationMapInfoUnknown3_Generated.cs">
       <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NavigationMapInfoUnknown4_Generated.cs">
+    <Compile Include="Records\Major Records\NavmeshPathingCell_Generated.cs">
       <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Common Subrecords\BlockEditorMetaDataItem_Generated.cs">
