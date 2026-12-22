@@ -267,7 +267,7 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
         {
             if (str == null && _stringsKey != null)
             {
-                TakeOut(() => SetText(language, null));
+                TakeOut(() => SetText(language, null), byName: true);
             }
             else
             {
@@ -295,11 +295,12 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
         }
     }
 
-    // A text that is taken out in code isn't one that was never found: with the last of it, the ID it had goes too
-    private void TakeOut(Action takeOut)
+    // A text that is taken out in code isn't one that was never found: with the last of it, the ID it had goes too. By name, also when
+    // there was none: the caller says there is to be no text. Tidying up the other languages says nothing about a text never found
+    private void TakeOut(Action takeOut, bool byName = false)
     {
         ResolveAllStringSources();
-        var had = HasText;
+        var had = byName || HasText;
         takeOut();
         if (had && !HasText) _stringsKey = null;
     }
@@ -360,7 +361,7 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
             {
                 _localization = null;
                 _directString = null;
-            });
+            }, byName: true);
         }
     }
 

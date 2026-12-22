@@ -136,9 +136,11 @@ partial class ArmorAddonBinaryOverlay
 {
     public IGenderedItemGetter<Boolean> WeightSliderEnabled => GetWeightSliderEnabledCustom();
     
-    public IGenderedItemGetter<Boolean> GetWeightSliderEnabledCustom() => new GenderedItem<bool>(
-        ArmorAddonBinaryCreateTranslation.IsEnabled(_recordData[_DNAMLocation!.Value.Min + 2]),
-        ArmorAddonBinaryCreateTranslation.IsEnabled(_recordData[_DNAMLocation!.Value.Min + 3]));
+    public IGenderedItemGetter<Boolean> GetWeightSliderEnabledCustom() => _DNAMLocation.HasValue
+        ? new GenderedItem<bool>(
+            ArmorAddonBinaryCreateTranslation.IsEnabled(_recordData[_DNAMLocation.Value.Min + 2]),
+            ArmorAddonBinaryCreateTranslation.IsEnabled(_recordData[_DNAMLocation.Value.Min + 3]))
+        : new GenderedItem<bool>(default, default);
 
     public IGenderedItemGetter<Byte> WeightSliderUnknown => _DNAMLocation.HasValue
         ? new GenderedItem<byte>(

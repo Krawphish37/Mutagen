@@ -129,7 +129,7 @@ public static class MutagenEncoding
             case Language.ChineseSimplified:
             case Language.Japanese:
             case Language.Thai:
-                return _utf8;
+                return _utf8_1252;
             default:
                 throw new ArgumentOutOfRangeException(nameof(language), language, null);
         }
@@ -166,12 +166,14 @@ public static class MutagenEncoding
                 return _utf8_1254;
             case Language.Arabic:
                 return _utf8_1256;
+            // UTF-8, with the code page of English behind it: a player of these languages has plugins with English texts too, whose
+            // curly apostrophe (byte 92) isn't UTF-8 and came out as U+FFFD, for good
             case Language.Chinese:
             case Language.ChineseSimplified:
             case Language.Korean:
             case Language.Thai:
             default:
-                return _utf8;
+                return _utf8_1252;
         }
     }
 }

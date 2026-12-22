@@ -120,15 +120,27 @@ public static class IModExt
         var fileSystemRoot = tmp.Dir;
         var oldModPath = new ModPath(oldModKey, fileSystem.Path.Combine(fileSystemRoot, oldModKey.FileName.String));
 
-        // Write mod to file system. All in UTF-8, the strings files too, and read so below: the files are this method's own, and
-        // no letter of any language is lost in them
+        // Write mod to file system. The translated texts in UTF-8, the strings files too, and read so below: the files are this
+        // method's own, and no letter of any language is lost in them. The other texts in the game's 1252: the masters' names are
+        // read in nothing else, and a path in a slot of fixed length has a byte for each letter. Only for a letter outside 1252,
+        // which code or another encoding put there, UTF-8 too
         var utf8 = new MutagenEncodingProvider(MutagenEncoding._utf8);
         var languages = new ConcurrentDictionary<Language, byte>();
-        mod.WriteToBinary(oldModPath, BinaryWriteParameters.Default with
+        var report = new UnencodableTextReport();
+        var encodings = new EncodingBundle(NonTranslated: MutagenEncoding._1252, NonLocalized: MutagenEncoding._utf8);
+        Write();
+        if (report.Texts.Any(x => x.Written.Length > 0))
+        {
+            encodings = encodings with { NonTranslated = MutagenEncoding._utf8 };
+            Write();
+        }
+
+        void Write() => mod.WriteToBinary(oldModPath, BinaryWriteParameters.Default with
         {
             FileSystem = fileSystem,
             UnencodableText = UnencodableTextOption.List,
-            Encodings = new EncodingBundle(NonTranslated: MutagenEncoding._utf8, NonLocalized: MutagenEncoding._utf8),
+            UnencodableTextReport = report,
+            Encodings = encodings,
             StringsWriter = mod.UsingLocalization
                 ? new StringsWriter(mod.GameRelease, oldModKey, fileSystem.Path.Combine(fileSystemRoot, "Strings"), utf8, fileSystem)
                 : null,
@@ -160,8 +172,8 @@ public static class IModExt
             StringsParam = new StringsReadParameters()
             {
                 EncodingProvider = utf8,
-                NonTranslatedEncodingOverride = MutagenEncoding._utf8,
-                NonLocalizedEncodingOverride = MutagenEncoding._utf8,
+                NonTranslatedEncodingOverride = encodings.NonTranslated,
+                NonLocalizedEncodingOverride = encodings.NonLocalized,
                 // The language the mod's texts are marked with, where it is one
                 TargetLanguage = languages.Count == 1 ? languages.Keys.Single() : null
             }

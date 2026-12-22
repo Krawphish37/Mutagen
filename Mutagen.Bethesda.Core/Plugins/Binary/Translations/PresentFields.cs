@@ -25,30 +25,38 @@ internal static class PresentFields
     private static readonly ConditionalWeakTable<object, int[]> Noted = new();
 
     // The types of the subrecords a partial form's bytes held, for its write (WithoutBlanks)
-    private static readonly ConditionalWeakTable<object, HashSet<int>> NotedTypes = new();
+    private static readonly ConditionalWeakTable<object, HeldTypes> NotedTypes = new();
+
+    /// <summary>The types of the subrecords a partial form's bytes held</summary>
+    /// <param name="Whole">False for a copy of some of the fields only: one that was left out is blank, though the file held it</param>
+    private sealed record HeldTypes(HashSet<int> Types, bool Whole);
 
     /// <summary>While a partial form is read by a full import: the types of its subrecords</summary>
     public static void RememberTypes(IMajorRecordGetter record, ReadOnlySpan<byte> content, GameConstants constants)
     {
-        NotedTypes.AddOrUpdate(record, Units(content, constants).Select(x => x.Type).ToHashSet());
+        NotedTypes.AddOrUpdate(record, new HeldTypes(Units(content, constants).Select(x => x.Type).ToHashSet(), Whole: true));
     }
 
     /// <summary>Whether a record's bytes held a subrecord of a type; null when that isn't known (a record made or copied in code)</summary>
-    public static bool? Held(IMajorRecordGetter record, RecordType type) => HeldTypes(record)?.Contains(type.TypeInt);
+    public static bool? Held(IMajorRecordGetter record, RecordType type) => TypesOf(record)?.Types.Contains(type.TypeInt);
 
-    /// <summary>A copy of a partial form knows as its original does what the file held</summary>
-    public static void CopyTypes(IMajorRecordGetter from, IMajorRecordGetter to)
+    /// <summary>
+    /// A copy of a partial form knows as its original does what the file held, an override made without the child records too
+    /// </summary>
+    /// <param name="whole">Whether every field was copied</param>
+    public static void CopyTypes(IMajorRecordGetter from, IMajorRecordGetter to, bool whole)
     {
-        if (!from.IsPartialForm()) return;
-        if (HeldTypes(from) is { } held) NotedTypes.AddOrUpdate(to, held);
+        // Some fields copied onto a record that was read: what its own file held still says the most
+        if (!whole && NotedTypes.TryGetValue(to, out _)) return;
+        if (from.IsPartialForm() && TypesOf(from) is { } held) NotedTypes.AddOrUpdate(to, held with { Whole = held.Whole && whole });
         else NotedTypes.Remove(to);
     }
 
-    private static HashSet<int>? HeldTypes(IMajorRecordGetter record)
+    private static HeldTypes? TypesOf(IMajorRecordGetter record)
     {
         if (NotedTypes.TryGetValue(record, out var found)) return found;
         return record is PluginBinaryOverlay overlay
-            ? Units(overlay._recordData.Span, overlay._package.MetaData.Constants).Select(x => x.Type).ToHashSet()
+            ? new HeldTypes(Units(overlay._recordData.Span, overlay._package.MetaData.Constants).Select(x => x.Type).ToHashSet(), Whole: true)
             : null;
     }
 
@@ -57,21 +65,21 @@ internal static class PresentFields
     /// that are never absent (a Fallout 4 topic's quest, priority and subtype) are written all the same, and laid over the
     /// record's earlier version they would take its values away (WhoIsTheGeneral.esp: 1EC570 has no subrecord at all). So a
     /// subrecord goes when the record's bytes had none of its type and a blank record writes the very same one.<br/>
-    /// Of a record made in code, or copied in part, it isn't known what the bytes had: there only a subrecord of nothing but zeros
-    /// goes (the null quest), and a default that is a value stays (the priority of 50, all that 22 topics of one mod hold).
+    /// Of a record made in code it isn't known what the bytes had: there only a subrecord of nothing but zeros goes (the null quest),
+    /// and a default that is a value stays. The same for a field the bytes held and a copy left out.<br/>
+    /// So a value that is the field's default can't be set in code on a partial form read without it (a priority of 50): it isn't written.
     /// </summary>
     public static byte[] WithoutBlanks(IMajorRecordGetter record, ReadOnlySpan<byte> content, ReadOnlySpan<byte> blank, GameConstants constants)
     {
-        var held = HeldTypes(record);
+        var held = TypesOf(record);
         var blanks = new List<byte[]>();
         foreach (var unit in Units(blank, constants)) blanks.Add(blank.Slice(unit.Start, unit.End - unit.Start).ToArray());
         using var ret = new MemoryStream(content.Length);
         foreach (var unit in Units(content, constants))
         {
             var bytes = content.Slice(unit.Start, unit.End - unit.Start);
-            var isUnheld = held == null
-                ? bytes.Slice(constants.SubConstants.HeaderLength).IndexOfAnyExcept((byte)0) < 0
-                : !held.Contains(unit.Type);
+            var isUnheld = held?.Types.Contains(unit.Type) == false
+                || held is not { Whole: true } && bytes.Slice(constants.SubConstants.HeaderLength).IndexOfAnyExcept((byte)0) < 0;
             if (isUnheld && IsOneOf(blanks, bytes)) continue;
             ret.Write(bytes);
         }
