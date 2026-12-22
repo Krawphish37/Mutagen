@@ -26,6 +26,7 @@
       <Enum name="RunOnType" enumName="Condition.RunOnType" byteLength="4" binary="NoGeneration" />
       <FormLink name="Reference" refName="Fallout4MajorRecord" binary="NoGeneration" />
       <Int32 name="Unknown3" default="-1" binary="NoGeneration" />
+      <FormLink name="LinkedReferenceKeyword" refName="Keyword" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="FunctionConditionData" objType="Subrecord" baseClass="ConditionData" generateConditionData="false">

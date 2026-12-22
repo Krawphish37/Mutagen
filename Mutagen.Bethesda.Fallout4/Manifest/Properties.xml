@@ -757,6 +757,7 @@
     <Property name="RunOnType" type="Condition.RunOnType" field="Enum" nullable="false" binary="NoGeneration" />
     <Property name="Reference" type="IFormLink&lt;IFallout4MajorRecordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
     <Property name="Unknown3" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
+    <Property name="LinkedReferenceKeyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="ConditionFloat" baseClass="Condition" objType="Subrecord" recordTypes="CTDA" customBinaryEnd="Normal">
     <Property name="ComparisonValue" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />

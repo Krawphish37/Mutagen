@@ -1258,7 +1258,14 @@ partial class GetEventDataBinaryCreateTranslation
             FormLinkBinaryTranslation.Instance.Parse(
                 reader: frame,
                 defaultVal: FormKey.Null));
-        item.Unknown3 = frame.ReadInt32();
+        // Parameter #3 is a keyword when Run On is Linked Reference (Fallout4.esm: 347046, 054BA6, on 172 dialogue
+        // conditions), and a plain number otherwise; Unknown3 keeps the number either way, and 0 and -1 mean no keyword
+        var param3 = frame.ReadSpan(4);
+        item.Unknown3 = BinaryPrimitives.ReadInt32LittleEndian(param3);
+        if (item.RunOnType == Condition.RunOnType.LinkedReference && item.Unknown3 != 0 && item.Unknown3 != -1)
+        {
+            item.LinkedReferenceKeyword.SetTo(FormKeyBinaryTranslation.Instance.Parse(param3, frame.MetaData.MasterReferences));
+        }
     }
 
     public static partial void FillBinaryParameterParsingCustom(MutagenFrame frame, IGetEventData item)
@@ -1313,7 +1320,19 @@ partial class GetEventDataBinaryWriteTranslation
         FormLinkBinaryTranslation.Instance.Write(
             writer: writer,
             item: item.Reference);
-        writer.Write(item.Unknown3);
+        if (item.RunOnType == Condition.RunOnType.LinkedReference && !item.LinkedReferenceKeyword.IsNull)
+        {
+            FormLinkBinaryTranslation.Instance.Write(writer, item.LinkedReferenceKeyword);
+        }
+        else if (item.RunOnType == Condition.RunOnType.LinkedReference && item.Unknown3 != 0 && item.Unknown3 != -1)
+        {
+            // The keyword was cleared: Unknown3 still holds its old FormID, which is not written back
+            writer.Write(0);
+        }
+        else
+        {
+            writer.Write(item.Unknown3);
+        }
     }
 
     public static partial void WriteBinaryParameterParsingCustom(MutagenWriter writer, IGetEventDataGetter item)
@@ -1371,6 +1390,10 @@ partial class ConditionDataBinaryOverlay
     public Condition.RunOnType RunOnType => (Condition.RunOnType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
     public IFormLinkGetter<IFallout4MajorRecordGetter> Reference => FormLinkBinaryTranslation.Instance.OverlayFactory<IFallout4MajorRecordGetter>(_package, _structData.Span.Slice(0x10, 0x4));
     public Int32 Unknown3 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
+    public IFormLinkGetter<IKeywordGetter> LinkedReferenceKeyword =>
+        RunOnType == Condition.RunOnType.LinkedReference && Unknown3 != 0 && Unknown3 != -1
+            ? FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x14, 0x4))
+            : FormLink<IKeywordGetter>.Null;
 }
 
 partial class FunctionConditionDataBinaryOverlay

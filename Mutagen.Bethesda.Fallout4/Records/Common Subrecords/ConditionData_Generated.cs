@@ -72,6 +72,16 @@ namespace Mutagen.Bethesda.Fallout4
         public static readonly Int32 Unknown3Default = -1;
         public Int32 Unknown3 { get; set; } = Unknown3Default;
         #endregion
+        #region LinkedReferenceKeyword
+        private readonly IFormLink<IKeywordGetter> _LinkedReferenceKeyword = new FormLink<IKeywordGetter>();
+        public IFormLink<IKeywordGetter> LinkedReferenceKeyword
+        {
+            get => _LinkedReferenceKeyword;
+            set => _LinkedReferenceKeyword.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IKeywordGetter> IConditionDataGetter.LinkedReferenceKeyword => this.LinkedReferenceKeyword;
+        #endregion
 
         #region To String
 
@@ -114,16 +124,19 @@ namespace Mutagen.Bethesda.Fallout4
                 this.RunOnType = initialValue;
                 this.Reference = initialValue;
                 this.Unknown3 = initialValue;
+                this.LinkedReferenceKeyword = initialValue;
             }
 
             public Mask(
                 TItem RunOnType,
                 TItem Reference,
-                TItem Unknown3)
+                TItem Unknown3,
+                TItem LinkedReferenceKeyword)
             {
                 this.RunOnType = RunOnType;
                 this.Reference = Reference;
                 this.Unknown3 = Unknown3;
+                this.LinkedReferenceKeyword = LinkedReferenceKeyword;
             }
 
             #pragma warning disable CS8618
@@ -138,6 +151,7 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem RunOnType;
             public TItem Reference;
             public TItem Unknown3;
+            public TItem LinkedReferenceKeyword;
             #endregion
 
             #region Equals
@@ -153,6 +167,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.RunOnType, rhs.RunOnType)) return false;
                 if (!object.Equals(this.Reference, rhs.Reference)) return false;
                 if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.LinkedReferenceKeyword, rhs.LinkedReferenceKeyword)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -161,6 +176,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.RunOnType);
                 hash.Add(this.Reference);
                 hash.Add(this.Unknown3);
+                hash.Add(this.LinkedReferenceKeyword);
                 return hash.ToHashCode();
             }
 
@@ -172,6 +188,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.RunOnType)) return false;
                 if (!eval(this.Reference)) return false;
                 if (!eval(this.Unknown3)) return false;
+                if (!eval(this.LinkedReferenceKeyword)) return false;
                 return true;
             }
             #endregion
@@ -182,6 +199,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.RunOnType)) return true;
                 if (eval(this.Reference)) return true;
                 if (eval(this.Unknown3)) return true;
+                if (eval(this.LinkedReferenceKeyword)) return true;
                 return false;
             }
             #endregion
@@ -199,6 +217,7 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.RunOnType = eval(this.RunOnType);
                 obj.Reference = eval(this.Reference);
                 obj.Unknown3 = eval(this.Unknown3);
+                obj.LinkedReferenceKeyword = eval(this.LinkedReferenceKeyword);
             }
             #endregion
 
@@ -229,6 +248,10 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(Unknown3, "Unknown3");
                     }
+                    if (printMask?.LinkedReferenceKeyword ?? true)
+                    {
+                        sb.AppendItem(LinkedReferenceKeyword, "LinkedReferenceKeyword");
+                    }
                 }
             }
             #endregion
@@ -256,6 +279,7 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? RunOnType;
             public Exception? Reference;
             public Exception? Unknown3;
+            public Exception? LinkedReferenceKeyword;
             #endregion
 
             #region IErrorMask
@@ -270,6 +294,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return Reference;
                     case ConditionData_FieldIndex.Unknown3:
                         return Unknown3;
+                    case ConditionData_FieldIndex.LinkedReferenceKeyword:
+                        return LinkedReferenceKeyword;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -288,6 +314,9 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case ConditionData_FieldIndex.Unknown3:
                         this.Unknown3 = ex;
+                        break;
+                    case ConditionData_FieldIndex.LinkedReferenceKeyword:
+                        this.LinkedReferenceKeyword = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -308,6 +337,9 @@ namespace Mutagen.Bethesda.Fallout4
                     case ConditionData_FieldIndex.Unknown3:
                         this.Unknown3 = (Exception?)obj;
                         break;
+                    case ConditionData_FieldIndex.LinkedReferenceKeyword:
+                        this.LinkedReferenceKeyword = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -319,6 +351,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (RunOnType != null) return true;
                 if (Reference != null) return true;
                 if (Unknown3 != null) return true;
+                if (LinkedReferenceKeyword != null) return true;
                 return false;
             }
             #endregion
@@ -353,6 +386,9 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     sb.AppendItem(Unknown3, "Unknown3");
                 }
+                {
+                    sb.AppendItem(LinkedReferenceKeyword, "LinkedReferenceKeyword");
+                }
             }
             #endregion
 
@@ -364,6 +400,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.RunOnType = this.RunOnType.Combine(rhs.RunOnType);
                 ret.Reference = this.Reference.Combine(rhs.Reference);
                 ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.LinkedReferenceKeyword = this.LinkedReferenceKeyword.Combine(rhs.LinkedReferenceKeyword);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -390,6 +427,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool RunOnType;
             public bool Reference;
             public bool Unknown3;
+            public bool LinkedReferenceKeyword;
             #endregion
 
             #region Ctors
@@ -402,6 +440,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.RunOnType = defaultOn;
                 this.Reference = defaultOn;
                 this.Unknown3 = defaultOn;
+                this.LinkedReferenceKeyword = defaultOn;
             }
 
             #endregion
@@ -420,6 +459,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((RunOnType, null));
                 ret.Add((Reference, null));
                 ret.Add((Unknown3, null));
+                ret.Add((LinkedReferenceKeyword, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -478,6 +518,7 @@ namespace Mutagen.Bethesda.Fallout4
         new Condition.RunOnType RunOnType { get; set; }
         new IFormLink<IFallout4MajorRecordGetter> Reference { get; set; }
         new Int32 Unknown3 { get; set; }
+        new IFormLink<IKeywordGetter> LinkedReferenceKeyword { get; set; }
     }
 
     /// <summary>
@@ -499,6 +540,7 @@ namespace Mutagen.Bethesda.Fallout4
         Condition.RunOnType RunOnType { get; }
         IFormLinkGetter<IFallout4MajorRecordGetter> Reference { get; }
         Int32 Unknown3 { get; }
+        IFormLinkGetter<IKeywordGetter> LinkedReferenceKeyword { get; }
 
     }
 
@@ -671,6 +713,7 @@ namespace Mutagen.Bethesda.Fallout4
         RunOnType = 0,
         Reference = 1,
         Unknown3 = 2,
+        LinkedReferenceKeyword = 3,
     }
     #endregion
 
@@ -681,9 +724,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 3;
+        public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 3;
+        public const ushort FieldCount = 4;
 
         public static readonly Type MaskType = typeof(ConditionData.Mask<>);
 
@@ -752,12 +795,14 @@ namespace Mutagen.Bethesda.Fallout4
             item.RunOnType = default(Condition.RunOnType);
             item.Reference.Clear();
             item.Unknown3 = ConditionData.Unknown3Default;
+            item.LinkedReferenceKeyword.Clear();
         }
         
         #region Mutagen
         public void RemapLinks(IConditionData obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.Reference.Relink(mapping);
+            obj.LinkedReferenceKeyword.Relink(mapping);
         }
         
         #endregion
@@ -805,6 +850,7 @@ namespace Mutagen.Bethesda.Fallout4
             ret.RunOnType = item.RunOnType == rhs.RunOnType;
             ret.Reference = item.Reference.Equals(rhs.Reference);
             ret.Unknown3 = item.Unknown3 == rhs.Unknown3;
+            ret.LinkedReferenceKeyword = item.LinkedReferenceKeyword.Equals(rhs.LinkedReferenceKeyword);
         }
         
         public string Print(
@@ -861,6 +907,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.Unknown3, "Unknown3");
             }
+            if (printMask?.LinkedReferenceKeyword ?? true)
+            {
+                sb.AppendItem(item.LinkedReferenceKeyword.FormKey, "LinkedReferenceKeyword");
+            }
         }
         
         #region Equals and Hash
@@ -882,6 +932,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (lhs.Unknown3 != rhs.Unknown3) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)ConditionData_FieldIndex.LinkedReferenceKeyword) ?? true))
+            {
+                if (!lhs.LinkedReferenceKeyword.Equals(rhs.LinkedReferenceKeyword)) return false;
+            }
             return true;
         }
         
@@ -891,6 +945,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.RunOnType);
             hash.Add(item.Reference);
             hash.Add(item.Unknown3);
+            hash.Add(item.LinkedReferenceKeyword);
             return hash.ToHashCode();
         }
         
@@ -906,6 +961,7 @@ namespace Mutagen.Bethesda.Fallout4
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IConditionDataGetter obj, bool iterateNestedRecords = true)
         {
             yield return FormLinkInformation.Factory(obj.Reference);
+            yield return FormLinkInformation.Factory(obj.LinkedReferenceKeyword);
             yield break;
         }
         
@@ -935,6 +991,10 @@ namespace Mutagen.Bethesda.Fallout4
             if ((copyMask?.GetShouldTranslate((int)ConditionData_FieldIndex.Unknown3) ?? true))
             {
                 item.Unknown3 = rhs.Unknown3;
+            }
+            if ((copyMask?.GetShouldTranslate((int)ConditionData_FieldIndex.LinkedReferenceKeyword) ?? true))
+            {
+                item.LinkedReferenceKeyword.SetTo(rhs.LinkedReferenceKeyword.FormKey);
             }
             DeepCopyInCustom(
                 item: item,

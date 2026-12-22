@@ -151,6 +151,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem RunOnType,
                 TItem Reference,
                 TItem Unknown3,
+                TItem LinkedReferenceKeyword,
                 TItem Function,
                 TItem Unknown2,
                 TItem ParameterOneRecord,
@@ -162,7 +163,8 @@ namespace Mutagen.Bethesda.Fallout4
             : base(
                 RunOnType: RunOnType,
                 Reference: Reference,
-                Unknown3: Unknown3)
+                Unknown3: Unknown3,
+                LinkedReferenceKeyword: LinkedReferenceKeyword)
             {
                 this.Function = Function;
                 this.Unknown2 = Unknown2;
@@ -837,14 +839,15 @@ namespace Mutagen.Bethesda.Fallout4
         RunOnType = 0,
         Reference = 1,
         Unknown3 = 2,
-        Function = 3,
-        Unknown2 = 4,
-        ParameterOneRecord = 5,
-        ParameterOneNumber = 6,
-        ParameterOneString = 7,
-        ParameterTwoRecord = 8,
-        ParameterTwoNumber = 9,
-        ParameterTwoString = 10,
+        LinkedReferenceKeyword = 3,
+        Function = 4,
+        Unknown2 = 5,
+        ParameterOneRecord = 6,
+        ParameterOneNumber = 7,
+        ParameterOneString = 8,
+        ParameterTwoRecord = 9,
+        ParameterTwoNumber = 10,
+        ParameterTwoString = 11,
     }
     #endregion
 
@@ -857,7 +860,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 8;
 
-        public const ushort FieldCount = 11;
+        public const ushort FieldCount = 12;
 
         public static readonly Type MaskType = typeof(FunctionConditionData.Mask<>);
 
@@ -1102,6 +1105,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case ConditionData_FieldIndex.Reference:
                     return (FunctionConditionData_FieldIndex)((int)index);
                 case ConditionData_FieldIndex.Unknown3:
+                    return (FunctionConditionData_FieldIndex)((int)index);
+                case ConditionData_FieldIndex.LinkedReferenceKeyword:
                     return (FunctionConditionData_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");

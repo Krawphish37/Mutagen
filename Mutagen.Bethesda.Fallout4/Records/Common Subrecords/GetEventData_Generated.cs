@@ -120,13 +120,15 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem RunOnType,
                 TItem Reference,
                 TItem Unknown3,
+                TItem LinkedReferenceKeyword,
                 TItem Function,
                 TItem Member,
                 TItem Parameter3)
             : base(
                 RunOnType: RunOnType,
                 Reference: Reference,
-                Unknown3: Unknown3)
+                Unknown3: Unknown3,
+                LinkedReferenceKeyword: LinkedReferenceKeyword)
             {
                 this.Function = Function;
                 this.Member = Member;
@@ -651,9 +653,10 @@ namespace Mutagen.Bethesda.Fallout4
         RunOnType = 0,
         Reference = 1,
         Unknown3 = 2,
-        Function = 3,
-        Member = 4,
-        Parameter3 = 5,
+        LinkedReferenceKeyword = 3,
+        Function = 4,
+        Member = 5,
+        Parameter3 = 6,
     }
     #endregion
 
@@ -666,7 +669,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 6;
+        public const ushort FieldCount = 7;
 
         public static readonly Type MaskType = typeof(GetEventData.Mask<>);
 
@@ -878,6 +881,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case ConditionData_FieldIndex.Reference:
                     return (GetEventData_FieldIndex)((int)index);
                 case ConditionData_FieldIndex.Unknown3:
+                    return (GetEventData_FieldIndex)((int)index);
+                case ConditionData_FieldIndex.LinkedReferenceKeyword:
                     return (GetEventData_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
