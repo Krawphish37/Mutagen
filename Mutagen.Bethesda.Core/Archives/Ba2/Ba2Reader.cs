@@ -97,10 +97,8 @@ class Ba2Reader : IArchiveReader
                 Compression = reader.ReadUInt32();
             }
         }
-        else if (Version > 1 && Version <= 7)
-        {
-            var unknown = reader.ReadUInt32();
-        }
+        // Fallout 4's next-gen archives (versions 7 and 8) have version 1's layout: 24-byte header, 36-byte file
+        // records and 24-byte texture chunks, each ending in 0xBAADF00D (every v7 and v8 archive in Fallout 4's Data)
 
         _entriesOffset = reader.BaseStream.Position;
         _files = new Lazy<List<IArchiveFile>>(
@@ -382,11 +380,6 @@ class BA2DX10Entry : IArchiveFile
         _bsa = ba2Reader;
         _nameHash = reader.ReadUInt32();
         Path = _nameHash.ToString("X");
-        var starfield = Ba2Reader.IsStarfieldVersion(version);
-        if (version > 1 && !starfield)
-        {
-            var unknown = reader.ReadUInt32();
-        }
         _extension = Encoding.UTF8.GetString(reader.ReadBytes(4));
         _dirHash = reader.ReadUInt32();
         _unk8 = reader.ReadByte();
@@ -398,10 +391,6 @@ class BA2DX10Entry : IArchiveFile
         _format = reader.ReadByte();
         _unk16 = reader.ReadUInt16();
         _index = idx;
-        if (version > 1 && !starfield)
-        {
-            var unknown = reader.ReadUInt32();
-        }
 
         _chunks = Enumerable.Range(0, _numChunks)
             .Select(_ => new BA2TextureChunk(reader, version))
@@ -623,13 +612,10 @@ class BA2TextureChunk
         _offset = rdr.ReadUInt64();
         _packSz = rdr.ReadUInt32();
         _fullSz = rdr.ReadUInt32();
-        // Starfield (versions 2 and 3) has all of these too: 24 bytes per chunk, ending in 0xBAADF00D
-        if (version <= 1 || Ba2Reader.IsStarfieldVersion(version))
-        {
-            _startMip = rdr.ReadUInt16();
-            _endMip = rdr.ReadUInt16();
-            _align = rdr.ReadUInt32();
-        }
+        // Every version has all of these: 24 bytes per chunk, ending in 0xBAADF00D
+        _startMip = rdr.ReadUInt16();
+        _endMip = rdr.ReadUInt16();
+        _align = rdr.ReadUInt32();
     }
 }
 
@@ -661,40 +647,17 @@ class BA2FileEntry : IArchiveFile
         _version = version;
         _nameHash = reader.ReadUInt32();
         Path = _nameHash.ToString("X");
-        var starfield = Ba2Reader.IsStarfieldVersion(version);
-        if (version > 1 && version <= 7 && !starfield)
-        {
-            var unknown = reader.ReadUInt32();
-        }
-
+        // Every version (Fallout 4's 1, 7 and 8, Starfield's 2 and 3) has the same 36-byte record: the packed size
+        // (0 when stored as is), the full size, then 0xBAADF00D
         _extension = Encoding.UTF8.GetString(reader.ReadBytes(4));
         _dirHash = reader.ReadUInt32();
         _flags = reader.ReadUInt32();
         _offset = reader.ReadUInt64();
-        if (version > 7)
-        {
-            _packedSize = reader.ReadUInt32();
-        }
         _size = reader.ReadUInt32();
-        if (version <= 7)
-        {
-            _packedSize = _size;
-        }
+        _packedSize = _size;
         _realSize = reader.ReadUInt32();
-        if (version <= 1 || starfield)
-        {
-            _align = reader.ReadUInt32();
-        }
-
-        if (version < 7)
-        {
-            Compressed = _size != 0;
-        }
-        else
-        {
-            Compressed = _realSize != 0xBAADF00D;
-            _realSize = _size;
-        }
+        _align = reader.ReadUInt32();
+        Compressed = _size != 0;
     }
         
     public string Path { get; internal set; }
