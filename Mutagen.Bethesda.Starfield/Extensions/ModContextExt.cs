@@ -24,6 +24,8 @@ internal static class ModContextExt
         SubCells = false,
         TopCell = false,
         OffsetData = false,
+        // A size for each cell of the file it is in, as OffsetData is a place: another file's would be wrong
+        CellSizeData = false,
         SubCellsUnknown = false,
         SubCellsTimestamp = false,
     };
