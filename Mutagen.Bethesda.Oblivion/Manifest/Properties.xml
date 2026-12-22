@@ -1333,7 +1333,7 @@
     <Property name="Chance" type="Byte" field="UInt8" nullable="true" binary="Normal" subrecords="CSDC" />
   </Object>
   <Object name="Spell" baseClass="OblivionMajorRecord" objType="Record" recordTypes="SPEL">
-    <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />
+    <Property name="Name" type="String" field="String" nullable="true" binary="Custom" subrecords="FULL" reader="Name" />
     <Property name="Data" type="SpellData" field="Loqui" nullable="true" binary="Normal" subrecords="SPIT" />
     <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFME,EFID,EFIT" />
   </Object>

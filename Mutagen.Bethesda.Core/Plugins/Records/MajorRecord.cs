@@ -160,6 +160,33 @@ public static class MajorRecordUnknownSubrecords
         return ret;
     }
 
+    /// <summary>The frame of the record being read (full read), for <see cref="KeepRepeat"/></summary>
+    [ThreadStatic] internal static MutagenFrame? RecordFrame;
+
+    /// <summary>
+    /// For a hand-read field given its subrecord alone (frame starts at the subrecord's header): keeps that subrecord as
+    /// unread, in its place, as a subrecord no field claims. Used where a field's subrecord comes a second time and
+    /// reading it would overwrite the first (Oblivion OBME spells, M61). False if the record's frame is not known.
+    /// </summary>
+    internal static bool KeepRepeat(IMajorRecordInternal item, MutagenFrame subrecordFrame)
+    {
+        // A struct over the record's reader: moving it moves the reader the subrecord's frame shares
+        if (RecordFrame is not { } recordFrame) return false;
+        var pos = recordFrame.Position;
+        try
+        {
+            recordFrame.Position = subrecordFrame.Position;
+            var header = recordFrame.GetSubrecordHeader();
+            Keep(item, recordFrame, header.ContentLength);
+        }
+        finally
+        {
+            recordFrame.Position = pos;
+        }
+        subrecordFrame.SetToFinalPosition();
+        return true;
+    }
+
     internal static void Keep(IMajorRecordInternal item, MutagenFrame frame, int contentLength)
     {
         var constants = frame.MetaData.Constants;

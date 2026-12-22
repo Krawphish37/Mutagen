@@ -1613,11 +1613,9 @@ namespace Mutagen.Bethesda.Oblivion
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            StringBinaryTranslation.Instance.WriteNullable(
+            SpellBinaryWriteTranslation.WriteBinaryName(
                 writer: writer,
-                item: item.Name,
-                header: translationParams.ConvertToCustom(RecordTypes.FULL),
-                binaryType: StringBinaryType.NullTerminate);
+                item: item);
             if (item.Data is {} DataItem)
             {
                 ((SpellDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
@@ -1636,6 +1634,19 @@ namespace Mutagen.Bethesda.Oblivion
                         writer: subWriter,
                         translationParams: conv);
                 });
+        }
+
+        public static partial void WriteBinaryNameCustom(
+            MutagenWriter writer,
+            ISpellGetter item);
+
+        public static void WriteBinaryName(
+            MutagenWriter writer,
+            ISpellGetter item)
+        {
+            WriteBinaryNameCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1706,12 +1717,11 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.FULL:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Name = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        stringBinaryType: StringBinaryType.NullTerminate,
-                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Name");
+                    SpellBinaryCreateTranslation.FillBinaryNameCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Spell_FieldIndex.Name;
                 }
@@ -1747,6 +1757,11 @@ namespace Mutagen.Bethesda.Oblivion
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryNameCustom(
+            MutagenFrame frame,
+            ISpellInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -1796,8 +1811,12 @@ namespace Mutagen.Bethesda.Oblivion
 
 
         #region Name
-        private int? _NameLocation;
-        public String? Name => _NameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        partial void NameCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial String? GetNameCustom();
+        public String? Name => GetNameCustom();
         #region Aspects
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         string INamedRequiredGetter.Name => this.Name ?? string.Empty;
@@ -1879,7 +1898,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.FULL:
                 {
-                    _NameLocation = (stream.Position - offset);
+                    NameCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)Spell_FieldIndex.Name;
                 }
                 case RecordTypeInts.SPIT:

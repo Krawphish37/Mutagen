@@ -2,7 +2,7 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="Spell" objType="Record" recordType="SPEL" baseClass="OblivionMajorRecord">
     <Fields>
-      <String name="Name" recordType="FULL" />
+      <String name="Name" recordType="FULL" binary="Custom" />
       <RefDirect name="Data" refName="SpellData" />
       <RefList name="Effects" refName="Effect" />
     </Fields>

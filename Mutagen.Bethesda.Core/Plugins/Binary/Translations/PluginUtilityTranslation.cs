@@ -151,6 +151,11 @@ internal static class PluginUtilityTranslation
             Dictionary<RecordType, int>? recordParseCount = null;
             var lastParsed = new PreviousParse();
             if (ValuePositionRecorder.On) ValuePositionRecorder.ContentStart(record, targetFrame);
+            // A hand-read field is given its subrecord alone: this lets it keep one as unread (KeepRepeat)
+            var outerRecordFrame = MajorRecordUnknownSubrecords.RecordFrame;
+            MajorRecordUnknownSubrecords.RecordFrame = targetFrame;
+            try
+            {
             while (!targetFrame.Complete)
             {
                 var subMeta = targetFrame.GetSubrecordHeader();
@@ -200,6 +205,11 @@ internal static class PluginUtilityTranslation
                 }
 
                 lastParsed = parsed;
+            }
+            }
+            finally
+            {
+                MajorRecordUnknownSubrecords.RecordFrame = outerRecordFrame;
             }
             if (present != null)
             {
