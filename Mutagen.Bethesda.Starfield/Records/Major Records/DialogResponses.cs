@@ -95,7 +95,19 @@ partial class DialogResponse
         {
             return raw;
         }
-        return target.GetFormID(formKey).Raw;
+        // Only the master's place is renumbered; the rest of the number is the voice file's. A Small or Medium plugin holds
+        // its own lines under a full place (Useful Brigs.esm: 02E68081); where another plugin has it as a master it has no
+        // full place, and its FormID form would cut the number: left as stored
+        if (raw >> 24 < FormID.MediumMasterMarker)
+        {
+            var full = target is not SeparatedMasterPackage t ? target.GetFormID(formKey).Raw >> 24
+                : formKey.ModKey == t.CurrentMod ? t.OwnIndex(MasterStyle.Full)
+                : t.Full.IndexOf(formKey.ModKey) is var at and >= 0 ? (uint)at
+                : (uint?)null;
+            return full is { } place && place < FormID.MediumMasterMarker ? (place << 24) | (raw & 0x00FF_FFFF) : raw;
+        }
+        var moved = target.GetFormID(formKey).Raw;
+        return moved >> 24 == raw >> 24 ? moved : raw;
     }
 }
 
@@ -116,6 +128,8 @@ partial class DialogResponseBinaryCreateTranslation
 {
     public static partial void FillBinaryWEMFileCustom(MutagenFrame frame, IDialogResponse item)
     {
+        // TRDA can end before it, in older shapes: the bytes after it are the next subrecord's
+        if (frame.Remaining < 4) return;
         item.WEMFile = frame.ReadUInt32();
         if (item is DialogResponse response) response.WEMFileReadUnder = (item.WEMFile, frame.MetaData.MasterReferences);
     }
