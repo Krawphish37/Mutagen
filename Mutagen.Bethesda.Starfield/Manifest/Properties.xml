@@ -7627,7 +7627,7 @@
     <Property name="XFLG" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XFLG" />
     <Property name="LightFlicker" type="PlacedObjectLightFlicker" field="Loqui" nullable="true" binary="Normal" subrecords="XLFD" />
     <Property name="MapMarker" type="PlacedObjectMapMarker" field="Loqui" nullable="true" binary="Normal" subrecords="XMRK" />
-    <Property name="LightLayerData" type="Boolean" field="Bool" nullable="true" binary="Normal" subrecords="XLLD" />
+    <Property name="LightLayerData" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="XLLD" />
     <Property name="LightStaticShadowMap" type="Boolean" field="Bool" nullable="true" binary="Normal" subrecords="XLSM" />
     <Property name="LightVolumetricData" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XLVD" />
     <Property name="LightRadiusFalloutExponent" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XRFE" />
