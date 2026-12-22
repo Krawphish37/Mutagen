@@ -16,7 +16,9 @@ namespace Mutagen.Bethesda.Plugins.Allocators;
 /// used (FreeIdSearch). A removed record's ID is not used again while the record exists, so another thread sorting a list
 /// can't hide a record from the search.
 /// Other threads may add records to the mod meanwhile. An ID that can't be told free because they keep changing the mod is
-/// left out.
+/// left out. Changing the mod's lists in other ways from another thread while it allocates (taking records out, Sort,
+/// Reverse, RemoveAll) isn't supported: a record can then be missed and its ID handed out again, as an allocator that
+/// never looks would, though never below the highest ID, where such an allocator refuses.
 /// A record that isn't in the mod yet when its ID is handed out, and goes in later:
 /// In a top-level group, Add, Set, RecordCache.Set, GetOrAdd and AddRecords refuse the one that comes second, and the
 /// record already in the group stays, whether it got the ID from the allocator or took it by hand after the allocator

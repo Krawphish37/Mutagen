@@ -3,6 +3,13 @@ using Mutagen.Bethesda.Plugins.Records;
 
 namespace Mutagen.Bethesda.Plugins.Allocators;
 
+/// <summary>
+/// The base of the allocators that keep their IDs outside of the mod (text files, SQLite).
+/// </summary>
+/// <remarks>
+/// IDs are found free as by SimpleFormKeyAllocator, which says what isn't covered: changing the mod's lists from another
+/// thread while it allocates, other than adding records, isn't supported.
+/// </remarks>
 public abstract class BasePersistentFormKeyAllocator : BaseFormKeyAllocator, IPersistentFormKeyAllocator
 {
     protected string _saveLocation;
