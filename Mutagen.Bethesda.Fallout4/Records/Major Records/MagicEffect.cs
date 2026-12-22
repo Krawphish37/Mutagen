@@ -150,7 +150,9 @@ partial class MagicEffectBinaryCreateTranslation
                 };
                 break;
         }
-        archetype.ActorValue.FormKey = FormLinkBinaryTranslation.Instance.Parse(frame);
+        // FFFFFFFF is no actor value (TransferSettlements.esp MGEF 000AA8): read as a link it became FFFFFF of the
+        // plugin itself and was written back with the plugin's own index. It reads as none and is written as FFFFFFFF
+        archetype.ActorValue.FormKey = FormLinkBinaryTranslation.Instance.Parse(frame, maxIsNone: true);
         return archetype;
     }
 
