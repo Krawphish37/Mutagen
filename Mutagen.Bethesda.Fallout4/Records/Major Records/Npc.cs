@@ -247,11 +247,19 @@ partial class NpcBinaryWriteTranslation
                 writer.Write(morph.Key);
             }
         }
+        // A key can come without a value (MSDV shorter than MSDK: TheSlogGhoulSettlers.esp): values are written up
+        // to the last one held, so keys without one stay without one
+        var valueCount = 0;
+        for (int i = 0; i < morphs.Count; i++)
+        {
+            if (morphs[i].Value.HasValue) valueCount = i + 1;
+        }
+        if (valueCount == 0) return;
         using (HeaderExport.Subrecord(writer, RecordTypes.MSDV))
         {
-            foreach (var morph in morphs)
+            for (int i = 0; i < valueCount; i++)
             {
-                writer.Write(morph.Value);
+                writer.Write(morphs[i].Value ?? 0f);
             }
         }
     }

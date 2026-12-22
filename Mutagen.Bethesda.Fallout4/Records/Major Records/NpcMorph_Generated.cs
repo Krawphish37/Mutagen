@@ -55,7 +55,9 @@ namespace Mutagen.Bethesda.Fallout4
         public UInt32 Key { get; set; } = default(UInt32);
         #endregion
         #region Value
-        public Single Value { get; set; } = default(Single);
+        public Single? Value { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Single? INpcMorphGetter.Value => this.Value;
         #endregion
 
         #region To String
@@ -448,7 +450,7 @@ namespace Mutagen.Bethesda.Fallout4
         INpcMorphGetter
     {
         new UInt32 Key { get; set; }
-        new Single Value { get; set; }
+        new Single? Value { get; set; }
     }
 
     public partial interface INpcMorphGetter :
@@ -464,7 +466,7 @@ namespace Mutagen.Bethesda.Fallout4
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NpcMorph_Registration.Instance;
         UInt32 Key { get; }
-        Single Value { get; }
+        Single? Value { get; }
 
     }
 
@@ -715,7 +717,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ClearPartial();
             item.Key = default(UInt32);
-            item.Value = default(Single);
+            item.Value = default;
         }
         
         #region Mutagen
@@ -815,9 +817,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.Key, "Key");
             }
-            if (printMask?.Value ?? true)
+            if ((printMask?.Value ?? true)
+                && item.Value is {} ValueItem)
             {
-                sb.AppendItem(item.Value, "Value");
+                sb.AppendItem(ValueItem, "Value");
             }
         }
         
@@ -843,7 +846,10 @@ namespace Mutagen.Bethesda.Fallout4
         {
             var hash = new HashCode();
             hash.Add(item.Key);
-            hash.Add(item.Value);
+            if (item.Value is {} Valueitem)
+            {
+                hash.Add(Valueitem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1007,7 +1013,7 @@ namespace Mutagen.Bethesda.Fallout4
             MutagenWriter writer)
         {
             writer.Write(item.Key);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.Value);
         }
@@ -1046,6 +1052,7 @@ namespace Mutagen.Bethesda.Fallout4
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Key");
             item.Key = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (frame.Complete) return;
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value");
             item.Value = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1115,7 +1122,7 @@ namespace Mutagen.Bethesda.Fallout4
         }
 
         public UInt32 Key => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
-        public Single Value => _structData.Slice(0x4, 0x4).Float();
+        public Single? Value => _structData.Length >= 8 ? _structData.Slice(0x4, 0x4).Float() : default(Single?);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -180,7 +180,7 @@
   <Object name="NpcMorph" objType="Subrecord">
     <Fields>
       <UInt32 name="Key" />
-      <Float name="Value" />
+      <Float name="Value" nullable="True" />
     </Fields>
   </Object>
   <Object name="NpcFaceTintingLayer" objType="Subrecord">
