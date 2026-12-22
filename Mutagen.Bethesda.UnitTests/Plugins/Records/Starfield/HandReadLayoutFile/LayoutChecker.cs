@@ -916,6 +916,13 @@ public sealed class LayoutChecker
             Fail(ctx, e, $"no property {field.Value} on {ctx.Obj?.GetType().Name ?? "null"}");
             return;
         }
+        // A decimal and a whole number agree at 0, which is all most files hold: the kinds are compared too (M91)
+        if (raw is double && e.Attribute("encoding") == null
+            && (actual is float or double) != (e.Name.LocalName is "F32" or "F64" or "F16")
+            && actual is float or double or int or uint or short or ushort or byte or sbyte or long)
+        {
+            Fail(ctx, e, $"the layout says {e.Name.LocalName}, Mutagen's {field.Value} is {actual.GetType().Name}");
+        }
         if (!Same(actual, raw)) Fail(ctx, e, $"file {Show(raw)}, Mutagen {Show(actual)}");
         if (ValueSpan() is { } span) CheckPosition(e, ctx, PositionPath(ctx.Path, field.Value), span.Start, span.Length);
     }

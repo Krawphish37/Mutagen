@@ -970,7 +970,7 @@
     <Sub sig="XWCN" optional="true"><U32 name="rows" why="the number of 16-byte rows in XWCU; Mutagen writes it from the entries' types" /></Sub>
     <Sub sig="XWCU" optional="true">
       <Repeat count="end" field="WaterVelocities">
-        <P3F32 field="Offset" /><F32 field="Unknown" />
+        <P3F32 field="Offset" /><I32 field="Unknown" />
         <P3F32 field="Angle" /><F32 field="Unknown2" />
         <P3F32 field="Unknown3" /><U32 name="currentType" field="Unknown4" />
         <Switch on="currentType">
