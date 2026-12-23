@@ -97,6 +97,8 @@ partial class NoteBinaryWriteTranslation
 {
     public static partial void WriteBinaryTypeParseCustom(MutagenWriter writer, INoteGetter item)
     {
+        // A deleted note may hold no data; a live one without it is refused
+        if (item.Data == null && item.IsDeleted) return;
         using var header = HeaderExport.Subrecord(writer, RecordTypes.DNAM);
 
         Note.Types type;
@@ -149,12 +151,14 @@ partial class NoteBinaryOverlay
     private int? _dataContentSNAMLocation;
     private int? _dataContentPNAMLocation;
 
-    public IANoteDataGetter Data
+    public IANoteDataGetter? Data
     {
         get
         {
             if (!_dataTypeLocation.HasValue)
             {
+                // No data (a deleted note), unless there is some whose kind isn't known
+                if (!_dataContentSNAMLocation.HasValue && !_dataContentPNAMLocation.HasValue) return null;
                 throw new MalformedDataException($"Did not parse {RecordTypes.DNAM} and so cannot provide Note data.");
             }
             var typeMem = HeaderTranslation.ExtractSubrecordMemory(_recordData, _dataTypeLocation.Value, _package.MetaData.Constants);

@@ -359,6 +359,16 @@ public sealed class StringBinaryTranslation
         StringBinaryType binaryType,
         StringsSource source)
     {
+        if (writer.MetaData.ComparesContent)
+        {
+            // Only whether there is a text, in any language, or the ID of one that wasn't found: a blank text would get a
+            // string ID of its own at each write
+            var hasText = item.Any()
+                ? item.Any(x => !string.IsNullOrEmpty(x.Value))
+                : item is IOptionalStringsKeyGetter { StringsKey: > 0 };
+            writer.Write(hasText);
+            return;
+        }
         writer.MetaData.TextWriting?.Note(item.TargetLanguage);
         if (writer.MetaData.StringsWriter == null)
         {

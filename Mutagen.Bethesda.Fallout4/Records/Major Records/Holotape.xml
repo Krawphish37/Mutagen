@@ -21,7 +21,7 @@
         <RecordType>SNAM</RecordType>
         <RecordType>PNAM</RecordType>
       </CustomLogic>
-      <RefDirect name="Data" refName="AHolotapeData" binary="NoGeneration" />
+      <RefDirect name="Data" refName="AHolotapeData" binary="NoGeneration" nullable="True" />
     </Fields>
     <LinkInterface>IItem</LinkInterface>
     <LinkInterface>IObjectId</LinkInterface>

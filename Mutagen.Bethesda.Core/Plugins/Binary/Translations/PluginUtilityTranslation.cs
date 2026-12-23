@@ -735,20 +735,52 @@ internal static class PluginUtilityTranslation
     {
         return (item, writer, translationParams) =>
         {
-            byte[] Written(TMajor record)
-            {
-                using var buffer = new MemoryStream();
-                using (var bufferWriter = new MutagenWriter(buffer, writer.MetaData, dispose: false))
-                {
-                    writeRecordTypes(record, bufferWriter, translationParams);
-                }
-                return buffer.ToArray();
-            }
+            byte[] Written(TMajor record) => Content(record, writer.MetaData, writeRecordTypes, translationParams);
 
             var blank = MajorRecordInstantiator.Activator(item.FormKey, writer.MetaData.Constants.Release, item.Registration.ClassType);
             writer.Write(PresentFields.WithoutBlanks(
                 item, Written(item), blank is TMajor made ? Written(made) : [], writer.MetaData.Constants));
         };
+    }
+
+    // The subrecords a record's own writer writes
+    private static byte[] Content<TMajor>(
+        TMajor record,
+        WritingBundle metaData,
+        Action<TMajor, MutagenWriter, TypedWriteParams> writeRecordTypes,
+        TypedWriteParams translationParams)
+        where TMajor : IMajorRecordGetter
+    {
+        using var buffer = new MemoryStream();
+        using (var bufferWriter = new MutagenWriter(buffer, metaData, dispose: false))
+        {
+            writeRecordTypes(record, bufferWriter, translationParams);
+        }
+        return buffer.ToArray();
+    }
+
+    /// <summary>
+    /// Whether a record has no value of its own: its writer writes nothing that it doesn't write for a new, deleted record of
+    /// its type and form version too. Decided from the values, not from what the record's file held.
+    /// </summary>
+    private static bool IsBlank<TMajor>(
+        TMajor item,
+        WritingBundle metaData,
+        Action<TMajor, MutagenWriter, TypedWriteParams> writeRecordTypes,
+        TypedWriteParams translationParams)
+        where TMajor : IMajorRecordGetter
+    {
+        var blank = MajorRecordInstantiator.Activator(item.FormKey, metaData.Constants.Release, item.Registration.ClassType);
+        if (blank is not TMajor made) return false;
+        // As deleted: some writers refuse a live record without its data (a note)
+        blank.IsDeleted = true;
+        if (item.FormVersion is { } formVersion && blank is IFormVersionSetter versioned) versioned.FormVersion = formVersion;
+        // Neither goes to the plugin: nothing is registered for the strings files or listed in a report
+        var comparing = metaData with { ComparesContent = true, StringsWriter = null, TextWriting = null };
+        return PresentFields.HoldsOnlyBlanks(
+            Content(item, comparing, writeRecordTypes, translationParams),
+            Content(made, comparing, writeRecordTypes, translationParams),
+            metaData.Constants);
     }
 
     internal static void WriteMajorRecord<TMajor>(
@@ -775,6 +807,9 @@ internal static class PluginUtilityTranslation
                 // A deleted record keeps what it holds, in every game: files hold deleted records with content, e.g.
                 // Skyrim's Update.esm (placed references with their base object) and Fallout 4's DLCCoast.esm
                 // (REFR 1DFB9E:Fallout4.esm, flags 0x20000020, NAME 8D0E06). Official wrote the header only.
+                // One without a value of its own is its header alone: the fields that are never absent, written blank,
+                // would be laid over the master's values (DustAdeptTweaksPersonal.esp: NPC_ 00080A:1DustAdeptArmor.esl,
+                // 0 bytes, gained ten subrecords)
                 writer.MetaData.FormVersion = item.FormVersion;
                 // Unread subrecords (M1): checked before anything of the record's content is written, since the write
                 // may be refused
@@ -783,7 +818,15 @@ internal static class PluginUtilityTranslation
                 {
                     unknown = null;
                 }
-                if (item.IsPartialForm()) writeRecordTypes = WithoutBlanks(writeRecordTypes);
+                if (item.IsDeleted && unknown == null && IsBlank(item, writer.MetaData, writeRecordTypes, translationParams))
+                {
+                    writeRecordTypes = static (_, _, _) => { };
+                    endMarker = null;
+                }
+                else if (item.IsPartialForm())
+                {
+                    writeRecordTypes = WithoutBlanks(writeRecordTypes);
+                }
                 using (CompressionExport.Compression(item.IsCompressed, writer, out var writerToUse))
                 {
                     if (unknown == null)

@@ -2,6 +2,7 @@ using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Exceptions;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Fallout3.Internals;
 using Mutagen.Bethesda.Translations.Binary;
 
@@ -38,6 +39,8 @@ partial class NoteBinaryCreateTranslation
 
     public static partial ParseResult FillBinaryDataParseCustom(MutagenFrame frame, INoteInternal item, PreviousParse lastParsed)
     {
+        // Without DATA in front the data's kind isn't known: kept as unread, or a deleted note would lose it without a word
+        if (item.Data == null && MajorRecordUnknownSubrecords.KeepRepeat(item, frame)) return (int)Note_FieldIndex.Data;
         var sub = frame.ReadSubrecordHeader();
         switch (sub.RecordTypeInt)
         {
@@ -76,6 +79,8 @@ partial class NoteBinaryWriteTranslation
 
     public static partial void WriteBinaryTypeParseCustom(MutagenWriter writer, INoteGetter item)
     {
+        // A deleted note may hold no data; a live one without it is refused
+        if (item.Data == null && item.IsDeleted) return;
         using var header = HeaderExport.Subrecord(writer, RecordTypes.DATA);
         byte typeValue = item.Data switch
         {
@@ -116,12 +121,14 @@ partial class NoteBinaryOverlay
     private int? _dataContentTNAMLocation;
     private int? _dataContentSNAMLocation;
 
-    public IANoteDataGetter Data
+    public IANoteDataGetter? Data
     {
         get
         {
             if (!_dataTypeLocation.HasValue)
             {
+                // No data (a deleted note), unless there is some whose kind isn't known
+                if (!_dataContentTNAMLocation.HasValue && !_dataContentSNAMLocation.HasValue) return null;
                 throw new MalformedDataException($"Did not parse {RecordTypes.DATA} and so cannot provide Note data.");
             }
             var typeMem = HeaderTranslation.ExtractSubrecordMemory(_recordData, _dataTypeLocation.Value, _package.MetaData.Constants);

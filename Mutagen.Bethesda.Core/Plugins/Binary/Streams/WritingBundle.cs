@@ -64,6 +64,11 @@ public sealed record WritingBundle(GameConstants Constants)
     internal IMutagenEncoding NonLocalizedEncoding(Language language) =>
         _encodings?.NonLocalized ?? Mutagen.Bethesda.Strings.DI.MutagenEncoding.Default.GetEncoding(Constants.Release, language);
 
+    /// <summary>
+    /// The content is written only to be compared with a blank record's (PluginUtilityTranslation.IsBlank), and goes to no file
+    /// </summary>
+    internal bool ComparesContent { get; init; }
+
     /// <summary>What the mod's write does about texts its encoding can't hold (M20)</summary>
     internal TextWriteContext? TextWriting { get; set; }
     

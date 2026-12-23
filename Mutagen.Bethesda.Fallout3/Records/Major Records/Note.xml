@@ -17,7 +17,7 @@
         <RecordType>TNAM</RecordType>
         <RecordType>SNAM</RecordType>
       </CustomLogic>
-      <RefDirect name="Data" refName="ANoteData" binary="NoGeneration" />
+      <RefDirect name="Data" refName="ANoteData" binary="NoGeneration" nullable="True" />
     </Fields>
     <LinkInterface>IItem</LinkInterface>
     <LinkInterface>IRecipeItem</LinkInterface>

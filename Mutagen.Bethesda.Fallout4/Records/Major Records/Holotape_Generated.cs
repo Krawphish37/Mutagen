@@ -206,9 +206,15 @@ namespace Mutagen.Bethesda.Fallout4
         public Single Weight { get; set; } = default(Single);
         #endregion
         #region Data
-        public AHolotapeData Data { get; set; } = default!;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IAHolotapeDataGetter IHolotapeGetter.Data => Data;
+        private AHolotapeData? _Data;
+        public AHolotapeData? Data
+        {
+            get => _Data;
+            set => _Data = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IAHolotapeDataGetter? IHolotapeGetter.Data => this.Data;
         #endregion
 
         #region To String
@@ -1009,7 +1015,7 @@ namespace Mutagen.Bethesda.Fallout4
         new IFormLinkNullable<ISoundDescriptorGetter> PutDownSound { get; set; }
         new UInt32 Value { get; set; }
         new Single Weight { get; set; }
-        new AHolotapeData Data { get; set; }
+        new AHolotapeData? Data { get; set; }
     }
 
     public partial interface IHolotapeInternal :
@@ -1081,7 +1087,7 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<ISoundDescriptorGetter> PutDownSound { get; }
         UInt32 Value { get; }
         Single Weight { get; }
-        IAHolotapeDataGetter Data { get; }
+        IAHolotapeDataGetter? Data { get; }
 
     }
 
@@ -1388,7 +1394,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.PutDownSound.Clear();
             item.Value = default(UInt32);
             item.Weight = default(Single);
-            item.Data.Clear();
+            item.Data = null;
             base.Clear(item);
         }
         
@@ -1411,7 +1417,7 @@ namespace Mutagen.Bethesda.Fallout4
             obj.Model?.RemapLinks(mapping);
             obj.PickUpSound.Relink(mapping);
             obj.PutDownSound.Relink(mapping);
-            obj.Data.RemapLinks(mapping);
+            obj.Data?.RemapLinks(mapping);
         }
         
         public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IHolotape obj, bool iterateNestedRecords = true)
@@ -1453,7 +1459,7 @@ namespace Mutagen.Bethesda.Fallout4
             base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
             obj.Model?.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Icons?.RemapAssetLinks(mapping, queryCategories, linkCache);
-            obj.Data.RemapAssetLinks(mapping, queryCategories, linkCache);
+            obj.Data?.RemapAssetLinks(mapping, queryCategories, linkCache);
         }
         
         #endregion
@@ -1547,7 +1553,11 @@ namespace Mutagen.Bethesda.Fallout4
             ret.PutDownSound = item.PutDownSound.Equals(rhs.PutDownSound);
             ret.Value = item.Value == rhs.Value;
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
-            ret.Data = MaskItemExt.Factory(item.Data.GetEqualsMask(rhs.Data, include), include);
+            ret.Data = EqualsMaskHelper.EqualsHelper(
+                item.Data,
+                rhs.Data,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1642,9 +1652,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.Weight, "Weight");
             }
-            if (printMask?.Data?.Overall ?? true)
+            if ((printMask?.Data?.Overall ?? true)
+                && item.Data is {} DataItem)
             {
-                item.Data?.Print(sb, "Data");
+                DataItem?.Print(sb, "Data");
             }
         }
         
@@ -1825,7 +1836,10 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.PutDownSound);
             hash.Add(item.Value);
             hash.Add(item.Weight);
-            hash.Add(item.Data);
+            if (item.Data is {} Dataitem)
+            {
+                hash.Add(Dataitem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -2147,11 +2161,15 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Holotape_FieldIndex.Data);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Holotape_FieldIndex.Data) ?? true))
+                    if(rhs.Data is {} rhsData)
                     {
-                        item.Data = rhs.Data.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)Holotape_FieldIndex.Data),
-                            errorMask: errorMask);
+                        item.Data = rhsData.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)Holotape_FieldIndex.Data));
+                    }
+                    else
+                    {
+                        item.Data = default;
                     }
                 }
                 catch (Exception ex)

@@ -98,12 +98,17 @@ partial class ColorRecordBinaryOverlay
 {
     private int? _cnamLocation;
     private int? _fnamLocation;
+
+    // A deleted color may hold neither its color nor its flags: both are blank then, as the full read has them
+    private bool IsDeletedWithoutColor => IsDeleted && _cnamLocation == null && _fnamLocation == null;
+
     private int RawFlag
     {
         get
         {
             if (_fnamLocation == null)
             {
+                if (IsDeletedWithoutColor) return 0;
                 throw new MalformedDataException("Did not find expected FNAM subrecord");
             }
             return BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _fnamLocation.Value, _package.MetaData));
@@ -112,6 +117,7 @@ partial class ColorRecordBinaryOverlay
 
     public partial IAColorRecordDataGetter GetDataCustom()
     {
+        if (IsDeletedWithoutColor) return new ColorData();
         if (_cnamLocation == null)
         {
             throw new MalformedDataException("Did not find expected CNAM subrecord");

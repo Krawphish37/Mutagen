@@ -210,9 +210,15 @@ namespace Mutagen.Bethesda.Starfield
         public Single Weight { get; set; } = default(Single);
         #endregion
         #region Data
-        public ANoteData Data { get; set; } = default!;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IANoteDataGetter INoteGetter.Data => Data;
+        private ANoteData? _Data;
+        public ANoteData? Data
+        {
+            get => _Data;
+            set => _Data = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IANoteDataGetter? INoteGetter.Data => this.Data;
         #endregion
 
         #region To String
@@ -1108,7 +1114,7 @@ namespace Mutagen.Bethesda.Starfield
         new SoundReference? DropdownSound { get; set; }
         new UInt32 Value { get; set; }
         new Single Weight { get; set; }
-        new ANoteData Data { get; set; }
+        new ANoteData? Data { get; set; }
     }
 
     public partial interface INoteInternal :
@@ -1168,7 +1174,7 @@ namespace Mutagen.Bethesda.Starfield
         ISoundReferenceGetter? DropdownSound { get; }
         UInt32 Value { get; }
         Single Weight { get; }
-        IANoteDataGetter Data { get; }
+        IANoteDataGetter? Data { get; }
 
     }
 
@@ -1481,7 +1487,7 @@ namespace Mutagen.Bethesda.Starfield
             item.DropdownSound = null;
             item.Value = default(UInt32);
             item.Weight = default(Single);
-            item.Data.Clear();
+            item.Data = null;
             base.Clear(item);
         }
         
@@ -1505,7 +1511,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Model?.RemapLinks(mapping);
             obj.PickupSound?.RemapLinks(mapping);
             obj.DropdownSound?.RemapLinks(mapping);
-            obj.Data.RemapLinks(mapping);
+            obj.Data?.RemapLinks(mapping);
         }
         
         public IEnumerable<IAssetLink> EnumerateListedAssetLinks(INote obj, bool iterateNestedRecords = true)
@@ -1639,7 +1645,11 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Value = item.Value == rhs.Value;
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
-            ret.Data = MaskItemExt.Factory(item.Data.GetEqualsMask(rhs.Data, include), include);
+            ret.Data = EqualsMaskHelper.EqualsHelper(
+                item.Data,
+                rhs.Data,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1749,9 +1759,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Weight, "Weight");
             }
-            if (printMask?.Data?.Overall ?? true)
+            if ((printMask?.Data?.Overall ?? true)
+                && item.Data is {} DataItem)
             {
-                item.Data?.Print(sb, "Data");
+                DataItem?.Print(sb, "Data");
             }
         }
         
@@ -1951,7 +1962,10 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.Value);
             hash.Add(item.Weight);
-            hash.Add(item.Data);
+            if (item.Data is {} Dataitem)
+            {
+                hash.Add(Dataitem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -2342,11 +2356,15 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Note_FieldIndex.Data);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Note_FieldIndex.Data) ?? true))
+                    if(rhs.Data is {} rhsData)
                     {
-                        item.Data = rhs.Data.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)Note_FieldIndex.Data),
-                            errorMask: errorMask);
+                        item.Data = rhsData.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)Note_FieldIndex.Data));
+                    }
+                    else
+                    {
+                        item.Data = default;
                     }
                 }
                 catch (Exception ex)

@@ -1,7 +1,6 @@
 ﻿using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
-using Mutagen.Bethesda.Plugins.Exceptions;
 using Noggog;
 
 namespace Mutagen.Bethesda.Skyrim;
@@ -48,7 +47,9 @@ partial class GlobalUnknownBinaryOverlay
 
     public partial char GetTypeCharCustom()
     {
-        if (!_TypeCharLocation.HasValue) throw new MalformedDataException("Global had no FNAM record");
+        // A deleted global may hold no subrecords at all (as New Vegas's Walking_Inertia.esm 00080D does): no kind, as the
+        // full read has it
+        if (!_TypeCharLocation.HasValue) return default;
         return (char)HeaderTranslation.ExtractSubrecordMemory(_recordData, _TypeCharLocation.Value, _package.MetaData.Constants)[0];
     }
 }

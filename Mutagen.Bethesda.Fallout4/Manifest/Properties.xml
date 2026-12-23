@@ -1476,7 +1476,7 @@
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
     <Step name="DataParse" subrecords="SNAM,PNAM" />
-    <Property name="Data" type="AHolotapeData" field="Loqui" nullable="false" binary="NoGeneration" />
+    <Property name="Data" type="AHolotapeData" field="Loqui" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="HolotapeProgram" baseClass="AHolotapeData" objType="Subrecord">
     <Property name="File" type="AssetLink&lt;Fallout4ProgramAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" offset="0" />

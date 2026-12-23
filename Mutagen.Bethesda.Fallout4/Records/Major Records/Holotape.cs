@@ -102,6 +102,8 @@ partial class HolotapeBinaryWriteTranslation
 {
     public static partial void WriteBinaryTypeParseCustom(MutagenWriter writer, IHolotapeGetter item)
     {
+        // A deleted holotape may hold no data; a live one without it is refused
+        if (item.Data == null && item.IsDeleted) return;
         using var header = HeaderExport.Subrecord(writer, RecordTypes.DNAM);
 
         Holotape.Types type;
@@ -160,12 +162,14 @@ partial class HolotapeBinaryOverlay
     private int? _dataContentSNAMLocation;
     private int? _dataContentPNAMLocation;
 
-    public IAHolotapeDataGetter Data
+    public IAHolotapeDataGetter? Data
     {
         get
         {
             if (!_dataTypeLocation.HasValue)
             {
+                // No data (a deleted holotape), unless there is some whose kind isn't known
+                if (!_dataContentSNAMLocation.HasValue && !_dataContentPNAMLocation.HasValue) return null;
                 throw new MalformedDataException($"Did not parse {RecordTypes.DNAM} and so cannot provide Holotape data.");
             }
             var typeMem = HeaderTranslation.ExtractSubrecordMemory(_recordData, _dataTypeLocation.Value, _package.MetaData.Constants);

@@ -1795,7 +1795,7 @@
     <Property name="Quests" type="ExtendedList&lt;IFormLinkGetter&lt;IQuestGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="ONAM" />
     <Property name="Texture" type="String" field="String" nullable="true" binary="Normal" subrecords="XNAM" />
     <Step name="DataParse" subrecords="TNAM,SNAM" />
-    <Property name="Data" type="ANoteData" field="Loqui" nullable="false" binary="NoGeneration" />
+    <Property name="Data" type="ANoteData" field="Loqui" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="NoteStandard" baseClass="ANoteData" objType="Subrecord">
     <Property name="Type" type="Note.NoteType" field="Enum" nullable="false" binary="NoGeneration" />

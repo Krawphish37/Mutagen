@@ -93,8 +93,7 @@ internal static class PresentFields
     public static byte[] WithoutBlanks(IMajorRecordGetter record, ReadOnlySpan<byte> content, ReadOnlySpan<byte> blank, GameConstants constants)
     {
         var held = TypesOf(record);
-        var blanks = new List<byte[]>();
-        foreach (var unit in Units(blank, constants)) blanks.Add(blank.Slice(unit.Start, unit.End - unit.Start).ToArray());
+        var blanks = Subrecords(blank, constants);
         using var ret = new MemoryStream(content.Length);
         foreach (var unit in Units(content, constants))
         {
@@ -105,6 +104,24 @@ internal static class PresentFields
             ret.Write(bytes);
         }
         return ret.ToArray();
+    }
+
+    /// <summary>Whether each of a record's subrecords is one that a blank record writes too</summary>
+    public static bool HoldsOnlyBlanks(ReadOnlySpan<byte> content, ReadOnlySpan<byte> blank, GameConstants constants)
+    {
+        var blanks = Subrecords(blank, constants);
+        foreach (var unit in Units(content, constants))
+        {
+            if (!IsOneOf(blanks, content.Slice(unit.Start, unit.End - unit.Start))) return false;
+        }
+        return true;
+    }
+
+    private static List<byte[]> Subrecords(ReadOnlySpan<byte> content, GameConstants constants)
+    {
+        var ret = new List<byte[]>();
+        foreach (var unit in Units(content, constants)) ret.Add(content.Slice(unit.Start, unit.End - unit.Start).ToArray());
+        return ret;
     }
 
     private static bool IsOneOf(List<byte[]> blanks, ReadOnlySpan<byte> bytes)
