@@ -1176,7 +1176,10 @@ namespace Mutagen.Bethesda.Fallout4
                     item.INTV = default;
                 }
             }
-            item.Model = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Model, rhs.Model);
+            if ((copyMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.Model) ?? true))
+            {
+                item.Model = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Model, rhs.Model);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

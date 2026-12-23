@@ -2126,7 +2126,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Restriction.SetTo(rhs.Restriction.FormKeyNullable);
             }
-            item.PerkIcon = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.PerkIcon, rhs.PerkIcon);
+            if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.PerkIcon) ?? true))
+            {
+                item.PerkIcon = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.PerkIcon, rhs.PerkIcon);
+            }
             if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Training) ?? true))
             {
                 item.Training.SetTo(rhs.Training.FormKeyNullable);

@@ -1527,7 +1527,10 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            item.MaterialPath = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.MaterialPath, rhs.MaterialPath);
+            if ((copyMask?.GetShouldTranslate((int)LandscapeTexture_FieldIndex.MaterialPath) ?? true))
+            {
+                item.MaterialPath = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.MaterialPath, rhs.MaterialPath);
+            }
             if ((copyMask?.GetShouldTranslate((int)LandscapeTexture_FieldIndex.MaterialType) ?? true))
             {
                 item.MaterialType.SetTo(rhs.MaterialType.FormKey);

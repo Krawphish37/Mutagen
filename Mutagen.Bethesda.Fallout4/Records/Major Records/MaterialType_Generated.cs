@@ -1638,7 +1638,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.HavokImpactDataSet.SetTo(rhs.HavokImpactDataSet.FormKeyNullable);
             }
-            item.BreakableFX = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.BreakableFX, rhs.BreakableFX);
+            if ((copyMask?.GetShouldTranslate((int)MaterialType_FieldIndex.BreakableFX) ?? true))
+            {
+                item.BreakableFX = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.BreakableFX, rhs.BreakableFX);
+            }
             if ((copyMask?.GetShouldTranslate((int)MaterialType_FieldIndex.ModelData) ?? true))
             {
                 if(rhs.ModelData is {} ModelDatarhs)

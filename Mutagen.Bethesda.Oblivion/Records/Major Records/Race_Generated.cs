@@ -2275,11 +2275,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Voices) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Voices, rhs.Voices, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Voices, rhs.Voices, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.Voices), empty: FormLink<IRaceGetter>.Null)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHair) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.DefaultHair, rhs.DefaultHair, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.DefaultHair, rhs.DefaultHair, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHair), empty: FormLink<IHairGetter>.Null)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHairColor) ?? true))
             {
@@ -2295,7 +2295,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.RaceStats) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.RaceStats, rhs.RaceStats, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.RaceStats, rhs.RaceStats, (l, r, c) => ((RaceStatsCommon)((IRaceStatsGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.RaceStats), empty: new RaceStats())) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.FaceData) ?? true))
             {
@@ -2303,7 +2303,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BodyData) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.BodyData, rhs.BodyData, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.BodyData, rhs.BodyData, (l, r, c) => ((BodyDataCommon)((IBodyDataGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.BodyData))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Hairs) ?? true))
             {
@@ -2670,7 +2670,10 @@ namespace Mutagen.Bethesda.Oblivion
                 var VoicesCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.Voices);
                 if (rhs.Voices is not {} rhsVoicesitem)
                 {
-                    item.Voices = null;
+                    item.Voices = GenderedItem.CopyAbsent(
+                        item.Voices,
+                        VoicesCrystal,
+                        empty: FormLink<IRaceGetter>.Null);
                 }
                 else
                 {
@@ -2688,7 +2691,10 @@ namespace Mutagen.Bethesda.Oblivion
                 var DefaultHairCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHair);
                 if (rhs.DefaultHair is not {} rhsDefaultHairitem)
                 {
-                    item.DefaultHair = null;
+                    item.DefaultHair = GenderedItem.CopyAbsent(
+                        item.DefaultHair,
+                        DefaultHairCrystal,
+                        empty: FormLink<IHairGetter>.Null);
                 }
                 else
                 {
@@ -2718,7 +2724,10 @@ namespace Mutagen.Bethesda.Oblivion
                 var RaceStatsCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.RaceStats);
                 if (rhs.RaceStats is not {} rhsRaceStatsitem)
                 {
-                    item.RaceStats = null;
+                    item.RaceStats = GenderedItem.CopyAbsent(
+                        item.RaceStats,
+                        RaceStatsCrystal,
+                        empty: new RaceStats());
                 }
                 else
                 {
@@ -2764,7 +2773,9 @@ namespace Mutagen.Bethesda.Oblivion
                 var BodyDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.BodyData);
                 if (rhs.BodyData is not {} rhsBodyDataitem)
                 {
-                    item.BodyData = null;
+                    item.BodyData = GenderedItem.CopyAbsent(
+                        item.BodyData,
+                        BodyDataCrystal);
                 }
                 else
                 {

@@ -1872,7 +1872,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.ParticleDensity = rhs.ParticleDensity;
             }
-            item.ParticleTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.ParticleTexture, rhs.ParticleTexture);
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.ParticleTexture) ?? true))
+            {
+                item.ParticleTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.ParticleTexture, rhs.ParticleTexture);
+            }
             if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.DATADataTypeState) ?? true))
             {
                 item.DATADataTypeState = rhs.DATADataTypeState;

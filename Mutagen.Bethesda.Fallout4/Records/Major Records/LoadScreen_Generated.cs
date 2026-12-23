@@ -1753,7 +1753,10 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            item.CameraPath = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.CameraPath, rhs.CameraPath);
+            if ((copyMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.CameraPath) ?? true))
+            {
+                item.CameraPath = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.CameraPath, rhs.CameraPath);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

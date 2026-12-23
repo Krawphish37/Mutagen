@@ -3146,7 +3146,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.CollisionLayer.SetTo(rhs.CollisionLayer.FormKey);
             }
-            item.MuzzleFlashModel.GivenPath = rhs.MuzzleFlashModel.GivenPath;
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.MuzzleFlashModel) ?? true))
+            {
+                item.MuzzleFlashModel.GivenPath = rhs.MuzzleFlashModel.GivenPath;
+            }
             if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.TextureFilesHashes) ?? true))
             {
                 if(rhs.TextureFilesHashes is {} TextureFilesHashesrhs)

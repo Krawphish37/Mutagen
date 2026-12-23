@@ -6494,11 +6494,11 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Height) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Height, rhs.Height, (l, r) => l.EqualsWithin(r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Height, rhs.Height, (l, r) => l.EqualsWithin(r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.Height))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultWeight) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.DefaultWeight, rhs.DefaultWeight, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.DefaultWeight, rhs.DefaultWeight, (l, r, c) => ((RaceWeightCommon)((IRaceWeightGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.DefaultWeight))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Flags) ?? true))
             {
@@ -6650,7 +6650,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.SkeletalModel) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.SkeletalModel, rhs.SkeletalModel, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.SkeletalModel, rhs.SkeletalModel, (l, r, c) => ((SimpleModelCommon)((ISimpleModelGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.SkeletalModel))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MovementTypeNames) ?? true))
             {
@@ -6658,11 +6658,11 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Voices) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Voices, rhs.Voices, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Voices, rhs.Voices, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.Voices))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHairColors) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.DefaultHairColors, rhs.DefaultHairColors, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.DefaultHairColors, rhs.DefaultHairColors, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHairColors), empty: FormLink<IColorRecordGetter>.Null)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.NumberOfTintsInList) ?? true))
             {
@@ -6686,7 +6686,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BodyData) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.BodyData, rhs.BodyData, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.BodyData, rhs.BodyData, (l, r, c) => ((BodyDataCommon)((IBodyDataGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.BodyData))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BodyPartData) ?? true))
             {
@@ -6694,7 +6694,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BehaviorGraph) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.BehaviorGraph, rhs.BehaviorGraph, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.BehaviorGraph, rhs.BehaviorGraph, (l, r, c) => ((ModelCommon)((IModelGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.BehaviorGraph))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ImpactMaterialType) ?? true))
             {
@@ -6770,7 +6770,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.HeadData) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.HeadData, rhs.HeadData, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.HeadData, rhs.HeadData, (l, r, c) => ((HeadDataCommon)((IHeadDataGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.HeadData))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MorphRace) ?? true))
             {
@@ -6822,7 +6822,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BoneData) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.BoneData, rhs.BoneData, (l, r) => l.SequenceEqualNullable(r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.BoneData, rhs.BoneData, (l, r) => l.SequenceEqualNullable(r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.BoneData))) return false;
             }
             return true;
         }
@@ -7709,7 +7709,9 @@ namespace Mutagen.Bethesda.Fallout4
                 var SkeletalModelCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.SkeletalModel);
                 if (rhs.SkeletalModel is not {} rhsSkeletalModelitem)
                 {
-                    item.SkeletalModel = null;
+                    item.SkeletalModel = GenderedItem.CopyAbsent(
+                        item.SkeletalModel,
+                        SkeletalModelCrystal);
                 }
                 else
                 {
@@ -7759,7 +7761,10 @@ namespace Mutagen.Bethesda.Fallout4
                 var DefaultHairColorsCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHairColors);
                 if (rhs.DefaultHairColors is not {} rhsDefaultHairColorsitem)
                 {
-                    item.DefaultHairColors = null;
+                    item.DefaultHairColors = GenderedItem.CopyAbsent(
+                        item.DefaultHairColors,
+                        DefaultHairColorsCrystal,
+                        empty: FormLink<IColorRecordGetter>.Null);
                 }
                 else
                 {
@@ -7985,7 +7990,9 @@ namespace Mutagen.Bethesda.Fallout4
                 var HeadDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.HeadData);
                 if (rhs.HeadData is not {} rhsHeadDataitem)
                 {
-                    item.HeadData = null;
+                    item.HeadData = GenderedItem.CopyAbsent(
+                        item.HeadData,
+                        HeadDataCrystal);
                 }
                 else
                 {
@@ -8078,8 +8085,14 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.MorphValuesLastIndex = rhs.MorphValuesLastIndex;
             }
-            item.HairColorLookupTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.HairColorLookupTexture, rhs.HairColorLookupTexture);
-            item.HairColorExtendedLookupTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.HairColorExtendedLookupTexture, rhs.HairColorExtendedLookupTexture);
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.HairColorLookupTexture) ?? true))
+            {
+                item.HairColorLookupTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.HairColorLookupTexture, rhs.HairColorLookupTexture);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.HairColorExtendedLookupTexture) ?? true))
+            {
+                item.HairColorExtendedLookupTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.HairColorExtendedLookupTexture, rhs.HairColorExtendedLookupTexture);
+            }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.DialogueQuest) ?? true))
             {
                 item.DialogueQuest.SetTo(rhs.DialogueQuest.FormKeyNullable);

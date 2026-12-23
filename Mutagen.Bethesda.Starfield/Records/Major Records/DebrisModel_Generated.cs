@@ -1039,7 +1039,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Percentage = rhs.Percentage;
             }
-            item.ModelFilename.GivenPath = rhs.ModelFilename.GivenPath;
+            if ((copyMask?.GetShouldTranslate((int)DebrisModel_FieldIndex.ModelFilename) ?? true))
+            {
+                item.ModelFilename.GivenPath = rhs.ModelFilename.GivenPath;
+            }
             if ((copyMask?.GetShouldTranslate((int)DebrisModel_FieldIndex.HasCollision) ?? true))
             {
                 item.HasCollision = rhs.HasCollision;

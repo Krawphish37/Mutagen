@@ -1136,7 +1136,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.NoiseFalloff = rhs.NoiseFalloff;
             }
-            item.Texture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Texture, rhs.Texture);
+            if ((copyMask?.GetShouldTranslate((int)WaterNoiseProperties_FieldIndex.Texture) ?? true))
+            {
+                item.Texture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Texture, rhs.Texture);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

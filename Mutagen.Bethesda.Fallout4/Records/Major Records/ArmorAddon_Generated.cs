@@ -2032,15 +2032,15 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.Priority) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Priority, rhs.Priority, (l, r) => l == r)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Priority, rhs.Priority, (l, r) => l == r, equalsMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.Priority))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WeightSliderEnabled) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.WeightSliderEnabled, rhs.WeightSliderEnabled, (l, r) => l == r)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.WeightSliderEnabled, rhs.WeightSliderEnabled, (l, r) => l == r, equalsMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.WeightSliderEnabled))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WeightSliderUnknown) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.WeightSliderUnknown, rhs.WeightSliderUnknown, (l, r) => l == r)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.WeightSliderUnknown, rhs.WeightSliderUnknown, (l, r) => l == r, equalsMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.WeightSliderUnknown))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.Unknown) ?? true))
             {
@@ -2060,19 +2060,19 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.WorldModel) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.WorldModel, rhs.WorldModel, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.WorldModel, rhs.WorldModel, (l, r, c) => ((ModelCommon)((IModelGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.WorldModel))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.FirstPersonModel) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.FirstPersonModel, rhs.FirstPersonModel, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.FirstPersonModel, rhs.FirstPersonModel, (l, r, c) => ((ModelCommon)((IModelGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.FirstPersonModel))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.SkinTexture) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.SkinTexture, rhs.SkinTexture, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.SkinTexture, rhs.SkinTexture, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.SkinTexture), empty: FormLinkNullable<ITextureSetGetter>.Null)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.TextureSwapList) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.TextureSwapList, rhs.TextureSwapList, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.TextureSwapList, rhs.TextureSwapList, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.TextureSwapList), empty: FormLinkNullable<IFormListGetter>.Null)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.AdditionalRaces) ?? true))
             {
@@ -2088,7 +2088,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.BoneData) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.BoneData, rhs.BoneData, (l, r) => l.SequenceEqualNullable(r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.BoneData, rhs.BoneData, (l, r) => l.SequenceEqualNullable(r), equalsMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.BoneData))) return false;
             }
             return true;
         }
@@ -2429,7 +2429,9 @@ namespace Mutagen.Bethesda.Fallout4
                 var WorldModelCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.WorldModel);
                 if (rhs.WorldModel is not {} rhsWorldModelitem)
                 {
-                    item.WorldModel = null;
+                    item.WorldModel = GenderedItem.CopyAbsent(
+                        item.WorldModel,
+                        WorldModelCrystal);
                 }
                 else
                 {
@@ -2451,7 +2453,9 @@ namespace Mutagen.Bethesda.Fallout4
                 var FirstPersonModelCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.FirstPersonModel);
                 if (rhs.FirstPersonModel is not {} rhsFirstPersonModelitem)
                 {
-                    item.FirstPersonModel = null;
+                    item.FirstPersonModel = GenderedItem.CopyAbsent(
+                        item.FirstPersonModel,
+                        FirstPersonModelCrystal);
                 }
                 else
                 {
@@ -2473,7 +2477,10 @@ namespace Mutagen.Bethesda.Fallout4
                 var SkinTextureCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.SkinTexture);
                 if (rhs.SkinTexture is not {} rhsSkinTextureitem)
                 {
-                    item.SkinTexture = null;
+                    item.SkinTexture = GenderedItem.CopyAbsent(
+                        item.SkinTexture,
+                        SkinTextureCrystal,
+                        empty: FormLinkNullable<ITextureSetGetter>.Null);
                 }
                 else
                 {
@@ -2491,7 +2498,10 @@ namespace Mutagen.Bethesda.Fallout4
                 var TextureSwapListCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.TextureSwapList);
                 if (rhs.TextureSwapList is not {} rhsTextureSwapListitem)
                 {
-                    item.TextureSwapList = null;
+                    item.TextureSwapList = GenderedItem.CopyAbsent(
+                        item.TextureSwapList,
+                        TextureSwapListCrystal,
+                        empty: FormLinkNullable<IFormListGetter>.Null);
                 }
                 else
                 {

@@ -4993,7 +4993,10 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            item.MapImage = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.MapImage, rhs.MapImage);
+            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.MapImage) ?? true))
+            {
+                item.MapImage = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.MapImage, rhs.MapImage);
+            }
             if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.CloudModel) ?? true))
             {
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.CloudModel);
@@ -5074,10 +5077,22 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Music.SetTo(rhs.Music.FormKeyNullable);
             }
-            item.CanopyShadow = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.CanopyShadow, rhs.CanopyShadow);
-            item.WaterEnvironmentMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.WaterEnvironmentMap, rhs.WaterEnvironmentMap);
-            item.HdLodDiffuseTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.HdLodDiffuseTexture, rhs.HdLodDiffuseTexture);
-            item.HdLodNormalTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.HdLodNormalTexture, rhs.HdLodNormalTexture);
+            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.CanopyShadow) ?? true))
+            {
+                item.CanopyShadow = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.CanopyShadow, rhs.CanopyShadow);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.WaterEnvironmentMap) ?? true))
+            {
+                item.WaterEnvironmentMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.WaterEnvironmentMap, rhs.WaterEnvironmentMap);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.HdLodDiffuseTexture) ?? true))
+            {
+                item.HdLodDiffuseTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.HdLodDiffuseTexture, rhs.HdLodDiffuseTexture);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.HdLodNormalTexture) ?? true))
+            {
+                item.HdLodNormalTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.HdLodNormalTexture, rhs.HdLodNormalTexture);
+            }
             if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.DefaultLevelData) ?? true))
             {
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.DefaultLevelData);

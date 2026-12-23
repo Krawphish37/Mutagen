@@ -2020,8 +2020,14 @@ namespace Mutagen.Bethesda.Fallout3
                     errorMask?.PopIndex();
                 }
             }
-            item.LargeIconFilename = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.LargeIconFilename, rhs.LargeIconFilename);
-            item.SmallIconFilename = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.SmallIconFilename, rhs.SmallIconFilename);
+            if ((copyMask?.GetShouldTranslate((int)MiscItem_FieldIndex.LargeIconFilename) ?? true))
+            {
+                item.LargeIconFilename = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.LargeIconFilename, rhs.LargeIconFilename);
+            }
+            if ((copyMask?.GetShouldTranslate((int)MiscItem_FieldIndex.SmallIconFilename) ?? true))
+            {
+                item.SmallIconFilename = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.SmallIconFilename, rhs.SmallIconFilename);
+            }
             if ((copyMask?.GetShouldTranslate((int)MiscItem_FieldIndex.Script) ?? true))
             {
                 item.Script.SetTo(rhs.Script.FormKeyNullable);

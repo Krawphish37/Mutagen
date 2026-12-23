@@ -944,8 +944,14 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            item.LargeIconFilename.GivenPath = rhs.LargeIconFilename.GivenPath;
-            item.SmallIconFilename = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.SmallIconFilename, rhs.SmallIconFilename);
+            if ((copyMask?.GetShouldTranslate((int)Icons_FieldIndex.LargeIconFilename) ?? true))
+            {
+                item.LargeIconFilename.GivenPath = rhs.LargeIconFilename.GivenPath;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Icons_FieldIndex.SmallIconFilename) ?? true))
+            {
+                item.SmallIconFilename = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.SmallIconFilename, rhs.SmallIconFilename);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

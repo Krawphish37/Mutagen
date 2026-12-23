@@ -1092,11 +1092,11 @@ namespace Mutagen.Bethesda.Skyrim
             if (!base.Equals((ISkyrimMajorRecordGetter)lhs, (ISkyrimMajorRecordGetter)rhs, equalsMask)) return false;
             if ((equalsMask?.GetShouldTranslate((int)AssociationType_FieldIndex.ParentTitle) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.ParentTitle, rhs.ParentTitle, (l, r) => string.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.ParentTitle, rhs.ParentTitle, (l, r) => string.Equals(l, r), equalsMask?.GetSubCrystal((int)AssociationType_FieldIndex.ParentTitle))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AssociationType_FieldIndex.Title) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Title, rhs.Title, (l, r) => string.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Title, rhs.Title, (l, r) => string.Equals(l, r), equalsMask?.GetSubCrystal((int)AssociationType_FieldIndex.Title))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AssociationType_FieldIndex.IsFamily) ?? true))
             {
@@ -1272,7 +1272,9 @@ namespace Mutagen.Bethesda.Skyrim
                 var ParentTitleCrystal = copyMask?.GetSubCrystal((int)AssociationType_FieldIndex.ParentTitle);
                 if (rhs.ParentTitle is not {} rhsParentTitleitem)
                 {
-                    item.ParentTitle = null;
+                    item.ParentTitle = GenderedItem.CopyAbsent(
+                        item.ParentTitle,
+                        ParentTitleCrystal);
                 }
                 else
                 {
@@ -1290,7 +1292,9 @@ namespace Mutagen.Bethesda.Skyrim
                 var TitleCrystal = copyMask?.GetSubCrystal((int)AssociationType_FieldIndex.Title);
                 if (rhs.Title is not {} rhsTitleitem)
                 {
-                    item.Title = null;
+                    item.Title = GenderedItem.CopyAbsent(
+                        item.Title,
+                        TitleCrystal);
                 }
                 else
                 {

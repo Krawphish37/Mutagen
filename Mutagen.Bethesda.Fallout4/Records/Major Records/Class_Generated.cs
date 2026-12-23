@@ -1598,7 +1598,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Description = rhs.Description.DeepCopy();
             }
-            item.Icon = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Icon, rhs.Icon);
+            if ((copyMask?.GetShouldTranslate((int)Class_FieldIndex.Icon) ?? true))
+            {
+                item.Icon = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Icon, rhs.Icon);
+            }
             if ((copyMask?.GetShouldTranslate((int)Class_FieldIndex.Properties) ?? true))
             {
                 errorMask?.PushIndex((int)Class_FieldIndex.Properties);

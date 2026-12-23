@@ -3552,7 +3552,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.OnCrippleDecalCount = rhs.OnCrippleDecalCount;
             }
-            item.LimbReplacementModel.GivenPath = rhs.LimbReplacementModel.GivenPath;
+            if ((copyMask?.GetShouldTranslate((int)BodyPart_FieldIndex.LimbReplacementModel) ?? true))
+            {
+                item.LimbReplacementModel.GivenPath = rhs.LimbReplacementModel.GivenPath;
+            }
             if ((copyMask?.GetShouldTranslate((int)BodyPart_FieldIndex.GoreTargetBone) ?? true))
             {
                 item.GoreTargetBone = rhs.GoreTargetBone;

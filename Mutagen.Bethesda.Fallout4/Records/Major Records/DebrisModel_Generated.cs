@@ -1102,7 +1102,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Percentage = rhs.Percentage;
             }
-            item.ModelFilename.GivenPath = rhs.ModelFilename.GivenPath;
+            if ((copyMask?.GetShouldTranslate((int)DebrisModel_FieldIndex.ModelFilename) ?? true))
+            {
+                item.ModelFilename.GivenPath = rhs.ModelFilename.GivenPath;
+            }
             if ((copyMask?.GetShouldTranslate((int)DebrisModel_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

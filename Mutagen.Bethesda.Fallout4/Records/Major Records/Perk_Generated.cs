@@ -2210,7 +2210,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Description = rhs.Description.DeepCopy();
             }
-            item.Icon = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Icon, rhs.Icon);
+            if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Icon) ?? true))
+            {
+                item.Icon = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Icon, rhs.Icon);
+            }
             if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Conditions) ?? true))
             {
                 errorMask?.PushIndex((int)Perk_FieldIndex.Conditions);
@@ -2263,7 +2266,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.NextPerk.SetTo(rhs.NextPerk.FormKeyNullable);
             }
-            item.Swf = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Swf, rhs.Swf);
+            if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Swf) ?? true))
+            {
+                item.Swf = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Swf, rhs.Swf);
+            }
             if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Effects) ?? true))
             {
                 errorMask?.PushIndex((int)Perk_FieldIndex.Effects);

@@ -86,7 +86,14 @@ public class GenderedType : WrapperType
                 sb.AppendLine($"if ({rhs} is not {{}} rhs{this.Name}item)");
                 using (sb.CurlyBrace())
                 {
-                    sb.AppendLine($"{accessor} = null;");
+                    // Only the genders that are on are emptied
+                    using (var args = sb.Call(
+                               $"{accessor} = {nameof(GenderedItem)}.{nameof(GenderedItem.CopyAbsent)}"))
+                    {
+                        args.Add($"{accessor}");
+                        args.Add(crystal);
+                        if (EmptyItemArgument(getter: false) is { } empty) args.Add(empty);
+                    }
                 }
                 sb.AppendLine("else");
                 rhs = $"rhs{this.Name}item";
@@ -102,6 +109,15 @@ public class GenderedType : WrapperType
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// The item a gender of an absent field has, for an item type that is never null; null when it is just null.
+    /// </summary>
+    private string? EmptyItemArgument(bool getter)
+    {
+        if (!this.Nullable || !string.IsNullOrEmpty(this.SubTypeGeneration.NullChar)) return null;
+        return $"empty: {this.SubTypeGeneration.GetDefault(getter: getter)}";
     }
 
     private void GenerateGenderCopy(
@@ -148,11 +164,12 @@ public class GenderedType : WrapperType
         using (sb.CurlyBrace())
         {
             // Gendered items have no equality of their own, so compare their items the way the item type compares.
-            // Loqui types compare by reference with ==, while their Equals compares their fields.
-            var itemEquals = this.SubTypeGeneration is LoquiType
-                ? "object.Equals(l, r)"
-                : this.SubTypeGeneration.GenerateEqualsSnippet("l", "r");
-            sb.AppendLine($"if (!{nameof(GenderedItem)}.{nameof(GenderedItem.EqualsHelper)}({accessor}, {rhsAccessor}, (l, r) => {itemEquals})) return false;");
+            // Loqui types compare by their fields, those that the translation mask of their gender has on.
+            var (helper, itemEquals) = this.SubTypeGeneration is LoquiType loqui
+                ? (nameof(GenderedItem.EqualsHelperMask), $"(l, r, c) => {loqui.TargetObjectGeneration.CommonClassInstance("l", LoquiInterfaceType.IGetter, CommonGenerics.Class)}.Equals(l, r, c)")
+                : (nameof(GenderedItem.EqualsHelper), $"(l, r) => {this.SubTypeGeneration.GenerateEqualsSnippet("l", "r")}");
+            var empty = EmptyItemArgument(getter: true) is { } emptyItem ? $", {emptyItem}" : null;
+            sb.AppendLine($"if (!{nameof(GenderedItem)}.{helper}({accessor}, {rhsAccessor}, {itemEquals}, {maskAccessor}?.GetSubCrystal({this.IndexEnumInt}){empty})) return false;");
         }
     }
 

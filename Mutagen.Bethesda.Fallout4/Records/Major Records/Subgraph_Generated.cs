@@ -1424,7 +1424,10 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            item.BehaviorGraph = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.BehaviorGraph, rhs.BehaviorGraph);
+            if ((copyMask?.GetShouldTranslate((int)Subgraph_FieldIndex.BehaviorGraph) ?? true))
+            {
+                item.BehaviorGraph = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.BehaviorGraph, rhs.BehaviorGraph);
+            }
             if ((copyMask?.GetShouldTranslate((int)Subgraph_FieldIndex.ActorKeywords) ?? true))
             {
                 errorMask?.PushIndex((int)Subgraph_FieldIndex.ActorKeywords);

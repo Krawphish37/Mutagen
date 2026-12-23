@@ -951,8 +951,14 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            item.InventoryImage = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.InventoryImage, rhs.InventoryImage);
-            item.MessageIcon = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.MessageIcon, rhs.MessageIcon);
+            if ((copyMask?.GetShouldTranslate((int)Icons_FieldIndex.InventoryImage) ?? true))
+            {
+                item.InventoryImage = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.InventoryImage, rhs.InventoryImage);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Icons_FieldIndex.MessageIcon) ?? true))
+            {
+                item.MessageIcon = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.MessageIcon, rhs.MessageIcon);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

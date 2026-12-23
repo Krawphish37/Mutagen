@@ -4583,7 +4583,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.QuestGroup.SetTo(rhs.QuestGroup.FormKeyNullable);
             }
-            item.SwfFile = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.SwfFile, rhs.SwfFile);
+            if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.SwfFile) ?? true))
+            {
+                item.SwfFile = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.SwfFile, rhs.SwfFile);
+            }
             if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.Timestamp) ?? true))
             {
                 item.Timestamp = rhs.Timestamp;

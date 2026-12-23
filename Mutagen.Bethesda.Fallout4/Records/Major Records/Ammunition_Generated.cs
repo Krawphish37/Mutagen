@@ -2661,7 +2661,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.ShortName = rhs.ShortName?.DeepCopy();
             }
-            item.CasingModel = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.CasingModel, rhs.CasingModel);
+            if ((copyMask?.GetShouldTranslate((int)Ammunition_FieldIndex.CasingModel) ?? true))
+            {
+                item.CasingModel = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.CasingModel, rhs.CasingModel);
+            }
             if ((copyMask?.GetShouldTranslate((int)Ammunition_FieldIndex.ModelInfo) ?? true))
             {
                 if(rhs.ModelInfo is {} ModelInforhs)

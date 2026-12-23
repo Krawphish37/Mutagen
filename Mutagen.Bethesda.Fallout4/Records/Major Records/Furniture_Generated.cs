@@ -4034,7 +4034,10 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            item.MarkerModel = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.MarkerModel, rhs.MarkerModel);
+            if ((copyMask?.GetShouldTranslate((int)Furniture_FieldIndex.MarkerModel) ?? true))
+            {
+                item.MarkerModel = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.MarkerModel, rhs.MarkerModel);
+            }
             if ((copyMask?.GetShouldTranslate((int)Furniture_FieldIndex.MarkerParameters) ?? true))
             {
                 errorMask?.PushIndex((int)Furniture_FieldIndex.MarkerParameters);

@@ -1475,7 +1475,10 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            item.File = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.File, rhs.File);
+            if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.File) ?? true))
+            {
+                item.File = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.File, rhs.File);
+            }
             if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.TextureFileHashes) ?? true))
             {
                 if(rhs.TextureFileHashes is {} TextureFileHashesrhs)

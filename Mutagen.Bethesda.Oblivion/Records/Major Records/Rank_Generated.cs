@@ -905,7 +905,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Rank_FieldIndex.Name) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Name, rhs.Name, (l, r) => string.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Name, rhs.Name, (l, r) => string.Equals(l, r), equalsMask?.GetSubCrystal((int)Rank_FieldIndex.Name))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Rank_FieldIndex.Insignia) ?? true))
             {
@@ -970,7 +970,9 @@ namespace Mutagen.Bethesda.Oblivion
                 var NameCrystal = copyMask?.GetSubCrystal((int)Rank_FieldIndex.Name);
                 if (rhs.Name is not {} rhsNameitem)
                 {
-                    item.Name = null;
+                    item.Name = GenderedItem.CopyAbsent(
+                        item.Name,
+                        NameCrystal);
                 }
                 else
                 {

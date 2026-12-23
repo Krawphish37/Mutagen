@@ -864,7 +864,10 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            item.Mesh.GivenPath = rhs.Mesh.GivenPath;
+            if ((copyMask?.GetShouldTranslate((int)DistantLod_FieldIndex.Mesh) ?? true))
+            {
+                item.Mesh.GivenPath = rhs.Mesh.GivenPath;
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

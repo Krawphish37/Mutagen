@@ -4,6 +4,7 @@ using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Noggog;
 using Noggog.StructuredStrings;
+using Noggog.StructuredStrings.CSharp;
 
 namespace Mutagen.Bethesda.Generation.Fields;
 
@@ -88,13 +89,17 @@ public class AssetLinkType : StringType
 
     public override void GenerateForCopy(StructuredStringBuilder sb, Accessor accessor, Accessor rhs, Accessor copyMaskAccessor, bool protectedMembers, bool deepCopy)
     {
-        if (this.Nullable)
+        sb.AppendLine($"if ({(deepCopy ? this.GetTranslationIfAccessor(copyMaskAccessor) : this.SkipCheck(copyMaskAccessor, deepCopy))})");
+        using (sb.CurlyBrace())
         {
-            sb.AppendLine($"{accessor} = {nameof(PluginUtilityTranslation)}.{nameof(PluginUtilityTranslation.AssetNullableDeepCopyIn)}({accessor}, {rhs});");
-        }
-        else
-        {
-            sb.AppendLine($"{accessor}.{nameof(IAssetLink.GivenPath)} = {rhs}{this.NullChar}.{nameof(IAssetLink.GivenPath)};");
+            if (this.Nullable)
+            {
+                sb.AppendLine($"{accessor} = {nameof(PluginUtilityTranslation)}.{nameof(PluginUtilityTranslation.AssetNullableDeepCopyIn)}({accessor}, {rhs});");
+            }
+            else
+            {
+                sb.AppendLine($"{accessor}.{nameof(IAssetLink.GivenPath)} = {rhs}{this.NullChar}.{nameof(IAssetLink.GivenPath)};");
+            }
         }
     }
 

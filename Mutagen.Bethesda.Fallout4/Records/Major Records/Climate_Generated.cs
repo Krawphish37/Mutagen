@@ -1886,8 +1886,14 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            item.SunTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.SunTexture, rhs.SunTexture);
-            item.SunGlareTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.SunGlareTexture, rhs.SunGlareTexture);
+            if ((copyMask?.GetShouldTranslate((int)Climate_FieldIndex.SunTexture) ?? true))
+            {
+                item.SunTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.SunTexture, rhs.SunTexture);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Climate_FieldIndex.SunGlareTexture) ?? true))
+            {
+                item.SunGlareTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.SunGlareTexture, rhs.SunGlareTexture);
+            }
             if ((copyMask?.GetShouldTranslate((int)Climate_FieldIndex.Model) ?? true))
             {
                 errorMask?.PushIndex((int)Climate_FieldIndex.Model);

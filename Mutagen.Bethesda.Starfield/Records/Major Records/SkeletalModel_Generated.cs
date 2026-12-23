@@ -1160,8 +1160,14 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            item.Rig = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Rig, rhs.Rig);
-            item.AnimationRoot = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.AnimationRoot, rhs.AnimationRoot);
+            if ((copyMask?.GetShouldTranslate((int)SkeletalModel_FieldIndex.Rig) ?? true))
+            {
+                item.Rig = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Rig, rhs.Rig);
+            }
+            if ((copyMask?.GetShouldTranslate((int)SkeletalModel_FieldIndex.AnimationRoot) ?? true))
+            {
+                item.AnimationRoot = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.AnimationRoot, rhs.AnimationRoot);
+            }
             if ((copyMask?.GetShouldTranslate((int)SkeletalModel_FieldIndex.Animations) ?? true))
             {
                 item.Animations = rhs.Animations;

@@ -1895,7 +1895,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.InitialTranslationOffset = rhs.InitialTranslationOffset;
             }
-            item.CameraPath = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.CameraPath, rhs.CameraPath);
+            if ((copyMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.CameraPath) ?? true))
+            {
+                item.CameraPath = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.CameraPath, rhs.CameraPath);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

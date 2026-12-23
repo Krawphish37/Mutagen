@@ -3572,7 +3572,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.FadeValue = rhs.FadeValue;
             }
-            item.Gobo = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Gobo, rhs.Gobo);
+            if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.Gobo) ?? true))
+            {
+                item.Gobo = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Gobo, rhs.Gobo);
+            }
             if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.Lens) ?? true))
             {
                 item.Lens.SetTo(rhs.Lens.FormKeyNullable);

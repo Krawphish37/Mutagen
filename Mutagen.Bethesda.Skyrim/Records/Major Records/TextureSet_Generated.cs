@@ -1870,14 +1870,38 @@ namespace Mutagen.Bethesda.Skyrim
                     errorMask?.PopIndex();
                 }
             }
-            item.Diffuse = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Diffuse, rhs.Diffuse);
-            item.NormalOrGloss = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.NormalOrGloss, rhs.NormalOrGloss);
-            item.EnvironmentMaskOrSubsurfaceTint = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.EnvironmentMaskOrSubsurfaceTint, rhs.EnvironmentMaskOrSubsurfaceTint);
-            item.GlowOrDetailMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.GlowOrDetailMap, rhs.GlowOrDetailMap);
-            item.Height = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Height, rhs.Height);
-            item.Environment = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Environment, rhs.Environment);
-            item.Multilayer = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Multilayer, rhs.Multilayer);
-            item.BacklightMaskOrSpecular = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.BacklightMaskOrSpecular, rhs.BacklightMaskOrSpecular);
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Diffuse) ?? true))
+            {
+                item.Diffuse = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Diffuse, rhs.Diffuse);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.NormalOrGloss) ?? true))
+            {
+                item.NormalOrGloss = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.NormalOrGloss, rhs.NormalOrGloss);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.EnvironmentMaskOrSubsurfaceTint) ?? true))
+            {
+                item.EnvironmentMaskOrSubsurfaceTint = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.EnvironmentMaskOrSubsurfaceTint, rhs.EnvironmentMaskOrSubsurfaceTint);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.GlowOrDetailMap) ?? true))
+            {
+                item.GlowOrDetailMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.GlowOrDetailMap, rhs.GlowOrDetailMap);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Height) ?? true))
+            {
+                item.Height = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Height, rhs.Height);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Environment) ?? true))
+            {
+                item.Environment = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Environment, rhs.Environment);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Multilayer) ?? true))
+            {
+                item.Multilayer = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Multilayer, rhs.Multilayer);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.BacklightMaskOrSpecular) ?? true))
+            {
+                item.BacklightMaskOrSpecular = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.BacklightMaskOrSpecular, rhs.BacklightMaskOrSpecular);
+            }
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Decal) ?? true))
             {
                 errorMask?.PushIndex((int)TextureSet_FieldIndex.Decal);

@@ -1856,7 +1856,10 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            item.BehaviorGraph = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.BehaviorGraph, rhs.BehaviorGraph);
+            if ((copyMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.BehaviorGraph) ?? true))
+            {
+                item.BehaviorGraph = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.BehaviorGraph, rhs.BehaviorGraph);
+            }
             if ((copyMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.AnimationEvent) ?? true))
             {
                 item.AnimationEvent = rhs.AnimationEvent;

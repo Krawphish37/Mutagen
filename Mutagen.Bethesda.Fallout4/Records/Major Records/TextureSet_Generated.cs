@@ -1927,14 +1927,38 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            item.Diffuse = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Diffuse, rhs.Diffuse);
-            item.NormalOrGloss = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.NormalOrGloss, rhs.NormalOrGloss);
-            item.Glow = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Glow, rhs.Glow);
-            item.Height = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Height, rhs.Height);
-            item.Environment = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Environment, rhs.Environment);
-            item.Wrinkles = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Wrinkles, rhs.Wrinkles);
-            item.Multilayer = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Multilayer, rhs.Multilayer);
-            item.SmoothSpec = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.SmoothSpec, rhs.SmoothSpec);
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Diffuse) ?? true))
+            {
+                item.Diffuse = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Diffuse, rhs.Diffuse);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.NormalOrGloss) ?? true))
+            {
+                item.NormalOrGloss = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.NormalOrGloss, rhs.NormalOrGloss);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Glow) ?? true))
+            {
+                item.Glow = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Glow, rhs.Glow);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Height) ?? true))
+            {
+                item.Height = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Height, rhs.Height);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Environment) ?? true))
+            {
+                item.Environment = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Environment, rhs.Environment);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Wrinkles) ?? true))
+            {
+                item.Wrinkles = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Wrinkles, rhs.Wrinkles);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Multilayer) ?? true))
+            {
+                item.Multilayer = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Multilayer, rhs.Multilayer);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.SmoothSpec) ?? true))
+            {
+                item.SmoothSpec = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.SmoothSpec, rhs.SmoothSpec);
+            }
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Decal) ?? true))
             {
                 errorMask?.PushIndex((int)TextureSet_FieldIndex.Decal);
@@ -1965,7 +1989,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Flags = rhs.Flags;
             }
-            item.Material = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Material, rhs.Material);
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Material) ?? true))
+            {
+                item.Material = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Material, rhs.Material);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

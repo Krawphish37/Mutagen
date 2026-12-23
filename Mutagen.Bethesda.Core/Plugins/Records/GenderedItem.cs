@@ -231,14 +231,85 @@ namespace Mutagen.Bethesda.Plugins.Records
             return (onOverall(mask), mask.GetCrystal());
         }
 
+        // The sub crystal of a gendered field (see GetCrystal); without one both genders are on
+        private static bool IsOn(TranslationCrystal? crystal, MaleFemaleGender gender) => crystal?.GetShouldTranslate((ushort)gender) ?? true;
+
+        /// <summary>
+        /// Compares the genders of two gendered fields that the translation mask has on
+        /// </summary>
+        /// <param name="lhs">One field</param>
+        /// <param name="rhs">The other field</param>
+        /// <param name="itemEquals">Compares two items</param>
+        /// <param name="crystal">Sub crystal of the field, as GetCrystal makes it</param>
+        /// <param name="empty">The item a gender without a value has.  Where only one gender is compared, an absent field has it.</param>
         public static bool EqualsHelper<TItem>(
             IGenderedItemGetter<TItem>? lhs,
             IGenderedItemGetter<TItem>? rhs,
-            Func<TItem, TItem, bool> itemEquals)
+            Func<TItem, TItem, bool> itemEquals,
+            TranslationCrystal? crystal,
+            TItem empty = default!)
         {
             if (ReferenceEquals(lhs, rhs)) return true;
-            if (lhs == null || rhs == null) return false;
-            return itemEquals(lhs.Male, rhs.Male) && itemEquals(lhs.Female, rhs.Female);
+            var male = IsOn(crystal, MaleFemaleGender.Male);
+            var female = IsOn(crystal, MaleFemaleGender.Female);
+            if (male && female && (lhs == null || rhs == null)) return false;
+            if (male && !itemEquals(lhs == null ? empty : lhs.Male, rhs == null ? empty : rhs.Male)) return false;
+            if (female && !itemEquals(lhs == null ? empty : lhs.Female, rhs == null ? empty : rhs.Female)) return false;
+            return true;
+        }
+
+        /// <summary>
+        /// Compares the genders of two gendered fields that the translation mask has on, whose items have translation masks of their own
+        /// </summary>
+        /// <param name="lhs">One field</param>
+        /// <param name="rhs">The other field</param>
+        /// <param name="itemEquals">Compares two items by the sub crystal of their gender</param>
+        /// <param name="crystal">Sub crystal of the field, as GetCrystalMask makes it</param>
+        /// <param name="empty">The item a gender without a value has.  Where only one gender is compared, an absent field has it.</param>
+        public static bool EqualsHelperMask<TItem>(
+            IGenderedItemGetter<TItem?>? lhs,
+            IGenderedItemGetter<TItem?>? rhs,
+            Func<TItem, TItem, TranslationCrystal?, bool> itemEquals,
+            TranslationCrystal? crystal,
+            TItem? empty = null)
+            where TItem : class
+        {
+            if (ReferenceEquals(lhs, rhs)) return true;
+            var male = IsOn(crystal, MaleFemaleGender.Male);
+            var female = IsOn(crystal, MaleFemaleGender.Female);
+            if (male && female && (lhs == null || rhs == null)) return false;
+            return (!male || GenderEquals(MaleFemaleGender.Male)) && (!female || GenderEquals(MaleFemaleGender.Female));
+
+            bool GenderEquals(MaleFemaleGender gender)
+            {
+                return RefEquality(
+                    lhs == null ? empty : lhs[gender],
+                    rhs == null ? empty : rhs[gender],
+                    out var lhsItem,
+                    out var rhsItem,
+                    out var isEqual)
+                    ? itemEquals(lhsItem, rhsItem, crystal?.GetSubCrystal((ushort)gender))
+                    : isEqual;
+            }
+        }
+
+        /// <summary>
+        /// What a gendered field is after a copy from an object that has none: the genders that the translation mask has on are
+        /// empty, one that is off keeps its item.  The field is gone once both are empty.
+        /// </summary>
+        /// <param name="item">The field that is copied to</param>
+        /// <param name="crystal">Sub crystal of the field, as GetCrystal or GetCrystalMask makes it</param>
+        /// <param name="empty">The item a gender without a value has</param>
+        public static IGenderedItem<TItem>? CopyAbsent<TItem>(
+            IGenderedItem<TItem>? item,
+            TranslationCrystal? crystal,
+            TItem empty = default!)
+        {
+            if (item == null) return null;
+            var male = IsOn(crystal, MaleFemaleGender.Male) ? empty : item.Male;
+            var female = IsOn(crystal, MaleFemaleGender.Female) ? empty : item.Female;
+            if (Equals(male, empty) && Equals(female, empty)) return null;
+            return new GenderedItem<TItem>(male, female);
         }
 
         public static GenderedItem<Exception?>? Combine(GenderedItem<Exception?>? lhs, GenderedItem<Exception?>? rhs)
@@ -343,7 +414,8 @@ namespace Mutagen.Bethesda.Plugins.Records
             {
                 var maleMask = maskGetter(lhs.Male, rhs.Male, include);
                 var femaleMask = maskGetter(lhs.Female, rhs.Female, include);
-                bool overall = maleMask == femaleMask;
+                // Two halves that both differ don't make the field equal
+                bool overall = maleMask && femaleMask;
                 if (!overall || include == Include.All)
                 {
                     return new MaskItem<bool, GenderedItem<bool>?>(
@@ -376,13 +448,13 @@ namespace Mutagen.Bethesda.Plugins.Records
             if (item.Specific.Male != null)
             {
                 if (!eval(item.Specific.Male.Overall)) return false;
-                if (item.Specific.Male.Specific != null && !item.Specific.Male.Specific.Any(eval)) return false;
+                if (item.Specific.Male.Specific != null && !item.Specific.Male.Specific.All(eval)) return false;
             }
 
             if (item.Specific.Female != null)
             {
                 if (!eval(item.Specific.Female.Overall)) return false;
-                if (item.Specific.Female.Specific != null && !item.Specific.Female.Specific.Any(eval)) return false;
+                if (item.Specific.Female.Specific != null && !item.Specific.Female.Specific.All(eval)) return false;
             }
 
             return true;
@@ -435,7 +507,7 @@ namespace Mutagen.Bethesda.Plugins.Records
         {
             if (item == null) return false;
             if (eval(item.Overall)) return true;
-            if (item.Specific == null) return true;
+            if (item.Specific == null) return false;
             if (eval(item.Specific.Male)) return true;
             if (eval(item.Specific.Female)) return true;
             return false;

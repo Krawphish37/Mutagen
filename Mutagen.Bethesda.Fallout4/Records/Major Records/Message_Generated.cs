@@ -1780,7 +1780,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.DisplayTime = rhs.DisplayTime;
             }
-            item.Swf = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Swf, rhs.Swf);
+            if ((copyMask?.GetShouldTranslate((int)Message_FieldIndex.Swf) ?? true))
+            {
+                item.Swf = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Swf, rhs.Swf);
+            }
             if ((copyMask?.GetShouldTranslate((int)Message_FieldIndex.ShortTitle) ?? true))
             {
                 item.ShortTitle = rhs.ShortTitle?.DeepCopy();

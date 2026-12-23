@@ -3295,7 +3295,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.VATSProjectile.SetTo(rhs.VATSProjectile.FormKey);
             }
-            item.MuzzleFlashModel.GivenPath = rhs.MuzzleFlashModel.GivenPath;
+            if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.MuzzleFlashModel) ?? true))
+            {
+                item.MuzzleFlashModel.GivenPath = rhs.MuzzleFlashModel.GivenPath;
+            }
             if ((copyMask?.GetShouldTranslate((int)Projectile_FieldIndex.TextureFilesHashes) ?? true))
             {
                 if(rhs.TextureFilesHashes is {} TextureFilesHashesrhs)

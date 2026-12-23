@@ -1739,12 +1739,30 @@ namespace Mutagen.Bethesda.Fallout3
                     errorMask?.PopIndex();
                 }
             }
-            item.BaseImage = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.BaseImage, rhs.BaseImage);
-            item.NormalMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.NormalMap, rhs.NormalMap);
-            item.EnvironmentMapMask = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.EnvironmentMapMask, rhs.EnvironmentMapMask);
-            item.GlowMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.GlowMap, rhs.GlowMap);
-            item.ParallaxMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.ParallaxMap, rhs.ParallaxMap);
-            item.EnvironmentMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.EnvironmentMap, rhs.EnvironmentMap);
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.BaseImage) ?? true))
+            {
+                item.BaseImage = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.BaseImage, rhs.BaseImage);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.NormalMap) ?? true))
+            {
+                item.NormalMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.NormalMap, rhs.NormalMap);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.EnvironmentMapMask) ?? true))
+            {
+                item.EnvironmentMapMask = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.EnvironmentMapMask, rhs.EnvironmentMapMask);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.GlowMap) ?? true))
+            {
+                item.GlowMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.GlowMap, rhs.GlowMap);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.ParallaxMap) ?? true))
+            {
+                item.ParallaxMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.ParallaxMap, rhs.ParallaxMap);
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.EnvironmentMap) ?? true))
+            {
+                item.EnvironmentMap = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.EnvironmentMap, rhs.EnvironmentMap);
+            }
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Decal) ?? true))
             {
                 errorMask?.PushIndex((int)TextureSet_FieldIndex.Decal);

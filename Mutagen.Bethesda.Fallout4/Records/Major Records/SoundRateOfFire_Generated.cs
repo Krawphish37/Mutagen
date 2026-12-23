@@ -956,7 +956,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.RotationsPerMinute = rhs.RotationsPerMinute;
             }
-            item.File = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.File, rhs.File);
+            if ((copyMask?.GetShouldTranslate((int)SoundRateOfFire_FieldIndex.File) ?? true))
+            {
+                item.File = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.File, rhs.File);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

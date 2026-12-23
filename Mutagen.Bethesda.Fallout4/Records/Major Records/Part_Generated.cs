@@ -946,7 +946,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.PartType = rhs.PartType;
             }
-            item.FileName = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.FileName, rhs.FileName);
+            if ((copyMask?.GetShouldTranslate((int)Part_FieldIndex.FileName) ?? true))
+            {
+                item.FileName = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.FileName, rhs.FileName);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

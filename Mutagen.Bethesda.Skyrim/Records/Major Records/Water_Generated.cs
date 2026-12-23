@@ -5009,10 +5009,22 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.AngularVelocity = rhs.AngularVelocity;
             }
-            item.NoiseLayerOneTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.NoiseLayerOneTexture, rhs.NoiseLayerOneTexture);
-            item.NoiseLayerTwoTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.NoiseLayerTwoTexture, rhs.NoiseLayerTwoTexture);
-            item.NoiseLayerThreeTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.NoiseLayerThreeTexture, rhs.NoiseLayerThreeTexture);
-            item.FlowNormalsNoiseTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.FlowNormalsNoiseTexture, rhs.FlowNormalsNoiseTexture);
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerOneTexture) ?? true))
+            {
+                item.NoiseLayerOneTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.NoiseLayerOneTexture, rhs.NoiseLayerOneTexture);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerTwoTexture) ?? true))
+            {
+                item.NoiseLayerTwoTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.NoiseLayerTwoTexture, rhs.NoiseLayerTwoTexture);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerThreeTexture) ?? true))
+            {
+                item.NoiseLayerThreeTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.NoiseLayerThreeTexture, rhs.NoiseLayerThreeTexture);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.FlowNormalsNoiseTexture) ?? true))
+            {
+                item.FlowNormalsNoiseTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.FlowNormalsNoiseTexture, rhs.FlowNormalsNoiseTexture);
+            }
             if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.DNAMDataTypeState) ?? true))
             {
                 item.DNAMDataTypeState = rhs.DNAMDataTypeState;

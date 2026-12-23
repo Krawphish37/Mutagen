@@ -1212,7 +1212,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.Index = rhs.Index;
             }
-            item.FileName = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.FileName, rhs.FileName);
+            if ((copyMask?.GetShouldTranslate((int)TintAssets_FieldIndex.FileName) ?? true))
+            {
+                item.FileName = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.FileName, rhs.FileName);
+            }
             if ((copyMask?.GetShouldTranslate((int)TintAssets_FieldIndex.MaskType) ?? true))
             {
                 item.MaskType = rhs.MaskType;

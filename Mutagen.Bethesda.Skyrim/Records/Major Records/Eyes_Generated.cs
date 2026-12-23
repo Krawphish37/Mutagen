@@ -1325,7 +1325,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.Name = rhs.Name.DeepCopy();
             }
-            item.Icon.GivenPath = rhs.Icon.GivenPath;
+            if ((copyMask?.GetShouldTranslate((int)Eyes_FieldIndex.Icon) ?? true))
+            {
+                item.Icon.GivenPath = rhs.Icon.GivenPath;
+            }
             if ((copyMask?.GetShouldTranslate((int)Eyes_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

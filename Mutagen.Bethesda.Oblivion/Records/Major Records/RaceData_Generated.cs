@@ -1339,11 +1339,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)RaceData_FieldIndex.Height) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Height, rhs.Height, (l, r) => l.EqualsWithin(r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Height, rhs.Height, (l, r) => l.EqualsWithin(r), equalsMask?.GetSubCrystal((int)RaceData_FieldIndex.Height))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)RaceData_FieldIndex.Weight) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Weight, rhs.Weight, (l, r) => l.EqualsWithin(r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Weight, rhs.Weight, (l, r) => l.EqualsWithin(r), equalsMask?.GetSubCrystal((int)RaceData_FieldIndex.Weight))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)RaceData_FieldIndex.Flags) ?? true))
             {

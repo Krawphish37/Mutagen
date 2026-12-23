@@ -2167,15 +2167,15 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Voices) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Voices, rhs.Voices, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Voices, rhs.Voices, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.Voices))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHairStyles) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.DefaultHairStyles, rhs.DefaultHairStyles, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.DefaultHairStyles, rhs.DefaultHairStyles, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHairStyles), empty: FormLink<IHairGetter>.Null)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHairColors) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.DefaultHairColors, rhs.DefaultHairColors, (l, r) => l == r)) return false;
+                if (!GenderedItem.EqualsHelper(lhs.DefaultHairColors, rhs.DefaultHairColors, (l, r) => l == r, equalsMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHairColors))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.FacegenMainClamp) ?? true))
             {
@@ -2191,11 +2191,11 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.HeadData) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.HeadData, rhs.HeadData, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.HeadData, rhs.HeadData, (l, r, c) => ((HeadDataCommon)((IHeadDataGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.HeadData))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BodyData) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.BodyData, rhs.BodyData, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.BodyData, rhs.BodyData, (l, r, c) => ((BodyDataCommon)((IBodyDataGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.BodyData))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Hairs) ?? true))
             {
@@ -2207,7 +2207,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.FaceGenData) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.FaceGenData, rhs.FaceGenData, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.FaceGenData, rhs.FaceGenData, (l, r, c) => ((FaceGenDataCommon)((IFaceGenDataGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.FaceGenData))) return false;
             }
             return true;
         }
@@ -2568,7 +2568,10 @@ namespace Mutagen.Bethesda.Fallout3
                 var DefaultHairStylesCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHairStyles);
                 if (rhs.DefaultHairStyles is not {} rhsDefaultHairStylesitem)
                 {
-                    item.DefaultHairStyles = null;
+                    item.DefaultHairStyles = GenderedItem.CopyAbsent(
+                        item.DefaultHairStyles,
+                        DefaultHairStylesCrystal,
+                        empty: FormLink<IHairGetter>.Null);
                 }
                 else
                 {
@@ -2609,7 +2612,9 @@ namespace Mutagen.Bethesda.Fallout3
                 var HeadDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.HeadData);
                 if (rhs.HeadData is not {} rhsHeadDataitem)
                 {
-                    item.HeadData = null;
+                    item.HeadData = GenderedItem.CopyAbsent(
+                        item.HeadData,
+                        HeadDataCrystal);
                 }
                 else
                 {
@@ -2631,7 +2636,9 @@ namespace Mutagen.Bethesda.Fallout3
                 var BodyDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.BodyData);
                 if (rhs.BodyData is not {} rhsBodyDataitem)
                 {
-                    item.BodyData = null;
+                    item.BodyData = GenderedItem.CopyAbsent(
+                        item.BodyData,
+                        BodyDataCrystal);
                 }
                 else
                 {
@@ -2707,7 +2714,9 @@ namespace Mutagen.Bethesda.Fallout3
                 var FaceGenDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.FaceGenData);
                 if (rhs.FaceGenData is not {} rhsFaceGenDataitem)
                 {
-                    item.FaceGenData = null;
+                    item.FaceGenData = GenderedItem.CopyAbsent(
+                        item.FaceGenData,
+                        FaceGenDataCrystal);
                 }
                 else
                 {

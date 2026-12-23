@@ -1020,7 +1020,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.LensFlareSpriteId = rhs.LensFlareSpriteId;
             }
-            item.Texture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Texture, rhs.Texture);
+            if ((copyMask?.GetShouldTranslate((int)LensFlareSprite_FieldIndex.Texture) ?? true))
+            {
+                item.Texture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Texture, rhs.Texture);
+            }
             if ((copyMask?.GetShouldTranslate((int)LensFlareSprite_FieldIndex.Data) ?? true))
             {
                 errorMask?.PushIndex((int)LensFlareSprite_FieldIndex.Data);

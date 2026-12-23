@@ -940,7 +940,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)Rank_FieldIndex.Title) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Title, rhs.Title, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Title, rhs.Title, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)Rank_FieldIndex.Title))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Rank_FieldIndex.Insignia) ?? true))
             {
@@ -1017,7 +1017,9 @@ namespace Mutagen.Bethesda.Fallout4
                 var TitleCrystal = copyMask?.GetSubCrystal((int)Rank_FieldIndex.Title);
                 if (rhs.Title is not {} rhsTitleitem)
                 {
-                    item.Title = null;
+                    item.Title = GenderedItem.CopyAbsent(
+                        item.Title,
+                        TitleCrystal);
                 }
                 else
                 {
@@ -1030,7 +1032,10 @@ namespace Mutagen.Bethesda.Fallout4
                             : item.Title?.Female);
                 }
             }
-            item.Insignia = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Insignia, rhs.Insignia);
+            if ((copyMask?.GetShouldTranslate((int)Rank_FieldIndex.Insignia) ?? true))
+            {
+                item.Insignia = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Insignia, rhs.Insignia);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

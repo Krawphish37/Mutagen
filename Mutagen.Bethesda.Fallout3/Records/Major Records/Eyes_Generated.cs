@@ -1312,7 +1312,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.Name = rhs.Name.DeepCopy();
             }
-            item.Icon = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Icon, rhs.Icon);
+            if ((copyMask?.GetShouldTranslate((int)Eyes_FieldIndex.Icon) ?? true))
+            {
+                item.Icon = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Icon, rhs.Icon);
+            }
             if ((copyMask?.GetShouldTranslate((int)Eyes_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

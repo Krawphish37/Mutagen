@@ -901,7 +901,10 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            item.File = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.File, rhs.File);
+            if ((copyMask?.GetShouldTranslate((int)HolotapeProgram_FieldIndex.File) ?? true))
+            {
+                item.File = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.File, rhs.File);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

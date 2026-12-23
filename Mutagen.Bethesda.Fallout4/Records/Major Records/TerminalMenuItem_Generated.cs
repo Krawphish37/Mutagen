@@ -1379,7 +1379,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.DisplayText = rhs.DisplayText?.DeepCopy();
             }
-            item.ImageFile = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.ImageFile, rhs.ImageFile);
+            if ((copyMask?.GetShouldTranslate((int)TerminalMenuItem_FieldIndex.ImageFile) ?? true))
+            {
+                item.ImageFile = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.ImageFile, rhs.ImageFile);
+            }
             if ((copyMask?.GetShouldTranslate((int)TerminalMenuItem_FieldIndex.Submenu) ?? true))
             {
                 item.Submenu.SetTo(rhs.Submenu.FormKeyNullable);

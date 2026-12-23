@@ -5701,11 +5701,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Height) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Height, rhs.Height, (l, r) => l.EqualsWithin(r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Height, rhs.Height, (l, r) => l.EqualsWithin(r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.Height))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Weight) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Weight, rhs.Weight, (l, r) => l.EqualsWithin(r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Weight, rhs.Weight, (l, r) => l.EqualsWithin(r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.Weight))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Flags) ?? true))
             {
@@ -5793,7 +5793,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.SkeletalModel) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.SkeletalModel, rhs.SkeletalModel, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.SkeletalModel, rhs.SkeletalModel, (l, r, c) => ((SimpleModelCommon)((ISimpleModelGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.SkeletalModel))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MovementTypeNames) ?? true))
             {
@@ -5801,15 +5801,15 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Voices) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Voices, rhs.Voices, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Voices, rhs.Voices, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.Voices))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DecapitateArmors) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.DecapitateArmors, rhs.DecapitateArmors, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.DecapitateArmors, rhs.DecapitateArmors, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.DecapitateArmors), empty: FormLink<IArmorGetter>.Null)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultHairColors) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.DefaultHairColors, rhs.DefaultHairColors, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.DefaultHairColors, rhs.DefaultHairColors, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHairColors), empty: FormLink<IColorRecordGetter>.Null)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.NumberOfTintsInList) ?? true))
             {
@@ -5833,7 +5833,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BodyData) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.BodyData, rhs.BodyData, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.BodyData, rhs.BodyData, (l, r, c) => ((BodyDataCommon)((IBodyDataGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.BodyData))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Hairs) ?? true))
             {
@@ -5849,7 +5849,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BehaviorGraph) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.BehaviorGraph, rhs.BehaviorGraph, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.BehaviorGraph, rhs.BehaviorGraph, (l, r, c) => ((ModelBehaviorCommon)((IModelBehaviorGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.BehaviorGraph))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MaterialType) ?? true))
             {
@@ -5925,7 +5925,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.HeadData) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.HeadData, rhs.HeadData, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.HeadData, rhs.HeadData, (l, r, c) => ((HeadDataCommon)((IHeadDataGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.HeadData))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MorphRace) ?? true))
             {
@@ -6797,7 +6797,9 @@ namespace Mutagen.Bethesda.Skyrim
                 var SkeletalModelCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.SkeletalModel);
                 if (rhs.SkeletalModel is not {} rhsSkeletalModelitem)
                 {
-                    item.SkeletalModel = null;
+                    item.SkeletalModel = GenderedItem.CopyAbsent(
+                        item.SkeletalModel,
+                        SkeletalModelCrystal);
                 }
                 else
                 {
@@ -6847,7 +6849,10 @@ namespace Mutagen.Bethesda.Skyrim
                 var DecapitateArmorsCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.DecapitateArmors);
                 if (rhs.DecapitateArmors is not {} rhsDecapitateArmorsitem)
                 {
-                    item.DecapitateArmors = null;
+                    item.DecapitateArmors = GenderedItem.CopyAbsent(
+                        item.DecapitateArmors,
+                        DecapitateArmorsCrystal,
+                        empty: FormLink<IArmorGetter>.Null);
                 }
                 else
                 {
@@ -6865,7 +6870,10 @@ namespace Mutagen.Bethesda.Skyrim
                 var DefaultHairColorsCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.DefaultHairColors);
                 if (rhs.DefaultHairColors is not {} rhsDefaultHairColorsitem)
                 {
-                    item.DefaultHairColors = null;
+                    item.DefaultHairColors = GenderedItem.CopyAbsent(
+                        item.DefaultHairColors,
+                        DefaultHairColorsCrystal,
+                        empty: FormLink<IColorRecordGetter>.Null);
                 }
                 else
                 {
@@ -7132,7 +7140,9 @@ namespace Mutagen.Bethesda.Skyrim
                 var HeadDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.HeadData);
                 if (rhs.HeadData is not {} rhsHeadDataitem)
                 {
-                    item.HeadData = null;
+                    item.HeadData = GenderedItem.CopyAbsent(
+                        item.HeadData,
+                        HeadDataCrystal);
                 }
                 else
                 {

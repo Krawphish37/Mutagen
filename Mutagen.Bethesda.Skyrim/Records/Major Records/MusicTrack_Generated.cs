@@ -1950,8 +1950,14 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.FadeOut = rhs.FadeOut;
             }
-            item.TrackFilename = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.TrackFilename, rhs.TrackFilename);
-            item.FinaleFilename = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.FinaleFilename, rhs.FinaleFilename);
+            if ((copyMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.TrackFilename) ?? true))
+            {
+                item.TrackFilename = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.TrackFilename, rhs.TrackFilename);
+            }
+            if ((copyMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.FinaleFilename) ?? true))
+            {
+                item.FinaleFilename = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.FinaleFilename, rhs.FinaleFilename);
+            }
             if ((copyMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.LoopData) ?? true))
             {
                 errorMask?.PushIndex((int)MusicTrack_FieldIndex.LoopData);

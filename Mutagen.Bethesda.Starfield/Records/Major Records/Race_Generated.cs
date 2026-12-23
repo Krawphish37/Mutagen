@@ -4980,11 +4980,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Height) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Height, rhs.Height, (l, r) => l.EqualsWithin(r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Height, rhs.Height, (l, r) => l.EqualsWithin(r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.Height))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DefaultWeight) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.DefaultWeight, rhs.DefaultWeight, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.DefaultWeight, rhs.DefaultWeight, (l, r, c) => ((WeightCommon)((IWeightGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.DefaultWeight))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Flags) ?? true))
             {
@@ -5048,7 +5048,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.SkeletalModel) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.SkeletalModel, rhs.SkeletalModel, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.SkeletalModel, rhs.SkeletalModel, (l, r, c) => ((SkeletalModelCommon)((ISkeletalModelGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.SkeletalModel))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MovementTypeNames) ?? true))
             {
@@ -5056,7 +5056,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Voices) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.Voices, rhs.Voices, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelper(lhs.Voices, rhs.Voices, (l, r) => object.Equals(l, r), equalsMask?.GetSubCrystal((int)Race_FieldIndex.Voices))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.FacegenMainClamp) ?? true))
             {
@@ -5072,7 +5072,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.BodyData) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.BodyData, rhs.BodyData, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.BodyData, rhs.BodyData, (l, r, c) => ((BodyDataCommon)((IBodyDataGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.BodyData))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.AimAssistPose) ?? true))
             {
@@ -5132,7 +5132,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.ChargenAndSkintones) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.ChargenAndSkintones, rhs.ChargenAndSkintones, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.ChargenAndSkintones, rhs.ChargenAndSkintones, (l, r, c) => ((ChargenAndSkintonesCommon)((IChargenAndSkintonesGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.ChargenAndSkintones))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.NAM8) ?? true))
             {
@@ -5164,7 +5164,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.HeadPartsAndBoneModifiers) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.HeadPartsAndBoneModifiers, rhs.HeadPartsAndBoneModifiers, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.HeadPartsAndBoneModifiers, rhs.HeadPartsAndBoneModifiers, (l, r, c) => ((HeadPartsAndBoneModifiersCommon)((IHeadPartsAndBoneModifiersGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Race_FieldIndex.HeadPartsAndBoneModifiers))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MannequinSkinSwaps) ?? true))
             {
@@ -5884,7 +5884,9 @@ namespace Mutagen.Bethesda.Starfield
                 var SkeletalModelCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.SkeletalModel);
                 if (rhs.SkeletalModel is not {} rhsSkeletalModelitem)
                 {
-                    item.SkeletalModel = null;
+                    item.SkeletalModel = GenderedItem.CopyAbsent(
+                        item.SkeletalModel,
+                        SkeletalModelCrystal);
                 }
                 else
                 {
@@ -6121,7 +6123,9 @@ namespace Mutagen.Bethesda.Starfield
                 var ChargenAndSkintonesCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.ChargenAndSkintones);
                 if (rhs.ChargenAndSkintones is not {} rhsChargenAndSkintonesitem)
                 {
-                    item.ChargenAndSkintones = null;
+                    item.ChargenAndSkintones = GenderedItem.CopyAbsent(
+                        item.ChargenAndSkintones,
+                        ChargenAndSkintonesCrystal);
                 }
                 else
                 {
@@ -6191,7 +6195,9 @@ namespace Mutagen.Bethesda.Starfield
                 var HeadPartsAndBoneModifiersCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.HeadPartsAndBoneModifiers);
                 if (rhs.HeadPartsAndBoneModifiers is not {} rhsHeadPartsAndBoneModifiersitem)
                 {
-                    item.HeadPartsAndBoneModifiers = null;
+                    item.HeadPartsAndBoneModifiers = GenderedItem.CopyAbsent(
+                        item.HeadPartsAndBoneModifiers,
+                        HeadPartsAndBoneModifiersCrystal);
                 }
                 else
                 {

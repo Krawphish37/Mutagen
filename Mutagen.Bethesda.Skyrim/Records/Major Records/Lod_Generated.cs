@@ -1034,10 +1034,22 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            item.Level0.GivenPath = rhs.Level0.GivenPath;
-            item.Level1.GivenPath = rhs.Level1.GivenPath;
-            item.Level2.GivenPath = rhs.Level2.GivenPath;
-            item.Level3.GivenPath = rhs.Level3.GivenPath;
+            if ((copyMask?.GetShouldTranslate((int)Lod_FieldIndex.Level0) ?? true))
+            {
+                item.Level0.GivenPath = rhs.Level0.GivenPath;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Lod_FieldIndex.Level1) ?? true))
+            {
+                item.Level1.GivenPath = rhs.Level1.GivenPath;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Lod_FieldIndex.Level2) ?? true))
+            {
+                item.Level2.GivenPath = rhs.Level2.GivenPath;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Lod_FieldIndex.Level3) ?? true))
+            {
+                item.Level3.GivenPath = rhs.Level3.GivenPath;
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

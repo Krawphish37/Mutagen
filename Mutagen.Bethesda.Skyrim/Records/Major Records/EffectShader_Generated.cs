@@ -6538,11 +6538,26 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            item.FillTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.FillTexture, rhs.FillTexture);
-            item.ParticleShaderTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.ParticleShaderTexture, rhs.ParticleShaderTexture);
-            item.HolesTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.HolesTexture, rhs.HolesTexture);
-            item.MembranePaletteTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.MembranePaletteTexture, rhs.MembranePaletteTexture);
-            item.ParticlePaletteTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.ParticlePaletteTexture, rhs.ParticlePaletteTexture);
+            if ((copyMask?.GetShouldTranslate((int)EffectShader_FieldIndex.FillTexture) ?? true))
+            {
+                item.FillTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.FillTexture, rhs.FillTexture);
+            }
+            if ((copyMask?.GetShouldTranslate((int)EffectShader_FieldIndex.ParticleShaderTexture) ?? true))
+            {
+                item.ParticleShaderTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.ParticleShaderTexture, rhs.ParticleShaderTexture);
+            }
+            if ((copyMask?.GetShouldTranslate((int)EffectShader_FieldIndex.HolesTexture) ?? true))
+            {
+                item.HolesTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.HolesTexture, rhs.HolesTexture);
+            }
+            if ((copyMask?.GetShouldTranslate((int)EffectShader_FieldIndex.MembranePaletteTexture) ?? true))
+            {
+                item.MembranePaletteTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.MembranePaletteTexture, rhs.MembranePaletteTexture);
+            }
+            if ((copyMask?.GetShouldTranslate((int)EffectShader_FieldIndex.ParticlePaletteTexture) ?? true))
+            {
+                item.ParticlePaletteTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.ParticlePaletteTexture, rhs.ParticlePaletteTexture);
+            }
             if ((copyMask?.GetShouldTranslate((int)EffectShader_FieldIndex.Unknown) ?? true))
             {
                 item.Unknown = rhs.Unknown;

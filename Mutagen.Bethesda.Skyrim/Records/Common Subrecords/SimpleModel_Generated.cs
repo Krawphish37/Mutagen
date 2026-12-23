@@ -954,7 +954,10 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            item.File.GivenPath = rhs.File.GivenPath;
+            if ((copyMask?.GetShouldTranslate((int)SimpleModel_FieldIndex.File) ?? true))
+            {
+                item.File.GivenPath = rhs.File.GivenPath;
+            }
             if ((copyMask?.GetShouldTranslate((int)SimpleModel_FieldIndex.Data) ?? true))
             {
                 if(rhs.Data is {} Datarhs)

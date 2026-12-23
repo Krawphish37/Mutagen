@@ -2412,7 +2412,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Unknown12 = rhs.Unknown12;
             }
-            item.ParticleTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.ParticleTexture, rhs.ParticleTexture);
+            if ((copyMask?.GetShouldTranslate((int)ShaderParticleGeometry_FieldIndex.ParticleTexture) ?? true))
+            {
+                item.ParticleTexture = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.ParticleTexture, rhs.ParticleTexture);
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

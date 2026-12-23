@@ -1075,7 +1075,10 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            item.File = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.File, rhs.File);
+            if ((copyMask?.GetShouldTranslate((int)SimpleModel_FieldIndex.File) ?? true))
+            {
+                item.File = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.File, rhs.File);
+            }
             if ((copyMask?.GetShouldTranslate((int)SimpleModel_FieldIndex.ColorRemappingIndex) ?? true))
             {
                 item.ColorRemappingIndex = rhs.ColorRemappingIndex;

@@ -2388,7 +2388,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.DepthOfFieldVignetteStrength = rhs.DepthOfFieldVignetteStrength;
             }
-            item.Lut = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Lut, rhs.Lut);
+            if ((copyMask?.GetShouldTranslate((int)ImageSpace_FieldIndex.Lut) ?? true))
+            {
+                item.Lut = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Lut, rhs.Lut);
+            }
             if ((copyMask?.GetShouldTranslate((int)ImageSpace_FieldIndex.DNAMDataTypeState) ?? true))
             {
                 item.DNAMDataTypeState = rhs.DNAMDataTypeState;

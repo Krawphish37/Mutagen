@@ -1801,7 +1801,10 @@ namespace Mutagen.Bethesda.Skyrim
                     errorMask?.PopIndex();
                 }
             }
-            item.Filename = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Filename, rhs.Filename);
+            if ((copyMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.Filename) ?? true))
+            {
+                item.Filename = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.Filename, rhs.Filename);
+            }
             if ((copyMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.AnimationEvent) ?? true))
             {
                 item.AnimationEvent = rhs.AnimationEvent;

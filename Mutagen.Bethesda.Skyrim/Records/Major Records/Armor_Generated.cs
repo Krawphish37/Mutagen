@@ -2501,7 +2501,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.WorldModel) ?? true))
             {
-                if (!GenderedItem.EqualsHelper(lhs.WorldModel, rhs.WorldModel, (l, r) => object.Equals(l, r))) return false;
+                if (!GenderedItem.EqualsHelperMask(lhs.WorldModel, rhs.WorldModel, (l, r, c) => ((ArmorModelCommon)((IArmorModelGetter)l).CommonInstance()!).Equals(l, r, c), equalsMask?.GetSubCrystal((int)Armor_FieldIndex.WorldModel))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.BodyTemplate) ?? true))
             {
@@ -2942,7 +2942,9 @@ namespace Mutagen.Bethesda.Skyrim
                 var WorldModelCrystal = copyMask?.GetSubCrystal((int)Armor_FieldIndex.WorldModel);
                 if (rhs.WorldModel is not {} rhsWorldModelitem)
                 {
-                    item.WorldModel = null;
+                    item.WorldModel = GenderedItem.CopyAbsent(
+                        item.WorldModel,
+                        WorldModelCrystal);
                 }
                 else
                 {
