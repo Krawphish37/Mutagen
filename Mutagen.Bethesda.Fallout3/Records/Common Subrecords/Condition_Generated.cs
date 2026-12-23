@@ -69,9 +69,6 @@ namespace Mutagen.Bethesda.Fallout3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ReadOnlyMemorySlice<Byte> IConditionGetter.Fluff => this.Fluff;
         #endregion
-        #region ComparisonValue
-        public Single ComparisonValue { get; set; } = default(Single);
-        #endregion
         #region ComparisonGlobal
         private readonly IFormLink<IGlobalGetter> _ComparisonGlobal = new FormLink<IGlobalGetter>();
         public IFormLink<IGlobalGetter> ComparisonGlobal
@@ -85,9 +82,6 @@ namespace Mutagen.Bethesda.Fallout3
         #region Function
         public Condition.FunctionEnum Function { get; set; } = default(Condition.FunctionEnum);
         #endregion
-        #region FirstParameter
-        public Int32 FirstParameter { get; set; } = default(Int32);
-        #endregion
         #region FirstParameterRecord
         private readonly IFormLink<IFallout3MajorRecordGetter> _FirstParameterRecord = new FormLink<IFallout3MajorRecordGetter>();
         public IFormLink<IFallout3MajorRecordGetter> FirstParameterRecord
@@ -97,9 +91,6 @@ namespace Mutagen.Bethesda.Fallout3
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IFallout3MajorRecordGetter> IConditionGetter.FirstParameterRecord => this.FirstParameterRecord;
-        #endregion
-        #region SecondParameter
-        public Int32 SecondParameter { get; set; } = default(Int32);
         #endregion
         #region SecondParameterRecord
         private readonly IFormLink<IFallout3MajorRecordGetter> _SecondParameterRecord = new FormLink<IFallout3MajorRecordGetter>();
@@ -1924,19 +1915,7 @@ namespace Mutagen.Bethesda.Fallout3
             int offset);
         #endregion
         public ReadOnlyMemorySlice<Byte> Fluff => _structData.Span.Slice(0x1, 0x3).ToArray();
-        #region ComparisonValue
-        public partial Single GetComparisonValueCustom(int location);
-        public Single ComparisonValue => GetComparisonValueCustom(location: 0x4);
-        #endregion
         public Condition.FunctionEnum Function => (Condition.FunctionEnum)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
-        #region FirstParameter
-        public partial Int32 GetFirstParameterCustom(int location);
-        public Int32 FirstParameter => GetFirstParameterCustom(location: 0xC);
-        #endregion
-        #region SecondParameter
-        public partial Int32 GetSecondParameterCustom(int location);
-        public Int32 SecondParameter => GetSecondParameterCustom(location: 0x10);
-        #endregion
         public Condition.RunOn RunOnType => _structData.Span.Length <= 0x14 ? default(Condition.RunOn) : (Condition.RunOn)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x14, 0x4));
         public IFormLinkGetter<IPlacedGetter> Reference => _structData.Length <= 0x18 ? FormLink<IPlacedGetter>.Null : FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x18, 0x4));
         partial void CustomFactoryEnd(

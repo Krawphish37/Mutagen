@@ -59,9 +59,6 @@ namespace Mutagen.Bethesda.Oblivion
         #region BaseCost
         public Single BaseCost { get; set; } = default(Single);
         #endregion
-        #region Unused
-        public Int32 Unused { get; set; } = default(Int32);
-        #endregion
         #region UnknownLink
         private readonly IFormLink<IOblivionMajorRecordGetter> _UnknownLink = new FormLink<IOblivionMajorRecordGetter>();
         public IFormLink<IOblivionMajorRecordGetter> UnknownLink
@@ -1908,10 +1905,6 @@ namespace Mutagen.Bethesda.Oblivion
         public MagicEffectData.VersioningBreaks Versioning { get; private set; }
         public MagicEffect.MagicFlag Flags => (MagicEffect.MagicFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         public Single BaseCost => _structData.Slice(0x4, 0x4).Float();
-        #region Unused
-        public partial Int32 GetUnusedCustom(int location);
-        public Int32 Unused => GetUnusedCustom(location: 0x8);
-        #endregion
         public MagicSchool MagicSchool => (MagicSchool)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
         public Resistance Resistance => (Resistance)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x10, 0x4));
         public UInt16 CounterEffectCount => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x14, 0x2));

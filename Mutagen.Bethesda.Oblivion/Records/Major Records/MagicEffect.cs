@@ -44,6 +44,23 @@ public partial class MagicEffectData
     // game); it is then read as UnknownLink, so it is renumbered with the masters, and Unused stays 0
     public static bool HoldsLink(MagicEffect.MagicFlag flags) =>
         (flags & (MagicEffect.MagicFlag.UseWeapon | MagicEffect.MagicFlag.UseArmor | MagicEffect.MagicFlag.UseCreature)) != 0;
+
+    private Int32 _Unused;
+
+    /// <summary>
+    /// 0 where the value is a record (<see cref="HoldsLink"/>) and <see cref="UnknownLink"/> holds one. Setting it clears that
+    /// link. Set where the value is a record, as official has it for every effect, it is written as that record's FormID, as
+    /// this plugin's own master list numbers it (as a condition's parameter, see Condition)
+    /// </summary>
+    public Int32 Unused
+    {
+        get => _UnknownLink.IsNull || !HoldsLink(Flags) ? _Unused : 0;
+        set
+        {
+            _Unused = value;
+            _UnknownLink.Clear();
+        }
+    }
 }
 
 partial class MagicEffectDataBinaryCreateTranslation
@@ -65,7 +82,8 @@ partial class MagicEffectDataBinaryWriteTranslation
 {
     public static partial void WriteBinaryUnusedCustom(MutagenWriter writer, IMagicEffectDataGetter item)
     {
-        if (MagicEffectData.HoldsLink(item.Flags)) FormLinkBinaryTranslation.Instance.Write(writer, item.UnknownLink);
+        // A number is there only when the link isn't used
+        if (MagicEffectData.HoldsLink(item.Flags) && item.Unused == 0) FormLinkBinaryTranslation.Instance.Write(writer, item.UnknownLink);
         else writer.Write(item.Unused);
     }
 }
@@ -74,8 +92,8 @@ partial class MagicEffectDataBinaryOverlay
 {
     private const int UnusedAt = 0x8;
 
-    public partial Int32 GetUnusedCustom(int location) =>
-        MagicEffectData.HoldsLink(Flags) ? 0 : BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(location, 4));
+    public Int32 Unused =>
+        MagicEffectData.HoldsLink(Flags) ? 0 : BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(UnusedAt, 4));
 
     public IFormLinkGetter<IOblivionMajorRecordGetter> UnknownLink => MagicEffectData.HoldsLink(Flags)
         ? FormLinkBinaryTranslation.Instance.OverlayFactory<IOblivionMajorRecordGetter>(_package, _structData.Span.Slice(UnusedAt, 4))

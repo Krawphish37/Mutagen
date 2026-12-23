@@ -10,7 +10,12 @@ namespace Mutagen.Bethesda.Fallout3;
 
 // A condition's parameter is a record or a number, by the function; its comparison value is a global or a number, by the
 // flag. Only the one it is gets filled, so a record is a link (listed, and given its master's index again on writing)
-// and a number isn't. The functions are those of Fallout 3 and New Vegas, with the script extenders' functions.
+// and a number isn't.
+// Official has the number alone, for both. So a number that is set where a record belongs (GetIsID's FirstParameter) is that
+// record's FormID, as this plugin's own master list numbers it: it takes the link away and is written as it is, also in a
+// condition that was read with a link (047CE2:Fallout3.esm, 061C56:Oblivion.esm). While the link holds a record, the
+// number is 0; but where the value is a number, it is what was set, whatever the link beside it holds.
+// The functions are those of Fallout 3 and New Vegas, with the script extenders' functions.
 public partial class Condition
 {
     /// <summary>True where the function's first parameter is a record</summary>
@@ -38,6 +43,54 @@ public partial class Condition
         if (function == 408) return first is 0 or 1 or 2 or 3 or 9 or 10;
         return function is
             60 or 230 or 280 or 411 or 1291 or 1475 or 1476 or 1631 or 11487 or 11488 or 11557;
+    }
+
+    private Single _ComparisonValue;
+
+    /// <summary>
+    /// The number compared with; 0 while UseGlobal is set and <see cref="ComparisonGlobal"/> holds a global. Setting it
+    /// clears that link. Set together with the flag UseGlobal, its bits are written as the global's FormID
+    /// </summary>
+    public Single ComparisonValue
+    {
+        get => _ComparisonGlobal.IsNull || !Flags.HasFlag(Flag.UseGlobal) ? _ComparisonValue : 0;
+        set
+        {
+            _ComparisonValue = value;
+            _ComparisonGlobal.Clear();
+        }
+    }
+
+    private Int32 _FirstParameter;
+
+    /// <summary>
+    /// The function's first parameter as a number; 0 where it is a record and <see cref="FirstParameterRecord"/> holds one.
+    /// Setting it clears that link. Set where the parameter is a record, it is written as that record's FormID
+    /// </summary>
+    public Int32 FirstParameter
+    {
+        get => _FirstParameterRecord.IsNull || !FirstParameterIsRecord(Function) ? _FirstParameter : 0;
+        set
+        {
+            _FirstParameter = value;
+            _FirstParameterRecord.Clear();
+        }
+    }
+
+    private Int32 _SecondParameter;
+
+    /// <summary>
+    /// The function's second parameter as a number; 0 where it is a record and <see cref="SecondParameterRecord"/> holds one.
+    /// Setting it clears that link. Set where the parameter is a record, it is written as that record's FormID
+    /// </summary>
+    public Int32 SecondParameter
+    {
+        get => _SecondParameterRecord.IsNull || !SecondParameterIsRecord(Function, FirstParameter) ? _SecondParameter : 0;
+        set
+        {
+            _SecondParameter = value;
+            _SecondParameterRecord.Clear();
+        }
     }
 }
 
@@ -69,19 +122,20 @@ partial class ConditionBinaryWriteTranslation
 {
     public static partial void WriteBinaryComparisonValueCustom(MutagenWriter writer, IConditionGetter item)
     {
-        if (item.Flags.HasFlag(Condition.Flag.UseGlobal)) FormLinkBinaryTranslation.Instance.Write(writer, item.ComparisonGlobal);
+        // A number is there only when the link isn't used, see above
+        if (item.Flags.HasFlag(Condition.Flag.UseGlobal) && item.ComparisonValue == 0) FormLinkBinaryTranslation.Instance.Write(writer, item.ComparisonGlobal);
         else writer.Write(item.ComparisonValue);
     }
 
     public static partial void WriteBinaryFirstParameterCustom(MutagenWriter writer, IConditionGetter item)
     {
-        if (Condition.FirstParameterIsRecord(item.Function)) FormLinkBinaryTranslation.Instance.Write(writer, item.FirstParameterRecord);
+        if (Condition.FirstParameterIsRecord(item.Function) && item.FirstParameter == 0) FormLinkBinaryTranslation.Instance.Write(writer, item.FirstParameterRecord);
         else writer.Write(item.FirstParameter);
     }
 
     public static partial void WriteBinarySecondParameterCustom(MutagenWriter writer, IConditionGetter item)
     {
-        if (Condition.SecondParameterIsRecord(item.Function, item.FirstParameter)) FormLinkBinaryTranslation.Instance.Write(writer, item.SecondParameterRecord);
+        if (Condition.SecondParameterIsRecord(item.Function, item.FirstParameter) && item.SecondParameter == 0) FormLinkBinaryTranslation.Instance.Write(writer, item.SecondParameterRecord);
         else writer.Write(item.SecondParameter);
     }
 }
@@ -94,14 +148,14 @@ partial class ConditionBinaryOverlay
     private bool FirstIsRecord => Condition.FirstParameterIsRecord(Function);
     private bool SecondIsRecord => Condition.SecondParameterIsRecord(Function, FirstParameter);
 
-    public partial Single GetComparisonValueCustom(int location) =>
-        ComparesGlobal ? 0 : BinaryPrimitives.ReadSingleLittleEndian(_structData.Span.Slice(location, 4));
+    public Single ComparisonValue =>
+        ComparesGlobal ? 0 : BinaryPrimitives.ReadSingleLittleEndian(_structData.Span.Slice(ComparisonAt, 4));
 
-    public partial Int32 GetFirstParameterCustom(int location) =>
-        FirstIsRecord ? 0 : BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(location, 4));
+    public Int32 FirstParameter =>
+        FirstIsRecord ? 0 : BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(FirstAt, 4));
 
-    public partial Int32 GetSecondParameterCustom(int location) =>
-        SecondIsRecord ? 0 : BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(location, 4));
+    public Int32 SecondParameter =>
+        SecondIsRecord ? 0 : BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(SecondAt, 4));
 
     public IFormLinkGetter<IGlobalGetter> ComparisonGlobal => ComparesGlobal
         ? FormLinkBinaryTranslation.Instance.OverlayFactory<IGlobalGetter>(_package, _structData.Span.Slice(ComparisonAt, 4))

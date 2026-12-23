@@ -55,9 +55,6 @@ namespace Mutagen.Bethesda.Oblivion
         #region ObjectType
         public AIPackageTarget.ObjectTypes ObjectType { get; set; } = default(AIPackageTarget.ObjectTypes);
         #endregion
-        #region Object
-        public Int32 Object { get; set; } = default(Int32);
-        #endregion
         #region ObjectRecord
         private readonly IFormLink<IOblivionMajorRecordGetter> _ObjectRecord = new FormLink<IOblivionMajorRecordGetter>();
         public IFormLink<IOblivionMajorRecordGetter> ObjectRecord
@@ -1283,10 +1280,6 @@ namespace Mutagen.Bethesda.Oblivion
         }
 
         public AIPackageTarget.ObjectTypes ObjectType => (AIPackageTarget.ObjectTypes)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
-        #region Object
-        public partial Int32 GetObjectCustom(int location);
-        public Int32 Object => GetObjectCustom(location: 0x4);
-        #endregion
         public Int32 Count => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x8, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

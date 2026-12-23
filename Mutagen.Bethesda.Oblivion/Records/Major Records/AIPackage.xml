@@ -31,7 +31,7 @@
   <Object name="AIPackageTarget" objType="Subrecord" recordType="PTDT">
     <Fields>
       <Enum name="ObjectType" enumName="AIPackageTarget.ObjectTypes" byteLength="4" />
-      <Int32 name="Object" binary="Custom" byteLength="4" />
+      <Int32 name="Object" binary="Custom" byteLength="4" generateClassMembers="false" />
       <FormLink name="ObjectRecord" binary="NoGeneration">
         <Interface>IOblivionMajorRecord</Interface>
       </FormLink>

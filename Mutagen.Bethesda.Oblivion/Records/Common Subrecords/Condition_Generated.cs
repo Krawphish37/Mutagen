@@ -69,9 +69,6 @@ namespace Mutagen.Bethesda.Oblivion
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ReadOnlyMemorySlice<Byte> IConditionGetter.Fluff => this.Fluff;
         #endregion
-        #region ComparisonValue
-        public Single ComparisonValue { get; set; } = default(Single);
-        #endregion
         #region ComparisonGlobal
         private readonly IFormLink<IGlobalGetter> _ComparisonGlobal = new FormLink<IGlobalGetter>();
         public IFormLink<IGlobalGetter> ComparisonGlobal
@@ -85,9 +82,6 @@ namespace Mutagen.Bethesda.Oblivion
         #region Function
         public Function Function { get; set; } = default(Function);
         #endregion
-        #region FirstParameter
-        public Int32 FirstParameter { get; set; } = default(Int32);
-        #endregion
         #region FirstParameterRecord
         private readonly IFormLink<IOblivionMajorRecordGetter> _FirstParameterRecord = new FormLink<IOblivionMajorRecordGetter>();
         public IFormLink<IOblivionMajorRecordGetter> FirstParameterRecord
@@ -97,9 +91,6 @@ namespace Mutagen.Bethesda.Oblivion
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IOblivionMajorRecordGetter> IConditionGetter.FirstParameterRecord => this.FirstParameterRecord;
-        #endregion
-        #region SecondParameter
-        public Int32 SecondParameter { get; set; } = default(Int32);
         #endregion
         #region SecondParameterRecord
         private readonly IFormLink<IOblivionMajorRecordGetter> _SecondParameterRecord = new FormLink<IOblivionMajorRecordGetter>();
@@ -1765,19 +1756,7 @@ namespace Mutagen.Bethesda.Oblivion
             int offset);
         #endregion
         public ReadOnlyMemorySlice<Byte> Fluff => _structData.Span.Slice(0x1, 0x3).ToArray();
-        #region ComparisonValue
-        public partial Single GetComparisonValueCustom(int location);
-        public Single ComparisonValue => GetComparisonValueCustom(location: 0x4);
-        #endregion
         public Function Function => (Function)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
-        #region FirstParameter
-        public partial Int32 GetFirstParameterCustom(int location);
-        public Int32 FirstParameter => GetFirstParameterCustom(location: 0xC);
-        #endregion
-        #region SecondParameter
-        public partial Int32 GetSecondParameterCustom(int location);
-        public Int32 SecondParameter => GetSecondParameterCustom(location: 0x10);
-        #endregion
         public Int32 ThirdParameter => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
