@@ -1060,6 +1060,14 @@ partial class ConditionBinaryWriteTranslation
     /// <summary>A condition's data; a parameter that holds an alias's or a package data's number under the flags is written as it (M112)</summary>
     internal static void WriteData(MutagenWriter writer, IConditionGetter item)
     {
+        if (item.Data is IGetEventDataGetter)
+        {
+            // The class starts at its first parameter (the event's function and member); its condition function and the
+            // two bytes behind it stand in front, as in the files' own (Fallout4.esm SMQN), which are read as
+            // FunctionConditionData
+            writer.Write((ushort)Condition.Function.GetEventData);
+            writer.WriteZeros(2);
+        }
         var start = writer.Position;
         item.Data.WriteToBinary(writer);
         if (item.Data is not IFunctionConditionDataGetter data) return;
