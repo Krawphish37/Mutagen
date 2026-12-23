@@ -138,7 +138,7 @@ public static class BreakMarks
         var check = field switch
         {
             LoquiType { Nullable: true } => $"{accessor} != null",
-            LoquiType loqui => $"!{accessor}.Equals({BlankObject(loqui, accessor)})",
+            LoquiType loqui => $"!{accessor}.Equals({BlankObject(loqui, accessor)}{FormVersionMask(loqui)})",
             FormLinkType { FormIDType: FormLinkType.FormIDTypeEnum.EDIDChars } => $"{accessor}.EDID != RecordType.Null",
             FormLinkType => $"!{accessor}.IsNull",
             Loqui.Generation.ArrayType or Array2dType => null,
@@ -173,6 +173,32 @@ public static class BreakMarks
             ? $"new {loqui.TypeName(getter: false)} {{ {VersioningModule.VersioningFieldName} = {accessor}.{VersioningModule.VersioningFieldName} }}"
             : $"new {loqui.TypeName(getter: false)}()";
     }
+
+    /// <summary>
+    /// Leaves the fields that the form version hasn't out of the comparison with a new object. The object doesn't know the
+    /// version, but the record that holds it does: a weather below 110 has four times of day in a color, not eight, and
+    /// EarlySunrise set on FogNearHigh of 00015E:Fallout4.esm put 32 bytes of zeros behind its NAM0
+    /// </summary>
+    private static string? FormVersionMask(LoquiType loqui)
+    {
+        if (loqui.ObjectGen.GetObjectType() != ObjectType.Record) return null;
+        var fields = loqui.TargetObjectGeneration.IterateFields(includeBaseClass: true).ToArray();
+        if (fields.OfType<LoquiType>().Any(f => HasVersionedFields(f.TargetObjectGeneration)))
+        {
+            throw new NotImplementedException(
+                $"{loqui.ObjectGen.Name}.{loqui.Name} stands behind a break and holds an object with form version checks, which {nameof(BreakMarks)} doesn't ask");
+        }
+        var versioned = fields
+            .Where(f => f.GetFieldData().HasVersioning)
+            .Select(f => $"{f.Name} = {VersioningModule.GetVersionIfCheck(f.GetFieldData(), "this.FormVersion")}")
+            .ToArray();
+        return versioned.Length == 0
+            ? null
+            : $", equalsMask: new {loqui.TargetObjectGeneration.Name}.TranslationMask(true) {{ {string.Join(", ", versioned)} }}";
+    }
+
+    private static bool HasVersionedFields(ObjectGeneration? obj) =>
+        obj != null && obj.IterateFields(includeBaseClass: true).Any(f => f.GetFieldData().HasVersioning || f is LoquiType loqui && HasVersionedFields(loqui.TargetObjectGeneration));
 
     public static bool HasBreaks(ObjectGeneration? obj) => obj != null && obj.Fields.Any(f => f is BreakType);
 

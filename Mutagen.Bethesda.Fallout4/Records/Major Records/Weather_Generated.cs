@@ -3882,19 +3882,19 @@ namespace Mutagen.Bethesda.Fallout4
         private Weather.NAM0DataType NAM0DataTypeStatePassed()
         {
             var passed = default(Weather.NAM0DataType);
-            if (!this.FogNearHigh.Equals(new WeatherColor { Versioning = this.FogNearHigh.Versioning })
-                || !this.FogFarHigh.Equals(new WeatherColor { Versioning = this.FogFarHigh.Versioning }))
+            if (!this.FogNearHigh.Equals(new WeatherColor { Versioning = this.FogNearHigh.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
+                || !this.FogFarHigh.Equals(new WeatherColor { Versioning = this.FogFarHigh.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 }))
             {
                 passed = Weather.NAM0DataType.Break0 | Weather.NAM0DataType.Break1;
             }
-            else if (!this.EffectLightingColor.Equals(new WeatherColor { Versioning = this.EffectLightingColor.Versioning })
-                || !this.CloudLodDiffuseColor.Equals(new WeatherColor { Versioning = this.CloudLodDiffuseColor.Versioning })
-                || !this.CloudLodAmbientColor.Equals(new WeatherColor { Versioning = this.CloudLodAmbientColor.Versioning })
-                || !this.FogFarColor.Equals(new WeatherColor { Versioning = this.FogFarColor.Versioning })
-                || !this.SkyStaticsColor.Equals(new WeatherColor { Versioning = this.SkyStaticsColor.Versioning })
-                || !this.WaterMultiplierColor.Equals(new WeatherColor { Versioning = this.WaterMultiplierColor.Versioning })
-                || !this.SunGlareColor.Equals(new WeatherColor { Versioning = this.SunGlareColor.Versioning })
-                || !this.MoonGlareColor.Equals(new WeatherColor { Versioning = this.MoonGlareColor.Versioning }))
+            else if (!this.EffectLightingColor.Equals(new WeatherColor { Versioning = this.EffectLightingColor.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
+                || !this.CloudLodDiffuseColor.Equals(new WeatherColor { Versioning = this.CloudLodDiffuseColor.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
+                || !this.CloudLodAmbientColor.Equals(new WeatherColor { Versioning = this.CloudLodAmbientColor.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
+                || !this.FogFarColor.Equals(new WeatherColor { Versioning = this.FogFarColor.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
+                || !this.SkyStaticsColor.Equals(new WeatherColor { Versioning = this.SkyStaticsColor.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
+                || !this.WaterMultiplierColor.Equals(new WeatherColor { Versioning = this.WaterMultiplierColor.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
+                || !this.SunGlareColor.Equals(new WeatherColor { Versioning = this.SunGlareColor.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
+                || !this.MoonGlareColor.Equals(new WeatherColor { Versioning = this.MoonGlareColor.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 }))
             {
                 passed = Weather.NAM0DataType.Break0;
             }

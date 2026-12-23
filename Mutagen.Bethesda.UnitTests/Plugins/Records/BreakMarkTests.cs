@@ -1,3 +1,4 @@
+using System.Drawing;
 using System.Reflection;
 using Mutagen.Bethesda.Fallout4;
 using Mutagen.Bethesda.Plugins;
@@ -123,6 +124,24 @@ public class BreakMarkTests
 
         movement.FormVersion = 105;
         movement.SPEDDataTypeState.ShouldBe(default);
+    }
+
+    /// <summary>The colors of a weather below form version 110 have four times of day, not eight</summary>
+    [Fact]
+    public void FieldOfAnObjectThatTheFormVersionHasNotOpensNothing()
+    {
+        const Weather.NAM0DataType marks = Weather.NAM0DataType.Break0 | Weather.NAM0DataType.Break1;
+        var weather = new Weather(_formKey, Fallout4Release.Fallout4) { FormVersion = 109, NAM0DataTypeState = marks };
+
+        weather.SkyStaticsColor.LateSunrise = Color.Red;
+        weather.FogNearHigh.EarlySunrise = Color.Red;
+        weather.NAM0DataTypeState.ShouldBe(marks);
+
+        weather.SkyStaticsColor.Day = Color.Red;
+        weather.NAM0DataTypeState.ShouldBe(Weather.NAM0DataType.Break1);
+
+        weather.FormVersion = 110;
+        weather.NAM0DataTypeState.ShouldBe(default);
     }
 
     [Fact]
