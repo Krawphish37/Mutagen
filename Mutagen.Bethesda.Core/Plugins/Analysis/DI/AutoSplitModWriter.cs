@@ -82,7 +82,11 @@ public class AutoSplitModWriter : IAutoSplitModWriter
             var splitPath = Path.Combine(Path.GetDirectoryName(path)!, splitMod.ModKey.FileName);
 
             // Write the split mod using WriteToBinary (TMod implements IMod which has WriteToBinary)
-            splitMod.WriteToBinary(splitPath, splitParam);
+            // Each file needs strings files of its own name, so a StringsWriter of the caller's serves for one of them only
+            splitMod.WriteToBinary(splitPath, splitParam with
+            {
+                StringsWriter = splitParam.StringsWriter?.ForMod(splitMod.ModKey)
+            });
         }
     }
 

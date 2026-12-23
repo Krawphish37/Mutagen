@@ -36,10 +36,13 @@ When `WithAutoSplit()` is enabled:
 1. Mutagen first attempts to write the mod normally
 2. If a `TooManyMastersException` occurs, the mod is automatically split into multiple files
 3. Records are distributed across files to keep each file under the master limit
-4. Old split files (from previous writes with more splits) are automatically cleaned up
+4. Old split files (from previous writes with more splits) are automatically cleaned up: `MyMod_<number>.esp` is deleted when its number is higher than this write needs, whoever made the file. A write that fits into one file deletes nothing, so delete an old `MyMod_2.esp` yourself
 
 !!! warning
     Auto-split only works with file path writes (`ToPath` or `IntoFolder`), not with a write to a stream (`WriteToBinary(stream)`).
+
+!!! info "Strings Files"
+    Each split file of a localized mod gets strings files of its own name. If you give a [custom StringsWriter](../Strings.md#custom-stringswriter), they all go to its folder, in its encodings.
 
 ## Reading Split Mods
 

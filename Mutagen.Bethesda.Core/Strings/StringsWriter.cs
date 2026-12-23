@@ -62,6 +62,13 @@ public sealed class StringsWriter : IDisposable
         WriteDir = writeDirectory;
     }
 
+    /// <summary>
+    /// The writer for another plugin's strings files, made as this one was; this one when they are its own
+    /// </summary>
+    internal StringsWriter ForMod(ModKey modKey) => modKey == ModKey
+        ? this
+        : new StringsWriter(_release, modKey, WriteDir, EncodingProvider, FileSystem);
+
     public uint Register(ITranslatedStringGetter str, StringsSource source)
     {
         // ToDo
