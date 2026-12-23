@@ -92,6 +92,12 @@ public sealed record GameConstants
     /// </summary>
     public IReadOnlyCollection<RecordType> OverriddenFormsExcludedParentTypes { get; init; } = [];
 
+    /// <summary>
+    /// Whether the game takes a stored FormID with index 0 and an object ID below 0x800 for a form of its own, whichever
+    /// plugin has that index
+    /// </summary>
+    internal bool ReservesLowFormIDs { get; init; }
+
     public GameConstants(
         GameRelease release,
         sbyte modHeaderLength,
@@ -270,6 +276,7 @@ public sealed record GameConstants
         encodings: new(NonTranslated: MutagenEncoding._1252, NonLocalized: MutagenEncoding._1252))
     {
         OverriddenFormsExcludedParentTypes = [RecordTypes.WRLD],
+        ReservesLowFormIDs = true,
     };
 
     public static readonly GameConstants FalloutNV = Fallout3 with
@@ -375,6 +382,7 @@ public sealed record GameConstants
         DefaultModHeaderVersion = 1.71f,
         MyDocumentsString = "Skyrim Special Edition",
         ExtensionMarksMaster = true,
+        ReservesLowFormIDs = true,
     };
     
     /// <summary> 
@@ -492,6 +500,7 @@ public sealed record GameConstants
         ExtensionMarksMaster = true,
         AlwaysListsOverriddenForms = true,
         OverriddenFormsExcludedParentTypes = [RecordTypes.WRLD],
+        ReservesLowFormIDs = true,
     };
 
     public static readonly GameConstants Fallout4VR = Fallout4 with
@@ -583,6 +592,7 @@ public sealed record GameConstants
         ExtensionMarksMaster = true,
         AlwaysListsOverriddenForms = true,
         OverriddenFormsExcludedParentTypes = [RecordTypes.WRLD],
+        ReservesLowFormIDs = true,
     };
 
     /// <summary> 

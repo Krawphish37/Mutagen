@@ -38,6 +38,12 @@ internal sealed class ModHeaderWriteLogic
     private MasterStyle _masterStyle;
     // Whether HeaderSizeFlags picks the size, so the FormID compaction check waits until the size is known
     private bool _sizeFromParams;
+    // The game's own master, where the write may have to put it first (PutGameMasterFirst)
+    private readonly ModKey? _gameMaster;
+    // The plugins, but for the game's own master, with an object ID below 0x800 in use, in a record's header or a link
+    private readonly HashSet<ModKey> _lowIdsOf = new();
+    // Whether the game's own master, which the mod's header lists and nothing uses, is needed for the mod's own low IDs
+    private bool _gameMasterStandsIn;
 
     private ModHeaderWriteLogic(
         BinaryWriteParameters param,
@@ -51,6 +57,15 @@ internal sealed class ModHeaderWriteLogic
         _higherFormIDRange = _constants.DefaultHighRangeFormID;
         _masterStyle = mod.GetMasterStyle();
         _sizeFromParams = HeaderSizeFlagsLogic.Decides(param.HeaderSizeFlags, mod);
+        var gameMaster = Implicits.Get(mod.GameRelease).BaseMasters[0];
+        // Not where the caller gave the master list, or asked for low IDs to be left alone
+        if (_constants.ReservesLowFormIDs
+            && gameMaster != _modKey
+            && param.MastersListContent == MastersListContentOption.Iterate
+            && param.LowerRangeDisallowedHandler is not NoCheckIfLowerRangeDisallowed)
+        {
+            _gameMaster = gameMaster;
+        }
     }
 
     public static void WriteHeader(
@@ -91,6 +106,7 @@ internal sealed class ModHeaderWriteLogic
         AddFormIDCompactionLogic();
         AddCompactionTracking(modHeader);
         AddDisallowedLowerFormIDs();
+        AddLowIdTracking();
         RegisterOverriddenFormsFishing();
         AddOwnIdTracking();
     }
@@ -244,6 +260,7 @@ internal sealed class ModHeaderWriteLogic
         {
             modKeysList = readUnder.Where(modKeysList.Contains).Concat(modKeysList.Where(m => !readUnder.Contains(m))).ToList();
         }
+        PutGameMasterFirst(modKeysList);
         return SpellMasters(mod, modKeysList);
     }
 
@@ -646,6 +663,14 @@ internal sealed class ModHeaderWriteLogic
             case AddPlaceholderMasterIfLowerRangeDisallowed placeholder:
                 if (placeholder.ModKey == null)
                 {
+                    // The plugin the mod was read from can be right as it is, with the game's own master listed for this alone
+                    if (_gameMaster is { } gameMaster
+                        && HasFullIndex(gameMaster)
+                        && _mod.MasterReferences.Any(m => m.Master == gameMaster))
+                    {
+                        _gameMasterStandsIn = true;
+                        return;
+                    }
                     throw new LowerFormKeyRangeDisallowedException(_disallowedLowerFormKey.Value);
                 }
                 _modKeys[placeholder.ModKey.Value] = null;
@@ -656,13 +681,53 @@ internal sealed class ModHeaderWriteLogic
     private bool HasOutgoingMasters()
     {
         // Mirrors ConstructWriteMasters, which drops the mod itself and the null ModKey
-        foreach (var modKey in _modKeys.Keys)
-        {
-            if (modKey == _modKey || modKey.IsNull) continue;
-            return true;
-        }
-        return false;
+        bool HasMaster(IEnumerable<ModKey> modKeys) => modKeys.Any(modKey => modKey != _modKey && !modKey.IsNull);
+        // The caller can name masters that nothing uses (WithExtraIncludedMasters)
+        return HasMaster(_modKeys.Keys)
+            || (_params.MastersContentCustomOverride is { } masters && HasMaster(masters([])));
     }
+
+    #endregion
+
+    #region The game's own master
+
+    private void AddLowIdTracking()
+    {
+        if (_gameMaster == null) return;
+        _recordIterationActions.Add(maj => NoteLowId(maj.FormKey));
+        _formLinkIterationActions.Add((_, link) => NoteLowId(link.FormKey));
+    }
+
+    private void NoteLowId(FormKey formKey)
+    {
+        if (formKey.ID < _higherFormIDRange && !formKey.IsNull && formKey.ModKey != _gameMaster) _lowIdsOf.Add(formKey.ModKey);
+    }
+
+    /// <summary>
+    /// The game takes a stored FormID from 0 to 7FF for a form of its own (0 for none), whichever plugin has index 0. Light
+    /// 000020 of Tactical Flashlights.esp became Fallout4.esm's PortalMarker when a patch of it was written with that plugin
+    /// as its only master. So the game's own master is put first, added or moved, when the plugin with index 0 has such an ID
+    /// in use: in Starfield also the mod itself, when none of its masters is a Full one. It doesn't matter then whether the
+    /// order asked for names it.
+    /// </summary>
+    private void PutGameMasterFirst(List<ModKey> masters)
+    {
+        if (_gameMaster is not { } gameMaster || !HasFullIndex(gameMaster)) return;
+        // Without any master, HandleDisallowedLowerFormIDs has decided
+        if (masters.Count == 0 ? !_gameMasterStandsIn : !_lowIdsOf.Contains(masters.FirstOrDefault(HasFullIndex, _modKey))) return;
+        if (!masters.Remove(gameMaster) && IsFullList(masters)) return;
+        masters.Insert(0, gameMaster);
+    }
+
+    // Whether a master has a place among the Full ones, as all have but in Starfield. There not if its size isn't known
+    private bool HasFullIndex(ModKey master) =>
+        !_constants.SeparateMasterLoadOrders
+        || (_params.MasterFlagsLookup is { } sizes && sizes.TryGetValue(master, out var known) && known.MasterStyle == MasterStyle.Full);
+
+    // Whether one more Full master would leave no index for the mod's own FormIDs
+    private bool IsFullList(List<ModKey> masters) =>
+        masters.Count >= Constants.PluginMasterLimit
+        || (_constants.SeparateMasterLoadOrders && masters.Count(HasFullIndex) + 1 >= FormID.MediumMasterMarker);
 
     #endregion
 
