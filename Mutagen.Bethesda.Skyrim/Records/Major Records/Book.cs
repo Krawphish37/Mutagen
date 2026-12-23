@@ -109,6 +109,8 @@ partial class BookBinaryWriteTranslation
                 flags = Enums.SetFlag(flags, BookBinaryCreateTranslation.SkillFlag, true);
                 flags = Enums.SetFlag(flags, BookBinaryCreateTranslation.SpellFlag, false);
                 break;
+            // No target set teaches nothing either: the bits read from the file would make it a null spell
+            case null:
             case IBookTeachesNothingGetter _:
                 flags = Enums.SetFlag(flags, BookBinaryCreateTranslation.SkillFlag, false);
                 flags = Enums.SetFlag(flags, BookBinaryCreateTranslation.SpellFlag, false);

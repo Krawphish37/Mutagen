@@ -51,6 +51,8 @@ partial class PERSBinaryCreateTranslation
                 {
                     Items = items
                 });
+                // An XXXX is for the piece behind it alone
+                contentLen = null;
             }
         }
         
@@ -105,6 +107,7 @@ partial class PERSBinaryOverlay
                 stream.Position += subRec.HeaderLength;
                 
                 itemsList.Add(PERSItemsBinaryOverlay.PERSItemsFactory(stream.ReadMemory(contentLen.Value), _package));
+                contentLen = null;
             }
         }
 

@@ -110,6 +110,8 @@ partial class LegendaryItemBinaryWriteTranslation
 				items: entry.Conditions,
 				counterType: RecordTypes.CITC,
 				counterLength: 4,
+				// Every entry has its count, also without conditions: the readers take one CITC for each
+				writeCounterIfNull: true,
 				transl: (MutagenWriter subWriter, IConditionGetter subItem, TypedWriteParams conv) =>
 				{
 					subItem.WriteToBinary(subWriter);
