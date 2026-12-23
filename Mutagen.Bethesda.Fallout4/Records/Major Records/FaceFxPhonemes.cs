@@ -218,6 +218,7 @@ partial class FaceFxPhonemesBinaryCreateTranslation
 {
     public static readonly IReadOnlyList<Target> Targets = Enums<Target>.Values;
     public static readonly IReadOnlyList<(Target Target, string Name)> TargetWithNames;
+    private static readonly Dictionary<string, Target> TypicalTargets;
     public static readonly int TargetSize = Enums<Target>.Values.Count;
     public static readonly IEnumerable<Phoneme.Slot> Slots = Enums<Phoneme.Slot>.Values;
     public static readonly int SlotSize = Enums<Phoneme.Slot>.Values.Count;
@@ -232,6 +233,8 @@ partial class FaceFxPhonemesBinaryCreateTranslation
             .Where(x => x.Item2 != null)
             .Select(x => (x.t, x.Item2!))
             .ToExtendedList();
+        // 80 races write Th as th
+        TypicalTargets = TargetWithNames.ToDictionary(x => x.Name, x => x.Target, StringComparer.OrdinalIgnoreCase);
     }
 
     public static bool IsTypical(string str)
@@ -260,10 +263,34 @@ partial class FaceFxPhonemesBinaryCreateTranslation
         }
     }
 
+    // The values behind the 16, for which there is no name (2261A4:Fallout4.esm and 76 more races hold 43)
+    private const int NamelessSize = 27;
+
+    // The targets of a race that names its phonemes with the 16 typical names, which can leave some of them out; behind them can
+    // stand the 27 without a name.  Null for any other list: it stands in the order of the targets, also where a name is one of
+    // the 16 (IY, IH, Eh, EY, ... of 000019:Fallout4.esm), and where one of the 16 has no name (a new Phoneme's is blank).
+    private static Target[]? GetTypicalTargets(IReadOnlyList<string> names)
+    {
+        var ret = new Target[names.Count];
+        var set = new HashSet<Target>();
+        var nameless = 0;
+        for (int i = 0; i < names.Count; i++)
+        {
+            if (names[i].Length == 0 && set.Count > 0)
+            {
+                ret[i] = (Target)(TargetSize + nameless++);
+                continue;
+            }
+            if (nameless > 0 || !TypicalTargets.TryGetValue(names[i], out ret[i]) || !set.Add(ret[i])) return null;
+        }
+        return nameless is 0 or NamelessSize ? ret : null;
+    }
+
     public static ParseResult ParseFaceFxPhonemes(MutagenFrame frame, IFaceFxPhonemes item)
     {
         var meta = frame.Reader.GetSubrecordHeader();
         IReadOnlyList<(Target Target, string Name)>? targets;
+        Target[]? typical = null;
 
         if (meta.RecordType == RecordTypes.PHTN)
         {
@@ -281,13 +308,17 @@ partial class FaceFxPhonemesBinaryCreateTranslation
             }
 
             var subFrame = frame.Reader.GetSubrecord();
-            int i = 0;
+            var names = new List<string>();
             while (subFrame.RecordType == RecordTypes.PHTN)
             {
-                var str = BinaryStringUtility.ProcessWholeToZString(subFrame.Content, frame.MetaData.Encodings.NonTranslated);
-                Add(targetAccumulation, (Target)i++, str);
+                names.Add(BinaryStringUtility.ProcessWholeToZString(subFrame.Content, frame.MetaData.Encodings.NonTranslated));
                 frame.Position += subFrame.TotalLength;
                 if (!frame.Reader.TryGetSubrecord(out subFrame)) break;
+            }
+            typical = GetTypicalTargets(names);
+            for (int i = 0; i < names.Count; i++)
+            {
+                Add(targetAccumulation, typical?[i] ?? (Target)i, names[i]);
             }
 
             item.ForceNames = true;
@@ -325,7 +356,7 @@ partial class FaceFxPhonemesBinaryCreateTranslation
         {
             if (!targets.TryGet(i, out var target))
             {
-                target = ((Target)i, string.Empty);
+                target = ((Target)(typical == null ? i : TargetSize + i), string.Empty);
             }
             var phoneme = new Phoneme()
             {

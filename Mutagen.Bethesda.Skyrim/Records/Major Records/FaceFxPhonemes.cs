@@ -217,6 +217,7 @@ partial class FaceFxPhonemesBinaryCreateTranslation
 {
     public static readonly IReadOnlyList<Target> Targets = Enums<Target>.Values;
     public static readonly IReadOnlyList<(Target Target, string Name)> TargetWithNames;
+    private static readonly Dictionary<string, Target> TypicalTargets;
     public static readonly int TargetSize = Enums<Target>.Values.Count;
     public static readonly IEnumerable<Phoneme.Slot> Slots = Enums<Phoneme.Slot>.Values;
     public static readonly int SlotSize = Enums<Phoneme.Slot>.Values.Count;
@@ -227,6 +228,7 @@ partial class FaceFxPhonemesBinaryCreateTranslation
         {
             return (t, t.GetString(lipMode: false));
         }).ToExtendedList();
+        TypicalTargets = TargetWithNames.ToDictionary(x => x.Name, x => x.Target, StringComparer.OrdinalIgnoreCase);
     }
 
     public static bool IsTypical(string str)
@@ -255,6 +257,19 @@ partial class FaceFxPhonemesBinaryCreateTranslation
         }
     }
 
+    // The targets of a race that names its phonemes with the 16 typical names, which can leave some of them out.  Null for any
+    // other set of names: those stand in the order of the targets (LipBigAah, LipDST, ... of 1052A3 and 0E7713:Skyrim.esm).
+    private static Target[]? GetTypicalTargets(IReadOnlyList<string> names)
+    {
+        var ret = new Target[names.Count];
+        var set = new HashSet<Target>();
+        for (int i = 0; i < names.Count; i++)
+        {
+            if (!TypicalTargets.TryGetValue(names[i], out ret[i]) || !set.Add(ret[i])) return null;
+        }
+        return ret;
+    }
+
     public static ParseResult ParseFaceFxPhonemes(MutagenFrame frame, IFaceFxPhonemes item)
     {
         var meta = frame.Reader.GetSubrecordHeader();
@@ -276,13 +291,17 @@ partial class FaceFxPhonemesBinaryCreateTranslation
             }
 
             var subFrame = frame.Reader.GetSubrecord();
-            int i = 0;
+            var names = new List<string>();
             while (subFrame.RecordType == RecordTypes.PHTN)
             {
-                var str = BinaryStringUtility.ProcessWholeToZString(subFrame.Content, frame.MetaData.Encodings.NonTranslated);
-                Add(targetAccumulation, (Target)i++, str);
+                names.Add(BinaryStringUtility.ProcessWholeToZString(subFrame.Content, frame.MetaData.Encodings.NonTranslated));
                 frame.Position += subFrame.TotalLength;
                 if (!frame.Reader.TryGetSubrecord(out subFrame)) break;
+            }
+            var typical = GetTypicalTargets(names);
+            for (int i = 0; i < names.Count; i++)
+            {
+                Add(targetAccumulation, typical?[i] ?? (Target)i, names[i]);
             }
 
             item.ForceNames = true;
