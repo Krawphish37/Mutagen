@@ -71,7 +71,8 @@ public class LoquiBinaryTranslationGeneration : BinaryTranslationGeneration
         var loquiGen = typeGen as LoquiType;
         bool isGroup = objGen.GetObjectType() == ObjectType.Mod
                        && loquiGen.TargetObjectGeneration.GetObjectData().ObjectType == ObjectType.Group;
-        if (typeGen.Nullable)
+        var writeIfNull = typeGen.GetFieldData().WriteIfNull;
+        if (typeGen.Nullable && !writeIfNull)
         {
             sb.AppendLine($"if ({itemAccessor} is {{}} {typeGen.Name}Item)");
             itemAccessor = $"{typeGen.Name}Item";
@@ -79,10 +80,10 @@ public class LoquiBinaryTranslationGeneration : BinaryTranslationGeneration
         else
         {
             // We want to cache retrievals, in case it's a wrapper being written 
-            sb.AppendLine($"var {typeGen.Name}Item = {itemAccessor};");
+            sb.AppendLine($"var {typeGen.Name}Item = {itemAccessor}{(writeIfNull ? $" ?? new {loquiGen.TargetObjectGeneration.Name}()" : null)};");
             itemAccessor = $"{typeGen.Name}Item";
         }
-        using (sb.CurlyBrace(doIt: typeGen.Nullable))
+        using (sb.CurlyBrace(doIt: typeGen.Nullable && !writeIfNull))
         {
             if (isGroup)
             {

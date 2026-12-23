@@ -156,7 +156,7 @@ public class FormLinkBinaryTranslationGeneration : PrimitiveBinaryTranslationGen
                 if (data.HasTrigger || !PreferDirectTranslation)
                 {
                     using (var args = sb.Call(
-                               $"{this.NamespacePrefix}{this.Typename(typeGen)}BinaryTranslation.Instance.Write{(typeGen.Nullable ? "Nullable" : null)}"))
+                               $"{this.NamespacePrefix}{this.Typename(typeGen)}BinaryTranslation.Instance.Write{(typeGen.Nullable && !data.WriteIfNull ? "Nullable" : null)}"))
                     {
                         args.Add($"writer: {writerAccessor}");
                         args.Add($"item: {ItemWriteAccess(typeGen, itemAccessor)}");

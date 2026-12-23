@@ -15,7 +15,7 @@
     <Fields>
       <String name="LensFlareSpriteId" recordType="DNAM" />
       <String name="Texture" recordType="FNAM" />
-      <RefDirect name="Data" refName="LensFlareSpriteData" />
+      <RefDirect name="Data" refName="LensFlareSpriteData" writeIfNull="true" />
     </Fields>
   </Object>
   <Object name="LensFlareSpriteData" objType="Subrecord" recordType="LFSD">

@@ -1085,9 +1085,9 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.RSMC,
+                item: item.RSMC ?? default,
                 header: translationParams.ConvertToCustom(RecordTypes.RSMC));
             if (item.RSMH is {} RSMHItem)
             {

@@ -294,6 +294,14 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="writeIfNull" type="xs:boolean" use="optional" >
+            <xs:annotation>
+              <xs:documentation>
+                Whether a nullable field is written with a blank value when it is null.  For an entry of a counted list: one that
+                writes nothing is counted but can't be read back
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="binary" type="MutagenBinaryType" use="optional" >
             <xs:annotation>
               <xs:documentation>

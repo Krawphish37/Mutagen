@@ -29,7 +29,7 @@
   </Object>
   <Object name="StoryManagerQuest" objType="Subrecord">
     <Fields>
-      <FormLink name="Quest" recordType="NNAM" refName="Quest" />
+      <FormLink name="Quest" recordType="NNAM" refName="Quest" writeIfNull="true" />
       <UInt32 name="FNAM" recordType="FNAM" />
       <Float name="HoursUntilReset" recordType="RNAM" divisor="24" />
     </Fields>

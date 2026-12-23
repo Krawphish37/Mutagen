@@ -1137,13 +1137,11 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Texture,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM),
                 binaryType: StringBinaryType.NullTerminate);
-            if (item.Data is {} DataItem)
-            {
-                ((LensFlareSpriteDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
-                    item: DataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            var DataItem = item.Data ?? new LensFlareSpriteData();
+            ((LensFlareSpriteDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
+                item: DataItem,
+                writer: writer,
+                translationParams: translationParams);
         }
 
         public void Write(

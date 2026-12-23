@@ -12,7 +12,7 @@
   </Object>
   <Object name="LeveledSpellEntry" objType="Subrecord">
     <Fields>
-      <RefDirect name="Data" refName="LeveledSpellEntryData" />
+      <RefDirect name="Data" refName="LeveledSpellEntryData" writeIfNull="true" />
       <RefDirect name="ExtraData" refName="ExtraData" />
     </Fields>
   </Object>

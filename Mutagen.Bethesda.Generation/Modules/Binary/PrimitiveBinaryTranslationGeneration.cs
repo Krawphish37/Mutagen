@@ -65,10 +65,10 @@ public class PrimitiveBinaryTranslationGeneration<T> : BinaryTranslationGenerati
         if (data.HasTrigger || !PreferDirectTranslation)
         {
             using (var args = sb.Call(
-                       $"{this.NamespacePrefix}{this.GetTranslatorInstance(typeGen, getter: true)}.Write{(typeGen.Nullable ? "Nullable" : null)}"))
+                       $"{this.NamespacePrefix}{this.GetTranslatorInstance(typeGen, getter: true)}.Write{(typeGen.Nullable && !data.WriteIfNull ? "Nullable" : null)}"))
             {
                 args.Add($"writer: {writerAccessor}");
-                args.Add($"item: {ItemWriteAccess(typeGen, itemAccessor)}");
+                args.Add($"item: {ItemWriteAccess(typeGen, itemAccessor)}{(data.WriteIfNull ? " ?? default" : null)}");
                 if (this.DoErrorMasks)
                 {
                     if (typeGen.HasIndex)

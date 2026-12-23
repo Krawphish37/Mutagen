@@ -11,7 +11,7 @@
     <Fields>
       <String name="LensFlareSpriteId" recordType="DNAM" />
       <AssetLink name="Texture" recordType="FNAM" assetType="Fallout4Texture" />
-      <RefDirect name="Data" refName="LensFlareSpriteData" />
+      <RefDirect name="Data" refName="LensFlareSpriteData" writeIfNull="true" />
     </Fields>
   </Object>
   <Object name="LensFlareSpriteData" objType="Subrecord" recordType="LFSD">

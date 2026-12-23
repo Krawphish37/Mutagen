@@ -1134,13 +1134,11 @@ namespace Mutagen.Bethesda.Fallout4
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            if (item.Data is {} DataItem)
-            {
-                ((LeveledItemEntryDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
-                    item: DataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            var DataItem = item.Data ?? new LeveledItemEntryData();
+            ((LeveledItemEntryDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
+                item: DataItem,
+                writer: writer,
+                translationParams: translationParams);
             if (item.ExtraData is {} ExtraDataItem)
             {
                 ((ExtraDataBinaryWriteTranslation)((IBinaryItem)ExtraDataItem).BinaryWriteTranslator).Write(

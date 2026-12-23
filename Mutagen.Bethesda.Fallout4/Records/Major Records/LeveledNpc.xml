@@ -18,7 +18,7 @@
   </Object>
   <Object name="LeveledNpcEntry" objType="Subrecord">
     <Fields>
-      <RefDirect name="Data" refName="LeveledNpcEntryData" />
+      <RefDirect name="Data" refName="LeveledNpcEntryData" writeIfNull="true" />
       <RefDirect name="ExtraData" refName="ExtraData" />
     </Fields>
   </Object>

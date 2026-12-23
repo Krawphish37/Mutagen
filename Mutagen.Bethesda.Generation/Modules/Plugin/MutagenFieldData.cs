@@ -14,6 +14,11 @@ public class MutagenFieldData
     public RecordType? EndMarkerType { get; set; }
     public RecordType? RecordType { get; set; }
     public RecordType? OverflowRecordType { get; set; }
+    /// <summary>
+    /// A nullable field that is written with a blank value when it is null: the entries of a counted list need one, as an entry
+    /// that writes nothing is counted but not there to read
+    /// </summary>
+    public bool WriteIfNull { get; set; }
     public RecordCollection TriggeringRecordTypes { get; } = new();
     public HashSet<string> TriggeringRecordAccessors = new();
     public string TriggeringRecordSetAccessor { get; set; }

@@ -23,7 +23,7 @@
   </Object>
   <Object name="LeveledItemEntry" objType="Subrecord">
     <Fields>
-      <RefDirect name="Data" refName="LeveledItemEntryData" />
+      <RefDirect name="Data" refName="LeveledItemEntryData" writeIfNull="true" />
       <RefDirect name="ExtraData" refName="ExtraData" />
     </Fields>
   </Object>

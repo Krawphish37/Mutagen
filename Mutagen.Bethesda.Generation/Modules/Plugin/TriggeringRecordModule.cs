@@ -32,6 +32,11 @@ public class TriggeringRecordModule : GenerationModule
         {
             data.OverflowRecordType = new RecordType(overflow.Value);
         }
+        data.WriteIfNull = node.GetAttribute<bool>("writeIfNull");
+        if (data.WriteIfNull && (!field.Nullable || field is not (LoquiType or FormLinkType or UInt32Type)))
+        {
+            throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNull is for a nullable object, FormLink or UInt32");
+        }
         var markerAttr = node.GetAttribute("markerType");
         if (markerAttr != null)
         {
