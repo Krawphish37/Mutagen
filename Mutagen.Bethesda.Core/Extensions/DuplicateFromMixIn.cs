@@ -1,4 +1,5 @@
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Records;
@@ -13,7 +14,10 @@ public static class DuplicateFromMixIn
     /// Records from the modKeyToDuplicateFrom that are not within or referenced by records in the target mod are skipped.<br />
     /// <br />
     /// End result will be that all records that the given modToDuplicateInto contains or references that originate from the target modKeyToDuplicateFrom will be duplicated in
-    /// and replace the records they duplicated.  No references to the modKeyToDuplicateFrom will remain.
+    /// and replace the records they duplicated.  No references to the modKeyToDuplicateFrom will remain. <br />
+    /// <br />
+    /// A record within the target mod is duplicated as the target mod has it, together with the records of the target mod that are nested in it (a cell's placed objects, a topic's responses).
+    /// A record that is only referenced brings along the records it is nested in, but not the ones that are nested in it.
     /// </summary>
     /// <typeparam name="TMod"></typeparam>
     /// <typeparam name="TModGetter"></typeparam>
@@ -47,7 +51,10 @@ public static class DuplicateFromMixIn
     /// Records from the modKeyToDuplicateFrom that are not within or referenced by records in the target mod are skipped.<br />
     /// <br />
     /// End result will be that all records that the given modToDuplicateInto contains or references that originate from the target modKeyToDuplicateFrom will be duplicated in
-    /// and replace the records they duplicated.  No references to the modKeyToDuplicateFrom will remain.
+    /// and replace the records they duplicated.  No references to the modKeyToDuplicateFrom will remain. <br />
+    /// <br />
+    /// A record within the target mod is duplicated as the target mod has it, together with the records of the target mod that are nested in it (a cell's placed objects, a topic's responses).
+    /// A record that is only referenced brings along the records it is nested in, but not the ones that are nested in it.
     /// </summary>
     /// <typeparam name="TMod"></typeparam>
     /// <typeparam name="TModGetter"></typeparam>
@@ -74,57 +81,102 @@ public static class DuplicateFromMixIn
             throw new ArgumentException("Cannot pass the target mod's Key as the one to extract and self contain");
         }
 
-        // Compile list of things to duplicate
-        HashSet<IFormLinkGetter> identifiedLinks = new();
-        HashSet<FormKey> passedLinks = new();
         var implicits = Implicits.Get(modToDuplicateInto.GameRelease);
 
-        void AddAllLinks(IFormLinkGetter link)
+        // The records the mod holds, by their FormKeys as they are now.  What only stands in for a quest that the mod
+        // hasn't, to carry its topics, isn't one of them: the quest is looked up like any other that is referenced
+        var contained = new Dictionary<FormKey, IMajorRecord>();
+        foreach (var rec in modToDuplicateInto.EnumerateMajorRecords())
         {
-            if (link.FormKey.IsNull) return;
-            if (!passedLinks.Add(link.FormKey)) return;
-            if (implicits.RecordFormKeys.Contains(link.FormKey)) return;
+            if (OrphanedSubgroupStandIns.IsStandIn(rec)) continue;
+            contained.TryAdd(rec.FormKey, rec);
+        }
 
-            if (link.FormKey.ModKey == modKeyToDuplicateFrom)
+        // Compile list of things to duplicate
+        List<FormKey> identified = new();
+        HashSet<FormKey> passed = new();
+
+        IMajorRecord GetOrAdd(IFormLinkGetter link)
+        {
+            if (contained.TryGetValue(link.FormKey, out var rec)) return rec;
+            if (!linkCache.TryResolveContext(link.FormKey, link.Type, out var context))
             {
-                identifiedLinks.Add(link);
+                throw new KeyNotFoundException($"Could not locate record to make self contained: {link}");
             }
 
-            if (!linkCache.TryResolve(link.FormKey, link.Type, out var linkRec))
+            // As an override for now, so that a nested record finds the ones it is in, or adds them, by their FormKeys in the link cache
+            rec = context.GetOrAddAsOverride(modToDuplicateInto);
+            contained.TryAdd(rec.FormKey, rec);
+            return rec;
+        }
+
+        void Inspect(IMajorRecord rec)
+        {
+            if (!passed.Add(rec.FormKey)) return;
+            var isIdentified = rec.FormKey.ModKey == modKeyToDuplicateFrom
+                && !implicits.RecordFormKeys.Contains(rec.FormKey);
+            if (isIdentified)
             {
-                return;
+                identified.Add(rec.FormKey);
             }
 
-            foreach (var containedLink in linkRec.EnumerateFormLinks())
+            // Listed first, as what they lead to can be added within this very record
+            foreach (var link in rec.EnumerateFormLinks().ToArray())
             {
-                if (containedLink.FormKey.ModKey != modKeyToDuplicateFrom) continue;
-                AddAllLinks(containedLink);
+                if (link.FormKey.ModKey != modKeyToDuplicateFrom) continue;
+                if (passed.Contains(link.FormKey)) continue;
+                if (implicits.RecordFormKeys.Contains(link.FormKey)) continue;
+                Inspect(GetOrAdd(link));
+            }
+
+            // What is nested in it goes with it, whatever types were asked for
+            if (!isIdentified) return;
+            foreach (var nested in rec.EnumerateMajorRecords().ToArray())
+            {
+                Inspect(nested);
             }
         }
 
-        var enumer = typesToInspect == null || typesToInspect.Length == 0
-            ? modToDuplicateInto.EnumerateMajorRecords()
-            : typesToInspect.SelectMany(x => modToDuplicateInto.EnumerateMajorRecords(x));
-        foreach (var rec in enumer)
+        var toInspect = typesToInspect == null || typesToInspect.Length == 0
+            ? contained.Values.ToArray()
+            : typesToInspect.SelectMany(x => modToDuplicateInto.EnumerateMajorRecords(x)).ToArray();
+        while (toInspect.Length > 0)
         {
-            AddAllLinks(new FormLinkInformation(rec.FormKey, rec.Registration.GetterType));
+            foreach (var rec in toInspect)
+            {
+                Inspect(rec);
+            }
+
+            // The records that added ones are nested in came along: they are the mod's now, too
+            toInspect = modToDuplicateInto.EnumerateMajorRecords()
+                .Where(rec => contained.TryAdd(rec.FormKey, rec))
+                .ToArray();
         }
 
         // Duplicate in the records
         mapping = new();
-        foreach (var identifiedRec in identifiedLinks)
+        foreach (var formKey in identified)
         {
-            if (!linkCache.TryResolveContext(identifiedRec.FormKey, identifiedRec.Type, out var rec))
+            mapping[formKey] = modToDuplicateInto.GetNextFormKey(contained[formKey].EditorID);
+        }
+
+        foreach (var (formKey, newFormKey) in mapping)
+        {
+            var rec = contained[formKey];
+            var group = modToDuplicateInto.TryGetTopLevelGroup(rec.GetType());
+            if (group == null || !group.RecordCache.ContainsKey(formKey)) continue;
+            // By the group's own record type, which the record's class can derive from
+            modToDuplicateInto.Remove(formKey, group.ContainedRecordType);
+            group.DuplicateInAsNewUntypedRecord(rec, newFormKey);
+        }
+
+        // Nested records get their new FormKey where they are, as in ModCompactor: so they stay in their parent, and keep what is nested in them
+        foreach (var rec in modToDuplicateInto.EnumerateMajorRecords().ToArray())
+        {
+            if (mapping.TryGetValue(rec.FormKey, out var newFormKey))
             {
-                throw new KeyNotFoundException($"Could not locate record to make self contained: {identifiedRec}");
+                ((IMajorRecordInternal)rec).FormKey = newFormKey;
             }
-
-            var dup = rec.DuplicateIntoAsNewRecord(modToDuplicateInto, rec.Record.EditorID);
-            mapping[rec.Record.FormKey] = dup.FormKey;
-
-            // ToDo
-            // Move this out of loop, and remove off a new IEnumerable<IFormLinkGetter> call
-            modToDuplicateInto.Remove(identifiedRec.FormKey, identifiedRec.Type);
         }
 
         // Remap links

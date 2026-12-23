@@ -101,7 +101,8 @@ internal static class ModContextExt
                             };
                             retrievedBlock.SubBlocks.Add(subBlock);
                         }
-                        var cell = subBlock.Cells.FirstOrDefault(cell => cell.FormKey == formKey);
+                        // A duplicate is a cell of its own, though the mod may override the one it is made from
+                        var cell = dup ? null : subBlock.Cells.FirstOrDefault(cell => cell.FormKey == formKey);
                         if (cell == null)
                         {
                             if (dup)
@@ -202,7 +203,8 @@ internal static class ModContextExt
                             };
                             retrievedBlock.Items.Add(subBlock);
                         }
-                        var cell = subBlock.Items.FirstOrDefault(cell => cell.FormKey == formKey);
+                        // A duplicate is a cell of its own, though the mod may override the one it is made from
+                        var cell = dup ? null : subBlock.Items.FirstOrDefault(cell => cell.FormKey == formKey);
                         if (cell == null)
                         {
                             if (dup)
