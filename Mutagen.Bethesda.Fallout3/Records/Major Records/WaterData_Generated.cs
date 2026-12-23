@@ -3564,7 +3564,7 @@ namespace Mutagen.Bethesda.Fallout3
                 whole: false);
         }
 
-        /// <param name="whole">Past its breaks, whatever they say: something is written right behind this object</param>
+        // whole: past its breaks, whatever they say, as something is written right behind this object
         internal static void WriteEmbedded(
             IWaterDataGetter item,
             MutagenWriter writer,

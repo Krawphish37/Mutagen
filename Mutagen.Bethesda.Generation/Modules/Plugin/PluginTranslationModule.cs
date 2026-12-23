@@ -3738,7 +3738,7 @@ public class PluginTranslationModule : BinaryTranslationModule
                     }
                 }
                 sb.AppendLine();
-                sb.AppendLine($"/// <param name=\"{BreakMarks.WholeParameter}\">Past its breaks, whatever they say: something is written right behind this object</param>");
+                sb.AppendLine($"// {BreakMarks.WholeParameter}: past its breaks, whatever they say, as something is written right behind this object");
             }
             using (var args = sb.Function(
                        $"{(canBePart ? "internal" : "public")} static void WriteEmbedded{obj.GetGenericTypes(MaskType.Normal)}"))

@@ -1395,7 +1395,7 @@ namespace Mutagen.Bethesda.Skyrim
                 whole: false);
         }
 
-        /// <param name="whole">Past its breaks, whatever they say: something is written right behind this object</param>
+        // whole: past its breaks, whatever they say, as something is written right behind this object
         internal static void WriteEmbedded(
             IAmbientColorsGetter item,
             MutagenWriter writer,
