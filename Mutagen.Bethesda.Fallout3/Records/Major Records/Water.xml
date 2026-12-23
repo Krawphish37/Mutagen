@@ -66,11 +66,12 @@
       <Float name="NoiseLayerOneUVScale" default="100" />
       <Float name="NoiseLayerTwoUVScale" default="100" />
       <Float name="NoiseLayerThreeUVScale" default="100" />
+      <!-- Read from DATA, by hand: in front of the break, which is about DNAM's length alone -->
+      <UInt16 name="Damage" binary="NoGeneration" />
       <Break />
       <Float name="NoiseLayerOneAmplitudeScale" />
       <Float name="NoiseLayerTwoAmplitudeScale" />
       <Float name="NoiseLayerThreeAmplitudeScale" />
-      <UInt16 name="Damage" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="RelatedWaters" objType="Subrecord" recordType="GNAM">

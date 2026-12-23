@@ -193,13 +193,21 @@ public class Fallout3Processor : Processor
         Instructions.SetSubstitution(contentLoc, dataSub.Content.Slice(visualLen, 2).ToArray());
         Instructions.SetRemove(RangeInt64.FromLength(contentLoc + 2, visualLen));
 
-        var dnam = new byte[6 + visualLen];
+        // The three noise amplitudes, which this form ends before and the games set to these, are written too
+        float[] amplitudes = visualLen == 184 ? [1f, 0.5f, 0.25f] : [];
+        var dnamLen = visualLen + amplitudes.Length * 4;
+
+        var dnam = new byte[6 + dnamLen];
         BinaryPrimitives.WriteInt32LittleEndian(dnam, RecordTypes.DNAM.TypeInt);
-        BinaryPrimitives.WriteUInt16LittleEndian(dnam.AsSpan(4), checked((ushort)visualLen));
+        BinaryPrimitives.WriteUInt16LittleEndian(dnam.AsSpan(4), checked((ushort)dnamLen));
         dataSub.Content.Slice(0, visualLen).Span.CopyTo(dnam.AsSpan(6));
+        for (int i = 0; i < amplitudes.Length; i++)
+        {
+            BinaryPrimitives.WriteSingleLittleEndian(dnam.AsSpan(6 + visualLen + i * 4), amplitudes[i]);
+        }
         Instructions.SetAddition(fileOffset + dataSub.EndLocation, dnam);
 
-        ProcessLengths(majorFrame, 6, fileOffset);
+        ProcessLengths(majorFrame, dnam.Length - visualLen, fileOffset);
     }
 
     private void ProcessImageSpaceAdapters(

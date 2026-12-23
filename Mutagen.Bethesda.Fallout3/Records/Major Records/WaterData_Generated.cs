@@ -219,6 +219,9 @@ namespace Mutagen.Bethesda.Fallout3
         public static readonly Single NoiseLayerThreeUVScaleDefault = 100;
         public Single NoiseLayerThreeUVScale { get; set; } = NoiseLayerThreeUVScaleDefault;
         #endregion
+        #region Damage
+        public UInt16 Damage { get; set; } = default(UInt16);
+        #endregion
         #region NoiseLayerOneAmplitudeScale
         public Single NoiseLayerOneAmplitudeScale { get; set; } = default(Single);
         #endregion
@@ -227,9 +230,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region NoiseLayerThreeAmplitudeScale
         public Single NoiseLayerThreeAmplitudeScale { get; set; } = default(Single);
-        #endregion
-        #region Damage
-        public UInt16 Damage { get; set; } = default(UInt16);
         #endregion
 
         #region To String
@@ -317,10 +317,10 @@ namespace Mutagen.Bethesda.Fallout3
                 this.NoiseLayerOneUVScale = initialValue;
                 this.NoiseLayerTwoUVScale = initialValue;
                 this.NoiseLayerThreeUVScale = initialValue;
+                this.Damage = initialValue;
                 this.NoiseLayerOneAmplitudeScale = initialValue;
                 this.NoiseLayerTwoAmplitudeScale = initialValue;
                 this.NoiseLayerThreeAmplitudeScale = initialValue;
-                this.Damage = initialValue;
             }
 
             public Mask(
@@ -371,10 +371,10 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem NoiseLayerOneUVScale,
                 TItem NoiseLayerTwoUVScale,
                 TItem NoiseLayerThreeUVScale,
+                TItem Damage,
                 TItem NoiseLayerOneAmplitudeScale,
                 TItem NoiseLayerTwoAmplitudeScale,
-                TItem NoiseLayerThreeAmplitudeScale,
-                TItem Damage)
+                TItem NoiseLayerThreeAmplitudeScale)
             {
                 this.Versioning = Versioning;
                 this.Unused1 = Unused1;
@@ -423,10 +423,10 @@ namespace Mutagen.Bethesda.Fallout3
                 this.NoiseLayerOneUVScale = NoiseLayerOneUVScale;
                 this.NoiseLayerTwoUVScale = NoiseLayerTwoUVScale;
                 this.NoiseLayerThreeUVScale = NoiseLayerThreeUVScale;
+                this.Damage = Damage;
                 this.NoiseLayerOneAmplitudeScale = NoiseLayerOneAmplitudeScale;
                 this.NoiseLayerTwoAmplitudeScale = NoiseLayerTwoAmplitudeScale;
                 this.NoiseLayerThreeAmplitudeScale = NoiseLayerThreeAmplitudeScale;
-                this.Damage = Damage;
             }
 
             #pragma warning disable CS8618
@@ -485,10 +485,10 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem NoiseLayerOneUVScale;
             public TItem NoiseLayerTwoUVScale;
             public TItem NoiseLayerThreeUVScale;
+            public TItem Damage;
             public TItem NoiseLayerOneAmplitudeScale;
             public TItem NoiseLayerTwoAmplitudeScale;
             public TItem NoiseLayerThreeAmplitudeScale;
-            public TItem Damage;
             #endregion
 
             #region Equals
@@ -548,10 +548,10 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.NoiseLayerOneUVScale, rhs.NoiseLayerOneUVScale)) return false;
                 if (!object.Equals(this.NoiseLayerTwoUVScale, rhs.NoiseLayerTwoUVScale)) return false;
                 if (!object.Equals(this.NoiseLayerThreeUVScale, rhs.NoiseLayerThreeUVScale)) return false;
+                if (!object.Equals(this.Damage, rhs.Damage)) return false;
                 if (!object.Equals(this.NoiseLayerOneAmplitudeScale, rhs.NoiseLayerOneAmplitudeScale)) return false;
                 if (!object.Equals(this.NoiseLayerTwoAmplitudeScale, rhs.NoiseLayerTwoAmplitudeScale)) return false;
                 if (!object.Equals(this.NoiseLayerThreeAmplitudeScale, rhs.NoiseLayerThreeAmplitudeScale)) return false;
-                if (!object.Equals(this.Damage, rhs.Damage)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -604,10 +604,10 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.NoiseLayerOneUVScale);
                 hash.Add(this.NoiseLayerTwoUVScale);
                 hash.Add(this.NoiseLayerThreeUVScale);
+                hash.Add(this.Damage);
                 hash.Add(this.NoiseLayerOneAmplitudeScale);
                 hash.Add(this.NoiseLayerTwoAmplitudeScale);
                 hash.Add(this.NoiseLayerThreeAmplitudeScale);
-                hash.Add(this.Damage);
                 return hash.ToHashCode();
             }
 
@@ -663,10 +663,10 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.NoiseLayerOneUVScale)) return false;
                 if (!eval(this.NoiseLayerTwoUVScale)) return false;
                 if (!eval(this.NoiseLayerThreeUVScale)) return false;
+                if (!eval(this.Damage)) return false;
                 if (!eval(this.NoiseLayerOneAmplitudeScale)) return false;
                 if (!eval(this.NoiseLayerTwoAmplitudeScale)) return false;
                 if (!eval(this.NoiseLayerThreeAmplitudeScale)) return false;
-                if (!eval(this.Damage)) return false;
                 return true;
             }
             #endregion
@@ -721,10 +721,10 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.NoiseLayerOneUVScale)) return true;
                 if (eval(this.NoiseLayerTwoUVScale)) return true;
                 if (eval(this.NoiseLayerThreeUVScale)) return true;
+                if (eval(this.Damage)) return true;
                 if (eval(this.NoiseLayerOneAmplitudeScale)) return true;
                 if (eval(this.NoiseLayerTwoAmplitudeScale)) return true;
                 if (eval(this.NoiseLayerThreeAmplitudeScale)) return true;
-                if (eval(this.Damage)) return true;
                 return false;
             }
             #endregion
@@ -786,10 +786,10 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.NoiseLayerOneUVScale = eval(this.NoiseLayerOneUVScale);
                 obj.NoiseLayerTwoUVScale = eval(this.NoiseLayerTwoUVScale);
                 obj.NoiseLayerThreeUVScale = eval(this.NoiseLayerThreeUVScale);
+                obj.Damage = eval(this.Damage);
                 obj.NoiseLayerOneAmplitudeScale = eval(this.NoiseLayerOneAmplitudeScale);
                 obj.NoiseLayerTwoAmplitudeScale = eval(this.NoiseLayerTwoAmplitudeScale);
                 obj.NoiseLayerThreeAmplitudeScale = eval(this.NoiseLayerThreeAmplitudeScale);
-                obj.Damage = eval(this.Damage);
             }
             #endregion
 
@@ -996,6 +996,10 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(NoiseLayerThreeUVScale, "NoiseLayerThreeUVScale");
                     }
+                    if (printMask?.Damage ?? true)
+                    {
+                        sb.AppendItem(Damage, "Damage");
+                    }
                     if (printMask?.NoiseLayerOneAmplitudeScale ?? true)
                     {
                         sb.AppendItem(NoiseLayerOneAmplitudeScale, "NoiseLayerOneAmplitudeScale");
@@ -1007,10 +1011,6 @@ namespace Mutagen.Bethesda.Fallout3
                     if (printMask?.NoiseLayerThreeAmplitudeScale ?? true)
                     {
                         sb.AppendItem(NoiseLayerThreeAmplitudeScale, "NoiseLayerThreeAmplitudeScale");
-                    }
-                    if (printMask?.Damage ?? true)
-                    {
-                        sb.AppendItem(Damage, "Damage");
                     }
                 }
             }
@@ -1083,10 +1083,10 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? NoiseLayerOneUVScale;
             public Exception? NoiseLayerTwoUVScale;
             public Exception? NoiseLayerThreeUVScale;
+            public Exception? Damage;
             public Exception? NoiseLayerOneAmplitudeScale;
             public Exception? NoiseLayerTwoAmplitudeScale;
             public Exception? NoiseLayerThreeAmplitudeScale;
-            public Exception? Damage;
             #endregion
 
             #region IErrorMask
@@ -1189,14 +1189,14 @@ namespace Mutagen.Bethesda.Fallout3
                         return NoiseLayerTwoUVScale;
                     case WaterData_FieldIndex.NoiseLayerThreeUVScale:
                         return NoiseLayerThreeUVScale;
+                    case WaterData_FieldIndex.Damage:
+                        return Damage;
                     case WaterData_FieldIndex.NoiseLayerOneAmplitudeScale:
                         return NoiseLayerOneAmplitudeScale;
                     case WaterData_FieldIndex.NoiseLayerTwoAmplitudeScale:
                         return NoiseLayerTwoAmplitudeScale;
                     case WaterData_FieldIndex.NoiseLayerThreeAmplitudeScale:
                         return NoiseLayerThreeAmplitudeScale;
-                    case WaterData_FieldIndex.Damage:
-                        return Damage;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -1348,6 +1348,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case WaterData_FieldIndex.NoiseLayerThreeUVScale:
                         this.NoiseLayerThreeUVScale = ex;
                         break;
+                    case WaterData_FieldIndex.Damage:
+                        this.Damage = ex;
+                        break;
                     case WaterData_FieldIndex.NoiseLayerOneAmplitudeScale:
                         this.NoiseLayerOneAmplitudeScale = ex;
                         break;
@@ -1356,9 +1359,6 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case WaterData_FieldIndex.NoiseLayerThreeAmplitudeScale:
                         this.NoiseLayerThreeAmplitudeScale = ex;
-                        break;
-                    case WaterData_FieldIndex.Damage:
-                        this.Damage = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -1511,6 +1511,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case WaterData_FieldIndex.NoiseLayerThreeUVScale:
                         this.NoiseLayerThreeUVScale = (Exception?)obj;
                         break;
+                    case WaterData_FieldIndex.Damage:
+                        this.Damage = (Exception?)obj;
+                        break;
                     case WaterData_FieldIndex.NoiseLayerOneAmplitudeScale:
                         this.NoiseLayerOneAmplitudeScale = (Exception?)obj;
                         break;
@@ -1519,9 +1522,6 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case WaterData_FieldIndex.NoiseLayerThreeAmplitudeScale:
                         this.NoiseLayerThreeAmplitudeScale = (Exception?)obj;
-                        break;
-                    case WaterData_FieldIndex.Damage:
-                        this.Damage = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -1578,10 +1578,10 @@ namespace Mutagen.Bethesda.Fallout3
                 if (NoiseLayerOneUVScale != null) return true;
                 if (NoiseLayerTwoUVScale != null) return true;
                 if (NoiseLayerThreeUVScale != null) return true;
+                if (Damage != null) return true;
                 if (NoiseLayerOneAmplitudeScale != null) return true;
                 if (NoiseLayerTwoAmplitudeScale != null) return true;
                 if (NoiseLayerThreeAmplitudeScale != null) return true;
-                if (Damage != null) return true;
                 return false;
             }
             #endregion
@@ -1749,6 +1749,9 @@ namespace Mutagen.Bethesda.Fallout3
                     sb.AppendItem(NoiseLayerThreeUVScale, "NoiseLayerThreeUVScale");
                 }
                 {
+                    sb.AppendItem(Damage, "Damage");
+                }
+                {
                     sb.AppendItem(NoiseLayerOneAmplitudeScale, "NoiseLayerOneAmplitudeScale");
                 }
                 {
@@ -1756,9 +1759,6 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 {
                     sb.AppendItem(NoiseLayerThreeAmplitudeScale, "NoiseLayerThreeAmplitudeScale");
-                }
-                {
-                    sb.AppendItem(Damage, "Damage");
                 }
             }
             #endregion
@@ -1815,10 +1815,10 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.NoiseLayerOneUVScale = this.NoiseLayerOneUVScale.Combine(rhs.NoiseLayerOneUVScale);
                 ret.NoiseLayerTwoUVScale = this.NoiseLayerTwoUVScale.Combine(rhs.NoiseLayerTwoUVScale);
                 ret.NoiseLayerThreeUVScale = this.NoiseLayerThreeUVScale.Combine(rhs.NoiseLayerThreeUVScale);
+                ret.Damage = this.Damage.Combine(rhs.Damage);
                 ret.NoiseLayerOneAmplitudeScale = this.NoiseLayerOneAmplitudeScale.Combine(rhs.NoiseLayerOneAmplitudeScale);
                 ret.NoiseLayerTwoAmplitudeScale = this.NoiseLayerTwoAmplitudeScale.Combine(rhs.NoiseLayerTwoAmplitudeScale);
                 ret.NoiseLayerThreeAmplitudeScale = this.NoiseLayerThreeAmplitudeScale.Combine(rhs.NoiseLayerThreeAmplitudeScale);
-                ret.Damage = this.Damage.Combine(rhs.Damage);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -1889,10 +1889,10 @@ namespace Mutagen.Bethesda.Fallout3
             public bool NoiseLayerOneUVScale;
             public bool NoiseLayerTwoUVScale;
             public bool NoiseLayerThreeUVScale;
+            public bool Damage;
             public bool NoiseLayerOneAmplitudeScale;
             public bool NoiseLayerTwoAmplitudeScale;
             public bool NoiseLayerThreeAmplitudeScale;
-            public bool Damage;
             #endregion
 
             #region Ctors
@@ -1949,10 +1949,10 @@ namespace Mutagen.Bethesda.Fallout3
                 this.NoiseLayerOneUVScale = defaultOn;
                 this.NoiseLayerTwoUVScale = defaultOn;
                 this.NoiseLayerThreeUVScale = defaultOn;
+                this.Damage = defaultOn;
                 this.NoiseLayerOneAmplitudeScale = defaultOn;
                 this.NoiseLayerTwoAmplitudeScale = defaultOn;
                 this.NoiseLayerThreeAmplitudeScale = defaultOn;
-                this.Damage = defaultOn;
             }
 
             #endregion
@@ -2015,10 +2015,10 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((NoiseLayerOneUVScale, null));
                 ret.Add((NoiseLayerTwoUVScale, null));
                 ret.Add((NoiseLayerThreeUVScale, null));
+                ret.Add((Damage, null));
                 ret.Add((NoiseLayerOneAmplitudeScale, null));
                 ret.Add((NoiseLayerTwoAmplitudeScale, null));
                 ret.Add((NoiseLayerThreeAmplitudeScale, null));
-                ret.Add((Damage, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -2146,10 +2146,10 @@ namespace Mutagen.Bethesda.Fallout3
         new Single NoiseLayerOneUVScale { get; set; }
         new Single NoiseLayerTwoUVScale { get; set; }
         new Single NoiseLayerThreeUVScale { get; set; }
+        new UInt16 Damage { get; set; }
         new Single NoiseLayerOneAmplitudeScale { get; set; }
         new Single NoiseLayerTwoAmplitudeScale { get; set; }
         new Single NoiseLayerThreeAmplitudeScale { get; set; }
-        new UInt16 Damage { get; set; }
     }
 
     public partial interface IWaterDataGetter :
@@ -2211,10 +2211,10 @@ namespace Mutagen.Bethesda.Fallout3
         Single NoiseLayerOneUVScale { get; }
         Single NoiseLayerTwoUVScale { get; }
         Single NoiseLayerThreeUVScale { get; }
+        UInt16 Damage { get; }
         Single NoiseLayerOneAmplitudeScale { get; }
         Single NoiseLayerTwoAmplitudeScale { get; }
         Single NoiseLayerThreeAmplitudeScale { get; }
-        UInt16 Damage { get; }
 
     }
 
@@ -2431,10 +2431,10 @@ namespace Mutagen.Bethesda.Fallout3
         NoiseLayerOneUVScale = 44,
         NoiseLayerTwoUVScale = 45,
         NoiseLayerThreeUVScale = 46,
-        NoiseLayerOneAmplitudeScale = 47,
-        NoiseLayerTwoAmplitudeScale = 48,
-        NoiseLayerThreeAmplitudeScale = 49,
-        Damage = 50,
+        Damage = 47,
+        NoiseLayerOneAmplitudeScale = 48,
+        NoiseLayerTwoAmplitudeScale = 49,
+        NoiseLayerThreeAmplitudeScale = 50,
     }
     #endregion
 
@@ -2560,10 +2560,10 @@ namespace Mutagen.Bethesda.Fallout3
             item.NoiseLayerOneUVScale = WaterData.NoiseLayerOneUVScaleDefault;
             item.NoiseLayerTwoUVScale = WaterData.NoiseLayerTwoUVScaleDefault;
             item.NoiseLayerThreeUVScale = WaterData.NoiseLayerThreeUVScaleDefault;
+            item.Damage = default(UInt16);
             item.NoiseLayerOneAmplitudeScale = default(Single);
             item.NoiseLayerTwoAmplitudeScale = default(Single);
             item.NoiseLayerThreeAmplitudeScale = default(Single);
-            item.Damage = default(UInt16);
         }
         
         #region Mutagen
@@ -2660,10 +2660,10 @@ namespace Mutagen.Bethesda.Fallout3
             ret.NoiseLayerOneUVScale = item.NoiseLayerOneUVScale.EqualsWithin(rhs.NoiseLayerOneUVScale);
             ret.NoiseLayerTwoUVScale = item.NoiseLayerTwoUVScale.EqualsWithin(rhs.NoiseLayerTwoUVScale);
             ret.NoiseLayerThreeUVScale = item.NoiseLayerThreeUVScale.EqualsWithin(rhs.NoiseLayerThreeUVScale);
+            ret.Damage = item.Damage == rhs.Damage;
             ret.NoiseLayerOneAmplitudeScale = item.NoiseLayerOneAmplitudeScale.EqualsWithin(rhs.NoiseLayerOneAmplitudeScale);
             ret.NoiseLayerTwoAmplitudeScale = item.NoiseLayerTwoAmplitudeScale.EqualsWithin(rhs.NoiseLayerTwoAmplitudeScale);
             ret.NoiseLayerThreeAmplitudeScale = item.NoiseLayerThreeAmplitudeScale.EqualsWithin(rhs.NoiseLayerThreeAmplitudeScale);
-            ret.Damage = item.Damage == rhs.Damage;
         }
         
         public string Print(
@@ -2896,6 +2896,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.NoiseLayerThreeUVScale, "NoiseLayerThreeUVScale");
             }
+            if (printMask?.Damage ?? true)
+            {
+                sb.AppendItem(item.Damage, "Damage");
+            }
             if (printMask?.NoiseLayerOneAmplitudeScale ?? true)
             {
                 sb.AppendItem(item.NoiseLayerOneAmplitudeScale, "NoiseLayerOneAmplitudeScale");
@@ -2907,10 +2911,6 @@ namespace Mutagen.Bethesda.Fallout3
             if (printMask?.NoiseLayerThreeAmplitudeScale ?? true)
             {
                 sb.AppendItem(item.NoiseLayerThreeAmplitudeScale, "NoiseLayerThreeAmplitudeScale");
-            }
-            if (printMask?.Damage ?? true)
-            {
-                sb.AppendItem(item.Damage, "Damage");
             }
         }
         
@@ -3109,6 +3109,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (!lhs.NoiseLayerThreeUVScale.EqualsWithin(rhs.NoiseLayerThreeUVScale)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)WaterData_FieldIndex.Damage) ?? true))
+            {
+                if (lhs.Damage != rhs.Damage) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)WaterData_FieldIndex.NoiseLayerOneAmplitudeScale) ?? true))
             {
                 if (!lhs.NoiseLayerOneAmplitudeScale.EqualsWithin(rhs.NoiseLayerOneAmplitudeScale)) return false;
@@ -3120,10 +3124,6 @@ namespace Mutagen.Bethesda.Fallout3
             if ((equalsMask?.GetShouldTranslate((int)WaterData_FieldIndex.NoiseLayerThreeAmplitudeScale) ?? true))
             {
                 if (!lhs.NoiseLayerThreeAmplitudeScale.EqualsWithin(rhs.NoiseLayerThreeAmplitudeScale)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)WaterData_FieldIndex.Damage) ?? true))
-            {
-                if (lhs.Damage != rhs.Damage) return false;
             }
             return true;
         }
@@ -3178,10 +3178,10 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.NoiseLayerOneUVScale);
             hash.Add(item.NoiseLayerTwoUVScale);
             hash.Add(item.NoiseLayerThreeUVScale);
+            hash.Add(item.Damage);
             hash.Add(item.NoiseLayerOneAmplitudeScale);
             hash.Add(item.NoiseLayerTwoAmplitudeScale);
             hash.Add(item.NoiseLayerThreeAmplitudeScale);
-            hash.Add(item.Damage);
             return hash.ToHashCode();
         }
         
@@ -3402,6 +3402,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.NoiseLayerThreeUVScale = rhs.NoiseLayerThreeUVScale;
             }
+            if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.Damage) ?? true))
+            {
+                item.Damage = rhs.Damage;
+            }
             if (rhs.Versioning.HasFlag(WaterData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.NoiseLayerOneAmplitudeScale) ?? true))
             {
@@ -3414,10 +3418,6 @@ namespace Mutagen.Bethesda.Fallout3
             if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.NoiseLayerThreeAmplitudeScale) ?? true))
             {
                 item.NoiseLayerThreeAmplitudeScale = rhs.NoiseLayerThreeAmplitudeScale;
-            }
-            if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.Damage) ?? true))
-            {
-                item.Damage = rhs.Damage;
             }
             DeepCopyInCustom(
                 item: item,

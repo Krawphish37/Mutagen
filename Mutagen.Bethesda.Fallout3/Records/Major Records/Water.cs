@@ -34,6 +34,16 @@ partial class WaterBinaryCreateTranslation
             // Legacy format
             var data = WaterData.CreateFromBinary(frame.SpawnWithLength(subHeader.ContentLength - 2));
             data.Damage = frame.ReadUInt16();
+            // Its visuals end before the noise amplitudes, and for this form the games set them to these three
+            // (000018:Fallout3.esm, 0A1A9F:FalloutNV.esm). For a DNAM that ends there, they set none: written as a DNAM,
+            // the amplitudes have to be in it
+            if (data.Versioning.HasFlag(WaterData.VersioningBreaks.Break0))
+            {
+                data.NoiseLayerOneAmplitudeScale = 1f;
+                data.NoiseLayerTwoAmplitudeScale = 0.5f;
+                data.NoiseLayerThreeAmplitudeScale = 0.25f;
+                data.Versioning &= ~WaterData.VersioningBreaks.Break0;
+            }
             return data;
         }
 
