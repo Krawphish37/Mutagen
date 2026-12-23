@@ -1808,14 +1808,11 @@ namespace Mutagen.Bethesda.Skyrim
                         item: subItem,
                         header: translationParams.ConvertToCustom(RecordTypes.GNAM));
                 });
-            if (writer.MetaData.FormVersion!.Value >= 43)
-            {
-                EnumBinaryTranslation<LandscapeTexture.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                    writer,
-                    item.Flags,
-                    length: 4,
-                    header: translationParams.ConvertToCustom(RecordTypes.INAM));
-            }
+            EnumBinaryTranslation<LandscapeTexture.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer,
+                item.Flags,
+                length: 4,
+                header: translationParams.ConvertToCustom(RecordTypes.INAM));
         }
 
         public void Write(
@@ -1935,15 +1932,12 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.INAM:
                 {
-                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 43)) ValuePositionRecorder.Field(frame, "Flags");
-                    if (frame.MetaData.FormVersion!.Value >= 43)
-                    {
-                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.Flags = EnumBinaryTranslation<LandscapeTexture.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                            reader: frame,
-                            length: contentLength);
-                    }
-                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 43)) ValuePositionRecorder.End(frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Flags = EnumBinaryTranslation<LandscapeTexture.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                        reader: frame,
+                        length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LandscapeTexture_FieldIndex.Flags;
                 }
                 default:

@@ -14,9 +14,9 @@
       <List name="Grasses">
         <FormLink refName="Grass" recordType="GNAM" />
       </List>
-      <Enum name="Flags" enumName="LandscapeTexture.Flag" byteLength="4" recordType="INAM">
-        <Versioning formVersion="43" />
-      </Enum>
+      <!-- No form version gate: Bethesda's tools write INAM from version 43 on, but it is a subrecord of its own, so an
+           override of an older record (000894:Skyrim.esm, version 35) can hold it -->
+      <Enum name="Flags" enumName="LandscapeTexture.Flag" byteLength="4" recordType="INAM" />
     </Fields>
     <LinkInterface>IRegionTarget</LinkInterface>
   </Object>

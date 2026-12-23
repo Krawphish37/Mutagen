@@ -6104,13 +6104,10 @@ namespace Mutagen.Bethesda.Skyrim
                     writer: writer,
                     translationParams: translationParams);
             }
-            if (writer.MetaData.FormVersion!.Value >= 44)
-            {
-                FormLinkBinaryTranslation.Instance.WriteNullable(
-                    writer: writer,
-                    item: item.SunGlareLensFlare,
-                    header: translationParams.ConvertToCustom(RecordTypes.GNAM));
-            }
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.SunGlareLensFlare,
+                header: translationParams.ConvertToCustom(RecordTypes.GNAM));
         }
 
         public static partial void WriteBinaryCloudTexturesParseCustom(
@@ -6690,13 +6687,10 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.GNAM:
                 {
-                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 44)) ValuePositionRecorder.Field(frame, "SunGlareLensFlare");
-                    if (frame.MetaData.FormVersion!.Value >= 44)
-                    {
-                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.SunGlareLensFlare.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    }
-                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 44)) ValuePositionRecorder.End(frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SunGlareLensFlare");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.SunGlareLensFlare.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.SunGlareLensFlare;
                 }
                 default:
