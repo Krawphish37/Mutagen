@@ -1488,13 +1488,9 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            if (item.Data is {} DataItem)
-            {
-                ((DestructibleDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
-                    item: DataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            DestructibleBinaryWriteTranslation.WriteBinaryData(
+                writer: writer,
+                item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IResistanceDestructibleGetter>.Instance.Write(
                 writer: writer,
                 items: item.Resistances,
@@ -1522,6 +1518,19 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
+        }
+
+        public static partial void WriteBinaryDataCustom(
+            MutagenWriter writer,
+            IDestructibleGetter item);
+
+        public static void WriteBinaryData(
+            MutagenWriter writer,
+            IDestructibleGetter item)
+        {
+            WriteBinaryDataCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1567,8 +1576,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DEST:
                 {
                     if (lastParsed.ShortCircuit((int)Destructible_FieldIndex.Data, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
-                    item.Data = Mutagen.Bethesda.Starfield.DestructibleData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Data");
+                    DestructibleBinaryCreateTranslation.FillBinaryDataCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Destructible_FieldIndex.Data;
                 }
@@ -1611,6 +1623,11 @@ namespace Mutagen.Bethesda.Starfield
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryDataCustom(
+            MutagenFrame frame,
+            IDestructible item,
+            PreviousParse lastParsed);
 
     }
 

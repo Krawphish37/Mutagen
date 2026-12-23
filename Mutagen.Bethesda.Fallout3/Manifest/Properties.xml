@@ -742,7 +742,7 @@
     <Property name="ActorEffect" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
   </Object>
   <Object name="Destructible" objType="Subrecord" recordTypes="DEST,DSTD">
-    <Property name="Data" type="DestructibleData" field="Loqui" nullable="true" binary="Normal" subrecords="DEST" />
+    <Property name="Data" type="DestructibleData" field="Loqui" nullable="true" binary="Custom" subrecords="DEST" reader="Data" />
     <Property name="Stages" type="ExtendedList&lt;DestructionStage&gt;" field="List" nullable="false" binary="Normal" subrecords="DSTD" />
   </Object>
   <Object name="DestructibleData" objType="Subrecord" recordTypes="DEST">

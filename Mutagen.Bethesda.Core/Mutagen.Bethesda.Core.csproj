@@ -767,6 +767,7 @@
         <Compile Include="Plugins\Binary\Overlay\FormVersionGetter.cs" />
         <Compile Include="Plugins\Binary\Overlay\OverlayStream.cs" />
         <Compile Include="Plugins\Binary\Translations\ExtraLengthHeaderExport.cs" />
+        <Compile Include="Plugins\Binary\Translations\DestructionStageCount.cs" />
         <Compile Include="Plugins\Binary\Translations\DictBinaryTranslation.cs" />
         <Compile Include="Plugins\Binary\Translations\PercentBinaryTranslation.cs" />
         <Compile Include="Plugins\Meta\GroupConstants.cs" />

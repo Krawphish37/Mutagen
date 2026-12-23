@@ -405,7 +405,8 @@
   <Object name="CrowdComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSCrowdComponent_Component">
     <Fields>
       <Float name="CDND" recordType="CDND" unknown="true" />
-      <ByteArray name="CDNS" recordType="CDNS" unknown="true" />
+      <!-- The number of Items, and written as that (CrowdComponent.cs): the property is what was read, and decides nothing -->
+      <ByteArray name="CDNS" recordType="CDNS" unknown="true" binary="Custom" binaryOverlay="Normal" fills="CDNS" />
       <RefList name="Items" refName="CrowdComponentItem" />
     </Fields>
   </Object>

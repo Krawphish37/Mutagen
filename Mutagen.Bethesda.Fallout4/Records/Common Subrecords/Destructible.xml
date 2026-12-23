@@ -2,7 +2,8 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="Destructible" objType="Subrecord">
     <Fields>
-      <RefDirect name="Data" refName="DestructibleData" />
+      <!-- Written with the number of stages worked out from Stages (Destructible.cs): DESTCount is what was read, and decides nothing -->
+      <RefDirect name="Data" refName="DestructibleData" binary="Custom" binaryOverlay="Normal" />
       <RefList name="Resistances" refName="ResistanceDestructible" recordType="DAMC" />
       <RefList name="Stages" refName="DestructionStage" />
     </Fields>

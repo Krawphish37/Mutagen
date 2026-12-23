@@ -1573,7 +1573,7 @@
   </Object>
   <Object name="CrowdComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="CDND" type="Single" field="Float" nullable="true" binary="Normal" subrecords="CDND" />
-    <Property name="CDNS" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="CDNS" />
+    <Property name="CDNS" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Custom" subrecords="CDNS" reader="CDNS" fills="CDNS" />
     <Property name="Items" type="ExtendedList&lt;CrowdComponentItem&gt;" field="List" nullable="false" binary="Normal" subrecords="PRPS,CTDA,CITC,STRV,FLTV" />
   </Object>
   <Object name="CrowdComponentItem" objType="Subrecord" recordTypes="PRPS,CTDA,CITC,STRV,FLTV">
@@ -1648,7 +1648,7 @@
     <Property name="Object" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="Destructible" objType="Subrecord" recordTypes="DEST,DAMC,DSDL,DSTD">
-    <Property name="Data" type="DestructibleData" field="Loqui" nullable="true" binary="Normal" subrecords="DEST" />
+    <Property name="Data" type="DestructibleData" field="Loqui" nullable="true" binary="Custom" subrecords="DEST" reader="Data" fills="Data" />
     <Property name="Resistances" type="ExtendedList&lt;ResistanceDestructible&gt;" field="List" nullable="true" binary="Normal" subrecords="DAMC" />
     <Property name="DSDL" type="IFormLinkNullable&lt;ISecondaryDamageListGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DSDL" />
     <Property name="Stages" type="ExtendedList&lt;DestructionStage&gt;" field="List" nullable="false" binary="Normal" subrecords="DSTD" />

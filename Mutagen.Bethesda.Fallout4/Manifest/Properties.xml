@@ -892,7 +892,7 @@
     <Property name="Milliseconds" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
   <Object name="Destructible" objType="Subrecord" recordTypes="DEST,DAMC,DSTD">
-    <Property name="Data" type="DestructibleData" field="Loqui" nullable="true" binary="Normal" subrecords="DEST" />
+    <Property name="Data" type="DestructibleData" field="Loqui" nullable="true" binary="Custom" subrecords="DEST" reader="Data" />
     <Property name="Resistances" type="ExtendedList&lt;ResistanceDestructible&gt;" field="List" nullable="true" binary="Normal" subrecords="DAMC" />
     <Property name="Stages" type="ExtendedList&lt;DestructionStage&gt;" field="List" nullable="false" binary="Normal" subrecords="DSTD" />
   </Object>

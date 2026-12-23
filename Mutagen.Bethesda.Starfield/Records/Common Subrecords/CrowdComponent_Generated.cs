@@ -1268,10 +1268,9 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.CDND,
                 header: translationParams.ConvertToCustom(RecordTypes.CDND));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            CrowdComponentBinaryWriteTranslation.WriteBinaryCDNS(
                 writer: writer,
-                item: item.CDNS,
-                header: translationParams.ConvertToCustom(RecordTypes.CDNS));
+                item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ICrowdComponentItemGetter>.Instance.Write(
                 writer: writer,
                 items: item.Items,
@@ -1283,6 +1282,19 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
+        }
+
+        public static partial void WriteBinaryCDNSCustom(
+            MutagenWriter writer,
+            ICrowdComponentGetter item);
+
+        public static void WriteBinaryCDNS(
+            MutagenWriter writer,
+            ICrowdComponentGetter item)
+        {
+            WriteBinaryCDNSCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1347,9 +1359,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.CDNS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CDNS");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.CDNS = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "CDNS");
+                    CrowdComponentBinaryCreateTranslation.FillBinaryCDNSCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)CrowdComponent_FieldIndex.CDNS;
                 }
@@ -1380,6 +1394,11 @@ namespace Mutagen.Bethesda.Starfield
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryCDNSCustom(
+            MutagenFrame frame,
+            ICrowdComponent item,
+            PreviousParse lastParsed);
 
     }
 

@@ -1981,6 +1981,9 @@
     <Compile Include="Records\Common Subrecords\ContainerItem_Generated.cs">
       <DependentUpon>ContainerEntry.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\CrowdComponent.cs">
+      <DependentUpon>Component.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Common Subrecords\Destructible.cs">
       <DependentUpon>Destructible.xml</DependentUpon>
     </Compile>
