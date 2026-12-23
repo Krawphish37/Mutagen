@@ -39,7 +39,8 @@ public partial class Explosion
 /// is 0x141, a flags value and no decimal a person would enter.
 ///
 /// Both are read into the fields, by the full read and the overlay. A record is written in today's form, except one
-/// that holds an old form's Unknown (see WritesOldForm).
+/// that holds an old form's Unknown (see WritesOldForm), and one of form version 29 or 30, which is written without
+/// VerticalOffsetMult while that is 0 (see LeavesOutVerticalOffset).
 /// </summary>
 internal static class ExplosionStoredData
 {
@@ -86,8 +87,8 @@ internal static class ExplosionStoredData
     /// Whether VerticalOffsetMult, Flags and SoundLevel are written right after ISRadius, all three, whatever the
     /// breaks say. A record read in an older form has breaks set from DATA's length (both readers: Break0 to Break2 for
     /// 40 bytes, Break1 and Break2 for 44, Break2 for 48) yet holds values in the fields after them, and a copy keeps
-    /// both. A record of form version 30 or before written short would be read back as an older
-    /// form, so it is written whole.
+    /// both. A record of form version 30 or before cut at a break would be read back as an older
+    /// form, so it is written whole (without VerticalOffsetMult where LeavesOutVerticalOffset says so).
     /// </summary>
     internal static bool WritesTailWithISRadius(IExplosionGetter item)
     {
@@ -106,6 +107,17 @@ internal static class ExplosionStoredData
             return true;
         }
         return item.SoundLevel != default;
+    }
+
+    /// <summary>
+    /// Whether VerticalOffsetMult is left out: form version 29 or 30 has no place for it (000A036F is 48 bytes; all
+    /// records from version 31 on are 52), and it is 0. One that is set is written, and both readers take the 52 bytes
+    /// in today's order. This goes by the version and the value, not by the breaks: setting SoundLevel clears those.
+    /// </summary>
+    internal static bool LeavesOutVerticalOffset(IExplosionGetter item)
+    {
+        return item.FormVersion is 29 or 30
+            && BitConverter.SingleToInt32Bits(item.VerticalOffsetMult) == 0;
     }
 }
 
@@ -344,7 +356,7 @@ partial class ExplosionBinaryWriteTranslation
         // generated code from writing them: all three are written here, in today's form, and the three writers
         // below write nothing
         if (!ExplosionStoredData.WritesTailWithISRadius(item)) return;
-        Float(writer, item.VerticalOffsetMult);
+        if (!ExplosionStoredData.LeavesOutVerticalOffset(item)) Float(writer, item.VerticalOffsetMult);
         Flags(writer, item);
         SoundLevel(writer, item);
     }
@@ -352,6 +364,7 @@ partial class ExplosionBinaryWriteTranslation
     public static partial void WriteBinaryVerticalOffsetMultCustom(MutagenWriter writer, IExplosionGetter item)
     {
         if (ExplosionStoredData.WritesOldForm(item) || ExplosionStoredData.WritesTailWithISRadius(item)) return;
+        if (ExplosionStoredData.LeavesOutVerticalOffset(item)) return;
         Float(writer, item.VerticalOffsetMult);
     }
 
