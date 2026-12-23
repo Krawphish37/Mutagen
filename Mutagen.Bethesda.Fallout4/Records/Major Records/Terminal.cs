@@ -140,18 +140,7 @@ partial class TerminalBinaryWriteTranslation
 
     public static partial void WriteBinaryMarkerParametersCustom(MutagenWriter writer, ITerminalGetter item)
     {
-        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFurnitureMarkerParametersGetter>.Instance.Write(
-            writer: writer,
-            items: item.MarkerParameters,
-            recordType: RecordTypes.SNAM,
-            transl: (MutagenWriter subWriter, IFurnitureMarkerParametersGetter subItem, TypedWriteParams conv) =>
-            {
-                var Item = subItem;
-                ((FurnitureMarkerParametersBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                    item: Item,
-                    writer: subWriter,
-                    translationParams: conv);
-            });
+        FurnitureBinaryWriteTranslation.WriteMarkers(writer, item.MarkerParameters, item.FormVersion);
     }
 }
 

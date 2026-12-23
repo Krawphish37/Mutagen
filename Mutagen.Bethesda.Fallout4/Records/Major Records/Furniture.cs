@@ -263,18 +263,73 @@ partial class FurnitureBinaryWriteTranslation
 
     public static partial void WriteBinaryMarkerParametersCustom(MutagenWriter writer, IFurnitureGetter item)
     {
-        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFurnitureMarkerParametersGetter>.Instance.Write(
-            writer: writer,
-            items: item.MarkerParameters,
-            recordType: RecordTypes.SNAM,
-            transl: (MutagenWriter subWriter, IFurnitureMarkerParametersGetter subItem, TypedWriteParams conv) =>
+        WriteMarkers(writer, item.MarkerParameters, item.FormVersion);
+    }
+
+    /// <summary>
+    /// Writes the markers of a furniture or a terminal, each as long as the record's form version has it: the reader goes by
+    /// that alone. A marker's own marks don't count here. One made in code or copied from another record may be of the
+    /// other length, and all behind it were then read out of step (17986C:Fallout4.esm, form version 109, with a marker added)
+    /// </summary>
+    internal static void WriteMarkers(MutagenWriter writer, IReadOnlyList<IFurnitureMarkerParametersGetter>? markers, ushort formVersion)
+    {
+        if (markers == null) return;
+        bool old = formVersion < FurnitureBinaryCreateTranslation.MarkerEntryTypesFormVersion;
+        var count = old ? markers.Count : CountWithoutBlankEnd(markers);
+        using (HeaderExport.Subrecord(writer, RecordTypes.SNAM))
+        {
+            for (int i = 0; i < count; i++)
             {
-                var Item = subItem;
-                ((FurnitureMarkerParametersBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                    item: Item,
-                    writer: subWriter,
-                    translationParams: conv);
-            });
+                if (old)
+                {
+                    WriteOldMarker(writer, markers[i], i, formVersion);
+                }
+                else
+                {
+                    FurnitureMarkerParametersBinaryWriteTranslation.WriteEmbedded(markers[i], writer, whole: true);
+                }
+            }
+        }
+    }
+
+    // Offset, rotation and keyword, 20 bytes: a marker that ends at its second break
+    private static void WriteOldMarker(MutagenWriter writer, IFurnitureMarkerParametersGetter marker, int index, ushort formVersion)
+    {
+        if (marker.EntryTypes != default || HasUnknown(marker))
+        {
+            throw new ArgumentException(
+                $"MarkerParameters[{index}] has {(marker.EntryTypes != default ? nameof(marker.EntryTypes) : nameof(marker.Unknown))} set, "
+                + $"which SNAM holds only from form version {FurnitureBinaryCreateTranslation.MarkerEntryTypesFormVersion} on; the record's is {formVersion}. "
+                + $"Raise the record's {nameof(IFurnitureGetter.FormVersion)}, or leave them blank.");
+        }
+        var old = marker.DeepCopy();
+        old.Versioning = FurnitureMarkerParameters.VersioningBreaks.Break1;
+        FurnitureMarkerParametersBinaryWriteTranslation.WriteEmbedded(old, writer);
+    }
+
+    // SNAM may end before the last markers that MNAM switches on, and the reader makes a blank one for each: they are left
+    // out again behind one that holds something (0BF5A4 of [SS2 Addon] SimSettlements SuperStructures.esp: two switched
+    // on, one in SNAM). One that is switched off stays, as nothing else in the file tells of it
+    private static int CountWithoutBlankEnd(IReadOnlyList<IFurnitureMarkerParametersGetter> markers)
+    {
+        var count = markers.Count;
+        while (count > 0 && markers[count - 1].Enabled && IsBlank(markers[count - 1])) count--;
+        for (int i = 0; i < count; i++)
+        {
+            if (!IsBlank(markers[i])) return count;
+        }
+        return markers.Count;
+    }
+
+    private static bool HasUnknown(IFurnitureMarkerParametersGetter marker) => marker.Unknown.Span.ContainsAnyExcept((byte)0);
+
+    private static bool IsBlank(IFurnitureMarkerParametersGetter marker)
+    {
+        return marker.Offset is { X: 0, Y: 0, Z: 0 }
+            && marker.RotationZ == 0
+            && marker.Keyword.IsNull
+            && marker.EntryTypes == default
+            && !HasUnknown(marker);
     }
 }
 
