@@ -1997,25 +1997,7 @@ public record BinaryModdedWriteBuilder<TModGetter> : IBinaryModdedWriteBuilder
         {
             _params = _params with
             {
-                _masterSyncAction = static (mod, p) =>
-                {
-                    var dataFolder = p._dataFolderGetter?.Invoke(mod, p._param) ?? throw new ArgumentNullException("Data folder source was not set");
-
-                    return p._param with
-                    {
-                        MastersContentCustomOverride = (mods) =>
-                        {
-                            var locator = new TransitiveMasterLocator(
-                                p._param.FileSystem.GetOrDefault(),
-                                new DataDirectoryInjection(dataFolder),
-                                new GameReleaseInjection(p._gameRelease));
-                            return locator.GetAllMasters(
-                                mod.ModKey,
-                                mods,
-                                p._knownModLoadOrder);
-                        }
-                    };
-                },
+                _masterSyncAction = BinaryWriteBuilderHelper.AddParentMasters,
             }
         };
     }
@@ -2778,25 +2760,7 @@ public record BinaryWriteBuilder<TModGetter>
         {
             _params = _params with
             {
-                _masterSyncAction = static (mod, p) =>
-                {
-                    var dataFolder = p._dataFolderGetter?.Invoke(mod, p._param) ?? throw new ArgumentNullException("Data folder source was not set");
-
-                    return p._param with
-                    {
-                        MastersContentCustomOverride = (mods) =>
-                        {
-                            var locator = new TransitiveMasterLocator(
-                                p._param.FileSystem.GetOrDefault(),
-                                new DataDirectoryInjection(dataFolder),
-                                new GameReleaseInjection(p._gameRelease));
-                            return locator.GetAllMasters(
-                                mod.ModKey,
-                                mods,
-                                p._knownModLoadOrder);
-                        }
-                    };
-                },
+                _masterSyncAction = BinaryWriteBuilderHelper.AddParentMasters,
             }
         };
     }
@@ -2890,6 +2854,63 @@ public record BinaryWriteBuilder<TModGetter>
 
 internal static class BinaryWriteBuilderHelper
 {
+    /// <summary>
+    /// WithAllParentMasters: adds the masters of the masters in use, of those the caller named (WithExtraIncludedMasters), and
+    /// theirs in turn
+    /// </summary>
+    public static BinaryWriteParameters AddParentMasters<TModGetter>(
+        TModGetter mod,
+        BinaryWriteBuilderParams<TModGetter> p)
+        where TModGetter : class, IModGetter
+    {
+        var dataFolder = p._dataFolderGetter?.Invoke(mod, p._param) ?? throw new ArgumentNullException("Data folder source was not set");
+        var locator = new TransitiveMasterLocator(
+            p._param.FileSystem.GetOrDefault(),
+            new DataDirectoryInjection(dataFolder),
+            new GameReleaseInjection(p._gameRelease));
+
+        // No record needs a master that is added here, so one that the load order given or the sizes given (Starfield) lack is
+        // no error: both are added to as the masters are found
+        var loadOrder = p._param.MastersListOrdering is MastersListOrderingByLoadOrder given
+            ? new MastersListOrderingByLoadOrder(given.LoadOrder) { Strict = given.Strict }
+            : null;
+        Cache<IModMasterStyledGetter, ModKey>? sizes = null;
+        if (GameConstants.Get(p._gameRelease).SeparateMasterLoadOrders)
+        {
+            sizes = new(x => x.ModKey);
+            if (p._param.MasterFlagsLookup != null) sizes.SetTo(p._param.MasterFlagsLookup.Items);
+        }
+
+        return p._param with
+        {
+            MastersListOrdering = loadOrder ?? p._param.MastersListOrdering,
+            MasterFlagsLookup = sizes ?? p._param.MasterFlagsLookup,
+            MastersContentCustomOverride = used =>
+            {
+                var named = p._param.MastersContentCustomOverride?.Invoke(used) ?? used;
+                var ret = new List<ModKey>();
+                foreach (var master in locator.Locate(mod.ModKey, named, p._knownModLoadOrder, needsFile: used.Contains))
+                {
+                    if (sizes != null && !sizes.ContainsKey(master.ModKey))
+                    {
+                        if (master.Style is { } size)
+                        {
+                            sizes.Set(new KeyedMasterStyle(master.ModKey, size));
+                        }
+                        // It can't be listed without its size. That stays an error for the masters named and those they list
+                        else if (master.ListedBy is { } listedBy && !named.Contains(listedBy))
+                        {
+                            continue;
+                        }
+                    }
+                    if (!used.Contains(master.ModKey)) loadOrder?.AddMissing(master.ModKey, master.ListedBy);
+                    ret.Add(master.ModKey);
+                }
+                return ret;
+            }
+        };
+    }
+
     public static BinaryWriteBuilderParams<TModGetter> RunPreWriteSetters<TModGetter>(
         TModGetter mod,
         BinaryWriteBuilderParams<TModGetter> p)

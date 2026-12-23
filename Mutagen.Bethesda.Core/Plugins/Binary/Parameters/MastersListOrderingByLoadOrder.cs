@@ -26,6 +26,14 @@ public class MastersListOrderingByLoadOrder : AMastersListOrderingOption
     {
     }
 
+    // Gives a master that the load order doesn't name a place: in front of the plugin that lists it, else at the end
+    internal void AddMissing(ModKey master, ModKey? listedBy)
+    {
+        if (_modKeys.Contains(master)) return;
+        var index = listedBy is { } lister ? _modKeys.IndexOf(lister) : -1;
+        _modKeys.Insert(index == -1 ? _modKeys.Count : index, master);
+    }
+
     public static MastersListOrderingByLoadOrder Factory(IEnumerable<ModKey> modKeys) => new MastersListOrderingByLoadOrder(modKeys);
             
     public static MastersListOrderingByLoadOrder Factory<T>(LoadOrder<T> loadOrder)

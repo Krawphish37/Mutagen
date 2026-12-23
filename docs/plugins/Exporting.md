@@ -124,7 +124,7 @@ Mutagen automatically determines what masters are necessary.
 
 `WithExplicitOverridingMasterList` lets you completely override the masters that are included.
 
-`WithAllParentMasters` sets the logic to look at the parent mods and include their masters as well, recursively.   Requires DataFolder knowledge in order to find and read the parent mod content.
+`WithAllParentMasters` sets the logic to look at the parent mods and include their masters as well, recursively.   Requires DataFolder knowledge in order to find and read the parent mod content.  The mods given to `WithExtraIncludedMasters` are included, along with their parents.  A parent that has no file, or isn't on the Load Order, is listed all the same.
 
 These options only concern themselves with master content.  The order of the masters is determined via other calls.
 
