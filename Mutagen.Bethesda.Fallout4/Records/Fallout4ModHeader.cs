@@ -62,6 +62,11 @@ public partial class Fallout4ModHeader
     }
 }
 
+public partial class Fallout4ModHeader : IModHeaderTransientTypes
+{
+    IEnumerable<IFormLinkGetter> IModHeaderTransientTypes.TransientTypeLinks => this.TransientTypes.SelectMany(x => x.EnumerateFormLinks());
+}
+
 public partial interface IFallout4ModHeader : IModHeaderCommon
 {
 }

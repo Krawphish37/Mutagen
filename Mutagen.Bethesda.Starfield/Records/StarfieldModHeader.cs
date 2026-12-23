@@ -114,6 +114,11 @@ public partial class StarfieldModHeader : IModHeaderInteriorCellCount
     }
 }
 
+public partial class StarfieldModHeader : IModHeaderTransientTypes
+{
+    IEnumerable<IFormLinkGetter> IModHeaderTransientTypes.TransientTypeLinks => this.TransientTypes.SelectMany(x => x.EnumerateFormLinks());
+}
+
 public partial interface IStarfieldModHeader : IModHeaderCommon
 {
 }

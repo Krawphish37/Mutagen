@@ -35,3 +35,14 @@ internal interface IModHeaderInteriorCellCount
     /// <param name="mod">Mod whose interior cells to count</param>
     void SyncInteriorCellCount(IModGetter mod);
 }
+
+/// <summary>
+/// Implemented by mod headers that list records by their type (TNAM, the transient types)
+/// </summary>
+internal interface IModHeaderTransientTypes
+{
+    /// <summary>
+    /// The links to the listed records
+    /// </summary>
+    IEnumerable<IFormLinkGetter> TransientTypeLinks { get; }
+}

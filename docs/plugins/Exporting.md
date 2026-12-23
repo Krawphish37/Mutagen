@@ -128,6 +128,8 @@ Mutagen automatically determines what masters are necessary.
 
 These options only concern themselves with master content.  The order of the masters is determined via other calls.
 
+A master that only the header's transient types (`TNAM`) name counts as used, and stays until they are cleared.
+
 #### Overridden Forms List
 Mutagen automatically populates a header's "overridden forms" list.
 

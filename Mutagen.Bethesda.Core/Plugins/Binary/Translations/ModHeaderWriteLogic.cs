@@ -87,7 +87,7 @@ internal sealed class ModHeaderWriteLogic
         if (param.Encodings != null) writer.MetaData.Encodings = param.Encodings;
         writer.MetaData.StringsWriter ??= param.ListingStringsWriter;
         modHeaderWriter.AddProcessors(mod, modHeader);
-        modHeaderWriter.RunProcessors(mod);
+        modHeaderWriter.RunProcessors(mod, modHeader);
         modHeaderWriter.PostProcessAdjustments(writer, mod, modHeader, 
             modHeaderWriter._constants.SeparateMasterLoadOrders
                 ? param.MasterFlagsLookup 
@@ -130,8 +130,21 @@ internal sealed class ModHeaderWriteLogic
     }
 
 
-    private void RunProcessors(IModGetter mod)
+    private void RunProcessors(IModGetter mod, IModHeaderCommon modHeader)
     {
+        // The header's transient types (TNAM) are links too, so their masters are in use. Its overridden forms aren't asked: an
+        // entry of a master that nothing else uses is out of date (SetOverriddenForms)
+        if (modHeader is IModHeaderTransientTypes transientTypes)
+        {
+            foreach (var link in transientTypes.TransientTypeLinks)
+            {
+                foreach (var formLinkAction in _formLinkIterationActions)
+                {
+                    formLinkAction(FormKey.Null, link);
+                }
+            }
+        }
+
         // Do any major record iteration work
         if (_recordIterationActions.Count > 0
             || _formLinkIterationActions.Count > 0
@@ -298,7 +311,7 @@ internal sealed class ModHeaderWriteLogic
         SetNumRecords(mod, modHeader);
         SetInteriorCellCount(mod, modHeader);
         SetNextFormID(mod, modHeader);
-        SetOverriddenForms(modHeader);
+        SetOverriddenForms(modHeader, writer.MetaData.SeparatedMasterPackage!);
     }
     
     private void SetOutgoingMasters(MutagenWriter writer, IModGetter mod, IModHeaderCommon modHeader,
@@ -788,12 +801,21 @@ internal sealed class ModHeaderWriteLogic
     }
 
     private void SetOverriddenForms(
-        IModHeaderCommon modHeader)
+        IModHeaderCommon modHeader,
+        IReadOnlySeparatedMasterPackage masters)
     {
         if (!_mod.ListsOverriddenForms) return;
         switch (_params.OverriddenFormsOption)
         {
             case OverriddenFormsOption.NoCheck:
+                // An entry says that the mod overrides a record. It overrides none of a master that isn't listed any more, and
+                // the entry could not be written
+                bool IsListed(FormKey form) => form.IsNull || masters.TryLookupModKey(form.ModKey, reference: true, out _, out _);
+                if (_mod.OverriddenForms is { } held && held.Any(x => !IsListed(x.FormKey)))
+                {
+                    var kept = held.Select(x => x.FormKey).Where(IsListed).ToArray();
+                    modHeader.SetOverriddenForms(kept.Length == 0 ? null : kept);
+                }
                 break;
             case OverriddenFormsOption.Iterate:
                 if (_overriddenForms.Count == 0)
