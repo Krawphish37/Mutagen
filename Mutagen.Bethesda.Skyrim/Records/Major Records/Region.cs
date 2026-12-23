@@ -58,26 +58,25 @@ partial class RegionBinaryCreateTranslation
         return true;
     }
 
+    internal static bool IsIcon(RecordType recordType) => recordType == RecordTypes.ICON || recordType == RecordTypes.MICO;
+
     static void ParseRegionData(MutagenFrame frame, IRegionInternal item)
     {
         var rdatFrame = frame.Reader.GetSubrecord();
         int len = rdatFrame.TotalLength;
         RegionData.RegionDataType dataType = (RegionData.RegionDataType)BinaryPrimitives.ReadUInt32LittleEndian(rdatFrame.Content);
 
-        if (frame.Reader.TryGetSubrecordHeader(out var subMeta, offset: len))
+        // Icons of any kind of part stand between RDAT and its own data; nothing needs to follow them
+        while (frame.Reader.TryGetSubrecordHeader(out var iconMeta, offset: len) && IsIcon(iconMeta.RecordType))
         {
-            var recType = subMeta.RecordType;
-            if (recType == RecordTypes.ICON)
-            {
-                // Nothing needs to follow the icon: it can be the last subrecord of the region
-                len += subMeta.TotalLength;
-            }
-            else if (IsExpected(dataType, recType))
-            {
-                len += subMeta.TotalLength;
-            }
+            len += iconMeta.TotalLength;
         }
-                
+        if (frame.Reader.TryGetSubrecordHeader(out var subMeta, offset: len)
+            && IsExpected(dataType, subMeta.RecordType))
+        {
+            len += subMeta.TotalLength;
+        }
+
         switch (dataType)
         {
             case RegionData.RegionDataType.Object:
@@ -164,21 +163,17 @@ partial class RegionBinaryOverlay
         var rdatFrame = stream.ReadSubrecord();
         RegionData.RegionDataType dataType = (RegionData.RegionDataType)BinaryPrimitives.ReadUInt32LittleEndian(rdatFrame.Content);
         var len = rdatFrame.TotalLength;
-        if (!stream.Complete)
+        // Icons of any kind of part stand between RDAT and its own data; nothing needs to follow them
+        while (stream.TryGetSubrecordHeader(out var iconMeta) && RegionBinaryCreateTranslation.IsIcon(iconMeta.RecordType))
         {
-            var contentMeta = stream.GetSubrecordHeader();
-            var recType = contentMeta.RecordType;
-            if (recType == RecordTypes.ICON)
-            {
-                // Nothing needs to follow the icon: it can be the last subrecord of the region
-                len += contentMeta.TotalLength;
-                stream.Position += contentMeta.TotalLength;
-            }
-            else if (RegionBinaryCreateTranslation.IsExpected(dataType, contentMeta.RecordType))
-            {
-                len += contentMeta.TotalLength;
-                stream.Position += contentMeta.TotalLength;
-            }
+            len += iconMeta.TotalLength;
+            stream.Position += iconMeta.TotalLength;
+        }
+        if (stream.TryGetSubrecordHeader(out var contentMeta)
+            && RegionBinaryCreateTranslation.IsExpected(dataType, contentMeta.RecordType))
+        {
+            len += contentMeta.TotalLength;
+            stream.Position += contentMeta.TotalLength;
         }
         switch (dataType)
         {
