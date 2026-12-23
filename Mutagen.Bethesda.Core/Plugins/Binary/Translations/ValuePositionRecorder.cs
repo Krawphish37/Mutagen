@@ -149,7 +149,7 @@ internal static class ValuePositionRecorder
     /// <param name="name">The field's name, relative to the object being read</param>
     public static void Filled(string name)
     {
-        if (_current is not { RecordStart: not null } c) return;
+        if (_current is not { RecordStart: not null } c || IsInside(c)) return;
         c.Nodes.Add(new Node
         {
             Parent = c.Stack.Count > 0 ? c.Stack[^1] : -1,
@@ -185,6 +185,17 @@ internal static class ValuePositionRecorder
         }
     }
 
+    // On the stack in place of a node: what begins there isn't noted
+    private const int Skipped = -1;
+
+    // Only the fields' names are wanted, and the reader is inside one: the thousands of entries of a cell's list say nothing more
+    private static bool IsInside(Recording c)
+    {
+        if (!c.PresenceOnly || c.Stack.Count == 0) return false;
+        var top = c.Stack[^1];
+        return top == Skipped || c.Nodes[top].Kind != NodeKind.HandRead;
+    }
+
     /// <summary>A reader's position, with its stream's offset (a reframed stream's positions continue its parent's)</summary>
     public static long Pos<TReader>(TReader reader)
         where TReader : IBinaryReadStream
@@ -196,6 +207,11 @@ internal static class ValuePositionRecorder
         where TReader : IBinaryReadStream
     {
         if (_current is not { RecordStart: not null } c) return;
+        if (IsInside(c))
+        {
+            c.Stack.Add(Skipped);
+            return;
+        }
         var parent = c.Stack.Count > 0 ? c.Stack[^1] : -1;
         if (parent >= 0)
         {
@@ -228,6 +244,7 @@ internal static class ValuePositionRecorder
         Push(frame, NodeKind.Field, name, -1);
         if (!converted || _current is not { Stack.Count: > 0 } c) return;
         var i = c.Stack[^1];
+        if (i == Skipped) return;
         var n = c.Nodes[i];
         n.Converted = true;
         c.Nodes[i] = n;
@@ -243,6 +260,7 @@ internal static class ValuePositionRecorder
         Push(frame, NodeKind.List, name, -1);
         if (!converted || _current is not { Stack.Count: > 0 } c) return;
         var i = c.Stack[^1];
+        if (i == Skipped) return;
         var n = c.Nodes[i];
         n.Converted = true;
         c.Nodes[i] = n;
@@ -255,6 +273,11 @@ internal static class ValuePositionRecorder
     public static void ListFrom(string name, long start)
     {
         if (_current is not { RecordStart: not null } c) return;
+        if (IsInside(c))
+        {
+            c.Stack.Add(Skipped);
+            return;
+        }
         var parent = c.Stack.Count > 0 ? c.Stack[^1] : -1;
         if (parent >= 0)
         {
@@ -302,6 +325,11 @@ internal static class ValuePositionRecorder
     public static void ItemFrom(long start, int index)
     {
         if (_current is not { RecordStart: not null } c) return;
+        if (IsInside(c))
+        {
+            c.Stack.Add(Skipped);
+            return;
+        }
         var parent = c.Stack.Count > 0 ? c.Stack[^1] : -1;
         if (parent >= 0)
         {
@@ -341,7 +369,7 @@ internal static class ValuePositionRecorder
     public static void ItemsBefore<TReader>(TReader frame, int count, int itemLength)
         where TReader : IBinaryReadStream
     {
-        if (_current is not { RecordStart: not null }) return;
+        if (_current is not { RecordStart: not null } c || IsInside(c)) return;
         var start = Pos(frame) - (long)count * itemLength;
         for (int i = 0; i < count; i++)
         {
@@ -356,6 +384,7 @@ internal static class ValuePositionRecorder
         if (_current is not { } c || c.Stack.Count == 0) return;
         var i = c.Stack[^1];
         c.Stack.RemoveAt(c.Stack.Count - 1);
+        if (i == Skipped) return;
         var n = c.Nodes[i];
         n.End = Pos(frame);
         c.Nodes[i] = n;
@@ -367,6 +396,7 @@ internal static class ValuePositionRecorder
         if (_current is not { } c || c.Stack.Count == 0) return;
         var i = c.Stack[^1];
         c.Stack.RemoveAt(c.Stack.Count - 1);
+        if (i == Skipped) return;
         var n = c.Nodes[i];
         n.Dropped = true;
         n.End = n.Start;
@@ -441,6 +471,7 @@ internal static class ValuePositionRecorder
     private static void Leaf(NodeKind kind, string? name, long start, long end, ulong bitMask, int index = -1, bool converted = false)
     {
         if (_current is not { RecordStart: not null } c) return;
+        if (IsInside(c)) return;
         var parent = c.Stack.Count > 0 ? c.Stack[^1] : -1;
         if (parent >= 0)
         {
