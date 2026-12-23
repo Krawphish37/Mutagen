@@ -197,7 +197,7 @@ partial class AVirtualMachineAdapterBinaryWriteTranslation
             case ScriptVariableListProperty varPropList:
                 throw new NotImplementedException();
             case ScriptStructProperty subStructs:
-                WriteScripts(writer, objFormat, (IReadOnlyList<IScriptEntryGetter>)subStructs.Members, true);
+                WriteStruct(writer, objFormat, (IReadOnlyList<IScriptEntryGetter>)subStructs.Members, property.Name);
                 break;
             case ScriptStructListProperty structList:
                 var structsList = structList.Structs;
@@ -226,7 +226,8 @@ partial class AVirtualMachineAdapterBinaryWriteTranslation
         {
             var name = entry.Name;
             StringBinaryTranslation.Instance.Write(writer, name, StringBinaryType.PrependLengthUShort);
-            if (!name.IsNullOrWhitespace())
+            // The reader's test: a name of blanks is a name, with flags and properties behind it
+            if (!name.IsNullOrEmpty())
             {
                 writer.Write((byte)entry.Flags);
             }
@@ -271,12 +272,55 @@ partial class AVirtualMachineAdapterBinaryWriteTranslation
         IReadOnlyList<IScriptEntryGetter> scripts,
         bool isStruct = false)
     {
-        if (!isStruct)
-            writer.Write(checked((ushort)scripts.Count));
+        if (isStruct)
+        {
+            WriteStruct(writer, objFormat, scripts, propertyName: null);
+            return;
+        }
+
+        writer.Write(checked((ushort)scripts.Count));
 
         foreach (var entry in scripts)
         {
-            WriteEntry(writer, entry, objFormat, isStruct: isStruct);
+            WriteEntry(writer, entry, objFormat);
+        }
+    }
+
+    /// <summary>
+    /// A struct property holds one struct: a count of members, then the members. The reader makes one entry of it, but
+    /// code can leave the list empty or make an entry for each member; with no count, or one for each entry, what stands
+    /// behind it could not be read
+    /// </summary>
+    private static void WriteStruct(
+        MutagenWriter writer,
+        ushort objFormat,
+        IReadOnlyList<IScriptEntryGetter> entries,
+        string? propertyName)
+    {
+        if (entries.Count == 1)
+        {
+            WriteEntry(writer, entries[0], objFormat, isStruct: true);
+            return;
+        }
+
+        // Papyrus names don't tell upper case from lower case
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var entry in entries)
+        {
+            foreach (var name in entry.Properties.Select(x => x.Name).Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                if (!names.Add(name))
+                {
+                    throw new ArgumentException(
+                        $"A struct property holds one struct, but the member {name} of {propertyName ?? "one"} is in two of the {entries.Count} entries of its {nameof(IScriptStructPropertyGetter.Members)}");
+                }
+            }
+        }
+
+        writer.Write(checked((uint)entries.Sum(x => x.Properties.Count)));
+        foreach (var property in entries.SelectMany(x => x.Properties))
+        {
+            WriteProperty(writer, property, objFormat);
         }
     }
 
