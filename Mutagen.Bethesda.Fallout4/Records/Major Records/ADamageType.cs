@@ -8,18 +8,33 @@ namespace Mutagen.Bethesda.Fallout4;
 
 public partial class ADamageType
 {
+    // The first form version whose DNAM holds links; the ones before it hold numbers (060A80:Fallout4.esm)
+    internal const ushort LinksFormVersion = 78;
+
     public static ADamageType CreateFromBinary(
         MutagenFrame frame,
         TypedParseParams translationParams)
     {
         var majorMeta = frame.GetMajorRecord();
-        if (majorMeta.FormVersion >= 78)
+        if (majorMeta.FormVersion >= LinksFormVersion)
         {
             return DamageType.CreateFromBinary(frame, translationParams); 
         }
         else
         {
             return DamageTypeIndexed.CreateFromBinary(frame, translationParams);
+        }
+    }
+}
+
+public partial class DamageTypeIndexed
+{
+    partial void CustomCtor()
+    {
+        // The readers go by the form version: with the game's own one the numbers would come back as links
+        if (FormVersion >= LinksFormVersion)
+        {
+            FormVersion = LinksFormVersion - 1;
         }
     }
 }
@@ -37,7 +52,7 @@ partial class ADamageTypeBinaryOverlay
         TypedParseParams translationParams)
     {
         var majorFrame = package.MetaData.Constants.MajorRecord(stream.RemainingMemory);
-        if (majorFrame.FormVersion >= 78)
+        if (majorFrame.FormVersion >= ADamageType.LinksFormVersion)
         {
             return DamageTypeBinaryOverlay.DamageTypeFactory(stream, package, translationParams);
         }
