@@ -391,8 +391,8 @@ public sealed class StringBinaryTranslation
         else
         {
             writer.MetaData.TextWriting?.CheckAll(item, writer.MetaData.StringsWriter.EncodingProvider, writer.MetaData.Constants.Release);
-            var id = writer.MetaData.StringsWriter.Register(item, source);
-            if (id == 0) writer.MetaData.TextWriting?.CheckMissing(item);
+            var id = writer.MetaData.StringsWriter.RegisterOrKeep(item, source, out var found);
+            if (!found) writer.MetaData.TextWriting?.CheckMissing(item);
             writer.Write(id);
         }
     }

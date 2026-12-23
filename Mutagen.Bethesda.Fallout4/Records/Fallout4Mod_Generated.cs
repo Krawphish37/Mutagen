@@ -25398,25 +25398,19 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 bundle.Encodings = param.Encodings;
             }
-            using var memStream = new MemoryTributary();
-            using (var writer = new MutagenWriter(
-                memStream,
-                bundle,
-                dispose: false))
-            {
-                Fallout4ModBinaryWriteTranslation.Instance.Write(
-                    item: item,
-                    importMask: importMask,
-                    writer: writer,
-                    param: param,
-                    modKey: modKey);
-            }
-            using (var fs = param.FileSystem.GetOrDefault().FileStream.New(path, FileMode.Create, FileAccess.Write))
-            {
-                memStream.Position = 0;
-                memStream.CopyTo(fs);
-            }
-            param.StringsWriter?.Dispose();
+            PluginUtilityTranslation.WriteModToPath(
+                path: path,
+                bundle: bundle,
+                param: param,
+                write: (writer, param) =>
+                {
+                    Fallout4ModBinaryWriteTranslation.Instance.Write(
+                        item: item,
+                        importMask: importMask,
+                        writer: writer,
+                        param: param,
+                        modKey: modKey);
+                });
         }
 
         public static void WriteToBinary(

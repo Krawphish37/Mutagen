@@ -12,6 +12,16 @@ Within its generated classes, Mutagen exposes members of type `TranslatedString`
 
 All operations are threadsafe for `TranslatedString`.
 
+### Strings That Aren't Found
+A localized plugin holds an ID for each string. If no strings file that was read has the ID, the `TranslatedString` has no string in any language, but it still has the ID (`StringsKey`). This is what you get when a plugin is read in a folder without its strings files and archives. `StringsReadParameters.StringsFolderOverride` and `BsaFolderOverride` name the folders to look in for a plugin that is read outside the `Data` folder.
+
+What an export does with such a string:
+
+- **Into the plugin it was read from, localized:** the ID stays as it is, so the string is there again once the plugin is back beside its strings files. This only helps as long as no string is new or changed: the export then writes loose strings files that hold the new strings only, and loose files are used in place of the ones in an archive. Read the plugin with its strings files if you mean to change its strings.
+- **Into any other plugin:** the ID means nothing there, so the string is lost. A record overridden into a patch has no name, for example.
+
+By default nothing is said about it. Give the export a report (`BinaryWriteParameters.UnencodableTextReport`) to have each such record listed with its ID, or set `UnencodableText` to `Refuse` to have the export refused.
+
 ### Simple String Access
 If a mod is not localized, then strings are embedded.  You can easily get access to this string.
 
@@ -139,6 +149,9 @@ await mod.BeginWrite
 // - MyMod_French.STRINGS (contains "Lutin")
 // - MyMod_Spanish.STRINGS (contains "Duende")
 ```
+
+Every export numbers the strings anew, and writes files for the languages the mod's strings have. A strings file from an earlier export stays where it is if its language is no longer in the mod, and its old IDs then stand for other strings. Delete such files yourself.
+
 
 ### Embedded Export (Localization Off)
 When the `Localized` flag is not set, Mutagen will:

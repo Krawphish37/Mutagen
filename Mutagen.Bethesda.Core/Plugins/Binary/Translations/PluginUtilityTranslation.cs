@@ -708,6 +708,64 @@ internal static class PluginUtilityTranslation
         return lhs;
     }
 
+    /// <summary>
+    /// Writes a mod to a file: the plugin in memory first, then its file, then its strings files
+    /// </summary>
+    internal static void WriteModToPath(
+        FilePath path,
+        WritingBundle bundle,
+        BinaryWriteParameters param,
+        Action<MutagenWriter, BinaryWriteParameters> write)
+    {
+        WriteModThroughMemory(bundle, param, write, memStream =>
+        {
+            using var fs = param.FileSystem.GetOrDefault().FileStream.New(path, FileMode.Create, FileAccess.Write);
+            memStream.CopyTo(fs);
+        });
+        param.StringsWriter?.Dispose();
+    }
+
+    /// <summary>
+    /// Writes the records, then hands them to <paramref name="save"/>. When a string ID to keep turns out to be given to another text
+    /// already, the records are written once more with that number left free (<see cref="StringsWriter.RegisterOrKeep"/>).
+    /// </summary>
+    private static void WriteModThroughMemory(
+        WritingBundle bundle,
+        BinaryWriteParameters param,
+        Action<MutagenWriter, BinaryWriteParameters> write,
+        Action<Stream> save)
+    {
+        MemoryTributary Pass(BinaryWriteParameters passParam)
+        {
+            var memStream = new MemoryTributary();
+            using (var writer = new MutagenWriter(memStream, bundle with { }, dispose: false))
+            {
+                write(writer, passParam);
+            }
+            memStream.Position = 0;
+            return memStream;
+        }
+
+        var strings = bundle.StringsWriter;
+        var mark = strings?.BeginSave() ?? default;
+        var memStream = Pass(param);
+        if (strings?.NeedsAnotherPass(mark) ?? false)
+        {
+            memStream.Dispose();
+            // The first pass has filled the reports, and has refused what is to be refused
+            memStream = Pass(param with
+            {
+                UnencodableText = UnencodableTextOption.List,
+                UnencodableTextReport = null,
+                UnknownSubrecordsReport = null,
+            });
+        }
+        using (memStream)
+        {
+            save(memStream);
+        }
+    }
+
     internal static BinaryWriteParameters SetStringsWriter(
         IModGetter mod,
         BinaryWriteParameters writeParameters,

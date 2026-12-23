@@ -163,7 +163,8 @@ public static class IModExt
             UnencodableTextReport = report,
             Encodings = encodings,
             StringsWriter = mod.UsingLocalization
-                ? new StringsWriter(mod.GameRelease, oldModKey, fileSystem.Path.Combine(fileSystemRoot, "Strings"), utf8, fileSystem)
+                // A text that wasn't found has no ID in the duplicate, whose name no strings file has
+                ? new StringsWriter(mod.GameRelease, oldModKey, fileSystem.Path.Combine(fileSystemRoot, "Strings"), utf8, fileSystem) { KeepsStringsKeys = false }
                 : null,
             TextLanguages = languages
         });

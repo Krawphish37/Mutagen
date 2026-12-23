@@ -53,8 +53,9 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
     /// <summary>
     /// The ID of this text in its plugin's .strings tables (null for a text without one: a new text, or one read from
     /// a plugin that isn't localized).<br/>
-    /// Writing a plugin gives its texts new IDs; this one is not kept. Setting it keeps <see cref="StringsKeySource"/> and <see cref="StringsKeyPlugin"/>; use
-    /// <see cref="SetStringsKey"/> to give a text built some other way (e.g. from JSON) the ID it had in its plugin.
+    /// Writing a plugin gives its texts new IDs; this one is kept only for a text that has no string in any language (no strings file had
+    /// one), and only in <see cref="StringsKeyPlugin"/>. Setting it keeps <see cref="StringsKeySource"/> and <see cref="StringsKeyPlugin"/>;
+    /// use <see cref="SetStringsKey"/> to give a text built some other way (e.g. from JSON) the ID it had in its plugin.
     /// </summary>
     public uint? StringsKey
     {

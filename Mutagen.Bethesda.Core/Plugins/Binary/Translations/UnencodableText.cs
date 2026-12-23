@@ -28,9 +28,10 @@ public enum UnencodableTextOption
 public sealed record UnencodableText(FormKey? FormKey, Type? RecordType, string? EditorID, string Text, string Written)
 {
     /// <summary>
-    /// Set where the text itself wasn't found: the record's string ID, for which no strings file that was read has a text. It is
-    /// written as no text (ID 0), and <see cref="Text"/> and <see cref="Written"/> are empty (M106). A copy of the record has it
-    /// too; a text taken out in code hasn't
+    /// Set where the text itself wasn't found: the record's string ID, for which no strings file that was read has a text. The
+    /// plugin it was read from keeps the ID when it is written localized; anywhere else it is written as no text (ID 0, or an
+    /// empty text), as another plugin's ID means nothing there. <see cref="Text"/> and <see cref="Written"/> are empty (M106). A
+    /// copy of the record has it too; a text taken out in code hasn't
     /// </summary>
     public uint? MissingStringsKey { get; init; }
 

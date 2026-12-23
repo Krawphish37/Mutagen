@@ -410,27 +410,18 @@ public class PluginTranslationModule : BinaryTranslationModule
         {
             sb.AppendLine($"bundle.Encodings = param.{nameof(BinaryWriteParameters.Encodings)};");
         }
-        sb.AppendLine("using var memStream = new MemoryTributary();");
-        using (var args = sb.Call(
-                   $"using (var writer = new MutagenWriter",
-                   suffixLine: ")",
-                   semiColon: false))
+        sb.AppendLine($"{nameof(PluginUtilityTranslation)}.{nameof(PluginUtilityTranslation.WriteModToPath)}(");
+        using (sb.IncreaseDepth())
         {
-            args.Add("memStream");
-            args.Add("bundle");
-            args.Add("dispose: false");
+            sb.AppendLine("path: path,");
+            sb.AppendLine("bundle: bundle,");
+            sb.AppendLine("param: param,");
+            sb.AppendLine("write: (writer, param) =>");
+            using (sb.CurlyBrace(appendParenthesis: true, appendSemiColon: true))
+            {
+                internalToDo(MainAPI.PublicMembers(obj, TranslationDirection.Writer).ToArray());
+            }
         }
-        using (sb.CurlyBrace())
-        {
-            internalToDo(MainAPI.PublicMembers(obj, TranslationDirection.Writer).ToArray());
-        }
-        sb.AppendLine($"using (var fs = param.FileSystem.GetOrDefault().FileStream.New(path, FileMode.Create, FileAccess.Write))");
-        using (sb.CurlyBrace())
-        {
-            sb.AppendLine($"memStream.Position = 0;");
-            sb.AppendLine($"memStream.CopyTo(fs);");
-        }
-        sb.AppendLine("param.StringsWriter?.Dispose();");
     }
 
     private void ConvertFromPathIn(ObjectGeneration obj, StructuredStringBuilder sb, InternalTranslation internalToDo)

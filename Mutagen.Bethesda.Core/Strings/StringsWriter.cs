@@ -24,6 +24,18 @@ public sealed class StringsWriter : IDisposable
     private readonly List<ValueTuple<Language, string, uint>[]> _dlStrings = new();
     private uint _index = 0;
 
+    // IDs that stay in the plugin, of texts no strings file had (RegisterOrKeep). No new text gets one of them
+    private readonly HashSet<uint> _kept = new();
+    // Those met after a new text had been given the number. Which text is met first isn't known, as records are written in parallel
+    private readonly HashSet<uint> _keptTooLate = new();
+    private readonly object _idLock = new();
+
+    /// <summary>
+    /// Whether a text that no strings file had keeps its ID (<see cref="RegisterOrKeep"/>). Off for IModExt.Duplicate, whose plugin gets
+    /// another name: no strings file of that name has the ID
+    /// </summary>
+    internal bool KeepsStringsKeys { get; init; } = true;
+
     public StringsWriter(
         GameRelease release,
         ModKey modKey, 
@@ -68,11 +80,7 @@ public sealed class StringsWriter : IDisposable
         };
         try
         {
-            var nextIndex = Interlocked.Increment(ref _index);
-            if (nextIndex == 0)
-            {
-                throw new OverflowException();
-            }
+            var nextIndex = NextIndex();
             lock (strsList)
             {
                 strsList.Add(strs.Select(x => new ValueTuple<Language, string, uint>(x.Key, x.Value, nextIndex)).ToArray());
@@ -83,6 +91,78 @@ public sealed class StringsWriter : IDisposable
         {
             throw new OverflowException("Too many translated strings for current system to handle.");
         }
+    }
+
+    private uint NextIndex()
+    {
+        lock (_idLock)
+        {
+            do
+            {
+                _index = checked(_index + 1);
+            } while (_kept.Contains(_index));
+            return _index;
+        }
+    }
+
+    /// <summary>
+    /// <see cref="Register(ITranslatedStringGetter, StringsSource)"/> for the write of a plugin. A text that no strings file had, read from
+    /// the plugin these files are for, keeps the ID it has there: with 0 its name would be gone for good, also when the plugin is put back
+    /// beside its strings files (0A4E4B:blueprintships-sfta06.esm; any localized plugin read without them). In another plugin the ID means
+    /// nothing, and the text is written as none (0).
+    /// </summary>
+    /// <param name="found">Whether the text has a string in any language</param>
+    internal uint RegisterOrKeep(ITranslatedStringGetter str, StringsSource source, out bool found)
+    {
+        var id = Register(str, source);
+        found = id != 0;
+        if (found
+            || !KeepsStringsKeys
+            || str is not TranslatedString { StringsKey: > 0 and { } key } text
+            || text.StringsKeyPlugin != ModKey)
+        {
+            return id;
+        }
+        lock (_idLock)
+        {
+            // Two fields with one such ID had it together in the plugin read, too
+            if (_kept.Contains(key)) return key;
+            if (key > _index)
+            {
+                _kept.Add(key);
+                return key;
+            }
+            _keptTooLate.Add(key);
+            return 0;
+        }
+    }
+
+    /// <summary>What the writer holds, to go back to</summary>
+    internal readonly record struct Mark(uint Index, int Strings, int IlStrings, int DlStrings);
+
+    internal Mark BeginSave() => new(_index, _strings.Count, _ilStrings.Count, _dlStrings.Count);
+
+    /// <summary>
+    /// After a save's records are written: whether an ID to keep was met too late, its number given to a new text. The writer then goes back
+    /// to where the save began, and the IDs are kept free when the records are written again
+    /// </summary>
+    internal bool NeedsAnotherPass(Mark mark)
+    {
+        // A number the caller had given out before the save stays his: such a text is written as none
+        _keptTooLate.RemoveWhere(k => k <= mark.Index);
+        if (_keptTooLate.Count == 0) return false;
+        _kept.UnionWith(_keptTooLate);
+        _keptTooLate.Clear();
+        GoBackTo(mark);
+        return true;
+    }
+
+    private void GoBackTo(Mark mark)
+    {
+        _index = mark.Index;
+        _strings.RemoveRange(mark.Strings, _strings.Count - mark.Strings);
+        _ilStrings.RemoveRange(mark.IlStrings, _ilStrings.Count - mark.IlStrings);
+        _dlStrings.RemoveRange(mark.DlStrings, _dlStrings.Count - mark.DlStrings);
     }
 
     public void Dispose()
