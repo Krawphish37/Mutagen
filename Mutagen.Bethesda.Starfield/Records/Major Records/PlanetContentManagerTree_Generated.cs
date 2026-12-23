@@ -57,7 +57,7 @@ namespace Mutagen.Bethesda.Starfield
 
         #region NAM1
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _NAM1 = new byte[0];
+        private MemorySlice<Byte> _NAM1 = new byte[4];
         public MemorySlice<Byte> NAM1
         {
             get => _NAM1;
@@ -68,7 +68,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region NAM2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _NAM2 = new byte[0];
+        private MemorySlice<Byte> _NAM2 = new byte[4];
         public MemorySlice<Byte> NAM2
         {
             get => _NAM2;
@@ -79,7 +79,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region NAM5
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _NAM5 = new byte[0];
+        private MemorySlice<Byte> _NAM5 = new byte[1];
         public MemorySlice<Byte> NAM5
         {
             get => _NAM5;
@@ -1106,9 +1106,9 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPlanetContentManagerTreeInternal item)
         {
             ClearPartial();
-            item.NAM1 = [];
-            item.NAM2 = [];
-            item.NAM5 = [];
+            item.NAM1 = new byte[4];
+            item.NAM2 = new byte[4];
+            item.NAM5 = new byte[1];
             item.Nodes.Clear();
             item.Conditions = null;
             base.Clear(item);
@@ -2025,15 +2025,15 @@ namespace Mutagen.Bethesda.Starfield
 
         #region NAM1
         private int? _NAM1Location;
-        public ReadOnlyMemorySlice<Byte> NAM1 => _NAM1Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM1Location.Value, _package.MetaData.Constants) : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> NAM1 => _NAM1Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM1Location.Value, _package.MetaData.Constants) : UtilityTranslation.Zeros.Slice(0, 4);
         #endregion
         #region NAM2
         private int? _NAM2Location;
-        public ReadOnlyMemorySlice<Byte> NAM2 => _NAM2Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM2Location.Value, _package.MetaData.Constants) : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> NAM2 => _NAM2Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM2Location.Value, _package.MetaData.Constants) : UtilityTranslation.Zeros.Slice(0, 4);
         #endregion
         #region NAM5
         private int? _NAM5Location;
-        public ReadOnlyMemorySlice<Byte> NAM5 => _NAM5Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM5Location.Value, _package.MetaData.Constants) : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> NAM5 => _NAM5Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM5Location.Value, _package.MetaData.Constants) : UtilityTranslation.Zeros.Slice(0, 1);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IPlanetContentManagerBranchNodeGetter>> Nodes { get; private set; } = [];
         public IReadOnlyList<IConditionGetter>? Conditions { get; private set; }

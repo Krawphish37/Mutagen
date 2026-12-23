@@ -1552,6 +1552,19 @@ internal static class ListBinaryTranslationExt
         (meta.Duplicates ??= new DuplicateRecords.Set()).Add(earlier, meta.ModKey, typeof(T));
     }
     #endregion 
+
+    /// <summary>
+    /// The links as they are written into a subrecord with a fixed number of places (minimumCount in the XML): where
+    /// the list has fewer, null links follow. The list itself stays as it is, null too
+    /// </summary>
+    public static IReadOnlyList<IFormLinkGetter<T>>? FilledUpTo<T>(this IReadOnlyList<IFormLinkGetter<T>>? links, int minimumCount)
+        where T : class, IMajorRecordGetter
+    {
+        if (links == null || links.Count >= minimumCount) return links;
+        return links
+            .Concat(Enumerable.Repeat(FormLinkGetter<T>.Null, minimumCount - links.Count))
+            .ToArray();
+    }
 }
  
 internal sealed class PluginListAsyncBinaryTranslation<T> 

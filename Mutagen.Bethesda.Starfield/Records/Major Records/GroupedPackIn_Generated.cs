@@ -89,7 +89,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region LNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _LNAM = new byte[0];
+        private MemorySlice<Byte> _LNAM = new byte[4];
         public MemorySlice<Byte> LNAM
         {
             get => _LNAM;
@@ -920,7 +920,7 @@ namespace Mutagen.Bethesda.Starfield
             item.HNAM.Clear();
             item.INAM = default;
             item.JNAM.Clear();
-            item.LNAM = [];
+            item.LNAM = new byte[4];
             item.XGOM = default(Boolean);
         }
         
@@ -1501,7 +1501,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region LNAM
         private int? _LNAMLocation;
-        public ReadOnlyMemorySlice<Byte> LNAM => _LNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _LNAMLocation.Value, _package.MetaData.Constants) : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> LNAM => _LNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _LNAMLocation.Value, _package.MetaData.Constants) : UtilityTranslation.Zeros.Slice(0, 4);
         #endregion
         #region XGOM
         private int? _XGOMLocation;

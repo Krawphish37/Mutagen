@@ -5,7 +5,8 @@
       <RefDirect name="Model" refName="Model" />
       <RefList name="Conditions" refName="Condition" />
       <Enum name="AnimationGroupSection" enumName="IdleAnimation.AnimationGroupSectionEnum" byteLength="1" recordType="ANAM" />
-      <List name="RelatedIdleAnimations" recordType="DATA">
+      <!-- The parent and the idle before it: 8 bytes in every file, also when one or both are null -->
+      <List name="RelatedIdleAnimations" recordType="DATA" minimumCount="2">
         <FormLink refName="IdleAnimation" />
       </List>
     </Fields>

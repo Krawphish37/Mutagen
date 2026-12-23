@@ -38,6 +38,7 @@ public class PluginListBinaryTranslationGeneration : BinaryTranslationGeneration
     public const string ExpectedLengthLength = "ExpectedLengthLength";
     public const string ItemStartMarker = "ItemStartMarker";
     public const string ItemEndMarker = "ItemEndMarker";
+    public const string MinimumCount = "MinimumCount";
 
     public override async Task<int?> ExpectedLength(ObjectGeneration objGen, TypeGeneration typeGen)
     {
@@ -58,6 +59,7 @@ public class PluginListBinaryTranslationGeneration : BinaryTranslationGeneration
         listType.CustomData[Additive] = node.GetAttribute("additive", false);
         listType.CustomData[ItemStartMarker] = node.GetAttribute("itemMarkerType", null);
         listType.CustomData[ItemEndMarker] = node.GetAttribute("itemEndMarkerType", null);
+        listType.CustomData[MinimumCount] = node.GetAttribute("minimumCount", default(int));
         var asyncItem = node.GetAttribute<bool>("asyncItems", false);
         if (asyncItem && listType.SubTypeGeneration is LoquiType loqui)
         {
@@ -163,7 +165,20 @@ public class PluginListBinaryTranslationGeneration : BinaryTranslationGeneration
                    $"{this.NamespacePrefix}ListBinaryTranslation<{typeName}>.Instance.Write{suffix}{(listOfRecords ? "PerItem" : null)}"))
         {
             args.Add($"writer: {writerAccessor}");
-            args.Add($"items: {EmptyPlaceGenerationHelper.GetWriteAccessor(typeGen, GetWriteAccessor(itemAccessor), empty: "[]", none: "null")}");
+            var items = GetWriteAccessor(itemAccessor);
+            if (list.CustomData.TryGetValue(MinimumCount, out var minimumObj)
+                && minimumObj is int minimum
+                && minimum > 0)
+            {
+                // Only links know a blank entry to fill up with; a counter would have to count them too
+                if (list.SubTypeGeneration is not FormLinkType
+                    || listBinaryType != ListBinaryType.Trigger)
+                {
+                    throw new NotImplementedException("minimumCount is for a list of links that are the content of one subrecord");
+                }
+                items = $"{items}.{nameof(ListBinaryTranslationExt.FilledUpTo)}({minimum})";
+            }
+            args.Add($"items: {EmptyPlaceGenerationHelper.GetWriteAccessor(typeGen, items, empty: "[]", none: "null")}");
             switch (listBinaryType)
             {
                 case ListBinaryType.SubTrigger:

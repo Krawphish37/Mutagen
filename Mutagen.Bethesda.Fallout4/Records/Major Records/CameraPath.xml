@@ -3,7 +3,8 @@
   <Object name="CameraPath" recordType="CPTH" objType="Record" baseClass="Fallout4MajorRecord">
     <Fields>
       <RefList name="Conditions" refName="Condition" />
-      <List name="RelatedPaths" recordType="ANAM" nullable="False">
+      <!-- The parent and the path before it: 8 bytes in every file, also when one or both are null -->
+      <List name="RelatedPaths" recordType="ANAM" nullable="False" minimumCount="2">
         <FormLink refName="CameraPath" />
       </List>
       <Enum name="Zoom" enumName="CameraPath.Flags" byteLength="1" nullable="False" recordType="DATA" />

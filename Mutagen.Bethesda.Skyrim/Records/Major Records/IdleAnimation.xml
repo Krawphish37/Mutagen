@@ -5,7 +5,8 @@
       <RefList name="Conditions" refName="Condition" />
       <AssetLink name="Filename" recordType="DNAM" assetType="SkyrimBehavior" />
       <String name="AnimationEvent" recordType="ENAM" />
-      <List name="RelatedIdles" recordType="ANAM" nullable="False">
+      <!-- The parent and the idle before it: 8 bytes in every file, also when one or both are null -->
+      <List name="RelatedIdles" recordType="ANAM" nullable="False" minimumCount="2">
         <FormLink>
           <Interface>IIdleRelation</Interface>
         </FormLink>

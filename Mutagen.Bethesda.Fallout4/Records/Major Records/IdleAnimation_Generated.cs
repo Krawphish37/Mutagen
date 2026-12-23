@@ -2116,7 +2116,7 @@ namespace Mutagen.Bethesda.Fallout4
                 binaryType: StringBinaryType.NullTerminate);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IIdleRelationGetter>>.Instance.Write(
                 writer: writer,
-                items: item.RelatedIdles,
+                items: item.RelatedIdles.FilledUpTo(2),
                 recordType: translationParams.ConvertToCustom(RecordTypes.ANAM),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<IIdleRelationGetter> subItem, TypedWriteParams conv) =>
                 {

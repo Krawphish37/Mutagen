@@ -489,11 +489,33 @@ partial class PackageBinaryWriteTranslation
         }
     }
 
+    /// <summary>
+    /// The XNAM of a package made in code: one byte, as in every file (#748). It is the number for the next input
+    /// (Starfield's definition calls it NextDataInputIndex): the highest one + 1, which is what the games' own packages
+    /// without a template hold. The input numbers are bytes without a sign, though the dictionary's keys have one
+    /// </summary>
+    private static byte NextDataInputIndex(IPackageGetter item)
+    {
+        var next = 0;
+        foreach (var index in item.Data.Keys)
+        {
+            next = Math.Max(next, (byte)index + 1);
+        }
+        return (byte)Math.Min(next, byte.MaxValue);
+    }
+
     public static partial void WriteBinaryXnamMarkerCustom(MutagenWriter writer, IPackageGetter item)
     {
         using (HeaderExport.Subrecord(writer, RecordTypes.XNAM)) 
         {
-            writer.Write(item.XnamMarker);
+            if (item.XnamMarker.Length > 0)
+            {
+                writer.Write(item.XnamMarker);
+            }
+            else
+            {
+                writer.Write(NextDataInputIndex(item));
+            }
         }
 
         foreach (var branch in item.ProcedureTree)

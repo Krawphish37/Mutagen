@@ -1903,7 +1903,7 @@ namespace Mutagen.Bethesda.Skyrim
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ICameraPathGetter>>.Instance.Write(
                 writer: writer,
-                items: item.RelatedPaths,
+                items: item.RelatedPaths.FilledUpTo(2),
                 recordType: translationParams.ConvertToCustom(RecordTypes.ANAM),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<ICameraPathGetter> subItem, TypedWriteParams conv) =>
                 {

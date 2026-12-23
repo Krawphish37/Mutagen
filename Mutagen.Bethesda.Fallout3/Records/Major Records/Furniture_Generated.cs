@@ -140,7 +140,7 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region MarkerFlags
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _MarkerFlags = new byte[0];
+        private MemorySlice<Byte> _MarkerFlags = new byte[4];
         public MemorySlice<Byte> MarkerFlags
         {
             get => _MarkerFlags;
@@ -1113,7 +1113,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Model = null;
             item.Script.Clear();
             item.Destructible = null;
-            item.MarkerFlags = [];
+            item.MarkerFlags = new byte[4];
             base.Clear(item);
         }
         
@@ -2101,7 +2101,7 @@ namespace Mutagen.Bethesda.Fallout3
         public IDestructibleGetter? Destructible { get; private set; }
         #region MarkerFlags
         private int? _MarkerFlagsLocation;
-        public ReadOnlyMemorySlice<Byte> MarkerFlags => _MarkerFlagsLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MarkerFlagsLocation.Value, _package.MetaData.Constants) : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> MarkerFlags => _MarkerFlagsLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MarkerFlagsLocation.Value, _package.MetaData.Constants) : UtilityTranslation.Zeros.Slice(0, 4);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

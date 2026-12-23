@@ -590,6 +590,13 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="minimumCount" type="xs:int" >
+            <xs:annotation>
+              <xs:documentation>
+                How many links the subrecord always holds: a shorter list is filled up with null links when it is written
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
         </xs:extension>
       </xs:complexContent>
     </xs:complexType>

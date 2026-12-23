@@ -99,7 +99,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region INAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _INAM = new byte[0];
+        private MemorySlice<Byte> _INAM = new byte[4];
         public MemorySlice<Byte> INAM
         {
             get => _INAM;
@@ -1147,7 +1147,7 @@ namespace Mutagen.Bethesda.Skyrim
             ClearPartial();
             item.Description.Clear();
             item.Name = default;
-            item.INAM = [];
+            item.INAM = new byte[4];
             item.Quest.Clear();
             item.Flags = default(Message.Flag);
             item.DisplayTime = default;
@@ -2099,7 +2099,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region INAM
         private int? _INAMLocation;
-        public ReadOnlyMemorySlice<Byte> INAM => _INAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _INAMLocation.Value, _package.MetaData.Constants) : ReadOnlyMemorySlice<byte>.Empty;
+        public ReadOnlyMemorySlice<Byte> INAM => _INAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _INAMLocation.Value, _package.MetaData.Constants) : UtilityTranslation.Zeros.Slice(0, 4);
         #endregion
         #region Quest
         private int? _QuestLocation;

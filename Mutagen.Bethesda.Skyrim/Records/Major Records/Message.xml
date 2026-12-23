@@ -4,7 +4,7 @@
     <Fields>
       <String name="Description" recordType="DESC" translated="DL" nullable="False" />
       <String name="Name" recordType="FULL" translated="Normal" />
-      <ByteArray name="INAM" recordType="INAM" nullable="False" />
+      <ByteArray name="INAM" recordType="INAM" nullable="False" byteLength="4" />
       <FormLink name="Quest" recordType="QNAM" refName="Quest" />
       <Enum name="Flags" enumName="Message.Flag" byteLength="4" recordType="DNAM" nullable="False" />
       <UInt32 name="DisplayTime" recordType="TNAM" />

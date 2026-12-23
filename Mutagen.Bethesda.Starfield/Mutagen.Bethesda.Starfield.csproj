@@ -2511,6 +2511,9 @@
     <Compile Include="Records\Major Records\PlanetContentManagerBranchNode.cs">
       <DependentUpon>PlanetContentManagerBranchNode.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\PlanetContentManagerTree.cs">
+      <DependentUpon>PlanetContentManagerTree.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\PreferredPathing.cs">
       <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
     </Compile>

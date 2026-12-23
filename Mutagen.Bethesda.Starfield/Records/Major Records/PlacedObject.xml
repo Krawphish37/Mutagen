@@ -282,7 +282,7 @@
       <FormLink name="HNAM" refName="PlacedObject" recordType="HNAM" unknown="true" />
       <Bool name="INAM" recordType="INAM" byteLength="2" unknown="true" />
       <FormLink name="JNAM" refName="PackIn" recordType="JNAM" unknown="true" />
-      <ByteArray name="LNAM" recordType="LNAM" nullable="False" unknown="true" />
+      <ByteArray name="LNAM" recordType="LNAM" nullable="False" unknown="true" byteLength="4" />
       <Bool name="XGOM" boolAsMarker="XGOM" unknown="true" />
     </Fields>
   </Object>
