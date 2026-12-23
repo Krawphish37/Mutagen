@@ -288,10 +288,11 @@ partial class QuestBinaryWriteTranslation
         }
         using (HeaderExport.Subrecord(writer, RecordTypes.ANAM))
         {
-            // The field is written as it stands; only a quest without one gets the highest alias ID + 1. The files hold
-            // counters no higher than an alias ID (TGAH_UpdateHandlerQuest 00083D:Aurie_TheGangsAllHere.esm: 0 with
-            // alias 0), so a writer that raised it would change data
-            writer.Write(nextAliasId ?? NextFromAliases(aliases));
+            // The next alias ID is a counter that can sit above the existing aliases (IDs of deleted aliases are not
+            // reused), so keep it unless it would collide, as in Fallout 4: an alias added in code doesn't raise it. Eight
+            // installed quests hold less than their aliases need (03B6AB:SFBGS050.esm, 0 with an alias 0;
+            // 0F95E6:kinggathcreations_spaceship.esm, 4 with an alias 99) and get the highest alias ID + 1
+            writer.Write(Math.Max(nextAliasId ?? 0, NextFromAliases(aliases)));
         }
 
         foreach (var alias in aliases)
