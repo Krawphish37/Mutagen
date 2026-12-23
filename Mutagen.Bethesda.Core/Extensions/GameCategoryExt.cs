@@ -12,7 +12,7 @@ public static class GameCategoryExt
         return release switch
         {
             GameCategory.Oblivion => false,
-            GameCategory.Fallout3 => false,
+            GameCategory.Fallout3 => true,
             GameCategory.Skyrim => true,
             GameCategory.Fallout4 => true,
             GameCategory.Starfield => true,

@@ -263,7 +263,9 @@ public sealed record GameConstants
         languages: [],
         languageFormat: null,
         hasEnabledMarkers: false,
-        defaultFormVersion: 40,
+        // What both games write. Their loaders take a lower version for an older layout and change some values: an NPC's
+        // confidence below 4, its aggression below 6, a weapon's attack animation below 14
+        defaultFormVersion: 15,
         defaultModHeaderVersion: 0.94f,
         defaultHighRangeFormId: 0x800,
         useLowerRangeFormIdVersion: null,

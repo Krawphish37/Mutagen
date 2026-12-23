@@ -43,6 +43,12 @@ public partial class Fallout3Mod : AMod
 
     public override bool ListsOverriddenForms => true;
 
+    partial void CustomCtor()
+    {
+        // The same for both games. Not by this mod's release: the public constructor without arguments sets none
+        this.ModHeader.FormVersion = GameConstants.Fallout3.DefaultFormVersion!.Value;
+    }
+
     public override IReadOnlyList<IFormLinkGetter<IMajorRecordGetter>>? OverriddenForms =>
         this.ModHeader.OverriddenForms;
 

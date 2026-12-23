@@ -688,6 +688,7 @@ namespace Mutagen.Bethesda.Fallout3
             Fallout3Release gameRelease)
         {
             this.FormKey = formKey;
+            this.FormVersion = GameConstants.Get(gameRelease.ToGameRelease()).DefaultFormVersion!.Value;
             CustomCtor();
         }
 
@@ -696,6 +697,16 @@ namespace Mutagen.Bethesda.Fallout3
             GameRelease gameRelease)
         {
             this.FormKey = formKey;
+            this.FormVersion = GameConstants.Get(gameRelease).DefaultFormVersion!.Value;
+            CustomCtor();
+        }
+
+        internal CasinoChip(
+            FormKey formKey,
+            ushort formVersion)
+        {
+            this.FormKey = formKey;
+            this.FormVersion = formVersion;
             CustomCtor();
         }
 
@@ -1648,7 +1659,7 @@ namespace Mutagen.Bethesda.Fallout3
             FormKey formKey,
             TranslationCrystal? copyMask)
         {
-            var newRec = new CasinoChip(formKey, default(Fallout3Release));
+            var newRec = new CasinoChip(formKey, item.FormVersion);
             newRec.DeepCopyIn(item, default(ErrorMaskBuilder?), copyMask);
             return newRec;
         }
