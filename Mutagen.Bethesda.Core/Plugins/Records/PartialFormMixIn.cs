@@ -16,7 +16,7 @@ namespace Mutagen.Bethesda.Plugins.Records;
 /// game lays the fields it holds over the version of the record before it (in the plugin's masters) and keeps that
 /// version's values for the rest. Only some record types can be partial forms: those marked partialForm="true" in
 /// Mutagen's XML (IsPartialFormable on their registration). In Fallout 4 and Starfield: Cell, DialogTopic, Location, Quest
-/// and Worldspace, the only types whose records have the flag in any plugin seen.<br/>
+/// and Worldspace; in Skyrim: Cell. No other type's records have the flag in any plugin seen.<br/>
 /// Mutagen reads a partial form as it is written: a field it doesn't hold is absent, or its default. These tell which
 /// fields a record's bytes held, and make the record the game has after a partial form.<br/>
 /// A partial form is written with only what it holds, too: a field its bytes didn't have, and that has its default value, is

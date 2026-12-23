@@ -21,6 +21,10 @@ public partial class Cell
     public enum MajorFlag
     {
         Persistent = 0x0000_0400,
+        /// <summary>
+        /// Holds only what it changes, the rest is the version's before it (DynDOLOD.esm, 000D74:Skyrim.esm: no subrecord at all)
+        /// </summary>
+        PartialForm = 0x0000_4000,
         OffLimits = 0x0002_0000,
         CantWait = 0x0008_0000,
     }
