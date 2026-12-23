@@ -1302,7 +1302,8 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
     { 
         try 
         { 
-            if (items == null) 
+            // Read back, a count of zero is no list: an empty one is written like that, without its subrecord
+            if (items == null || writeCounterIfNull && items.Count == 0) 
             { 
                 if (writeCounterIfNull)
                 {
@@ -1376,7 +1377,8 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
     { 
         try 
         { 
-            if (items == null) 
+            // Read back, a count of zero is no list: an empty one is written like that, without its subrecord
+            if (items == null || writeCounterIfNull && items.Count == 0) 
             { 
                 if (writeCounterIfNull) 
                 { 

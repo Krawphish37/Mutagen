@@ -222,8 +222,10 @@ internal abstract class BinaryOverlayList
         }
         else
         {
+            // Without an entry, as an emptied list was written once: no list, as in the full read
+            if (initialHeader.Content.Length == 0) return null;
             return FactoryByStartIndex(
-                mem: stream.RemainingMemory,
+                mem: initialHeader.Content,
                 package: package,
                 getter: getter,
                 itemLength: itemLength);
