@@ -136,6 +136,19 @@ internal sealed class TextWriteContext
     public void Note(Language language) => _languages?.TryAdd(language, 0);
 
     /// <summary>
+    /// Whether a save of the duplicate can hold a text too, where the file written is IModExt.Duplicate's own (true for any other file).
+    /// That one is in UTF-8 and holds every letter, but a Russian text taken for the English one would have the duplicate's save refused.
+    /// Texts in several languages are all read as ones in the default language
+    /// </summary>
+    public bool DuplicateCanHold(GameRelease release, Language language, string text)
+    {
+        if (_languages == null) return true;
+        return Fits(language) && (_languages.Count == 1 || Fits(TranslatedString.DefaultLanguage));
+
+        bool Fits(Language l) => CanHold(MutagenEncoding.Default.GetEncoding(release, l), text);
+    }
+
+    /// <summary>
     /// A text that isn't there in the language written: listed when it has one in another language only, or when the record has a
     /// string ID, and so should have had one (M106)
     /// </summary>

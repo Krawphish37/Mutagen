@@ -150,11 +150,10 @@ public static class IModExt
         var encodings = new EncodingBundle(NonTranslated: MutagenEncoding._1252, NonLocalized: MutagenEncoding._utf8);
         Write();
         // A text written in another language than its own is listed too, whole
-        if (report.Texts.Any(x => x.Written.Length > 0 && x.Written != x.Text))
-        {
-            encodings = encodings with { NonTranslated = MutagenEncoding._utf8 };
-            Write();
-        }
+        var letterLost = report.Texts.Any(x => x.Written.Length > 0 && x.Written != x.Text);
+        if (letterLost) encodings = encodings with { NonTranslated = MutagenEncoding._utf8 };
+        // Whether the texts have several languages, which decides about one written in another (DuplicateCanHold), is known only now
+        if (letterLost || (languages.Count > 1 && report.Texts.Any(x => x.Written.Length > 0))) Write();
 
         void Write() => mod.WriteToBinary(oldModPath, BinaryWriteParameters.Default with
         {

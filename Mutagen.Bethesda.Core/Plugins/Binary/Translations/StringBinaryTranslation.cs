@@ -398,7 +398,7 @@ public sealed class StringBinaryTranslation
             }
             if (str == null)
             {
-                str = InAnotherLanguage(item, encoding) ?? string.Empty;
+                str = InAnotherLanguage(item, encoding, writer.MetaData) ?? string.Empty;
                 writer.MetaData.TextWriting?.CheckMissing(item, str);
             }
             writer.MetaData.TextWriting?.CheckLeftOut(item, str);
@@ -419,13 +419,15 @@ public sealed class StringBinaryTranslation
     // For a text that has none in its own language: 000892:CWPointLookoutFO4.esm read as Spanish_Mexico, for which the plugin has no strings
     // file, is "Axe" in English. English first, then the others in their order. One that the encoding can't hold whole is no help: it would
     // refuse a write that goes on without it. A text that code took out of its own language is to be none
-    private static string? InAnotherLanguage(ITranslatedStringGetter item, IMutagenEncoding encoding)
+    private static string? InAnotherLanguage(ITranslatedStringGetter item, IMutagenEncoding encoding, WritingBundle bundle)
     {
         if (item is TranslatedString text && text.IsTakenOut(text.TargetLanguage)) return null;
         return item
             .OrderBy(x => x.Key)
             .Select(x => x.Value)
-            .FirstOrDefault(x => x.Length > 0 && TextWriteContext.CanHold(encoding, x));
+            .FirstOrDefault(x => x.Length > 0
+                && TextWriteContext.CanHold(encoding, x)
+                && (bundle.TextWriting?.DuplicateCanHold(bundle.Constants.Release, item.TargetLanguage, x) ?? true));
     }
 
     public void WriteNullable(
