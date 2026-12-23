@@ -2470,6 +2470,17 @@ public class PluginTranslationModule : BinaryTranslationModule
     {
         if (obj.GetObjectType() != ObjectType.Mod) return;
         sb.AppendLine("var modKey = item.ModKey;");
+        if (!obj.GetObjectData().UsesStringFiles) return;
+        using (var args = sb.Call($"{nameof(PluginUtilityTranslation)}.{nameof(PluginUtilityTranslation.WriteModToWriter)}"))
+        {
+            args.Add("mod: item");
+            args.AddPassArg("writer");
+            args.AddPassArg("param");
+            args.Add("write: Write");
+        }
+        sb.AppendLine();
+        // The base class appends the call that writes the mod after this: it becomes the function's body
+        sb.AppendLine("void Write() =>");
     }
 
     public async Task<bool> HasStructBytes(ObjectGeneration obj)

@@ -23050,6 +23050,13 @@ namespace Mutagen.Bethesda.Skyrim
             BinaryWriteParameters? param = null)
         {
             var modKey = item.ModKey;
+            PluginUtilityTranslation.WriteModToWriter(
+                mod: item,
+                writer: writer,
+                param: param,
+                write: Write);
+
+            void Write() =>
             SkyrimModBinaryWriteTranslation.Instance.Write(
                 item: item,
                 writer: writer,

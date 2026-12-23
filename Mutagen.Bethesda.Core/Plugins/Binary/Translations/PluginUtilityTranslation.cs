@@ -799,6 +799,31 @@ internal static class PluginUtilityTranslation
         }
     }
 
+    /// <summary>
+    /// Writes a localized mod to a MutagenWriter of the caller's. When it fails, the strings files stay as they are, as with a path or a
+    /// stream. The records are written once only, as they are the caller's as soon as they are written
+    /// </summary>
+    internal static void WriteModToWriter(
+        IModGetter mod,
+        MutagenWriter writer,
+        BinaryWriteParameters? param,
+        Action write)
+    {
+        // The one that ModHeaderWriteLogic.WriteHeader will use
+        var strings = mod.UsingLocalization ? writer.MetaData.StringsWriter ?? param?.StringsWriter : null;
+        var mark = strings?.BeginSave() ?? default;
+        try
+        {
+            write();
+            strings?.SaveDone();
+        }
+        catch
+        {
+            strings?.SaveFailed(mark);
+            throw;
+        }
+    }
+
     internal static BinaryWriteParameters SetStringsWriter(
         IModGetter mod,
         BinaryWriteParameters writeParameters,

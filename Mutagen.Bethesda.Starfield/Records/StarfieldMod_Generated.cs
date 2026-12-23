@@ -35033,6 +35033,13 @@ namespace Mutagen.Bethesda.Starfield
             BinaryWriteParameters? param = null)
         {
             var modKey = item.ModKey;
+            PluginUtilityTranslation.WriteModToWriter(
+                mod: item,
+                writer: writer,
+                param: param,
+                write: Write);
+
+            void Write() =>
             StarfieldModBinaryWriteTranslation.Instance.Write(
                 item: item,
                 writer: writer,

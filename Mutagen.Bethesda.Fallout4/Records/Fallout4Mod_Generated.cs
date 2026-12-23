@@ -25367,6 +25367,13 @@ namespace Mutagen.Bethesda.Fallout4
             BinaryWriteParameters? param = null)
         {
             var modKey = item.ModKey;
+            PluginUtilityTranslation.WriteModToWriter(
+                mod: item,
+                writer: writer,
+                param: param,
+                write: Write);
+
+            void Write() =>
             Fallout4ModBinaryWriteTranslation.Instance.Write(
                 item: item,
                 writer: writer,
