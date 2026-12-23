@@ -134,6 +134,8 @@ partial class PackageIdlesBinaryOverlay
 
     partial void TimerSettingCustomParse(OverlayStream stream, int finalPos, int offset)
     {
+        // A timer that no animations stand in front of
+        AnimationsCustomParse(stream, finalPos, offset, RecordTypes.IDLA, default);
     }
 
     partial void AnimationsCustomParse(
