@@ -1,5 +1,6 @@
 using Mutagen.Bethesda.Plugins.Order;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Noggog;
 using System.Diagnostics.CodeAnalysis;
 using Mutagen.Bethesda.Plugins.Cache;
@@ -86,15 +87,12 @@ public static class OverrideMixIns
         where TMajor : class, IMajorRecordQueryableGetter
     {
         var passedRecords = new HashSet<FormKey>();
-        foreach (var mod in mods)
+        foreach (var record in OrphanedSubgroupStandIns.Last(mods.SelectMany(mod => mod.EnumerateMajorRecords<TMajor>()), x => x))
         {
-            foreach (var record in mod.EnumerateMajorRecords<TMajor>())
-            {
-                if (record is not IMajorRecordGetter maj) continue;
-                if (!passedRecords.Add(maj.FormKey)) continue;
-                if (!includeDeletedRecords && maj.IsDeleted) continue;
-                yield return record;
-            }
+            if (record is not IMajorRecordGetter maj) continue;
+            if (!passedRecords.Add(maj.FormKey)) continue;
+            if (!includeDeletedRecords && maj.IsDeleted) continue;
+            yield return record;
         }
     }
 
@@ -119,14 +117,11 @@ public static class OverrideMixIns
         bool includeDeletedRecords = false)
     {
         var passedRecords = new HashSet<FormKey>();
-        foreach (var mod in mods)
+        foreach (var record in OrphanedSubgroupStandIns.Last(mods.SelectMany(mod => mod.EnumerateMajorRecords(type)), x => x))
         {
-            foreach (var record in mod.EnumerateMajorRecords(type))
-            {
-                if (!passedRecords.Add(record.FormKey)) continue;
-                if (!includeDeletedRecords && record.IsDeleted) continue;
-                yield return record;
-            }
+            if (!passedRecords.Add(record.FormKey)) continue;
+            if (!includeDeletedRecords && record.IsDeleted) continue;
+            yield return record;
         }
     }
 
@@ -234,15 +229,12 @@ public static class OverrideMixIns
         where TGetter : class, IMajorRecordQueryableGetter
     {
         var passedRecords = new HashSet<FormKey>();
-        foreach (var mod in mods)
+        foreach (var record in OrphanedSubgroupStandIns.Last(mods.SelectMany(mod => mod.EnumerateMajorRecordContexts<TSetter, TGetter>(linkCache)), x => x.Record))
         {
-            foreach (var record in mod.EnumerateMajorRecordContexts<TSetter, TGetter>(linkCache))
-            {
-                if (record.Record is not IMajorRecordGetter maj) continue;
-                if (!passedRecords.Add(maj.FormKey)) continue;
-                if (!includeDeletedRecords && maj.IsDeleted) continue;
-                yield return record;
-            }
+            if (record.Record is not IMajorRecordGetter maj) continue;
+            if (!passedRecords.Add(maj.FormKey)) continue;
+            if (!includeDeletedRecords && maj.IsDeleted) continue;
+            yield return record;
         }
     }
 
@@ -276,19 +268,17 @@ public static class OverrideMixIns
         where TModGetter : class, IModGetter, IMajorRecordContextEnumerable<TMod, TModGetter>
     {
         var passedRecords = new HashSet<FormKey>();
-        foreach (var mod in mods)
-        {
-            foreach (var record in mod.EnumerateMajorRecordContexts(linkCache, type)
-                         .Catch((e) =>
-                         {
-                             RecordException.EnrichAndThrow(e, mod.ModKey);
-                             throw e;
-                         }))
+        var records = mods.SelectMany(mod => mod.EnumerateMajorRecordContexts(linkCache, type)
+            .Catch((e) =>
             {
-                if (!passedRecords.Add(record.Record.FormKey)) continue;
-                if (!includeDeletedRecords && record.Record.IsDeleted) continue;
-                yield return record;
-            }
+                RecordException.EnrichAndThrow(e, mod.ModKey);
+                throw e;
+            }));
+        foreach (var record in OrphanedSubgroupStandIns.Last(records, x => x.Record))
+        {
+            if (!passedRecords.Add(record.Record.FormKey)) continue;
+            if (!includeDeletedRecords && record.Record.IsDeleted) continue;
+            yield return record;
         }
     }
 

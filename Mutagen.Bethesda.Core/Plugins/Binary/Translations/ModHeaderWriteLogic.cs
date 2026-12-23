@@ -25,6 +25,7 @@ internal sealed class ModHeaderWriteLogic
     private readonly HashSet<string> _unknownSources = new();
     private bool _usesOwnFormKeys;
     private uint _numRecords;
+    private uint _blankStandIns;
     private uint? _nextFormID;
     private readonly HashSet<FormKey> _formKeyUniqueness = new();
     private readonly GameCategory _category;
@@ -369,8 +370,9 @@ internal sealed class ModHeaderWriteLogic
     {
         if (_params.RecordCount != RecordCountOption.NoCheck)
         {
-            // Can't use raw count, as more gets considered in this tally
-            modHeader.NumRecords = mod.GetRecordCount();
+            // Can't use raw count, as more gets considered in this tally. A blank stand-in counts there as a record of the
+            // mod, but isn't written (Fallout 4's DLCRobot.esm has two)
+            modHeader.NumRecords = mod.GetRecordCount() - _blankStandIns;
         }
     }
 
@@ -435,7 +437,11 @@ internal sealed class ModHeaderWriteLogic
             case RecordCountOption.NoCheck:
                 break;
             case RecordCountOption.Iterate:
-                _recordIterationActions.Add(maj => _numRecords++);
+                _recordIterationActions.Add(maj =>
+                {
+                    _numRecords++;
+                    if (OrphanedSubgroupStandIns.IsBlank(maj)) _blankStandIns++;
+                });
                 break;
             default:
                 throw new NotImplementedException();

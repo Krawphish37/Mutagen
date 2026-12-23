@@ -793,10 +793,13 @@ internal static class PluginUtilityTranslation
         RecordType? endMarker = null)
         where TMajor : IMajorRecordGetter
     {
-        // A stand-in for an orphaned child group: only its group is written (by the record's own writer, after this)
-        if (OrphanedSubgroupStandIns.IsStandIn(item)) return;
+        // A stand-in for an orphaned child group: only its group is written (by the record's own writer, after this), and
+        // once a program has set something on it, a partial form with that
+        var isStandIn = OrphanedSubgroupStandIns.IsStandIn(item);
+        if (isStandIn && OrphanedSubgroupStandIns.IsBlank(item)) return;
         var outer = TextWriteContext.Record;
         TextWriteContext.Record = item;
+        var recordAt = writer.Position;
         try
         {
             using (HeaderExport.Record(
@@ -804,6 +807,13 @@ internal static class PluginUtilityTranslation
                        record: translationParams.ConvertToCustom(type)))
             {
                 writeEmbedded(item, writer);
+                if (isStandIn)
+                {
+                    var contentAt = writer.Position;
+                    writer.Position = recordAt + writer.MetaData.Constants.MajorConstants.FlagLocationOffset;
+                    writer.Write(item.MajorRecordFlagsRaw | Constants.PartialFormFlag);
+                    writer.Position = contentAt;
+                }
                 // A deleted record keeps what it holds, in every game: files hold deleted records with content, e.g.
                 // Skyrim's Update.esm (placed references with their base object) and Fallout 4's DLCCoast.esm
                 // (REFR 1DFB9E:Fallout4.esm, flags 0x20000020, NAME 8D0E06). Official wrote the header only.
@@ -823,7 +833,7 @@ internal static class PluginUtilityTranslation
                     writeRecordTypes = static (_, _, _) => { };
                     endMarker = null;
                 }
-                else if (item.IsPartialForm())
+                else if (isStandIn || item.IsPartialForm())
                 {
                     writeRecordTypes = WithoutBlanks(writeRecordTypes);
                 }

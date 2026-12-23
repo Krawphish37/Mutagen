@@ -1,8 +1,11 @@
 ﻿using System.Buffers.Binary;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
+using Loqui.Internal;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Utility;
@@ -29,7 +32,7 @@ internal sealed class SubgroupsBinaryTranslation<T>
         var fk = FormKeyBinaryTranslation.Instance.Parse(group.ContainedRecordTypeData, frame.MetaData.MasterReferences);
         record = MajorRecordInstantiator<T>.Activator(fk, frame.MetaData.Constants.Release);
         Subgroups.ParseSubgroups(frame, (IMajorRecord)record);
-        OrphanedSubgroupStandIns.Mark(record);
+        OrphanedSubgroupStandIns.Mark(record, frame.MetaData.Constants.Release);
         return true;
     }
 
@@ -52,7 +55,7 @@ internal sealed class SubgroupsBinaryTranslation<T>
         majorWritable.FormVersion = package.MetaData.Constants.DefaultFormVersion!.Value;
         group.HeaderAndContentData.Span.CopyTo(bytes.AsSpan().Slice(majorWritable.HeaderLength));
         record = LoquiBinaryOverlayTranslation<T>.Create(new OverlayStream(bytes, package.MetaData), package, recordTypeConverter: null);
-        OrphanedSubgroupStandIns.Mark(record);
+        OrphanedSubgroupStandIns.Mark(record, package.MetaData.Constants.Release);
         return true;
     }
 }
@@ -61,13 +64,78 @@ internal sealed class SubgroupsBinaryTranslation<T>
 /// The records made to hold a child group whose own record the plugin doesn't have (Fallout 4's DLCRobot.esm holds the
 /// scenes of two Fallout4.esm quests without the quests). The stand-in only carries the group: writing it as a record
 /// would add an empty override of the master's record, which blanks that record in the game. So the writer writes its
-/// child group alone. A copy of a stand-in (DeepCopy, an override copied into another mod) is a real record.
+/// child group alone, and a look-up gives it only where no mod holds the record itself. A copy of a stand-in under the same
+/// FormKey (DeepCopy, an override copied into another mod) is one too; a real record copied over it makes it real.<br/>
+/// Once a program sets something on it, it is written, as a partial form: with what was set, and nothing of what its type
+/// always writes.
 /// </summary>
 internal static class OrphanedSubgroupStandIns
 {
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, object> StandIns = new();
+    private sealed record StandIn(GameRelease Release);
 
-    public static void Mark(object record) => StandIns.AddOrUpdate(record, StandIns);
+    private static readonly ConditionalWeakTable<object, StandIn> StandIns = new();
 
-    public static bool IsStandIn(object record) => StandIns.TryGetValue(record, out _);
+    // Every record written or looked up is asked, and hardly any plugin has one
+    private static volatile bool _any;
+
+    public static void Mark(object record, GameRelease release)
+    {
+        StandIns.AddOrUpdate(record, new StandIn(release));
+        PresentFields.RememberNothingHeld(record);
+        _any = true;
+    }
+
+    /// <summary>A record was copied onto another. Some of its fields only change nothing about what the other is</summary>
+    /// <param name="copyMask">The fields that were copied; null for all</param>
+    public static void Copied(IMajorRecordGetter from, IMajorRecord to, TranslationCrystal? copyMask)
+    {
+        if (!_any) return;
+        var isFrom = StandIns.TryGetValue(from, out var standIn);
+        if (!isFrom && !IsStandIn(to)) return;
+        if (!PresentFields.IsWholeCopy(from, copyMask)) return;
+        // Under another FormKey (Duplicate) it is a record of its own
+        if (isFrom && from.FormKey == to.FormKey) Mark(to, standIn!.Release);
+        else StandIns.Remove(to);
+    }
+
+    /// <summary>Whether the record was made to hold a child group, or is a copy of one that was</summary>
+    public static bool IsStandIn(object record) => _any && StandIns.TryGetValue(record, out _);
+
+    /// <summary>Whether the record is a stand-in, and nothing was set on it: it stands for no record</summary>
+    public static bool IsBlank(object? record)
+    {
+        if (!_any || record == null || !StandIns.TryGetValue(record, out var standIn)) return false;
+        // Read from its group alone, and read-only
+        if (record is PluginBinaryOverlay) return true;
+        if (record is not IMajorRecordGetter major || major.UnknownSubrecords != null) return false;
+        var blank = MajorRecordInstantiator.Activator(major.FormKey, standIn.Release, major.Registration.ClassType);
+        // All but the child records and what belongs to their groups
+        return major.Equals(blank, OverrideMaskRegistrations.Get(major.Registration.ClassType) as MajorRecord.TranslationMask);
+    }
+
+    /// <summary>The items in their order, with those of blank stand-ins at the end</summary>
+    public static IEnumerable<TItem> Last<TItem>(IEnumerable<TItem> items, Func<TItem, object?> record)
+    {
+        List<TItem>? standIns = null;
+        foreach (var item in items)
+        {
+            if (IsBlank(record(item))) (standIns ??= []).Add(item);
+            else yield return item;
+        }
+        if (standIns == null) yield break;
+        foreach (var item in standIns) yield return item;
+    }
+
+    /// <summary>The versions of one record in their order, without blank stand-ins unless there is nothing else</summary>
+    public static IEnumerable<TItem> LastResort<TItem>(IEnumerable<TItem> versions, Func<TItem, object?> record)
+    {
+        var anyReal = false;
+        foreach (var item in Last(versions, record))
+        {
+            var isBlank = IsBlank(record(item));
+            if (isBlank && anyReal) yield break;
+            anyReal |= !isBlank;
+            yield return item;
+        }
+    }
 }

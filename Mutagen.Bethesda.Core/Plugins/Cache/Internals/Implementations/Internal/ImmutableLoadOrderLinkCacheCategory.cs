@@ -2,6 +2,7 @@
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using Loqui;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
 using Noggog;
@@ -119,7 +120,7 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
                 if (filter != null && !filter.IsInstanceOfType(record)) continue;
                 var key = _keyGetter(record);
                 if (key.Failed) continue;
-                cache.AddIfMissing(key.Value, LinkCacheItem.Factory(record, _simple));
+                cache.AddIfMissing(key.Value, LinkCacheItem.Factory(record, _simple), OrphanedSubgroupStandIns.IsBlank(record));
             }
         }
 
@@ -140,7 +141,7 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
         // Every mod is processed, so later queries can skip the lock, even if this one ends with a hit
         if (cache.Depth >= _listedOrder.Count)
         {
-            cache.Done = true;
+            cache.SetDone();
         }
     }
 
@@ -183,8 +184,7 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
             }
             if (InternalImmutableLoadOrderLinkCache.ShouldStopQuery(modKey, _listedOrder.Count, cache))
             {
-                majorRec = default;
-                return false;
+                return cache.TryGetStandIn(key, out majorRec);
             }
 
             while (!InternalImmutableLoadOrderLinkCache.ShouldStopQuery(modKey, _listedOrder.Count, cache))
@@ -197,9 +197,8 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
                     return true;
                 }
             }
-            // Record doesn't exist 
-            majorRec = default;
-            return false;
+            // Record doesn't exist, but there may be one made up for its child group
+            return cache.TryGetStandIn(key, out majorRec);
         }
     }
 
@@ -237,6 +236,14 @@ internal sealed class ImmutableLoadOrderLinkCacheCategory<TKey>
     }
 
     public IEnumerable<LinkCacheItem> ResolveAll(
+        TKey key,
+        ModKey? modKey,
+        Type type)
+    {
+        return OrphanedSubgroupStandIns.LastResort(ResolveAllHeld(key, modKey, type), x => x.Record);
+    }
+
+    private IEnumerable<LinkCacheItem> ResolveAllHeld(
         TKey key,
         ModKey? modKey,
         Type type)

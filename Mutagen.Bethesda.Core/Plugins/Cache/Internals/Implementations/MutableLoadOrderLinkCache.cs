@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using DynamicData;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Records;
 using Noggog;
@@ -157,14 +158,17 @@ public sealed class MutableLoadOrderLinkCache : ILinkCache
                 majorRec = default;
                 return false;
             case ResolveTarget.Winner:
+                // A record made up to hold a child group is the answer only where no mod holds the record itself
+                IMajorRecordGetter? standIn = null;
                 for (int i = _mutableMods.Count - 1; i >= 0; i--)
                 {
-                    if (_mutableMods[i].TryResolve(formKey, type, out majorRec, target)) return true;
+                    if (!_mutableMods[i].TryResolve(formKey, type, out majorRec, target)) continue;
+                    if (!OrphanedSubgroupStandIns.IsBlank(majorRec)) return true;
+                    standIn ??= majorRec;
                 }
-
-                if (WrappedImmutableCache?.TryResolve(formKey, type, out majorRec, target) ?? false) return true;
-                majorRec = default;
-                return false;
+                if ((WrappedImmutableCache?.TryResolve(formKey, type, out majorRec, target) ?? false) && (standIn == null || !OrphanedSubgroupStandIns.IsBlank(majorRec))) return true;
+                majorRec = standIn;
+                return standIn != null;
             default:
                 throw new NotImplementedException();
         }
@@ -299,6 +303,11 @@ public sealed class MutableLoadOrderLinkCache : ILinkCache
     /// <inheritdoc />
     public IEnumerable<IMajorRecordGetter> ResolveAll(FormKey formKey, Type type, ResolveTarget target = ResolveTarget.Winner)
     {
+        return OrphanedSubgroupStandIns.LastResort(ResolveAllHeld(formKey, type, target), x => x);
+    }
+
+    private IEnumerable<IMajorRecordGetter> ResolveAllHeld(FormKey formKey, Type type, ResolveTarget target)
+    {
         CheckDisposal();
             
         switch (target)
@@ -398,14 +407,16 @@ public sealed class MutableLoadOrderLinkCache : ILinkCache
                 majorRec = default;
                 return false;
             case ResolveTarget.Winner:
+                IModContext<TMajor>? standIn = null;
                 for (int i = _mutableMods.Count - 1; i >= 0; i--)
                 {
-                    if (_mutableMods[i].TryResolveSimpleContext<TMajor>(formKey, out majorRec, target)) return true;
+                    if (!_mutableMods[i].TryResolveSimpleContext<TMajor>(formKey, out majorRec, target)) continue;
+                    if (!OrphanedSubgroupStandIns.IsBlank(majorRec.Record)) return true;
+                    standIn ??= majorRec;
                 }
-                if (WrappedImmutableCache?.TryResolveSimpleContext<TMajor>(formKey, out majorRec, target) ?? false) return true;
-                
-                majorRec = default;
-                return false;
+                if ((WrappedImmutableCache?.TryResolveSimpleContext<TMajor>(formKey, out majorRec, target) ?? false) && (standIn == null || !OrphanedSubgroupStandIns.IsBlank(majorRec.Record))) return true;
+                majorRec = standIn;
+                return standIn != null;
             default:
                 throw new NotImplementedException();
         }
@@ -456,14 +467,16 @@ public sealed class MutableLoadOrderLinkCache : ILinkCache
                 majorRec = null;
                 return false;
             case ResolveTarget.Winner:
+                IModContext<IMajorRecordGetter>? standIn = null;
                 for (int i = _mutableMods.Count - 1; i >= 0; i--)
                 {
-                    if (_mutableMods[i].TryResolveSimpleContext(formKey, type, out majorRec, target)) return true;
+                    if (!_mutableMods[i].TryResolveSimpleContext(formKey, type, out majorRec, target)) continue;
+                    if (!OrphanedSubgroupStandIns.IsBlank(majorRec.Record)) return true;
+                    standIn ??= majorRec;
                 }
-                if (WrappedImmutableCache?.TryResolveSimpleContext(formKey, type, out majorRec, target) ?? false) return true;
-                
-                majorRec = null;
-                return false;
+                if ((WrappedImmutableCache?.TryResolveSimpleContext(formKey, type, out majorRec, target) ?? false) && (standIn == null || !OrphanedSubgroupStandIns.IsBlank(majorRec.Record))) return true;
+                majorRec = standIn;
+                return standIn != null;
             default:
                 throw new NotImplementedException();
         }
@@ -559,6 +572,12 @@ public sealed class MutableLoadOrderLinkCache : ILinkCache
     public IEnumerable<IModContext<TMajor>> ResolveAllSimpleContexts<TMajor>(FormKey formKey, ResolveTarget target = ResolveTarget.Winner) 
         where TMajor : class, IMajorRecordQueryableGetter
     {
+        return OrphanedSubgroupStandIns.LastResort(ResolveAllHeldSimpleContexts<TMajor>(formKey, target), x => x.Record);
+    }
+
+    private IEnumerable<IModContext<TMajor>> ResolveAllHeldSimpleContexts<TMajor>(FormKey formKey, ResolveTarget target) 
+        where TMajor : class, IMajorRecordQueryableGetter
+    {
         CheckDisposal();
             
         switch (target)
@@ -607,6 +626,11 @@ public sealed class MutableLoadOrderLinkCache : ILinkCache
 
     /// <inheritdoc />
     public IEnumerable<IModContext<IMajorRecordGetter>> ResolveAllSimpleContexts(FormKey formKey, Type type, ResolveTarget target = ResolveTarget.Winner)
+    {
+        return OrphanedSubgroupStandIns.LastResort(ResolveAllHeldSimpleContexts(formKey, type, target), x => x.Record);
+    }
+
+    private IEnumerable<IModContext<IMajorRecordGetter>> ResolveAllHeldSimpleContexts(FormKey formKey, Type type, ResolveTarget target)
     {
         CheckDisposal();
             
@@ -806,13 +830,16 @@ public sealed class MutableLoadOrderLinkCache : ILinkCache
                 editorId = default;
                 return false;
             case ResolveTarget.Winner:
+                var hasStandIn = false;
                 for (int i = _mutableMods.Count - 1; i >= 0; i--)
                 {
-                    if (_mutableMods[i].TryResolveIdentifier(formKey, type, out editorId, target)) return true;
+                    if (!_mutableMods[i].TryResolveIdentifier(formKey, type, out editorId, target)) continue;
+                    if (editorId != null || !HasStandIn(_mutableMods[i], formKey, type)) return true;
+                    hasStandIn = true;
                 }
                 if (WrappedImmutableCache?.TryResolveIdentifier(formKey, type, out editorId, target) ?? false) return true;
                 editorId = default;
-                return false;
+                return hasStandIn;
             default:
                 throw new NotImplementedException();
         }
@@ -1005,7 +1032,7 @@ public sealed class MutableLoadOrderLinkCache : ILinkCache
         {
             ret = ret.Concat(WrappedImmutableCache.AllIdentifiers(type, cancel));
         }
-        return ret;
+        return OrphanedSubgroupStandIns.Last(ret, x => x);
     }
 
     /// <inheritdoc />
@@ -1065,6 +1092,10 @@ public sealed class MutableLoadOrderLinkCache : ILinkCache
         if (TryResolveSimpleContext<TMajor>(formLink.FormKey, out var commonRec, target)) return commonRec;
         throw new MissingRecordException(formLink.FormKey, typeof(TMajor));
     }
+
+    // An identifier has no more than its FormKey and EditorID: the record says whether it is a stand-in
+    private static bool HasStandIn(ILinkCache mod, FormKey formKey, Type type) =>
+        mod.TryResolve(formKey, type, out var record) && OrphanedSubgroupStandIns.IsBlank(record);
 
     /// <inheritdoc />
     public void Dispose()
@@ -1275,11 +1306,17 @@ public sealed class MutableLoadOrderLinkCache<TMod, TModGetter> : ILinkCache<TMo
 
                 return false;
             case ResolveTarget.Winner:
+                // A record made up to hold a child group is the answer only where no mod holds the record itself
+                IMajorRecordGetter? standIn = null;
                 for (int i = _mutableMods.Count - 1; i >= 0; i--)
                 {
-                    if (_mutableMods[i].TryResolve(formKey, type, out majorRec, target)) return true;
+                    if (!_mutableMods[i].TryResolve(formKey, type, out majorRec, target)) continue;
+                    if (!OrphanedSubgroupStandIns.IsBlank(majorRec)) return true;
+                    standIn ??= majorRec;
                 }
-                return WrappedImmutableCache.TryResolve(formKey, type, out majorRec, target);
+                if (WrappedImmutableCache.TryResolve(formKey, type, out majorRec, target) && (standIn == null || !OrphanedSubgroupStandIns.IsBlank(majorRec))) return true;
+                majorRec = standIn;
+                return standIn != null;
             default:
                 throw new NotImplementedException();
         }
@@ -1432,11 +1469,16 @@ public sealed class MutableLoadOrderLinkCache<TMod, TModGetter> : ILinkCache<TMo
 
                 return false;
             case ResolveTarget.Winner:
+                IModContext<TMod, TModGetter, TMajor, TMajorGetter>? standIn = null;
                 for (int i = _mutableMods.Count - 1; i >= 0; i--)
                 {
-                    if (_mutableMods[i].TryResolveContext<TMajor, TMajorGetter>(formKey, out majorRec, target)) return true;
+                    if (!_mutableMods[i].TryResolveContext<TMajor, TMajorGetter>(formKey, out majorRec, target)) continue;
+                    if (!OrphanedSubgroupStandIns.IsBlank(majorRec.Record)) return true;
+                    standIn ??= majorRec;
                 }
-                return WrappedImmutableCache.TryResolveContext<TMajor, TMajorGetter>(formKey, out majorRec, target);
+                if (WrappedImmutableCache.TryResolveContext<TMajor, TMajorGetter>(formKey, out majorRec, target) && (standIn == null || !OrphanedSubgroupStandIns.IsBlank(majorRec.Record))) return true;
+                majorRec = standIn;
+                return standIn != null;
             default:
                 throw new NotImplementedException();
         }
@@ -1483,11 +1525,16 @@ public sealed class MutableLoadOrderLinkCache<TMod, TModGetter> : ILinkCache<TMo
 
                 return false;
             case ResolveTarget.Winner:
+                IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>? standIn = null;
                 for (int i = _mutableMods.Count - 1; i >= 0; i--)
                 {
-                    if (_mutableMods[i].TryResolveContext(formKey, type, out majorRec, target)) return true;
+                    if (!_mutableMods[i].TryResolveContext(formKey, type, out majorRec, target)) continue;
+                    if (!OrphanedSubgroupStandIns.IsBlank(majorRec.Record)) return true;
+                    standIn ??= majorRec;
                 }
-                return WrappedImmutableCache.TryResolveContext(formKey, type, out majorRec, target);
+                if (WrappedImmutableCache.TryResolveContext(formKey, type, out majorRec, target) && (standIn == null || !OrphanedSubgroupStandIns.IsBlank(majorRec.Record))) return true;
+                majorRec = standIn;
+                return standIn != null;
             default:
                 throw new NotImplementedException();
         }
@@ -1594,6 +1641,11 @@ public sealed class MutableLoadOrderLinkCache<TMod, TModGetter> : ILinkCache<TMo
 
     /// <inheritdoc />
     public IEnumerable<IMajorRecordGetter> ResolveAll(FormKey formKey, Type type, ResolveTarget target = ResolveTarget.Winner)
+    {
+        return OrphanedSubgroupStandIns.LastResort(ResolveAllHeld(formKey, type, target), x => x);
+    }
+
+    private IEnumerable<IMajorRecordGetter> ResolveAllHeld(FormKey formKey, Type type, ResolveTarget target)
     {
         CheckDisposal();
             
@@ -1838,6 +1890,13 @@ public sealed class MutableLoadOrderLinkCache<TMod, TModGetter> : ILinkCache<TMo
         where TMajor : class, IMajorRecordQueryable, TMajorGetter
         where TMajorGetter : class, IMajorRecordQueryableGetter
     {
+        return OrphanedSubgroupStandIns.LastResort(ResolveAllHeldContexts<TMajor, TMajorGetter>(formKey, target), x => x.Record);
+    }
+
+    private IEnumerable<IModContext<TMod, TModGetter, TMajor, TMajorGetter>> ResolveAllHeldContexts<TMajor, TMajorGetter>(FormKey formKey, ResolveTarget target)
+        where TMajor : class, IMajorRecordQueryable, TMajorGetter
+        where TMajorGetter : class, IMajorRecordQueryableGetter
+    {
         CheckDisposal();
             
         switch (target)
@@ -1879,6 +1938,11 @@ public sealed class MutableLoadOrderLinkCache<TMod, TModGetter> : ILinkCache<TMo
 
     /// <inheritdoc />
     public IEnumerable<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>> ResolveAllContexts(FormKey formKey, Type type, ResolveTarget target = ResolveTarget.Winner)
+    {
+        return OrphanedSubgroupStandIns.LastResort(ResolveAllHeldContexts(formKey, type, target), x => x.Record);
+    }
+
+    private IEnumerable<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>> ResolveAllHeldContexts(FormKey formKey, Type type, ResolveTarget target)
     {
         CheckDisposal();
             
@@ -2074,11 +2138,16 @@ public sealed class MutableLoadOrderLinkCache<TMod, TModGetter> : ILinkCache<TMo
 
                 return false;
             case ResolveTarget.Winner:
+                var hasStandIn = false;
                 for (int i = _mutableMods.Count - 1; i >= 0; i--)
                 {
-                    if (_mutableMods[i].TryResolveIdentifier(formKey, type, out editorId, target)) return true;
+                    if (!_mutableMods[i].TryResolveIdentifier(formKey, type, out editorId, target)) continue;
+                    if (editorId != null || !HasStandIn(_mutableMods[i], formKey, type)) return true;
+                    hasStandIn = true;
                 }
-                return WrappedImmutableCache.TryResolveIdentifier(formKey, type, out editorId, target);
+                if (WrappedImmutableCache.TryResolveIdentifier(formKey, type, out editorId, target)) return true;
+                editorId = default;
+                return hasStandIn;
             default:
                 throw new NotImplementedException();
         }
@@ -2263,8 +2332,9 @@ public sealed class MutableLoadOrderLinkCache<TMod, TModGetter> : ILinkCache<TMo
     {
         CheckDisposal();
             
-        return _mutableMods.SelectMany(x => x.AllIdentifiersNoUniqueness(type, cancel))
+        var ret = _mutableMods.SelectMany(x => x.AllIdentifiersNoUniqueness(type, cancel))
             .Concat(WrappedImmutableCache.AllIdentifiers(type, cancel));
+        return OrphanedSubgroupStandIns.Last(ret, x => x);
     }
 
     /// <inheritdoc />
@@ -2346,6 +2416,10 @@ public sealed class MutableLoadOrderLinkCache<TMod, TModGetter> : ILinkCache<TMo
     {
         return ResolveContext<TMajor, TMajorGetter>(record.FormKey, target);
     }
+
+    // An identifier has no more than its FormKey and EditorID: the record says whether it is a stand-in
+    private static bool HasStandIn(ILinkCache mod, FormKey formKey, Type type) =>
+        mod.TryResolve(formKey, type, out var record) && OrphanedSubgroupStandIns.IsBlank(record);
 
     /// <inheritdoc />
     public void Dispose()

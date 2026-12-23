@@ -3,6 +3,7 @@ using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using Loqui;
 using Mutagen.Bethesda.Plugins.Exceptions;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
 using Noggog;
@@ -152,8 +153,7 @@ internal sealed class ImmutableLoadOrderLinkCacheContextCategory<TMod, TModGette
             }
             if (InternalImmutableLoadOrderLinkCache.ShouldStopQuery(modKey, _listedOrder.Count, cache))
             {
-                majorRec = default!;
-                return false;
+                return cache.TryGetStandIn(key, out majorRec);
             }
 
             while (!InternalImmutableLoadOrderLinkCache.ShouldStopQuery(modKey, _listedOrder.Count, cache))
@@ -173,7 +173,7 @@ internal sealed class ImmutableLoadOrderLinkCacheContextCategory<TMod, TModGette
                             if (filter != null && !filter.IsInstanceOfType(record.Record)) continue;
                             var key = _keyGetter(record.Record);
                             if (key.Failed) continue;
-                            cache.AddIfMissing(key.Value, record);
+                            cache.AddIfMissing(key.Value, record, OrphanedSubgroupStandIns.IsBlank(record.Record));
                         }
                     }
                     catch (Exception e)
@@ -199,7 +199,7 @@ internal sealed class ImmutableLoadOrderLinkCacheContextCategory<TMod, TModGette
                 // Every mod is processed, so later queries can skip the lock, even if this one ends with a hit
                 if (cache.Depth >= _listedOrder.Count)
                 {
-                    cache.Done = true;
+                    cache.SetDone();
                 }
                 // Check again
                 if (cache.TryGetValue(key, out majorRec))
@@ -207,13 +207,20 @@ internal sealed class ImmutableLoadOrderLinkCacheContextCategory<TMod, TModGette
                     return true;
                 }
             }
-            // Record doesn't exist
-            majorRec = default;
-            return false;
+            // Record doesn't exist, but there may be one made up for its child group
+            return cache.TryGetStandIn(key, out majorRec);
         }
     }
 
     public IEnumerable<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>> ResolveAllContexts(
+        TKey key,
+        ModKey? modKey,
+        Type type)
+    {
+        return OrphanedSubgroupStandIns.LastResort(ResolveAllHeldContexts(key, modKey, type), x => x.Record);
+    }
+
+    private IEnumerable<IModContext<TMod, TModGetter, IMajorRecord, IMajorRecordGetter>> ResolveAllHeldContexts(
         TKey key,
         ModKey? modKey,
         Type type)

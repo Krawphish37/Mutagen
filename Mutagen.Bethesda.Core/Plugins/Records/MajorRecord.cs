@@ -353,5 +353,6 @@ internal partial class MajorRecordSetterTranslationCommon
         bool deepCopy)
     {
         PresentFields.CopyTypes(rhs, item, copyMask);
+        OrphanedSubgroupStandIns.Copied(rhs, item, copyMask);
     }
 }

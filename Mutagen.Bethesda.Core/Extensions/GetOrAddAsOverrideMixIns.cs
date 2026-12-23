@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Exceptions;
@@ -25,6 +26,7 @@ public static class GetOrAddAsOverrideMixIns
         {
             if (group.RecordCache.TryGetValue(major.FormKey, out var existingMajor))
             {
+                FillStandIn(existingMajor, major);
                 return existingMajor;
             }
             var mask = OverrideMaskRegistrations.Get<TMajor>();
@@ -44,6 +46,14 @@ public static class GetOrAddAsOverrideMixIns
         }
     }
 
+    // What the group has under the FormKey can be the record made up to hold a child group whose own record the plugin lacks
+    // (the two quests of Fallout 4's DLCRobot.esm): no override yet. The record is copied into it, and its children stay
+    private static void FillStandIn(IMajorRecordInternal existing, IMajorRecordGetter major)
+    {
+        if (!OrphanedSubgroupStandIns.IsBlank(existing) || OrphanedSubgroupStandIns.IsBlank(major)) return;
+        existing.DeepCopyIn(major, OverrideMaskRegistrations.Get(existing.Registration.ClassType) as MajorRecord.TranslationMask);
+    }
+
     /// <summary>
     /// Takes in a FormLink, and either returns the existing override definition
     /// from the Group, or attempts to link and copy the given record, inserting it, and then returning it as an override.
@@ -59,14 +69,13 @@ public static class GetOrAddAsOverrideMixIns
     {
         try
         {
-            if (group.RecordCache.TryGetValue(link.FormKey, out rec))
+            if (group.RecordCache.TryGetValue(link.FormKey, out rec) && !OrphanedSubgroupStandIns.IsBlank(rec))
             {
                 return true;
             }
             if (!link.TryResolve<TMajorGetter>(cache, out var getter))
             {
-                rec = default;
-                return false;
+                return rec != null;
             }
             rec = GetOrAddAsOverride(group, getter);
             return true;
@@ -127,6 +136,7 @@ public static class GetOrAddAsOverrideMixIns
             {
                 if (existingMajor is IMajorRecord existingRecord)
                 {
+                    if (existingRecord is IMajorRecordInternal existingInternal) FillStandIn(existingInternal, major);
                     result = existingRecord;
                     return true;
                 }

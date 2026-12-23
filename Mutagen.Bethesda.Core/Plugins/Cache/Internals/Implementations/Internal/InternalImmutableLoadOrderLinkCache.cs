@@ -75,7 +75,7 @@ internal sealed class InternalImmutableLoadOrderLinkCache
     {
         if (cache.Depth >= modCount)
         {
-            cache.Done = true;
+            cache.SetDone();
             return true;
         }
 

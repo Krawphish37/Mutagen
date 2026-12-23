@@ -40,6 +40,9 @@ internal static class PresentFields
         NotedTypes.AddOrUpdate(record, new HeldTypes(Units(content, constants).Select(x => x.Type).ToHashSet(), Whole: true));
     }
 
+    /// <summary>For a record whose file held nothing of it (OrphanedSubgroupStandIns): whatever is blank on it is left out</summary>
+    public static void RememberNothingHeld(object record) => NotedTypes.AddOrUpdate(record, new HeldTypes([], Whole: true));
+
     /// <summary>Whether a record's bytes held a subrecord of a type; null when that isn't known (a record made or copied in code)</summary>
     public static bool? Held(IMajorRecordGetter record, RecordType type) => TypesOf(record)?.Types.Contains(type.TypeInt);
 
@@ -49,15 +52,32 @@ internal static class PresentFields
     /// <param name="copyMask">The fields that were copied; null for all</param>
     public static void CopyTypes(IMajorRecordGetter from, IMajorRecordGetter to, TranslationCrystal? copyMask)
     {
-        var whole = copyMask == null || from.IsPartialForm() && IsOverrideMask(from, copyMask);
+        var whole = copyMask == null || from.IsPartialForm() && IsWholeCopy(from, copyMask);
         // Some fields copied onto a record that was read: what its own file held still says the most
         if (!whole && NotedTypes.TryGetValue(to, out _)) return;
         if (from.IsPartialForm() && TypesOf(from) is { } held) NotedTypes.AddOrUpdate(to, held with { Whole = held.Whole && whole });
         else NotedTypes.Remove(to);
     }
 
-    // The mask an override is made with, or one like it: every field but the child records and what belongs to their groups, none
-    // of which is written as a blank when it is left out
+    /// <summary>
+    /// Whether a copy takes the whole record: every field, or, as the mask an override is made with, every field but the child
+    /// records and what belongs to their groups, none of which is written as a blank when it is left out
+    /// </summary>
+    /// <param name="copyMask">The fields that are copied; null for all</param>
+    public static bool IsWholeCopy(IMajorRecordGetter record, TranslationCrystal? copyMask)
+    {
+        return copyMask == null || HasEveryField(record, copyMask) || IsOverrideMask(record, copyMask);
+    }
+
+    private static bool HasEveryField(IMajorRecordGetter record, TranslationCrystal copyMask)
+    {
+        for (ushort i = 0; i < record.Registration.FieldCount; i++)
+        {
+            if (!copyMask.GetShouldTranslate(i) || copyMask.GetSubCrystal(i) != null) return false;
+        }
+        return true;
+    }
+
     private static bool IsOverrideMask(IMajorRecordGetter record, TranslationCrystal copyMask)
     {
         if (OverrideMaskRegistrations.Get(record.Registration.ClassType) is not MajorRecord.TranslationMask mask) return false;
