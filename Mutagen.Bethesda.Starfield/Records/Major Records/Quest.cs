@@ -289,7 +289,7 @@ partial class QuestBinaryWriteTranslation
         using (HeaderExport.Subrecord(writer, RecordTypes.ANAM))
         {
             // The next alias ID is a counter that can sit above the existing aliases (IDs of deleted aliases are not
-            // reused), so keep it unless it would collide, as in Fallout 4: an alias added in code doesn't raise it. Eight
+            // reused), so keep it unless it would collide, as in Fallout 4: an alias added in code doesn't raise it. Nine
             // installed quests hold less than their aliases need (03B6AB:SFBGS050.esm, 0 with an alias 0;
             // 0F95E6:kinggathcreations_spaceship.esm, 4 with an alias 99) and get the highest alias ID + 1
             writer.Write(Math.Max(nextAliasId ?? 0, NextFromAliases(aliases)));
