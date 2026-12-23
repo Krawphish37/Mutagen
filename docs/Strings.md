@@ -159,7 +159,8 @@ Every export numbers the strings anew, and writes files for the languages the mo
 When the `Localized` flag is not set, Mutagen will:
 - Embed the default language's string values directly in the mod file
 - Not generate any `.strings` files
-- Ignore all non-default language translations
+- Ignore all non-default language translations, unless a string has none in the default language: then the English one is embedded, else the first other one, if the plugin's encoding can hold it
+
 
 ```csharp
 SkyrimMod mod = ...;

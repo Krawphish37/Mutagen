@@ -247,7 +247,6 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
                 }
                 else
                 {
-                    _localization[language] = null;
                     return false;
                 }
             }
@@ -255,6 +254,17 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
 
         str = default;
         return false;
+    }
+
+    /// <summary>
+    /// Whether code took the text out of this language (set it to null), so that it isn't one that was never there
+    /// </summary>
+    internal bool IsTakenOut(Language language)
+    {
+        lock (_lock)
+        {
+            return _localization != null && _localization.TryGetValue(language, out var str) && str == null;
+        }
     }
 
     /// <summary>
@@ -443,6 +453,7 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
             var ret = new TranslatedString(
                 targetLanguage: TargetLanguage,
                 strs: strs);
+            if (IsTakenOut(TargetLanguage)) ret._localization![TargetLanguage] = null;
             if (strs.Length == 0 && _stringsKey != null)
             {
                 // No strings file had a text for the ID: the copy still says so, for the write that lists it (M106)

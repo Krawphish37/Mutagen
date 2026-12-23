@@ -373,6 +373,7 @@ public sealed class StringBinaryTranslation
         if (writer.MetaData.StringsWriter == null)
         {
             string? str;
+            var encoding = writer.MetaData.NonLocalizedEncoding(writer.MetaData.TargetLanguageOverride ?? item.TargetLanguage);
             // A text without the language asked for is written as it is: an empty one would lose it without a word
             if (writer.MetaData.TargetLanguageOverride is not { } language || !item.TryLookup(language, out str))
             {
@@ -380,13 +381,13 @@ public sealed class StringBinaryTranslation
             }
             if (str == null)
             {
-                writer.MetaData.TextWriting?.CheckMissing(item);
-                str = string.Empty;
+                str = InAnotherLanguage(item, encoding) ?? string.Empty;
+                writer.MetaData.TextWriting?.CheckMissing(item, str);
             }
             writer.MetaData.TextWriting?.CheckLeftOut(item, str);
             writer.Write(
                 str,
-                encoding: writer.MetaData.NonLocalizedEncoding(writer.MetaData.TargetLanguageOverride ?? item.TargetLanguage),
+                encoding: encoding,
                 binaryType: binaryType);
         }
         else
@@ -396,6 +397,18 @@ public sealed class StringBinaryTranslation
             if (!found) writer.MetaData.TextWriting?.CheckMissing(item);
             writer.Write(id);
         }
+    }
+
+    // For a text that has none in its own language: 000892:CWPointLookoutFO4.esm read as Spanish_Mexico, for which the plugin has no strings
+    // file, is "Axe" in English. English first, then the others in their order. One that the encoding can't hold whole is no help: it would
+    // refuse a write that goes on without it. A text that code took out of its own language is to be none
+    private static string? InAnotherLanguage(ITranslatedStringGetter item, IMutagenEncoding encoding)
+    {
+        if (item is TranslatedString text && text.IsTakenOut(text.TargetLanguage)) return null;
+        return item
+            .OrderBy(x => x.Key)
+            .Select(x => x.Value)
+            .FirstOrDefault(x => x.Length > 0 && TextWriteContext.CanHold(encoding, x));
     }
 
     public void WriteNullable(

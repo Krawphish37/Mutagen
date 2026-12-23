@@ -136,20 +136,21 @@ internal sealed class TextWriteContext
     public void Note(Language language) => _languages?.TryAdd(language, 0);
 
     /// <summary>
-    /// A text written as none: listed when it has one in another language only, or when the record has a string ID, and so
-    /// should have had one (M106)
+    /// A text that isn't there in the language written: listed when it has one in another language only, or when the record has a
+    /// string ID, and so should have had one (M106)
     /// </summary>
-    public void CheckMissing(ITranslatedStringGetter item)
+    /// <param name="written">The text written for it: the one in another language where the encoding holds it, else none</param>
+    public void CheckMissing(ITranslatedStringGetter item, string written = "")
     {
         if (!_refuseMissing && _report == null) return;
-        var other = item.Select(x => x.Value).FirstOrDefault(x => x.Length > 0);
+        var other = written.Length > 0 ? written : item.Select(x => x.Value).FirstOrDefault(x => x.Length > 0);
         uint? key = null;
         if (other == null)
         {
             if (item.Any() || item is not IOptionalStringsKeyGetter { StringsKey: > 0 and { } id }) return;
             key = id;
         }
-        var lost = new UnencodableText(Record?.FormKey, Record?.Registration.GetterType, Record?.EditorID, other ?? string.Empty, string.Empty)
+        var lost = new UnencodableText(Record?.FormKey, Record?.Registration.GetterType, Record?.EditorID, other ?? string.Empty, written)
         {
             MissingStringsKey = key
         };
@@ -177,6 +178,15 @@ internal sealed class TextWriteContext
             if (_refuseMissing) throw new UnencodableTextException(lost);
             _report?.Add(lost);
         }
+    }
+
+    public static bool CanHold(IMutagenEncoding encoding, string text)
+    {
+        // Every encoding used has ASCII as it is
+        if (text.AsSpan().IndexOfAnyExceptInRange('\0', '\x7f') < 0) return true;
+        var bytes = new byte[encoding.GetByteCount(text)];
+        encoding.GetBytes(text, bytes);
+        return encoding.GetString(bytes) == text;
     }
 
     /// <summary>A text that goes to the strings files: each language is written in its own encoding (M85)</summary>

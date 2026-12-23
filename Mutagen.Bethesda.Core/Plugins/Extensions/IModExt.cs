@@ -149,7 +149,8 @@ public static class IModExt
         var report = new UnencodableTextReport();
         var encodings = new EncodingBundle(NonTranslated: MutagenEncoding._1252, NonLocalized: MutagenEncoding._utf8);
         Write();
-        if (report.Texts.Any(x => x.Written.Length > 0))
+        // A text written in another language than its own is listed too, whole
+        if (report.Texts.Any(x => x.Written.Length > 0 && x.Written != x.Text))
         {
             encodings = encodings with { NonTranslated = MutagenEncoding._utf8 };
             Write();
