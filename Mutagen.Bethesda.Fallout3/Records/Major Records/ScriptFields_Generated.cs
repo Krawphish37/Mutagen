@@ -1461,11 +1461,9 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            var MetadataSummaryItem = item.MetadataSummary;
-            ((ScriptMetaSummaryBinaryWriteTranslation)((IBinaryItem)MetadataSummaryItem).BinaryWriteTranslator).Write(
-                item: MetadataSummaryItem,
+            ScriptFieldsBinaryWriteTranslation.WriteBinaryMetadataSummary(
                 writer: writer,
-                translationParams: translationParams);
+                item: item);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.CompiledScript,
@@ -1499,6 +1497,19 @@ namespace Mutagen.Bethesda.Fallout3
                         writer: subWriter,
                         translationParams: conv);
                 });
+        }
+
+        public static partial void WriteBinaryMetadataSummaryCustom(
+            MutagenWriter writer,
+            IScriptFieldsGetter item);
+
+        public static void WriteBinaryMetadataSummary(
+            MutagenWriter writer,
+            IScriptFieldsGetter item)
+        {
+            WriteBinaryMetadataSummaryCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1544,10 +1555,11 @@ namespace Mutagen.Bethesda.Fallout3
                 case RecordTypeInts.SCHR:
                 {
                     if (lastParsed.ShortCircuit((int)ScriptFields_FieldIndex.MetadataSummary, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MetadataSummary");
-                    item.MetadataSummary.CopyInFromBinary(
-                        frame: frame,
-                        translationParams: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "MetadataSummary");
+                    ScriptFieldsBinaryCreateTranslation.FillBinaryMetadataSummaryCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ScriptFields_FieldIndex.MetadataSummary;
                 }
@@ -1624,6 +1636,11 @@ namespace Mutagen.Bethesda.Fallout3
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryMetadataSummaryCustom(
+            MutagenFrame frame,
+            IScriptFields item,
+            PreviousParse lastParsed);
 
     }
 

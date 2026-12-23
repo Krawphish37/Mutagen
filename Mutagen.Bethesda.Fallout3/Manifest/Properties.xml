@@ -1724,7 +1724,7 @@
   </Object>
   <Object name="NavigationMesh" baseClass="Fallout3MajorRecord" objType="Record" recordTypes="NAVM">
     <Property name="Version" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="NVER" />
-    <Property name="Data" type="NavigationMeshData" field="Loqui" nullable="true" binary="Normal" subrecords="DATA" />
+    <Property name="Data" type="NavigationMeshData" field="Loqui" nullable="true" binary="Custom" subrecords="DATA" reader="Data" />
     <Property name="Vertices" type="ExtendedList&lt;P3Float&gt;" field="List" nullable="true" binary="Normal" subrecords="NVVX" />
     <Property name="Triangles" type="ExtendedList&lt;NavmeshTriangle&gt;" field="List" nullable="true" binary="Normal" subrecords="NVTR" />
     <Property name="CoverTriangles" type="ExtendedList&lt;UInt16&gt;" field="List" nullable="true" binary="Normal" subrecords="NVCA" />
@@ -1976,7 +1976,7 @@
   </Object>
   <Object name="PackageIdles" objType="Subrecord" recordTypes="IDLF">
     <Property name="Flags" type="PackageIdles.Flag" field="Enum" nullable="false" binary="Normal" subrecords="IDLF" />
-    <Property name="AnimationCount" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="IDLC" />
+    <Property name="AnimationCount" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Custom" subrecords="IDLC" reader="AnimationCount" />
     <Property name="TimerSetting" type="Single" field="Float" nullable="false" binary="Normal" subrecords="IDLT" />
     <Property name="Animations" type="ExtendedList&lt;IFormLinkGetter&lt;IIdleAnimationGetter&gt;&gt;" field="List" nullable="false" binary="Custom" subrecords="IDLA" reader="Animations" />
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="IDLB" />
@@ -2633,7 +2633,7 @@
     <Property name="Fields" type="ScriptFields" field="Loqui" nullable="false" binary="Normal" subrecords="SCHR" />
   </Object>
   <Object name="ScriptFields" objType="Subrecord" recordTypes="SCHR">
-    <Property name="MetadataSummary" type="ScriptMetaSummary" field="Loqui" nullable="false" binary="Normal" subrecords="SCHR" />
+    <Property name="MetadataSummary" type="ScriptMetaSummary" field="Loqui" nullable="false" binary="Custom" subrecords="SCHR" reader="MetadataSummary" />
     <Property name="CompiledScript" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SCDA" classMember="handWritten" />
     <Property name="SourceCode" type="String" field="String" nullable="true" binary="Normal" subrecords="SCTX" />
     <Property name="LocalVariables" type="ExtendedList&lt;LocalVariable&gt;" field="List" nullable="false" binary="Normal" subrecords="SLSD,SCVR" />

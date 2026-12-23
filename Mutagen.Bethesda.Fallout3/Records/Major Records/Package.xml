@@ -163,7 +163,7 @@
   <Object name="PackageIdles" objType="Subrecord">
     <Fields>
       <Enum name="Flags" enumName="PackageIdles.Flag" byteLength="1" nullable="False" recordType="IDLF" />
-      <ByteArray name="AnimationCount" recordType="IDLC" />
+      <ByteArray name="AnimationCount" recordType="IDLC" binary="Custom" binaryOverlay="Normal" />
       <Float name="TimerSetting" recordType="IDLT" nullable="False" />
       <List name="Animations" recordType="IDLA" binary="Custom" nullable="False">
         <FormLink refName="IdleAnimation" />

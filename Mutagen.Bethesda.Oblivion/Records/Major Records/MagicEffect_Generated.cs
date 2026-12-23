@@ -1872,13 +1872,9 @@ namespace Mutagen.Bethesda.Oblivion
                     writer: writer,
                     translationParams: translationParams);
             }
-            if (item.Data is {} DataItem)
-            {
-                ((MagicEffectDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
-                    item: DataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            MagicEffectBinaryWriteTranslation.WriteBinaryData(
+                writer: writer,
+                item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IEDIDLinkGetter<IMagicEffectGetter>>.Instance.Write(
                 writer: writer,
                 items: item.CounterEffects,
@@ -1889,6 +1885,19 @@ namespace Mutagen.Bethesda.Oblivion
                         writer: subWriter,
                         item: subItem);
                 });
+        }
+
+        public static partial void WriteBinaryDataCustom(
+            MutagenWriter writer,
+            IMagicEffectGetter item);
+
+        public static void WriteBinaryData(
+            MutagenWriter writer,
+            IMagicEffectGetter item)
+        {
+            WriteBinaryDataCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -2001,8 +2010,11 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 case RecordTypeInts.DATA:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
-                    item.Data = Mutagen.Bethesda.Oblivion.MagicEffectData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Data");
+                    MagicEffectBinaryCreateTranslation.FillBinaryDataCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MagicEffect_FieldIndex.Data;
                 }
@@ -2029,6 +2041,11 @@ namespace Mutagen.Bethesda.Oblivion
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryDataCustom(
+            MutagenFrame frame,
+            IMagicEffectInternal item,
+            PreviousParse lastParsed);
 
     }
 

@@ -6,7 +6,7 @@
       <String name="Description" recordType="DESC" nullable="True" />
       <String name="Icon" recordType="ICON" nullable="True" />
       <RefDirect name="Model" refName="Model" />
-      <RefDirect name="Data" refName="MagicEffectData" />
+      <RefDirect name="Data" refName="MagicEffectData" binary="Custom" binaryOverlay="Normal" />
       <List name="CounterEffects" recordType="ESCE">
         <FormLink refName="MagicEffect" type="EDIDChars" />
       </List>

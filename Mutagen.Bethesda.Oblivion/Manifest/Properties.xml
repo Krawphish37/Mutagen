@@ -841,7 +841,7 @@
     <Property name="Description" type="String" field="String" nullable="true" binary="Normal" subrecords="DESC" />
     <Property name="Icon" type="String" field="String" nullable="true" binary="Normal" subrecords="ICON" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL" />
-    <Property name="Data" type="MagicEffectData" field="Loqui" nullable="true" binary="Normal" subrecords="DATA" />
+    <Property name="Data" type="MagicEffectData" field="Loqui" nullable="true" binary="Custom" subrecords="DATA" reader="Data" />
     <Property name="CounterEffects" type="ExtendedList&lt;IEDIDLinkGetter&lt;IMagicEffectGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="ESCE" />
   </Object>
   <Object name="MagicEffectData" objType="Subrecord" recordTypes="DATA">
@@ -1245,7 +1245,7 @@
   </Object>
   <Object name="ScriptFields" objType="Subrecord" recordTypes="SCHD,SCHR">
     <Step name="MetadataSummaryOld" subrecords="SCHD" />
-    <Property name="MetadataSummary" type="ScriptMetaSummary" field="Loqui" nullable="false" binary="Normal" subrecords="SCHR" />
+    <Property name="MetadataSummary" type="ScriptMetaSummary" field="Loqui" nullable="false" binary="Custom" subrecords="SCHR" reader="MetadataSummary" />
     <Property name="CompiledScript" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SCDA" classMember="handWritten" />
     <Property name="SourceCode" type="String" field="String" nullable="true" binary="Normal" subrecords="SCTX" />
     <Property name="LocalVariables" type="ExtendedList&lt;LocalVariable&gt;" field="List" nullable="false" binary="Normal" subrecords="SLSD,SCVR" />

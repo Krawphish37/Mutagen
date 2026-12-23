@@ -4,7 +4,7 @@
           recordType="NAVM" majorFlag="true">
     <Fields>
       <UInt32 name="Version" recordType="NVER" />
-      <RefDirect name="Data" refName="NavigationMeshData" />
+      <RefDirect name="Data" refName="NavigationMeshData" binary="Custom" binaryOverlay="Normal" />
       <List name="Vertices" recordType="NVVX">
         <P3Float />
       </List>

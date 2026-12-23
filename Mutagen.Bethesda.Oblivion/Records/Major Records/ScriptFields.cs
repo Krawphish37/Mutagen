@@ -1,7 +1,9 @@
+using Mutagen.Bethesda.Oblivion.Internals;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Internals;
 using Noggog;
 using System.Diagnostics;
 
@@ -41,6 +43,32 @@ partial class ScriptFieldsBinaryWriteTranslation
     public static partial void WriteBinaryMetadataSummaryOldCustom(MutagenWriter writer, IScriptFieldsGetter item)
     {
     }
+
+    /// <summary>
+    /// New Vegas doesn't run a script whose number of references isn't that of the SCRO and SCRV behind it, so it is the
+    /// list's own, as in the installed scripts of all three games that have compiled code.
+    /// </summary>
+    private static uint RefCount(IScriptFieldsGetter item)
+    {
+        var count = (uint)item.References.Count;
+        // Without compiled code there is nothing to run, and New Vegas doesn't compare them. Four installed ones of the
+        // Fallout games say more than they hold, and that stays
+        return item.CompiledScript is { Length: > 0 } ? count : Math.Max(count, item.MetadataSummary.RefCount);
+    }
+
+    public static partial void WriteBinaryMetadataSummaryCustom(MutagenWriter writer, IScriptFieldsGetter item)
+    {
+        var summary = item.MetadataSummary;
+        using (HeaderExport.Subrecord(writer, RecordTypes.SCHR))
+        {
+            writer.Write(summary.Unknown);
+            writer.Write(RefCount(item));
+            ScriptMetaSummaryBinaryWriteTranslation.WriteBinaryCompiledSize(writer, summary);
+            // The number of variables isn't the list's: it differs from it in many of the games' own scripts
+            writer.Write(summary.VariableCount);
+            writer.Write((int)summary.Type);
+        }
+    }
 }
 
 partial class ScriptFieldsBinaryCreateTranslation
@@ -56,6 +84,13 @@ partial class ScriptFieldsBinaryCreateTranslation
             frame: frame,
             translationParams: metaConverter);
         return lastParsed;
+    }
+
+    public static partial void FillBinaryMetadataSummaryCustom(MutagenFrame frame, IScriptFields item, PreviousParse lastParsed)
+    {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MetadataSummary");
+        item.MetadataSummary.CopyInFromBinary(frame: frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 

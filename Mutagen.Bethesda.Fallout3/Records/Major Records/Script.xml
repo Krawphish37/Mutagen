@@ -7,7 +7,7 @@
   </Object>
   <Object name="ScriptFields" objType="Subrecord">
     <Fields>
-      <RefDirect name="MetadataSummary" recordType="SCHR" refName="ScriptMetaSummary" singleton="true" />
+      <RefDirect name="MetadataSummary" recordType="SCHR" refName="ScriptMetaSummary" singleton="true" binary="Custom" binaryOverlay="Normal" />
       <ByteArray name="CompiledScript" recordType="SCDA" generateClassMembers="false" overflowRecordType="XXXX" />
       <String name="SourceCode" recordType="SCTX" binaryType="Plain" overflowRecordType="XXXX" />
       <RefList name="LocalVariables" refName="LocalVariable" />

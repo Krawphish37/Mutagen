@@ -1,6 +1,8 @@
+using Mutagen.Bethesda.Fallout3.Internals;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Internals;
 using Noggog;
 using System.Buffers.Binary;
 
@@ -12,6 +14,40 @@ public partial class NavigationMesh
     public enum MajorFlag : uint
     {
         AutoGen = 0x0400_0000,
+    }
+}
+
+partial class NavigationMeshBinaryCreateTranslation
+{
+    public static partial void FillBinaryDataCustom(MutagenFrame frame, INavigationMeshInternal item, PreviousParse lastParsed)
+    {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
+        item.Data = NavigationMeshData.CreateFromBinary(frame: frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+    }
+}
+
+partial class NavigationMeshBinaryWriteTranslation
+{
+    // The game takes a triangle count from here up for that of a bad navmesh, and takes this off it. No installed one has it
+    private const uint BadNavmesh = 0x1000_0000;
+
+    /// <summary>
+    /// The game makes room for as many entries as DATA says and reads that many of each list. So the five counts are those of
+    /// the lists that follow (as on all 14,872 installed navmeshes with a DATA), whatever the properties say.
+    /// </summary>
+    public static partial void WriteBinaryDataCustom(MutagenWriter writer, INavigationMeshGetter item)
+    {
+        if (item.Data is not { } data) return;
+        using (HeaderExport.Subrecord(writer, RecordTypes.DATA))
+        {
+            FormLinkBinaryTranslation.Instance.Write(writer, data.Cell);
+            writer.Write((uint)(item.Vertices?.Count ?? 0));
+            writer.Write((uint)(item.Triangles?.Count ?? 0) | (data.TriangleCount & ~(BadNavmesh - 1)));
+            writer.Write((uint)(item.EdgeLinks?.Count ?? 0));
+            writer.Write((uint)(item.CoverTriangles?.Count ?? 0));
+            writer.Write((uint)(item.DoorLinks?.Count ?? 0));
+        }
     }
 }
 

@@ -2444,13 +2444,9 @@ namespace Mutagen.Bethesda.Fallout3
                 writer: writer,
                 item: item.Version,
                 header: translationParams.ConvertToCustom(RecordTypes.NVER));
-            if (item.Data is {} DataItem)
-            {
-                ((NavigationMeshDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
-                    item: DataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            NavigationMeshBinaryWriteTranslation.WriteBinaryData(
+                writer: writer,
+                item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<P3Float>.Instance.Write(
                 writer: writer,
                 items: item.Vertices,
@@ -2504,6 +2500,19 @@ namespace Mutagen.Bethesda.Fallout3
                         writer: subWriter,
                         translationParams: conv);
                 });
+        }
+
+        public static partial void WriteBinaryDataCustom(
+            MutagenWriter writer,
+            INavigationMeshGetter item);
+
+        public static void WriteBinaryData(
+            MutagenWriter writer,
+            INavigationMeshGetter item)
+        {
+            WriteBinaryDataCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -2582,8 +2591,11 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.DATA:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
-                    item.Data = Mutagen.Bethesda.Fallout3.NavigationMeshData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Data");
+                    NavigationMeshBinaryCreateTranslation.FillBinaryDataCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NavigationMesh_FieldIndex.Data;
                 }
@@ -2665,6 +2677,11 @@ namespace Mutagen.Bethesda.Fallout3
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryDataCustom(
+            MutagenFrame frame,
+            INavigationMeshInternal item,
+            PreviousParse lastParsed);
 
     }
 

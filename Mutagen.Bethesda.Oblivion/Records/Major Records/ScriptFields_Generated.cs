@@ -1463,11 +1463,9 @@ namespace Mutagen.Bethesda.Oblivion
             ScriptFieldsBinaryWriteTranslation.WriteBinaryMetadataSummaryOld(
                 writer: writer,
                 item: item);
-            var MetadataSummaryItem = item.MetadataSummary;
-            ((ScriptMetaSummaryBinaryWriteTranslation)((IBinaryItem)MetadataSummaryItem).BinaryWriteTranslator).Write(
-                item: MetadataSummaryItem,
+            ScriptFieldsBinaryWriteTranslation.WriteBinaryMetadataSummary(
                 writer: writer,
-                translationParams: translationParams);
+                item: item);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.CompiledScript,
@@ -1510,6 +1508,19 @@ namespace Mutagen.Bethesda.Oblivion
             IScriptFieldsGetter item)
         {
             WriteBinaryMetadataSummaryOldCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryMetadataSummaryCustom(
+            MutagenWriter writer,
+            IScriptFieldsGetter item);
+
+        public static void WriteBinaryMetadataSummary(
+            MutagenWriter writer,
+            IScriptFieldsGetter item)
+        {
+            WriteBinaryMetadataSummaryCustom(
                 writer: writer,
                 item: item);
         }
@@ -1567,10 +1578,11 @@ namespace Mutagen.Bethesda.Oblivion
                 case RecordTypeInts.SCHR:
                 {
                     if (lastParsed.ShortCircuit((int)ScriptFields_FieldIndex.MetadataSummary, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MetadataSummary");
-                    item.MetadataSummary.CopyInFromBinary(
-                        frame: frame,
-                        translationParams: null);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "MetadataSummary");
+                    ScriptFieldsBinaryCreateTranslation.FillBinaryMetadataSummaryCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ScriptFields_FieldIndex.MetadataSummary;
                 }
@@ -1644,6 +1656,11 @@ namespace Mutagen.Bethesda.Oblivion
         }
 
         public static partial ParseResult FillBinaryMetadataSummaryOldCustom(
+            MutagenFrame frame,
+            IScriptFields item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryMetadataSummaryCustom(
             MutagenFrame frame,
             IScriptFields item,
             PreviousParse lastParsed);

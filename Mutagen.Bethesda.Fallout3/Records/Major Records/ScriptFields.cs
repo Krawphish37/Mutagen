@@ -1,7 +1,9 @@
+using Mutagen.Bethesda.Fallout3.Internals;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Internals;
 using Noggog;
 using System.Diagnostics;
 
@@ -34,6 +36,46 @@ public partial class ScriptFields
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     ReadOnlyMemorySlice<byte>? IScriptFieldsGetter.CompiledScript => this.CompiledScript ?? default(ReadOnlyMemorySlice<byte>?);
     #endregion
+}
+
+partial class ScriptFieldsBinaryCreateTranslation
+{
+    public static partial void FillBinaryMetadataSummaryCustom(MutagenFrame frame, IScriptFields item, PreviousParse lastParsed)
+    {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MetadataSummary");
+        item.MetadataSummary.CopyInFromBinary(frame: frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+    }
+}
+
+partial class ScriptFieldsBinaryWriteTranslation
+{
+    /// <summary>
+    /// New Vegas doesn't run a script whose number of references isn't that of the SCRO and SCRV behind it, so it is the
+    /// list's own, as in the installed scripts of all three games that have compiled code.
+    /// </summary>
+    private static uint RefCount(IScriptFieldsGetter item)
+    {
+        var count = (uint)item.References.Count;
+        // Without compiled code there is nothing to run, and New Vegas doesn't compare them. Four installed ones say more than
+        // they hold (the end script of 15AD0D:FalloutNV.esm 1 with none), and that stays
+        return item.CompiledScript is { Length: > 0 } ? count : Math.Max(count, item.MetadataSummary.RefCount);
+    }
+
+    public static partial void WriteBinaryMetadataSummaryCustom(MutagenWriter writer, IScriptFieldsGetter item)
+    {
+        var summary = item.MetadataSummary;
+        using (HeaderExport.Subrecord(writer, RecordTypes.SCHR))
+        {
+            writer.Write(summary.Unknown);
+            writer.Write(RefCount(item));
+            ScriptMetaSummaryBinaryWriteTranslation.WriteBinaryCompiledSize(writer, summary);
+            // The number of variables isn't the list's: it differs from it in many of the games' own scripts
+            writer.Write(summary.VariableCount);
+            writer.Write((ushort)summary.Type);
+            writer.Write(summary.Enabled);
+        }
+    }
 }
 
 

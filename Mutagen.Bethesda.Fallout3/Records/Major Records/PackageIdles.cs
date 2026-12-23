@@ -4,6 +4,7 @@ using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Internals;
+using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
 
 namespace Mutagen.Bethesda.Fallout3;
@@ -20,6 +21,16 @@ public partial class PackageIdles
 
 partial class PackageIdlesBinaryCreateTranslation
 {
+    public static partial void FillBinaryAnimationCountCustom(MutagenFrame frame, IPackageIdles item, PreviousParse lastParsed)
+    {
+        // Kept to be read; what is written comes from the list, see below
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AnimationCount");
+        var subHeader = frame.ReadSubrecordHeader(RecordTypes.IDLC);
+        item.AnimationCount = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
+            reader: frame.SpawnWithLength(subHeader.ContentLength));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+    }
+
     public static partial void FillBinaryAnimationsCustom(MutagenFrame frame, IPackageIdles item, PreviousParse lastParsed)
     {
         var subFrame = frame.ReadSubrecord();
@@ -36,6 +47,28 @@ partial class PackageIdlesBinaryCreateTranslation
 
 partial class PackageIdlesBinaryWriteTranslation
 {
+    public static partial void WriteBinaryAnimationCountCustom(MutagenWriter writer, IPackageIdlesGetter item)
+    {
+        // The game reads the idles only when there are as many as this says, so it is the list's own count, also 0 for a
+        // list that was emptied (003FCF:Fallout3.esm holds 8). Without idles it is written only where it was
+        var count = item.Animations.Count;
+        if (count == 0 && item.AnimationCount == null) return;
+        if (count > byte.MaxValue)
+        {
+            throw new ArgumentException(
+                $"A package has room for {byte.MaxValue} idle animations, and {nameof(IPackageIdlesGetter.Animations)} holds {count}.");
+        }
+        using (HeaderExport.Subrecord(writer, RecordTypes.IDLC))
+        {
+            writer.Write((byte)count);
+            // As in an idle marker: 4 bytes on the 22 of Fallout 3 and 2 of New Vegas below form version 14, 1 on all others
+            if (writer.MetaData.FormVersion < 14)
+            {
+                writer.WriteZeros(3);
+            }
+        }
+    }
+
     public static partial void WriteBinaryAnimationsCustom(MutagenWriter writer, IPackageIdlesGetter item)
     {
         var anims = item.Animations;

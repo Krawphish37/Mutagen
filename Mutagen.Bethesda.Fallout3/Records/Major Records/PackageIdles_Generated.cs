@@ -1342,10 +1342,9 @@ namespace Mutagen.Bethesda.Fallout3
                 item.Flags,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.IDLF));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            PackageIdlesBinaryWriteTranslation.WriteBinaryAnimationCount(
                 writer: writer,
-                item: item.AnimationCount,
-                header: translationParams.ConvertToCustom(RecordTypes.IDLC));
+                item: item);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.TimerSetting,
@@ -1357,6 +1356,19 @@ namespace Mutagen.Bethesda.Fallout3
                 writer: writer,
                 item: item.Unknown,
                 header: translationParams.ConvertToCustom(RecordTypes.IDLB));
+        }
+
+        public static partial void WriteBinaryAnimationCountCustom(
+            MutagenWriter writer,
+            IPackageIdlesGetter item);
+
+        public static void WriteBinaryAnimationCount(
+            MutagenWriter writer,
+            IPackageIdlesGetter item)
+        {
+            WriteBinaryAnimationCountCustom(
+                writer: writer,
+                item: item);
         }
 
         public static partial void WriteBinaryAnimationsCustom(
@@ -1425,9 +1437,11 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.IDLC:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AnimationCount");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.AnimationCount = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "AnimationCount");
+                    PackageIdlesBinaryCreateTranslation.FillBinaryAnimationCountCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PackageIdles_FieldIndex.AnimationCount;
                 }
@@ -1461,6 +1475,11 @@ namespace Mutagen.Bethesda.Fallout3
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryAnimationCountCustom(
+            MutagenFrame frame,
+            IPackageIdles item,
+            PreviousParse lastParsed);
 
         public static partial void FillBinaryAnimationsCustom(
             MutagenFrame frame,

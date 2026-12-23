@@ -38,6 +38,34 @@ public partial class MagicEffect
     }
 }
 
+partial class MagicEffectBinaryCreateTranslation
+{
+    public static partial void FillBinaryDataCustom(MutagenFrame frame, IMagicEffectInternal item, PreviousParse lastParsed)
+    {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
+        item.Data = MagicEffectData.CreateFromBinary(frame: frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+    }
+}
+
+partial class MagicEffectBinaryWriteTranslation
+{
+    public static partial void WriteBinaryDataCustom(MutagenWriter writer, IMagicEffectGetter item)
+    {
+        if (item.Data is not { } data) return;
+        // The number of counter effects is that of the list, which stands behind DATA in a subrecord of its own (they agree on
+        // all 145 effects of Oblivion.esm), also 0 when it was emptied
+        var count = checked((ushort)(item.CounterEffects?.Count ?? 0));
+        if (data.CounterEffectCount != count)
+        {
+            var counted = data.DeepCopy();
+            counted.CounterEffectCount = count;
+            data = counted;
+        }
+        data.WriteToBinary(writer);
+    }
+}
+
 public partial class MagicEffectData
 {
     // DATA's third value holds a FormID when Use Weapon, Use Armor or Use Creature is set (every such effect of the
