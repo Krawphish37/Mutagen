@@ -277,7 +277,8 @@ public sealed record GameConstants
         mediumMasterFlag: null,
         encodings: new(NonTranslated: MutagenEncoding._1252, NonLocalized: MutagenEncoding._1252))
     {
-        OverriddenFormsExcludedParentTypes = [RecordTypes.WRLD],
+        // No dialogue lines: the ten add-ons of the two games that override records override 128 of them and list none
+        OverriddenFormsExcludedParentTypes = [RecordTypes.WRLD, RecordTypes.DIAL],
         ReservesLowFormIDs = true,
     };
 
