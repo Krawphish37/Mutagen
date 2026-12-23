@@ -2028,8 +2028,12 @@ namespace Mutagen.Bethesda.Starfield
         public ReadOnlyMemorySlice<Byte> NAM1 => _NAM1Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM1Location.Value, _package.MetaData.Constants) : UtilityTranslation.Zeros.Slice(0, 4);
         #endregion
         #region NAM2
-        private int? _NAM2Location;
-        public ReadOnlyMemorySlice<Byte> NAM2 => _NAM2Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM2Location.Value, _package.MetaData.Constants) : UtilityTranslation.Zeros.Slice(0, 4);
+        partial void NAM2CustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial ReadOnlyMemorySlice<Byte> GetNAM2Custom();
+        public ReadOnlyMemorySlice<Byte> NAM2 => GetNAM2Custom();
         #endregion
         #region NAM5
         private int? _NAM5Location;
@@ -2113,7 +2117,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM2:
                 {
-                    _NAM2Location = (stream.Position - offset);
+                    NAM2CustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)PlanetContentManagerTree_FieldIndex.NAM2;
                 }
                 case RecordTypeInts.NAM5:
