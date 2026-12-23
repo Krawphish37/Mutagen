@@ -669,4 +669,10 @@
       </List>
     </Fields>
   </Object>
+  <!-- The same data as LightAttachmentFormComponent. A Reflection, not raw bytes: the FormIDs in it have to follow into another plugin -->
+  <Object name="ObjectAttachmentFormComponent" objType="Subrecord" baseClass="AComponent" selectorValue="ObjectAttachmentFormComponent">
+    <Fields>
+      <RefDirect name="Reflection" refName="Reflection" overflowRecordType="XXXX" />
+    </Fields>
+  </Object>
 </Loqui>

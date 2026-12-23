@@ -7034,6 +7034,9 @@
     <Property name="Muscular" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Fat" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
   </Object>
+  <Object name="ObjectAttachmentFormComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
+    <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
+  </Object>
   <Object name="ObjectBounds" objType="Subrecord" recordTypes="OBND">
     <Property name="First" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
     <Property name="Second" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="12" length="12" />

@@ -7005,5 +7005,8 @@
     <Compile Include="Records\Major Records\LegendaryItemQualityMod_Generated.cs">
       <DependentUpon>LegendaryItem.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\ObjectAttachmentFormComponent_Generated.cs">
+      <DependentUpon>Component.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>
