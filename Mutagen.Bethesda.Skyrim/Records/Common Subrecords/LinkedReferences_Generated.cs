@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public LinkedReferences.VersioningBreaks Versioning { get; set; } = default(LinkedReferences.VersioningBreaks);
-        #endregion
         #region KeywordOrReference
         private readonly IFormLink<IKeywordLinkedReferenceGetter> _KeywordOrReference = new FormLink<IKeywordLinkedReferenceGetter>();
         public IFormLink<IKeywordLinkedReferenceGetter> KeywordOrReference
@@ -439,6 +436,28 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private LinkedReferences.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public LinkedReferences.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private LinkedReferences.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(LinkedReferences.VersioningBreaks);
+            if (!this.Reference.IsNull)
+            {
+                passed = LinkedReferences.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => LinkedReferencesCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => LinkedReferencesSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -975,7 +994,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.KeywordOrReference.SetTo(rhs.KeywordOrReference.FormKey);
             }
-            if (rhs.Versioning.HasFlag(LinkedReferences.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)LinkedReferences_FieldIndex.Reference) ?? true))
             {
                 item.Reference.SetTo(rhs.Reference.FormKey);

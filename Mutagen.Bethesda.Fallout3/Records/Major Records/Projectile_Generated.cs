@@ -296,9 +296,6 @@ namespace Mutagen.Bethesda.Fallout3
         #region SoundLevel
         public SoundLevel SoundLevel { get; set; } = default(SoundLevel);
         #endregion
-        #region DATADataTypeState
-        public Projectile.DATADataType DATADataTypeState { get; set; } = default(Projectile.DATADataType);
-        #endregion
 
         #region To String
 
@@ -1462,6 +1459,32 @@ namespace Mutagen.Bethesda.Fallout3
             Break0 = 1,
             Break1 = 2
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Projectile.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Projectile.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private Projectile.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(Projectile.DATADataType);
+            if (this.BouncyMult != default)
+            {
+                passed = Projectile.DATADataType.Break0 | Projectile.DATADataType.Break1;
+            }
+            else if (this.Rotation.X != 0 || this.Rotation.Y != 0 || this.Rotation.Z != 0)
+            {
+                passed = Projectile.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

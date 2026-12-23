@@ -12,6 +12,32 @@ public partial class ImageSpaceAdapter
         ModeBack = 0x02,
         NoSky = 0x04,
     }
+
+    // DNAM holds how many entries the lists of the record have. In an older record it ends before some of those counts,
+    // and the lists they are for have none (05986A:Fallout3.esm, 240 bytes: no count for MotionBlurStrength, and no NAM4;
+    // the same in all 38 short ones of Fallout3.esm and FalloutNV.esm). A list that gets an entry gets its count
+    partial void DNAMDataTypeStatePassedByHand(ref DNAMDataType passed)
+    {
+        if (MotionBlurStrength is { Count: > 0 })
+        {
+            passed |= DNAMDataType.Break0 | DNAMDataType.Break1 | DNAMDataType.Break2;
+        }
+        else if (FadeColor is { Count: > 0 })
+        {
+            passed |= DNAMDataType.Break0 | DNAMDataType.Break1;
+        }
+        else if (RadialBlurStrength is { Count: > 0 }
+            || RadialBlurRampUp is { Count: > 0 }
+            || RadialBlurStart is { Count: > 0 }
+            || RadialBlurRampDown is { Count: > 0 }
+            || RadialBlurDownStart is { Count: > 0 }
+            || DepthOfFieldStrength is { Count: > 0 }
+            || DepthOfFieldDistance is { Count: > 0 }
+            || DepthOfFieldRange is { Count: > 0 })
+        {
+            passed |= DNAMDataType.Break0;
+        }
+    }
 }
 
 partial class ImageSpaceAdapterBinaryCreateTranslation

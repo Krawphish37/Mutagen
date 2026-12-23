@@ -211,9 +211,6 @@ namespace Mutagen.Bethesda.Starfield
             }
         }
         #endregion
-        #region DATADataTypeState
-        public ProjectedDecal.DATADataType DATADataTypeState { get; set; } = default(ProjectedDecal.DATADataType);
-        #endregion
 
         #region To String
 
@@ -1162,6 +1159,28 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ProjectedDecal.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public ProjectedDecal.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private ProjectedDecal.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(ProjectedDecal.DATADataType);
+            if (this.UnknownData6 != default)
+            {
+                passed = ProjectedDecal.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => ProjectedDecalCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => ProjectedDecalSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => ProjectedDecalSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);

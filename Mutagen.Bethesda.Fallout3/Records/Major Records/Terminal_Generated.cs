@@ -197,9 +197,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #endregion
-        #region DNAMDataTypeState
-        public Terminal.DNAMDataType DNAMDataTypeState { get; set; } = default(Terminal.DNAMDataType);
-        #endregion
 
         #region To String
 
@@ -1012,6 +1009,28 @@ namespace Mutagen.Bethesda.Fallout3
         {
             Break0 = 1
         }
+        #region DNAMDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Terminal.DNAMDataType _DNAMDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Terminal.DNAMDataType DNAMDataTypeState
+        {
+            get => this._DNAMDataTypeState == default ? default : this._DNAMDataTypeState & ~this.DNAMDataTypeStatePassed();
+            set => this._DNAMDataTypeState = value;
+        }
+        private Terminal.DNAMDataType DNAMDataTypeStatePassed()
+        {
+            var passed = default(Terminal.DNAMDataType);
+            if (this.Unused != default)
+            {
+                passed = Terminal.DNAMDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

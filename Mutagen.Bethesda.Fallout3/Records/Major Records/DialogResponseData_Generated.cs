@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Fallout3
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public DialogResponseData.VersioningBreaks Versioning { get; set; } = default(DialogResponseData.VersioningBreaks);
-        #endregion
         #region EmotionType
         public DialogResponses.EmotionType EmotionType { get; set; } = default(DialogResponses.EmotionType);
         #endregion
@@ -647,6 +644,33 @@ namespace Mutagen.Bethesda.Fallout3
             Break0 = 1,
             Break1 = 2
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private DialogResponseData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public DialogResponseData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private DialogResponseData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(DialogResponseData.VersioningBreaks);
+            if (this.UseEmotionAnimation
+                || this.Unused3.Span.ContainsAnyExcept((byte)0))
+            {
+                passed = DialogResponseData.VersioningBreaks.Break0 | DialogResponseData.VersioningBreaks.Break1;
+            }
+            else if (!this.ResponseSound.IsNull)
+            {
+                passed = DialogResponseData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => DialogResponseDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => DialogResponseDataSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1279,12 +1303,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.Unused2 = rhs.Unused2.ToArray();
             }
-            if (rhs.Versioning.HasFlag(DialogResponseData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)DialogResponseData_FieldIndex.ResponseSound) ?? true))
             {
                 item.ResponseSound.SetTo(rhs.ResponseSound.FormKey);
             }
-            if (rhs.Versioning.HasFlag(DialogResponseData.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)DialogResponseData_FieldIndex.UseEmotionAnimation) ?? true))
             {
                 item.UseEmotionAnimation = rhs.UseEmotionAnimation;

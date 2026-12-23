@@ -224,6 +224,14 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="opensBreak" type="xs:boolean" default="true" >
+            <xs:annotation>
+              <xs:documentation>
+                For a field behind a Break. A value there normally takes away the mark that the file's data ended at the
+                break, so that the value is written. false: it doesn't, because the field is written whatever the breaks say.
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="fills" type="xs:string" >
             <xs:annotation>
               <xs:documentation>

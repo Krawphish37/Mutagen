@@ -53,9 +53,6 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public NavmeshGeometry.VersioningBreaks Versioning { get; set; } = default(NavmeshGeometry.VersioningBreaks);
-        #endregion
         #region NavmeshVersion
         public static readonly UInt32 NavmeshVersionDefault = 17;
         public UInt32 NavmeshVersion { get; set; } = NavmeshVersionDefault;
@@ -1506,6 +1503,28 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private NavmeshGeometry.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public NavmeshGeometry.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private NavmeshGeometry.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(NavmeshGeometry.VersioningBreaks);
+            if (this.Unknown3 != default)
+            {
+                passed = NavmeshGeometry.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => NavmeshGeometryCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => NavmeshGeometrySetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -2616,7 +2635,6 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if (rhs.Versioning.HasFlag(NavmeshGeometry.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.Unknown3) ?? true))
             {
                 item.Unknown3 = rhs.Unknown3;

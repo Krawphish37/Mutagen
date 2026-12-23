@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public PlacedObjectLighting.VersioningBreaks Versioning { get; set; } = default(PlacedObjectLighting.VersioningBreaks);
-        #endregion
         #region Fov90PlusMinus
         public Single Fov90PlusMinus { get; set; } = default(Single);
         #endregion
@@ -557,6 +554,32 @@ namespace Mutagen.Bethesda.Fallout4
             Break0 = 1,
             Break1 = 2
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private PlacedObjectLighting.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public PlacedObjectLighting.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private PlacedObjectLighting.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(PlacedObjectLighting.VersioningBreaks);
+            if (this.VolumetricIntensity != default)
+            {
+                passed = PlacedObjectLighting.VersioningBreaks.Break0 | PlacedObjectLighting.VersioningBreaks.Break1;
+            }
+            else if (this.NearClip != default)
+            {
+                passed = PlacedObjectLighting.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1151,12 +1174,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.ShadowDepthBias = rhs.ShadowDepthBias;
             }
-            if (rhs.Versioning.HasFlag(PlacedObjectLighting.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.NearClip) ?? true))
             {
                 item.NearClip = rhs.NearClip;
             }
-            if (rhs.Versioning.HasFlag(PlacedObjectLighting.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.VolumetricIntensity) ?? true))
             {
                 item.VolumetricIntensity = rhs.VolumetricIntensity;

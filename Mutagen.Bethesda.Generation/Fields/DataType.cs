@@ -3,6 +3,7 @@ using Loqui.Generation;
 using Mutagen.Bethesda.Generation.Modules.Plugin;
 using Mutagen.Bethesda.Plugins;
 using Noggog;
+using Noggog.StructuredStrings.CSharp;
 
 namespace Mutagen.Bethesda.Generation.Fields;
 
@@ -121,9 +122,16 @@ public class DataType : SetMarkerType
                         {
                             sb.AppendLine($"this.{this.StateName} &= ~{this.EnumName}.Absent;");
                         }
-                        foreach (var b in subField.EncounteredBreaks)
+                        // A field that the record's form version hasn't is not written, so it opens no break (Fallout4.esm,
+                        // MOVT 035B4C: 40 bytes of SPED grew by 28 zeros, and the value set was not among them)
+                        var gate = subField.EncounteredBreaks.Any() ? BreakMarks.VersionGate(this.ObjectGen, typical) : null;
+                        if (gate != null) sb.AppendLine($"if ({gate})");
+                        using (sb.CurlyBrace(doIt: gate != null))
                         {
-                            sb.AppendLine($"this.{this.StateName} &= ~{this.EnumName}.Break{b};");
+                            foreach (var b in subField.EncounteredBreaks)
+                            {
+                                sb.AppendLine($"this.{this.StateName} &= ~{this.EnumName}.Break{b};");
+                            }
                         }
                         if (subField.Range != null)
                         {

@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public EffectShaderData.VersioningBreaks Versioning { get; set; } = default(EffectShaderData.VersioningBreaks);
-        #endregion
         #region Flags
         public EffectShader.Flag Flags { get; set; } = default(EffectShader.Flag);
         #endregion
@@ -2248,6 +2245,59 @@ namespace Mutagen.Bethesda.Oblivion
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private EffectShaderData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public EffectShaderData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private EffectShaderData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(EffectShaderData.VersioningBreaks);
+            if (this.ParticleShaderSourceBlendMode != default
+                || this.ParticleShaderBlendOperation != default
+                || this.ParticleShaderZTestFunction != default
+                || this.ParticleShaderDestBlendMode != default
+                || this.ParticleShaderParticleBirthRampUpTime != default
+                || this.ParticleShaderFullParticleBirthTime != default
+                || this.ParticleShaderParticleBirthRampDownTime != default
+                || this.ParticleShaderFullParticleBirthRatio != default
+                || this.ParticleShaderPersistentParticleBirthRatio != default
+                || this.ParticleShaderParticleLifetime != default
+                || this.ParticleShaderParticleLifetimePlusMinus != default
+                || this.ParticleShaderInitialSpeedAlongNormal != default
+                || this.ParticleShaderAccelerationAlongNormal != default
+                || this.ParticleShaderInitialVelocity1 != default
+                || this.ParticleShaderInitialVelocity2 != default
+                || this.ParticleShaderInitialVelocity3 != default
+                || this.ParticleShaderAcceleration1 != default
+                || this.ParticleShaderAcceleration2 != default
+                || this.ParticleShaderAcceleration3 != default
+                || this.ParticleShaderScaleKey1 != default
+                || this.ParticleShaderScaleKey2 != default
+                || this.ParticleShaderScaleKey1Time != default
+                || this.ParticleShaderScaleKey2Time != default
+                || this.ColorKey1Color.ToArgb() != 0
+                || this.ColorKey2Color.ToArgb() != 0
+                || this.ColorKey3Color.ToArgb() != 0
+                || this.ColorKey1ColorAlpha != default
+                || this.ColorKey2ColorAlpha != default
+                || this.ColorKey3ColorAlpha != default
+                || this.ColorKey1ColorKeyTime != default
+                || this.ColorKey2ColorKeyTime != default
+                || this.ColorKey3ColorKeyTime != default)
+            {
+                passed = EffectShaderData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -3640,7 +3690,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.MembraneShaderDestBlendMode = rhs.MembraneShaderDestBlendMode;
             }
-            if (rhs.Versioning.HasFlag(EffectShaderData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)EffectShaderData_FieldIndex.ParticleShaderSourceBlendMode) ?? true))
             {
                 item.ParticleShaderSourceBlendMode = rhs.ParticleShaderSourceBlendMode;

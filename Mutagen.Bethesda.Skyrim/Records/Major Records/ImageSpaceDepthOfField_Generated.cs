@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public ImageSpaceDepthOfField.VersioningBreaks Versioning { get; set; } = default(ImageSpaceDepthOfField.VersioningBreaks);
-        #endregion
         #region Strength
         public Single Strength { get; set; } = default(Single);
         #endregion
@@ -557,6 +554,30 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ImageSpaceDepthOfField.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public ImageSpaceDepthOfField.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private ImageSpaceDepthOfField.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(ImageSpaceDepthOfField.VersioningBreaks);
+            if (this.Unknown != default
+                || this.BlurRadius != default
+                || this.Sky)
+            {
+                passed = ImageSpaceDepthOfField.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1147,7 +1168,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.Range = rhs.Range;
             }
-            if (rhs.Versioning.HasFlag(ImageSpaceDepthOfField.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)ImageSpaceDepthOfField_FieldIndex.Unknown) ?? true))
             {
                 item.Unknown = rhs.Unknown;

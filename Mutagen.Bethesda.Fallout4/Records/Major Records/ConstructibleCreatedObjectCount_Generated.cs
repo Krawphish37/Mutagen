@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public ConstructibleCreatedObjectCount.VersioningBreaks Versioning { get; set; } = default(ConstructibleCreatedObjectCount.VersioningBreaks);
-        #endregion
         #region Count
         public UInt16 Count { get; set; } = default(UInt16);
         #endregion
@@ -424,6 +421,28 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ConstructibleCreatedObjectCount.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public ConstructibleCreatedObjectCount.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private ConstructibleCreatedObjectCount.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(ConstructibleCreatedObjectCount.VersioningBreaks);
+            if (this.Priority != default)
+            {
+                passed = ConstructibleCreatedObjectCount.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -939,7 +958,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Count = rhs.Count;
             }
-            if (rhs.Versioning.HasFlag(ConstructibleCreatedObjectCount.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)ConstructibleCreatedObjectCount_FieldIndex.Priority) ?? true))
             {
                 item.Priority = rhs.Priority;
@@ -1063,8 +1081,20 @@ namespace Mutagen.Bethesda.Fallout4
             IConstructibleCreatedObjectCountGetter item,
             MutagenWriter writer)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer,
+                whole: false);
+        }
+
+        /// <param name="whole">Past its breaks, whatever they say: something is written right behind this object</param>
+        internal static void WriteEmbedded(
+            IConstructibleCreatedObjectCountGetter item,
+            MutagenWriter writer,
+            bool whole)
+        {
             writer.Write(item.Count);
-            if (!item.Versioning.HasFlag(ConstructibleCreatedObjectCount.VersioningBreaks.Break0))
+            if (whole || !item.Versioning.HasFlag(ConstructibleCreatedObjectCount.VersioningBreaks.Break0))
             {
                 writer.Write(item.Priority);
             }

@@ -41,6 +41,16 @@ public class MutagenFieldData
     public List<(float Version, VersionAction Action)> ModHeaderVersioning = new();
     public bool HasModHeaderVersioning => ModHeaderVersioning.Count > 0;
     public bool IsAfterBreak;
+    /// <summary>
+    /// Whether a value of this field, which stands behind a break, opens it (see <see cref="BreakMarks"/>). Off in xml
+    /// (opensBreak="false") for a field that is written whatever the breaks say
+    /// </summary>
+    public bool OpensBreak = true;
+    /// <summary>
+    /// For an object that is part of a longer one: when it is written whole, past its own breaks (see <see cref="BreakMarks"/>).
+    /// Null: it goes by its own
+    /// </summary>
+    public string? WriteWhole;
     public bool Circular;
     public bool NotDuplicate;
     public bool ShortCircuit;

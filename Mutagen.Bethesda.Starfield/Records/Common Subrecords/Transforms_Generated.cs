@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public Transforms.VersioningBreaks Versioning { get; set; } = default(Transforms.VersioningBreaks);
-        #endregion
         #region InventoryIcon
         private readonly IFormLink<ITransformGetter> _InventoryIcon = new FormLink<ITransformGetter>();
         public IFormLink<ITransformGetter> InventoryIcon
@@ -679,6 +676,28 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Transforms.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Transforms.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private Transforms.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(Transforms.VersioningBreaks);
+            if (!this.Unknown.IsNull)
+            {
+                passed = Transforms.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => TransformsCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => TransformsSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1335,7 +1354,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.MainGameUI.SetTo(rhs.MainGameUI.FormKey);
             }
-            if (rhs.Versioning.HasFlag(Transforms.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)Transforms_FieldIndex.Unknown) ?? true))
             {
                 item.Unknown.SetTo(rhs.Unknown.FormKey);

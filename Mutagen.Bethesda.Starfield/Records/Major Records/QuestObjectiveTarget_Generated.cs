@@ -83,9 +83,6 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region QSTADataTypeState
-        public QuestObjectiveTarget.QSTADataType QSTADataTypeState { get; set; } = default(QuestObjectiveTarget.QSTADataType);
-        #endregion
 
         #region To String
 
@@ -577,6 +574,28 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region QSTADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private QuestObjectiveTarget.QSTADataType _QSTADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public QuestObjectiveTarget.QSTADataType QSTADataTypeState
+        {
+            get => this._QSTADataTypeState == default ? default : this._QSTADataTypeState & ~this.QSTADataTypeStatePassed();
+            set => this._QSTADataTypeState = value;
+        }
+        private QuestObjectiveTarget.QSTADataType QSTADataTypeStatePassed()
+        {
+            var passed = default(QuestObjectiveTarget.QSTADataType);
+            if (!this.Keyword.IsNull)
+            {
+                passed = QuestObjectiveTarget.QSTADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation

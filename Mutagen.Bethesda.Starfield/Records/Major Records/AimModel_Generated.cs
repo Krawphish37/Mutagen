@@ -115,9 +115,6 @@ namespace Mutagen.Bethesda.Starfield
             }
         }
         #endregion
-        #region ANAMDataTypeState
-        public AimModel.ANAMDataType ANAMDataTypeState { get; set; } = default(AimModel.ANAMDataType);
-        #endregion
 
         #region To String
 
@@ -974,6 +971,28 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region ANAMDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private AimModel.ANAMDataType _ANAMDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public AimModel.ANAMDataType ANAMDataTypeState
+        {
+            get => this._ANAMDataTypeState == default ? default : this._ANAMDataTypeState & ~this.ANAMDataTypeStatePassed();
+            set => this._ANAMDataTypeState = value;
+        }
+        private AimModel.ANAMDataType ANAMDataTypeStatePassed()
+        {
+            var passed = default(AimModel.ANAMDataType);
+            if (this.ConeOfFireIgnoresMovement)
+            {
+                passed = AimModel.ANAMDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

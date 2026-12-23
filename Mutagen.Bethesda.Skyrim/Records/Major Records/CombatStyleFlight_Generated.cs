@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public CombatStyleFlight.VersioningBreaks Versioning { get; set; } = default(CombatStyleFlight.VersioningBreaks);
-        #endregion
         #region HoverChance
         public Single HoverChance { get; set; } = default(Single);
         #endregion
@@ -625,6 +622,43 @@ namespace Mutagen.Bethesda.Skyrim
             Break2 = 4,
             Break3 = 8
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private CombatStyleFlight.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public CombatStyleFlight.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private CombatStyleFlight.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(CombatStyleFlight.VersioningBreaks);
+            if (this.FlyingAttackChance != default)
+            {
+                passed = CombatStyleFlight.VersioningBreaks.Break0 | CombatStyleFlight.VersioningBreaks.Break1 | CombatStyleFlight.VersioningBreaks.Break2 | CombatStyleFlight.VersioningBreaks.Break3;
+            }
+            else if (this.PerchAttackChance != default
+                || this.PerchAttackTime != default)
+            {
+                passed = CombatStyleFlight.VersioningBreaks.Break0 | CombatStyleFlight.VersioningBreaks.Break1 | CombatStyleFlight.VersioningBreaks.Break2;
+            }
+            else if (this.HoverTime != default
+                || this.GroundAttackTime != default)
+            {
+                passed = CombatStyleFlight.VersioningBreaks.Break0 | CombatStyleFlight.VersioningBreaks.Break1;
+            }
+            else if (this.DiveBombChance != default
+                || this.GroundAttackChance != default)
+            {
+                passed = CombatStyleFlight.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1235,7 +1269,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.HoverChance = rhs.HoverChance;
             }
-            if (rhs.Versioning.HasFlag(CombatStyleFlight.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)CombatStyleFlight_FieldIndex.DiveBombChance) ?? true))
             {
                 item.DiveBombChance = rhs.DiveBombChance;
@@ -1244,7 +1277,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.GroundAttackChance = rhs.GroundAttackChance;
             }
-            if (rhs.Versioning.HasFlag(CombatStyleFlight.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)CombatStyleFlight_FieldIndex.HoverTime) ?? true))
             {
                 item.HoverTime = rhs.HoverTime;
@@ -1253,7 +1285,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.GroundAttackTime = rhs.GroundAttackTime;
             }
-            if (rhs.Versioning.HasFlag(CombatStyleFlight.VersioningBreaks.Break2)) return;
             if ((copyMask?.GetShouldTranslate((int)CombatStyleFlight_FieldIndex.PerchAttackChance) ?? true))
             {
                 item.PerchAttackChance = rhs.PerchAttackChance;
@@ -1262,7 +1293,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.PerchAttackTime = rhs.PerchAttackTime;
             }
-            if (rhs.Versioning.HasFlag(CombatStyleFlight.VersioningBreaks.Break3)) return;
             if ((copyMask?.GetShouldTranslate((int)CombatStyleFlight_FieldIndex.FlyingAttackChance) ?? true))
             {
                 item.FlyingAttackChance = rhs.FlyingAttackChance;

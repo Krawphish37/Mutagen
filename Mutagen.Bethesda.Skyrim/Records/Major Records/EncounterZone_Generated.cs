@@ -127,9 +127,6 @@ namespace Mutagen.Bethesda.Skyrim
             }
         }
         #endregion
-        #region DATADataTypeState
-        public EncounterZone.DATADataType DATADataTypeState { get; set; } = default(EncounterZone.DATADataType);
-        #endregion
 
         #region To String
 
@@ -658,6 +655,31 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private EncounterZone.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public EncounterZone.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private EncounterZone.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(EncounterZone.DATADataType);
+            if (this.Rank != default
+                || this.MinLevel != default
+                || this.Flags != default
+                || this.MaxLevel != default)
+            {
+                passed = EncounterZone.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

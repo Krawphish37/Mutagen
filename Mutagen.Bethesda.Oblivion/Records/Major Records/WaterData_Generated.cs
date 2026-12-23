@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public WaterData.VersioningBreaks Versioning { get; set; } = default(WaterData.VersioningBreaks);
-        #endregion
         #region WindVelocity
         public Single WindVelocity { get; set; } = default(Single);
         #endregion
@@ -1261,6 +1258,64 @@ namespace Mutagen.Bethesda.Oblivion
             Break2 = 4,
             Break3 = 8
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private WaterData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public WaterData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private WaterData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(WaterData.VersioningBreaks);
+            if (this.DisplacementSimulatorVelocity != default
+                || this.DisplacementSimulatorFalloff != default
+                || this.DisplacementSimulatorDampner != default
+                || this.DisplacementSimulatorStartingSize != default)
+            {
+                passed = WaterData.VersioningBreaks.Break0 | WaterData.VersioningBreaks.Break1 | WaterData.VersioningBreaks.Break2 | WaterData.VersioningBreaks.Break3;
+            }
+            else if (this.RainSimulatorForce != default
+                || this.RainSimulatorVelocity != default
+                || this.RainSimulatorFalloff != default
+                || this.RainSimulatorDampner != default
+                || this.RainSimulatorStartingSize != default
+                || this.DisplacementSimulatorForce != default)
+            {
+                passed = WaterData.VersioningBreaks.Break0 | WaterData.VersioningBreaks.Break1 | WaterData.VersioningBreaks.Break2;
+            }
+            else if (this.FogDistanceFarPlane != default
+                || this.ShallowColor.ToArgb() != 0
+                || this.DeepColor.ToArgb() != 0
+                || this.ReflectionColor.ToArgb() != 0
+                || this.TextureBlend != default
+                || this.Unknown.Span.ContainsAnyExcept((byte)0))
+            {
+                passed = WaterData.VersioningBreaks.Break0 | WaterData.VersioningBreaks.Break1;
+            }
+            else if (this.WindVelocity != default
+                || this.WindDirection != default
+                || this.WaveAmplitude != default
+                || this.WaveFrequency != default
+                || this.SunPower != default
+                || this.ReflectivityAmount != default
+                || this.FresnelAmount != default
+                || this.ScrollXSpeed != default
+                || this.ScrollYSpeed != default
+                || this.FogDistanceNearPlane != default)
+            {
+                passed = WaterData.VersioningBreaks.Break0;
+            }
+            this.VersioningPassedByHand(ref passed);
+            return passed;
+        }
+        partial void VersioningPassedByHand(ref WaterData.VersioningBreaks passed);
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -2133,7 +2188,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.Versioning = rhs.Versioning;
             }
-            if (rhs.Versioning.HasFlag(WaterData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.WindVelocity) ?? true))
             {
                 item.WindVelocity = rhs.WindVelocity;
@@ -2174,7 +2228,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.FogDistanceNearPlane = rhs.FogDistanceNearPlane;
             }
-            if (rhs.Versioning.HasFlag(WaterData.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.FogDistanceFarPlane) ?? true))
             {
                 item.FogDistanceFarPlane = rhs.FogDistanceFarPlane;
@@ -2199,7 +2252,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.Unknown = rhs.Unknown.ToArray();
             }
-            if (rhs.Versioning.HasFlag(WaterData.VersioningBreaks.Break2)) return;
             if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.RainSimulatorForce) ?? true))
             {
                 item.RainSimulatorForce = rhs.RainSimulatorForce;
@@ -2224,7 +2276,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.DisplacementSimulatorForce = rhs.DisplacementSimulatorForce;
             }
-            if (rhs.Versioning.HasFlag(WaterData.VersioningBreaks.Break3)) return;
             if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.DisplacementSimulatorVelocity) ?? true))
             {
                 item.DisplacementSimulatorVelocity = rhs.DisplacementSimulatorVelocity;

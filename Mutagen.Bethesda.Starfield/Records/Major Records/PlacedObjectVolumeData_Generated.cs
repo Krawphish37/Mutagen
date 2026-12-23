@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public PlacedObjectVolumeData.VersioningBreaks Versioning { get; set; } = default(PlacedObjectVolumeData.VersioningBreaks);
-        #endregion
         #region Unknown1
         private readonly IFormLink<IImageSpaceAdapterGetter> _Unknown1 = new FormLink<IImageSpaceAdapterGetter>();
         public IFormLink<IImageSpaceAdapterGetter> Unknown1
@@ -1113,6 +1110,28 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private PlacedObjectVolumeData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public PlacedObjectVolumeData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private PlacedObjectVolumeData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(PlacedObjectVolumeData.VersioningBreaks);
+            if (this.Unknown20 != default)
+            {
+                passed = PlacedObjectVolumeData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PlacedObjectVolumeDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => PlacedObjectVolumeDataSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -2011,7 +2030,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Unknown19 = rhs.Unknown19;
             }
-            if (rhs.Versioning.HasFlag(PlacedObjectVolumeData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown20) ?? true))
             {
                 item.Unknown20 = rhs.Unknown20;

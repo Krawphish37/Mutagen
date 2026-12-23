@@ -53,9 +53,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public CellLighting.VersioningBreaks Versioning { get; set; } = default(CellLighting.VersioningBreaks);
-        #endregion
         #region AmbientColor
         public Color AmbientColor { get; set; } = default(Color);
         #endregion
@@ -895,6 +892,32 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private CellLighting.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public CellLighting.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private CellLighting.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(CellLighting.VersioningBreaks);
+            if (this.FogFarColor.ToArgb() != 0
+                || this.FogMax != default
+                || this.LightFadeBegin != default
+                || this.LightFadeEnd != default
+                || this.Inherits != default)
+            {
+                passed = CellLighting.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1679,7 +1702,6 @@ namespace Mutagen.Bethesda.Skyrim
                     errorMask?.PopIndex();
                 }
             }
-            if (rhs.Versioning.HasFlag(CellLighting.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.FogFarColor) ?? true))
             {
                 item.FogFarColor = rhs.FogFarColor;
@@ -1851,9 +1873,10 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.FogPower);
             var AmbientColorsItem = item.AmbientColors;
-            ((AmbientColorsBinaryWriteTranslation)((IBinaryItem)AmbientColorsItem).BinaryWriteTranslator).Write(
+            AmbientColorsBinaryWriteTranslation.WriteEmbedded(
                 item: AmbientColorsItem,
-                writer: writer);
+                writer: writer,
+                whole: !item.Versioning.HasFlag(CellLighting.VersioningBreaks.Break0));
             if (!item.Versioning.HasFlag(CellLighting.VersioningBreaks.Break0))
             {
                 ColorBinaryTranslation.Instance.Write(

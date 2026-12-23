@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public PlacedObjectSpline.VersioningBreaks Versioning { get; set; } = default(PlacedObjectSpline.VersioningBreaks);
-        #endregion
         #region Slack
         public Single Slack { get; set; } = default(Single);
         #endregion
@@ -601,6 +598,33 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private PlacedObjectSpline.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public PlacedObjectSpline.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private PlacedObjectSpline.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(PlacedObjectSpline.VersioningBreaks);
+            if (this.IsWindDetachedEnd
+                || this.UnknownFloat1 != null
+                || this.UnknownFloat2 != null
+                || this.Unknown.Length > 0)
+            {
+                passed = PlacedObjectSpline.VersioningBreaks.Break0;
+            }
+            this.VersioningPassedByHand(ref passed);
+            return passed;
+        }
+        partial void VersioningPassedByHand(ref PlacedObjectSpline.VersioningBreaks passed);
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1213,7 +1237,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.HalfExtents = rhs.HalfExtents;
             }
-            if (rhs.Versioning.HasFlag(PlacedObjectSpline.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.IsWindDetachedEnd) ?? true))
             {
                 item.IsWindDetachedEnd = rhs.IsWindDetachedEnd;

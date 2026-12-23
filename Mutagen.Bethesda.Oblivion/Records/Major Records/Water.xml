@@ -46,7 +46,8 @@
       <Float name="DisplacementSimulatorFalloff" />
       <Float name="DisplacementSimulatorDampner" />
       <Float name="DisplacementSimulatorStartingSize" />
-      <UInt16 name="Damage" />
+      <!-- The last two bytes of every length, written by hand in front of a break that is set -->
+      <UInt16 name="Damage" opensBreak="false" />
     </Fields>
   </Object>
   <Object name="RelatedWaters" objType="Subrecord" recordType="GNAM">

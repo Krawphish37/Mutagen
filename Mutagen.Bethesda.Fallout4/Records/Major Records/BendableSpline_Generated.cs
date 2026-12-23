@@ -113,9 +113,6 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ITextureSetGetter> IBendableSplineGetter.Texture => this.Texture;
         #endregion
-        #region DNAMDataTypeState
-        public BendableSpline.DNAMDataType DNAMDataTypeState { get; set; } = default(BendableSpline.DNAMDataType);
-        #endregion
 
         #region To String
 
@@ -709,6 +706,28 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region DNAMDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private BendableSpline.DNAMDataType _DNAMDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public BendableSpline.DNAMDataType DNAMDataTypeState
+        {
+            get => this._DNAMDataTypeState == default ? default : this._DNAMDataTypeState & ~this.DNAMDataTypeStatePassed();
+            set => this._DNAMDataTypeState = value;
+        }
+        private BendableSpline.DNAMDataType DNAMDataTypeStatePassed()
+        {
+            var passed = default(BendableSpline.DNAMDataType);
+            if (this.WindFlexibility != default)
+            {
+                passed = BendableSpline.DNAMDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

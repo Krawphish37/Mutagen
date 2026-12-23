@@ -581,9 +581,6 @@ namespace Mutagen.Bethesda.Skyrim
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IRaceGetter> IRaceGetter.ArmorRace => this.ArmorRace;
         #endregion
-        #region DATADataTypeState
-        public Race.DATADataType DATADataTypeState { get; set; } = default(Race.DATADataType);
-        #endregion
 
         #region To String
 
@@ -4000,6 +3997,28 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Race.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Race.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private Race.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(Race.DATADataType);
+            if (!this.MountData.Equals(new MountData()))
+            {
+                passed = Race.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => RaceCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => RaceSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => RaceSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);

@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public CombatStyleData.VersioningBreaks Versioning { get; set; } = default(CombatStyleData.VersioningBreaks);
-        #endregion
         #region DodgePercentChance
         public Byte DodgePercentChance { get; set; } = default(Byte);
         public static RangeUInt8 DodgePercentChance_Range = new RangeUInt8(0, 100);
@@ -1808,6 +1805,48 @@ namespace Mutagen.Bethesda.Oblivion
             Break3 = 8,
             Break4 = 16
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private CombatStyleData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public CombatStyleData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private CombatStyleData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(CombatStyleData.VersioningBreaks);
+            if (this.RushingAttackPercentChance != default
+                || this.Unknown6.Span.ContainsAnyExcept((byte)0)
+                || this.RushingAttackDistanceMult != default)
+            {
+                passed = CombatStyleData.VersioningBreaks.Break0 | CombatStyleData.VersioningBreaks.Break1 | CombatStyleData.VersioningBreaks.Break2 | CombatStyleData.VersioningBreaks.Break3;
+            }
+            else if (this.RangedStandoffDistance != default
+                || this.GroupStandoffDistance != default)
+            {
+                passed = CombatStyleData.VersioningBreaks.Break0 | CombatStyleData.VersioningBreaks.Break1 | CombatStyleData.VersioningBreaks.Break2;
+            }
+            else if (this.SwitchDistanceMelee != default
+                || this.SwitchDistanceRanged != default
+                || this.BuffStandoffDistance != default)
+            {
+                passed = CombatStyleData.VersioningBreaks.Break0 | CombatStyleData.VersioningBreaks.Break1;
+            }
+            else if (this.RangeMultOptimal != default
+                || this.RangeMultMax != default)
+            {
+                passed = CombatStyleData.VersioningBreaks.Break0;
+            }
+            this.VersioningPassedByHand(ref passed);
+            return passed;
+        }
+        partial void VersioningPassedByHand(ref CombatStyleData.VersioningBreaks passed);
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -3018,7 +3057,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.Unknown5 = rhs.Unknown5.ToArray();
             }
-            if (rhs.Versioning.HasFlag(CombatStyleData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.RangeMultOptimal) ?? true))
             {
                 item.RangeMultOptimal = rhs.RangeMultOptimal;
@@ -3027,7 +3065,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.RangeMultMax = rhs.RangeMultMax;
             }
-            if (rhs.Versioning.HasFlag(CombatStyleData.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.SwitchDistanceMelee) ?? true))
             {
                 item.SwitchDistanceMelee = rhs.SwitchDistanceMelee;
@@ -3040,7 +3077,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.BuffStandoffDistance = rhs.BuffStandoffDistance;
             }
-            if (rhs.Versioning.HasFlag(CombatStyleData.VersioningBreaks.Break2)) return;
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.RangedStandoffDistance) ?? true))
             {
                 item.RangedStandoffDistance = rhs.RangedStandoffDistance;
@@ -3049,7 +3085,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.GroupStandoffDistance = rhs.GroupStandoffDistance;
             }
-            if (rhs.Versioning.HasFlag(CombatStyleData.VersioningBreaks.Break3)) return;
             if ((copyMask?.GetShouldTranslate((int)CombatStyleData_FieldIndex.RushingAttackPercentChance) ?? true))
             {
                 item.RushingAttackPercentChance = rhs.RushingAttackPercentChance;
@@ -3062,7 +3097,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.RushingAttackDistanceMult = rhs.RushingAttackDistanceMult;
             }
-            if (rhs.Versioning.HasFlag(CombatStyleData.VersioningBreaks.Break4)) return;
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

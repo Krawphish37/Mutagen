@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public FurnitureMarkerParameters.VersioningBreaks Versioning { get; set; } = default(FurnitureMarkerParameters.VersioningBreaks);
-        #endregion
         #region Enabled
         public Boolean Enabled { get; set; } = default(Boolean);
         #endregion
@@ -573,6 +570,33 @@ namespace Mutagen.Bethesda.Fallout4
             Break0 = 1,
             Break1 = 2
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private FurnitureMarkerParameters.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public FurnitureMarkerParameters.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private FurnitureMarkerParameters.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(FurnitureMarkerParameters.VersioningBreaks);
+            if (this.EntryTypes != default
+                || this.Unknown.Span.ContainsAnyExcept((byte)0))
+            {
+                passed = FurnitureMarkerParameters.VersioningBreaks.Break0 | FurnitureMarkerParameters.VersioningBreaks.Break1;
+            }
+            else if (!this.Keyword.IsNull)
+            {
+                passed = FurnitureMarkerParameters.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => FurnitureMarkerParametersCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => FurnitureMarkerParametersSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1158,12 +1182,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.RotationZ = rhs.RotationZ;
             }
-            if (rhs.Versioning.HasFlag(FurnitureMarkerParameters.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)FurnitureMarkerParameters_FieldIndex.Keyword) ?? true))
             {
                 item.Keyword.SetTo(rhs.Keyword.FormKey);
             }
-            if (rhs.Versioning.HasFlag(FurnitureMarkerParameters.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)FurnitureMarkerParameters_FieldIndex.EntryTypes) ?? true))
             {
                 item.EntryTypes = rhs.EntryTypes;
@@ -1291,6 +1313,18 @@ namespace Mutagen.Bethesda.Fallout4
             IFurnitureMarkerParametersGetter item,
             MutagenWriter writer)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer,
+                whole: false);
+        }
+
+        /// <param name="whole">Past its breaks, whatever they say: something is written right behind this object</param>
+        internal static void WriteEmbedded(
+            IFurnitureMarkerParametersGetter item,
+            MutagenWriter writer,
+            bool whole)
+        {
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Offset);
@@ -1299,12 +1333,12 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.RotationZ,
                 divisor: 57.295799255371094f,
                 multiplier: null);
-            if (!item.Versioning.HasFlag(FurnitureMarkerParameters.VersioningBreaks.Break0))
+            if (whole || !item.Versioning.HasFlag(FurnitureMarkerParameters.VersioningBreaks.Break0))
             {
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.Keyword);
-                if (!item.Versioning.HasFlag(FurnitureMarkerParameters.VersioningBreaks.Break1))
+                if (whole || !item.Versioning.HasFlag(FurnitureMarkerParameters.VersioningBreaks.Break1))
                 {
                     EnumBinaryTranslation<Furniture.EntryParameterType, MutagenFrame, MutagenWriter>.Instance.Write(
                         writer,

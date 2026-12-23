@@ -249,12 +249,6 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         CombatStyle.Flag? ICombatStyleGetter.Flags => this.Flags;
         #endregion
-        #region CSMEDataTypeState
-        public CombatStyle.CSMEDataType CSMEDataTypeState { get; set; } = default(CombatStyle.CSMEDataType);
-        #endregion
-        #region CSLRDataTypeState
-        public CombatStyle.CSLRDataType CSLRDataTypeState { get; set; } = default(CombatStyle.CSLRDataType);
-        #endregion
 
         #region To String
 
@@ -2136,12 +2130,60 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region CSMEDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private CombatStyle.CSMEDataType _CSMEDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public CombatStyle.CSMEDataType CSMEDataTypeState
+        {
+            get => this._CSMEDataTypeState == default ? default : this._CSMEDataTypeState & ~this.CSMEDataTypeStatePassed();
+            set => this._CSMEDataTypeState = value;
+        }
+        private CombatStyle.CSMEDataType CSMEDataTypeStatePassed()
+        {
+            var passed = default(CombatStyle.CSMEDataType);
+            if (this.MeleeAttackWhenStaggeredMult != default)
+            {
+                passed = CombatStyle.CSMEDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         [Flags]
         public enum CSLRDataType
         {
             Break0 = 1,
             Break1 = 2
         }
+        #region CSLRDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private CombatStyle.CSLRDataType _CSLRDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public CombatStyle.CSLRDataType CSLRDataTypeState
+        {
+            get => this._CSLRDataTypeState == default ? default : this._CSLRDataTypeState & ~this.CSLRDataTypeStatePassed();
+            set => this._CSLRDataTypeState = value;
+        }
+        private CombatStyle.CSLRDataType CSLRDataTypeStatePassed()
+        {
+            var passed = default(CombatStyle.CSLRDataType);
+            if (this.LongRangeRangeMult != default)
+            {
+                passed = CombatStyle.CSLRDataType.Break0 | CombatStyle.CSLRDataType.Break1;
+            }
+            else if (this.LongRangeWaitMult != default)
+            {
+                passed = CombatStyle.CSLRDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

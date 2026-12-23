@@ -53,9 +53,6 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public NavigationMapInfo.VersioningBreaks Versioning { get; set; } = default(NavigationMapInfo.VersioningBreaks);
-        #endregion
         #region NavigationMesh
         private readonly IFormLink<INavigationMeshGetter> _NavigationMesh = new FormLink<INavigationMeshGetter>();
         public IFormLink<INavigationMeshGetter> NavigationMesh
@@ -1041,6 +1038,34 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private NavigationMapInfo.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public NavigationMapInfo.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private NavigationMapInfo.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(NavigationMapInfo.VersioningBreaks);
+            if (this.Unknown2.Count > 0
+                || this.Unknown3 != null
+                || !this.PathingCell.Equals(new NavmeshPathingCell())
+                || this.Unknown5 != default
+                || this.Unknown.Length > 0)
+            {
+                passed = NavigationMapInfo.VersioningBreaks.Break0;
+            }
+            this.VersioningPassedByHand(ref passed);
+            return passed;
+        }
+        partial void VersioningPassedByHand(ref NavigationMapInfo.VersioningBreaks passed);
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => NavigationMapInfoCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => NavigationMapInfoSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1858,7 +1883,6 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if (rhs.Versioning.HasFlag(NavigationMapInfo.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown2) ?? true))
             {
                 errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.Unknown2);

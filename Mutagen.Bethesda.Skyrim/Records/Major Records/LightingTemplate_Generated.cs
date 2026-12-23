@@ -166,9 +166,6 @@ namespace Mutagen.Bethesda.Skyrim
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IAmbientColorsGetter? ILightingTemplateGetter.DirectionalAmbientColors => this.DirectionalAmbientColors;
         #endregion
-        #region DATADataTypeState
-        public LightingTemplate.DATADataType DATADataTypeState { get; set; } = default(LightingTemplate.DATADataType);
-        #endregion
 
         #region To String
 
@@ -1035,6 +1032,32 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private LightingTemplate.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public LightingTemplate.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private LightingTemplate.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(LightingTemplate.DATADataType);
+            if (this.FogFarColor.ToArgb() != 0
+                || this.FogMax != default
+                || this.LightFadeStartDistance != default
+                || this.LightFadeEndDistance != default
+                || this.Unknown != default)
+            {
+                passed = LightingTemplate.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
@@ -2360,10 +2383,10 @@ namespace Mutagen.Bethesda.Skyrim
                     writer: writer,
                     item: item.FogPower);
                 var AmbientColorsItem = item.AmbientColors;
-                ((AmbientColorsBinaryWriteTranslation)((IBinaryItem)AmbientColorsItem).BinaryWriteTranslator).Write(
+                AmbientColorsBinaryWriteTranslation.WriteEmbedded(
                     item: AmbientColorsItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: !item.DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0));
                 if (!item.DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0))
                 {
                     ColorBinaryTranslation.Instance.Write(

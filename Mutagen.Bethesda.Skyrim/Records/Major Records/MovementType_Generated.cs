@@ -127,9 +127,6 @@ namespace Mutagen.Bethesda.Skyrim
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IAnimationChangeThresholdsGetter? IMovementTypeGetter.AnimationChangeThresholds => this.AnimationChangeThresholds;
         #endregion
-        #region SPEDDataTypeState
-        public MovementType.SPEDDataType SPEDDataTypeState { get; set; } = default(MovementType.SPEDDataType);
-        #endregion
 
         #region To String
 
@@ -871,6 +868,28 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region SPEDDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MovementType.SPEDDataType _SPEDDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public MovementType.SPEDDataType SPEDDataTypeState
+        {
+            get => this._SPEDDataTypeState == default ? default : this._SPEDDataTypeState & ~this.SPEDDataTypeStatePassed();
+            set => this._SPEDDataTypeState = value;
+        }
+        private MovementType.SPEDDataType SPEDDataTypeStatePassed()
+        {
+            var passed = default(MovementType.SPEDDataType);
+            if (this.RotateWhileMovingRun != default)
+            {
+                passed = MovementType.SPEDDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

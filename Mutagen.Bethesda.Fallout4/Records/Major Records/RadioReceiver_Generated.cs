@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public RadioReceiver.VersioningBreaks Versioning { get; set; } = default(RadioReceiver.VersioningBreaks);
-        #endregion
         #region SoundModel
         private readonly IFormLink<ISoundOutputModelGetter> _SoundModel = new FormLink<ISoundOutputModelGetter>();
         public IFormLink<ISoundOutputModelGetter> SoundModel
@@ -531,6 +528,28 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private RadioReceiver.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public RadioReceiver.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private RadioReceiver.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(RadioReceiver.VersioningBreaks);
+            if (this.NoSignalStatic)
+            {
+                passed = RadioReceiver.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => RadioReceiverCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => RadioReceiverSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1117,7 +1136,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.StartsActive = rhs.StartsActive;
             }
-            if (rhs.Versioning.HasFlag(RadioReceiver.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)RadioReceiver_FieldIndex.NoSignalStatic) ?? true))
             {
                 item.NoSignalStatic = rhs.NoSignalStatic;

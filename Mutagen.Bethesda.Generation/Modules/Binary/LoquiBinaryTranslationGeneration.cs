@@ -106,6 +106,16 @@ public class LoquiBinaryTranslationGeneration : BinaryTranslationGeneration
                 }
                 using (sb.CurlyBrace(doIt: needsHeaderWrite))
                 {
+                    if (data.WriteWhole != null)
+                    {
+                        using (var args = sb.Call($"{this.Module.TranslationWriteClassName(loquiGen.TargetObjectGeneration)}.WriteEmbedded"))
+                        {
+                            args.Add($"item: {itemAccessor}");
+                            args.Add($"writer: {writerAccessor}");
+                            args.Add($"{BreakMarks.WholeParameter}: {data.WriteWhole}");
+                        }
+                        return;
+                    }
                     string line;
                     if (loquiGen.TargetObjectGeneration != null)
                     {

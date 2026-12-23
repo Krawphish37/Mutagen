@@ -81,9 +81,6 @@ namespace Mutagen.Bethesda.Fallout3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ReadOnlyMemorySlice<Byte>? IDebrisModelGetter.TextureFileHashes => this.TextureFileHashes;
         #endregion
-        #region DATADataTypeState
-        public DebrisModel.DATADataType DATADataTypeState { get; set; } = default(DebrisModel.DATADataType);
-        #endregion
 
         #region To String
 
@@ -508,6 +505,28 @@ namespace Mutagen.Bethesda.Fallout3
         {
             Break0 = 1
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private DebrisModel.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public DebrisModel.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private DebrisModel.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(DebrisModel.DATADataType);
+            if (this.HasCollision)
+            {
+                passed = DebrisModel.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation

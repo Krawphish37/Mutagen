@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public EnableParent.VersioningBreaks Versioning { get; set; } = default(EnableParent.VersioningBreaks);
-        #endregion
         #region Reference
         private readonly IFormLink<IPlacedGetter> _Reference = new FormLink<IPlacedGetter>();
         public IFormLink<IPlacedGetter> Reference
@@ -473,6 +470,29 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private EnableParent.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public EnableParent.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private EnableParent.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(EnableParent.VersioningBreaks);
+            if (this.Flags != default
+                || this.Unknown.Span.ContainsAnyExcept((byte)0))
+            {
+                passed = EnableParent.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => EnableParentCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => EnableParentSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1019,7 +1039,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Reference.SetTo(rhs.Reference.FormKey);
             }
-            if (rhs.Versioning.HasFlag(EnableParent.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)EnableParent_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

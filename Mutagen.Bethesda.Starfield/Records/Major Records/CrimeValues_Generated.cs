@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public CrimeValues.VersioningBreaks Versioning { get; set; } = default(CrimeValues.VersioningBreaks);
-        #endregion
         #region Arrest
         public Boolean Arrest { get; set; } = default(Boolean);
         #endregion
@@ -721,6 +718,28 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private CrimeValues.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public CrimeValues.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private CrimeValues.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(CrimeValues.VersioningBreaks);
+            if (this.SmuggleMultiplier != default)
+            {
+                passed = CrimeValues.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1409,7 +1428,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Piracy = rhs.Piracy;
             }
-            if (rhs.Versioning.HasFlag(CrimeValues.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)CrimeValues_FieldIndex.SmuggleMultiplier) ?? true))
             {
                 item.SmuggleMultiplier = rhs.SmuggleMultiplier;

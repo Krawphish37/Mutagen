@@ -87,9 +87,6 @@ namespace Mutagen.Bethesda.Fallout4
             }
         }
         #endregion
-        #region TENDDataTypeState
-        public NpcFaceTintingLayer.TENDDataType TENDDataTypeState { get; set; } = default(NpcFaceTintingLayer.TENDDataType);
-        #endregion
 
         #region To String
 
@@ -544,6 +541,29 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region TENDDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private NpcFaceTintingLayer.TENDDataType _TENDDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public NpcFaceTintingLayer.TENDDataType TENDDataTypeState
+        {
+            get => this._TENDDataTypeState == default ? default : this._TENDDataTypeState & ~this.TENDDataTypeStatePassed();
+            set => this._TENDDataTypeState = value;
+        }
+        private NpcFaceTintingLayer.TENDDataType TENDDataTypeStatePassed()
+        {
+            var passed = default(NpcFaceTintingLayer.TENDDataType);
+            if (this.Color.ToArgb() != 0
+                || this.TemplateColorIndex != default)
+            {
+                passed = NpcFaceTintingLayer.TENDDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation

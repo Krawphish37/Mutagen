@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public CrimeValues.VersioningBreaks Versioning { get; set; } = default(CrimeValues.VersioningBreaks);
-        #endregion
         #region Arrest
         public Boolean Arrest { get; set; } = default(Boolean);
         #endregion
@@ -689,6 +686,33 @@ namespace Mutagen.Bethesda.Skyrim
             Break0 = 1,
             Break1 = 2
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private CrimeValues.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public CrimeValues.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private CrimeValues.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(CrimeValues.VersioningBreaks);
+            if (this.Escape != default
+                || this.Werewolf != default)
+            {
+                passed = CrimeValues.VersioningBreaks.Break0 | CrimeValues.VersioningBreaks.Break1;
+            }
+            else if (this.StealMult != default)
+            {
+                passed = CrimeValues.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1351,12 +1375,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.Unknown = rhs.Unknown;
             }
-            if (rhs.Versioning.HasFlag(CrimeValues.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)CrimeValues_FieldIndex.StealMult) ?? true))
             {
                 item.StealMult = rhs.StealMult;
             }
-            if (rhs.Versioning.HasFlag(CrimeValues.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)CrimeValues_FieldIndex.Escape) ?? true))
             {
                 item.Escape = rhs.Escape;

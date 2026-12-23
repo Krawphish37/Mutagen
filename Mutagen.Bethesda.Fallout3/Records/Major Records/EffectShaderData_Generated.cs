@@ -53,9 +53,6 @@ namespace Mutagen.Bethesda.Fallout3
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public EffectShaderData.VersioningBreaks Versioning { get; set; } = default(EffectShaderData.VersioningBreaks);
-        #endregion
         #region Flags
         public EffectShaderData.Flag Flags { get; set; } = default(EffectShaderData.Flag);
         #endregion
@@ -2953,6 +2950,60 @@ namespace Mutagen.Bethesda.Fallout3
             Break3 = 8,
             Break4 = 16
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private EffectShaderData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public EffectShaderData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private EffectShaderData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(EffectShaderData.VersioningBreaks);
+            if (this.AddonModelsScaleInTime != default
+                || this.AddonModelsScaleOutTime != default)
+            {
+                passed = EffectShaderData.VersioningBreaks.Break0 | EffectShaderData.VersioningBreaks.Break1 | EffectShaderData.VersioningBreaks.Break2 | EffectShaderData.VersioningBreaks.Break3 | EffectShaderData.VersioningBreaks.Break4;
+            }
+            else if (this.AddonModelsFadeInTime != default
+                || this.AddonModelsFadeOutTime != default
+                || this.AddonModelsScaleStart != default
+                || this.AddonModelsScaleEnd != default)
+            {
+                passed = EffectShaderData.VersioningBreaks.Break0 | EffectShaderData.VersioningBreaks.Break1 | EffectShaderData.VersioningBreaks.Break2 | EffectShaderData.VersioningBreaks.Break3;
+            }
+            else if (this.HolesStartTime != default
+                || this.HolesEndTime != default
+                || this.HolesStartValue != default
+                || this.HolesEndValue != default
+                || this.EdgeWidth != default
+                || this.EdgeColor.ToArgb() != 0
+                || this.ExplosionWindSpeed != default
+                || this.TextureCountU != default
+                || this.TextureCountV != default)
+            {
+                passed = EffectShaderData.VersioningBreaks.Break0 | EffectShaderData.VersioningBreaks.Break1 | EffectShaderData.VersioningBreaks.Break2;
+            }
+            else if (!this.AddonModels.IsNull)
+            {
+                passed = EffectShaderData.VersioningBreaks.Break0 | EffectShaderData.VersioningBreaks.Break1;
+            }
+            else if (this.ParticleShaderInitialSpeedAlongNormalVariance != default
+                || this.ParticleShaderInitialRotation != default
+                || this.ParticleShaderInitialRotationVariance != default
+                || this.ParticleShaderRotationSpeed != default
+                || this.ParticleShaderRotationSpeedVariance != default)
+            {
+                passed = EffectShaderData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => EffectShaderDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => EffectShaderDataSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -4773,7 +4824,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.ColorKey3ColorKeyTime = rhs.ColorKey3ColorKeyTime;
             }
-            if (rhs.Versioning.HasFlag(EffectShaderData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)EffectShaderData_FieldIndex.ParticleShaderInitialSpeedAlongNormalVariance) ?? true))
             {
                 item.ParticleShaderInitialSpeedAlongNormalVariance = rhs.ParticleShaderInitialSpeedAlongNormalVariance;
@@ -4794,12 +4844,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.ParticleShaderRotationSpeedVariance = rhs.ParticleShaderRotationSpeedVariance;
             }
-            if (rhs.Versioning.HasFlag(EffectShaderData.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)EffectShaderData_FieldIndex.AddonModels) ?? true))
             {
                 item.AddonModels.SetTo(rhs.AddonModels.FormKey);
             }
-            if (rhs.Versioning.HasFlag(EffectShaderData.VersioningBreaks.Break2)) return;
             if ((copyMask?.GetShouldTranslate((int)EffectShaderData_FieldIndex.HolesStartTime) ?? true))
             {
                 item.HolesStartTime = rhs.HolesStartTime;
@@ -4836,7 +4884,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.TextureCountV = rhs.TextureCountV;
             }
-            if (rhs.Versioning.HasFlag(EffectShaderData.VersioningBreaks.Break3)) return;
             if ((copyMask?.GetShouldTranslate((int)EffectShaderData_FieldIndex.AddonModelsFadeInTime) ?? true))
             {
                 item.AddonModelsFadeInTime = rhs.AddonModelsFadeInTime;
@@ -4853,7 +4900,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.AddonModelsScaleEnd = rhs.AddonModelsScaleEnd;
             }
-            if (rhs.Versioning.HasFlag(EffectShaderData.VersioningBreaks.Break4)) return;
             if ((copyMask?.GetShouldTranslate((int)EffectShaderData_FieldIndex.AddonModelsScaleInTime) ?? true))
             {
                 item.AddonModelsScaleInTime = rhs.AddonModelsScaleInTime;

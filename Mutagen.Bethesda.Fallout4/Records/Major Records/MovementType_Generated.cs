@@ -132,7 +132,10 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._Unknown3;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                if (this.FormVersion < 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                }
                 this._Unknown3 = value;
             }
         }
@@ -145,8 +148,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._Unknown4;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion < 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._Unknown4 = value;
             }
         }
@@ -159,8 +165,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._Unknown5;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion < 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._Unknown5 = value;
             }
         }
@@ -173,8 +182,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._Unknown6;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion < 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._Unknown6 = value;
             }
         }
@@ -187,8 +199,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._Unknown7;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion < 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._Unknown7 = value;
             }
         }
@@ -201,8 +216,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._Unknown8;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion < 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._Unknown8 = value;
             }
         }
@@ -215,8 +233,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._Unknown9;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion < 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._Unknown9 = value;
             }
         }
@@ -229,8 +250,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._BackSprint;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._BackSprint = value;
             }
         }
@@ -243,8 +267,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._PitchStanding;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._PitchStanding = value;
             }
         }
@@ -257,8 +284,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._PitchWalk;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._PitchWalk = value;
             }
         }
@@ -271,8 +301,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._PitchRun;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._PitchRun = value;
             }
         }
@@ -285,8 +318,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._PitchSprint;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._PitchSprint = value;
             }
         }
@@ -299,8 +335,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._RollStanding;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._RollStanding = value;
             }
         }
@@ -313,8 +352,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._RollWalk;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._RollWalk = value;
             }
         }
@@ -327,8 +369,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._RollRun;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._RollRun = value;
             }
         }
@@ -341,8 +386,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._RollSprint;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._RollSprint = value;
             }
         }
@@ -355,8 +403,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._YawStanding;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._YawStanding = value;
             }
         }
@@ -369,8 +420,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._YawWalk;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._YawWalk = value;
             }
         }
@@ -383,8 +437,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._YawRun;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._YawRun = value;
             }
         }
@@ -397,8 +454,11 @@ namespace Mutagen.Bethesda.Fallout4
             get => this._YawSprint;
             set
             {
-                this.SPEDDataTypeState &= ~SPEDDataType.Break0;
-                this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                if (this.FormVersion >= 105)
+                {
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break0;
+                    this.SPEDDataTypeState &= ~SPEDDataType.Break1;
+                }
                 this._YawSprint = value;
             }
         }
@@ -423,9 +483,6 @@ namespace Mutagen.Bethesda.Fallout4
         public Single? FlightAngleGain { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Single? IMovementTypeGetter.FlightAngleGain => this.FlightAngleGain;
-        #endregion
-        #region SPEDDataTypeState
-        public MovementType.SPEDDataType SPEDDataTypeState { get; set; } = default(MovementType.SPEDDataType);
         #endregion
 
         #region To String
@@ -2009,6 +2066,50 @@ namespace Mutagen.Bethesda.Fallout4
             Break0 = 1,
             Break1 = 2
         }
+        #region SPEDDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MovementType.SPEDDataType _SPEDDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public MovementType.SPEDDataType SPEDDataTypeState
+        {
+            get => this._SPEDDataTypeState == default ? default : this._SPEDDataTypeState & ~this.SPEDDataTypeStatePassed();
+            set => this._SPEDDataTypeState = value;
+        }
+        private MovementType.SPEDDataType SPEDDataTypeStatePassed()
+        {
+            var passed = default(MovementType.SPEDDataType);
+            if ((this.FormVersion < 105 && this.Unknown4 != default)
+                || (this.FormVersion < 105 && this.Unknown5 != default)
+                || (this.FormVersion < 105 && this.Unknown6 != default)
+                || (this.FormVersion < 105 && this.Unknown7 != default)
+                || (this.FormVersion < 105 && this.Unknown8 != default)
+                || (this.FormVersion < 105 && this.Unknown9 != default)
+                || (this.FormVersion >= 105 && this.BackSprint != default)
+                || (this.FormVersion >= 105 && this.PitchStanding != default)
+                || (this.FormVersion >= 105 && this.PitchWalk != default)
+                || (this.FormVersion >= 105 && this.PitchRun != default)
+                || (this.FormVersion >= 105 && this.PitchSprint != default)
+                || (this.FormVersion >= 105 && this.RollStanding != default)
+                || (this.FormVersion >= 105 && this.RollWalk != default)
+                || (this.FormVersion >= 105 && this.RollRun != default)
+                || (this.FormVersion >= 105 && this.RollSprint != default)
+                || (this.FormVersion >= 105 && this.YawStanding != default)
+                || (this.FormVersion >= 105 && this.YawWalk != default)
+                || (this.FormVersion >= 105 && this.YawRun != default)
+                || (this.FormVersion >= 105 && this.YawSprint != default))
+            {
+                passed = MovementType.SPEDDataType.Break0 | MovementType.SPEDDataType.Break1;
+            }
+            else if (this.FormVersion < 105 && this.Unknown3 != default)
+            {
+                passed = MovementType.SPEDDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

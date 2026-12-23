@@ -140,6 +140,12 @@ public class PluginListBinaryTranslationGeneration : BinaryTranslationGeneration
 
         var allowDirectWrite = subTransl.AllowDirectWrite(objGen, list.SubTypeGeneration);
         var loqui = list.SubTypeGeneration as LoquiType;
+        // Entries that end early can't stand beside others in one subrecord: Fallout4.esm's COBJ 183FD4 has an INTV of 2
+        // bytes, and a second count behind it was read as the first one's priority
+        if (loqui != null && !subData.HasTrigger && BreakMarks.CanBePart(loqui.TargetObjectGeneration))
+        {
+            subData.WriteWhole = $"{itemAccessor} is {{ Count: > 1 }}";
+        }
         var listOfRecords = loqui == null
                             && listBinaryType == ListBinaryType.SubTrigger
                             && allowDirectWrite;

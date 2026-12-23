@@ -209,9 +209,6 @@ namespace Mutagen.Bethesda.Fallout3
             }
         }
         #endregion
-        #region DNAMDataTypeState
-        public ImageSpace.DNAMDataType DNAMDataTypeState { get; set; } = default(ImageSpace.DNAMDataType);
-        #endregion
 
         #region To String
 
@@ -1688,6 +1685,34 @@ namespace Mutagen.Bethesda.Fallout3
             Break0 = 1,
             Break1 = 2
         }
+        #region DNAMDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ImageSpace.DNAMDataType _DNAMDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public ImageSpace.DNAMDataType DNAMDataTypeState
+        {
+            get => this._DNAMDataTypeState == default ? default : this._DNAMDataTypeState & ~this.DNAMDataTypeStatePassed();
+            set => this._DNAMDataTypeState = value;
+        }
+        private ImageSpace.DNAMDataType DNAMDataTypeStatePassed()
+        {
+            var passed = default(ImageSpace.DNAMDataType);
+            if (this.Flags != default)
+            {
+                passed = ImageSpace.DNAMDataType.Break0 | ImageSpace.DNAMDataType.Break1;
+            }
+            else if (this.Unused1 != default
+                || this.Unused2 != default
+                || this.Unused3 != default)
+            {
+                passed = ImageSpace.DNAMDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

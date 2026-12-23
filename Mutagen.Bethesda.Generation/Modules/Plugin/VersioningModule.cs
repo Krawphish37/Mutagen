@@ -36,6 +36,8 @@ public class VersioningModule : GenerationModule
             elem.Add(new XAttribute(Loqui.Generation.Constants.ENUM_NAME, $"{obj.ObjectName}.{VersioningEnumName}"));
             elem.Add(new XAttribute("binary", nameof(BinaryGenerationType.NoGeneration)));
             elem.Add(new XAttribute(Loqui.Generation.Constants.NULLABLE, "false"));
+            // The property itself is written by BreakMarks
+            elem.Add(new XAttribute("generateClassMembers", "false"));
             var gen = await obj.LoadField(elem, requireName: true, add: false);
             if (gen.Failed) throw new ArgumentException();
             gen.Value.SetObjectGeneration(obj, setDefaults: true);
@@ -72,6 +74,11 @@ public class VersioningModule : GenerationModule
                 }
             }
         }
+        BreakMarks.GenerateProperty(
+            sb,
+            enumType: $"{obj.ObjectName}.{VersioningEnumName}",
+            propertyName: VersioningFieldName,
+            fields: BreakMarks.FieldsBehindBreaks(obj));
     }
 
     public override async Task PostLoad(ObjectGeneration obj)
@@ -96,6 +103,7 @@ public class VersioningModule : GenerationModule
         {
             data.CustomVersion = ushort.Parse(customVersion.Value);
         }
+        data.OpensBreak = node.GetAttribute("opensBreak", defaultVal: true);
         data.Versioning.AddRange(node.Elements(XName.Get("Versioning", LoquiGenerator.Namespace))
             .Select(versioning =>
                 (Version: versioning.GetAttribute<ushort>("formVersion", throwException: true),

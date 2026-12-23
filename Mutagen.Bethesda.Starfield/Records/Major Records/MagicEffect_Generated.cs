@@ -444,9 +444,6 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region DATADataTypeState
-        public MagicEffect.DATADataType DATADataTypeState { get; set; } = default(MagicEffect.DATADataType);
-        #endregion
 
         #region To String
 
@@ -2489,6 +2486,28 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MagicEffect.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public MagicEffect.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private MagicEffect.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(MagicEffect.DATADataType);
+            if (this.Unknown2.Span.ContainsAnyExcept((byte)0))
+            {
+                passed = MagicEffect.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => MagicEffectCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => MagicEffectSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => MagicEffectSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);

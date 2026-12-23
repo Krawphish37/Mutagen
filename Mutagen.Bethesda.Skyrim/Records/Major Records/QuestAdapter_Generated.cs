@@ -56,9 +56,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public QuestAdapter.VersioningBreaks Versioning { get; set; } = default(QuestAdapter.VersioningBreaks);
-        #endregion
         #region ExtraBindDataVersion
         public static readonly Byte ExtraBindDataVersionDefault = 2;
         public Byte ExtraBindDataVersion { get; set; } = ExtraBindDataVersionDefault;
@@ -642,6 +639,33 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private QuestAdapter.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public QuestAdapter.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private QuestAdapter.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(QuestAdapter.VersioningBreaks);
+            if (this.ExtraBindDataVersion != ExtraBindDataVersionDefault
+                || !string.IsNullOrEmpty(this.FileName)
+                || this.Fragments.Count > 0
+                || this.Aliases.Count > 0)
+            {
+                passed = QuestAdapter.VersioningBreaks.Break0;
+            }
+            this.VersioningPassedByHand(ref passed);
+            return passed;
+        }
+        partial void VersioningPassedByHand(ref QuestAdapter.VersioningBreaks passed);
+        #endregion
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => QuestAdapterCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => QuestAdapterSetterCommon.Instance.RemapLinks(this, mapping);
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => QuestAdapterCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
@@ -1313,7 +1337,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.Versioning = rhs.Versioning;
             }
-            if (rhs.Versioning.HasFlag(QuestAdapter.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)QuestAdapter_FieldIndex.ExtraBindDataVersion) ?? true))
             {
                 item.ExtraBindDataVersion = rhs.ExtraBindDataVersion;

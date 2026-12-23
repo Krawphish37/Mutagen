@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Fallout3
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public IdleAnimationData.VersioningBreaks Versioning { get; set; } = default(IdleAnimationData.VersioningBreaks);
-        #endregion
         #region AnimationGroupSection
         public IdleAnimation.AnimationGroupSection AnimationGroupSection { get; set; } = default(IdleAnimation.AnimationGroupSection);
         #endregion
@@ -655,6 +652,29 @@ namespace Mutagen.Bethesda.Fallout3
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private IdleAnimationData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public IdleAnimationData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private IdleAnimationData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(IdleAnimationData.VersioningBreaks);
+            if (this.NoAttacking
+                || this.Unused2 != default)
+            {
+                passed = IdleAnimationData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1303,7 +1323,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.ReplayDelay = rhs.ReplayDelay;
             }
-            if (rhs.Versioning.HasFlag(IdleAnimationData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)IdleAnimationData_FieldIndex.NoAttacking) ?? true))
             {
                 item.NoAttacking = rhs.NoAttacking;

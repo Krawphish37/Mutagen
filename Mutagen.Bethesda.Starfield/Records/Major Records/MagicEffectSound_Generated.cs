@@ -53,9 +53,6 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public MagicEffectSound.VersioningBreaks Versioning { get; set; } = default(MagicEffectSound.VersioningBreaks);
-        #endregion
         #region Type
         public MagicEffectSound.SoundType Type { get; set; } = default(MagicEffectSound.SoundType);
         #endregion
@@ -474,6 +471,28 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MagicEffectSound.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public MagicEffectSound.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private MagicEffectSound.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(MagicEffectSound.VersioningBreaks);
+            if (this.Unknown.Span.ContainsAnyExcept((byte)0))
+            {
+                passed = MagicEffectSound.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => MagicEffectSoundCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => MagicEffectSoundSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1049,7 +1068,6 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if (rhs.Versioning.HasFlag(MagicEffectSound.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)MagicEffectSound_FieldIndex.Unknown) ?? true))
             {
                 item.Unknown = rhs.Unknown.ToArray();

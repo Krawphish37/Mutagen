@@ -151,9 +151,6 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         AssetLinkGetter<Fallout4TextureAssetType>? IImageSpaceGetter.Lut => this.Lut;
         #endregion
-        #region DNAMDataTypeState
-        public ImageSpace.DNAMDataType DNAMDataTypeState { get; set; } = default(ImageSpace.DNAMDataType);
-        #endregion
 
         #region To String
 
@@ -1190,6 +1187,29 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region DNAMDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ImageSpace.DNAMDataType _DNAMDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public ImageSpace.DNAMDataType DNAMDataTypeState
+        {
+            get => this._DNAMDataTypeState == default ? default : this._DNAMDataTypeState & ~this.DNAMDataTypeStatePassed();
+            set => this._DNAMDataTypeState = value;
+        }
+        private ImageSpace.DNAMDataType DNAMDataTypeStatePassed()
+        {
+            var passed = default(ImageSpace.DNAMDataType);
+            if (this.DepthOfFieldVignetteRadius != default
+                || this.DepthOfFieldVignetteStrength != default)
+            {
+                passed = ImageSpace.DNAMDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => ImageSpaceCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => ImageSpaceSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => ImageSpaceSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);

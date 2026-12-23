@@ -168,9 +168,6 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
 
         #endregion
-        #region ENITDataTypeState
-        public ObjectEffect.ENITDataType ENITDataTypeState { get; set; } = default(ObjectEffect.ENITDataType);
-        #endregion
 
         #region To String
 
@@ -949,6 +946,28 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region ENITDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ObjectEffect.ENITDataType _ENITDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public ObjectEffect.ENITDataType ENITDataTypeState
+        {
+            get => this._ENITDataTypeState == default ? default : this._ENITDataTypeState & ~this.ENITDataTypeStatePassed();
+            set => this._ENITDataTypeState = value;
+        }
+        private ObjectEffect.ENITDataType ENITDataTypeStatePassed()
+        {
+            var passed = default(ObjectEffect.ENITDataType);
+            if (!this.WornRestrictions.IsNull)
+            {
+                passed = ObjectEffect.ENITDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

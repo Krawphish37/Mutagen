@@ -1090,9 +1090,6 @@ namespace Mutagen.Bethesda.Fallout3
         #region SoundLevel
         public SoundLevel SoundLevel { get; set; } = default(SoundLevel);
         #endregion
-        #region DNAMDataTypeState
-        public Weapon.DNAMDataType DNAMDataTypeState { get; set; } = default(Weapon.DNAMDataType);
-        #endregion
 
         #region To String
 
@@ -5167,6 +5164,71 @@ namespace Mutagen.Bethesda.Fallout3
             Break6 = 64,
             Break7 = 128
         }
+        #region DNAMDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Weapon.DNAMDataType _DNAMDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Weapon.DNAMDataType DNAMDataTypeState
+        {
+            get => this._DNAMDataTypeState == default ? default : this._DNAMDataTypeState & ~this.DNAMDataTypeStatePassed();
+            set => this._DNAMDataTypeState = value;
+        }
+        private Weapon.DNAMDataType DNAMDataTypeStatePassed()
+        {
+            var passed = default(Weapon.DNAMDataType);
+            if (this.SkillReq != default)
+            {
+                passed = Weapon.DNAMDataType.Break0 | Weapon.DNAMDataType.Break1 | Weapon.DNAMDataType.Break2 | Weapon.DNAMDataType.Break3 | Weapon.DNAMDataType.Break4 | Weapon.DNAMDataType.Break5 | Weapon.DNAMDataType.Break6 | Weapon.DNAMDataType.Break7;
+            }
+            else if (this.ImpulseDist != default)
+            {
+                passed = Weapon.DNAMDataType.Break0 | Weapon.DNAMDataType.Break1 | Weapon.DNAMDataType.Break2 | Weapon.DNAMDataType.Break3 | Weapon.DNAMDataType.Break4 | Weapon.DNAMDataType.Break5 | Weapon.DNAMDataType.Break6;
+            }
+            else if (this.KillImpulse != default
+                || this.ValueBMod1 != default
+                || this.ValueBMod2 != default
+                || this.ValueBMod3 != default)
+            {
+                passed = Weapon.DNAMDataType.Break0 | Weapon.DNAMDataType.Break1 | Weapon.DNAMDataType.Break2 | Weapon.DNAMDataType.Break3 | Weapon.DNAMDataType.Break4 | Weapon.DNAMDataType.Break5;
+            }
+            else if (this.DnamUnknown1 != default
+                || this.ReloadAnimationMod != default
+                || this.DnamUnknown2 != default
+                || this.RegenRate != default)
+            {
+                passed = Weapon.DNAMDataType.Break0 | Weapon.DNAMDataType.Break1 | Weapon.DNAMDataType.Break2 | Weapon.DNAMDataType.Break3 | Weapon.DNAMDataType.Break4;
+            }
+            else if (this.PowerAttackAnimationOverride != PowerAttackAnimationOverrideDefault
+                || this.StrengthReq != default)
+            {
+                passed = Weapon.DNAMDataType.Break0 | Weapon.DNAMDataType.Break1 | Weapon.DNAMDataType.Break2 | Weapon.DNAMDataType.Break3;
+            }
+            else if (this.DnamUnknownFloat != default
+                || this.EffectMod1 != default
+                || this.EffectMod2 != default
+                || this.EffectMod3 != default
+                || this.ValueAMod1 != default
+                || this.ValueAMod2 != default
+                || this.ValueAMod3 != default)
+            {
+                passed = Weapon.DNAMDataType.Break0 | Weapon.DNAMDataType.Break1 | Weapon.DNAMDataType.Break2;
+            }
+            else if (this.SightUsage != default
+                || this.SemiAutomaticFireDelayMin != default
+                || this.SemiAutomaticFireDelayMax != default)
+            {
+                passed = Weapon.DNAMDataType.Break0 | Weapon.DNAMDataType.Break1;
+            }
+            else if (this.ResistType != default)
+            {
+                passed = Weapon.DNAMDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

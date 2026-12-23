@@ -53,9 +53,6 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public CellLighting.VersioningBreaks Versioning { get; set; } = default(CellLighting.VersioningBreaks);
-        #endregion
         #region AmbientColor
         public Color AmbientColor { get; set; } = default(Color);
         #endregion
@@ -1260,6 +1257,44 @@ namespace Mutagen.Bethesda.Fallout4
             Break1 = 2,
             Break2 = 4
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private CellLighting.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public CellLighting.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private CellLighting.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(CellLighting.VersioningBreaks);
+            if (this.FarHeightMid != default
+                || this.FarHeightRange != default)
+            {
+                passed = CellLighting.VersioningBreaks.Break0 | CellLighting.VersioningBreaks.Break1 | CellLighting.VersioningBreaks.Break2;
+            }
+            else if (this.FogNearScale != default
+                || this.FogFarScale != default
+                || this.FogHighNearScale != default
+                || this.FogHighFarScale != default)
+            {
+                passed = CellLighting.VersioningBreaks.Break0 | CellLighting.VersioningBreaks.Break1;
+            }
+            else if (this.NearHeightMid != default
+                || this.NearHeightRange != default
+                || this.ForColorHighNear.ToArgb() != 0
+                || this.ForColorHighFar.ToArgb() != 0
+                || this.HighDensityScale != default)
+            {
+                passed = CellLighting.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -2218,7 +2253,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Inherits = rhs.Inherits;
             }
-            if (rhs.Versioning.HasFlag(CellLighting.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.NearHeightMid) ?? true))
             {
                 item.NearHeightMid = rhs.NearHeightMid;
@@ -2239,7 +2273,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.HighDensityScale = rhs.HighDensityScale;
             }
-            if (rhs.Versioning.HasFlag(CellLighting.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.FogNearScale) ?? true))
             {
                 item.FogNearScale = rhs.FogNearScale;
@@ -2256,7 +2289,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.FogHighFarScale = rhs.FogHighFarScale;
             }
-            if (rhs.Versioning.HasFlag(CellLighting.VersioningBreaks.Break2)) return;
             if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.FarHeightMid) ?? true))
             {
                 item.FarHeightMid = rhs.FarHeightMid;

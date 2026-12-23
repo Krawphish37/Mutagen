@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public WorldspaceMap.VersioningBreaks Versioning { get; set; } = default(WorldspaceMap.VersioningBreaks);
-        #endregion
         #region UsableDimensions
         public P2Int UsableDimensions { get; set; } = default(P2Int);
         #endregion
@@ -556,6 +553,30 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private WorldspaceMap.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public WorldspaceMap.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private WorldspaceMap.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(WorldspaceMap.VersioningBreaks);
+            if (this.CameraMinHeight != default
+                || this.CameraMaxHeight != default
+                || this.CameraInitialPitch != default)
+            {
+                passed = WorldspaceMap.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1146,7 +1167,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.SoutheastCellCoords = rhs.SoutheastCellCoords;
             }
-            if (rhs.Versioning.HasFlag(WorldspaceMap.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)WorldspaceMap_FieldIndex.CameraMinHeight) ?? true))
             {
                 item.CameraMinHeight = rhs.CameraMinHeight;

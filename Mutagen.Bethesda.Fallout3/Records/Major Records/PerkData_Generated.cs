@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Fallout3
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public PerkData.VersioningBreaks Versioning { get; set; } = default(PerkData.VersioningBreaks);
-        #endregion
         #region IsTrait
         public Boolean IsTrait { get; set; } = default(Boolean);
         #endregion
@@ -523,6 +520,28 @@ namespace Mutagen.Bethesda.Fallout3
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private PerkData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public PerkData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private PerkData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(PerkData.VersioningBreaks);
+            if (this.IsHidden)
+            {
+                passed = PerkData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1103,7 +1122,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.IsPlayable = rhs.IsPlayable;
             }
-            if (rhs.Versioning.HasFlag(PerkData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)PerkData_FieldIndex.IsHidden) ?? true))
             {
                 item.IsHidden = rhs.IsHidden;

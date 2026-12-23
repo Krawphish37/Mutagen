@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public CriticalData.VersioningBreaks Versioning { get; set; } = default(CriticalData.VersioningBreaks);
-        #endregion
         #region Damage
         public UInt16 Damage { get; set; } = default(UInt16);
         #endregion
@@ -638,6 +635,29 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private CriticalData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public CriticalData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private CriticalData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(CriticalData.VersioningBreaks);
+            if (!this.Effect.IsNull
+                || this.Unused4 != default)
+            {
+                passed = CriticalData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => CriticalDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => CriticalDataSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1274,7 +1294,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.Unused3 = rhs.Unused3;
             }
-            if (rhs.Versioning.HasFlag(CriticalData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)CriticalData_FieldIndex.Effect) ?? true))
             {
                 item.Effect.SetTo(rhs.Effect.FormKey);

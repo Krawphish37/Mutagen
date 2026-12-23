@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public ScriptEffectData.VersioningBreaks Versioning { get; set; } = default(ScriptEffectData.VersioningBreaks);
-        #endregion
         #region Script
         private readonly IFormLink<IScriptGetter> _Script = new FormLink<IScriptGetter>();
         public IFormLink<IScriptGetter> Script
@@ -547,6 +544,34 @@ namespace Mutagen.Bethesda.Oblivion
             Break0 = 1,
             Break1 = 2
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ScriptEffectData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public ScriptEffectData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private ScriptEffectData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(ScriptEffectData.VersioningBreaks);
+            if (this.Flags != default
+                || this.Unknown.Span.ContainsAnyExcept((byte)0))
+            {
+                passed = ScriptEffectData.VersioningBreaks.Break0 | ScriptEffectData.VersioningBreaks.Break1;
+            }
+            else if (this.MagicSchool != default
+                || this.VisualEffect.EDID != RecordType.Null)
+            {
+                passed = ScriptEffectData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ScriptEffectDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => ScriptEffectDataSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1121,7 +1146,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.Script.SetTo(rhs.Script.FormKey);
             }
-            if (rhs.Versioning.HasFlag(ScriptEffectData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)ScriptEffectData_FieldIndex.MagicSchool) ?? true))
             {
                 item.MagicSchool = rhs.MagicSchool;
@@ -1130,7 +1154,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.VisualEffect.SetTo(rhs.VisualEffect.EDID);
             }
-            if (rhs.Versioning.HasFlag(ScriptEffectData.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)ScriptEffectData_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

@@ -6706,95 +6706,95 @@ namespace Mutagen.Bethesda.Starfield
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.NAM0)))
             {
                 var SkyUpperColorItem = item.SkyUpperColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)SkyUpperColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: SkyUpperColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var FogNearColorItem = item.FogNearColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)FogNearColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: FogNearColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var UnknownColorItem = item.UnknownColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)UnknownColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: UnknownColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var AmbientColorItem = item.AmbientColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)AmbientColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: AmbientColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var SunlightColorItem = item.SunlightColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)SunlightColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: SunlightColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var SunColorItem = item.SunColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)SunColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: SunColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var StarsColorItem = item.StarsColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)StarsColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: StarsColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var SkyLowerColorItem = item.SkyLowerColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)SkyLowerColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: SkyLowerColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var HorizonColorItem = item.HorizonColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)HorizonColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: HorizonColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var EffectLightingColorItem = item.EffectLightingColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)EffectLightingColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: EffectLightingColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var CloudLodDiffuseColorItem = item.CloudLodDiffuseColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)CloudLodDiffuseColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: CloudLodDiffuseColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var CloudLodAmbientColorItem = item.CloudLodAmbientColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)CloudLodAmbientColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: CloudLodAmbientColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var FogFarColorItem = item.FogFarColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)FogFarColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: FogFarColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var SkyStaticsColorItem = item.SkyStaticsColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)SkyStaticsColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: SkyStaticsColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var WaterMultiplierColorItem = item.WaterMultiplierColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)WaterMultiplierColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: WaterMultiplierColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var SunGlareColorItem = item.SunGlareColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)SunGlareColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: SunGlareColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var MoonGlareColorItem = item.MoonGlareColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)MoonGlareColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: MoonGlareColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var FogNearHighItem = item.FogNearHigh;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)FogNearHighItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: FogNearHighItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var FogFarHighItem = item.FogFarHigh;
                 ((WeatherColorBinaryWriteTranslation)((IBinaryItem)FogFarHighItem).BinaryWriteTranslator).Write(
                     item: FogFarHighItem,

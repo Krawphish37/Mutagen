@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public LockInformation.VersioningBreaks Versioning { get; set; } = default(LockInformation.VersioningBreaks);
-        #endregion
         #region LockLevel
         public Byte LockLevel { get; set; } = default(Byte);
         #endregion
@@ -588,6 +585,28 @@ namespace Mutagen.Bethesda.Oblivion
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private LockInformation.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public LockInformation.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private LockInformation.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(LockInformation.VersioningBreaks);
+            if (this.Unknown2.Length > 0)
+            {
+                passed = LockInformation.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => LockInformationCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => LockInformationSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1192,7 +1211,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.Unknown = rhs.Unknown.ToArray();
             }
-            if (rhs.Versioning.HasFlag(LockInformation.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)LockInformation_FieldIndex.Unknown2) ?? true))
             {
                 item.Unknown2 = rhs.Unknown2.ToArray();

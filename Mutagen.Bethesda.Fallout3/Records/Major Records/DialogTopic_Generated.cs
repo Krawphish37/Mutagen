@@ -176,9 +176,6 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #endregion
-        #region DATADataTypeState
-        public DialogTopic.DATADataType DATADataTypeState { get; set; } = default(DialogTopic.DATADataType);
-        #endregion
 
         #region To String
 
@@ -1219,6 +1216,28 @@ namespace Mutagen.Bethesda.Fallout3
         {
             Break0 = 1
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private DialogTopic.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public DialogTopic.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private DialogTopic.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(DialogTopic.DATADataType);
+            if (this.Flags != default)
+            {
+                passed = DialogTopic.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         [DebuggerStepThrough]
         void IMajorRecordEnumerable.Remove(FormKey formKey) => this.Remove(formKey);
         #pragma warning disable CS0618 // Type or member is obsolete

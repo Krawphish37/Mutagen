@@ -220,9 +220,6 @@ namespace Mutagen.Bethesda.Skyrim
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         CombatStyle.Flag? ICombatStyleGetter.Flags => this.Flags;
         #endregion
-        #region CSGDDataTypeState
-        public CombatStyle.CSGDDataType CSGDDataTypeState { get; set; } = default(CombatStyle.CSGDDataType);
-        #endregion
 
         #region To String
 
@@ -1070,6 +1067,38 @@ namespace Mutagen.Bethesda.Skyrim
             Break0 = 1,
             Break1 = 2
         }
+        #region CSGDDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private CombatStyle.CSGDDataType _CSGDDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public CombatStyle.CSGDDataType CSGDDataTypeState
+        {
+            get => this._CSGDDataTypeState == default ? default : this._CSGDDataTypeState & ~this.CSGDDataTypeStatePassed();
+            set => this._CSGDDataTypeState = value;
+        }
+        private CombatStyle.CSGDDataType CSGDDataTypeStatePassed()
+        {
+            var passed = default(CombatStyle.CSGDDataType);
+            if (this.EquipmentScoreMultStaff != default
+                || this.AvoidThreatChance != default)
+            {
+                passed = CombatStyle.CSGDDataType.Break0 | CombatStyle.CSGDDataType.Break1;
+            }
+            else if (this.GroupOffensiveMult != default
+                || this.EquipmentScoreMultMelee != default
+                || this.EquipmentScoreMultMagic != default
+                || this.EquipmentScoreMultRanged != default
+                || this.EquipmentScoreMultShout != default
+                || this.EquipmentScoreMultUnarmed != default)
+            {
+                passed = CombatStyle.CSGDDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

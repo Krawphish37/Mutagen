@@ -391,9 +391,6 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         INavmeshGeometryGetter? IFurnitureGetter.NavmeshGeometry => this.NavmeshGeometry;
         #endregion
-        #region WBDTDataTypeState
-        public Furniture.WBDTDataType WBDTDataTypeState { get; set; } = default(Furniture.WBDTDataType);
-        #endregion
 
         #region To String
 
@@ -2076,6 +2073,28 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region WBDTDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Furniture.WBDTDataType _WBDTDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Furniture.WBDTDataType WBDTDataTypeState
+        {
+            get => this._WBDTDataTypeState == default ? default : this._WBDTDataTypeState & ~this.WBDTDataTypeStatePassed();
+            set => this._WBDTDataTypeState = value;
+        }
+        private Furniture.WBDTDataType WBDTDataTypeStatePassed()
+        {
+            var passed = default(Furniture.WBDTDataType);
+            if (this.UsesSkill != null)
+            {
+                passed = Furniture.WBDTDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => FurnitureCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => FurnitureSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => FurnitureSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);

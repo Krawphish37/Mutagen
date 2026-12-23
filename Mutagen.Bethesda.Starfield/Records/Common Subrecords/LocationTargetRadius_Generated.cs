@@ -53,9 +53,6 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public LocationTargetRadius.VersioningBreaks Versioning { get; set; } = default(LocationTargetRadius.VersioningBreaks);
-        #endregion
         #region Radius
         public Single Radius { get; set; } = default(Single);
         #endregion
@@ -461,6 +458,28 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private LocationTargetRadius.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public LocationTargetRadius.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private LocationTargetRadius.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(LocationTargetRadius.VersioningBreaks);
+            if (this.CollectionIndex != default)
+            {
+                passed = LocationTargetRadius.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => LocationTargetRadiusCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => LocationTargetRadiusSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1028,7 +1047,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Radius = rhs.Radius;
             }
-            if (rhs.Versioning.HasFlag(LocationTargetRadius.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)LocationTargetRadius_FieldIndex.CollectionIndex) ?? true))
             {
                 item.CollectionIndex = rhs.CollectionIndex;
@@ -1152,13 +1170,25 @@ namespace Mutagen.Bethesda.Starfield
             ILocationTargetRadiusGetter item,
             MutagenWriter writer)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer,
+                whole: false);
+        }
+
+        /// <param name="whole">Past its breaks, whatever they say: something is written right behind this object</param>
+        internal static void WriteEmbedded(
+            ILocationTargetRadiusGetter item,
+            MutagenWriter writer,
+            bool whole)
+        {
             LocationTargetRadiusBinaryWriteTranslation.WriteBinaryTarget(
                 writer: writer,
                 item: item);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Radius);
-            if (!item.Versioning.HasFlag(LocationTargetRadius.VersioningBreaks.Break0))
+            if (whole || !item.Versioning.HasFlag(LocationTargetRadius.VersioningBreaks.Break0))
             {
                 writer.Write(item.CollectionIndex);
             }

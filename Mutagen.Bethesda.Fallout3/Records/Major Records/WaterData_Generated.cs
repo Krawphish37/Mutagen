@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Fallout3
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public WaterData.VersioningBreaks Versioning { get; set; } = default(WaterData.VersioningBreaks);
-        #endregion
         #region Unused1
         public UInt32 Unused1 { get; set; } = default(UInt32);
         #endregion
@@ -2035,6 +2032,30 @@ namespace Mutagen.Bethesda.Fallout3
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private WaterData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public WaterData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private WaterData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(WaterData.VersioningBreaks);
+            if (this.NoiseLayerOneAmplitudeScale != default
+                || this.NoiseLayerTwoAmplitudeScale != default
+                || this.NoiseLayerThreeAmplitudeScale != default)
+            {
+                passed = WaterData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -3406,7 +3427,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.Damage = rhs.Damage;
             }
-            if (rhs.Versioning.HasFlag(WaterData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.NoiseLayerOneAmplitudeScale) ?? true))
             {
                 item.NoiseLayerOneAmplitudeScale = rhs.NoiseLayerOneAmplitudeScale;
@@ -3538,6 +3558,18 @@ namespace Mutagen.Bethesda.Fallout3
             IWaterDataGetter item,
             MutagenWriter writer)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer,
+                whole: false);
+        }
+
+        /// <param name="whole">Past its breaks, whatever they say: something is written right behind this object</param>
+        internal static void WriteEmbedded(
+            IWaterDataGetter item,
+            MutagenWriter writer,
+            bool whole)
+        {
             writer.Write(item.Unused1);
             writer.Write(item.Unused2);
             writer.Write(item.Unused3);
@@ -3664,7 +3696,7 @@ namespace Mutagen.Bethesda.Fallout3
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.NoiseLayerThreeUVScale);
-            if (!item.Versioning.HasFlag(WaterData.VersioningBreaks.Break0))
+            if (whole || !item.Versioning.HasFlag(WaterData.VersioningBreaks.Break0))
             {
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,

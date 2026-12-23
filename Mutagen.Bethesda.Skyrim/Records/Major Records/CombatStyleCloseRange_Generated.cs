@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public CombatStyleCloseRange.VersioningBreaks Versioning { get; set; } = default(CombatStyleCloseRange.VersioningBreaks);
-        #endregion
         #region CircleMult
         public Single CircleMult { get; set; } = default(Single);
         #endregion
@@ -490,6 +487,29 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private CombatStyleCloseRange.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public CombatStyleCloseRange.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private CombatStyleCloseRange.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(CombatStyleCloseRange.VersioningBreaks);
+            if (this.FlankDistance != default
+                || this.StalkTime != default)
+            {
+                passed = CombatStyleCloseRange.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1048,7 +1068,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.FallbackMult = rhs.FallbackMult;
             }
-            if (rhs.Versioning.HasFlag(CombatStyleCloseRange.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)CombatStyleCloseRange_FieldIndex.FlankDistance) ?? true))
             {
                 item.FlankDistance = rhs.FlankDistance;

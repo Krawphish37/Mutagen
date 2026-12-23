@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public SplineConnection.VersioningBreaks Versioning { get; set; } = default(SplineConnection.VersioningBreaks);
-        #endregion
         #region Ref
         private readonly IFormLink<IPlacedSimpleGetter> _Ref = new FormLink<IPlacedSimpleGetter>();
         public IFormLink<IPlacedSimpleGetter> Ref
@@ -432,6 +429,28 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private SplineConnection.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public SplineConnection.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private SplineConnection.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(SplineConnection.VersioningBreaks);
+            if (this.Unknown != default)
+            {
+                passed = SplineConnection.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => SplineConnectionCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => SplineConnectionSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -964,7 +983,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Ref.SetTo(rhs.Ref.FormKey);
             }
-            if (rhs.Versioning.HasFlag(SplineConnection.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)SplineConnection_FieldIndex.Unknown) ?? true))
             {
                 item.Unknown = rhs.Unknown;

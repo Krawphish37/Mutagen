@@ -21,6 +21,21 @@ public partial class CombatStyle
     }
 }
 
+public partial class CombatStyleData
+{
+    // The upper bits of Flags, which stand in front of the breaks, are the last four bytes of CSTD, behind all of them
+    // (00A2B1:Oblivion.esm, 120 bytes: DoNotAcquire set on it was not written)
+    partial void VersioningPassedByHand(ref VersioningBreaks passed)
+    {
+        if ((int)Flags >> 8 == 0) return;
+        passed = VersioningBreaks.Break0
+            | VersioningBreaks.Break1
+            | VersioningBreaks.Break2
+            | VersioningBreaks.Break3
+            | VersioningBreaks.Break4;
+    }
+}
+
 partial class CombatStyleDataBinaryCreateTranslation
 {
     public static partial void FillBinarySecondaryFlagsCustom(MutagenFrame frame, ICombatStyleData item)

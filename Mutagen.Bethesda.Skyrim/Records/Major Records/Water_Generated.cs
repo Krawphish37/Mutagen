@@ -395,9 +395,6 @@ namespace Mutagen.Bethesda.Skyrim
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         AssetLinkGetter<SkyrimTextureAssetType>? IWaterGetter.FlowNormalsNoiseTexture => this.FlowNormalsNoiseTexture;
         #endregion
-        #region DNAMDataTypeState
-        public Water.DNAMDataType DNAMDataTypeState { get; set; } = default(Water.DNAMDataType);
-        #endregion
 
         #region To String
 
@@ -2853,6 +2850,28 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region DNAMDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Water.DNAMDataType _DNAMDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Water.DNAMDataType DNAMDataTypeState
+        {
+            get => this._DNAMDataTypeState == default ? default : this._DNAMDataTypeState & ~this.DNAMDataTypeStatePassed();
+            set => this._DNAMDataTypeState = value;
+        }
+        private Water.DNAMDataType DNAMDataTypeStatePassed()
+        {
+            var passed = default(Water.DNAMDataType);
+            if (this.NoiseFlowmapScale != default)
+            {
+                passed = Water.DNAMDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => WaterCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => WaterSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => WaterSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);

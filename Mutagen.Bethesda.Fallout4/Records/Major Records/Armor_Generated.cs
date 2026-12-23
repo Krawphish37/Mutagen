@@ -409,9 +409,6 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #endregion
-        #region FNAMDataTypeState
-        public Armor.FNAMDataType FNAMDataTypeState { get; set; } = default(Armor.FNAMDataType);
-        #endregion
 
         #region To String
 
@@ -1993,6 +1990,28 @@ namespace Mutagen.Bethesda.Fallout4
             Break0 = 1,
             Absent = 2
         }
+        #region FNAMDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Armor.FNAMDataType _FNAMDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Armor.FNAMDataType FNAMDataTypeState
+        {
+            get => this._FNAMDataTypeState == default ? default : this._FNAMDataTypeState & ~this.FNAMDataTypeStatePassed();
+            set => this._FNAMDataTypeState = value;
+        }
+        private Armor.FNAMDataType FNAMDataTypeStatePassed()
+        {
+            var passed = default(Armor.FNAMDataType);
+            if (this.Unused.Span.ContainsAnyExcept((byte)0))
+            {
+                passed = Armor.FNAMDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => ArmorCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => ArmorSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => ArmorSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);

@@ -305,9 +305,6 @@ namespace Mutagen.Bethesda.Skyrim
         #region SoundLevel
         public UInt32 SoundLevel { get; set; } = default(UInt32);
         #endregion
-        #region DATADataTypeState
-        public Projectile.DATADataType DATADataTypeState { get; set; } = default(Projectile.DATADataType);
-        #endregion
 
         #region To String
 
@@ -1602,6 +1599,32 @@ namespace Mutagen.Bethesda.Skyrim
             Break0 = 1,
             Break1 = 2
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Projectile.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Projectile.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private Projectile.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(Projectile.DATADataType);
+            if (!this.CollisionLayer.IsNull)
+            {
+                passed = Projectile.DATADataType.Break0 | Projectile.DATADataType.Break1;
+            }
+            else if (!this.DecalData.IsNull)
+            {
+                passed = Projectile.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => ProjectileCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => ProjectileSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => ProjectileSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);

@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public AmbientColors.VersioningBreaks Versioning { get; set; } = default(AmbientColors.VersioningBreaks);
-        #endregion
         #region DirectionalXPlus
         public Color DirectionalXPlus { get; set; } = default(Color);
         #endregion
@@ -623,6 +620,29 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private AmbientColors.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public AmbientColors.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private AmbientColors.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(AmbientColors.VersioningBreaks);
+            if (this.Specular.ToArgb() != 0
+                || this.Scale != default)
+            {
+                passed = AmbientColors.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1242,7 +1262,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.DirectionalZMinus = rhs.DirectionalZMinus;
             }
-            if (rhs.Versioning.HasFlag(AmbientColors.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)AmbientColors_FieldIndex.Specular) ?? true))
             {
                 item.Specular = rhs.Specular;
@@ -1370,6 +1389,18 @@ namespace Mutagen.Bethesda.Skyrim
             IAmbientColorsGetter item,
             MutagenWriter writer)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer,
+                whole: false);
+        }
+
+        /// <param name="whole">Past its breaks, whatever they say: something is written right behind this object</param>
+        internal static void WriteEmbedded(
+            IAmbientColorsGetter item,
+            MutagenWriter writer,
+            bool whole)
+        {
             ColorBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.DirectionalXPlus);
@@ -1388,7 +1419,7 @@ namespace Mutagen.Bethesda.Skyrim
             ColorBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.DirectionalZMinus);
-            if (!item.Versioning.HasFlag(AmbientColors.VersioningBreaks.Break0))
+            if (whole || !item.Versioning.HasFlag(AmbientColors.VersioningBreaks.Break0))
             {
                 ColorBinaryTranslation.Instance.Write(
                     writer: writer,

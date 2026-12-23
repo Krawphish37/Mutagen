@@ -674,9 +674,6 @@ namespace Mutagen.Bethesda.Skyrim
             }
         }
         #endregion
-        #region DATADataTypeState
-        public EffectShader.DATADataType DATADataTypeState { get; set; } = default(EffectShader.DATADataType);
-        #endregion
 
         #region To String
 
@@ -4208,6 +4205,59 @@ namespace Mutagen.Bethesda.Skyrim
             Break2 = 4,
             Break3 = 8
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private EffectShader.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public EffectShader.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private EffectShader.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(EffectShader.DATADataType);
+            if (this.SceneGraphEmitDepthLimit != default)
+            {
+                passed = EffectShader.DATADataType.Break0 | EffectShader.DATADataType.Break1 | EffectShader.DATADataType.Break2 | EffectShader.DATADataType.Break3;
+            }
+            else if (this.ColorScale != default
+                || this.BirthPositionOffset != default
+                || this.BirthPositionOffsetRangePlusMinus != default
+                || this.ParticleAnimatedStartFrame != default
+                || this.ParticleAnimatedStartFrameVariation != default
+                || this.ParticleAnimatedEndFrame != default
+                || this.ParticleAnimatedLoopStartFrame != default
+                || this.ParticleAnimatedLoopStartVariation != default
+                || this.ParticleAnimatedFrameCount != default
+                || this.ParticleAnimatedFrameCountVariation != default
+                || this.Flags != default
+                || this.FillTextureScaleU != default
+                || this.FillTextureScaleV != default)
+            {
+                passed = EffectShader.DATADataType.Break0 | EffectShader.DATADataType.Break1 | EffectShader.DATADataType.Break2;
+            }
+            else if (this.FillColorKey2.ToArgb() != 0
+                || this.FillColorKey3.ToArgb() != 0
+                || this.FillColorKey1Scale != default
+                || this.FillColorKey2Scale != default
+                || this.FillColorKey3Scale != default
+                || this.FillColorKey1Time != default
+                || this.FillColorKey2Time != default
+                || this.FillColorKey3Time != default)
+            {
+                passed = EffectShader.DATADataType.Break0 | EffectShader.DATADataType.Break1;
+            }
+            else if (!this.AmbientSound.IsNull)
+            {
+                passed = EffectShader.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => EffectShaderCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => EffectShaderSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => EffectShaderSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);

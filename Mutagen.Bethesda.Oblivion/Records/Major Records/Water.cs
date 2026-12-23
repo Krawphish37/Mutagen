@@ -1,4 +1,3 @@
-using Loqui.Internal;
 using Mutagen.Bethesda.Oblivion.Internals;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -55,7 +54,10 @@ partial class WaterBinaryCreateTranslation
         {
             return new WaterData()
             {
-                Versioning = WaterData.VersioningBreaks.Break0,
+                Versioning = WaterData.VersioningBreaks.Break0
+                    | WaterData.VersioningBreaks.Break1
+                    | WaterData.VersioningBreaks.Break2
+                    | WaterData.VersioningBreaks.Break3,
                 Damage = frame.ReadSubrecord().AsUInt16()
             };
         }
@@ -82,18 +84,6 @@ partial class WaterBinaryWriteTranslation
             return;
         }
         data.WriteToBinary(writer);
-    }
-}
-
-partial class WaterSetterTranslationCommon
-{
-    // Copying the data stops at the break where an older record's data ends, and the damage behind it is read in every length
-    partial void DeepCopyInCustom(IWater item, IWaterGetter rhs, ErrorMaskBuilder? errorMask, TranslationCrystal? copyMask, bool deepCopy)
-    {
-        if (item.Data is not { } data || rhs.Data is not { } from || ReferenceEquals(data, from)) return;
-        if (!(copyMask?.GetShouldTranslate((int)Water_FieldIndex.Data) ?? true)) return;
-        if (!(copyMask?.GetSubCrystal((int)Water_FieldIndex.Data)?.GetShouldTranslate((int)WaterData_FieldIndex.Damage) ?? true)) return;
-        data.Damage = from.Damage;
     }
 }
 

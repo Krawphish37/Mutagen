@@ -53,9 +53,6 @@ namespace Mutagen.Bethesda.Fallout3
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public PackageTarget.VersioningBreaks Versioning { get; set; } = default(PackageTarget.VersioningBreaks);
-        #endregion
         #region CountOrDistance
         public Int32 CountOrDistance { get; set; } = default(Int32);
         #endregion
@@ -461,6 +458,28 @@ namespace Mutagen.Bethesda.Fallout3
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private PackageTarget.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public PackageTarget.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private PackageTarget.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(PackageTarget.VersioningBreaks);
+            if (this.Unknown != default)
+            {
+                passed = PackageTarget.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PackageTargetCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => PackageTargetSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1028,7 +1047,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.CountOrDistance = rhs.CountOrDistance;
             }
-            if (rhs.Versioning.HasFlag(PackageTarget.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)PackageTarget_FieldIndex.Unknown) ?? true))
             {
                 item.Unknown = rhs.Unknown;
@@ -1152,11 +1170,23 @@ namespace Mutagen.Bethesda.Fallout3
             IPackageTargetGetter item,
             MutagenWriter writer)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer,
+                whole: false);
+        }
+
+        /// <param name="whole">Past its breaks, whatever they say: something is written right behind this object</param>
+        internal static void WriteEmbedded(
+            IPackageTargetGetter item,
+            MutagenWriter writer,
+            bool whole)
+        {
             PackageTargetBinaryWriteTranslation.WriteBinaryTarget(
                 writer: writer,
                 item: item);
             writer.Write(item.CountOrDistance);
-            if (!item.Versioning.HasFlag(PackageTarget.VersioningBreaks.Break0))
+            if (whole || !item.Versioning.HasFlag(PackageTarget.VersioningBreaks.Break0))
             {
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,

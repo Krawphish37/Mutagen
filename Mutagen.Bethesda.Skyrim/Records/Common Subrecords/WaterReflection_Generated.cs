@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public WaterReflection.VersioningBreaks Versioning { get; set; } = default(WaterReflection.VersioningBreaks);
-        #endregion
         #region Water
         private readonly IFormLink<IPlacedObjectGetter> _Water = new FormLink<IPlacedObjectGetter>();
         public IFormLink<IPlacedObjectGetter> Water
@@ -432,6 +429,28 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private WaterReflection.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public WaterReflection.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private WaterReflection.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(WaterReflection.VersioningBreaks);
+            if (this.Type != default)
+            {
+                passed = WaterReflection.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => WaterReflectionCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => WaterReflectionSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -964,7 +983,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.Water.SetTo(rhs.Water.FormKey);
             }
-            if (rhs.Versioning.HasFlag(WaterReflection.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)WaterReflection_FieldIndex.Type) ?? true))
             {
                 item.Type = rhs.Type;

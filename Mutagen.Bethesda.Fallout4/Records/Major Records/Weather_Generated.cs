@@ -642,18 +642,6 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Single? IWeatherGetter.VisibilityMult => this.VisibilityMult;
         #endregion
-        #region NAM0DataTypeState
-        public Weather.NAM0DataType NAM0DataTypeState { get; set; } = default(Weather.NAM0DataType);
-        #endregion
-        #region FNAMDataTypeState
-        public Weather.FNAMDataType FNAMDataTypeState { get; set; } = default(Weather.FNAMDataType);
-        #endregion
-        #region DATADataTypeState
-        public Weather.DATADataType DATADataTypeState { get; set; } = default(Weather.DATADataType);
-        #endregion
-        #region IMSPDataTypeState
-        public Weather.IMSPDataType IMSPDataTypeState { get; set; } = default(Weather.IMSPDataType);
-        #endregion
 
         #region To String
 
@@ -3879,22 +3867,137 @@ namespace Mutagen.Bethesda.Fallout4
             Break0 = 1,
             Break1 = 2
         }
+        #region NAM0DataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Weather.NAM0DataType _NAM0DataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Weather.NAM0DataType NAM0DataTypeState
+        {
+            get => this._NAM0DataTypeState == default ? default : this._NAM0DataTypeState & ~this.NAM0DataTypeStatePassed();
+            set => this._NAM0DataTypeState = value;
+        }
+        private Weather.NAM0DataType NAM0DataTypeStatePassed()
+        {
+            var passed = default(Weather.NAM0DataType);
+            if (!this.FogNearHigh.Equals(new WeatherColor { Versioning = this.FogNearHigh.Versioning })
+                || !this.FogFarHigh.Equals(new WeatherColor { Versioning = this.FogFarHigh.Versioning }))
+            {
+                passed = Weather.NAM0DataType.Break0 | Weather.NAM0DataType.Break1;
+            }
+            else if (!this.EffectLightingColor.Equals(new WeatherColor { Versioning = this.EffectLightingColor.Versioning })
+                || !this.CloudLodDiffuseColor.Equals(new WeatherColor { Versioning = this.CloudLodDiffuseColor.Versioning })
+                || !this.CloudLodAmbientColor.Equals(new WeatherColor { Versioning = this.CloudLodAmbientColor.Versioning })
+                || !this.FogFarColor.Equals(new WeatherColor { Versioning = this.FogFarColor.Versioning })
+                || !this.SkyStaticsColor.Equals(new WeatherColor { Versioning = this.SkyStaticsColor.Versioning })
+                || !this.WaterMultiplierColor.Equals(new WeatherColor { Versioning = this.WaterMultiplierColor.Versioning })
+                || !this.SunGlareColor.Equals(new WeatherColor { Versioning = this.SunGlareColor.Versioning })
+                || !this.MoonGlareColor.Equals(new WeatherColor { Versioning = this.MoonGlareColor.Versioning }))
+            {
+                passed = Weather.NAM0DataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         [Flags]
         public enum FNAMDataType
         {
             Break0 = 1,
             Break1 = 2
         }
+        #region FNAMDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Weather.FNAMDataType _FNAMDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Weather.FNAMDataType FNAMDataTypeState
+        {
+            get => this._FNAMDataTypeState == default ? default : this._FNAMDataTypeState & ~this.FNAMDataTypeStatePassed();
+            set => this._FNAMDataTypeState = value;
+        }
+        private Weather.FNAMDataType FNAMDataTypeStatePassed()
+        {
+            var passed = default(Weather.FNAMDataType);
+            if (this.FogDistanceDayFarHeightMid != FogDistanceDayFarHeightMidDefault
+                || this.FogDistanceDayFarHeightRange != FogDistanceDayFarHeightRangeDefault
+                || this.FogDistanceNightFarHeightMid != FogDistanceNightFarHeightMidDefault
+                || this.FogDistanceNightFarHeightRange != FogDistanceNightFarHeightRangeDefault)
+            {
+                passed = Weather.FNAMDataType.Break0 | Weather.FNAMDataType.Break1;
+            }
+            else if (this.FogDistanceDayNearHeightMid != FogDistanceDayNearHeightMidDefault
+                || this.FogDistanceDayNearHeightRange != FogDistanceDayNearHeightRangeDefault
+                || this.FogDistanceNightNearHeightMid != FogDistanceNightNearHeightMidDefault
+                || this.FogDistanceNightNearHeightRange != FogDistanceNightNearHeightRangeDefault
+                || this.FogDistanceDayHighDensityScale != FogDistanceDayHighDensityScaleDefault
+                || this.FogDistanceNightHighDensityScale != FogDistanceNightHighDensityScaleDefault)
+            {
+                passed = Weather.FNAMDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         [Flags]
         public enum DATADataType
         {
             Break0 = 1
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Weather.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Weather.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private Weather.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(Weather.DATADataType);
+            if (this.WindTurbulance.Value != 0)
+            {
+                passed = Weather.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         [Flags]
         public enum IMSPDataType
         {
             Break0 = 1
         }
+        #region IMSPDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Weather.IMSPDataType _IMSPDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Weather.IMSPDataType IMSPDataTypeState
+        {
+            get => this._IMSPDataTypeState == default ? default : this._IMSPDataTypeState & ~this.IMSPDataTypeStatePassed();
+            set => this._IMSPDataTypeState = value;
+        }
+        private Weather.IMSPDataType IMSPDataTypeStatePassed()
+        {
+            var passed = default(Weather.IMSPDataType);
+            if (!this.ImageSpaceEarlySunrise.IsNull
+                || !this.ImageSpaceLateSunrise.IsNull
+                || !this.ImageSpaceEarlySunset.IsNull
+                || !this.ImageSpaceLateSunset.IsNull)
+            {
+                passed = Weather.IMSPDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => WeatherCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => WeatherSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => WeatherSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);
@@ -7183,99 +7286,99 @@ namespace Mutagen.Bethesda.Fallout4
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.NAM0)))
             {
                 var SkyUpperColorItem = item.SkyUpperColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)SkyUpperColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: SkyUpperColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var FogNearColorItem = item.FogNearColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)FogNearColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: FogNearColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var UnknownColorItem = item.UnknownColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)UnknownColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: UnknownColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var AmbientColorItem = item.AmbientColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)AmbientColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: AmbientColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var SunlightColorItem = item.SunlightColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)SunlightColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: SunlightColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var SunColorItem = item.SunColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)SunColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: SunColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var StarsColorItem = item.StarsColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)StarsColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: StarsColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var SkyLowerColorItem = item.SkyLowerColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)SkyLowerColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: SkyLowerColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: true);
                 var HorizonColorItem = item.HorizonColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)HorizonColorItem).BinaryWriteTranslator).Write(
+                WeatherColorBinaryWriteTranslation.WriteEmbedded(
                     item: HorizonColorItem,
                     writer: writer,
-                    translationParams: translationParams);
+                    whole: !item.NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0));
                 if (!item.NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break0))
                 {
                     var EffectLightingColorItem = item.EffectLightingColor;
-                    ((WeatherColorBinaryWriteTranslation)((IBinaryItem)EffectLightingColorItem).BinaryWriteTranslator).Write(
+                    WeatherColorBinaryWriteTranslation.WriteEmbedded(
                         item: EffectLightingColorItem,
                         writer: writer,
-                        translationParams: translationParams);
+                        whole: true);
                     var CloudLodDiffuseColorItem = item.CloudLodDiffuseColor;
-                    ((WeatherColorBinaryWriteTranslation)((IBinaryItem)CloudLodDiffuseColorItem).BinaryWriteTranslator).Write(
+                    WeatherColorBinaryWriteTranslation.WriteEmbedded(
                         item: CloudLodDiffuseColorItem,
                         writer: writer,
-                        translationParams: translationParams);
+                        whole: true);
                     var CloudLodAmbientColorItem = item.CloudLodAmbientColor;
-                    ((WeatherColorBinaryWriteTranslation)((IBinaryItem)CloudLodAmbientColorItem).BinaryWriteTranslator).Write(
+                    WeatherColorBinaryWriteTranslation.WriteEmbedded(
                         item: CloudLodAmbientColorItem,
                         writer: writer,
-                        translationParams: translationParams);
+                        whole: true);
                     var FogFarColorItem = item.FogFarColor;
-                    ((WeatherColorBinaryWriteTranslation)((IBinaryItem)FogFarColorItem).BinaryWriteTranslator).Write(
+                    WeatherColorBinaryWriteTranslation.WriteEmbedded(
                         item: FogFarColorItem,
                         writer: writer,
-                        translationParams: translationParams);
+                        whole: true);
                     var SkyStaticsColorItem = item.SkyStaticsColor;
-                    ((WeatherColorBinaryWriteTranslation)((IBinaryItem)SkyStaticsColorItem).BinaryWriteTranslator).Write(
+                    WeatherColorBinaryWriteTranslation.WriteEmbedded(
                         item: SkyStaticsColorItem,
                         writer: writer,
-                        translationParams: translationParams);
+                        whole: true);
                     var WaterMultiplierColorItem = item.WaterMultiplierColor;
-                    ((WeatherColorBinaryWriteTranslation)((IBinaryItem)WaterMultiplierColorItem).BinaryWriteTranslator).Write(
+                    WeatherColorBinaryWriteTranslation.WriteEmbedded(
                         item: WaterMultiplierColorItem,
                         writer: writer,
-                        translationParams: translationParams);
+                        whole: true);
                     var SunGlareColorItem = item.SunGlareColor;
-                    ((WeatherColorBinaryWriteTranslation)((IBinaryItem)SunGlareColorItem).BinaryWriteTranslator).Write(
+                    WeatherColorBinaryWriteTranslation.WriteEmbedded(
                         item: SunGlareColorItem,
                         writer: writer,
-                        translationParams: translationParams);
+                        whole: true);
                     var MoonGlareColorItem = item.MoonGlareColor;
-                    ((WeatherColorBinaryWriteTranslation)((IBinaryItem)MoonGlareColorItem).BinaryWriteTranslator).Write(
+                    WeatherColorBinaryWriteTranslation.WriteEmbedded(
                         item: MoonGlareColorItem,
                         writer: writer,
-                        translationParams: translationParams);
+                        whole: !item.NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break1));
                     if (!item.NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break1))
                     {
                         var FogNearHighItem = item.FogNearHigh;
-                        ((WeatherColorBinaryWriteTranslation)((IBinaryItem)FogNearHighItem).BinaryWriteTranslator).Write(
+                        WeatherColorBinaryWriteTranslation.WriteEmbedded(
                             item: FogNearHighItem,
                             writer: writer,
-                            translationParams: translationParams);
+                            whole: true);
                         var FogFarHighItem = item.FogFarHigh;
                         ((WeatherColorBinaryWriteTranslation)((IBinaryItem)FogFarHighItem).BinaryWriteTranslator).Write(
                             item: FogFarHighItem,

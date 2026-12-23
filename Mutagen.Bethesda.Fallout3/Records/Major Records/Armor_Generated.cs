@@ -332,9 +332,6 @@ namespace Mutagen.Bethesda.Fallout3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IArmorGetter> IArmorGetter.AnimationSoundsTemplate => this.AnimationSoundsTemplate;
         #endregion
-        #region DNAMDataTypeState
-        public Armor.DNAMDataType DNAMDataTypeState { get; set; } = default(Armor.DNAMDataType);
-        #endregion
 
         #region To String
 
@@ -1707,6 +1704,30 @@ namespace Mutagen.Bethesda.Fallout3
         {
             Break0 = 1
         }
+        #region DNAMDataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Armor.DNAMDataType _DNAMDataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Armor.DNAMDataType DNAMDataTypeState
+        {
+            get => this._DNAMDataTypeState == default ? default : this._DNAMDataTypeState & ~this.DNAMDataTypeStatePassed();
+            set => this._DNAMDataTypeState = value;
+        }
+        private Armor.DNAMDataType DNAMDataTypeStatePassed()
+        {
+            var passed = default(Armor.DNAMDataType);
+            if (this.DamageThreshold != default
+                || this.DnamSlot2 != default
+                || this.DnamUnused != default)
+            {
+                passed = Armor.DNAMDataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

@@ -53,9 +53,6 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public LightData.VersioningBreaks Versioning { get; set; } = default(LightData.VersioningBreaks);
-        #endregion
         #region Time
         public static readonly Int32 TimeDefault = -1;
         public Int32 Time { get; set; } = TimeDefault;
@@ -627,6 +624,29 @@ namespace Mutagen.Bethesda.Oblivion
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private LightData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public LightData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private LightData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(LightData.VersioningBreaks);
+            if (this.Value != default
+                || this.Weight != default)
+            {
+                passed = LightData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1259,7 +1279,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.FOV = rhs.FOV;
             }
-            if (rhs.Versioning.HasFlag(LightData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)LightData_FieldIndex.Value) ?? true))
             {
                 item.Value = rhs.Value;

@@ -437,9 +437,6 @@ namespace Mutagen.Bethesda.Skyrim
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ILensFlareGetter> IWeatherGetter.SunGlareLensFlare => this.SunGlareLensFlare;
         #endregion
-        #region NAM0DataTypeState
-        public Weather.NAM0DataType NAM0DataTypeState { get; set; } = default(Weather.NAM0DataType);
-        #endregion
 
         #region To String
 
@@ -2958,6 +2955,34 @@ namespace Mutagen.Bethesda.Skyrim
             Break0 = 1,
             Break1 = 2
         }
+        #region NAM0DataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Weather.NAM0DataType _NAM0DataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Weather.NAM0DataType NAM0DataTypeState
+        {
+            get => this._NAM0DataTypeState == default ? default : this._NAM0DataTypeState & ~this.NAM0DataTypeStatePassed();
+            set => this._NAM0DataTypeState = value;
+        }
+        private Weather.NAM0DataType NAM0DataTypeStatePassed()
+        {
+            var passed = default(Weather.NAM0DataType);
+            if (!this.WaterMultiplierColor.Equals(new WeatherColor())
+                || !this.SunGlareColor.Equals(new WeatherColor())
+                || !this.MoonGlareColor.Equals(new WeatherColor()))
+            {
+                passed = Weather.NAM0DataType.Break0 | Weather.NAM0DataType.Break1;
+            }
+            else if (!this.SkyStaticsColor.Equals(new WeatherColor()))
+            {
+                passed = Weather.NAM0DataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => WeatherCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => WeatherSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => WeatherSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);

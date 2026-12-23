@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Fallout3
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public PackageDialogueData.VersioningBreaks Versioning { get; set; } = default(PackageDialogueData.VersioningBreaks);
-        #endregion
         #region DialogueFOV
         public Single DialogueFOV { get; set; } = default(Single);
         #endregion
@@ -566,6 +563,36 @@ namespace Mutagen.Bethesda.Fallout3
             Break1 = 2,
             Break2 = 4
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private PackageDialogueData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public PackageDialogueData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private PackageDialogueData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(PackageDialogueData.VersioningBreaks);
+            if (this.Unknown != default)
+            {
+                passed = PackageDialogueData.VersioningBreaks.Break0 | PackageDialogueData.VersioningBreaks.Break1 | PackageDialogueData.VersioningBreaks.Break2;
+            }
+            else if (this.DialogueType != default)
+            {
+                passed = PackageDialogueData.VersioningBreaks.Break0 | PackageDialogueData.VersioningBreaks.Break1;
+            }
+            else if (this.Unused != default)
+            {
+                passed = PackageDialogueData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PackageDialogueDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => PackageDialogueDataSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1162,17 +1189,14 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.DialogueFlags = rhs.DialogueFlags;
             }
-            if (rhs.Versioning.HasFlag(PackageDialogueData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)PackageDialogueData_FieldIndex.Unused) ?? true))
             {
                 item.Unused = rhs.Unused;
             }
-            if (rhs.Versioning.HasFlag(PackageDialogueData.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)PackageDialogueData_FieldIndex.DialogueType) ?? true))
             {
                 item.DialogueType = rhs.DialogueType;
             }
-            if (rhs.Versioning.HasFlag(PackageDialogueData.VersioningBreaks.Break2)) return;
             if ((copyMask?.GetShouldTranslate((int)PackageDialogueData_FieldIndex.Unknown) ?? true))
             {
                 item.Unknown = rhs.Unknown;

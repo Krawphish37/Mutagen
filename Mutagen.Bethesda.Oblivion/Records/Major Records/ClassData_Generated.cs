@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public ClassData.VersioningBreaks Versioning { get; set; } = default(ClassData.VersioningBreaks);
-        #endregion
         #region PrimaryAttributes
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ActorValue[] _PrimaryAttributes = new ActorValue[2];
@@ -720,6 +717,28 @@ namespace Mutagen.Bethesda.Oblivion
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ClassData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public ClassData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private ClassData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(ClassData.VersioningBreaks);
+            if (!this.Training.Equals(new ClassTraining()))
+            {
+                passed = ClassData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1356,7 +1375,6 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.ClassServices = rhs.ClassServices;
             }
-            if (rhs.Versioning.HasFlag(ClassData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)ClassData_FieldIndex.Training) ?? true))
             {
                 errorMask?.PushIndex((int)ClassData_FieldIndex.Training);

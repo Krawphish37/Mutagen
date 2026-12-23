@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public WeatherColor.VersioningBreaks Versioning { get; set; } = default(WeatherColor.VersioningBreaks);
-        #endregion
         #region Sunrise
         public Color Sunrise { get; set; } = default(Color);
         #endregion
@@ -623,6 +620,31 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private WeatherColor.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public WeatherColor.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private WeatherColor.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(WeatherColor.VersioningBreaks);
+            if (this.EarlySunrise.ToArgb() != 0
+                || this.LateSunrise.ToArgb() != 0
+                || this.EarlySunset.ToArgb() != 0
+                || this.LateSunset.ToArgb() != 0)
+            {
+                passed = WeatherColor.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1234,7 +1256,6 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Night = rhs.Night;
             }
-            if (rhs.Versioning.HasFlag(WeatherColor.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)WeatherColor_FieldIndex.EarlySunrise) ?? true))
             {
                 item.EarlySunrise = rhs.EarlySunrise;
@@ -1370,6 +1391,18 @@ namespace Mutagen.Bethesda.Fallout4
             IWeatherColorGetter item,
             MutagenWriter writer)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer,
+                whole: false);
+        }
+
+        /// <param name="whole">Past its breaks, whatever they say: something is written right behind this object</param>
+        internal static void WriteEmbedded(
+            IWeatherColorGetter item,
+            MutagenWriter writer,
+            bool whole)
+        {
             ColorBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Sunrise);
@@ -1382,7 +1415,7 @@ namespace Mutagen.Bethesda.Fallout4
             ColorBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Night);
-            if (!item.Versioning.HasFlag(WeatherColor.VersioningBreaks.Break0))
+            if (whole || !item.Versioning.HasFlag(WeatherColor.VersioningBreaks.Break0))
             {
                 if (writer.MetaData.FormVersion!.Value >= 110)
                 {

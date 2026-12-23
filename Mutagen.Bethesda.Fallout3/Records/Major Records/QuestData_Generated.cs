@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Fallout3
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public QuestData.VersioningBreaks Versioning { get; set; } = default(QuestData.VersioningBreaks);
-        #endregion
         #region Flags
         public Quest.Flag Flags { get; set; } = default(Quest.Flag);
         #endregion
@@ -491,6 +488,32 @@ namespace Mutagen.Bethesda.Fallout3
             Break0 = 1,
             Break1 = 2
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private QuestData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public QuestData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private QuestData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(QuestData.VersioningBreaks);
+            if (this.QuestDelay != default)
+            {
+                passed = QuestData.VersioningBreaks.Break0 | QuestData.VersioningBreaks.Break1;
+            }
+            else if (this.Unused != default)
+            {
+                passed = QuestData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1049,12 +1072,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.Priority = rhs.Priority;
             }
-            if (rhs.Versioning.HasFlag(QuestData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)QuestData_FieldIndex.Unused) ?? true))
             {
                 item.Unused = rhs.Unused;
             }
-            if (rhs.Versioning.HasFlag(QuestData.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)QuestData_FieldIndex.QuestDelay) ?? true))
             {
                 item.QuestDelay = rhs.QuestDelay;

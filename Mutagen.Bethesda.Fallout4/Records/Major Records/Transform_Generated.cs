@@ -90,9 +90,6 @@ namespace Mutagen.Bethesda.Fallout4
             }
         }
         #endregion
-        #region DATADataTypeState
-        public Transform.DATADataType DATADataTypeState { get; set; } = default(Transform.DATADataType);
-        #endregion
 
         #region To String
 
@@ -594,6 +591,29 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Transform.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Transform.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private Transform.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(Transform.DATADataType);
+            if (this.ZoomMin != default
+                || this.ZoomMax != default)
+            {
+                passed = Transform.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

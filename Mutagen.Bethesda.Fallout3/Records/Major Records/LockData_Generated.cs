@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Fallout3
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public LockData.VersioningBreaks Versioning { get; set; } = default(LockData.VersioningBreaks);
-        #endregion
         #region Level
         public Byte Level { get; set; } = default(Byte);
         #endregion
@@ -588,6 +585,28 @@ namespace Mutagen.Bethesda.Fallout3
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private LockData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public LockData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private LockData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(LockData.VersioningBreaks);
+            if (this.Unknown.Length > 0)
+            {
+                passed = LockData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => LockDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => LockDataSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1192,7 +1211,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.Unused = rhs.Unused.ToArray();
             }
-            if (rhs.Versioning.HasFlag(LockData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)LockData_FieldIndex.Unknown) ?? true))
             {
                 item.Unknown = rhs.Unknown.ToArray();

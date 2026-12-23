@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public LightData.VersioningBreaks Versioning { get; set; } = default(LightData.VersioningBreaks);
-        #endregion
         #region FovOffset
         public Single FovOffset { get; set; } = default(Single);
         #endregion
@@ -523,6 +520,28 @@ namespace Mutagen.Bethesda.Skyrim
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private LightData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public LightData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private LightData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(LightData.VersioningBreaks);
+            if (this.Unknown != default)
+            {
+                passed = LightData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1103,7 +1122,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.ShadowDepthBias = rhs.ShadowDepthBias;
             }
-            if (rhs.Versioning.HasFlag(LightData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)LightData_FieldIndex.Unknown) ?? true))
             {
                 item.Unknown = rhs.Unknown;

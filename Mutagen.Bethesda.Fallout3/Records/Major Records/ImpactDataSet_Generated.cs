@@ -175,9 +175,6 @@ namespace Mutagen.Bethesda.Fallout3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IImpactGetter> IImpactDataSetGetter.OrganicGlow => this.OrganicGlow;
         #endregion
-        #region DATADataTypeState
-        public ImpactDataSet.DATADataType DATADataTypeState { get; set; } = default(ImpactDataSet.DATADataType);
-        #endregion
 
         #region To String
 
@@ -877,6 +874,36 @@ namespace Mutagen.Bethesda.Fallout3
             Break1 = 2,
             Break2 = 4
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ImpactDataSet.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public ImpactDataSet.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private ImpactDataSet.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(ImpactDataSet.DATADataType);
+            if (!this.OrganicGlow.IsNull)
+            {
+                passed = ImpactDataSet.DATADataType.Break0 | ImpactDataSet.DATADataType.Break1 | ImpactDataSet.DATADataType.Break2;
+            }
+            else if (!this.OrganicBug.IsNull)
+            {
+                passed = ImpactDataSet.DATADataType.Break0 | ImpactDataSet.DATADataType.Break1;
+            }
+            else if (!this.HollowMetal.IsNull)
+            {
+                passed = ImpactDataSet.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {

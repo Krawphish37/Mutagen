@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public MovementData.VersioningBreaks Versioning { get; set; } = default(MovementData.VersioningBreaks);
-        #endregion
         #region Left
         public MovementDirectionData Left { get; set; } = new MovementDirectionData();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -680,6 +677,28 @@ namespace Mutagen.Bethesda.Fallout4
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MovementData.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public MovementData.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private MovementData.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(MovementData.VersioningBreaks);
+            if (this.Unused.Span.ContainsAnyExcept((byte)0))
+            {
+                passed = MovementData.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1468,7 +1487,6 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            if (rhs.Versioning.HasFlag(MovementData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)MovementData_FieldIndex.Unused) ?? true))
             {
                 item.Unused = rhs.Unused.ToArray();

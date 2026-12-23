@@ -3717,14 +3717,36 @@ public class PluginTranslationModule : BinaryTranslationModule
     private async Task GenerateWriteExtras(ObjectGeneration obj, StructuredStringBuilder sb)
     {
         var data = obj.GetObjectData();
+        BreakMarks.FindPartsToWriteWhole(obj);
         if (obj.HasEmbeddedFields())
         {
+            var canBePart = BreakMarks.CanBePart(obj);
+            if (canBePart)
+            {
+                using (var args = sb.Function("public static void WriteEmbedded"))
+                {
+                    args.Add($"{obj.Interface(internalInterface: true, getter: true)} item");
+                    args.Add($"{WriterClass} {WriterMemberName}");
+                }
+                using (sb.CurlyBrace())
+                {
+                    using (var args = sb.Call("WriteEmbedded"))
+                    {
+                        args.AddPassArg("item");
+                        args.AddPassArg(WriterMemberName);
+                        args.Add($"{BreakMarks.WholeParameter}: false");
+                    }
+                }
+                sb.AppendLine();
+                sb.AppendLine($"/// <param name=\"{BreakMarks.WholeParameter}\">Past its breaks, whatever they say: something is written right behind this object</param>");
+            }
             using (var args = sb.Function(
-                       $"public static void WriteEmbedded{obj.GetGenericTypes(MaskType.Normal)}"))
+                       $"{(canBePart ? "internal" : "public")} static void WriteEmbedded{obj.GetGenericTypes(MaskType.Normal)}"))
             {
                 args.Wheres.AddRange(obj.GenerateWhereClauses(LoquiInterfaceType.IGetter, defs: obj.Generics));
                 args.Add($"{obj.Interface(internalInterface: true, getter: true)} item");
                 args.Add($"{WriterClass} {WriterMemberName}");
+                if (canBePart) args.Add($"bool {BreakMarks.WholeParameter}");
             }
             using (sb.CurlyBrace())
             {
@@ -3750,7 +3772,7 @@ public class PluginTranslationModule : BinaryTranslationModule
                     if (field.Derivative && fieldData.Binary != BinaryGenerationType.Custom) continue;
                     if (field is BreakType breakType)
                     {
-                        sb.AppendLine($"if (!item.{VersioningModule.VersioningFieldName}.HasFlag({obj.Name}.{VersioningModule.VersioningEnumName}.Break{breakType.Index}))");
+                        sb.AppendLine($"if ({(canBePart ? $"{BreakMarks.WholeParameter} || " : null)}!item.{VersioningModule.VersioningFieldName}.HasFlag({obj.Name}.{VersioningModule.VersioningEnumName}.Break{breakType.Index}))");
                         sb.AppendLine("{");
                         sb.Depth++;
                     }

@@ -2666,10 +2666,10 @@ namespace Mutagen.Bethesda.Fallout4
                 transl: (MutagenWriter subWriter, IConstructibleCreatedObjectCountGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
-                    ((ConstructibleCreatedObjectCountBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                    ConstructibleCreatedObjectCountBinaryWriteTranslation.WriteEmbedded(
                         item: Item,
                         writer: subWriter,
-                        translationParams: conv);
+                        whole: item.CreatedObjectCounts is { Count: > 1 });
                 });
         }
 

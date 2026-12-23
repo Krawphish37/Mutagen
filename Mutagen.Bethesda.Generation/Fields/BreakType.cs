@@ -1,5 +1,4 @@
 using Loqui.Generation;
-using Mutagen.Bethesda.Generation.Modules.Plugin;
 using Noggog.StructuredStrings;
 
 namespace Mutagen.Bethesda.Generation.Fields;
@@ -40,7 +39,8 @@ public class BreakType : TypeGeneration
 
     public override void GenerateForCopy(StructuredStringBuilder sb, Accessor accessor, Accessor rhs, Accessor copyMaskAccessor, bool protectedMembers, bool deepCopy)
     {
-        sb.AppendLine($"if ({rhs}.{VersioningModule.VersioningFieldName}.HasFlag({this.ObjectGen.ObjectName}.{VersioningModule.VersioningEnumName}.Break{Index})) return;");
+        // A copy goes on past a break: what stands behind it is blank and has to be so in the copy too, which may have
+        // held something there (the mark itself is copied as a field)
     }
 
     public override void GenerateForEquals(StructuredStringBuilder sb, Accessor accessor, Accessor rhsAccessor, Accessor maskAccessor)

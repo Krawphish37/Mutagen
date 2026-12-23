@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public WeatherMagic.VersioningBreaks Versioning { get; set; } = default(WeatherMagic.VersioningBreaks);
-        #endregion
         #region OnLightningStrikeSpell
         private readonly IFormLink<ISpellGetter> _OnLightningStrikeSpell = new FormLink<ISpellGetter>();
         public IFormLink<ISpellGetter> OnLightningStrikeSpell
@@ -538,6 +535,29 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private WeatherMagic.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public WeatherMagic.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private WeatherMagic.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(WeatherMagic.VersioningBreaks);
+            if (this.OnWeatherActivateThreshold != default
+                || this.Unknown != default)
+            {
+                passed = WeatherMagic.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => WeatherMagicCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => WeatherMagicSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1122,7 +1142,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.OnWeatherActivateSpell.SetTo(rhs.OnWeatherActivateSpell.FormKey);
             }
-            if (rhs.Versioning.HasFlag(WeatherMagic.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)WeatherMagic_FieldIndex.OnWeatherActivateThreshold) ?? true))
             {
                 item.OnWeatherActivateThreshold = rhs.OnWeatherActivateThreshold;

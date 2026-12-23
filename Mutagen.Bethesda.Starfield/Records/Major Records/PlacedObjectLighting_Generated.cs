@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public PlacedObjectLighting.VersioningBreaks Versioning { get; set; } = default(PlacedObjectLighting.VersioningBreaks);
-        #endregion
         #region Fov90PlusMinus
         public Single Fov90PlusMinus { get; set; } = default(Single);
         #endregion
@@ -663,6 +660,29 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private PlacedObjectLighting.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public PlacedObjectLighting.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private PlacedObjectLighting.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(PlacedObjectLighting.VersioningBreaks);
+            if (this.Unknown2 != default
+                || this.Unknown3.Span.ContainsAnyExcept((byte)0))
+            {
+                passed = PlacedObjectLighting.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1311,7 +1331,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Unknown1 = rhs.Unknown1;
             }
-            if (rhs.Versioning.HasFlag(PlacedObjectLighting.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unknown2) ?? true))
             {
                 item.Unknown2 = rhs.Unknown2;

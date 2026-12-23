@@ -22,6 +22,8 @@ public class DataTypeModule : GenerationModule
             elem.Add(new XAttribute(Loqui.Generation.Constants.ENUM_NAME, $"{obj.ObjectName}.{dataType.EnumName}"));
             elem.Add(new XAttribute("binary", nameof(BinaryGenerationType.NoGeneration)));
             elem.Add(new XAttribute(Loqui.Generation.Constants.NULLABLE, "false"));
+            // With breaks, the property itself is written by BreakMarks
+            if (dataType.BreakIndices.Count > 0) elem.Add(new XAttribute("generateClassMembers", "false"));
             await obj.LoadField(elem, requireName: true, add: true);
         }
         obj.GetObjectData().DataTypeModuleComplete.SetResult();
@@ -50,6 +52,14 @@ public class DataTypeModule : GenerationModule
                         term *= 2;
                     }
                 }
+            }
+            if (dataType.BreakIndices.Count > 0)
+            {
+                BreakMarks.GenerateProperty(
+                    sb,
+                    enumType: $"{obj.ObjectName}.{dataType.EnumName}",
+                    propertyName: dataType.StateName,
+                    fields: BreakMarks.FieldsBehindBreaks(dataType));
             }
         }
     }

@@ -52,9 +52,6 @@ namespace Mutagen.Bethesda.Fallout3
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public Condition.VersioningBreaks Versioning { get; set; } = default(Condition.VersioningBreaks);
-        #endregion
         #region CompareOperator
         public Condition.CompareOperatorEnum CompareOperator { get; set; } = default(Condition.CompareOperatorEnum);
         #endregion
@@ -792,6 +789,32 @@ namespace Mutagen.Bethesda.Fallout3
             Break0 = 1,
             Break1 = 2
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Condition.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public Condition.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private Condition.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(Condition.VersioningBreaks);
+            if (!this.Reference.IsNull)
+            {
+                passed = Condition.VersioningBreaks.Break0 | Condition.VersioningBreaks.Break1;
+            }
+            else if (this.RunOnType != default)
+            {
+                passed = Condition.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ConditionCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => ConditionSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -1510,12 +1533,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.SecondParameterRecord.SetTo(rhs.SecondParameterRecord.FormKey);
             }
-            if (rhs.Versioning.HasFlag(Condition.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.RunOnType) ?? true))
             {
                 item.RunOnType = rhs.RunOnType;
             }
-            if (rhs.Versioning.HasFlag(Condition.VersioningBreaks.Break1)) return;
             if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.Reference) ?? true))
             {
                 item.Reference.SetTo(rhs.Reference.FormKey);

@@ -51,9 +51,6 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Versioning
-        public CellWaterVelocity.VersioningBreaks Versioning { get; set; } = default(CellWaterVelocity.VersioningBreaks);
-        #endregion
         #region Offset
         public P3Float Offset { get; set; } = default(P3Float);
         #endregion
@@ -622,6 +619,29 @@ namespace Mutagen.Bethesda.Starfield
         {
             Break0 = 1
         }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private CellWaterVelocity.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public CellWaterVelocity.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private CellWaterVelocity.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(CellWaterVelocity.VersioningBreaks);
+            if (this.Unknown5.X != 0 || this.Unknown5.Y != 0 || this.Unknown5.Z != 0
+                || this.Unknown6 != default)
+            {
+                passed = CellWaterVelocity.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #endregion
 
         #region Binary Translation
@@ -1241,7 +1261,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Unknown4 = rhs.Unknown4;
             }
-            if (rhs.Versioning.HasFlag(CellWaterVelocity.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown5) ?? true))
             {
                 item.Unknown5 = rhs.Unknown5;
@@ -1369,6 +1388,18 @@ namespace Mutagen.Bethesda.Starfield
             ICellWaterVelocityGetter item,
             MutagenWriter writer)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer,
+                whole: false);
+        }
+
+        /// <param name="whole">Past its breaks, whatever they say: something is written right behind this object</param>
+        internal static void WriteEmbedded(
+            ICellWaterVelocityGetter item,
+            MutagenWriter writer,
+            bool whole)
+        {
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Offset);
@@ -1383,7 +1414,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Unknown3);
             writer.Write(item.Unknown4);
-            if (!item.Versioning.HasFlag(CellWaterVelocity.VersioningBreaks.Break0))
+            if (whole || !item.Versioning.HasFlag(CellWaterVelocity.VersioningBreaks.Break0))
             {
                 P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,

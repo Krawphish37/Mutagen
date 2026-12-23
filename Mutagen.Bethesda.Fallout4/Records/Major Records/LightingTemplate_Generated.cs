@@ -278,9 +278,6 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IGodRaysGetter> ILightingTemplateGetter.GodRays => this.GodRays;
         #endregion
-        #region DATADataTypeState
-        public LightingTemplate.DATADataType DATADataTypeState { get; set; } = default(LightingTemplate.DATADataType);
-        #endregion
 
         #region To String
 
@@ -1505,6 +1502,41 @@ namespace Mutagen.Bethesda.Fallout4
             Break0 = 1,
             Break1 = 2
         }
+        #region DATADataTypeState
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private LightingTemplate.DATADataType _DATADataTypeState;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public LightingTemplate.DATADataType DATADataTypeState
+        {
+            get => this._DATADataTypeState == default ? default : this._DATADataTypeState & ~this.DATADataTypeStatePassed();
+            set => this._DATADataTypeState = value;
+        }
+        private LightingTemplate.DATADataType DATADataTypeStatePassed()
+        {
+            var passed = default(LightingTemplate.DATADataType);
+            if (this.FogHeightMid != default
+                || this.FogHeightRange != default)
+            {
+                passed = LightingTemplate.DATADataType.Break0 | LightingTemplate.DATADataType.Break1;
+            }
+            else if (this.NearHeightMid != default
+                || this.NearHeightRange != default
+                || this.FogColorHighNear.ToArgb() != 0
+                || this.FogColorHighFar.ToArgb() != 0
+                || this.HighDensityScale != default
+                || this.FogNearScale != default
+                || this.FogFarScale != default
+                || this.FogHighNearScale != default
+                || this.FogHighFarScale != default)
+            {
+                passed = LightingTemplate.DATADataType.Break0;
+            }
+            return passed;
+        }
+        #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
