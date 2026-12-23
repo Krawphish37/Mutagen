@@ -171,6 +171,20 @@ public class ModCompactorTests
     }
     
     [Theory, MutagenContainerAutoData]
+    public void LinksFollowTheirRecord(
+        SkyrimMod mod,
+        IModCompactor sut)
+    {
+        var n = mod.Npcs.AddNew(FormKey.Factory($"010000:{mod.ModKey.FileName}"));
+        var list = mod.FormLists.AddNew();
+        list.Items.Add(n);
+        var ret = sut.CompactToSmallMaster(mod);
+        var renumbered = ret.RemappedFormKeys[FormKey.Factory($"010000:{mod.ModKey.FileName}")];
+        mod.Npcs.Records.Select(x => x.FormKey).ShouldContain(renumbered);
+        mod.FormLists.First().Items.Select(x => x.FormKey).ShouldEqualEnumerable(renumbered);
+    }
+    
+    [Theory, MutagenContainerAutoData]
     public void CompactToWithFallbackSmall(
         SkyrimMod mod,
         SkyrimNpc n,

@@ -57,6 +57,29 @@ public class AssetLinkPathingTests
         link.GivenPath.ShouldBe(path);
     }
 
+    // As the model of 844D62 in Immersive Weapons.esp (#759)
+    [Theory]
+    [InlineData(@"\Clutter\MyMesh.nif")]
+    [InlineData(@"\Meshes\Clutter\MyMesh.nif")]
+    public void LeadingBackslash(string path)
+    {
+        var link = new AssetLink<TestAssetType>(path);
+        link.DataRelativePath.ShouldBe(DataPath);
+        link.GivenPath.ShouldBe(path);
+    }
+
+    [Fact]
+    public void RefusedPathLeavesLinkAsItWas()
+    {
+        var link = new AssetLink<TestAssetType>(DataPath);
+        Assert.Throws<AssetPathMisalignedException>(() =>
+        {
+            link.GivenPath = $"{absPrefix}{Path.Combine("MyMod", "MyMesh.nif")}";
+        });
+        link.GivenPath.ShouldBe(DataPath);
+        link.DataRelativePath.ShouldBe(DataPath);
+    }
+
     [Fact]
     public void FirstLevelChildRelativePath()
     {

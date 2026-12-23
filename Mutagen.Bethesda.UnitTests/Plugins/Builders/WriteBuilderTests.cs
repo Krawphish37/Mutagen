@@ -1,6 +1,7 @@
 using System.IO.Abstractions;
 using Shouldly;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Records;
@@ -186,6 +187,54 @@ public class WriteBuilderTests
             .Construct();
         reimport.MasterReferences.Select(x => x.Master)
             .ShouldEqualEnumerable(transientMasterModKey, masterModKey);
+    }
+    
+    /// <summary>
+    /// The master's master has one too, which the master doesn't list and the load order doesn't name
+    /// </summary>
+    [Theory, MutagenAutoData]
+    public void WithAllParentMastersAndExtra(
+        IFileSystem fileSystem,
+        ModKey grandparentModKey,
+        ModKey parentModKey,
+        ModKey masterModKey,
+        ModKey extraModKey,
+        ModKey modKey,
+        DirectoryPath existingDataDir)
+    {
+        StarfieldMod Make(ModKey key, params ModKey[] masters)
+        {
+            var ret = new StarfieldMod(key, StarfieldRelease.Starfield);
+            ret.ModHeader.MasterReferences.AddRange(masters.Select(x => new MasterReference() { Master = x }));
+            return ret;
+        }
+        void Write(StarfieldMod toWrite, params ModKey[] loadOrder) => toWrite.BeginWrite
+            .ToPath(Path.Combine(existingDataDir, toWrite.ModKey.FileName))
+            .WithLoadOrder(loadOrder)
+            .WithDataFolder(existingDataDir)
+            .WithFileSystem(fileSystem)
+            .NoMastersListContentCheck()
+            .Write();
+        Write(Make(grandparentModKey));
+        Write(Make(parentModKey, grandparentModKey), grandparentModKey);
+        Write(Make(masterModKey, parentModKey), parentModKey);
+
+        var mod = Make(modKey);
+        mod.Weapons.AddNew(new FormKey(masterModKey, 0x800));
+        var modPath = Path.Combine(existingDataDir, modKey.FileName);
+        mod.BeginWrite
+            .ToPath(modPath)
+            .WithLoadOrder(extraModKey, masterModKey)
+            .WithDataFolder(existingDataDir)
+            .WithKnownMasters(new KeyedMasterStyle(extraModKey, MasterStyle.Full))
+            .WithFileSystem(fileSystem)
+            .WithAllParentMasters()
+            .WithExtraIncludedMasters(extraModKey)
+            .Write();
+
+        ModHeaderFrame.FromPath(modPath, GameRelease.Starfield, fileSystem: fileSystem)
+            .Masters(modKey).Select(x => x.Master)
+            .ShouldEqualEnumerable(extraModKey, grandparentModKey, parentModKey, masterModKey);
     }
     
     [Theory, MutagenAutoData]

@@ -42,6 +42,67 @@ public class WriteOptionsTests
         reimport.ModHeader.Stats.NextFormID.ShouldBe(nextId + 1);
     }
 
+    private static ISkyrimMod WriteAndRead(
+        SkyrimMod mod,
+        IFileSystem fileSystem,
+        ModPath path)
+    {
+        mod.BeginWrite
+            .ToPath(path)
+            .WithNoLoadOrder()
+            .NoModKeySync()
+            .WithFileSystem(fileSystem)
+            .Write();
+        return SkyrimMod.Create(SkyrimRelease.SkyrimSE)
+            .FromPath(path)
+            .WithFileSystem(fileSystem)
+            .Mutable()
+            .Construct();
+    }
+
+    [Theory, MutagenModAutoData(GameRelease.SkyrimSE)]
+    public void NextFormIDIsNotLowered(
+        IFileSystem fileSystem,
+        ModPath existingModPath)
+    {
+        var mod = new SkyrimMod(existingModPath.ModKey, SkyrimRelease.SkyrimSE);
+        mod.Npcs.AddNew();
+        mod.Npcs.Remove(mod.Npcs.AddNew().FormKey);
+        WriteAndRead(mod, fileSystem, existingModPath)
+            .ModHeader.Stats.NextFormID.ShouldEqual(0x802);
+    }
+
+    [Theory, MutagenModAutoData(GameRelease.SkyrimSE)]
+    public void NextFormIDWithoutOwnRecords(
+        IFileSystem fileSystem,
+        ModPath existingModPath,
+        ModKey master)
+    {
+        var mod = new SkyrimMod(existingModPath.ModKey, SkyrimRelease.SkyrimSE);
+        mod.Npcs.AddNew(new FormKey(master, 0x800));
+        mod.ModHeader.Stats.NextFormID = 0;
+        WriteAndRead(mod, fileSystem, existingModPath)
+            .ModHeader.Stats.NextFormID.ShouldEqual(0x800);
+    }
+
+    /// <summary>
+    /// A FormID below 0x800 with index 0 is one of the game's own forms, so the game's own master has to be the first one
+    /// when another plugin's are used
+    /// </summary>
+    [Theory, MutagenModAutoData(GameRelease.SkyrimSE)]
+    public void GameMasterFirstForLowerRangeOfOtherMaster(
+        IFileSystem fileSystem,
+        ModPath existingModPath,
+        ModKey master)
+    {
+        var mod = new SkyrimMod(existingModPath.ModKey, SkyrimRelease.SkyrimSE);
+        mod.Npcs.AddNew(new FormKey(master, 0x12));
+        var reimport = WriteAndRead(mod, fileSystem, existingModPath);
+        reimport.ModHeader.MasterReferences.Select(x => x.Master)
+            .ShouldEqualEnumerable(Mutagen.Bethesda.Skyrim.Constants.Skyrim, master);
+        reimport.Npcs.Single().FormKey.ShouldBe(new FormKey(master, 0x12));
+    }
+
     [Theory, MutagenModAutoData(GameRelease.Oblivion)]
     public async Task DifferentModKeyExport(
         OblivionMod mod,
