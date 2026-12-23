@@ -22,7 +22,8 @@ partial class PatrolBinaryCreateTranslation
     public static partial void FillBinaryTopicsCustom(MutagenFrame frame, IPatrol item, PreviousParse lastParsed)
     {
         if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Topics));
-        item.Topics.SetTo(ATopicReferenceBinaryCreateTranslation.Factory(frame));
+        // Called once for each topic
+        item.Topics.AddRange(ATopicReferenceBinaryCreateTranslation.Factory(frame, item.Topics.Count));
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }

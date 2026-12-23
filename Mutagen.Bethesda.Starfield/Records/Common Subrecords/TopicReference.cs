@@ -16,9 +16,10 @@ public partial class ATopicReference
 
 partial class ATopicReferenceBinaryCreateTranslation
 {
-    public static IEnumerable<ATopicReference> Factory(MutagenFrame frame)
+    /// <param name="frame">Frame to read the topics from</param>
+    /// <param name="index">The place in its list of the first one read</param>
+    public static IEnumerable<ATopicReference> Factory(MutagenFrame frame, int index = 0)
     {
-        var index = 0;
         while (frame.TryReadSubrecordHeader(RecordTypes.PDTO, out var _))
         {
             var at = ValuePositionRecorder.Here(frame);
