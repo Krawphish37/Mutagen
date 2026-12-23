@@ -53,17 +53,34 @@ partial class PackageBinaryWriteTranslation
     public static partial void WriteBinaryFlagsCustom(MutagenWriter writer, IPackageGetter item)
     {
         var flags = item.Flags;
-        if (flags == null) return;
+        if (flags == null)
+        {
+            // No PKDT without a type: a bare new package is saved without one, but what is set in it can't be left out unsaid
+            if (item.GeneralFlags == default
+                && item.BehaviorFlags == default
+                && item.Unused == 0
+                && (item.Unused2 ?? 0) == 0)
+            {
+                return;
+            }
+            throw new ArgumentException(
+                $"A package's {nameof(IPackageGetter.GeneralFlags)}, {nameof(IPackageGetter.BehaviorFlags)}, "
+                + $"{nameof(IPackageGetter.Unused)} and {nameof(IPackageGetter.Unused2)} are saved in the same subrecord as its type ({RecordTypes.PKDT}). "
+                + $"Set {nameof(IPackageGetter.Flags)}, which gives the type (such as {nameof(PackageSandbox)}), or leave them at 0.");
+        }
+        var typeFlags = APackageFlags.GetFlags(flags);
         using (HeaderExport.Subrecord(writer, RecordTypes.PKDT))
         {
             writer.Write((uint)item.GeneralFlags);
             writer.Write((byte)APackageFlags.TypeOf(flags));
             writer.Write(item.Unused);
             writer.Write((ushort)item.BehaviorFlags);
-            if (item.Unused2 != null)
+            // The older form of 8 bytes ends here (003B65:Fallout3.esm): the game takes the rest as 0. A new package, or an
+            // old one whose type flags were set, needs all 12
+            if (item.Unused2 != null || typeFlags != 0)
             {
-                writer.Write(APackageFlags.GetFlags(flags));
-                writer.Write(item.Unused2.Value);
+                writer.Write(typeFlags);
+                writer.Write(item.Unused2 ?? 0);
             }
         }
     }
