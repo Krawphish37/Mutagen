@@ -232,6 +232,7 @@ public class ModCompactor : IModCompactor
             }
         }
 
+        mod.RemapLinks(remapped);
         return remapped;
     }
 

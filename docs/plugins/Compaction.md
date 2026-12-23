@@ -25,7 +25,7 @@ This creates a "flagged ESP", an `.esp` file with the small master flag set in i
 
 `ModCompaction` is a static class that offers the ability to compact a mod to the given acceptable range for Small/Medium/Full masters.
 
-This will reassign records out of range and give them new FormIDs.
+This will reassign records out of range and give them new FormIDs.  Links to them within the mod follow.
 
 ```cs
 IMod mod = ...;
@@ -38,10 +38,25 @@ This will throw if it is unable to compact for any reason.
 ```cs
 IMod mod = ...;
 
-ModCompaction.CompactToSmallMaster(mod, MasterStyle.Small);
+ModCompaction.CompactToWithFallback(mod, MasterStyle.Small);
 ```
 
 This alternative will try to compact to `Small`, but will fall back to `Medium` and then `Full` if it is unable to do so.
+
+!!! warning "What does not follow"
+    Links from other mods to the records that got new FormIDs, and files that are named by FormID (voice files, face geometry), are not changed. The same goes for the save games of players who have used the mod. Only compact a mod that is new, or that nothing else depends on yet.
+
+To learn which FormIDs changed, use `ModCompactor`, which has the same calls:
+
+```cs
+var compactor = new ModCompactor(new RecordCompactionCompatibilityDetector());
+
+ModCompactionResults results = compactor.CompactToWithFallback(mod, MasterStyle.Small);
+foreach (var (oldFormKey, newFormKey) in results.RemappedFormKeys)
+{
+    ...
+}
+```
 
 ## Compatibility Detection
 
