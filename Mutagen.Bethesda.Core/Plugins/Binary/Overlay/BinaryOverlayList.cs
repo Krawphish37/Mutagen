@@ -585,16 +585,17 @@ internal abstract class BinaryOverlayList
             1 => (mem) => mem[0],
             _ => throw new NotImplementedException(),
         };
+        // Each item starts behind the length and the text of the one before it, the first one behind the count
+        mem = mem.Slice(countLength);
         int[] locs = new int[count];
         int loc = 0;
-        for (int i = 0; i < count - 1; i++)
+        for (int i = 0; i < locs.Length; i++)
         {
             locs[i] = loc;
-            var len = itemLenGetter(mem.Slice(loc));
-            loc += len + 2;
+            loc += itemLengthLength + itemLenGetter(mem.Slice(loc));
         }
         return FactoryByArray(
-            mem.Slice(countLength),
+            mem,
             package,
             getter,
             locs);
