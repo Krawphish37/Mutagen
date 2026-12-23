@@ -7,12 +7,12 @@
   </Object>
   <Object name="GlobalInt" recordType="GLOB" baseClass="Global" objType="Record">
     <Fields>
-      <Int32 name="Data" recordType="FLTV" binary="Custom" />
+      <Int32 name="Data" recordType="FLTV" binary="Custom" generateClassMembers="false" />
     </Fields>
   </Object>
   <Object name="GlobalShort" recordType="GLOB" baseClass="Global" objType="Record">
     <Fields>
-      <Int16 name="Data" recordType="FLTV" binary="Custom" />
+      <Int16 name="Data" recordType="FLTV" binary="Custom" generateClassMembers="false" />
     </Fields>
   </Object>
   <Object name="GlobalFloat" recordType="GLOB" baseClass="Global" objType="Record">

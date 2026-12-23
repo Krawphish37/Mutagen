@@ -15,25 +15,28 @@ public partial class GlobalInt
 
     // The value as stored (FLTV is a float): a file can hold a fraction in a long global (as New
     // Vegas's ImmersiveRecoil.esp 000811 does: 1.5). Data holds
-    // the whole part; the stored value is kept, given by RawFloat and written, while Data still holds its whole part
+    // the whole part; the stored value is kept, given by RawFloat and written, until Data is set
     private float? _storedFloat;
+
+    private int? _data;
+    public int? Data
+    {
+        get => _data;
+        set
+        {
+            _data = value;
+            // Set in code: the whole number is what is meant, also the one the fraction already read as
+            _storedFloat = null;
+        }
+    }
 
     public override float? RawFloat
     {
-        get => this.Data is { } data
-            ? (_storedFloat is { } stored && (int)stored == data ? stored : data)
-            : null;
+        get => this.Data is { } data ? _storedFloat ?? data : null;
         set
         {
+            this.Data = value.HasValue ? (int)value.Value : null;
             _storedFloat = value;
-            if (value.HasValue)
-            {
-                this.Data = (int)value.Value;
-            }
-            else
-            {
-                this.Data = default;
-            }
         }
     }
 }
@@ -80,9 +83,13 @@ partial class GlobalIntBinaryOverlay
         ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DataLocation.Value, _package.MetaData.Constants).Float()
         : null;
 
+    // By hand, as the class's own Data is (generateClassMembers)
+    partial void DataCustomParse(OverlayStream stream, int finalPos, int offset);
+    public int? Data => GetDataCustom();
+
     private int? _DataLocation;
     public bool GetDataIsSetCustom() => _DataLocation.HasValue;
-    public partial int? GetDataCustom()
+    public int? GetDataCustom()
     {
         if (!_DataLocation.HasValue) return default;
         return (int)HeaderTranslation.ExtractSubrecordMemory(_recordData, _DataLocation.Value, _package.MetaData.Constants).Float();

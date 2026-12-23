@@ -1378,10 +1378,10 @@
     <Property name="OutputChar" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="GlobalInt" baseClass="Global" objType="Record" recordTypes="GLOB">
-    <Property name="Data" type="Int32" field="Int32" nullable="true" binary="Custom" subrecords="FLTV" reader="Data" />
+    <Property name="Data" type="Int32" field="Int32" nullable="true" binary="Custom" subrecords="FLTV" reader="Data" classMember="handWritten" />
   </Object>
   <Object name="GlobalShort" baseClass="Global" objType="Record" recordTypes="GLOB">
-    <Property name="Data" type="Int16" field="Int16" nullable="true" binary="Custom" subrecords="FLTV" reader="Data" />
+    <Property name="Data" type="Int16" field="Int16" nullable="true" binary="Custom" subrecords="FLTV" reader="Data" classMember="handWritten" />
   </Object>
   <Object name="GlobalUnknown" baseClass="Global" objType="Record" recordTypes="GLOB">
     <Property name="TypeChar" type="Char" field="Char" nullable="false" binary="Custom" subrecords="FNAM" reader="TypeChar" />

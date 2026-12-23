@@ -54,11 +54,6 @@ namespace Mutagen.Bethesda.Fallout3
         partial void CustomCtor();
         #endregion
 
-        #region Data
-        public Int16? Data { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int16? IGlobalShortGetter.Data => this.Data;
-        #endregion
 
         #region To String
 
@@ -1587,14 +1582,6 @@ namespace Mutagen.Bethesda.Fallout3
         protected override Type LinkType => typeof(IGlobalShortGetter);
 
 
-        #region Data
-        partial void DataCustomParse(
-            OverlayStream stream,
-            int finalPos,
-            int offset);
-        public partial Int16? GetDataCustom();
-        public Int16? Data => GetDataCustom();
-        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
