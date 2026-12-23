@@ -91,7 +91,7 @@ public partial class Fallout4Mod : AMod
                         throw new ArgumentException("Stream factory provided returned the same stream twice");
                     }
                     var meta1 = ParsingMeta.Factory(builder._param.Params, builder._param.GameRelease, builder._param.ModKey, stream1);
-                    return new MutagenBinaryReadStream(stream, meta1);
+                    return new MutagenBinaryReadStream(stream1, meta1);
                 }, builder._param.ModKey, meta);
 
                 return Fallout4Mod.CreateFromBinary(

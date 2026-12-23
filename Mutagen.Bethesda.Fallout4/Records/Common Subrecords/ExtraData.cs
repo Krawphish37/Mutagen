@@ -1,6 +1,7 @@
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Utility;
 using System.Buffers.Binary;
 using System.Diagnostics;
@@ -17,13 +18,13 @@ public partial class ExtraData
 
 partial class ExtraDataBinaryCreateTranslation
 {
-    public static OwnerTarget GetBinaryOwner(ReadOnlySpan<byte> span, RecordTypeInfoCacheReader cache, IReadOnlySeparatedMasterPackage masters)
+    public static OwnerTarget GetBinaryOwner(ReadOnlySpan<byte> span, RecordTypeInfoCacheReader? cache, IReadOnlySeparatedMasterPackage masters)
     {
         FormID form = new FormID(BinaryPrimitives.ReadUInt32LittleEndian(span));
         FormKey formKey = FormKey.Factory(masters, form, reference: true);
         try
         {
-            if (cache.IsOfRecordType<INpcGetter>(formKey))
+            if (cache?.IsOfRecordType<INpcGetter>(formKey) ?? false)
             {
                 return new NpcOwner()
                 {
@@ -31,7 +32,7 @@ partial class ExtraDataBinaryCreateTranslation
                     Global = new FormLink<IGlobalGetter>(FormKeyBinaryTranslation.Instance.Parse(span.Slice(4), masters))
                 };
             }
-            else if (cache.IsOfRecordType<IFactionGetter>(formKey))
+            else if (cache?.IsOfRecordType<IFactionGetter>(formKey) ?? false)
             {
                 return new FactionOwner()
                 {
@@ -40,15 +41,17 @@ partial class ExtraDataBinaryCreateTranslation
                 };
             }
         }
-        catch (Mutagen.Bethesda.Plugins.Exceptions.LinkCacheMissingException)
+        catch (Exception ex)
+            when (ex is LinkCacheMissingException or MissingRecordException)
         {
-            // Cannot determine record type without a LinkCache, fall through to UntypedOwner
+            // The owner is in another plugin, and there is none to ask, or the ones given don't hold it
         }
 
-        // The owner's record isn't in this file, so its kind isn't known here. FFFFFFFF in the second place is no
-        // FormID (no plugin has a master FF): it is a faction's required rank -1, "any rank". Read as a link it became
-        // FFFFFF of the plugin itself, and was written back as another value (F4NVServiceRifleRedux.esp NPC_ 007EE1,
-        // owner ChildrenOfAtomFaction 02FB84:Fallout4.esm; the same as Fallout 3's).
+        // The owner's kind isn't known: its record isn't in this file, or there is no look-up (an overlay made from a
+        // stream). FFFFFFFF in the second place is no FormID (no plugin has a master FF): it is a faction's required
+        // rank -1, "any rank". Read as a link it became FFFFFF of the plugin itself, and was written back as another
+        // value (F4NVServiceRifleRedux.esp NPC_ 007EE1, owner ChildrenOfAtomFaction 02FB84:Fallout4.esm; the same as
+        // Fallout 3's).
         if (BinaryPrimitives.ReadUInt32LittleEndian(span.Slice(4)) == uint.MaxValue)
         {
             return new FactionOwner()
@@ -67,7 +70,7 @@ partial class ExtraDataBinaryCreateTranslation
 
     public static partial void FillBinaryOwnerCustom(MutagenFrame frame, IExtraData item)
     {
-        item.Owner = GetBinaryOwner(frame.ReadSpan(8), frame.MetaData.RecordInfoCache!, frame.MetaData.MasterReferences);
+        item.Owner = GetBinaryOwner(frame.ReadSpan(8), frame.MetaData.RecordInfoCache, frame.MetaData.MasterReferences);
     }
 }
 
@@ -102,5 +105,5 @@ partial class ExtraDataBinaryOverlay
     public IOwnerTargetGetter Owner => GetOwnerCustom(location: 0x0);
     #endregion
     
-    public partial IOwnerTargetGetter GetOwnerCustom(int location) => ExtraDataBinaryCreateTranslation.GetBinaryOwner(_structData.Slice(location), _package.MetaData.RecordInfoCache!, _package.MetaData.MasterReferences);
+    public partial IOwnerTargetGetter GetOwnerCustom(int location) => ExtraDataBinaryCreateTranslation.GetBinaryOwner(_structData.Slice(location), _package.MetaData.RecordInfoCache, _package.MetaData.MasterReferences);
 }
