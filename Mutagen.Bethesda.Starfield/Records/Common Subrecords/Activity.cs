@@ -22,11 +22,39 @@ namespace Mutagen.Bethesda.Starfield;
 /// actor value, keyword.<br/>
 /// <see cref="IActivityGetter.ConfigurationLinks"/> are those FormIDs as links, in order. They take part in link
 /// enumeration and remapping like any other link, and are written back into the text with the writer's master list
-/// (an entry that still names the same record keeps its stored digits). When you replace Configuration, set
-/// ConfigurationLinks to match it, or clear them to write the text unchanged.
+/// (an entry that still names the same record keeps its stored digits). When you replace Configuration with a text that
+/// holds other FormIDs, the links of the old ones go, and the text is written unchanged; set ConfigurationLinks after
+/// Configuration to have them follow the master list again. To take over another activity, copy the whole object
+/// (DeepCopyIn).
 /// </summary>
 public partial class Activity
 {
+    private string _configuration = string.Empty;
+
+    /// <summary>
+    /// The activity's reflection object as JSON text. Replacing it clears <see cref="ConfigurationLinks"/> when these
+    /// were the links of the old text and the new one holds other FormIDs; the same FormIDs keep them, whatever else
+    /// has changed.
+    /// </summary>
+    public string Configuration
+    {
+        get => _configuration;
+        set
+        {
+            // The old links would be written over the new text's FormIDs. An object initializer that sets the links
+            // first has no old text to compare with, and links that didn't match the old text were set by the caller
+            if (ConfigurationLinks.Count > 0)
+            {
+                var old = ActivityMixIn.FindStream(_configuration, out _);
+                if (old.Count == ConfigurationLinks.Count
+                    && !old.Select(x => x.Raw).SequenceEqual(ActivityMixIn.FindStream(value, out _).Select(x => x.Raw)))
+                {
+                    ConfigurationLinks.Clear();
+                }
+            }
+            _configuration = value;
+        }
+    }
 }
 
 public static partial class ActivityMixIn
@@ -163,6 +191,11 @@ partial class ActivityBinaryWriteTranslation
 
 partial class ActivityBinaryOverlay
 {
+    // Declared by hand, as the property of the class is (generateClassMembers="false" leaves out both)
+    partial void ConfigurationCustomParse(OverlayStream stream, int finalPos, int offset);
+    public partial string GetConfigurationCustom();
+    public string Configuration => GetConfigurationCustom();
+
     private int? _ConfigurationLocation;
     private IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? _configurationLinks;
 

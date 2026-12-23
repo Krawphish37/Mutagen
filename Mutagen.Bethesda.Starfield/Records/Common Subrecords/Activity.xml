@@ -9,8 +9,8 @@
       <String name="ANAM" recordType="ANAM" nullable="false" unknown="true" />
       <!-- ATAV: JSON text. Its root "Stream" array holds FormIDs as decimal text ("4076550" = 0x3E3406, a MGEF in
            Skill_BoostAssaultTraining 08C3EE:Starfield.esm); they are ConfigurationLinks, read as FormKeys and written
-           back with the writer's master list -->
-      <String name="Configuration" recordType="ATAV" nullable="false" binaryType="Plain" binary="Custom" fills="Configuration,ConfigurationLinks" />
+           back with the writer's master list. The property is written by hand: replacing the text can let go of them -->
+      <String name="Configuration" recordType="ATAV" nullable="false" binaryType="Plain" binary="Custom" fills="Configuration,ConfigurationLinks" generateClassMembers="false" />
       <List name="ConfigurationLinks" binary="NoGeneration">
         <FormLink refName="StarfieldMajorRecord" />
       </List>

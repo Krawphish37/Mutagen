@@ -52,17 +52,6 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Data
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Data = new byte[0];
-        public MemorySlice<Byte> Data
-        {
-            get => _Data;
-            set => this._Data = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IReflectionGetter.Data => this.Data;
-        #endregion
         #region FormLinks
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>> _FormLinks = new ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>();

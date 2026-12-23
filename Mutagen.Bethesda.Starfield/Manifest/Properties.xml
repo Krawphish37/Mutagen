@@ -178,7 +178,7 @@
     <Property name="Description" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="DESC" />
     <Property name="ProgressionEvalutor" type="ExtendedList&lt;ProgressionEvaluatorArgument&gt;" field="List" nullable="false" binary="Normal" subrecords="DNAM,CTDA,CITC" />
     <Property name="ANAM" type="String" field="String" nullable="false" binary="Normal" subrecords="ANAM" />
-    <Property name="Configuration" type="String" field="String" nullable="false" binary="Custom" subrecords="ATAV" reader="Configuration" fills="Configuration,ConfigurationLinks" />
+    <Property name="Configuration" type="String" field="String" nullable="false" binary="Custom" subrecords="ATAV" reader="Configuration" fills="Configuration,ConfigurationLinks" classMember="handWritten" />
     <Property name="ConfigurationLinks" type="ExtendedList&lt;IFormLinkGetter&lt;IStarfieldMajorRecordGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="Configuration" />
   </Object>
   <Object name="ActivityTrackerComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
@@ -8372,7 +8372,7 @@
     <Property name="MNAM" type="P3Float" field="P3Float" nullable="true" binary="Normal" subrecords="MNAM" />
   </Object>
   <Object name="Reflection" objType="Subrecord" recordTypes="REFL" customBinaryEnd="Normal" customBinaryEndFills="FormLinks">
-    <Property name="Data" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="0" />
+    <Property name="Data" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="0" classMember="handWritten" />
     <Property name="FormLinks" type="ExtendedList&lt;IFormLinkGetter&lt;IStarfieldMajorRecordGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="ReflectionProbesComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">

@@ -115,9 +115,6 @@ namespace Mutagen.Bethesda.Starfield
         #region ANAM
         public String ANAM { get; set; } = string.Empty;
         #endregion
-        #region Configuration
-        public String Configuration { get; set; } = string.Empty;
-        #endregion
         #region ConfigurationLinks
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>> _ConfigurationLinks = new ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>();
@@ -1869,14 +1866,6 @@ namespace Mutagen.Bethesda.Starfield
         #region ANAM
         private int? _ANAMLocation;
         public String ANAM => _ANAMLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ANAMLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
-        #endregion
-        #region Configuration
-        partial void ConfigurationCustomParse(
-            OverlayStream stream,
-            int finalPos,
-            int offset);
-        public partial String GetConfigurationCustom();
-        public String Configuration => GetConfigurationCustom();
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -2,7 +2,8 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="Reflection" objType="Subrecord" recordType="REFL" customBinaryEnd="Normal" customBinaryEndFills="FormLinks">
     <Fields>
-      <ByteArray name="Data" nullable="False" />
+      <!-- The property is written by hand: replacing the data can let go of its FormLinks -->
+      <ByteArray name="Data" nullable="False" generateClassMembers="false" />
       <List name="FormLinks" binary="NoGeneration">
         <FormLink refName="StarfieldMajorRecord" />
       </List>

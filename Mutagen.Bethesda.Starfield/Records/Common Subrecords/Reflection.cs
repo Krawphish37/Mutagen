@@ -1,3 +1,5 @@
+using System.Buffers.Binary;
+using System.Diagnostics;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
@@ -13,11 +15,40 @@ namespace Mutagen.Bethesda.Starfield;
 /// parsed view of them (<see cref="ReflectionData"/>).<br/>
 /// <see cref="IReflectionGetter.FormLinks"/> are the FormIDs stored inside the data (pointers to forms), in order.
 /// They are read as FormKeys and written back from the FormKeys with the writer's master list, so they take part in
-/// link enumeration and remapping like any other link. When you replace <see cref="IReflectionGetter.Data"/>, set
-/// FormLinks to match it, or clear them to write the data's own FormIDs unchanged.
+/// link enumeration and remapping like any other link. When you replace <see cref="IReflectionGetter.Data"/> with bytes
+/// that hold other FormIDs, the links of the old ones go, and the data's own FormIDs are written unchanged; set
+/// FormLinks after Data to have them follow the master list again. To take over another record's reflection, copy the
+/// whole object (DeepCopyIn).
 /// </summary>
 public partial class Reflection
 {
+    private MemorySlice<byte> _data = Array.Empty<byte>();
+
+    /// <summary>
+    /// The subrecord's exact bytes. Replacing them clears <see cref="FormLinks"/> when these were the links of the old
+    /// bytes and the new ones hold other FormIDs; the same FormIDs keep them, whatever else has changed.
+    /// </summary>
+    public MemorySlice<byte> Data
+    {
+        get => _data;
+        set
+        {
+            // The old links would be written over the new data's FormIDs. An object initializer that sets the links
+            // first has no old data to compare with, and links that didn't match the old data were set by the caller
+            if (FormLinks.Count > 0)
+            {
+                var old = ReflectionMixIn.StoredFormIds(_data);
+                if (old.Length == FormLinks.Count && !old.AsSpan().SequenceEqual(ReflectionMixIn.StoredFormIds(value)))
+                {
+                    FormLinks.Clear();
+                }
+            }
+            _data = value;
+        }
+    }
+
+    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    ReadOnlyMemorySlice<byte> IReflectionGetter.Data => Data;
 }
 
 public static partial class ReflectionMixIn
@@ -27,6 +58,18 @@ public static partial class ReflectionMixIn
     /// <param name="textEncoding">How the text values in it are read; Latin-1 when none is given</param>
     public static ReflectionData? Parse(this IReflectionGetter item, Mutagen.Bethesda.Strings.IMutagenEncoding? textEncoding = null) =>
         ReflectionData.TryParse(item.Data, textEncoding);
+
+    /// <summary>The FormIDs in the data as they are stored, in order</summary>
+    internal static uint[] StoredFormIds(ReadOnlySpan<byte> data)
+    {
+        var locations = ReflectionData.FindFormIds(data);
+        var ret = new uint[locations.Count];
+        for (int i = 0; i < ret.Length; i++)
+        {
+            ret[i] = BinaryPrimitives.ReadUInt32LittleEndian(data.Slice(locations[i].Position));
+        }
+        return ret;
+    }
 
     internal static IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>> ReadFormLinks(
         ReadOnlySpan<byte> data,
