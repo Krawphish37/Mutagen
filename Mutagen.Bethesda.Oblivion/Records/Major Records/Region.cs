@@ -245,11 +245,15 @@ partial class RegionBinaryOverlay : IRegionGetter
                 _grassesSpan = _recordData.Slice(loc, len);
                 break;
             case RegionData.RegionDataType.Sound:
-                var nextRec = stream.GetSubrecordHeader();
-                if (nextRec.RecordType.Equals(RecordTypes.RDSD) || nextRec.RecordType.Equals(RecordTypes.RDMD))
+                // Music or sounds alone can be the last there is
+                if (!stream.Complete)
                 {
-                    len += nextRec.TotalLength;
-                    stream.Position += nextRec.TotalLength;
+                    var nextRec = stream.GetSubrecordHeader();
+                    if (nextRec.RecordType.Equals(RecordTypes.RDSD) || nextRec.RecordType.Equals(RecordTypes.RDMD))
+                    {
+                        len += nextRec.TotalLength;
+                        stream.Position += nextRec.TotalLength;
+                    }
                 }
 
                 _soundsSpan = _recordData.Slice(loc, len);
