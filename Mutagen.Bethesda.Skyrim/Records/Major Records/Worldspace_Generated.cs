@@ -5397,11 +5397,15 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 obj: obj);
         }
+        internal static partial bool CustomBinaryWrite(
+            MutagenWriter writer,
+            IWorldspaceGetter item);
         public void Write(
             MutagenWriter writer,
             IWorldspaceGetter item,
             TypedWriteParams translationParams)
         {
+            if (CustomBinaryWrite(writer, item)) return;
             PluginUtilityTranslation.WriteMajorRecord(
                 writer: writer,
                 item: item,

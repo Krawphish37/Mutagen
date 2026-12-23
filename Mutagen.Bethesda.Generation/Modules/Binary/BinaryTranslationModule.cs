@@ -85,6 +85,7 @@ public abstract class BinaryTranslationModule : TranslationModule<BinaryTranslat
     {
         GenerateCustomWritePartials(obj, sb);
         GenerateCustomBinaryEndWritePartial(obj, sb);
+        GenerateCustomBinaryWritePartial(obj, sb);
         await base.GenerateInTranslationWriteClass(obj, sb);
     }
 
@@ -235,6 +236,17 @@ public abstract class BinaryTranslationModule : TranslationModule<BinaryTranslat
                 args.AddPassArg(WriterMemberName);
                 args.AddPassArg($"obj");
             }
+        }
+    }
+
+    private void GenerateCustomBinaryWritePartial(ObjectGeneration obj, StructuredStringBuilder sb)
+    {
+        if (!obj.GetObjectData().CustomBinaryWrite) return;
+        using (var args = sb.Call(
+                   $"internal static partial bool CustomBinaryWrite"))
+        {
+            args.Add($"{WriterClass} {WriterMemberName}");
+            args.Add($"{obj.Interface(internalInterface: true, getter: true)} item");
         }
     }
 

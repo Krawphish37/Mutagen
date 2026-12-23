@@ -177,6 +177,30 @@ partial class WorldspaceBinaryWriteTranslation
             throw;
         }
     }
+
+    // OFST describes the cells in the file they are written to: see CellPlaceTables
+    private static bool HoldsCellPlaces(IWorldspaceGetter item) => item.OffsetData != null;
+
+    internal static partial bool CustomBinaryWrite(MutagenWriter writer, IWorldspaceGetter item)
+    {
+        if (!HoldsCellPlaces(item)) return false;
+        CellPlaceTables.WriteWhole(writer, item, parallel => SkyrimModCommon.WriteWorldspace(item, writer.MetaData, parallel));
+        return true;
+    }
+
+    internal static Stream FillCellPlaces(IWorldspaceGetter item, Stream world, Stream[] children, GameConstants constants)
+    {
+        if (!HoldsCellPlaces(item)) return world;
+        return CellPlaceTables.Fill(
+            world,
+            children,
+            item.SubCells
+                .SelectMany(block => block.Items)
+                .SelectMany(subBlock => subBlock.Items)
+                .Select(cell => cell.Grid?.Point),
+            constants,
+            unitsPerCell: 4096);
+    }
 }
 
 partial class WorldspaceBinaryOverlay

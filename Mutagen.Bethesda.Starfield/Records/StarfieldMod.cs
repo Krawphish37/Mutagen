@@ -407,60 +407,68 @@ partial class StarfieldModCommon
         streams[0] = groupByteStream;
         Parallel.ForEach(group, parallelWriteParameters.ParallelOptions, (worldspace, worldspaceState, worldspaceCounter) =>
         {
-            var worldTrib = new MemoryTributary();
-            using (var writer = new MutagenWriter(worldTrib, bundle with {}, dispose: false))
-            {
-                PluginUtilityTranslation.WriteMajorRecord(
-                    writer: writer,
-                    item: worldspace,
-                    translationParams: default,
-                    type: RecordTypes.WRLD,
-                    writeEmbedded: WorldspaceBinaryWriteTranslation.WriteEmbedded,
-                    writeRecordTypes: WorldspaceBinaryWriteTranslation.WriteRecordTypes);
-            }
-            var topCell = worldspace.TopCell;
-            var subCells = worldspace.SubCells;
-            if (subCells?.Count == 0
-                && topCell == null)
-            {
-                streams[worldspaceCounter + 1] = worldTrib;
-                return;
-            }
-
-            Stream[] subStreams = new Stream[(subCells?.Count ?? 0) + 1];
-
-            var worldGroupTrib = new MemoryTributary();
-            var worldGroupWriter = new MutagenWriter(worldGroupTrib, bundle with {}, dispose: false);
-            worldGroupWriter.Write(RecordTypes.GRUP.TypeInt);
-            worldGroupWriter.Write(UtilityTranslation.Zeros.Slice(0, bundle.Constants.GroupConstants.LengthLength));
-            FormKeyBinaryTranslation.Instance.Write(
-                worldGroupWriter,
-                worldspace);
-            worldGroupWriter.Write((int)GroupTypeEnum.WorldChildren);
-            worldGroupWriter.Write(worldspace.SubCellsTimestamp);
-            worldGroupWriter.Write(worldspace.SubCellsUnknown);
-            topCell?.WriteToBinary(worldGroupWriter);
-            subStreams[0] = worldGroupTrib;
-
-            if (subCells != null)
-            {
-                Parallel.ForEach(subCells, parallelWriteParameters.ParallelOptions, (block, blockState, blockCounter) =>
-                {
-                    WriteBlocksParallel(
-                        block,
-                        (int)blockCounter + 1,
-                        subStreams,
-                        bundle,
-                        parallelWriteParameters);
-                });
-            }
-
-            worldGroupWriter.Position = 4;
-            worldGroupWriter.Write((uint)(subStreams.WhereNotNull().Select(s => s.Length).Sum()));
-            streams[worldspaceCounter + 1] = new CompositeReadStream(worldTrib.AsEnumerable().And(subStreams), resetPositions: true);
+            streams[worldspaceCounter + 1] = WriteWorldspace(worldspace, bundle, parallelWriteParameters);
         });
         PluginUtilityTranslation.CompileSetGroupLength(streams, groupBytes);
         streamDepositArray[targetIndex] = new CompositeReadStream(streams, resetPositions: true);
+    }
+
+    internal static Stream WriteWorldspace(
+        IWorldspaceGetter worldspace,
+        WritingBundle bundle,
+        ParallelWriteParameters parallelWriteParameters)
+    {
+        var worldTrib = new MemoryTributary();
+        using (var writer = new MutagenWriter(worldTrib, bundle with {}, dispose: false))
+        {
+            PluginUtilityTranslation.WriteMajorRecord(
+                writer: writer,
+                item: worldspace,
+                translationParams: default,
+                type: RecordTypes.WRLD,
+                writeEmbedded: WorldspaceBinaryWriteTranslation.WriteEmbedded,
+                writeRecordTypes: WorldspaceBinaryWriteTranslation.WriteRecordTypes);
+        }
+        var topCell = worldspace.TopCell;
+        var subCells = worldspace.SubCells;
+        if (subCells?.Count == 0
+            && topCell == null)
+        {
+            return WorldspaceBinaryWriteTranslation.FillCellPlaces(worldspace, worldTrib, [], bundle.Constants);
+        }
+
+        Stream[] subStreams = new Stream[(subCells?.Count ?? 0) + 1];
+
+        var worldGroupTrib = new MemoryTributary();
+        var worldGroupWriter = new MutagenWriter(worldGroupTrib, bundle with {}, dispose: false);
+        worldGroupWriter.Write(RecordTypes.GRUP.TypeInt);
+        worldGroupWriter.Write(UtilityTranslation.Zeros.Slice(0, bundle.Constants.GroupConstants.LengthLength));
+        FormKeyBinaryTranslation.Instance.Write(
+            worldGroupWriter,
+            worldspace);
+        worldGroupWriter.Write((int)GroupTypeEnum.WorldChildren);
+        worldGroupWriter.Write(worldspace.SubCellsTimestamp);
+        worldGroupWriter.Write(worldspace.SubCellsUnknown);
+        topCell?.WriteToBinary(worldGroupWriter);
+        subStreams[0] = worldGroupTrib;
+
+        if (subCells != null)
+        {
+            Parallel.ForEach(subCells, parallelWriteParameters.ParallelOptions, (block, blockState, blockCounter) =>
+            {
+                WriteBlocksParallel(
+                    block,
+                    (int)blockCounter + 1,
+                    subStreams,
+                    bundle,
+                    parallelWriteParameters);
+            });
+        }
+
+        worldGroupWriter.Position = 4;
+        worldGroupWriter.Write((uint)(subStreams.WhereNotNull().Select(s => s.Length).Sum()));
+        var world = WorldspaceBinaryWriteTranslation.FillCellPlaces(worldspace, worldTrib, subStreams, bundle.Constants);
+        return new CompositeReadStream(world.AsEnumerable().And(subStreams), resetPositions: true);
     }
 
     public static void WriteBlocksParallel(

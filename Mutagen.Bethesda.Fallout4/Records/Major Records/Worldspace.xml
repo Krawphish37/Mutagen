@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="Worldspace" recordType="WRLD" objType="Record" majorFlag="true" partialForm="true" customBinaryEnd="Normal" baseClass="Fallout4MajorRecord">
+  <Object name="Worldspace" recordType="WRLD" objType="Record" majorFlag="true" partialForm="true" customBinaryEnd="Normal" customBinaryWrite="true" baseClass="Fallout4MajorRecord">
     <Fields>
       <RefList name="LargeReferences" refName="WorldspaceGridReference" />
       <RefDirect name="MaxHeight" refName="WorldspaceMaxHeight" overflowRecordType="XXXX" />

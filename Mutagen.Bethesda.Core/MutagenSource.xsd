@@ -60,6 +60,14 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="customBinaryWrite" type="xs:boolean" >
+            <xs:annotation>
+              <xs:documentation>
+                Major records only. Whether the record's writer asks a hand-written CustomBinaryWrite first. When that says
+                yes, it has written the record with all that follows it (its children groups), and nothing more is written.
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <!-- C60 (W6): an Object may hold <HandWritten name="..." type="..." from="..." note="..."/> elements (outside Fields):
                properties written by hand beyond the XML. The generator copies them into the manifest
                (Manifest\Properties.xml, derived="handWritten"); PropertyManifestTests fails on an undeclared one. -->

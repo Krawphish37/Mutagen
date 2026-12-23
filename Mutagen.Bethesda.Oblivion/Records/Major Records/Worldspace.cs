@@ -60,6 +60,31 @@ partial class WorldspaceBinaryWriteTranslation
             throw;
         }
     }
+
+    // OFST describes the cells in the file they are written to: see CellPlaceTables
+    private static bool HoldsCellPlaces(IWorldspaceGetter item) => item.OffsetData != null;
+
+    internal static partial bool CustomBinaryWrite(MutagenWriter writer, IWorldspaceGetter item)
+    {
+        if (!HoldsCellPlaces(item)) return false;
+        CellPlaceTables.WriteWhole(writer, item, parallel => OblivionModCommon.WriteWorldspace(item, writer.MetaData, parallel));
+        return true;
+    }
+
+    internal static Stream FillCellPlaces(IWorldspaceGetter item, Stream world, Stream[] children, GameConstants constants)
+    {
+        if (!HoldsCellPlaces(item)) return world;
+        return CellPlaceTables.Fill(
+            world,
+            children,
+            // A cell without XCLC stands at 0, 0: 30 worldspaces of Oblivion.esm hold one, and their tables have it there
+            item.SubCells
+                .SelectMany(block => block.Items)
+                .SelectMany(subBlock => subBlock.Items)
+                .Select(cell => (P2Int?)(cell.Grid ?? default)),
+            constants,
+            unitsPerCell: 4096);
+    }
 }
 
 partial class WorldspaceBinaryCreateTranslation

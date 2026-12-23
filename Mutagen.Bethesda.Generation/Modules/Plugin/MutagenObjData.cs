@@ -24,6 +24,7 @@ public class MutagenObjData
     public BinaryGenerationType BinaryOverlay = BinaryGenerationType.Normal;
     public bool BinaryOverlayGenerateCtor;
     public CustomEnd CustomBinaryEnd;
+    public bool CustomBinaryWrite;
     public Task<IEnumerable<KeyValuePair<IEnumerable<RecordType>, ObjectGeneration>>> GenerationTypes => GetGenerationTypes();
     public TaskCompletionSource WiringComplete = new();
     public TaskCompletionSource DataTypeModuleComplete = new();

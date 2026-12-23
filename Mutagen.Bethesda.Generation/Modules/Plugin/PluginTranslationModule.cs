@@ -3543,6 +3543,10 @@ public class PluginTranslationModule : BinaryTranslationModule
             }
             else
             {
+                if (data.CustomBinaryWrite)
+                {
+                    sb.AppendLine($"if (CustomBinaryWrite({WriterMemberName}, item)) return;");
+                }
                 var firstBase = obj.BaseClassTrail().FirstOrDefault(x => x.HasEmbeddedFields());
                 using (var f = sb.Call($"{nameof(PluginUtilityTranslation)}.{nameof(PluginUtilityTranslation.WriteMajorRecord)}"))
                 {

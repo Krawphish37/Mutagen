@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="Worldspace" objType="Record" baseClass="OblivionMajorRecord" recordType="WRLD" customBinaryEnd="Normal">
+  <Object name="Worldspace" objType="Record" baseClass="OblivionMajorRecord" recordType="WRLD" customBinaryEnd="Normal" customBinaryWrite="true">
     <Fields>
       <String name="Name" recordType="FULL" />
       <FormLink name="Parent" recordType="WNAM" refName="Worldspace" />

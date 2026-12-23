@@ -18,6 +18,8 @@ public sealed class CompositeReadStream : Stream
     public override bool CanWrite => false;
     public override long Length => _length;
 
+    internal IReadOnlyList<Stream> Parts => _subStreams;
+
     private Stream TargetStream => _subStreams[_targetStreamIndex];
     private bool Done => _targetStreamIndex >= _subStreams.Length;
 

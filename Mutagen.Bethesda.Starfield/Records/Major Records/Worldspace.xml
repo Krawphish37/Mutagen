@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="Worldspace" recordType="WRLD" objType="Record" customBinaryEnd="Normal" baseClass="StarfieldMajorRecord" majorFlag="true" partialForm="true" customBinaryEndFills="TopCell,SubCells,SubCellsTimestamp,SubCellsUnknown" >
+  <Object name="Worldspace" recordType="WRLD" objType="Record" customBinaryEnd="Normal" customBinaryWrite="true" baseClass="StarfieldMajorRecord" majorFlag="true" partialForm="true" customBinaryEndFills="TopCell,SubCells,SubCellsTimestamp,SubCellsUnknown" >
     <Fields>
       <RefList name="Components" refName="AComponent" />
       <RefList name="LargeReferences" refName="WorldspaceGridReference" />

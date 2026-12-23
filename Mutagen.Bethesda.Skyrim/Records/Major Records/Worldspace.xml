@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="Worldspace" objType="Record" recordType="WRLD" majorFlag="true" customBinaryEnd="Normal" baseClass="SkyrimMajorRecord">
+  <Object name="Worldspace" objType="Record" recordType="WRLD" majorFlag="true" customBinaryEnd="Normal" customBinaryWrite="true" baseClass="SkyrimMajorRecord">
     <Fields>
       <RefList name="LargeReferences" refName="WorldspaceGridReference" />
       <RefDirect name="MaxHeight" refName="WorldspaceMaxHeight" overflowRecordType="XXXX" />
