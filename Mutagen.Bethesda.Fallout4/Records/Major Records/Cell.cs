@@ -85,7 +85,15 @@ partial class CellBinaryCreateTranslation
 
     public static partial void CustomBinaryEndImport(MutagenFrame frame, ICellInternal obj)
     {
-        CustomBinaryEnd(frame, obj);
+        do
+        {
+            // The landscape of an earlier group stays. Two inside one group are refused
+            var landscape = obj.Landscape;
+            obj.Landscape = null;
+            CustomBinaryEnd(frame, obj);
+            obj.Landscape = landscape ?? obj.Landscape;
+        }
+        while (CellChildrenGroups.AnotherFollows(frame, (int)GroupTypeEnum.CellChildren, obj.FormKey));
     }
 
     private static void CustomBinaryEnd(MutagenFrame frame, ICellInternal obj)
@@ -543,7 +551,7 @@ partial class CellBinaryOverlay
         {
             return;
         }
-        this._grupData = stream.ReadMemory(checked((int)groupMeta.TotalLength));
+        this._grupData = CellChildrenGroups.Read(stream, (int)GroupTypeEnum.CellChildren);
         stream = new OverlayStream(this._grupData.Value, stream.MetaData);
         finalPos = stream.Length;
         stream.Position += groupMeta.HeaderLength;

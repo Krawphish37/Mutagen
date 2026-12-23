@@ -1452,6 +1452,7 @@ namespace Mutagen.Bethesda.Fallout4
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
+            item.Clear();
             PluginUtilityTranslation.GroupParse(
                 record: item,
                 frame: frame,
@@ -2110,7 +2111,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 case RecordTypeInts.CELL:
                 {
-                    item.Cells.SetTo(
+                    item.Cells.AddRange(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Cell>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Cell_Registration.TriggerSpecs,

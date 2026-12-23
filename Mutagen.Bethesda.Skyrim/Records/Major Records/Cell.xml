@@ -15,7 +15,8 @@
       <Enum name="GroupType" enumName="GroupTypeEnum" byteLength="4" />
       <Int32 name="LastModified" />
       <Int32 name="Unknown" />
-      <RefList name="Cells" refName="Cell" binaryOverlay="Custom" />
+      <!-- additive: a children group whose cell is missing ends the list, and the cells behind it are added to those before it -->
+      <RefList name="Cells" refName="Cell" binaryOverlay="Custom" additive="true" />
     </Fields>
   </Object>
   <Object name="Cell" objType="Record" baseClass="SkyrimMajorRecord" recordType="CELL" majorFlag="true" partialForm="true" customBinaryEnd="Normal" resolvedAssets="true">

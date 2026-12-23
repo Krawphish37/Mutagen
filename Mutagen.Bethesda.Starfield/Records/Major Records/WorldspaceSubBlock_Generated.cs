@@ -1504,6 +1504,7 @@ namespace Mutagen.Bethesda.Starfield
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
+            item.Clear();
             PluginUtilityTranslation.GroupParse(
                 record: item,
                 frame: frame,
@@ -2163,7 +2164,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.CELL:
                 {
-                    item.Items.SetTo(
+                    item.Items.AddRange(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Cell>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: Cell_Registration.TriggerSpecs,

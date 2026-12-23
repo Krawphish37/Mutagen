@@ -98,47 +98,15 @@ internal sealed class WorldspaceChildrenScan
         if (_topCellChildren.Count == 0) return from.Slice(0, cellLength);
         if (_topCellChildren.Count == 1 && _topCellChildren[0] == _topCell.Value + cellLength) return from;
 
-        // The group is elsewhere, or there are more than one: put together. The sub-groups of one type are joined, with the
-        // last one's header, as the full read adds their records and keeps the last stamp
-        var headerLength = (int)_constants.GroupConstants.HeaderLength;
-        var types = new List<int>();
-        var parts = new Dictionary<int, (byte[] Header, MemoryStream Content)>();
-        foreach (var at in _topCellChildren)
-        {
-            var group = _data.Slice(at, checked((int)_constants.GroupHeader(_data.Slice(at)).TotalLength));
-            var pos = headerLength;
-            while (pos + headerLength <= group.Length)
-            {
-                var sub = _constants.GroupHeader(group.Slice(pos));
-                if (!sub.IsGroup) break;
-                var length = checked((int)sub.TotalLength);
-                if (!parts.TryGetValue(sub.GroupType, out var part))
-                {
-                    types.Add(sub.GroupType);
-                    part.Content = new MemoryStream();
-                }
-                part.Header = group.Span.Slice(pos, headerLength).ToArray();
-                part.Content.Write(group.Span.Slice(pos + headerLength, length - headerLength));
-                parts[sub.GroupType] = part;
-                pos += length;
-            }
-        }
-        var ret = new MemoryStream();
-        ret.Write(from.Span.Slice(0, cellLength));
-        ret.Write(WithLength(_data.Span.Slice(_topCellChildren[^1], headerLength).ToArray(),
-            headerLength + parts.Values.Sum(p => headerLength + p.Content.Length)));
-        foreach (var type in types)
-        {
-            var (header, content) = parts[type];
-            ret.Write(WithLength(header, headerLength + content.Length));
-            content.WriteTo(ret);
-        }
-        return ret.ToArray();
-    }
-
-    private static byte[] WithLength(byte[] header, long length)
-    {
-        BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(4), checked((uint)length));
-        return header;
+        // The group is elsewhere, or there are more than one: put together
+        var children = CellChildrenGroups.Join(
+            _topCellChildren
+                .Select(at => _data.Slice(at, checked((int)_constants.GroupHeader(_data.Slice(at)).TotalLength)))
+                .ToArray(),
+            _constants);
+        var ret = new byte[cellLength + children.Length];
+        from.Span.Slice(0, cellLength).CopyTo(ret);
+        children.CopyTo(ret, cellLength);
+        return ret;
     }
 }

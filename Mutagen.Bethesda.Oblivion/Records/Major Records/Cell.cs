@@ -34,7 +34,16 @@ partial class CellBinaryCreateTranslation
     {
         try
         {
-            CustomBinaryEnd(frame, obj);
+            do
+            {
+                // The landscape and the path grid of an earlier group stay
+                var landscape = obj.Landscape;
+                var pathGrid = obj.PathGrid;
+                CustomBinaryEnd(frame, obj);
+                obj.Landscape = landscape ?? obj.Landscape;
+                obj.PathGrid = pathGrid ?? obj.PathGrid;
+            }
+            while (CellChildrenGroups.AnotherFollows(frame, (int)GroupTypeEnum.CellChildren, obj.FormKey));
         }
         catch (Exception ex)
         {
@@ -395,7 +404,7 @@ partial class CellBinaryOverlay
             {
                 return;
             }
-            this._grupData = stream.ReadMemory(checked((int)groupMeta.TotalLength));
+            this._grupData = CellChildrenGroups.Read(stream, (int)GroupTypeEnum.CellChildren);
             stream = new OverlayStream(this._grupData.Value, stream.MetaData);
             stream.Position += groupMeta.HeaderLength;
             while (!stream.Complete)

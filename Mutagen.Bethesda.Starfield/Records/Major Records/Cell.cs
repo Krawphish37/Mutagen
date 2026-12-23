@@ -79,7 +79,11 @@ partial class CellBinaryCreateTranslation
     
     public static partial void CustomBinaryEndImport(MutagenFrame frame, ICellInternal obj)
     {
-        CustomBinaryEnd(frame, obj);
+        do
+        {
+            CustomBinaryEnd(frame, obj);
+        }
+        while (CellChildrenGroups.AnotherFollows(frame, (int)GroupTypeEnum.CellChildren, obj.FormKey));
     }
 
     private static void CustomBinaryEnd(MutagenFrame frame, ICellInternal obj)
@@ -481,7 +485,7 @@ partial class CellBinaryOverlay
         {
             return;
         }
-        this._grupData = stream.ReadMemory(checked((int)groupMeta.TotalLength));
+        this._grupData = CellChildrenGroups.Read(stream, (int)GroupTypeEnum.CellChildren);
         stream = new OverlayStream(this._grupData.Value, stream.MetaData);
         finalPos = stream.Length;
         stream.Position += groupMeta.HeaderLength;

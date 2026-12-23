@@ -13,7 +13,8 @@
       <Int32 name="BlockNumber" />
       <Enum name="GroupType" enumName="GroupTypeEnum" byteLength="4" />
       <Int32 name="LastModified" />
-      <RefList name="Cells" refName="Cell" binaryOverlay="Custom" />
+      <!-- additive: a children group whose cell is missing ends the list, and the cells behind it are added to those before it -->
+      <RefList name="Cells" refName="Cell" binaryOverlay="Custom" additive="true" />
     </Fields>
   </Object>
   <Object name="Cell" recordType="CELL" baseClass="OblivionMajorRecord" objType="Record" customBinaryEnd="Normal">

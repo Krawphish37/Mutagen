@@ -35,7 +35,8 @@
       <Int16 name="BlockNumberX" />
       <Enum name="GroupType" enumName="GroupTypeEnum" byteLength="4" />
       <Int32 name="LastModified" />
-      <RefList name="Items" refName="Cell" binaryOverlay="Custom" />
+      <!-- additive: see CellSubBlock -->
+      <RefList name="Items" refName="Cell" binaryOverlay="Custom" additive="true" />
     </Fields>
   </Object>
   <Object name="MapData" objType="Subrecord" recordType="MNAM">
