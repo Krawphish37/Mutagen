@@ -103,6 +103,34 @@ public class WriteOptionsTests
         reimport.Npcs.Single().FormKey.ShouldBe(new FormKey(master, 0x12));
     }
 
+    /// <summary>
+    /// An extra master doesn't stand for the mod's own FormIDs below 0x800, unless it is the game's own
+    /// </summary>
+    [Theory, MutagenModAutoData(GameRelease.SkyrimSE)]
+    public void LowerRangeWithExtraMaster(
+        IFileSystem fileSystem,
+        ModPath existingModPath,
+        ModKey extra)
+    {
+        var gameMaster = Mutagen.Bethesda.Skyrim.Constants.Skyrim;
+        var mod = new SkyrimMod(existingModPath.ModKey, SkyrimRelease.SkyrimSE);
+        mod.Npcs.AddNew(new FormKey(mod.ModKey, 0x12));
+        var writer = mod.BeginWrite
+            .ToPath(existingModPath)
+            .WithNoLoadOrder()
+            .NoModKeySync()
+            .WithFileSystem(fileSystem);
+        Assert.Throws<LowerFormKeyRangeDisallowedException>(() => writer.WithExtraIncludedMasters(extra).Write());
+
+        writer.WithExtraIncludedMasters(gameMaster).Write();
+        SkyrimMod.Create(SkyrimRelease.SkyrimSE)
+            .FromPath(existingModPath)
+            .WithFileSystem(fileSystem)
+            .Construct()
+            .MasterReferences.Select(x => x.Master)
+            .ShouldEqualEnumerable(gameMaster);
+    }
+
     [Theory, MutagenModAutoData(GameRelease.Oblivion)]
     public async Task DifferentModKeyExport(
         OblivionMod mod,

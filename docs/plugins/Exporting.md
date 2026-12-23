@@ -101,7 +101,7 @@ Be default, writing will check the compaction flag (Small/Medium/Full) master st
 
 Some mods and releases in certain situations allow the usage of FormIDs all the way down to ID 0.
 
-One requirement of this feature is that the mod has a single master.  By default, if lower IDs are used, but no master is present, then the first mod on the Load Order will be added as a placeholder.  Without a Load Order, the game's own master is used if the mod's header already lists it, and otherwise an exception is thrown.
+One requirement of this feature is that the mod has a single master.  By default, if lower IDs are used, but no master is present, then the first mod on the Load Order will be added as a placeholder.  Without a Load Order, the game's own master is used if the mod's header already lists it or `WithExtraIncludedMasters` names it (in the games listed under Masters List Content), and otherwise an exception is thrown.  Any other master that only `WithExtraIncludedMasters` names doesn't count here.
 
 `ThrowIfLowerRangeDisallowed` makes it throw in this situation instead.
 

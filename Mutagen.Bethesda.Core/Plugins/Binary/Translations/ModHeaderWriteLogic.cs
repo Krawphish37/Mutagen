@@ -705,10 +705,17 @@ internal sealed class ModHeaderWriteLogic
     private bool HasOutgoingMasters()
     {
         // Mirrors ConstructWriteMasters, which drops the mod itself and the null ModKey
-        bool HasMaster(IEnumerable<ModKey> modKeys) => modKeys.Any(modKey => modKey != _modKey && !modKey.IsNull);
-        // The caller can name masters that nothing uses (WithExtraIncludedMasters)
-        return HasMaster(_modKeys.Keys)
-            || (_params.MastersContentCustomOverride is { } masters && HasMaster(masters([])));
+        foreach (var modKey in _modKeys.Keys)
+        {
+            if (modKey == _modKey || modKey.IsNull) continue;
+            return true;
+        }
+        // Of the masters that only the caller names (WithExtraIncludedMasters), the game's own counts. Another one doesn't
+        // always keep index 0 from the mod itself: in Starfield a Small or Medium one leaves it there
+        return _gameMaster is { } gameMaster
+            && HasFullIndex(gameMaster)
+            && _params.MastersContentCustomOverride is { } masters
+            && masters([]).Contains(gameMaster);
     }
 
     #endregion
@@ -738,7 +745,10 @@ internal sealed class ModHeaderWriteLogic
     {
         if (_gameMaster is not { } gameMaster || !HasFullIndex(gameMaster)) return;
         // Without any master, HandleDisallowedLowerFormIDs has decided
-        if (masters.Count == 0 ? !_gameMasterStandsIn : !_lowIdsOf.Contains(masters.FirstOrDefault(HasFullIndex, _modKey))) return;
+        var firstHasLowId = masters.Count > 0 && _lowIdsOf.Contains(masters.FirstOrDefault(HasFullIndex, _modKey));
+        // For the mod's own low IDs it is enough that the list has it
+        var missing = _gameMasterStandsIn && !masters.Contains(gameMaster);
+        if (!firstHasLowId && !missing) return;
         if (!masters.Remove(gameMaster) && IsFullList(masters)) return;
         masters.Insert(0, gameMaster);
     }
