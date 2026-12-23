@@ -23,9 +23,9 @@ namespace Mutagen.Bethesda.Starfield;
 /// <see cref="IActivityGetter.ConfigurationLinks"/> are those FormIDs as links, in order. They take part in link
 /// enumeration and remapping like any other link, and are written back into the text with the writer's master list
 /// (an entry that still names the same record keeps its stored digits). When you replace Configuration with a text that
-/// holds other FormIDs, the links of the old ones go, and the text is written unchanged; set ConfigurationLinks after
-/// Configuration to have them follow the master list again. To take over another activity, copy the whole object
-/// (DeepCopyIn).
+/// holds other FormIDs, the links of the old ones go, and the text is written unchanged; set ConfigurationLinks to the
+/// new ones to have them follow the master list again, best after Configuration (see there). To take over another
+/// activity, copy the whole object (DeepCopyIn).
 /// </summary>
 public partial class Activity
 {
@@ -34,23 +34,20 @@ public partial class Activity
     /// <summary>
     /// The activity's reflection object as JSON text. Replacing it clears <see cref="ConfigurationLinks"/> when these
     /// were the links of the old text and the new one holds other FormIDs; the same FormIDs keep them, whatever else
-    /// has changed.
+    /// has changed. Links that were set for the new text beforehand stay too, unless every one has the ID of the old link
+    /// at its place (then only the plugin differs, which the text alone doesn't tell). Setting them after Configuration
+    /// always holds.
     /// </summary>
     public string Configuration
     {
         get => _configuration;
         set
         {
-            // The old links would be written over the new text's FormIDs. An object initializer that sets the links
-            // first has no old text to compare with, and links that didn't match the old text were set by the caller
-            if (ConfigurationLinks.Count > 0)
+            // The old links would be written over the new text's FormIDs
+            if (ConfigurationLinks.Count > 0
+                && ReflectionMixIn.AreLinksOfOldData(ConfigurationLinks, ActivityMixIn.StoredFormIds(_configuration), ActivityMixIn.StoredFormIds(value)))
             {
-                var old = ActivityMixIn.FindStream(_configuration, out _);
-                if (old.Count == ConfigurationLinks.Count
-                    && !old.Select(x => x.Raw).SequenceEqual(ActivityMixIn.FindStream(value, out _).Select(x => x.Raw)))
-                {
-                    ConfigurationLinks.Clear();
-                }
+                ConfigurationLinks.Clear();
             }
             _configuration = value;
         }
@@ -113,6 +110,10 @@ public static partial class ActivityMixIn
         }
         return Array.Empty<StreamEntry>();
     }
+
+    /// <summary>The FormIDs in the text as they are stored, in order</summary>
+    internal static uint[] StoredFormIds(string? configuration) =>
+        FindStream(configuration, out _).Select(x => x.Raw).ToArray();
 
     internal static IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>> ReadConfigurationLinks(
         string? configuration,

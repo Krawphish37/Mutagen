@@ -17,8 +17,8 @@ namespace Mutagen.Bethesda.Starfield;
 /// They are read as FormKeys and written back from the FormKeys with the writer's master list, so they take part in
 /// link enumeration and remapping like any other link. When you replace <see cref="IReflectionGetter.Data"/> with bytes
 /// that hold other FormIDs, the links of the old ones go, and the data's own FormIDs are written unchanged; set
-/// FormLinks after Data to have them follow the master list again. To take over another record's reflection, copy the
-/// whole object (DeepCopyIn).
+/// FormLinks to the new ones to have them follow the master list again, best after Data (see there). To take over
+/// another record's reflection, copy the whole object (DeepCopyIn).
 /// </summary>
 public partial class Reflection
 {
@@ -26,22 +26,20 @@ public partial class Reflection
 
     /// <summary>
     /// The subrecord's exact bytes. Replacing them clears <see cref="FormLinks"/> when these were the links of the old
-    /// bytes and the new ones hold other FormIDs; the same FormIDs keep them, whatever else has changed.
+    /// bytes and the new ones hold other FormIDs; the same FormIDs keep them, whatever else has changed. Links that were
+    /// set for the new bytes beforehand stay too, unless every one has the ID of the old link at its place (then only the
+    /// plugin differs, which the bytes alone don't tell). Setting them after Data always holds.
     /// </summary>
     public MemorySlice<byte> Data
     {
         get => _data;
         set
         {
-            // The old links would be written over the new data's FormIDs. An object initializer that sets the links
-            // first has no old data to compare with, and links that didn't match the old data were set by the caller
-            if (FormLinks.Count > 0)
+            // The old links would be written over the new data's FormIDs
+            if (FormLinks.Count > 0
+                && ReflectionMixIn.AreLinksOfOldData(FormLinks, ReflectionMixIn.StoredFormIds(_data), ReflectionMixIn.StoredFormIds(value)))
             {
-                var old = ReflectionMixIn.StoredFormIds(_data);
-                if (old.Length == FormLinks.Count && !old.AsSpan().SequenceEqual(ReflectionMixIn.StoredFormIds(value)))
-                {
-                    FormLinks.Clear();
-                }
+                FormLinks.Clear();
             }
             _data = value;
         }
@@ -69,6 +67,41 @@ public static partial class ReflectionMixIn
             ret[i] = BinaryPrimitives.ReadUInt32LittleEndian(data.Slice(locations[i].Position));
         }
         return ret;
+    }
+
+    /// <summary>
+    /// Whether the links beside data that is being replaced are those of the old data, and so have to go: they are as many
+    /// as its FormIDs, and the new data holds other ones. In an object initializer that sets the links first there is no
+    /// old data. Links that a caller has set for the new data have its IDs (LMSW 0008E0:Starfield.esm given the links of
+    /// 0008FC and then its data) and stay. When they have those of the old data as well, only master indexes differ:
+    /// nothing here tells whose links they are, and the new data is written as it was given.
+    /// </summary>
+    internal static bool AreLinksOfOldData(
+        IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>> links,
+        ReadOnlySpan<uint> oldFormIds,
+        ReadOnlySpan<uint> newFormIds)
+    {
+        return links.Count == oldFormIds.Length
+               && !oldFormIds.SequenceEqual(newFormIds)
+               && (HaveIdsOf(links, oldFormIds) || !HaveIdsOf(links, newFormIds));
+    }
+
+    /// <summary>Whether each link has the ID of the stored FormID at its place, whatever master that one's index means</summary>
+    private static bool HaveIdsOf(IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>> links, ReadOnlySpan<uint> formIds)
+    {
+        if (links.Count != formIds.Length) return false;
+        for (int i = 0; i < formIds.Length; i++)
+        {
+            var formId = new FormID(formIds[i]);
+            var id = formId.FullMasterIndex switch
+            {
+                FormID.SmallMasterMarker => formId.LightId,
+                FormID.MediumMasterMarker => formId.MediumId,
+                _ => formId.FullId,
+            };
+            if (links[i].FormKey.ID != id) return false;
+        }
+        return true;
     }
 
     internal static IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>> ReadFormLinks(
