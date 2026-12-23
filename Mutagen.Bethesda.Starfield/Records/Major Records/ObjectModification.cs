@@ -175,13 +175,21 @@ partial class AObjectModificationBinaryWriteTranslation
         MutagenWriter writer,
         IAObjectModificationGetter item)
     {
-        // A null target name means the record had no DATA, so write none back
-        if (item is IUnknownObjectModificationGetter { ObjectModificationTargetName: null }) return;
+        if (item is IUnknownObjectModificationGetter { ObjectModificationTargetName: null } unknownMod)
+        {
+            // Read without DATA (deleted or not): no target name and nothing else, so none is written back
+            if (item is { Unknown: 0, Unknown2: 0, Unknown3: 0, AttachPoint.IsNull: true }
+                && item.AttachParentSlots.Count == 0
+                && item.Includes.Count == 0
+                && unknownMod.Properties.Count == 0) return;
+            throw new ArgumentException(
+                $"{nameof(IUnknownObjectModificationGetter.ObjectModificationTargetName)} is null, but other data of the object modification is set: DATA can't be written without it. Record {item.FormKey} ({item.EditorID})");
+        }
         using var header = HeaderExport.Subrecord(writer, RecordTypes.DATA);
         var includes = item.Includes;
         PluginUtilityTranslation.BinaryMasterWriteDelegate<IBinaryItem> export;
         IReadOnlyList<IBinaryItem> properties;
-        string? dataName;
+        string dataName;
         switch (item)
         {
             case IArmorModificationGetter armorMod:
@@ -238,7 +246,8 @@ partial class AObjectModificationBinaryWriteTranslation
                     ObjectTemplateBinaryWriteTranslation.WriteProperty<AObjectModification.NoneProperty>(
                         writer,
                         (IAObjectModPropertyGetter<AObjectModification.NoneProperty>)item);
-                dataName = objMod.ObjectModificationTargetName;
+                // Never null here: refused above
+                dataName = objMod.ObjectModificationTargetName!;
                 break;
             case IContainerModificationGetter:
                 // No plugin holds a container OMOD, so its DATA target name is not proven (M56 F1): refused plainly
@@ -250,10 +259,6 @@ partial class AObjectModificationBinaryWriteTranslation
         writer.Write(includes.Count);
         writer.Write(properties.Count);
         writer.Write(item.Unknown);
-        if (dataName == null)
-        {
-            throw new NotImplementedException();
-        }
         StringBinaryTranslation.Instance.Write(writer, dataName, StringBinaryType.PrependLengthWithNullIfContent);
         writer.Write(item.Unknown2);
         FormLinkBinaryTranslation.Instance.Write(
