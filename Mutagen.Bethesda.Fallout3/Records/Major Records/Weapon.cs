@@ -207,6 +207,12 @@ partial class WeaponBinaryCreateTranslation
             vats.VatsModRequired = dataFrame.ReadBoolean();
             vats.VatsUnused = dataFrame.ReadUInt16();
         }
+        else
+        {
+            // The older form of 16 bytes (10A4CA:FalloutNV.esm) ends here, and the game's own value is on until a longer one
+            // says otherwise. It is written with all 20 bytes
+            vats.VatsSilent = true;
+        }
         return vats;
     }
 
@@ -288,6 +294,11 @@ partial class WeaponBinaryOverlay
             vats.VatsSilent = vatsRec.Content[16] >= 1;
             vats.VatsModRequired = vatsRec.Content[17] >= 1;
             vats.VatsUnused = System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(vatsRec.Content.Slice(18, 2));
+        }
+        else
+        {
+            // As in the full read
+            vats.VatsSilent = true;
         }
         _Vats = vats;
     }
