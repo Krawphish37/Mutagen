@@ -966,6 +966,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.PASP,
                 RecordTypes.PAPI,
                 RecordTypes.PAPN,
+                RecordTypes.PAQO,
                 RecordTypes.ESCS,
                 RecordTypes.ATTR,
                 RecordTypes.ACBS,
@@ -1720,6 +1721,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.PASP:
                 case RecordTypeInts.PAPI:
                 case RecordTypeInts.PAPN:
+                case RecordTypeInts.PAQO:
                 case RecordTypeInts.ESCS:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DialogueList");
@@ -1924,6 +1926,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.PASP:
                 case RecordTypeInts.PAPI:
                 case RecordTypeInts.PAPN:
+                case RecordTypeInts.PAQO:
                 case RecordTypeInts.ESCS:
                 {
                     this.DialogueList = this.ParseRepeatedTypelessSubrecord<IPlayerDialogueSceneActionItemGetter>(

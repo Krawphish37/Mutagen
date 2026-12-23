@@ -7972,18 +7972,19 @@
     <Property name="WED0" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="WED0" />
     <Property name="HNAM" type="HeadTracking" field="Loqui" nullable="false" binary="Normal" subrecords="HNAM" />
     <Property name="DialogueTargetActor" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="DTGT" />
-    <Property name="DialogueList" type="ExtendedList&lt;PlayerDialogueSceneActionItem&gt;" field="List" nullable="false" binary="Normal" subrecords="ESCE,PPST,PNST,PASP,PAPI,PAPN,ESCS" />
+    <Property name="DialogueList" type="ExtendedList&lt;PlayerDialogueSceneActionItem&gt;" field="List" nullable="false" binary="Normal" subrecords="ESCE,PPST,PNST,PASP,PAPI,PAPN,PAQO,ESCS" />
     <Property name="ATTR" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="ATTR" />
     <Property name="ACBS" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="ACBS" />
     <Property name="JAIL" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="JAIL" />
   </Object>
-  <Object name="PlayerDialogueSceneActionItem" objType="Subrecord" recordTypes="ESCE,PPST,PNST,PASP,PAPI,PAPN,ESCS">
+  <Object name="PlayerDialogueSceneActionItem" objType="Subrecord" recordTypes="ESCE,PPST,PNST,PASP,PAPI,PAPN,PAQO,ESCS">
     <Property name="PlayerChoice" type="IFormLinkNullable&lt;IDialogTopicGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ESCE" />
     <Property name="PPST" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PPST" />
     <Property name="PNST" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PNST" />
     <Property name="StartScene" type="IFormLinkNullable&lt;ISceneGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PASP" />
     <Property name="PhaseIndex" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="PAPI" />
     <Property name="PAPN" type="String" field="String" nullable="true" binary="Normal" subrecords="PAPN" />
+    <Property name="PAQO" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="PAQO" />
     <Property name="NpcResponse" type="IFormLink&lt;IDialogTopicGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="ESCS" />
   </Object>
   <Object name="PlayerHailResponseConditionData" baseClass="ConditionData" objType="Subrecord">
