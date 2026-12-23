@@ -294,6 +294,20 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IWorldspaceGetter.WaterEnvironmentMap => this.WaterEnvironmentMap;
         #endregion
+        #region LightLayers
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<CellLightLayer> _LightLayers = new ExtendedList<CellLightLayer>();
+        public ExtendedList<CellLightLayer> LightLayers
+        {
+            get => this._LightLayers;
+            init => this._LightLayers = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<ICellLightLayerGetter> IWorldspaceGetter.LightLayers => _LightLayers;
+        #endregion
+
+        #endregion
         #region GNAM
         public Single? GNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -460,6 +474,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.AmbienceSet = initialValue;
                 this.EnvironmentMap = initialValue;
                 this.WaterEnvironmentMap = initialValue;
+                this.LightLayers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellLightLayer.Mask<TItem>?>>?>(initialValue, []);
                 this.GNAM = initialValue;
                 this.LandscapeTextures = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.CellWaterHeightLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
@@ -508,6 +523,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem AmbienceSet,
                 TItem EnvironmentMap,
                 TItem WaterEnvironmentMap,
+                TItem LightLayers,
                 TItem GNAM,
                 TItem LandscapeTextures,
                 TItem CellWaterHeightLocations,
@@ -555,6 +571,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.AmbienceSet = AmbienceSet;
                 this.EnvironmentMap = EnvironmentMap;
                 this.WaterEnvironmentMap = WaterEnvironmentMap;
+                this.LightLayers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellLightLayer.Mask<TItem>?>>?>(LightLayers, []);
                 this.GNAM = GNAM;
                 this.LandscapeTextures = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(LandscapeTextures, []);
                 this.CellWaterHeightLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(CellWaterHeightLocations, []);
@@ -601,6 +618,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem AmbienceSet;
             public TItem EnvironmentMap;
             public TItem WaterEnvironmentMap;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellLightLayer.Mask<TItem>?>>?>? LightLayers;
             public TItem GNAM;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? LandscapeTextures;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? CellWaterHeightLocations;
@@ -649,6 +667,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.AmbienceSet, rhs.AmbienceSet)) return false;
                 if (!object.Equals(this.EnvironmentMap, rhs.EnvironmentMap)) return false;
                 if (!object.Equals(this.WaterEnvironmentMap, rhs.WaterEnvironmentMap)) return false;
+                if (!object.Equals(this.LightLayers, rhs.LightLayers)) return false;
                 if (!object.Equals(this.GNAM, rhs.GNAM)) return false;
                 if (!object.Equals(this.LandscapeTextures, rhs.LandscapeTextures)) return false;
                 if (!object.Equals(this.CellWaterHeightLocations, rhs.CellWaterHeightLocations)) return false;
@@ -689,6 +708,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.AmbienceSet);
                 hash.Add(this.EnvironmentMap);
                 hash.Add(this.WaterEnvironmentMap);
+                hash.Add(this.LightLayers);
                 hash.Add(this.GNAM);
                 hash.Add(this.LandscapeTextures);
                 hash.Add(this.CellWaterHeightLocations);
@@ -772,6 +792,18 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.AmbienceSet)) return false;
                 if (!eval(this.EnvironmentMap)) return false;
                 if (!eval(this.WaterEnvironmentMap)) return false;
+                if (this.LightLayers != null)
+                {
+                    if (!eval(this.LightLayers.Overall)) return false;
+                    if (this.LightLayers.Specific != null)
+                    {
+                        foreach (var item in this.LightLayers.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (!eval(this.GNAM)) return false;
                 if (this.LandscapeTextures != null)
                 {
@@ -918,6 +950,18 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.AmbienceSet)) return true;
                 if (eval(this.EnvironmentMap)) return true;
                 if (eval(this.WaterEnvironmentMap)) return true;
+                if (this.LightLayers != null)
+                {
+                    if (eval(this.LightLayers.Overall)) return true;
+                    if (this.LightLayers.Specific != null)
+                    {
+                        foreach (var item in this.LightLayers.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (eval(this.GNAM)) return true;
                 if (this.LandscapeTextures != null)
                 {
@@ -1061,6 +1105,21 @@ namespace Mutagen.Bethesda.Starfield
                 obj.AmbienceSet = eval(this.AmbienceSet);
                 obj.EnvironmentMap = eval(this.EnvironmentMap);
                 obj.WaterEnvironmentMap = eval(this.WaterEnvironmentMap);
+                if (LightLayers != null)
+                {
+                    obj.LightLayers = new MaskItem<R, IEnumerable<MaskItemIndexed<R, CellLightLayer.Mask<R>?>>?>(eval(this.LightLayers.Overall), []);
+                    if (LightLayers.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, CellLightLayer.Mask<R>?>>();
+                        obj.LightLayers.Specific = l;
+                        foreach (var item in LightLayers.Specific)
+                        {
+                            MaskItemIndexed<R, CellLightLayer.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, CellLightLayer.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
                 obj.GNAM = eval(this.GNAM);
                 if (LandscapeTextures != null)
                 {
@@ -1295,6 +1354,25 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(WaterEnvironmentMap, "WaterEnvironmentMap");
                     }
+                    if ((printMask?.LightLayers?.Overall ?? true)
+                        && LightLayers is {} LightLayersItem)
+                    {
+                        sb.AppendLine("LightLayers =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(LightLayersItem.Overall);
+                            if (LightLayersItem.Specific != null)
+                            {
+                                foreach (var subItem in LightLayersItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if (printMask?.GNAM ?? true)
                     {
                         sb.AppendItem(GNAM, "GNAM");
@@ -1474,6 +1552,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? AmbienceSet;
             public Exception? EnvironmentMap;
             public Exception? WaterEnvironmentMap;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>? LightLayers;
             public Exception? GNAM;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? LandscapeTextures;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? CellWaterHeightLocations;
@@ -1541,6 +1620,8 @@ namespace Mutagen.Bethesda.Starfield
                         return EnvironmentMap;
                     case Worldspace_FieldIndex.WaterEnvironmentMap:
                         return WaterEnvironmentMap;
+                    case Worldspace_FieldIndex.LightLayers:
+                        return LightLayers;
                     case Worldspace_FieldIndex.GNAM:
                         return GNAM;
                     case Worldspace_FieldIndex.LandscapeTextures:
@@ -1644,6 +1725,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Worldspace_FieldIndex.WaterEnvironmentMap:
                         this.WaterEnvironmentMap = ex;
+                        break;
+                    case Worldspace_FieldIndex.LightLayers:
+                        this.LightLayers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>(ex, null);
                         break;
                     case Worldspace_FieldIndex.GNAM:
                         this.GNAM = ex;
@@ -1761,6 +1845,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Worldspace_FieldIndex.WaterEnvironmentMap:
                         this.WaterEnvironmentMap = (Exception?)obj;
                         break;
+                    case Worldspace_FieldIndex.LightLayers:
+                        this.LightLayers = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>)obj;
+                        break;
                     case Worldspace_FieldIndex.GNAM:
                         this.GNAM = (Exception?)obj;
                         break;
@@ -1827,6 +1914,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (AmbienceSet != null) return true;
                 if (EnvironmentMap != null) return true;
                 if (WaterEnvironmentMap != null) return true;
+                if (LightLayers != null) return true;
                 if (GNAM != null) return true;
                 if (LandscapeTextures != null) return true;
                 if (CellWaterHeightLocations != null) return true;
@@ -1957,6 +2045,24 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(WaterEnvironmentMap, "WaterEnvironmentMap");
+                }
+                if (LightLayers is {} LightLayersItem)
+                {
+                    sb.AppendLine("LightLayers =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(LightLayersItem.Overall);
+                        if (LightLayersItem.Specific != null)
+                        {
+                            foreach (var subItem in LightLayersItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
                 }
                 {
                     sb.AppendItem(GNAM, "GNAM");
@@ -2121,6 +2227,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.AmbienceSet = this.AmbienceSet.Combine(rhs.AmbienceSet);
                 ret.EnvironmentMap = this.EnvironmentMap.Combine(rhs.EnvironmentMap);
                 ret.WaterEnvironmentMap = this.WaterEnvironmentMap.Combine(rhs.WaterEnvironmentMap);
+                ret.LightLayers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.LightLayers?.Overall, rhs.LightLayers?.Overall), Noggog.ExceptionExt.Combine(this.LightLayers?.Specific, rhs.LightLayers?.Specific));
                 ret.GNAM = this.GNAM.Combine(rhs.GNAM);
                 ret.LandscapeTextures = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.LandscapeTextures?.Overall, rhs.LandscapeTextures?.Overall), Noggog.ExceptionExt.Combine(this.LandscapeTextures?.Specific, rhs.LandscapeTextures?.Specific));
                 ret.CellWaterHeightLocations = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.CellWaterHeightLocations?.Overall, rhs.CellWaterHeightLocations?.Overall), Noggog.ExceptionExt.Combine(this.CellWaterHeightLocations?.Specific, rhs.CellWaterHeightLocations?.Specific));
@@ -2178,6 +2285,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool AmbienceSet;
             public bool EnvironmentMap;
             public bool WaterEnvironmentMap;
+            public CellLightLayer.TranslationMask? LightLayers;
             public bool GNAM;
             public bool LandscapeTextures;
             public bool CellWaterHeightLocations;
@@ -2255,6 +2363,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((AmbienceSet, null));
                 ret.Add((EnvironmentMap, null));
                 ret.Add((WaterEnvironmentMap, null));
+                ret.Add((LightLayers == null ? DefaultOn : !LightLayers.GetCrystal().CopyNothing, LightLayers?.GetCrystal()));
                 ret.Add((GNAM, null));
                 ret.Add((LandscapeTextures, null));
                 ret.Add((CellWaterHeightLocations, null));
@@ -2495,6 +2604,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<IAmbienceSetGetter> AmbienceSet { get; set; }
         new String? EnvironmentMap { get; set; }
         new String? WaterEnvironmentMap { get; set; }
+        new ExtendedList<CellLightLayer> LightLayers { get; }
         new Single? GNAM { get; set; }
         new ExtendedList<IFormLinkGetter<ILandscapeTextureGetter>> LandscapeTextures { get; }
         new ExtendedList<P2Int16>? CellWaterHeightLocations { get; set; }
@@ -2565,6 +2675,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<IAmbienceSetGetter> AmbienceSet { get; }
         String? EnvironmentMap { get; }
         String? WaterEnvironmentMap { get; }
+        IReadOnlyList<ICellLightLayerGetter> LightLayers { get; }
         Single? GNAM { get; }
         IReadOnlyList<IFormLinkGetter<ILandscapeTextureGetter>> LandscapeTextures { get; }
         IReadOnlyList<P2Int16>? CellWaterHeightLocations { get; }
@@ -3009,17 +3120,18 @@ namespace Mutagen.Bethesda.Starfield
         AmbienceSet = 31,
         EnvironmentMap = 32,
         WaterEnvironmentMap = 33,
-        GNAM = 34,
-        LandscapeTextures = 35,
-        CellWaterHeightLocations = 36,
-        WaterHeights = 37,
-        HNAM = 38,
-        OffsetData = 39,
-        CellSizeData = 40,
-        TopCell = 41,
-        SubCellsTimestamp = 42,
-        SubCellsUnknown = 43,
-        SubCells = 44,
+        LightLayers = 34,
+        GNAM = 35,
+        LandscapeTextures = 36,
+        CellWaterHeightLocations = 37,
+        WaterHeights = 38,
+        HNAM = 39,
+        OffsetData = 40,
+        CellSizeData = 41,
+        TopCell = 42,
+        SubCellsTimestamp = 43,
+        SubCellsUnknown = 44,
+        SubCells = 45,
     }
     #endregion
 
@@ -3030,9 +3142,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 35;
+        public const ushort AdditionalFieldCount = 36;
 
-        public const ushort FieldCount = 45;
+        public const ushort FieldCount = 46;
 
         public static readonly Type MaskType = typeof(Worldspace.Mask<>);
 
@@ -3090,6 +3202,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.WAMB,
                 RecordTypes.XEMP,
                 RecordTypes.XWEM,
+                RecordTypes.XCLA,
+                RecordTypes.XCLD,
                 RecordTypes.GNAM,
                 RecordTypes.LNAM,
                 RecordTypes.XCLW,
@@ -3105,8 +3219,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.MHDT,
                 RecordTypes.LTMP,
                 RecordTypes.XILS,
-                RecordTypes.XCLA,
-                RecordTypes.XCLD,
                 RecordTypes.XCCM,
                 RecordTypes.XOWN,
                 RecordTypes.XCWT,
@@ -3212,6 +3324,7 @@ namespace Mutagen.Bethesda.Starfield
             item.AmbienceSet.Clear();
             item.EnvironmentMap = default;
             item.WaterEnvironmentMap = default;
+            item.LightLayers.Clear();
             item.GNAM = default;
             item.LandscapeTextures.Clear();
             item.CellWaterHeightLocations = null;
@@ -3599,6 +3712,10 @@ namespace Mutagen.Bethesda.Starfield
                         subItem.Remove(keys, type, throwIfUnknown: false);
                     }
                     break;
+                case "CellLightLayer":
+                case "ICellLightLayerGetter":
+                case "ICellLightLayer":
+                    break;
                 case "IBiomeObjectPackInTarget":
                 case "IBiomeObjectPackInTargetGetter":
                     {
@@ -3970,6 +4087,10 @@ namespace Mutagen.Bethesda.Starfield
             ret.AmbienceSet = item.AmbienceSet.Equals(rhs.AmbienceSet);
             ret.EnvironmentMap = string.Equals(item.EnvironmentMap, rhs.EnvironmentMap);
             ret.WaterEnvironmentMap = string.Equals(item.WaterEnvironmentMap, rhs.WaterEnvironmentMap);
+            ret.LightLayers = item.LightLayers.CollectionEqualsHelper(
+                rhs.LightLayers,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             ret.GNAM = item.GNAM.EqualsWithin(rhs.GNAM);
             ret.LandscapeTextures = item.LandscapeTextures.CollectionEqualsHelper(
                 rhs.LandscapeTextures,
@@ -4179,6 +4300,20 @@ namespace Mutagen.Bethesda.Starfield
                 && item.WaterEnvironmentMap is {} WaterEnvironmentMapItem)
             {
                 sb.AppendItem(WaterEnvironmentMapItem, "WaterEnvironmentMap");
+            }
+            if (printMask?.LightLayers?.Overall ?? true)
+            {
+                sb.AppendLine("LightLayers =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.LightLayers)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
             if ((printMask?.GNAM ?? true)
                 && item.GNAM is {} GNAMItem)
@@ -4465,6 +4600,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.WaterEnvironmentMap, rhs.WaterEnvironmentMap)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.LightLayers) ?? true))
+            {
+                if (!lhs.LightLayers.SequenceEqual(rhs.LightLayers, (l, r) => ((CellLightLayerCommon)((ICellLightLayerGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Worldspace_FieldIndex.LightLayers)))) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.GNAM) ?? true))
             {
                 if (!lhs.GNAM.EqualsWithin(rhs.GNAM)) return false;
@@ -4606,6 +4745,10 @@ namespace Mutagen.Bethesda.Starfield
             if (item.WaterEnvironmentMap is {} WaterEnvironmentMapitem)
             {
                 hash.Add(WaterEnvironmentMapitem);
+            }
+            foreach (var subItem in item.LightLayers)
+            {
+                hash.Add(subItem);
             }
             if (item.GNAM is {} GNAMitem)
             {
@@ -4878,6 +5021,10 @@ namespace Mutagen.Bethesda.Starfield
                             yield return item;
                         }
                     }
+                    yield break;
+                case "CellLightLayer":
+                case "ICellLightLayerGetter":
+                case "ICellLightLayer":
                     yield break;
                 case "NavigationMesh":
                 case "INavigationMeshGetter":
@@ -5220,6 +5367,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         yield return item;
                     }
+                    yield break;
+                case "CellLightLayer":
+                case "ICellLightLayerGetter":
+                case "ICellLightLayer":
                     yield break;
                 case "NavigationMesh":
                 case "INavigationMeshGetter":
@@ -5755,6 +5906,30 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.WaterEnvironmentMap = rhs.WaterEnvironmentMap;
             }
+            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.LightLayers) ?? true))
+            {
+                errorMask?.PushIndex((int)Worldspace_FieldIndex.LightLayers);
+                try
+                {
+                    item.LightLayers.SetTo(
+                        rhs.LightLayers
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
             if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.GNAM) ?? true))
             {
                 item.GNAM = rhs.GNAM;
@@ -6281,6 +6456,17 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.WaterEnvironmentMap,
                 header: translationParams.ConvertToCustom(RecordTypes.XWEM),
                 binaryType: StringBinaryType.NullTerminate);
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ICellLightLayerGetter>.Instance.Write(
+                writer: writer,
+                items: item.LightLayers,
+                transl: (MutagenWriter subWriter, ICellLightLayerGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((CellLightLayerBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.GNAM,
@@ -6658,6 +6844,19 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.WaterEnvironmentMap;
                 }
+                case RecordTypeInts.XCLA:
+                case RecordTypeInts.XCLD:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LightLayers");
+                    item.LightLayers.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<CellLightLayer>.Instance.Parse(
+                            reader: frame,
+                            triggeringRecord: CellLightLayer_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: CellLightLayer.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Worldspace_FieldIndex.LightLayers;
+                }
                 case RecordTypeInts.GNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
@@ -6925,6 +7124,7 @@ namespace Mutagen.Bethesda.Starfield
         private int? _WaterEnvironmentMapLocation;
         public String? WaterEnvironmentMap => _WaterEnvironmentMapLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _WaterEnvironmentMapLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
+        public IReadOnlyList<ICellLightLayerGetter> LightLayers { get; private set; } = [];
         #region GNAM
         private int? _GNAMLocation;
         public Single? GNAM => _GNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _GNAMLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
@@ -7152,6 +7352,16 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _WaterEnvironmentMapLocation = (stream.Position - offset);
                     return (int)Worldspace_FieldIndex.WaterEnvironmentMap;
+                }
+                case RecordTypeInts.XCLA:
+                case RecordTypeInts.XCLD:
+                {
+                    this.LightLayers = this.ParseRepeatedTypelessSubrecord<ICellLightLayerGetter>(
+                        stream: stream,
+                        translationParams: translationParams,
+                        trigger: CellLightLayer_Registration.TriggerSpecs,
+                        factory: CellLightLayerBinaryOverlay.CellLightLayerFactory);
+                    return (int)Worldspace_FieldIndex.LightLayers;
                 }
                 case RecordTypeInts.GNAM:
                 {

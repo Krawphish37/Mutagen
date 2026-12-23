@@ -79,6 +79,20 @@ namespace Mutagen.Bethesda.Fallout4
         IVirtualMachineAdapterGetter? IScriptedGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
         #endregion
+        #region RagdollData
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<RagdollData>? _RagdollData;
+        public ExtendedList<RagdollData>? RagdollData
+        {
+            get => this._RagdollData;
+            set => this._RagdollData = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IRagdollDataGetter>? IAPlacedTrapGetter.RagdollData => _RagdollData;
+        #endregion
+
+        #endregion
         #region EncounterZone
         private readonly IFormLinkNullable<IEncounterZoneGetter> _EncounterZone = new FormLinkNullable<IEncounterZoneGetter>();
         public IFormLinkNullable<IEncounterZoneGetter> EncounterZone
@@ -338,6 +352,7 @@ namespace Mutagen.Bethesda.Fallout4
             : base(initialValue)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
+                this.RagdollData = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, RagdollData.Mask<TItem>?>>?>(initialValue, []);
                 this.EncounterZone = initialValue;
                 this.HeadTrackingWeight = initialValue;
                 this.FavorCost = initialValue;
@@ -379,6 +394,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
                 TItem VirtualMachineAdapter,
+                TItem RagdollData,
                 TItem EncounterZone,
                 TItem HeadTrackingWeight,
                 TItem FavorCost,
@@ -419,6 +435,7 @@ namespace Mutagen.Bethesda.Fallout4
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
+                this.RagdollData = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, RagdollData.Mask<TItem>?>>?>(RagdollData, []);
                 this.EncounterZone = EncounterZone;
                 this.HeadTrackingWeight = HeadTrackingWeight;
                 this.FavorCost = FavorCost;
@@ -458,6 +475,7 @@ namespace Mutagen.Bethesda.Fallout4
 
             #region Members
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, RagdollData.Mask<TItem>?>>?>? RagdollData;
             public TItem EncounterZone;
             public TItem HeadTrackingWeight;
             public TItem FavorCost;
@@ -499,6 +517,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
+                if (!object.Equals(this.RagdollData, rhs.RagdollData)) return false;
                 if (!object.Equals(this.EncounterZone, rhs.EncounterZone)) return false;
                 if (!object.Equals(this.HeadTrackingWeight, rhs.HeadTrackingWeight)) return false;
                 if (!object.Equals(this.FavorCost, rhs.FavorCost)) return false;
@@ -532,6 +551,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 var hash = new HashCode();
                 hash.Add(this.VirtualMachineAdapter);
+                hash.Add(this.RagdollData);
                 hash.Add(this.EncounterZone);
                 hash.Add(this.HeadTrackingWeight);
                 hash.Add(this.FavorCost);
@@ -573,6 +593,18 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     if (!eval(this.VirtualMachineAdapter.Overall)) return false;
                     if (this.VirtualMachineAdapter.Specific != null && !this.VirtualMachineAdapter.Specific.All(eval)) return false;
+                }
+                if (this.RagdollData != null)
+                {
+                    if (!eval(this.RagdollData.Overall)) return false;
+                    if (this.RagdollData.Specific != null)
+                    {
+                        foreach (var item in this.RagdollData.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
                 }
                 if (!eval(this.EncounterZone)) return false;
                 if (!eval(this.HeadTrackingWeight)) return false;
@@ -667,6 +699,18 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     if (eval(this.VirtualMachineAdapter.Overall)) return true;
                     if (this.VirtualMachineAdapter.Specific != null && this.VirtualMachineAdapter.Specific.Any(eval)) return true;
+                }
+                if (this.RagdollData != null)
+                {
+                    if (eval(this.RagdollData.Overall)) return true;
+                    if (this.RagdollData.Specific != null)
+                    {
+                        foreach (var item in this.RagdollData.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
                 }
                 if (eval(this.EncounterZone)) return true;
                 if (eval(this.HeadTrackingWeight)) return true;
@@ -765,6 +809,21 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.VirtualMachineAdapter = this.VirtualMachineAdapter == null ? null : new MaskItem<R, VirtualMachineAdapter.Mask<R>?>(eval(this.VirtualMachineAdapter.Overall), this.VirtualMachineAdapter.Specific?.Translate(eval));
+                if (RagdollData != null)
+                {
+                    obj.RagdollData = new MaskItem<R, IEnumerable<MaskItemIndexed<R, RagdollData.Mask<R>?>>?>(eval(this.RagdollData.Overall), []);
+                    if (RagdollData.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, RagdollData.Mask<R>?>>();
+                        obj.RagdollData.Specific = l;
+                        foreach (var item in RagdollData.Specific)
+                        {
+                            MaskItemIndexed<R, RagdollData.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, RagdollData.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
                 obj.EncounterZone = eval(this.EncounterZone);
                 obj.HeadTrackingWeight = eval(this.HeadTrackingWeight);
                 obj.FavorCost = eval(this.FavorCost);
@@ -867,6 +926,25 @@ namespace Mutagen.Bethesda.Fallout4
                     if (printMask?.VirtualMachineAdapter?.Overall ?? true)
                     {
                         VirtualMachineAdapter?.Print(sb);
+                    }
+                    if ((printMask?.RagdollData?.Overall ?? true)
+                        && RagdollData is {} RagdollDataItem)
+                    {
+                        sb.AppendLine("RagdollData =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(RagdollDataItem.Overall);
+                            if (RagdollDataItem.Specific != null)
+                            {
+                                foreach (var subItem in RagdollDataItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
                     }
                     if (printMask?.EncounterZone ?? true)
                     {
@@ -1052,6 +1130,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             #region Members
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RagdollData.ErrorMask?>>?>? RagdollData;
             public Exception? EncounterZone;
             public Exception? HeadTrackingWeight;
             public Exception? FavorCost;
@@ -1089,6 +1168,8 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     case APlacedTrap_FieldIndex.VirtualMachineAdapter:
                         return VirtualMachineAdapter;
+                    case APlacedTrap_FieldIndex.RagdollData:
+                        return RagdollData;
                     case APlacedTrap_FieldIndex.EncounterZone:
                         return EncounterZone;
                     case APlacedTrap_FieldIndex.HeadTrackingWeight:
@@ -1155,6 +1236,9 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     case APlacedTrap_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = new MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>(ex, null);
+                        break;
+                    case APlacedTrap_FieldIndex.RagdollData:
+                        this.RagdollData = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RagdollData.ErrorMask?>>?>(ex, null);
                         break;
                     case APlacedTrap_FieldIndex.EncounterZone:
                         this.EncounterZone = ex;
@@ -1251,6 +1335,9 @@ namespace Mutagen.Bethesda.Fallout4
                     case APlacedTrap_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = (MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>?)obj;
                         break;
+                    case APlacedTrap_FieldIndex.RagdollData:
+                        this.RagdollData = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RagdollData.ErrorMask?>>?>)obj;
+                        break;
                     case APlacedTrap_FieldIndex.EncounterZone:
                         this.EncounterZone = (Exception?)obj;
                         break;
@@ -1342,6 +1429,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (Overall != null) return true;
                 if (VirtualMachineAdapter != null) return true;
+                if (RagdollData != null) return true;
                 if (EncounterZone != null) return true;
                 if (HeadTrackingWeight != null) return true;
                 if (FavorCost != null) return true;
@@ -1396,6 +1484,24 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 base.PrintFillInternal(sb);
                 VirtualMachineAdapter?.Print(sb);
+                if (RagdollData is {} RagdollDataItem)
+                {
+                    sb.AppendLine("RagdollData =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(RagdollDataItem.Overall);
+                        if (RagdollDataItem.Specific != null)
+                        {
+                            foreach (var subItem in RagdollDataItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
                 {
                     sb.AppendItem(EncounterZone, "EncounterZone");
                 }
@@ -1544,6 +1650,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
+                ret.RagdollData = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RagdollData.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.RagdollData?.Overall, rhs.RagdollData?.Overall), Noggog.ExceptionExt.Combine(this.RagdollData?.Specific, rhs.RagdollData?.Specific));
                 ret.EncounterZone = this.EncounterZone.Combine(rhs.EncounterZone);
                 ret.HeadTrackingWeight = this.HeadTrackingWeight.Combine(rhs.HeadTrackingWeight);
                 ret.FavorCost = this.FavorCost.Combine(rhs.FavorCost);
@@ -1594,6 +1701,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             #region Members
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
+            public RagdollData.TranslationMask? RagdollData;
             public bool EncounterZone;
             public bool HeadTrackingWeight;
             public bool FavorCost;
@@ -1659,6 +1767,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
+                ret.Add((RagdollData == null ? DefaultOn : !RagdollData.GetCrystal().CopyNothing, RagdollData?.GetCrystal()));
                 ret.Add((EncounterZone, null));
                 ret.Add((HeadTrackingWeight, null));
                 ret.Add((FavorCost, null));
@@ -1822,6 +1931,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// Aspects: IHaveVirtualMachineAdapter, IScripted
         /// </summary>
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
+        new ExtendedList<RagdollData>? RagdollData { get; set; }
         new IFormLinkNullable<IEncounterZoneGetter> EncounterZone { get; set; }
         new Single? HeadTrackingWeight { get; set; }
         new Single? FavorCost { get; set; }
@@ -1884,6 +1994,7 @@ namespace Mutagen.Bethesda.Fallout4
         /// </summary>
         IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
+        IReadOnlyList<IRagdollDataGetter>? RagdollData { get; }
         IFormLinkNullableGetter<IEncounterZoneGetter> EncounterZone { get; }
         Single? HeadTrackingWeight { get; }
         Single? FavorCost { get; }
@@ -2095,33 +2206,34 @@ namespace Mutagen.Bethesda.Fallout4
         Version2 = 8,
         Fallout4MajorRecordFlags = 9,
         VirtualMachineAdapter = 10,
-        EncounterZone = 11,
-        HeadTrackingWeight = 12,
-        FavorCost = 13,
-        Reflections = 14,
-        LinkedReferences = 15,
-        ActivateParents = 16,
-        UnknownReference = 17,
-        XATP = 18,
-        AmmoCount = 19,
-        IsLinkedRefTransient = 20,
-        Layer = 21,
-        MaterialSwap = 22,
-        ReferenceGroup = 23,
-        XCVR = 24,
-        EnableParent = 25,
-        Ownership = 26,
-        FactionRank = 27,
-        Emittance = 28,
-        MultiBoundReference = 29,
-        IsIgnoredBySandbox = 30,
-        LocationRefTypes = 31,
-        LocationReference = 32,
-        Scale = 33,
-        DistantLodData = 34,
-        Position = 35,
-        Rotation = 36,
-        Comments = 37,
+        RagdollData = 11,
+        EncounterZone = 12,
+        HeadTrackingWeight = 13,
+        FavorCost = 14,
+        Reflections = 15,
+        LinkedReferences = 16,
+        ActivateParents = 17,
+        UnknownReference = 18,
+        XATP = 19,
+        AmmoCount = 20,
+        IsLinkedRefTransient = 21,
+        Layer = 22,
+        MaterialSwap = 23,
+        ReferenceGroup = 24,
+        XCVR = 25,
+        EnableParent = 26,
+        Ownership = 27,
+        FactionRank = 28,
+        Emittance = 29,
+        MultiBoundReference = 30,
+        IsIgnoredBySandbox = 31,
+        LocationRefTypes = 32,
+        LocationReference = 33,
+        Scale = 34,
+        DistantLodData = 35,
+        Position = 36,
+        Rotation = 37,
+        Comments = 38,
     }
     #endregion
 
@@ -2132,9 +2244,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 28;
+        public const ushort AdditionalFieldCount = 29;
 
-        public const ushort FieldCount = 38;
+        public const ushort FieldCount = 39;
 
         public static readonly Type MaskType = typeof(APlacedTrap.Mask<>);
 
@@ -2166,6 +2278,7 @@ namespace Mutagen.Bethesda.Fallout4
             var triggers = RecordCollection.Factory(
                 RecordTypes.VMAD,
                 RecordTypes.NAME,
+                RecordTypes.XRGD,
                 RecordTypes.XEZN,
                 RecordTypes.XHTW,
                 RecordTypes.XFVC,
@@ -2202,6 +2315,7 @@ namespace Mutagen.Bethesda.Fallout4
             var all = RecordCollection.Factory(
                 RecordTypes.VMAD,
                 RecordTypes.NAME,
+                RecordTypes.XRGD,
                 RecordTypes.XEZN,
                 RecordTypes.XHTW,
                 RecordTypes.XFVC,
@@ -2282,6 +2396,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ClearPartial();
             item.VirtualMachineAdapter = null;
+            item.RagdollData = null;
             item.EncounterZone.Clear();
             item.HeadTrackingWeight = default;
             item.FavorCost = default;
@@ -2413,6 +2528,10 @@ namespace Mutagen.Bethesda.Fallout4
                 rhs.VirtualMachineAdapter,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
+            ret.RagdollData = item.RagdollData.CollectionEqualsHelper(
+                rhs.RagdollData,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             ret.EncounterZone = item.EncounterZone.Equals(rhs.EncounterZone);
             ret.HeadTrackingWeight = item.HeadTrackingWeight.EqualsWithin(rhs.HeadTrackingWeight);
             ret.FavorCost = item.FavorCost.EqualsWithin(rhs.FavorCost);
@@ -2517,6 +2636,21 @@ namespace Mutagen.Bethesda.Fallout4
                 && item.VirtualMachineAdapter is {} VirtualMachineAdapterItem)
             {
                 VirtualMachineAdapterItem?.Print(sb, "VirtualMachineAdapter");
+            }
+            if ((printMask?.RagdollData?.Overall ?? true)
+                && item.RagdollData is {} RagdollDataItem)
+            {
+                sb.AppendLine("RagdollData =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in RagdollDataItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
             if (printMask?.EncounterZone ?? true)
             {
@@ -2749,6 +2883,10 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 else if (!isVirtualMachineAdapterEqual) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)APlacedTrap_FieldIndex.RagdollData) ?? true))
+            {
+                if (!lhs.RagdollData.SequenceEqualNullable(rhs.RagdollData, (l, r) => ((RagdollDataCommon)((IRagdollDataGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)APlacedTrap_FieldIndex.RagdollData)))) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)APlacedTrap_FieldIndex.EncounterZone) ?? true))
             {
                 if (!lhs.EncounterZone.Equals(rhs.EncounterZone)) return false;
@@ -2900,6 +3038,13 @@ namespace Mutagen.Bethesda.Fallout4
             if (item.VirtualMachineAdapter is {} VirtualMachineAdapteritem)
             {
                 hash.Add(VirtualMachineAdapteritem);
+            }
+            if (item.RagdollData is {} RagdollDataitem)
+            {
+                foreach (var subItem in RagdollDataitem)
+                {
+                    hash.Add(subItem);
+                }
             }
             hash.Add(item.EncounterZone);
             if (item.HeadTrackingWeight is {} HeadTrackingWeightitem)
@@ -3191,6 +3336,38 @@ namespace Mutagen.Bethesda.Fallout4
                     else
                     {
                         item.VirtualMachineAdapter = default;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)APlacedTrap_FieldIndex.RagdollData) ?? true))
+            {
+                errorMask?.PushIndex((int)APlacedTrap_FieldIndex.RagdollData);
+                try
+                {
+                    if ((rhs.RagdollData != null))
+                    {
+                        item.RagdollData = 
+                            rhs.RagdollData
+                            .Select(r =>
+                            {
+                                return r.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                            })
+                            .ToExtendedList<RagdollData>();
+                    }
+                    else
+                    {
+                        item.RagdollData = null;
                     }
                 }
                 catch (Exception ex)
@@ -3655,6 +3832,18 @@ namespace Mutagen.Bethesda.Fallout4
             APlacedTrapBinaryWriteTranslation.WriteBinaryTrapForm(
                 writer: writer,
                 item: item);
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IRagdollDataGetter>.Instance.Write(
+                writer: writer,
+                items: item.RagdollData,
+                recordType: translationParams.ConvertToCustom(RecordTypes.XRGD),
+                transl: (MutagenWriter subWriter, IRagdollDataGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((RagdollDataBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.EncounterZone,
@@ -3887,6 +4076,18 @@ namespace Mutagen.Bethesda.Fallout4
                         item: item,
                         lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                }
+                case RecordTypeInts.XRGD:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RagdollData");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.RagdollData = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<RagdollData>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: RagdollData.TryCreateFromBinary)
+                        .CastExtendedList<RagdollData>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)APlacedTrap_FieldIndex.RagdollData;
                 }
                 case RecordTypeInts.XEZN:
                 {
@@ -4198,6 +4399,7 @@ namespace Mutagen.Bethesda.Fallout4
             int offset,
             PreviousParse lastParsed);
         #endregion
+        public IReadOnlyList<IRagdollDataGetter>? RagdollData { get; private set; }
         #region EncounterZone
         private int? _EncounterZoneLocation;
         public IFormLinkNullableGetter<IEncounterZoneGetter> EncounterZone => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IEncounterZoneGetter>(_package, _recordData, _EncounterZoneLocation);
@@ -4336,6 +4538,16 @@ namespace Mutagen.Bethesda.Fallout4
                         stream,
                         offset,
                         lastParsed: lastParsed);
+                }
+                case RecordTypeInts.XRGD:
+                {
+                    this.RagdollData = BinaryOverlayList.FactoryByStartIndexWithTrigger<IRagdollDataGetter>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 28,
+                        getter: (s, p) => RagdollDataBinaryOverlay.RagdollDataFactory(s, p));
+                    return (int)APlacedTrap_FieldIndex.RagdollData;
                 }
                 case RecordTypeInts.XEZN:
                 {

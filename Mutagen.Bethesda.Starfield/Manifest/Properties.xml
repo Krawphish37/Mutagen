@@ -10063,6 +10063,7 @@
     <Property name="AmbienceSet" type="IFormLinkNullable&lt;IAmbienceSetGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="WAMB" />
     <Property name="EnvironmentMap" type="String" field="String" nullable="true" binary="Normal" subrecords="XEMP" />
     <Property name="WaterEnvironmentMap" type="String" field="String" nullable="true" binary="Normal" subrecords="XWEM" />
+    <Property name="LightLayers" type="ExtendedList&lt;CellLightLayer&gt;" field="List" nullable="false" binary="Normal" subrecords="XCLA,XCLD" />
     <Property name="GNAM" type="Single" field="Float" nullable="true" binary="Normal" subrecords="GNAM" />
     <Property name="LandscapeTextures" type="ExtendedList&lt;IFormLinkGetter&lt;ILandscapeTextureGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="LNAM" />
     <Property name="CellWaterHeightLocations" type="ExtendedList&lt;P2Int16&gt;" field="List" nullable="true" binary="Normal" subrecords="XCLW" />

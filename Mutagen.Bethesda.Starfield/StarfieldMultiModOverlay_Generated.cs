@@ -1630,6 +1630,7 @@ internal class MergedWorldspace : IWorldspaceGetter
     public IFormLinkNullableGetter<IAmbienceSetGetter> AmbienceSet => _primary.AmbienceSet;
     public String? EnvironmentMap => _primary.EnvironmentMap;
     public String? WaterEnvironmentMap => _primary.WaterEnvironmentMap;
+    public IReadOnlyList<ICellLightLayerGetter> LightLayers => _primary.LightLayers;
     public Single? GNAM => _primary.GNAM;
     public IReadOnlyList<IFormLinkGetter<ILandscapeTextureGetter>> LandscapeTextures => _primary.LandscapeTextures;
     public IReadOnlyList<P2Int16>? CellWaterHeightLocations => _primary.CellWaterHeightLocations;

@@ -2657,6 +2657,7 @@ namespace Mutagen.Bethesda.Fallout4
                 RecordTypes.REFR,
                 RecordTypes.VMAD,
                 RecordTypes.NAME,
+                RecordTypes.XRGD,
                 RecordTypes.XHTW,
                 RecordTypes.XFVC,
                 RecordTypes.XPWR,

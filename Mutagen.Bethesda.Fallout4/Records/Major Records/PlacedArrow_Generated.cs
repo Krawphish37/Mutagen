@@ -106,6 +106,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Version2,
                 TItem Fallout4MajorRecordFlags,
                 TItem VirtualMachineAdapter,
+                TItem RagdollData,
                 TItem EncounterZone,
                 TItem HeadTrackingWeight,
                 TItem FavorCost,
@@ -146,6 +147,7 @@ namespace Mutagen.Bethesda.Fallout4
                 Version2: Version2,
                 Fallout4MajorRecordFlags: Fallout4MajorRecordFlags,
                 VirtualMachineAdapter: VirtualMachineAdapter,
+                RagdollData: RagdollData,
                 EncounterZone: EncounterZone,
                 HeadTrackingWeight: HeadTrackingWeight,
                 FavorCost: FavorCost,
@@ -755,34 +757,35 @@ namespace Mutagen.Bethesda.Fallout4
         Version2 = 8,
         Fallout4MajorRecordFlags = 9,
         VirtualMachineAdapter = 10,
-        EncounterZone = 11,
-        HeadTrackingWeight = 12,
-        FavorCost = 13,
-        Reflections = 14,
-        LinkedReferences = 15,
-        ActivateParents = 16,
-        UnknownReference = 17,
-        XATP = 18,
-        AmmoCount = 19,
-        IsLinkedRefTransient = 20,
-        Layer = 21,
-        MaterialSwap = 22,
-        ReferenceGroup = 23,
-        XCVR = 24,
-        EnableParent = 25,
-        Ownership = 26,
-        FactionRank = 27,
-        Emittance = 28,
-        MultiBoundReference = 29,
-        IsIgnoredBySandbox = 30,
-        LocationRefTypes = 31,
-        LocationReference = 32,
-        Scale = 33,
-        DistantLodData = 34,
-        Position = 35,
-        Rotation = 36,
-        Comments = 37,
-        Projectile = 38,
+        RagdollData = 11,
+        EncounterZone = 12,
+        HeadTrackingWeight = 13,
+        FavorCost = 14,
+        Reflections = 15,
+        LinkedReferences = 16,
+        ActivateParents = 17,
+        UnknownReference = 18,
+        XATP = 19,
+        AmmoCount = 20,
+        IsLinkedRefTransient = 21,
+        Layer = 22,
+        MaterialSwap = 23,
+        ReferenceGroup = 24,
+        XCVR = 25,
+        EnableParent = 26,
+        Ownership = 27,
+        FactionRank = 28,
+        Emittance = 29,
+        MultiBoundReference = 30,
+        IsIgnoredBySandbox = 31,
+        LocationRefTypes = 32,
+        LocationReference = 33,
+        Scale = 34,
+        DistantLodData = 35,
+        Position = 36,
+        Rotation = 37,
+        Comments = 38,
+        Projectile = 39,
     }
     #endregion
 
@@ -795,7 +798,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 39;
+        public const ushort FieldCount = 40;
 
         public static readonly Type MaskType = typeof(PlacedArrow.Mask<>);
 
@@ -1051,6 +1054,8 @@ namespace Mutagen.Bethesda.Fallout4
                 case APlacedTrap_FieldIndex.Fallout4MajorRecordFlags:
                     return (PlacedArrow_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.VirtualMachineAdapter:
+                    return (PlacedArrow_FieldIndex)((int)index);
+                case APlacedTrap_FieldIndex.RagdollData:
                     return (PlacedArrow_FieldIndex)((int)index);
                 case APlacedTrap_FieldIndex.EncounterZone:
                     return (PlacedArrow_FieldIndex)((int)index);

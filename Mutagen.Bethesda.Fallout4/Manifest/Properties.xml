@@ -60,9 +60,10 @@
     <Property name="EntryPoint" type="APerkEntryPointEffect.EntryType" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
     <Property name="PerkConditionTabCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" />
   </Object>
-  <Object name="APlacedTrap" baseClass="Fallout4MajorRecord" objType="Record" abstract="true" recordTypes="VMAD,NAME,XEZN,XHTW,XFVC,XPWR,XLKR,XAPD,XASP,XATP,XAMC,XLKT,XLYR,XMSP,XRFG,XCVR,XESP,XOWN,XRNK,XEMI,XMBR,XIS2,XLRT,XLRL,XSCL,XLOD,DATA">
+  <Object name="APlacedTrap" baseClass="Fallout4MajorRecord" objType="Record" abstract="true" recordTypes="VMAD,NAME,XRGD,XEZN,XHTW,XFVC,XPWR,XLKR,XAPD,XASP,XATP,XAMC,XLKT,XLYR,XMSP,XRFG,XCVR,XESP,XOWN,XRNK,XEMI,XMBR,XIS2,XLRT,XLRL,XSCL,XLOD,DATA">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Step name="TrapForm" subrecords="NAME" />
+    <Property name="RagdollData" type="ExtendedList&lt;RagdollData&gt;" field="List" nullable="true" binary="Normal" subrecords="XRGD" />
     <Property name="EncounterZone" type="IFormLinkNullable&lt;IEncounterZoneGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XEZN" />
     <Property name="HeadTrackingWeight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XHTW" />
     <Property name="FavorCost" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XFVC" />
@@ -562,10 +563,10 @@
     <Property name="UnknownGroupData" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="PersistentTimestamp" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="PersistentUnknownGroupData" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
-    <Property name="Persistent" type="ExtendedList&lt;IPlaced&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="ACHR,REFR,VMAD,NAME,XEZN,XHTW,XFVC,XPWR,XLKR,XAPD,XASP,XATP,XAMC,XLKT,XLYR,XMSP,XRFG,XCVR,XESP,XOWN,XRNK,XEMI,XMBR,XIS2,XLRT,XLRL,XSCL,XLOD,DATA" />
+    <Property name="Persistent" type="ExtendedList&lt;IPlaced&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="ACHR,REFR,VMAD,NAME,XRGD,XEZN,XHTW,XFVC,XPWR,XLKR,XAPD,XASP,XATP,XAMC,XLKT,XLYR,XMSP,XRFG,XCVR,XESP,XOWN,XRNK,XEMI,XMBR,XIS2,XLRT,XLRL,XSCL,XLOD,DATA" />
     <Property name="TemporaryTimestamp" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
     <Property name="TemporaryUnknownGroupData" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
-    <Property name="Temporary" type="ExtendedList&lt;IPlaced&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="ACHR,REFR,VMAD,NAME,XEZN,XHTW,XFVC,XPWR,XLKR,XAPD,XASP,XATP,XAMC,XLKT,XLYR,XMSP,XRFG,XCVR,XESP,XOWN,XRNK,XEMI,XMBR,XIS2,XLRT,XLRL,XSCL,XLOD,DATA" />
+    <Property name="Temporary" type="ExtendedList&lt;IPlaced&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="ACHR,REFR,VMAD,NAME,XRGD,XEZN,XHTW,XFVC,XPWR,XLKR,XAPD,XASP,XATP,XAMC,XLKT,XLYR,XMSP,XRFG,XCVR,XESP,XOWN,XRNK,XEMI,XMBR,XIS2,XLRT,XLRL,XSCL,XLOD,DATA" />
     <Property name="MajorFlags" type="Cell.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="CellCombinedMeshReference" objType="Subrecord">
