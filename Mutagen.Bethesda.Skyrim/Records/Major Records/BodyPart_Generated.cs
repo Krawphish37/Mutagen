@@ -2686,7 +2686,8 @@ namespace Mutagen.Bethesda.Skyrim
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.BPTN),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.PoseMatching,

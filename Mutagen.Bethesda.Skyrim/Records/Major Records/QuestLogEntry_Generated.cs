@@ -1509,7 +1509,8 @@ namespace Mutagen.Bethesda.Skyrim
                 item: item.Entry,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.DL);
+                source: StringsSource.DL,
+                allowOverflow: false);
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.NextQuest,

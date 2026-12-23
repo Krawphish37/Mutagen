@@ -1285,7 +1285,8 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Text,
                 header: translationParams.ConvertToCustom(RecordTypes.ITXT),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.ButtonText,

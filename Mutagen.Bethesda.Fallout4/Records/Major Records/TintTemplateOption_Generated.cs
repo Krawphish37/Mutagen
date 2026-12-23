@@ -1936,7 +1936,8 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.TTGP),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             EnumBinaryTranslation<TintTemplateOption.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
                 item.Flags,

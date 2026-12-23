@@ -1198,7 +1198,8 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.RDMP),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.LodDisplayDistanceMultiplier,

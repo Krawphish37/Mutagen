@@ -1538,13 +1538,15 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.ItemText,
                 header: translationParams.ConvertToCustom(RecordTypes.ITXT),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.ResponseText,
                 header: translationParams.ConvertToCustom(RecordTypes.RNAM),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             EnumBinaryTranslation<TerminalMenuItem.Types, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Type,
@@ -1559,7 +1561,8 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.DisplayText,
                 header: translationParams.ConvertToCustom(RecordTypes.UNAM),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.ImageFile?.GivenPath,

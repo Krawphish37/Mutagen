@@ -1193,7 +1193,8 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.FULL),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             ObjectTemplateBinaryWriteTranslation.WriteBinaryOBTSLogic(
                 writer: writer,
                 item: item);

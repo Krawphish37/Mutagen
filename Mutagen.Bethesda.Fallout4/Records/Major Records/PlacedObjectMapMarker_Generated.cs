@@ -1170,7 +1170,8 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.FULL),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.TNAM)))
             {
                 EnumBinaryTranslation<PlacedObjectMapMarker.Types, MutagenFrame, MutagenWriter>.Instance.Write(

@@ -1948,7 +1948,8 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.ResponseText,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM1),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.IL);
+                source: StringsSource.IL,
+                allowOverflow: false);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.ScriptNotes,

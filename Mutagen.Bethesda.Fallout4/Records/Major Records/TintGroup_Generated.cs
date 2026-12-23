@@ -1309,7 +1309,8 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.TTGP),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ITintTemplateOptionGetter>.Instance.Write(
                 writer: writer,
                 items: item.Options,

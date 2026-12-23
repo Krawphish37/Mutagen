@@ -1082,7 +1082,8 @@ namespace Mutagen.Bethesda.Skyrim
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.RDMP),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
         }
 
         public void Write(

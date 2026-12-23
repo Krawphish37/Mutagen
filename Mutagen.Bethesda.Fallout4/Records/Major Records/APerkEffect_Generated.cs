@@ -1374,7 +1374,8 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.ButtonLabel,
                 header: translationParams.ConvertToCustom(RecordTypes.EPF2),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             EnumBinaryTranslation<APerkEffect.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
                 item.Flags,

@@ -1009,7 +1009,8 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.HullCode,
                 header: translationParams.ConvertToCustom(RecordTypes.HULL),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
         }
 
         public void Write(

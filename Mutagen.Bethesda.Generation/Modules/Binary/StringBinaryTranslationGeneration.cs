@@ -8,6 +8,7 @@ using Mutagen.Bethesda.Strings;
 using Mutagen.Bethesda.Generation.Fields; 
 using Noggog.StructuredStrings; 
 using Noggog.StructuredStrings.CSharp; 
+using ObjectType = Mutagen.Bethesda.Plugins.Meta.ObjectType;
 using StringType = Mutagen.Bethesda.Generation.Fields.StringType;  
   
 namespace Mutagen.Bethesda.Generation.Modules.Binary; 
@@ -115,6 +116,11 @@ public class StringBinaryTranslationGeneration : PrimitiveBinaryTranslationGener
             if (stringType.Translated.HasValue)
             {
                 args.Add($"source: {nameof(StringsSource)}.{stringType.Translated.Value}");
+                if (data.RecordType.HasValue && objGen.GetObjectType() != ObjectType.Record)
+                {
+                    // The readers look for an overflow subrecord (XXXX) among a record's own subrecords only
+                    args.Add("allowOverflow: false");
+                }
             }
             else if (data.RecordType.HasValue && data.OverflowRecordType.HasValue)
             {

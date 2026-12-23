@@ -1539,7 +1539,8 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Entry,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.DL);
+                source: StringsSource.DL,
+                allowOverflow: false);
             QuestLogEntryBinaryWriteTranslation.WriteBinaryStageCompleteDatas(
                 writer: writer,
                 item: item);

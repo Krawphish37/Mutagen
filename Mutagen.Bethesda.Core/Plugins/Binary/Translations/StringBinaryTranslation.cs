@@ -1,5 +1,6 @@
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Exceptions;
+using Mutagen.Bethesda.Plugins.Records.Internals;
 using Mutagen.Bethesda.Strings;
 using Noggog;
 using System.Buffers.Binary;
@@ -328,6 +329,8 @@ public sealed class StringBinaryTranslation
         }
     }
 
+    /// <summary>Writes a text in its own subrecord. Stored in the plugin it can be longer than a subrecord's length can say (64 KB): the
+    /// overflow subrecord (XXXX) then goes in front with the real length, as xEdit writes it. In a strings file any length fits.</summary>
     public void Write(
         MutagenWriter writer,
         ITranslatedStringGetter item,
@@ -335,12 +338,26 @@ public sealed class StringBinaryTranslation
         StringBinaryType binaryType,
         StringsSource source)
     {
+        Write(writer, item, header, binaryType, source, allowOverflow: true);
+    }
+
+    /// <param name="allowOverflow">Off for a text in a part of a record, such as a quest's log entry. The readers look for an overflow
+    /// subrecord among the record's own subrecords only, so such a text would not be read back. It is refused instead.</param>
+    internal void Write(
+        MutagenWriter writer,
+        ITranslatedStringGetter item,
+        RecordType header,
+        StringBinaryType binaryType,
+        StringsSource source,
+        bool allowOverflow)
+    {
         try
         {
-            using (HeaderExport.Header(writer, header, ObjectType.Subrecord))
+            var overflow = allowOverflow && writer.MetaData.StringsWriter == null ? RecordTypes.XXXX : default(RecordType?);
+            using (HeaderExport.Subrecord(writer, header, overflow, out var writerToUse))
             {
                 Write(
-                    writer,
+                    writerToUse,
                     item,
                     binaryType,
                     source);
@@ -419,18 +436,19 @@ public sealed class StringBinaryTranslation
         StringsSource source)
     {
         if (item == null) return;
-        try
-        {
-            using (HeaderExport.Header(writer, header, ObjectType.Subrecord))
-            {
-                Write(writer, item, binaryType, source);
-            }
-        }
-        catch (Exception ex)
-        {
-            SubrecordException.EnrichAndThrow(ex, header);
-            throw;
-        }
+        Write(writer, item, header, binaryType, source, allowOverflow: true);
+    }
+
+    internal void WriteNullable(
+        MutagenWriter writer,
+        ITranslatedStringGetter? item,
+        RecordType header,
+        StringBinaryType binaryType,
+        StringsSource source,
+        bool allowOverflow)
+    {
+        if (item == null) return;
+        Write(writer, item, header, binaryType, source, allowOverflow);
     }
 
     public void WriteNullable(

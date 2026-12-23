@@ -2,7 +2,9 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
+using Mutagen.Bethesda.Plugins.Records.Internals;
 using Noggog;
+using System.Buffers.Binary;
 
 namespace Mutagen.Bethesda.Plugins.Binary.Translations;
 
@@ -315,7 +317,23 @@ public static class HeaderTranslation
     public static ReadOnlyMemorySlice<byte> ExtractSubrecordMemory(ReadOnlyMemorySlice<byte> span, int loc, GameConstants meta)
     {
         var subMeta = meta.SubrecordHeader(span.Slice(loc));
-        return span.Slice(loc + subMeta.HeaderLength, subMeta.ContentLength);
+        return span.Slice(
+            loc + subMeta.HeaderLength,
+            subMeta.ContentLength == 0 ? OverflowLength(span, loc, meta) : subMeta.ContentLength);
+    }
+
+    // A subrecord over 64 KB says 0 in its own header, and its length stands in the XXXX in front of it. Without it a book of 70,000 letters
+    // read as an empty text, and was saved as one
+    private static int OverflowLength(ReadOnlyMemorySlice<byte> span, int loc, GameConstants meta)
+    {
+        const int lengthOfLength = 4;
+        var headerLength = meta.SubConstants.HeaderLength;
+        var overflowLoc = loc - headerLength - lengthOfLength;
+        if (overflowLoc < 0) return 0;
+        var overflow = meta.SubrecordHeader(span.Slice(overflowLoc));
+        if (overflow.RecordType != RecordTypes.XXXX || overflow.ContentLength != lengthOfLength) return 0;
+        var length = BinaryPrimitives.ReadUInt32LittleEndian(span.Slice(overflowLoc + headerLength));
+        return length <= span.Length - loc - headerLength ? (int)length : 0;
     }
 
     public static ReadOnlyMemorySlice<byte> ExtractSubrecordMemory(ReadOnlyMemorySlice<byte> span, int loc, GameConstants meta, TypedParseParams translationParams)

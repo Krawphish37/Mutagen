@@ -1037,7 +1037,8 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Label,
                 header: translationParams.ConvertToCustom(RecordTypes.FDSL),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
         }
 
         public void Write(

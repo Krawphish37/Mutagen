@@ -1281,7 +1281,8 @@ namespace Mutagen.Bethesda.Skyrim
                 item: item.DisplayText,
                 header: translationParams.ConvertToCustom(RecordTypes.NNAM),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IQuestObjectiveTargetGetter>.Instance.Write(
                 writer: writer,
                 items: item.Targets,

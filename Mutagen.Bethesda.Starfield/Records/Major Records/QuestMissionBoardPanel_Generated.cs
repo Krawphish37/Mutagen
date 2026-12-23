@@ -1091,19 +1091,22 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Header,
                 header: translationParams.ConvertToCustom(RecordTypes.QMDT),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Line1,
                 header: translationParams.ConvertToCustom(RecordTypes.QMDP),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Line2,
                 header: translationParams.ConvertToCustom(RecordTypes.QMDS),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
         }
 
         public void Write(

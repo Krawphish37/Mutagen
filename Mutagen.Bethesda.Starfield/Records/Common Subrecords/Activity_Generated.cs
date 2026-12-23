@@ -1600,13 +1600,15 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.FULL),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Description,
                 header: translationParams.ConvertToCustom(RecordTypes.DESC),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.DL);
+                source: StringsSource.DL,
+                allowOverflow: false);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IProgressionEvaluatorArgumentGetter>.Instance.Write(
                 writer: writer,
                 items: item.ProgressionEvalutor,

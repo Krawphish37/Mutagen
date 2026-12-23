@@ -1286,7 +1286,8 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.MPPN),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.UnknownMPPM,

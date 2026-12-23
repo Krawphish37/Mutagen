@@ -941,7 +941,8 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Text,
                 header: translationParams.ConvertToCustom(RecordTypes.WNAM),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.WriteWithCounter(
                 writer: writer,
                 items: item.Keywords,

@@ -1000,7 +1000,8 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.DisplayText,
                 header: translationParams.ConvertToCustom(RecordTypes.UNAM),
                 binaryType: StringBinaryType.NullTerminate,
-                source: StringsSource.Normal);
+                source: StringsSource.Normal,
+                allowOverflow: false);
         }
 
         public void Write(
