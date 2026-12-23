@@ -5439,6 +5439,9 @@
     <Compile Include="Records\Major Records\SurfacePatternStyle_Generated.cs">
       <DependentUpon>SurfacePatternStyle.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\SurfaceTree.cs">
+      <DependentUpon>SurfaceTree.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\SurfaceTree_Generated.cs">
       <DependentUpon>SurfaceTree.xml</DependentUpon>
     </Compile>

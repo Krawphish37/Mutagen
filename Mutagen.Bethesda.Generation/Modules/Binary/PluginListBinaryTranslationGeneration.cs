@@ -163,7 +163,7 @@ public class PluginListBinaryTranslationGeneration : BinaryTranslationGeneration
                    $"{this.NamespacePrefix}ListBinaryTranslation<{typeName}>.Instance.Write{suffix}{(listOfRecords ? "PerItem" : null)}"))
         {
             args.Add($"writer: {writerAccessor}");
-            args.Add($"items: {GetWriteAccessor(itemAccessor)}");
+            args.Add($"items: {EmptyPlaceGenerationHelper.GetWriteAccessor(typeGen, GetWriteAccessor(itemAccessor), empty: "[]", none: "null")}");
             switch (listBinaryType)
             {
                 case ListBinaryType.SubTrigger:

@@ -62,7 +62,8 @@ public class ByteArrayBinaryTranslationGeneration : PrimitiveBinaryTranslationGe
                    $"{this.NamespacePrefix}{GetTranslatorInstance(typeGen, getter: true)}.Write"))
         {
             args.Add($"writer: {writerAccessor}");
-            args.Add($"item: {itemAccessor}");
+            var typeName = typeGen.TypeName(getter: true);
+            args.Add($"item: {EmptyPlaceGenerationHelper.GetWriteAccessor(typeGen, itemAccessor.Access, empty: $"default({typeName})", none: $"default({typeName}?)")}");
             if (this.DoErrorMasks)
             {
                 args.Add($"fieldIndex: (int){typeGen.IndexEnumName}");

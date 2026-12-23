@@ -2189,7 +2189,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.GNAM,
+                item: item.GNAM ?? (HoldsPlaceOfGNAM(item) ? default(ReadOnlyMemorySlice<Byte>) : default(ReadOnlyMemorySlice<Byte>?)),
                 header: translationParams.ConvertToCustom(RecordTypes.GNAM),
                 overflowRecord: RecordTypes.XXXX);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ISurfacePatternGetter>>.Instance.Write(

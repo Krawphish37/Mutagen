@@ -1691,7 +1691,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.MODT));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILayeredMaterialSwapGetter>>.Instance.Write(
                 writer: writer,
-                items: item.MaterialSwaps,
+                items: item.MaterialSwaps ?? (HoldsPlaceOfMaterialSwaps(item) ? [] : null),
                 recordType: translationParams.ConvertToCustom(RecordTypes.MOLM),
                 countLengthLength: 2,
                 transl: (MutagenWriter subWriter, IFormLinkGetter<ILayeredMaterialSwapGetter> subItem, TypedWriteParams conv) =>

@@ -8,7 +8,9 @@
       <Array name="SurfacePatterns" recordType="FNAM" overflowRecordType="XXXX" fixedSize="65536" >
         <FormLink refName="SurfacePattern" />
       </Array>
-      <ByteArray name="GNAM" recordType="GNAM" unknown="true" overflowRecordType="XXXX" fixedSize="65536"/>
+      <!-- Which FNAM and which GNAM one is goes by what stands in front of it; an empty first GNAM keeps the second ones in
+           their places (emptyIf, SurfaceTree.cs) -->
+      <ByteArray name="GNAM" recordType="GNAM" unknown="true" overflowRecordType="XXXX" fixedSize="65536" emptyIf="HoldsPlaceOfGNAM"/>
       <Array name="SurfacePatterns2" recordType="FNAM" overflowRecordType="XXXX" fixedSize="65536" >
         <FormLink refName="SurfacePattern" />
       </Array>
