@@ -330,15 +330,26 @@ internal sealed class ModHeaderWriteLogic
 
     private void SetNextFormID(IModGetter mod, IModHeaderCommon modHeader)
     {
-        if (_params.NextFormID != NextFormIDOption.NoCheck)
+        if (_params.NextFormID == NextFormIDOption.NoCheck) return;
+        // The number the header holds says how far IDs were given out: PD_LowerWeapon.esp (Fallout 4) holds 0128CA, and its
+        // highest record left is 00632F. It isn't lowered, or the ID of a record that was removed is given to a new one. It
+        // counts without the load-order byte the Creation Kit stores with it, and is used up at the size's last ID
+        var held = modHeader.NextFormID & FormID.FullIdMask;
+        if (held >= FormID.IdMask(_masterStyle)) held = 0;
+        if (_nextFormID is { } highest)
         {
-            bool? forceLowerBound = null;
-            if (_params.MinimumFormID is ForceLowerFormIdRangeOption force)
-            {
-                forceLowerBound = force.ForceLowerRangeSetting;
-            }
-            modHeader.NextFormID = _nextFormID.HasValue ? _nextFormID.Value + 1 : mod.GetDefaultInitialNextFormID(forceLowerBound);
+            modHeader.NextFormID = Math.Max(highest + 1, held);
+            return;
         }
+        // No records of its own. Never 0, which is no record in a link
+        var forced = (_params.MinimumFormID as ForceLowerFormIdRangeOption)?.ForceLowerRangeSetting;
+        if (forced is { } useLowerRange)
+        {
+            var lowest = Math.Max(1, mod.GetDefaultInitialNextFormID(useLowerRange));
+            modHeader.NextFormID = useLowerRange ? lowest : Math.Max(lowest, held);
+            return;
+        }
+        modHeader.NextFormID = held != 0 ? held : _higherFormIDRange;
     }
 
     private void SetNumRecords(IModGetter mod, IModHeaderCommon modHeader)

@@ -63,11 +63,13 @@ By default, the load order will drive the order of the masters.
 `WithMastersListOrdering` lets you override and hand feed an alternative ordering.
 
 #### Next Form ID
-By default, all records will be iterated in order to find the next FormID available to be marked in the mod header.
+By default, all records will be iterated in order to find the next FormID available to be marked in the mod header: one above the highest FormID among the mod's own records, or the one the header already holds if that is higher.  It is never lowered, so that the FormID of a record that was removed is not given to a new one.  A held number that the mod's size (Small, Medium) has no room for is counted anew.
+
+A mod without records of its own keeps the number its header holds, or gets 0x800 if it holds none.
 
 `NoNextFormIDProcessing` can be called to disable this logic.
 
-`WithForcedLowerFormIdRangeUsage` will override the behavior of whether lower range formIDs (0-0x800) should be used in the case of no records being present.
+`WithForcedLowerFormIdRangeUsage` will override the behavior of whether lower range formIDs (1-0x800) should be used in the case of no records being present.
 
 #### FormID Uniqueness
 By default, writing will throw if duplicate FormIDs are encountered.

@@ -11,7 +11,8 @@ public enum NextFormIDOption
     NoCheck,
 
     /// <summary>
-    /// Iterate source mod and locate the maximum formID present
+    /// Iterate source mod and locate the maximum formID present. The next one is written, or the one the header holds if that is
+    /// higher and fits the mod's size
     /// </summary>
     Iterate,
 }
