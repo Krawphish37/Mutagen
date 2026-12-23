@@ -27,12 +27,15 @@ public partial class DistantLodBinaryWriteTranslation
     
     public static partial void WriteBinaryMeshCustom(MutagenWriter writer, IDistantLodGetter item)
     {
+        var end = writer.Position + DataLength;
         var mesh = item.Mesh.GivenPath;
         StringBinaryTranslation.Instance.Write(
             writer: writer,
             item: mesh,
             binaryType: StringBinaryType.NullTerminate);
-        writer.WriteZeros((uint)(DataLength - mesh.Length - 1));
+        // By the bytes it took: an encoding may have more than one for a letter
+        if (writer.Position > end) throw new ArgumentException($"A distant LOD's path has room for {DataLength - 1} bytes: {mesh}");
+        writer.WriteZeros((uint)(end - writer.Position));
     }
 }
 

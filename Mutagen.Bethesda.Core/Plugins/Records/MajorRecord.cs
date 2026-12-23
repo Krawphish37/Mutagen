@@ -352,6 +352,6 @@ internal partial class MajorRecordSetterTranslationCommon
         global::Loqui.Internal.TranslationCrystal? copyMask,
         bool deepCopy)
     {
-        PresentFields.CopyTypes(rhs, item, whole: copyMask == null);
+        PresentFields.CopyTypes(rhs, item, copyMask);
     }
 }

@@ -3,12 +3,15 @@ using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Loqui;
+using Loqui.Internal;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
+using Constants = Mutagen.Bethesda.Plugins.Internals.Constants;
 
 namespace Mutagen.Bethesda.Plugins.Binary.Translations;
 
@@ -43,13 +46,31 @@ internal static class PresentFields
     /// <summary>
     /// A copy of a partial form knows as its original does what the file held, an override made without the child records too
     /// </summary>
-    /// <param name="whole">Whether every field was copied</param>
-    public static void CopyTypes(IMajorRecordGetter from, IMajorRecordGetter to, bool whole)
+    /// <param name="copyMask">The fields that were copied; null for all</param>
+    public static void CopyTypes(IMajorRecordGetter from, IMajorRecordGetter to, TranslationCrystal? copyMask)
     {
+        var whole = copyMask == null || from.IsPartialForm() && IsOverrideMask(from, copyMask);
         // Some fields copied onto a record that was read: what its own file held still says the most
         if (!whole && NotedTypes.TryGetValue(to, out _)) return;
         if (from.IsPartialForm() && TypesOf(from) is { } held) NotedTypes.AddOrUpdate(to, held with { Whole = held.Whole && whole });
         else NotedTypes.Remove(to);
+    }
+
+    // The mask an override is made with, or one like it: every field but the child records and what belongs to their groups, none
+    // of which is written as a blank when it is left out
+    private static bool IsOverrideMask(IMajorRecordGetter record, TranslationCrystal copyMask)
+    {
+        if (OverrideMaskRegistrations.Get(record.Registration.ClassType) is not MajorRecord.TranslationMask mask) return false;
+        // By what they hold: two threads that make the first override at once can get a crystal each
+        var overrides = mask.GetCrystal();
+        for (ushort i = 0; i < record.Registration.FieldCount; i++)
+        {
+            var isCopied = copyMask.GetShouldTranslate(i);
+            if (isCopied != overrides.GetShouldTranslate(i)) return false;
+            // A field copied in part
+            if (isCopied && copyMask.GetSubCrystal(i) != null) return false;
+        }
+        return true;
     }
 
     private static HeldTypes? TypesOf(IMajorRecordGetter record)

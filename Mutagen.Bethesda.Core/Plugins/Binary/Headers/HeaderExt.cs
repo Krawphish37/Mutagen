@@ -618,9 +618,13 @@ public static class HeaderExt
     }
 
     public static IEnumerable<IMasterReferenceGetter> Masters(this ModHeaderFrame modHeader, ModKey modKey)
+        => modHeader.Masters(modKey, encoding: null);
+
+    internal static IEnumerable<IMasterReferenceGetter> Masters(this ModHeaderFrame modHeader, ModKey modKey, IMutagenEncoding? encoding)
     {
-        var package = new BinaryOverlayFactoryPackage(
-            new ParsingMeta(modHeader.Meta, modKey, masterReferences: null!));
+        var meta = new ParsingMeta(modHeader.Meta, modKey, masterReferences: null!);
+        if (encoding != null) meta.Encodings = meta.Encodings with { NonTranslated = encoding };
+        var package = new BinaryOverlayFactoryPackage(meta);
         return modHeader
             .MasterSubrecords()
             .Select(mastPin =>

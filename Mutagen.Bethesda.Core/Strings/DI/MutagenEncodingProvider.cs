@@ -27,6 +27,10 @@ public static class MutagenEncoding
     public static readonly IMutagenEncoding _utf8_1254;
     public static readonly IMutagenEncoding _utf8_1256;
 
+    // For the languages that have no code page here, and so are in UTF-8. Their players have plugins with English texts too, whose
+    // curly apostrophe (byte 92) isn't UTF-8 and came out as U+FFFD, for good
+    internal static readonly IMutagenEncoding _utf8_Or1252Letters;
+
     static MutagenEncoding()
     {
         _932 = new MutagenEncodingWrapper(
@@ -44,6 +48,7 @@ public static class MutagenEncoding
         _1256 = new MutagenEncodingWrapper(
             CodePagesEncodingProvider.Instance.GetEncoding(1256)!);
         _utf8 = new MutagenEncodingWrapper(Encoding.UTF8);
+        _utf8_Or1252Letters = new Utf8WithLettersOfAnother(_1252);
         // The UTF-8 the fallback encodings try first. It throws on bytes that aren't UTF-8, so those are read with the
         // code page; Encoding.UTF8 puts U+FFFD in their place instead, so the code page was never used.
         var utf8Strict = new MutagenEncodingWrapper(
@@ -129,7 +134,7 @@ public static class MutagenEncoding
             case Language.ChineseSimplified:
             case Language.Japanese:
             case Language.Thai:
-                return _utf8_1252;
+                return _utf8_Or1252Letters;
             default:
                 throw new ArgumentOutOfRangeException(nameof(language), language, null);
         }
@@ -166,14 +171,12 @@ public static class MutagenEncoding
                 return _utf8_1254;
             case Language.Arabic:
                 return _utf8_1256;
-            // UTF-8, with the code page of English behind it: a player of these languages has plugins with English texts too, whose
-            // curly apostrophe (byte 92) isn't UTF-8 and came out as U+FFFD, for good
             case Language.Chinese:
             case Language.ChineseSimplified:
             case Language.Korean:
             case Language.Thai:
             default:
-                return _utf8_1252;
+                return _utf8_Or1252Letters;
         }
     }
 }

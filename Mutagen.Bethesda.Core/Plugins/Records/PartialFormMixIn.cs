@@ -17,7 +17,10 @@ namespace Mutagen.Bethesda.Plugins.Records;
 /// Mutagen's XML (IsPartialFormable on their registration), as xEdit's definitions list them. In Starfield: Cell,
 /// DialogTopic, Location, Quest and Worldspace.<br/>
 /// Mutagen reads a partial form as it is written: a field it doesn't hold is absent, or its default. These tell which
-/// fields a record's bytes held, and make the record the game has after a partial form.
+/// fields a record's bytes held, and make the record the game has after a partial form.<br/>
+/// A partial form is written with only what it holds, too: a field its bytes didn't have, and that has its default value, is
+/// left out. So a field can't be set to its default on such a record (a Fallout 4 topic's priority to 50). For that, write the
+/// record whole: <see cref="MergeOnto"/>, called on the record as read from its plugin, gives one, without the flag.
 /// </summary>
 public static class PartialFormMixIn
 {

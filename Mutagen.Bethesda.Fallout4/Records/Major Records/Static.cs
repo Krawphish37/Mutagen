@@ -98,11 +98,12 @@ partial class StaticBinaryCreateTranslation
     public static DistantLod Parse<T>(T frame)
         where T : IMutagenReadStream
     {
+        var end = frame.Position + 260;
         var str = StringBinaryTranslation.Instance.Parse(
             reader: frame,
             stringBinaryType: StringBinaryType.NullTerminate,
             parseWhole: false);
-        frame.ReadBytes(260 - str.Length - 1);
+        frame.ReadBytes(checked((int)(end - frame.Position)));
         return new DistantLod()
         {
             Mesh = new AssetLink<Fallout4ModelAssetType>(str),

@@ -21,8 +21,9 @@ partial class LodBinaryCreateTranslation
 
     public static string ReadString(MutagenFrame frame, out MemorySlice<byte> extraBytes)
     {
+        var end = frame.Position + TotalLen;
         var str = StringBinaryTranslation.Instance.Parse(frame, parseWhole: false, stringBinaryType: StringBinaryType.NullTerminate, encoding: frame.MetaData.Encodings.NonTranslated);
-        extraBytes = frame.ReadBytes(TotalLen - str.Length - 1);
+        extraBytes = frame.ReadBytes(checked((int)(end - frame.Position)));
         return str;
     }
 }
@@ -39,11 +40,11 @@ partial class LodBinaryWriteTranslation
 
     public static void WriteString(MutagenWriter writer, string str)
     {
-        if (str.Length >= LodBinaryCreateTranslation.TotalLen)
-        {
-        }
+        var end = writer.Position + LodBinaryCreateTranslation.TotalLen;
         writer.Write(str, StringBinaryType.NullTerminate, writer.MetaData.Encodings.NonTranslated);
-        writer.WriteZeros((uint)(LodBinaryCreateTranslation.TotalLen - str.Length - 1));
+        // By the bytes it took: an encoding may have more than one for a letter
+        if (writer.Position > end) throw new ArgumentException($"A LOD path has room for {LodBinaryCreateTranslation.TotalLen - 1} bytes: {str}");
+        writer.WriteZeros((uint)(end - writer.Position));
     }
 }
 

@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.IO.Abstractions;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Masters;
@@ -121,9 +122,9 @@ public static class IModExt
         var oldModPath = new ModPath(oldModKey, fileSystem.Path.Combine(fileSystemRoot, oldModKey.FileName.String));
 
         // Write mod to file system. The translated texts in UTF-8, the strings files too, and read so below: the files are this
-        // method's own, and no letter of any language is lost in them. The other texts in the game's 1252: the masters' names are
-        // read in nothing else, and a path in a slot of fixed length has a byte for each letter. Only for a letter outside 1252,
-        // which code or another encoding put there, UTF-8 too
+        // method's own, and no letter of any language is lost in them. The other texts in the game's 1252, as a path in a slot of
+        // fixed length has room for more letters in it, and in UTF-8 only if one has a letter outside 1252, which code or another
+        // encoding put there
         var utf8 = new MutagenEncodingProvider(MutagenEncoding._utf8);
         var languages = new ConcurrentDictionary<Language, byte>();
         var report = new UnencodableTextReport();
@@ -169,6 +170,9 @@ public static class IModExt
         var duplicateInto = ModFactory.ImportSetter(newModPath, mod.GameRelease, BinaryReadParameters.Default with
         {
             FileSystem = fileSystem,
+            // A read takes the masters' names for 1252
+            MasterOverrides = MasterReferenceCollection.FromModHeader(newModKey,
+                ModHeaderFrame.FromPath(newModPath, mod.GameRelease, fileSystem: fileSystem), encodings.NonTranslated),
             StringsParam = new StringsReadParameters()
             {
                 EncodingProvider = utf8,

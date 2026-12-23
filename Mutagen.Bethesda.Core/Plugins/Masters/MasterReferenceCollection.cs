@@ -1,5 +1,6 @@
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Strings;
 using Noggog;
 using System.IO.Abstractions;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
@@ -175,8 +176,17 @@ public sealed class MasterReferenceCollection : IMasterReferenceCollection
         ModKey modKey,
         ModHeaderFrame header)
     {
+        return FromModHeader(modKey, header, encoding: null);
+    }
+
+    /// <param name="encoding">The one the masters' names were written in; null for the game's</param>
+    internal static MasterReferenceCollection FromModHeader(
+        ModKey modKey,
+        ModHeaderFrame header,
+        IMutagenEncoding? encoding)
+    {
         return new MasterReferenceCollection(
             modKey,
-            header.Masters(modKey));
+            header.Masters(modKey, encoding));
     }
 }

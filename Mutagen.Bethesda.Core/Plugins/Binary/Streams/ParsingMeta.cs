@@ -177,6 +177,12 @@ public sealed class ParsingMeta
             // With none given, the default language's encoding, as the write goes by it: read as 1252 and written as French, a
             // text changed with each pass
             Absorb(readParameters.StringsParam ?? new StringsReadParameters());
+            if (readParameters.StringsParam == null && TranslatedTargetLanguage == Language.Japanese)
+            {
+                // Which language the plugin has isn't said, and code page 932 takes an English text's curly apostrophe and the letter
+                // after it for one kanji. It is used where the caller names Japanese
+                Encodings = Encodings with { NonLocalized = MutagenEncoding._utf8_Or1252Letters };
+            }
         }
         else if (readParameters.StringsParam is { } texts)
         {
