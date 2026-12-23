@@ -132,6 +132,7 @@ public static class MutagenEncoding
             case Language.Korean:
             case Language.Chinese:
             case Language.ChineseSimplified:
+            case Language.ChineseTraditional:
             case Language.Japanese:
             case Language.Thai:
                 return _utf8_Or1252Letters;
@@ -173,6 +174,7 @@ public static class MutagenEncoding
                 return _utf8_1256;
             case Language.Chinese:
             case Language.ChineseSimplified:
+            case Language.ChineseTraditional:
             case Language.Korean:
             case Language.Thai:
             default:

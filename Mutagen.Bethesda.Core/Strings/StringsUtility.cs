@@ -110,6 +110,8 @@ public static class StringsUtility
             Language.Polish => "pl",
             Language.Chinese => "cn",
             Language.ChineseSimplified => "zhhans",
+            // 21 of Fallout 4's Creation Club plugins (ccBGSFO4115-X02.esl) have these files
+            Language.ChineseTraditional => "zhhant",
             Language.Japanese => "ja",
             Language.Portuguese_Brazil => "ptbr",
             Language.Russian => "ru",
@@ -150,6 +152,9 @@ public static class StringsUtility
                 return true;
             case "zhhans":
                 lang = Language.ChineseSimplified;
+                return true;
+            case "zhhant":
+                lang = Language.ChineseTraditional;
                 return true;
             case "ptbr":
                 lang = Language.Portuguese_Brazil;

@@ -25,4 +25,5 @@ public enum Language
     Korean,
     Thai,
     ChineseSimplified,
+    ChineseTraditional,
 }
