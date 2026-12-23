@@ -97,6 +97,11 @@ internal sealed class ModHeaderWriteLogic
                 writer.MetaData.TextWriting.LeavesLanguagesOut = true;
             }
         }
+        else
+        {
+            // The header's flag decides, not the writer: string IDs would be read as the texts themselves
+            writer.MetaData.StringsWriter = null;
+        }
         modHeaderWriter.AddProcessors(mod, modHeader);
         modHeaderWriter.RunProcessors(mod, modHeader);
         modHeaderWriter.PostProcessAdjustments(writer, mod, modHeader, 

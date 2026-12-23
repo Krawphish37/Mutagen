@@ -78,7 +78,8 @@ public sealed record BinaryWriteParameters
     public HeaderSizeFlagsOption HeaderSizeFlags { get; init; } = HeaderSizeFlagsOption.NoCheck;
 
     /// <summary>
-    /// Optional StringsWriter override, for mods that are able to localize.<br/>
+    /// Optional StringsWriter override, for mods that are able to localize. It is used when the mod's Localized flag is set
+    /// (<see cref="IModGetter.UsingLocalization"/>), and ignored otherwise.<br/>
     /// A write to a path makes its own when none is given. A write to a stream has no folder for strings files: it uses the one
     /// given, which the caller disposes, or without one it writes a localized mod as one that isn't, each text in one language
     /// (<see cref="TargetLanguageOverride"/>, or the text's own). The languages left out are listed in

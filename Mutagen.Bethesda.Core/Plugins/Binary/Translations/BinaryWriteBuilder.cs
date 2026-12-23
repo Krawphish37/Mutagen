@@ -1133,7 +1133,7 @@ public interface IBinaryModdedWriteBuilder
     IBinaryModdedWriteBuilder WithHeaderSizeFlags(HeaderSizeFlagsOption option);
 
     /// <summary>
-    /// StringsWriter override, for mods that are able to localize.
+    /// StringsWriter override, for mods that are able to localize. Ignored when the mod's Localized flag isn't set.
     /// </summary>
     /// <param name="stringsWriter">StringsWriter to use when localizing</param>
     /// <returns>Builder object to continue customization</returns>
@@ -1666,7 +1666,7 @@ public record BinaryModdedWriteBuilder<TModGetter> : IBinaryModdedWriteBuilder
     IBinaryModdedWriteBuilder IBinaryModdedWriteBuilder.WithHeaderSizeFlags(HeaderSizeFlagsOption option) => WithHeaderSizeFlags(option);
 
     /// <summary>
-    /// StringsWriter override, for mods that are able to localize.
+    /// StringsWriter override, for mods that are able to localize. Ignored when the mod's Localized flag isn't set.
     /// </summary>
     /// <param name="stringsWriter">StringsWriter to use when localizing</param>
     /// <returns>Builder object to continue customization</returns>
@@ -2451,7 +2451,7 @@ public record BinaryWriteBuilder<TModGetter>
     }
 
     /// <summary>
-    /// StringsWriter override, for mods that are able to localize.
+    /// StringsWriter override, for mods that are able to localize. Ignored when the mod's Localized flag isn't set.
     /// </summary>
     /// <param name="stringsWriter">StringsWriter to use when localizing</param>
     /// <returns>Builder object to continue customization</returns>

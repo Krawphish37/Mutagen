@@ -794,8 +794,9 @@ internal static class PluginUtilityTranslation
         string path,
         ModKey modKey)
     {
+        // A writer given for a mod that isn't localized isn't used. The caller, who made it, disposes it
+        if (!mod.UsingLocalization) return writeParameters with { StringsWriter = null };
         if (writeParameters.StringsWriter != null) return writeParameters;
-        if (!mod.UsingLocalization) return writeParameters;
 
         return writeParameters with
         {

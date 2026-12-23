@@ -202,9 +202,12 @@ using (var stringsWriter = new StringsWriter(mod.GameRelease, mod.ModKey, string
 ```
 
 ### Custom StringsWriter
-For advanced scenarios, you can provide a custom `StringsWriter` to control the strings export process:
+For advanced scenarios, you can provide a custom `StringsWriter` to control the strings export process. The mod's `Localized` flag still decides: for a mod without it the strings are embedded, and the writer is ignored.
 ```csharp
-using var stringsWriter = new StringsWriter(mod.ModKey, stringsOutputFolder);
+mod.UsingLocalization = true;
+
+using var stringsWriter = new StringsWriter(mod.GameRelease, mod.ModKey, stringsOutputFolder, MutagenEncoding.Default);
+
 
 await mod.BeginWrite
     .ToPath(modPath)
