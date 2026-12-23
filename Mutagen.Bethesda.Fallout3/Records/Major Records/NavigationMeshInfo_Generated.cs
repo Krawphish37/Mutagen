@@ -1348,10 +1348,9 @@ namespace Mutagen.Bethesda.Fallout3
             INavigationMeshInfoGetter item,
             MutagenWriter writer)
         {
-            EnumBinaryTranslation<NavigationMeshInfo.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.Flags,
-                length: 4);
+            NavigationMeshInfoBinaryWriteTranslation.WriteBinaryFlags(
+                writer: writer,
+                item: item);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.NavigationMesh);
@@ -1369,6 +1368,19 @@ namespace Mutagen.Bethesda.Fallout3
                 writer: writer,
                 item: item);
             NavigationMeshInfoBinaryWriteTranslation.WriteBinaryPreferredPercent(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryFlagsCustom(
+            MutagenWriter writer,
+            INavigationMeshInfoGetter item);
+
+        public static void WriteBinaryFlags(
+            MutagenWriter writer,
+            INavigationMeshInfoGetter item)
+        {
+            WriteBinaryFlagsCustom(
                 writer: writer,
                 item: item);
         }
@@ -1437,10 +1449,10 @@ namespace Mutagen.Bethesda.Fallout3
             INavigationMeshInfo item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
-            item.Flags = EnumBinaryTranslation<NavigationMeshInfo.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 4);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Flags");
+            NavigationMeshInfoBinaryCreateTranslation.FillBinaryFlagsCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NavigationMesh");
             item.NavigationMesh.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -1468,6 +1480,10 @@ namespace Mutagen.Bethesda.Fallout3
                 item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryFlagsCustom(
+            MutagenFrame frame,
+            INavigationMeshInfo item);
 
         public static partial void FillBinaryIslandCustom(
             MutagenFrame frame,

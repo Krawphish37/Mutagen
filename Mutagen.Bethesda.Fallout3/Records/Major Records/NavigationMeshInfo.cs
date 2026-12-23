@@ -18,6 +18,13 @@ public partial class NavigationMeshInfo
 
 partial class NavigationMeshInfoBinaryCreateTranslation
 {
+    public static partial void FillBinaryFlagsCustom(MutagenFrame frame, INavigationMeshInfo item)
+    {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
+        item.Flags = (NavigationMeshInfo.Flag)frame.ReadInt32();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+    }
+
     public static partial void FillBinaryIslandCustom(MutagenFrame frame, INavigationMeshInfo item)
     {
         if ((item.Flags & NavigationMeshInfo.Flag.IsIsland) == 0) return;
@@ -47,6 +54,13 @@ partial class NavigationMeshInfoBinaryCreateTranslation
 
 partial class NavigationMeshInfoBinaryWriteTranslation
 {
+    public static partial void WriteBinaryFlagsCustom(MutagenWriter writer, INavigationMeshInfoGetter item)
+    {
+        // The readers, the game's too, go by the flag to know whether an island follows, so it is written as the island is:
+        // without it the island was read as the preferred percent, and with it alone the record couldn't be read back
+        writer.Write((int)item.Flags.SetFlag(NavigationMeshInfo.Flag.IsIsland, item.Island != null));
+    }
+
     public static partial void WriteBinaryIslandCustom(MutagenWriter writer, INavigationMeshInfoGetter item)
     {
         if (item.Island is not { } island) return;

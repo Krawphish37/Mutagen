@@ -10,7 +10,7 @@
   </Object>
   <Object name="NavigationMeshInfo" objType="Subrecord" recordType="NVMI">
     <Fields>
-      <Enum name="Flags" enumName="NavigationMeshInfo.Flag" byteLength="4" />
+      <Enum name="Flags" enumName="NavigationMeshInfo.Flag" byteLength="4" binary="Custom" binaryOverlay="Normal" />
       <FormLink name="NavigationMesh" refName="NavigationMesh" />
       <FormLink name="Location">
         <Interface>ICellOrWorldspace</Interface>

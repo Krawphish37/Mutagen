@@ -1742,7 +1742,7 @@
     <Property name="DoorLinkCount" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="20" length="4" />
   </Object>
   <Object name="NavigationMeshInfo" objType="Subrecord" recordTypes="NVMI">
-    <Property name="Flags" type="NavigationMeshInfo.Flag" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Flags" type="NavigationMeshInfo.Flag" field="Enum" nullable="false" binary="Custom" offset="0" length="4" reader="Flags" />
     <Property name="NavigationMesh" type="IFormLink&lt;INavigationMeshGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Location" type="IFormLink&lt;ICellOrWorldspaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Coordinates" type="P2Int16" field="P2Int16" nullable="false" binary="Normal" offset="12" length="4" />
