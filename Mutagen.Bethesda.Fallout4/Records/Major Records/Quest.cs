@@ -75,7 +75,9 @@ partial class QuestBinaryCreateTranslation
 {
     public static partial void FillBinaryDialogConditionsCustom(MutagenFrame frame, IQuestInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.DialogConditions));
         ConditionBinaryCreateTranslation.FillConditionsList(item.DialogConditions, frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial ParseResult FillBinaryUnusedConditionsLogicCustom(MutagenFrame frame, IQuestInternal item, PreviousParse lastParsed)
@@ -87,7 +89,9 @@ partial class QuestBinaryCreateTranslation
         }
 
         item.UnusedConditions = new();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.UnusedConditions));
         ConditionBinaryCreateTranslation.FillConditionsList(item.UnusedConditions, frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return null;
     }
 
@@ -102,18 +106,24 @@ partial class QuestBinaryCreateTranslation
     public static partial ParseResult FillBinaryAliasParseCustom(MutagenFrame frame, IQuestInternal item, PreviousParse lastParsed)
     {
         frame = frame.SpawnAll();
+        var nextAliasAt = ValuePositionRecorder.Here(frame);
         if (frame.TryReadSubrecord(RecordTypes.ANAM, out var nextAliasId))
         {
             item.NextAliasID = nextAliasId.AsUInt32();
+            if (nextAliasAt >= 0) ValuePositionRecorder.At(nameof(item.NextAliasID), nextAliasAt + nextAliasId.HeaderLength, nextAliasId.ContentLength);
         }
         item.Aliases = new();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Aliases));
+        var aliasAt = ValuePositionRecorder.Here(frame);
         while (frame.TryReadSubrecord(_expectedAliasRecords, out var subRec))
         {
+            if (aliasAt >= 0) ValuePositionRecorder.ItemFrom(aliasAt, item.Aliases.Count);
             switch (subRec.RecordTypeInt)
             {
                 case RecordTypeInts.ALST:
                     {
                         var id = subRec.AsUInt32();
+                        if (aliasAt >= 0) ValuePositionRecorder.At(nameof(QuestReferenceAlias.ID), aliasAt + subRec.HeaderLength, subRec.ContentLength);
                         var ret = QuestReferenceAlias.CreateFromBinary(frame);
                         ret.ID = id;
                         item.Aliases.Add(ret);
@@ -122,6 +132,7 @@ partial class QuestBinaryCreateTranslation
                 case RecordTypeInts.ALLS:
                     {
                         var id = subRec.AsUInt32();
+                        if (aliasAt >= 0) ValuePositionRecorder.At(nameof(QuestLocationAlias.ID), aliasAt + subRec.HeaderLength, subRec.ContentLength);
                         var ret = QuestLocationAlias.CreateFromBinary(frame);
                         ret.ID = id;
                         item.Aliases.Add(ret);
@@ -132,18 +143,31 @@ partial class QuestBinaryCreateTranslation
                     {
                         frame.Position -= subRec.TotalLength;
                         var ret = new QuestCollectionAlias();
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(ret.Collection));
                         ret.Collection.SetTo(
                             ListBinaryTranslation<CollectionAlias>.Instance.Parse(
                                 frame,
                                 CollectionAlias.TryCreateFromBinary));
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         item.Aliases.Add(ret);
                         break;
                     }
                 default:
                     frame.Position -= subRec.TotalLength;
+                    if (ValuePositionRecorder.On)
+                    {
+                        ValuePositionRecorder.Drop();
+                        ValuePositionRecorder.End(frame);
+                    }
                     return (int)Quest_FieldIndex.Aliases;
             }
+            if (aliasAt >= 0)
+            {
+                ValuePositionRecorder.End(frame);
+                aliasAt = ValuePositionRecorder.Here(frame);
+            }
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return (int)Quest_FieldIndex.Aliases;
     }
 

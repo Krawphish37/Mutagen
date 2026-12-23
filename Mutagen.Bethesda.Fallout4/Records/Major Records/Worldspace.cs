@@ -62,7 +62,14 @@ partial class WorldspaceBinaryCreateTranslation
     // (record flag 0x4000) holds only what it changes (AmericaRising2.esm, WRLD 00003C and 000F94 have no ONAM).
     public static partial void FillBinaryWorldMapOffsetScaleCustom(MutagenFrame frame, IWorldspaceInternal item, PreviousParse lastParsed)
     {
-        var content = WorldspaceStoredBounds.Exact(frame.ReadSubrecord().Content, "ONAM", 16);
+        var at = ValuePositionRecorder.Here(frame);
+        var sub = frame.ReadSubrecord();
+        var content = WorldspaceStoredBounds.Exact(sub.Content, "ONAM", 16);
+        if (at >= 0)
+        {
+            ValuePositionRecorder.At(nameof(item.WorldMapOffsetScale), at + sub.HeaderLength, 4);
+            ValuePositionRecorder.At(nameof(item.WorldMapCellOffset), at + sub.HeaderLength + 4, 12);
+        }
         item.WorldMapOffsetScale = BinaryPrimitives.ReadSingleLittleEndian(content);
         item.WorldMapCellOffset = new P3Float(
             BinaryPrimitives.ReadSingleLittleEndian(content.Slice(4)),
@@ -72,7 +79,10 @@ partial class WorldspaceBinaryCreateTranslation
 
     public static partial void FillBinaryObjectBoundsMinCustom(MutagenFrame frame, IWorldspaceInternal item, PreviousParse lastParsed)
     {
-        var content = WorldspaceStoredBounds.Exact(frame.ReadSubrecord().Content, "NAM0", 8);
+        var at = ValuePositionRecorder.Here(frame);
+        var sub = frame.ReadSubrecord();
+        var content = WorldspaceStoredBounds.Exact(sub.Content, "NAM0", 8);
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.ObjectBoundsMin), at + sub.HeaderLength, 8, converted: true);
         item.ObjectBoundsMin = new P2Float(
             BinaryPrimitives.ReadSingleLittleEndian(content) / 4096f,
             BinaryPrimitives.ReadSingleLittleEndian(content.Slice(4)) / 4096f);
@@ -80,7 +90,10 @@ partial class WorldspaceBinaryCreateTranslation
 
     public static partial void FillBinaryObjectBoundsMaxCustom(MutagenFrame frame, IWorldspaceInternal item, PreviousParse lastParsed)
     {
-        var content = WorldspaceStoredBounds.Exact(frame.ReadSubrecord().Content, "NAM9", 8);
+        var at = ValuePositionRecorder.Here(frame);
+        var sub = frame.ReadSubrecord();
+        var content = WorldspaceStoredBounds.Exact(sub.Content, "NAM9", 8);
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.ObjectBoundsMax), at + sub.HeaderLength, 8, converted: true);
         item.ObjectBoundsMax = new P2Float(
             BinaryPrimitives.ReadSingleLittleEndian(content) / 4096f,
             BinaryPrimitives.ReadSingleLittleEndian(content.Slice(4)) / 4096f);

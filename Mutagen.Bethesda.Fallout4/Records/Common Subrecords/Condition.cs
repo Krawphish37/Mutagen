@@ -982,7 +982,9 @@ partial class ConditionBinaryCreateTranslation
         conditions.Clear();
         for (int i = 0; i < count; i++)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(frame, i);
             conditions.Add(Condition.CreateFromBinary(frame, default(TypedParseParams)));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
     }
 
@@ -991,7 +993,9 @@ partial class ConditionBinaryCreateTranslation
         conditions.Clear();
         while (frame.Reader.TryGetSubrecordHeader(RecordTypes.CTDA, out var subMeta))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(frame, conditions.Count);
             conditions.Add(Condition.CreateFromBinary(frame, default(TypedParseParams)));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
     }
 

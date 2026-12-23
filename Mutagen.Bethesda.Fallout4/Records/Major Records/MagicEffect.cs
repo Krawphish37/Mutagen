@@ -45,7 +45,9 @@ partial class MagicEffectBinaryCreateTranslation
 {
     public static partial void FillBinaryConditionsCustom(MutagenFrame frame, IMagicEffectInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Conditions));
         ConditionBinaryCreateTranslation.FillConditionsList(item.Conditions, frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial void FillBinaryAssociatedItemCustom(MutagenFrame frame, IMagicEffectInternal item)

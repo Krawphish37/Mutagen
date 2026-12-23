@@ -5,6 +5,7 @@ using Loqui;
 using Loqui.Internal;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Internals;
 using Constants = Mutagen.Bethesda.Plugins.Internals.Constants;
 
@@ -14,8 +15,8 @@ namespace Mutagen.Bethesda.Plugins.Records;
 /// Partial forms (C58/W7): a record whose header has the Partial Form flag (0x4000) holds only some of its fields. The
 /// game lays the fields it holds over the version of the record before it (in the plugin's masters) and keeps that
 /// version's values for the rest. Only some record types can be partial forms: those marked partialForm="true" in
-/// Mutagen's XML (IsPartialFormable on their registration), as xEdit's definitions list them. In Starfield: Cell,
-/// DialogTopic, Location, Quest and Worldspace.<br/>
+/// Mutagen's XML (IsPartialFormable on their registration). In Fallout 4 and Starfield: Cell, DialogTopic, Location, Quest
+/// and Worldspace, the only types whose records have the flag in any plugin seen.<br/>
 /// Mutagen reads a partial form as it is written: a field it doesn't hold is absent, or its default. These tell which
 /// fields a record's bytes held, and make the record the game has after a partial form.<br/>
 /// A partial form is written with only what it holds, too: a field its bytes didn't have, and that has its default value, is
@@ -103,7 +104,8 @@ public static class PartialFormMixIn
     /// The record as the game has it after a partial form: the version before it (<paramref name="baseVersion"/>), with
     /// each field the partial form's bytes hold laid over it. Header values (flags, form version, version control) and
     /// the records of its child groups (a cell's references, a quest's topics, ...) are the partial form's: they aren't
-    /// fields of its subrecords, and child records are records of their own. The result's flags lose the Partial Form
+    /// fields of its subrecords, and child records are records of their own. So is what describes the file a worldspace is
+    /// in (OffsetData, CellSizeData): another file's would be wrong. The result's flags lose the Partial Form
     /// flag, as it is whole. A record that isn't a partial form is given back as a copy of itself.<br/>
     /// When the version before is a partial form too, merge it over its own base first: the merged record knows its
     /// fields (<see cref="TryGetPresentFields"/>).
@@ -136,7 +138,9 @@ public static class PartialFormMixIn
             throw new InvalidOperationException($"Which fields the base version of {baseVersion.FormKey} holds isn't known: read it from its plugin (overlay or full import), or merge it first when it is a partial form");
         }
         var heldSet = held.ToHashSet();
-        var take = baseHeld.Where(i => !heldSet.Contains(i)).ToHashSet();
+        // An override leaves the same behind: child records, and what belongs to the file the record is in
+        var overrides = (OverrideMaskRegistrations.Get(partialForm.Registration.ClassType) as MajorRecord.TranslationMask)?.GetCrystal();
+        var take = baseHeld.Where(i => !heldSet.Contains(i) && overrides?.GetShouldTranslate((ushort)i) != false).ToHashSet();
         if (take.Count > 0)
         {
             var mask = new (bool On, TranslationCrystal? SubCrystal)[partialForm.Registration.FieldCount];
@@ -144,7 +148,7 @@ public static class PartialFormMixIn
             ((IMajorRecordInternal)merged).DeepCopyIn(baseVersion, errorMask: null, copyMask: new TranslationCrystal(mask));
         }
         merged.MajorRecordFlagsRaw &= ~PartialFormFlag;
-        PresentFields.Remember(merged, heldSet.Union(baseHeld));
+        PresentFields.Remember(merged, heldSet.Union(take));
         return merged;
     }
 }

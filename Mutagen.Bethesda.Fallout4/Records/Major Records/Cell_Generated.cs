@@ -3356,6 +3356,7 @@ namespace Mutagen.Bethesda.Fallout4
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
         });
+        public static bool IsPartialFormable => true;
         public static readonly Type BinaryWriteTranslation = typeof(CellBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;

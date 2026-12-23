@@ -48,6 +48,7 @@ partial class CellBinaryCreateTranslation
     public static partial ParseResult FillBinaryCombinedMeshLogicCustom(MutagenFrame frame, ICellInternal item, PreviousParse lastParsed)
     {
         frame.ReadSubrecordHeader(RecordTypes.XCRI);
+        var countsAt = ValuePositionRecorder.Here(frame);
         var meshCount = frame.ReadUInt32();
         var referencesCount = frame.ReadUInt32();
         if (referencesCount % 2 != 0)
@@ -56,15 +57,29 @@ partial class CellBinaryCreateTranslation
         }
         referencesCount /= 2;
         item.CombinedMeshes = new ExtendedList<uint>();
+        if (countsAt >= 0)
+        {
+            ValuePositionRecorder.List(frame, nameof(item.CombinedMeshes));
+            ValuePositionRecorder.CountAt(countsAt, 4);
+        }
         for (int i = 0; i < meshCount; i++)
         {
             item.CombinedMeshes.Add(frame.ReadUInt32());
         }
+        if (countsAt >= 0)
+        {
+            ValuePositionRecorder.ItemsBefore(frame, item.CombinedMeshes.Count, 4);
+            ValuePositionRecorder.End(frame);
+            ValuePositionRecorder.List(frame, nameof(item.CombinedMeshReferences));
+        }
         item.CombinedMeshReferences = new ExtendedList<CellCombinedMeshReference>();
         for (int i = 0; i < referencesCount; i++)
         {
+            if (countsAt >= 0) ValuePositionRecorder.Item(frame, i);
             item.CombinedMeshReferences.Add(CellCombinedMeshReference.CreateFromBinary(frame));
+            if (countsAt >= 0) ValuePositionRecorder.End(frame);
         }
+        if (countsAt >= 0) ValuePositionRecorder.End(frame);
         return (int)Cell_FieldIndex.CombinedMeshReferences;
     }
 
