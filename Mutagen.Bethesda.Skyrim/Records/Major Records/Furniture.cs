@@ -313,7 +313,7 @@ partial class FurnitureBinaryWriteTranslation
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.FNPR))
                 {
-                    writer.Write(checked((uint)Furniture.AnimationType.Sit));
+                    writer.Write(checked((ushort)Furniture.AnimationType.Sit));
                     writer.WriteZeros(2);
                 }
             }
