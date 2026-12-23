@@ -104,7 +104,7 @@ public static class UnencodableTexts
             // A localized mod's texts go to strings files, each language in its own encoding. This writer is never disposed, so
             // it writes none
             ListingStringsWriter = mod.UsingLocalization
-                ? new StringsWriter(mod.GameRelease, mod.ModKey, "Strings", param.StringsWriter?.EncodingProvider ?? MutagenEncoding.Default)
+                ? new StringsWriter(mod.GameRelease, mod.ModKey, "Strings", param.StringsWriter?.EncodingProvider ?? MutagenEncoding.Default) { WritesFiles = false }
                 : null,
         });
         return report.Texts;

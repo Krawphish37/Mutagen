@@ -130,6 +130,8 @@ When the `Localized` flag is set, Mutagen will:
 - Replace string content in the mod file with numeric indices that reference the strings files
 - Export all languages that have been set on `TranslatedString` objects
 
+Fallout 4 and Starfield have strings files for some of the languages only. An export with a string in another language, such as Korean, is refused before anything is written.
+
 ```csharp
 SkyrimMod mod = ...;
 mod.ModHeader.Flags = mod.ModHeader.Flags.SetTo(SkyrimModHeader.HeaderFlag.Localized, true);
@@ -215,3 +217,5 @@ await mod.BeginWrite
     .WithStringsWriter(stringsWriter)
     .WriteAsync();
 ```
+
+If the export fails, the writer writes no strings files when it is disposed. The ones on disk still belong to the plugin on disk, which a failed export leaves alone too.

@@ -83,7 +83,21 @@ public static class StringsUtility
         }
     }
 
+    /// <summary>
+    /// The language as it stands in a strings file's name. Fallout 4 and Starfield have a code for some of the languages only
+    /// </summary>
+    internal static bool TryGetLanguageString(StringsLanguageFormat format, Language language, [MaybeNullWhen(false)] out string str)
+    {
+        str = format == StringsLanguageFormat.Iso ? IsoLanguageString(language) : GetLanguageString(format, language);
+        return str != null;
+    }
+
     public static string GetIsoLanguageString(Language language)
+    {
+        return IsoLanguageString(language) ?? throw new NotImplementedException();
+    }
+
+    private static string? IsoLanguageString(Language language)
     {
         return language switch
         {
@@ -99,7 +113,7 @@ public static class StringsUtility
             Language.Japanese => "ja",
             Language.Portuguese_Brazil => "ptbr",
             Language.Russian => "ru",
-            _ => throw new NotImplementedException()
+            _ => null
         };
     }
 

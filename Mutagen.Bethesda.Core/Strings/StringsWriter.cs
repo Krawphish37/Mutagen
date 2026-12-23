@@ -1,4 +1,6 @@
+using System.Collections.Concurrent;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Noggog;
@@ -9,7 +11,9 @@ using Mutagen.Bethesda.Strings.DI;
 namespace Mutagen.Bethesda.Strings;
 
 /// <summary>
-/// Class for compiling strings of various languages, and exporting them to a .strings file
+/// Class for compiling strings of various languages, and exporting them to a .strings file.<br/>
+/// When the save of a mod that uses it fails, disposing it writes nothing: the strings files on disk still belong to the plugin on
+/// disk.
 /// </summary>
 public sealed class StringsWriter : IDisposable
 {
@@ -35,6 +39,13 @@ public sealed class StringsWriter : IDisposable
     /// another name: no strings file of that name has the ID
     /// </summary>
     internal bool KeepsStringsKeys { get; init; } = true;
+
+    /// <summary>Whether it stands for files. Off for UnencodableTexts.List, which writes none</summary>
+    internal bool WritesFiles { get; init; } = true;
+
+    // The languages this game has a strings file name for
+    private readonly ConcurrentDictionary<Language, byte> _namedLanguages = new();
+    private bool _saveFailed;
 
     public StringsWriter(
         GameRelease release,
@@ -71,6 +82,7 @@ public sealed class StringsWriter : IDisposable
     public uint Register(StringsSource source, IEnumerable<KeyValuePair<Language, string>> strs)
     {
         if (!strs.Any()) return 0;
+        foreach (var str in strs) CheckFileName(str.Key);
         List<ValueTuple<Language, string, uint>[]> strsList = source switch
         {
             StringsSource.Normal => _strings,
@@ -91,6 +103,19 @@ public sealed class StringsWriter : IDisposable
         {
             throw new OverflowException("Too many translated strings for current system to handle.");
         }
+    }
+
+    // Asked for here, as disposing writes the files, when the plugin is on disk already
+    private void CheckFileName(Language language)
+    {
+        if (!WritesFiles || _namedLanguages.ContainsKey(language)) return;
+        if (!StringsUtility.TryGetLanguageString(LanguageFormat, language, out _))
+        {
+            throw new NotSupportedException(
+                $"{_release} has no strings file for {language}, so a localized plugin can't hold a text in it. Take the text out, " +
+                $"or write the plugin without the Localized flag, in that language ({nameof(BinaryWriteParameters.TargetLanguageOverride)}).");
+        }
+        _namedLanguages.TryAdd(language, 0);
     }
 
     private uint NextIndex()
@@ -157,6 +182,17 @@ public sealed class StringsWriter : IDisposable
         return true;
     }
 
+    /// <summary>The save ended well: disposing writes the files, also after an earlier save that failed</summary>
+    internal void SaveDone() => _saveFailed = false;
+
+    /// <summary>The save failed: what it registered is taken back, and disposing writes no file</summary>
+    internal void SaveFailed(Mark mark)
+    {
+        _keptTooLate.Clear();
+        GoBackTo(mark);
+        _saveFailed = true;
+    }
+
     private void GoBackTo(Mark mark)
     {
         _index = mark.Index;
@@ -167,6 +203,7 @@ public sealed class StringsWriter : IDisposable
 
     public void Dispose()
     {
+        if (_saveFailed) return;
         var languages = 
             _strings
                 .Concat(_ilStrings)

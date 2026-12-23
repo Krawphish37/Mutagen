@@ -749,7 +749,9 @@ internal static class PluginUtilityTranslation
 
     /// <summary>
     /// Writes the records, then hands them to <paramref name="save"/>. When a string ID to keep turns out to be given to another text
-    /// already, the records are written once more with that number left free (<see cref="StringsWriter.RegisterOrKeep"/>).
+    /// already, the records are written once more with that number left free (<see cref="StringsWriter.RegisterOrKeep"/>).<br/>
+    /// When it fails, the strings files stay as they are, also those of a StringsWriter that the caller disposes: they belong to the
+    /// plugin that is still on disk
     /// </summary>
     private static void WriteModThroughMemory(
         WritingBundle bundle,
@@ -770,21 +772,30 @@ internal static class PluginUtilityTranslation
 
         var strings = bundle.StringsWriter;
         var mark = strings?.BeginSave() ?? default;
-        var memStream = Pass(param);
-        if (strings?.NeedsAnotherPass(mark) ?? false)
+        try
         {
-            memStream.Dispose();
-            // The first pass has filled the reports, and has refused what is to be refused
-            memStream = Pass(param with
+            var memStream = Pass(param);
+            if (strings?.NeedsAnotherPass(mark) ?? false)
             {
-                UnencodableText = UnencodableTextOption.List,
-                UnencodableTextReport = null,
-                UnknownSubrecordsReport = null,
-            });
+                memStream.Dispose();
+                // The first pass has filled the reports, and has refused what is to be refused
+                memStream = Pass(param with
+                {
+                    UnencodableText = UnencodableTextOption.List,
+                    UnencodableTextReport = null,
+                    UnknownSubrecordsReport = null,
+                });
+            }
+            using (memStream)
+            {
+                save(memStream);
+            }
+            strings?.SaveDone();
         }
-        using (memStream)
+        catch
         {
-            save(memStream);
+            strings?.SaveFailed(mark);
+            throw;
         }
     }
 
