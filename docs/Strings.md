@@ -219,4 +219,4 @@ await mod.BeginWrite
     .WriteAsync();
 ```
 
-If the export fails, the writer writes no strings files when it is disposed. The ones on disk still belong to the plugin on disk, which a failed export leaves alone too.
+If the export fails, the writer writes no strings files when it is disposed. The ones on disk still belong to the plugin on disk, which a failed export leaves alone too. If an earlier export with the same writer succeeded, the writer still writes the strings of that one.

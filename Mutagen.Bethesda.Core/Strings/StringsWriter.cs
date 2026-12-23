@@ -12,8 +12,8 @@ namespace Mutagen.Bethesda.Strings;
 
 /// <summary>
 /// Class for compiling strings of various languages, and exporting them to a .strings file.<br/>
-/// When the save of a mod that uses it fails, disposing it writes nothing: the strings files on disk still belong to the plugin on
-/// disk.
+/// When the save of a mod that uses it fails, its texts are taken back. Disposing it then writes those of earlier saves that ended
+/// well, and nothing when there was none: the strings files on disk still belong to the plugin on disk.
 /// </summary>
 public sealed class StringsWriter : IDisposable
 {
@@ -45,6 +45,7 @@ public sealed class StringsWriter : IDisposable
 
     // The languages this game has a strings file name for
     private readonly ConcurrentDictionary<Language, byte> _namedLanguages = new();
+    private bool _saved;
     private bool _saveFailed;
 
     public StringsWriter(
@@ -189,15 +190,22 @@ public sealed class StringsWriter : IDisposable
         return true;
     }
 
-    /// <summary>The save ended well: disposing writes the files, also after an earlier save that failed</summary>
-    internal void SaveDone() => _saveFailed = false;
+    /// <summary>The save ended well: disposing writes the files, also after another save that failed</summary>
+    internal void SaveDone()
+    {
+        _saved = true;
+        _saveFailed = false;
+    }
 
-    /// <summary>The save failed: what it registered is taken back, and disposing writes no file</summary>
+    /// <summary>
+    /// The save failed: what it registered is taken back, and disposing writes no file. After one that ended well it does: a plugin
+    /// written to a stream has no strings files until then
+    /// </summary>
     internal void SaveFailed(Mark mark)
     {
         _keptTooLate.Clear();
         GoBackTo(mark);
-        _saveFailed = true;
+        _saveFailed = !_saved;
     }
 
     private void GoBackTo(Mark mark)
