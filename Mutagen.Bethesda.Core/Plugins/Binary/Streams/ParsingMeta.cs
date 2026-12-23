@@ -303,7 +303,21 @@ public sealed class ParsingMeta
         var meta = new ParsingMeta(GameConstants.Get(release), modKey, masters);
         meta.ReadModHeaderVersion(header);
         meta.Absorb(param);
+        if (meta.Constants.UsesStrings && Enums.HasFlag(header.Flags, Mutagen.Bethesda.Plugins.Internals.Constants.Localized))
+        {
+            meta.StringsLookup = StringsLookupForStream(param, release, modKey);
+        }
         return meta;
+    }
+
+    // A localized plugin's texts are string IDs, also in a stream (000892:CWPointLookoutFO4.esm read "!\r" for 21 0D 00 00, and a save
+    // made that its name). A stream has no folder of its own, so the strings files are looked for where the caller says. Without that the
+    // texts have their IDs and no string
+    private static IStringsFolderLookup StringsLookupForStream(BinaryReadParameters param, GameRelease release, ModKey modKey)
+    {
+        var strings = param.StringsParam;
+        if ((strings?.BsaFolderOverride ?? strings?.StringsFolderOverride) is not { } folder) return new StringsKeysOnlyLookup(modKey);
+        return StringsFolderLookupOverlay.TypicalFactory(release, modKey, folder, strings, param.FileSystem);
     }
 
     /// <summary>

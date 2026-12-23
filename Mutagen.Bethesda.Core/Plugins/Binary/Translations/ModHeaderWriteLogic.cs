@@ -86,7 +86,17 @@ internal sealed class ModHeaderWriteLogic
         writer.MetaData.TextWriting = new TextWriteContext(param);
         writer.MetaData.TargetLanguageOverride ??= param.TargetLanguageOverride;
         if (param.Encodings != null) writer.MetaData.Encodings = param.Encodings;
-        writer.MetaData.StringsWriter ??= param.ListingStringsWriter;
+        if (mod.UsingLocalization)
+        {
+            writer.MetaData.StringsWriter ??= param.StringsWriter ?? param.ListingStringsWriter;
+            if (writer.MetaData.StringsWriter == null)
+            {
+                // A write to a stream has no place for strings files, unless the caller gives a writer: each text goes into the plugin
+                // itself, in one language, so this copy of the header must not say that a number stands there
+                modHeader.RawFlags &= ~Constants.Localized;
+                writer.MetaData.TextWriting.LeavesLanguagesOut = true;
+            }
+        }
         modHeaderWriter.AddProcessors(mod, modHeader);
         modHeaderWriter.RunProcessors(mod, modHeader);
         modHeaderWriter.PostProcessAdjustments(writer, mod, modHeader, 

@@ -132,6 +132,8 @@ public static class UnknownSubrecordsWriting
             UnknownSubrecordsReport = report,
             UnknownSubrecordsDrop = UnknownSubrecordsDropOption.Drop,
             UnencodableText = Mutagen.Bethesda.Plugins.Binary.Translations.UnencodableTextOption.List,
+            // The texts aren't asked for here, and without strings files the list wouldn't be the write's own
+            UnencodableTextReport = null,
             StringsWriter = null,
         };
         mod.WriteToBinary(Stream.Null, param);

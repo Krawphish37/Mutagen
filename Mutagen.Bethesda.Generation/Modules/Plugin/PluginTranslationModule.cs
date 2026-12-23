@@ -322,18 +322,18 @@ public class PluginTranslationModule : BinaryTranslationModule
             gameReleaseStr = $"item.{ModModule.ReleaseEnumName(obj)}.ToGameRelease()";
         }
         sb.AppendLine("var modKey = item.ModKey;");
-        using (var args = sb.Call(
-                   $"using (var writer = new MutagenWriter",
-                   suffixLine: ")",
-                   semiColon: false))
+        sb.AppendLine($"{nameof(PluginUtilityTranslation)}.{nameof(PluginUtilityTranslation.WriteModToStream)}(");
+        using (sb.IncreaseDepth())
         {
-            args.AddPassArg("stream");
-            args.Add($"new {nameof(WritingBundle)}({gameReleaseStr}) {{ {nameof(WritingBundle.ModHeaderVersion)} = item.ModHeader.Stats.Version }}");
-            args.Add("dispose: false");
-        }
-        using (sb.CurlyBrace())
-        {
-            internalToDo(MainAPI.PublicMembers(obj, TranslationDirection.Writer).ToArray());
+            sb.AppendLine("mod: item,");
+            sb.AppendLine("stream: stream,");
+            sb.AppendLine($"bundle: new {nameof(WritingBundle)}({gameReleaseStr}) {{ {nameof(WritingBundle.ModHeaderVersion)} = item.ModHeader.Stats.Version }},");
+            sb.AppendLine("param: param,");
+            sb.AppendLine("write: (writer, param) =>");
+            using (sb.CurlyBrace(appendParenthesis: true, appendSemiColon: true))
+            {
+                internalToDo(MainAPI.PublicMembers(obj, TranslationDirection.Writer).ToArray());
+            }
         }
     }
 

@@ -39,7 +39,7 @@ When `WithAutoSplit()` is enabled:
 4. Old split files (from previous writes with more splits) are automatically cleaned up
 
 !!! warning
-    Auto-split only works with file path writes (`ToPath` or `IntoFolder`). Using `ToStream` with `WithAutoSplit()` will throw a `NotSupportedException`.
+    Auto-split only works with file path writes (`ToPath` or `IntoFolder`), not with a write to a stream (`WriteToBinary(stream)`).
 
 ## Reading Split Mods
 
@@ -70,7 +70,7 @@ When `WithAutoSplitSupport()` is enabled:
 4. For mutable imports, the merged overlay is deep-copied to a mutable mod
 
 !!! warning
-    Auto-split support only works with file path reads (`FromPath`). Using `FromStream` with `WithAutoSplitSupport()` will throw a `NotSupportedException`.
+    Auto-split support only works with file path reads (`FromPath`). Using a stream with `WithAutoSplitSupport()` will throw a `NotSupportedException`.
 
 ### Detecting Split Files
 

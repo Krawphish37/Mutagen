@@ -78,7 +78,11 @@ public sealed record BinaryWriteParameters
     public HeaderSizeFlagsOption HeaderSizeFlags { get; init; } = HeaderSizeFlagsOption.NoCheck;
 
     /// <summary>
-    /// Optional StringsWriter override, for mods that are able to localize.
+    /// Optional StringsWriter override, for mods that are able to localize.<br/>
+    /// A write to a path makes its own when none is given. A write to a stream has no folder for strings files: it uses the one
+    /// given, which the caller disposes, or without one it writes a localized mod as one that isn't, each text in one language
+    /// (<see cref="TargetLanguageOverride"/>, or the text's own). The languages left out are listed in
+    /// <see cref="UnencodableTextReport"/>.
     /// </summary>
     public StringsWriter? StringsWriter { get; init; }
 
@@ -156,7 +160,9 @@ public sealed record BinaryWriteParameters
     /// <summary>
     /// Filled by the write with the texts that were not written as they are, and those whose string ID no strings file had a text
     /// for (<see cref="Mutagen.Bethesda.Plugins.Binary.Translations.UnencodableText.MissingStringsKey"/>) or that have none in the
-    /// language a plugin that isn't localized is written in, each with its record
+    /// language a plugin that isn't localized is written in, each with its record. A localized mod written to a stream without a
+    /// <see cref="StringsWriter"/> adds the languages it leaves out
+    /// (<see cref="Mutagen.Bethesda.Plugins.Binary.Translations.UnencodableText.LeftOutLanguage"/>)
     /// (<see cref="UnencodableTexts.List"/> runs a write to nowhere for it)
     /// </summary>
     public UnencodableTextReport? UnencodableTextReport { get; init; }

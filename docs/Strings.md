@@ -188,6 +188,19 @@ await mod.BeginWrite
 // This will embed the French translation values instead of the default language
 ```
 
+### Export to a Stream
+A stream has no folder to put strings files in. When a mod with the `Localized` flag is written with `WriteToBinary(stream, param)`:
+
+- With a `StringsWriter` in the parameters, the plugin is localized, and its strings go to that writer. Dispose the writer yourself: that is what writes the strings files.
+- Without one, the plugin is written as one that isn't localized. The flag is off in the stream (the mod object keeps it), and each string is embedded in one language: its target language, or `TargetLanguageOverride`. The other languages are left out. `UnencodableTextReport` lists them, and the export is refused only if `UnencodableText` is set to `Refuse`.
+
+```csharp
+using (var stringsWriter = new StringsWriter(mod.GameRelease, mod.ModKey, stringsOutputFolder, MutagenEncoding.Default))
+{
+    mod.WriteToBinary(stream, new BinaryWriteParameters() { StringsWriter = stringsWriter });
+}
+```
+
 ### Custom StringsWriter
 For advanced scenarios, you can provide a custom `StringsWriter` to control the strings export process:
 ```csharp

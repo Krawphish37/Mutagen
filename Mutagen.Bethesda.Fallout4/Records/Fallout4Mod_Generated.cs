@@ -25420,18 +25420,20 @@ namespace Mutagen.Bethesda.Fallout4
             GroupMask? importMask = null)
         {
             var modKey = item.ModKey;
-            using (var writer = new MutagenWriter(
+            PluginUtilityTranslation.WriteModToStream(
+                mod: item,
                 stream: stream,
-                new WritingBundle(item.Fallout4Release.ToGameRelease()) { ModHeaderVersion = item.ModHeader.Stats.Version },
-                dispose: false))
-            {
-                Fallout4ModBinaryWriteTranslation.Instance.Write(
-                    item: item,
-                    importMask: importMask,
-                    writer: writer,
-                    param: param,
-                    modKey: modKey);
-            }
+                bundle: new WritingBundle(item.Fallout4Release.ToGameRelease()) { ModHeaderVersion = item.ModHeader.Stats.Version },
+                param: param,
+                write: (writer, param) =>
+                {
+                    Fallout4ModBinaryWriteTranslation.Instance.Write(
+                        item: item,
+                        importMask: importMask,
+                        writer: writer,
+                        param: param,
+                        modKey: modKey);
+                });
         }
 
     }

@@ -726,6 +726,28 @@ internal static class PluginUtilityTranslation
     }
 
     /// <summary>
+    /// Writes a mod to a stream. A localized mod's texts go to the caller's StringsWriter, which the caller disposes. Without one the plugin
+    /// is written as one that isn't localized (<see cref="ModHeaderWriteLogic.WriteHeader"/>)
+    /// </summary>
+    internal static void WriteModToStream(
+        IModGetter mod,
+        Stream stream,
+        WritingBundle bundle,
+        BinaryWriteParameters? param,
+        Action<MutagenWriter, BinaryWriteParameters> write)
+    {
+        param ??= BinaryWriteParameters.Default;
+        if (param.StringsWriter != null && mod.UsingLocalization)
+        {
+            bundle.StringsWriter = param.StringsWriter;
+            WriteModThroughMemory(bundle, param, write, memStream => memStream.CopyTo(stream));
+            return;
+        }
+        using var writer = new MutagenWriter(stream, bundle, dispose: false);
+        write(writer, param);
+    }
+
+    /// <summary>
     /// Writes the records, then hands them to <paramref name="save"/>. When a string ID to keep turns out to be given to another text
     /// already, the records are written once more with that number left free (<see cref="StringsWriter.RegisterOrKeep"/>).
     /// </summary>

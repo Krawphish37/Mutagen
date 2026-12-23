@@ -12242,18 +12242,20 @@ namespace Mutagen.Bethesda.Oblivion
             GroupMask? importMask = null)
         {
             var modKey = item.ModKey;
-            using (var writer = new MutagenWriter(
+            PluginUtilityTranslation.WriteModToStream(
+                mod: item,
                 stream: stream,
-                new WritingBundle(item.OblivionRelease.ToGameRelease()) { ModHeaderVersion = item.ModHeader.Stats.Version },
-                dispose: false))
-            {
-                OblivionModBinaryWriteTranslation.Instance.Write(
-                    item: item,
-                    importMask: importMask,
-                    writer: writer,
-                    param: param,
-                    modKey: modKey);
-            }
+                bundle: new WritingBundle(item.OblivionRelease.ToGameRelease()) { ModHeaderVersion = item.ModHeader.Stats.Version },
+                param: param,
+                write: (writer, param) =>
+                {
+                    OblivionModBinaryWriteTranslation.Instance.Write(
+                        item: item,
+                        importMask: importMask,
+                        writer: writer,
+                        param: param,
+                        modKey: modKey);
+                });
         }
 
     }

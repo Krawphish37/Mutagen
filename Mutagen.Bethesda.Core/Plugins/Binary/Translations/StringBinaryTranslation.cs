@@ -383,6 +383,7 @@ public sealed class StringBinaryTranslation
                 writer.MetaData.TextWriting?.CheckMissing(item);
                 str = string.Empty;
             }
+            writer.MetaData.TextWriting?.CheckLeftOut(item, str);
             writer.Write(
                 str,
                 encoding: writer.MetaData.NonLocalizedEncoding(writer.MetaData.TargetLanguageOverride ?? item.TargetLanguage),

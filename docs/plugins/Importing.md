@@ -95,18 +95,16 @@ var mod = SkyrimMod.Create(SkyrimRelease.SkyrimSE)
     .Construct();
 ```
 
-#### FromStream
-Loads a mod from an open stream. The stream must remain open for the lifetime of the overlay.
+#### From an Open Stream
+A readonly mod can be made from a stream that is already open. This isn't part of the builder.
 
 ```cs
 using var stream = File.OpenRead(pathToModFile);
-var mod = SkyrimMod.Create(SkyrimRelease.SkyrimSE)
-    .FromStream(stream, modKey)
-    .Construct();
+using var mod = SkyrimMod.CreateFromBinaryOverlay(stream, SkyrimRelease.SkyrimSE, modKey);
 ```
 
 !!! warning "Stream Lifetime"
-    For readonly imports, the stream must remain open as data is read on-demand. For mutable imports, the stream can be closed after `Construct()` completes.
+    The stream must remain open for the lifetime of the overlay, as data is read on-demand.
 
 #### FromStreamFactory
 Loads a mod using a stream factory that creates new streams on demand. Useful for readonly imports that need multiple concurrent streams.
@@ -118,7 +116,12 @@ var mod = SkyrimMod.Create(SkyrimRelease.SkyrimSE)
 ```
 
 !!! info "Stream Factory Requirements"
-    The factory must return a new stream each time it is called. Returning the same stream instance will cause errors.
+    The factory must return a new stream each time it is called. Returning the same stream instance will cause errors. For mutable imports, the streams can be closed after `Construct()` completes.
+
+!!! warning "Strings of Localized Mods"
+    A localized mod keeps its strings in strings files beside it, and a stream doesn't say where that is. Name the folder with [WithStringsFolder](#withstringsfolder), or name a data folder with archives in it with `WithStringsParameters` (`BsaFolderOverride`). Without either, a localized mod that is read from a stream has string IDs but no strings.
+
+    [:octicons-arrow-right-24: Strings That Aren't Found](../Strings.md#strings-that-arent-found)
 
 ### Data Folder
 
@@ -156,7 +159,7 @@ var mod = SkyrimMod.Create(SkyrimRelease.SkyrimSE)
 ```
 
 !!! warning "Path Only"
-    Auto-split support only works with `FromPath`. Using `FromStream` with this option will throw an exception.
+    Auto-split support only works with `FromPath`. Using a stream with this option will throw an exception.
 
 [:octicons-arrow-right-24: More on Split Files](Exceeding-Master-Limits.md)
 

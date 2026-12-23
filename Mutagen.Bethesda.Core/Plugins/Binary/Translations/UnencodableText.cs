@@ -35,10 +35,20 @@ public sealed record UnencodableText(FormKey? FormKey, Type? RecordType, string?
     /// </summary>
     public uint? MissingStringsKey { get; init; }
 
-    public override string ToString() => MissingStringsKey is { } key
-        ? $"{RecordType?.Name} {EditorID} {FormKey}: no text found for string ID {key:X}"
-        :
-        $"{(FormKey == null ? "the plugin's header" : $"{RecordType?.Name} {EditorID} {FormKey}")}: \"{Text}\" as \"{Written}\"";
+    /// <summary>
+    /// Set where a localized mod is written to a stream without a StringsWriter: the plugin then holds each text in one language,
+    /// <see cref="Written"/>, and <see cref="Text"/> is the text in this language, which is left out
+    /// </summary>
+    public Language? LeftOutLanguage { get; init; }
+
+    public override string ToString()
+    {
+        if (MissingStringsKey is { } key) return $"{RecordType?.Name} {EditorID} {FormKey}: no text found for string ID {key:X}";
+        var where = FormKey == null ? "the plugin's header" : $"{RecordType?.Name} {EditorID} {FormKey}";
+        return LeftOutLanguage is { } language
+            ? $"{where}: \"{Text}\" ({language}) left out, written \"{Written}\""
+            : $"{where}: \"{Text}\" as \"{Written}\"";
+    }
 }
 
 /// <summary>Filled by a write: the texts that were not written as they are (M20). Safe for parallel writes.</summary>
@@ -63,6 +73,9 @@ public sealed class UnencodableTextException : Exception
     public UnencodableTextException(UnencodableText text)
         : base(text.MissingStringsKey != null
             ? $"{text}. Read the plugin with its strings files, or give a report that lists such texts ({nameof(BinaryWriteParameters.UnencodableTextReport)})."
+            : text.LeftOutLanguage != null
+            ? $"{text}. A stream has no strings files: give a writer for them ({nameof(BinaryWriteParameters.StringsWriter)}), or a report that lists " +
+              $"such texts ({nameof(BinaryWriteParameters.UnencodableTextReport)})."
             : $"The encoding of this write has no place for a character of {text}. Name an encoding " +
                $"({nameof(BinaryWriteParameters.Encodings)}) or, for a text that has a language (a translated name, from Skyrim on), " +
                $"the plugin's language ({nameof(BinaryWriteParameters.TargetLanguageOverride)}). " +
@@ -142,6 +155,28 @@ internal sealed class TextWriteContext
         };
         if (_refuseMissing) throw new UnencodableTextException(lost);
         _report?.Add(lost);
+    }
+
+    /// <summary>Whether a localized mod is written without strings files, so that each text is written in one language only</summary>
+    public bool LeavesLanguagesOut { get; set; }
+
+    /// <summary>
+    /// The other languages of a text of which one is written, <paramref name="written"/>. As in official the write goes on, unless the
+    /// caller said Refuse: Bethesda's own plugins all have several
+    /// </summary>
+    public void CheckLeftOut(ITranslatedStringGetter item, string written)
+    {
+        if (!LeavesLanguagesOut || (!_refuseMissing && _report == null)) return;
+        foreach (var (language, text) in item)
+        {
+            if (text.Length == 0 || text == written) continue;
+            var lost = new UnencodableText(Record?.FormKey, Record?.Registration.GetterType, Record?.EditorID, text, written)
+            {
+                LeftOutLanguage = language
+            };
+            if (_refuseMissing) throw new UnencodableTextException(lost);
+            _report?.Add(lost);
+        }
     }
 
     /// <summary>A text that goes to the strings files: each language is written in its own encoding (M85)</summary>
