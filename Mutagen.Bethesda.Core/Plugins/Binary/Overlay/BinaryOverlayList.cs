@@ -665,10 +665,11 @@ internal abstract class BinaryOverlayList
         var subLen = finalPos - stream.Position;
         var mem = stream.RemainingMemory.Slice(0, subLen);
 
+        // The byte that ends the list, behind the one that ends its last string. Alone, it ends an empty list
         if (trimNullSuffix
-            && mem.Length > 1 
+            && mem.Length > 0
             && mem[^1] == 0
-            && mem[^2] == 0)
+            && (mem.Length == 1 || mem[^2] == 0))
         {
             mem = mem.Slice(0, mem.Length - 1);
         }
