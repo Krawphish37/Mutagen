@@ -6570,7 +6570,7 @@ namespace Mutagen.Bethesda.Fallout4
                     var flags = reader.GetInt32(offset: 8);
                     if (Enums.HasFlag(flags, (int)Fallout4ModHeader.HeaderFlag.Localized))
                     {
-                        frame.MetaData.StringsLookup = StringsFolderLookupOverlay.TypicalFactory(gameRelease, path.ModKey, Path.GetDirectoryName(path.Path)!, param.StringsParam);
+                        frame.MetaData.StringsLookup = StringsFolderLookupOverlay.TypicalFactory(gameRelease, path.ModKey, Path.GetDirectoryName(path.Path)!, param.StringsParam, fileSystem: param.FileSystem);
                     }
                     return CreateFromBinary(
                         release: release,
@@ -6609,7 +6609,7 @@ namespace Mutagen.Bethesda.Fallout4
                     var flags = reader.GetInt32(offset: 8);
                     if (Enums.HasFlag(flags, (int)Fallout4ModHeader.HeaderFlag.Localized))
                     {
-                        frame.MetaData.StringsLookup = StringsFolderLookupOverlay.TypicalFactory(gameRelease, path.ModKey, Path.GetDirectoryName(path.Path)!, param.StringsParam);
+                        frame.MetaData.StringsLookup = StringsFolderLookupOverlay.TypicalFactory(gameRelease, path.ModKey, Path.GetDirectoryName(path.Path)!, param.StringsParam, fileSystem: param.FileSystem);
                     }
                     return CreateFromBinary(
                         release: release,
@@ -7535,7 +7535,7 @@ namespace Mutagen.Bethesda.Fallout4
                     var flags = reader.GetInt32(offset: 8);
                     if (Enums.HasFlag(flags, (int)Fallout4ModHeader.HeaderFlag.Localized))
                     {
-                        frame.MetaData.StringsLookup = StringsFolderLookupOverlay.TypicalFactory(gameRelease, path.ModKey, Path.GetDirectoryName(path.Path)!, param.StringsParam);
+                        frame.MetaData.StringsLookup = StringsFolderLookupOverlay.TypicalFactory(gameRelease, path.ModKey, Path.GetDirectoryName(path.Path)!, param.StringsParam, fileSystem: param.FileSystem);
                     }
                     CopyInFromBinary(
                         item: item,

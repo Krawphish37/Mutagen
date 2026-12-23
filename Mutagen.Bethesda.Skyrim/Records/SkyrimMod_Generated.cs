@@ -5994,7 +5994,7 @@ namespace Mutagen.Bethesda.Skyrim
                     var flags = reader.GetInt32(offset: 8);
                     if (Enums.HasFlag(flags, (int)SkyrimModHeader.HeaderFlag.Localized))
                     {
-                        frame.MetaData.StringsLookup = StringsFolderLookupOverlay.TypicalFactory(gameRelease, path.ModKey, Path.GetDirectoryName(path.Path)!, param.StringsParam);
+                        frame.MetaData.StringsLookup = StringsFolderLookupOverlay.TypicalFactory(gameRelease, path.ModKey, Path.GetDirectoryName(path.Path)!, param.StringsParam, fileSystem: param.FileSystem);
                     }
                     return CreateFromBinary(
                         release: release,
@@ -6033,7 +6033,7 @@ namespace Mutagen.Bethesda.Skyrim
                     var flags = reader.GetInt32(offset: 8);
                     if (Enums.HasFlag(flags, (int)SkyrimModHeader.HeaderFlag.Localized))
                     {
-                        frame.MetaData.StringsLookup = StringsFolderLookupOverlay.TypicalFactory(gameRelease, path.ModKey, Path.GetDirectoryName(path.Path)!, param.StringsParam);
+                        frame.MetaData.StringsLookup = StringsFolderLookupOverlay.TypicalFactory(gameRelease, path.ModKey, Path.GetDirectoryName(path.Path)!, param.StringsParam, fileSystem: param.FileSystem);
                     }
                     return CreateFromBinary(
                         release: release,
@@ -6935,7 +6935,7 @@ namespace Mutagen.Bethesda.Skyrim
                     var flags = reader.GetInt32(offset: 8);
                     if (Enums.HasFlag(flags, (int)SkyrimModHeader.HeaderFlag.Localized))
                     {
-                        frame.MetaData.StringsLookup = StringsFolderLookupOverlay.TypicalFactory(gameRelease, path.ModKey, Path.GetDirectoryName(path.Path)!, param.StringsParam);
+                        frame.MetaData.StringsLookup = StringsFolderLookupOverlay.TypicalFactory(gameRelease, path.ModKey, Path.GetDirectoryName(path.Path)!, param.StringsParam, fileSystem: param.FileSystem);
                     }
                     CopyInFromBinary(
                         item: item,
