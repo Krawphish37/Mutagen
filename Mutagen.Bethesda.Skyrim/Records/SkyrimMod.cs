@@ -209,6 +209,8 @@ public partial class SkyrimMod : AMod
     IBinaryModdedWriteBuilderTargetChoice IModGetter.BeginWrite => this.BeginWrite;
 
     public static BinaryWriteBuilderTargetChoice<ISkyrimModGetter> WriteBuilder(SkyrimRelease release) => new(release.ToGameRelease(), SkyrimWriteBuilderInstantiator.Instance);
+
+    IMod IModGetter.DeepCopy() => this.DeepCopy();
 }
 
 public partial interface ISkyrimModGetter
