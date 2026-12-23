@@ -9247,7 +9247,7 @@ namespace Mutagen.Bethesda.Starfield
             BinaryReadParameters? param = null)
         {
             param ??= BinaryReadParameters.Default;
-            var meta = ParsingMeta.Factory(param, release.ToGameRelease(), modKey, stream);
+            var meta = ParsingMeta.Factory(param, release.ToGameRelease(), modKey, stream, overlay: true);
             return StarfieldModBinaryOverlay.StarfieldModFactory(
                 stream: new MutagenBinaryReadStream(stream, meta),
                 modKey: modKey,
@@ -36093,7 +36093,7 @@ namespace Mutagen.Bethesda.Starfield
             BinaryReadParameters? param)
         {
             param ??= BinaryReadParameters.Default;
-            var meta = ParsingMeta.Factory(param, release.ToGameRelease(), path);
+            var meta = ParsingMeta.Factory(param, release.ToGameRelease(), path, overlay: true);
             meta.RecordInfoCache = new RecordTypeInfoCacheReader(() => new MutagenBinaryReadStream(path, meta), path.ModKey, meta);
             var stream = new MutagenBinaryReadStream(
                 path: path.Path,

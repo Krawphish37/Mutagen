@@ -6127,7 +6127,7 @@ namespace Mutagen.Bethesda.Skyrim
             BinaryReadParameters? param = null)
         {
             param ??= BinaryReadParameters.Default;
-            var meta = ParsingMeta.Factory(param, release.ToGameRelease(), modKey, stream);
+            var meta = ParsingMeta.Factory(param, release.ToGameRelease(), modKey, stream, overlay: true);
             return SkyrimModBinaryOverlay.SkyrimModFactory(
                 stream: new MutagenBinaryReadStream(stream, meta),
                 modKey: modKey,
@@ -23785,7 +23785,7 @@ namespace Mutagen.Bethesda.Skyrim
             BinaryReadParameters? param)
         {
             param ??= BinaryReadParameters.Default;
-            var meta = ParsingMeta.Factory(param, release.ToGameRelease(), path);
+            var meta = ParsingMeta.Factory(param, release.ToGameRelease(), path, overlay: true);
             meta.RecordInfoCache = new RecordTypeInfoCacheReader(() => new MutagenBinaryReadStream(path, meta), path.ModKey, meta);
             var stream = new MutagenBinaryReadStream(
                 path: path.Path,

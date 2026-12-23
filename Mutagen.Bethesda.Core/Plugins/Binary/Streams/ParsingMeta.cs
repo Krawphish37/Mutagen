@@ -208,7 +208,9 @@ public sealed class ParsingMeta
     internal Mutagen.Bethesda.Plugins.Binary.Parameters.DuplicateFormKeyOption DuplicateFormKeys { get; set; }
 
     /// <summary>
-    /// Starfield, DuplicateFormKeyOption.Refuse: refuses the plugin when it is opened if its records share a FormKey
+    /// Starfield, DuplicateFormKeyOption.Refuse: a full read refuses the plugin when it is opened if its records share a
+    /// FormKey. An overlay opens it, as in official, and refuses the group with the clash when it is read (AGroup.cs), so
+    /// the rest of MissionsGalore.esm can be read and it stays in a load order.
     /// </summary>
     private static void CheckDuplicates(BinaryReadParameters param, GameRelease release, ModKey modKey,
         IReadOnlySeparatedMasterPackage masters, Func<Stream> openFile, bool disposeStream)
@@ -247,11 +249,22 @@ public sealed class ParsingMeta
         GameRelease release,
         ModPath modPath)
     {
+        return Factory(param, release, modPath, overlay: false);
+    }
+
+    /// <param name="overlay">Whether it is for an overlay, which isn't checked for duplicate FormKeys when opened</param>
+    internal static ParsingMeta Factory(
+        BinaryReadParameters param,
+        GameRelease release,
+        ModPath modPath,
+        bool overlay)
+    {
         var header = ModHeaderFrame.FromPath(modPath, release, fileSystem: param.FileSystem, share: param.FileShare);
         var rawMasters = param.MasterOverrides
             ?? MasterReferenceCollection.FromModHeader(modPath.ModKey, header);
         var masters = SeparatedMasterPackage.Factory(release, modPath.ModKey, header.MasterStyle, rawMasters, param.MasterFlagsLookup);
-        if (param.DuplicateFormKeys == Mutagen.Bethesda.Plugins.Binary.Parameters.DuplicateFormKeyOption.Refuse
+        if (!overlay
+            && param.DuplicateFormKeys == Mutagen.Bethesda.Plugins.Binary.Parameters.DuplicateFormKeyOption.Refuse
             && GameConstants.Get(release).SeparateMasterLoadOrders)
         {
             Mutagen.Bethesda.Plugins.Records.DuplicateFormKeyScan.ThrowIfAny(modPath.Path, param.FileSystem.GetOrDefault(),
@@ -270,12 +283,23 @@ public sealed class ParsingMeta
         ModKey modKey,
         Stream stream)
     {
+        return Factory(param, release, modKey, stream, overlay: false);
+    }
+
+    /// <param name="overlay">Whether it is for an overlay, which isn't checked for duplicate FormKeys when opened</param>
+    internal static ParsingMeta Factory(
+        BinaryReadParameters param,
+        GameRelease release,
+        ModKey modKey,
+        Stream stream,
+        bool overlay)
+    {
         var header = ModHeaderFrame.FromStream(stream, modKey, release);
         var rawMasters = param.MasterOverrides
             ?? MasterReferenceCollection.FromModHeader(modKey, header);
         stream.Position = 0;
         var masters = SeparatedMasterPackage.Factory(release, modKey, header.MasterStyle, rawMasters, param.MasterFlagsLookup);
-        CheckDuplicates(param, release, modKey, masters, () => stream, disposeStream: false);
+        if (!overlay) CheckDuplicates(param, release, modKey, masters, () => stream, disposeStream: false);
         var meta = new ParsingMeta(GameConstants.Get(release), modKey, masters);
         meta.ReadModHeaderVersion(header);
         meta.Absorb(param);

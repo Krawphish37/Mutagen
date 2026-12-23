@@ -14,10 +14,11 @@ namespace Mutagen.Bethesda.Plugins.Records;
 
 /// <summary>
 /// Finds records of one plugin that official Mutagen would refuse to read because they share a FormKey, from the
-/// record headers only, when a plugin is opened (C204; DuplicateFormKeyOption.Refuse). Official refuses two records of
-/// one type, both directly in a top-level group of that type (its group cache; two top-level groups of one type are
-/// merged), with a RecordCollisionException where the group is read. This finds the same clashes, every one of them, up
-/// front, and names both records. Records of different types, and records in nested groups (a cell's references, a
+/// record headers only, when a plugin is opened for a full read (C204; DuplicateFormKeyOption.Refuse). Official refuses
+/// two records of one type, both directly in a top-level group of that type (its group cache; two top-level groups of
+/// one type are merged), with a RecordCollisionException where the group is read. This finds the same clashes, every one
+/// of them, up front, and names both records. An overlay isn't scanned: official opens such a plugin and refuses only
+/// the group, which the overlay does too. Records of different types, and records in nested groups (a cell's references, a
 /// topic's responses, a world's cells), are read by official and are not refused here either (e.g. MissionsGalore.esm:
 /// GLOB 03000869 and TMLM 02000869 are both read). Two stored FormIDs read as one FormKey when they are equal, or when
 /// both read as the plugin itself in different forms (a full index and its FE/FD form, or a master index past the list).

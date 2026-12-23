@@ -8,8 +8,9 @@ namespace Mutagen.Bethesda.Plugins.Binary.Parameters;
 public enum DuplicateFormKeyOption
 {
     /// <summary>
-    /// The plugin is refused when it is opened: DuplicateFormKeyException names it and every clashing pair. A load
-    /// order drops it (BinaryReadParameters.LoadOrderReadFailures) and loads the rest.
+    /// DuplicateFormKeyException names the plugin and the records that clash. A full read refuses the plugin, and a load
+    /// order of fully read plugins drops it (BinaryReadParameters.LoadOrderReadFailures) and loads the rest. An overlay
+    /// opens it, and so does a load order of overlays: only reading the group with the clash (or all records) throws.
     /// </summary>
     Refuse,
 

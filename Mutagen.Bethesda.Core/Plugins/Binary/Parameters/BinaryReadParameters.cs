@@ -67,11 +67,11 @@ public record BinaryReadParameters
     public IReadOnlyMasterReferenceCollection? MasterOverrides { get; init; }
 
     /// <summary>
-    /// What reading does with a plugin whose records share a FormKey (C204). Refuse (default): it is refused when opened
-    /// with a DuplicateFormKeyException naming every clashing pair, where official Mutagen refuses one too: two records
-    /// of one type in a top-level group (Starfield: checked from the record headers when opened; other games: as the
-    /// group is read). Records of different types, or in nested groups, are read as official reads them. KeepLater: read as the game reads it, for tools that
-    /// look inside a broken plugin.
+    /// What reading does with a plugin whose records share a FormKey (C204). Refuse (default): it is refused with a
+    /// DuplicateFormKeyException naming the records that clash, where official Mutagen refuses one too: two records of one
+    /// type in a top-level group, when that group is read (a full read of a Starfield plugin: when it is opened, from the
+    /// record headers, with every clashing pair named). Records of different types, or in nested groups, are read as
+    /// official reads them. KeepLater: read as the game reads it, for tools that look inside a broken plugin.
     /// </summary>
     public DuplicateFormKeyOption DuplicateFormKeys { get; init; } = DuplicateFormKeyOption.Refuse;
 

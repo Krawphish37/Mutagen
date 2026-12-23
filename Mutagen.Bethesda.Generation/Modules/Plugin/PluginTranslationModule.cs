@@ -542,7 +542,7 @@ public class PluginTranslationModule : BinaryTranslationModule
                 gameReleaseStr = $"release.ToGameRelease()";
             }
             sb.AppendLine("param ??= BinaryReadParameters.Default;");
-            sb.AppendLine($"var meta = ParsingMeta.Factory(param, {gameReleaseStr}, modKey, stream);");
+            sb.AppendLine($"var meta = ParsingMeta.Factory(param, {gameReleaseStr}, modKey, stream, overlay: true);");
             using (var args = sb.Call(
                        $"return {BinaryOverlayClass(obj)}.{obj.Name}Factory"))
             {
@@ -2830,7 +2830,7 @@ public class PluginTranslationModule : BinaryTranslationModule
                     using (sb.CurlyBrace())
                     {
                         sb.AppendLine("param ??= BinaryReadParameters.Default;");
-                        sb.AppendLine($"var meta = {nameof(ParsingMeta)}.Factory(param, {gameReleaseStr}, path);");
+                        sb.AppendLine($"var meta = {nameof(ParsingMeta)}.Factory(param, {gameReleaseStr}, path, overlay: true);");
                         sb.AppendLine($"meta.{nameof(ParsingMeta.RecordInfoCache)} = new {nameof(RecordTypeInfoCacheReader)}(() => new {nameof(MutagenBinaryReadStream)}(path, meta), path.{nameof(ModPath.ModKey)}, meta);");
                         using (var args = sb.Call(
                                    $"var stream = new {nameof(MutagenBinaryReadStream)}"))

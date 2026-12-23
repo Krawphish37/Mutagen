@@ -365,7 +365,8 @@ internal sealed class GroupMajorRecordCacheWrapper<T> : IReadOnlyCache<T, FormKe
                 {
                     if (package.MetaData.DuplicateFormKeys == Mutagen.Bethesda.Plugins.Binary.Parameters.DuplicateFormKeyOption.Refuse)
                     {
-                        // Refused (C204); Starfield refuses such a plugin when it is opened, other games here
+                        // Refused here (C204), where the group is read; a full read of a Starfield plugin is refused when it
+                        // is opened
                         var first = LoquiBinaryOverlayTranslation<T>.Create(
                             stream: new OverlayStream(data.Slice(earlierPos), package), package: package, recordTypeConverter: null);
                         var second = LoquiBinaryOverlayTranslation<T>.Create(
