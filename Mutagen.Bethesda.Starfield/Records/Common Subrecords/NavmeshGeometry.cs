@@ -83,6 +83,14 @@ partial class NavmeshGeometryBinaryWriteTranslation
 {
     public static partial void WriteBinaryGridArraysCustom(MutagenWriter writer, INavmeshGeometryGetter item)
     {
+        // The file holds no count of the arrays: a reader takes GridSize x GridSize of them, and what follows is misread
+        // or the whole plugin refused when there are more or fewer
+        long arrays = (long)item.GridSize * item.GridSize;
+        if (item.GridArrays.Count != arrays)
+        {
+            throw new ArgumentException(
+                $"{nameof(item.GridArrays)} has {item.GridArrays.Count} arrays, but {nameof(item.GridSize)} {item.GridSize} takes {arrays} ({item.GridSize} x {item.GridSize})");
+        }
         foreach (var array in item.GridArrays)
         {
             array.WriteToBinary(writer);
