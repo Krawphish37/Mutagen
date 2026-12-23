@@ -113,6 +113,25 @@ public static class IModExt
     /// <exception cref="ArgumentException">If  ModKey types of mod.ModKey and newModKey do not match</exception>
     public static IMod Duplicate(this IModGetter mod, ModKey newModKey)
     {
+        return mod.Duplicate(newModKey, masterFlagsLookup: null);
+    }
+
+    /// <summary>
+    /// Duplicates a mod with a new ModKey.
+    /// </summary>
+    /// <param name="mod">Mod to duplicate</param>
+    /// <param name="newModKey">ModKey for the duplicated mod</param>
+    /// <param name="masterFlagsLookup">
+    /// Lookup providing master style information for each master.
+    /// Required for games with separated master load orders (e.g. Starfield), when the mod uses any master.
+    /// </param>
+    /// <returns>The duplicated mod with ModKey newModKey</returns>
+    /// <exception cref="ArgumentException">If  ModKey types of mod.ModKey and newModKey do not match</exception>
+    public static IMod Duplicate(
+        this IModGetter mod,
+        ModKey newModKey,
+        IReadOnlyCache<IModMasterStyledGetter, ModKey>? masterFlagsLookup)
+    {
         if (mod.ModKey.Type != newModKey.Type) throw new ArgumentException("ModKey types must match");
 
         var oldModKey = mod.ModKey;
@@ -139,6 +158,7 @@ public static class IModExt
         void Write() => mod.WriteToBinary(oldModPath, BinaryWriteParameters.Default with
         {
             FileSystem = fileSystem,
+            MasterFlagsLookup = masterFlagsLookup,
             UnencodableText = UnencodableTextOption.List,
             UnencodableTextReport = report,
             Encodings = encodings,
@@ -170,6 +190,7 @@ public static class IModExt
         var duplicateInto = ModFactory.ImportSetter(newModPath, mod.GameRelease, BinaryReadParameters.Default with
         {
             FileSystem = fileSystem,
+            MasterFlagsLookup = masterFlagsLookup,
             // A read takes the masters' names for 1252
             MasterOverrides = MasterReferenceCollection.FromModHeader(newModKey,
                 ModHeaderFrame.FromPath(newModPath, mod.GameRelease, fileSystem: fileSystem), encodings.NonTranslated),
@@ -182,6 +203,12 @@ public static class IModExt
                 TargetLanguage = languages.Count == 1 ? languages.Keys.Single() : null
             }
         });
+
+        // The write lists the masters in use, sorted by name. The copy has the mod's own list, and behind it what is in use besides
+        var masters = duplicateInto.ModHeader.MasterReferences;
+        var listed = mod.MasterReferences.Where(x => x.Master != oldModKey && x.Master != newModKey).ToArray();
+        var added = masters.Where(x => listed.All(l => l.Master != x.Master));
+        masters.SetTo(listed.Select(x => x.DeepCopy()).Concat(added).ToArray());
         return duplicateInto;
     }
 
