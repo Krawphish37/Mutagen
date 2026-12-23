@@ -373,7 +373,7 @@ partial class PerkRankBinaryCreateTranslation
                 }
                 if (payload.EPF3 != null)
                 {
-                    activateChoice.Flags = (APerkEffect.Flag)payload.EPF3.Value.AsInt16();
+                    activateChoice.Flags = (APerkEffect.Flag)payload.EPF3.Value.AsUInt16();
                 }
             }
             if (effect is APerkEntryPointEffect withFunctionData && payload.EPFB != null && payload.EPFT != null)

@@ -143,7 +143,8 @@ partial class PerkBinaryCreateTranslation
                     case EntryPointFunction.MultiplyValue:
                         entryPointEffect = new PerkEntryPointModifyValue()
                         {
-                            Value = payload.EPFD?.Content.Float() ?? 0f,
+                            // A value that isn't set is written as an EPFD of 0 bytes: a new Modify Value, as it comes
+                            Value = payload.EPFD is { ContentLength: 0 } ? null : payload.EPFD?.Content.Float() ?? 0f,
                             Modification = func switch
                             {
                                 EntryPointFunction.SetValue => PerkEntryPointModifyValue.ModificationType.Set,

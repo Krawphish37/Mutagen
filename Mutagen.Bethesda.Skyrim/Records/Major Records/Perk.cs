@@ -139,9 +139,14 @@ partial class PerkBinaryCreateTranslation
                             }
                             else
                             {
-                                if (!payload.EPFT.HasValue) throw new MalformedDataException($"{nameof(PerkEntryPointModifyActorValue)} did not have expected EPFT record");
-                                if (!payload.EPFD.HasValue) throw new MalformedDataException($"{nameof(PerkEntryPointModifyActorValue)} did not have expected EPFD record");
+                                if (!payload.EPFT.HasValue) throw new MalformedDataException($"{nameof(PerkEntryPointModifyValue)} did not have expected EPFT record");
                                 var epftType = (APerkEntryPointEffect.ParameterType)payload.EPFT.Value.Content[0];
+                                // Two values that aren't set are written as an EPFT alone: a new Modify Values, as it comes
+                                if (!payload.EPFD.HasValue
+                                    && epftType != APerkEntryPointEffect.ParameterType.FloatFloat)
+                                {
+                                    throw new MalformedDataException($"{nameof(PerkEntryPointModifyValue)} did not have expected EPFD record");
+                                }
                                 if (epftType != APerkEntryPointEffect.ParameterType.Float
                                     && epftType != APerkEntryPointEffect.ParameterType.FloatFloat)
                                 {
@@ -152,7 +157,7 @@ partial class PerkBinaryCreateTranslation
                                 {
                                     entryPointEffect = new PerkEntryPointModifyValue()
                                     {
-                                        Value = payload.EPFD.Value.Content.Float(),
+                                        Value = payload.EPFD!.Value.Content.Float(),
                                         Modification = func switch
                                         {
                                             APerkEntryPointEffect.FunctionType.SetValue => PerkEntryPointModifyValue.ModificationType.Set,
@@ -166,8 +171,8 @@ partial class PerkBinaryCreateTranslation
                                 {
                                     entryPointEffect = new PerkEntryPointModifyValues()
                                     {
-                                        Value = payload.EPFD.Value.Content.Float(),
-                                        Value2 = payload.EPFD.Value.Content.Slice(4).Float(),
+                                        Value = payload.EPFD?.Content.Float(),
+                                        Value2 = payload.EPFD?.Content.Slice(4).Float(),
                                         Modification = func switch
                                         {
                                             APerkEntryPointEffect.FunctionType.SetValue => PerkEntryPointModifyValue.ModificationType.Set,
@@ -180,8 +185,8 @@ partial class PerkBinaryCreateTranslation
                             }
                             break;
                         case APerkEntryPointEffect.FunctionType.AddRangeToValue:
-                            if (!payload.EPFT.HasValue) throw new MalformedDataException($"{nameof(PerkEntryPointModifyActorValue)} did not have expected EPFT record");
-                            if (!payload.EPFD.HasValue) throw new MalformedDataException($"{nameof(PerkEntryPointModifyActorValue)} did not have expected EPFD record");
+                            if (!payload.EPFT.HasValue) throw new MalformedDataException($"{nameof(PerkEntryPointAddRangeToValue)} did not have expected EPFT record");
+                            if (!payload.EPFD.HasValue) throw new MalformedDataException($"{nameof(PerkEntryPointAddRangeToValue)} did not have expected EPFD record");
                             if (payload.EPFT.Value.Content[0] != (byte)APerkEntryPointEffect.ParameterType.FloatFloat)
                             {
                                 throw new MalformedDataException($"{nameof(PerkEntryPointAddRangeToValue)} did not have expected parameter type flag: {(APerkEntryPointEffect.ParameterType)payload.EPFT.Value.Content[0]}");
