@@ -1278,7 +1278,13 @@ public interface IBinaryModdedWriteBuilder
     /// <returns>Builder object to continue customization</returns>
     IBinaryModdedWriteBuilder WithKnownMasters(params KeyedMasterStyle[] knownMasters);
 
-    internal IBinaryModdedWriteBuilder WithOverriddenFormsOption(OverriddenFormsOption option);
+    /// <summary>
+    /// Specifies whether the header's list of overridden forms is made anew from the mod's records. <br />
+    /// By default the list is written as the mod's header holds it.
+    /// </summary>
+    /// <param name="option">Option to use</param>
+    /// <returns>Builder object to continue customization</returns>
+    IBinaryModdedWriteBuilder WithOverriddenFormsOption(OverriddenFormsOption option);
 
     public IBinaryModdedWriteBuilder WithDataFolder(DirectoryPath? dataFolder);
 
@@ -2042,7 +2048,13 @@ public record BinaryModdedWriteBuilder<TModGetter> : IBinaryModdedWriteBuilder
     }
     IBinaryModdedWriteBuilder IBinaryModdedWriteBuilder.WithKnownMasters(params KeyedMasterStyle[] knownMasters) => WithKnownMasters(knownMasters);
     
-    internal BinaryModdedWriteBuilder<TModGetter> WithOverriddenFormsOption(OverriddenFormsOption option)
+    /// <summary>
+    /// Specifies whether the header's list of overridden forms is made anew from the mod's records. <br />
+    /// By default the list is written as the mod's header holds it.
+    /// </summary>
+    /// <param name="option">Option to use</param>
+    /// <returns>Builder object to continue customization</returns>
+    public BinaryModdedWriteBuilder<TModGetter> WithOverriddenFormsOption(OverriddenFormsOption option)
     {
         return this with
         {
@@ -2802,7 +2814,13 @@ public record BinaryWriteBuilder<TModGetter>
         return WithKnownMasters(knownMasters.Cast<IModMasterStyledGetter>().ToArray());
     }
     
-    internal BinaryWriteBuilder<TModGetter> WithOverriddenFormsOption(OverriddenFormsOption option)
+    /// <summary>
+    /// Specifies whether the header's list of overridden forms is made anew from the mod's records. <br />
+    /// By default the list is written as the mod's header holds it.
+    /// </summary>
+    /// <param name="option">Option to use</param>
+    /// <returns>Builder object to continue customization</returns>
+    public BinaryWriteBuilder<TModGetter> WithOverriddenFormsOption(OverriddenFormsOption option)
     {
         return this with
         {

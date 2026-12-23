@@ -797,7 +797,8 @@ internal sealed class ModHeaderWriteLogic
     private bool IsMaster()
     {
         return _mod.IsMaster
-            || (_constants.ExtensionMarksMaster && _modKey.Type != ModType.Plugin);
+            || (_constants.ExtensionMarksMaster && _modKey.Type != ModType.Plugin)
+            || (_sizeFromParams && HeaderSizeFlagsLogic.SetsMaster(_params.HeaderSizeFlags, _mod));
     }
 
     private void SetOverriddenForms(

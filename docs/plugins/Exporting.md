@@ -131,9 +131,19 @@ These options only concern themselves with master content.  The order of the mas
 A master that only the header's transient types (`TNAM`) name counts as used, and stays until they are cleared.
 
 #### Overridden Forms List
-Mutagen automatically populates a header's "overridden forms" list.
+A plugin's header can list the temporary placed objects, navmeshes and other child records of its masters that the plugin overrides.  The game uses this "overridden forms" list to know which plugin they come from.
 
-`WithOverriddenFormsOption` lets you disable/enable this logic.
+By default the list is written as the mod's header holds it, except for entries of a master that is no longer listed.  A new mod has none, and a mod that gets new overrides keeps its old list.
+
+`WithOverriddenFormsOption(OverriddenFormsOption.Iterate)` makes the list anew from the mod's records:
+```cs
+await mod.BeginWrite
+    .ToPath(path)
+    .WithDefaultLoadOrder()
+    .WithOverriddenFormsOption(OverriddenFormsOption.Iterate)
+    .WriteAsync();
+```
+Fallout 4 and Starfield mods always get a list this way, those of Skyrim, Fallout 3 and New Vegas only when they are masters.
 
 ### Legacy
 

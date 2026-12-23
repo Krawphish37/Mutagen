@@ -54,7 +54,7 @@ internal static class HeaderSizeFlagsLogic
     /// .esl)</param>
     public static MasterStyle Pick(HeaderSizeFlagsOption option, IModGetter mod, uint? maxOwnId, out bool setMaster)
     {
-        setMaster = false;
+        setMaster = SetsMaster(option, mod);
         switch (option)
         {
             case HeaderSizeFlagsOption.Small:
@@ -68,11 +68,9 @@ internal static class HeaderSizeFlagsLogic
                 // The size the mod holds, raised only when its own records don't fit it
                 var holds = mod.GetMasterStyle();
                 var fits = SmallestThatFits(mod, maxOwnId);
-                setMaster = NewMaster(mod);
                 return Rank(holds) >= Rank(fits) ? holds : fits;
             }
             case HeaderSizeFlagsOption.Smallest:
-                setMaster = NewMaster(mod);
                 return SmallestThatFits(mod, maxOwnId);
             default:
                 throw new NotImplementedException();
@@ -90,8 +88,12 @@ internal static class HeaderSizeFlagsLogic
         return MasterStyle.Full;
     }
 
-    private static bool NewMaster(IModGetter mod) =>
-        mod.ModKey.Type is ModType.Master or ModType.Light;
+    /// <summary>
+    /// Whether the parameter, where it sets the size, sets the Master flag too
+    /// </summary>
+    public static bool SetsMaster(HeaderSizeFlagsOption option, IModGetter mod) =>
+        option is HeaderSizeFlagsOption.Auto or HeaderSizeFlagsOption.Smallest
+        && mod.ModKey.Type is ModType.Master or ModType.Light;
 
     private static int Rank(MasterStyle style) => style switch
     {
