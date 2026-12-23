@@ -24,6 +24,8 @@ internal static class ModContextExt
     {
         SubCells = false,
         TopCell = false,
+        // The plugin's own list, made by the editor for its own objects, as in Skyrim
+        LargeReferences = false,
         OffsetData = false,
         // A size for each cell of the file it is in, as OffsetData is a place: another file's would be wrong
         CellSizeData = false,

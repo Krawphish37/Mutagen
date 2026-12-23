@@ -24,6 +24,8 @@ internal static class ModContextExt
     {
         SubCells = false,
         TopCell = false,
+        // Where the cells are in the file it comes from: in another file those places are wrong
+        OffsetData = false,
     };
 
     public static readonly Landscape.TranslationMask? LandscapeCopyMask = null;

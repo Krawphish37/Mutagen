@@ -104,8 +104,8 @@ public static class PartialFormMixIn
     /// The record as the game has it after a partial form: the version before it (<paramref name="baseVersion"/>), with
     /// each field the partial form's bytes hold laid over it. Header values (flags, form version, version control) and
     /// the records of its child groups (a cell's references, a quest's topics, ...) are the partial form's: they aren't
-    /// fields of its subrecords, and child records are records of their own. So is what describes the file a worldspace is
-    /// in (OffsetData, CellSizeData): another file's would be wrong. The result's flags lose the Partial Form
+    /// fields of its subrecords, and child records are records of their own. So is what belongs to the file a worldspace is
+    /// in (OffsetData, CellSizeData, LargeReferences): another file's would be wrong. The result's flags lose the Partial Form
     /// flag, as it is whole. A record that isn't a partial form is given back as a copy of itself.<br/>
     /// When the version before is a partial form too, merge it over its own base first: the merged record knows its
     /// fields (<see cref="TryGetPresentFields"/>).
