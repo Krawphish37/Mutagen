@@ -225,7 +225,9 @@ partial class DialogTopicBinaryWriteTranslation
     {
         // A partial form holds only what it changes: 216866 of "Simple Everyone's Best Friend.esp" has 12 lines and no count
         if (item.IsPartialForm() && PresentFields.Held(item, RecordTypes.TIFC) == false) return;
-        if (item.Responses is not { } resp
+        // The lines are records of their own: a deleted topic without content stays its header alone with lines under it too
+        if (writer.MetaData.ComparesContent
+            || item.Responses is not { } resp
             || resp.Count == 0)
         {
             using (HeaderExport.Subrecord(writer, RecordTypes.TIFC))

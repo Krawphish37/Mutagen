@@ -411,7 +411,9 @@ partial class DialogTopicBinaryWriteTranslation
 
     public static partial void WriteBinaryResponseCountCustom(MutagenWriter writer, IDialogTopicGetter item)
     {
-        if (item.Responses is not { } resp
+        // The lines are records of their own: a deleted topic without content stays its header alone with lines under it too
+        if (writer.MetaData.ComparesContent
+            || item.Responses is not { } resp
             || resp.Count == 0)
         {
             using (HeaderExport.Subrecord(writer, RecordTypes.TIFC))
