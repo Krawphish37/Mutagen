@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Noggog;
 using System.Buffers.Binary;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Translations.Binary;
 
 namespace Mutagen.Bethesda.Skyrim;
 
@@ -123,7 +124,8 @@ partial class NpcConfigurationBinaryWriteTranslation
             case IPcLevelMultGetter levelMult:
                 var f = levelMult.LevelMult;
                 f *= 1000;
-                writer.Write((ushort)Math.Round(f));
+                writer.Write((ushort)FloatBinaryTranslation.RoundToStored(
+                    f, levelMult.LevelMult, x => x / 1000d, FloatIntegerType.UShort, nameof(IPcLevelMultGetter.LevelMult)));
                 break;
             case INpcLevelGetter level:
                 writer.Write(level.Level);

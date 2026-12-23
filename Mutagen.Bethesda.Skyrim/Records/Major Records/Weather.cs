@@ -3,6 +3,7 @@ using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Translations.Binary;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Noggog;
 using System.Buffers.Binary;
@@ -219,10 +220,11 @@ partial class WeatherBinaryCreateTranslation
 
 partial class WeatherBinaryWriteTranslation
 {
-    public static byte ConvertFromSpeed(float f)
-    {
-        return (byte)Math.Round((f * 10 * 127) + 127);
-    }
+    public static byte ConvertFromSpeed(float f) => ConvertFromSpeed(f, "Cloud speed");
+
+    /// <summary>One byte holds -0.1 to 0.1008; a speed that doesn't round into it is refused</summary>
+    private static byte ConvertFromSpeed(float f, string name) => (byte)FloatBinaryTranslation.RoundToStored(
+        (f * 10 * 127) + 127, f, x => (x - 127d) / 10 / 127, FloatIntegerType.Byte, name);
 
     public static partial void WriteBinaryCloudTexturesParseCustom(MutagenWriter writer, IWeatherGetter item)
     {
@@ -270,7 +272,7 @@ partial class WeatherBinaryWriteTranslation
             {
                 for (int i = 0; i < ySpeeds.Length; i++)
                 {
-                    writer.Write(ConvertFromSpeed(ySpeeds[i] ?? default(byte)));
+                    writer.Write(ConvertFromSpeed(ySpeeds[i] ?? default(byte), $"{nameof(IWeatherGetter.Clouds)}[{i}].{nameof(ICloudLayerGetter.YSpeed)}"));
                 }
             }
 
@@ -279,7 +281,7 @@ partial class WeatherBinaryWriteTranslation
             {
                 for (int i = 0; i < xSpeeds.Length; i++)
                 {
-                    writer.Write(ConvertFromSpeed(xSpeeds[i] ?? default(byte)));
+                    writer.Write(ConvertFromSpeed(xSpeeds[i] ?? default(byte), $"{nameof(IWeatherGetter.Clouds)}[{i}].{nameof(ICloudLayerGetter.XSpeed)}"));
                 }
             }
         }

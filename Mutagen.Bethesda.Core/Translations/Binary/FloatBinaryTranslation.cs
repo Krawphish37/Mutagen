@@ -167,6 +167,30 @@ internal static class FloatBinaryTranslation
         return input * multiplier.Value / divisor.Value;
     }
 
+    /// <summary>
+    /// A value as the whole number its field stores, for the writers that work it out by hand: rounded, and refused when
+    /// the field can't hold it. A plain cast keeps the low bits: a level multiplier of 70 was saved as 4.464.
+    /// </summary>
+    /// <param name="stored">What the field stores for the value, not rounded yet</param>
+    /// <param name="value">The value, for the message</param>
+    /// <param name="toValue">The value that a stored number stands for, for the limits in the message</param>
+    /// <param name="integerType">The field's type</param>
+    /// <param name="name">The value's field, for the message</param>
+    public static uint RoundToStored(double stored, float value, Func<uint, double> toValue, FloatIntegerType integerType, string name)
+    {
+        uint max = integerType switch
+        {
+            FloatIntegerType.UInt => uint.MaxValue,
+            FloatIntegerType.UShort => ushort.MaxValue,
+            FloatIntegerType.Byte => byte.MaxValue,
+            _ => throw new ArgumentOutOfRangeException(nameof(integerType), integerType, null),
+        };
+        var rounded = Math.Round(stored);
+        // Put this way round, not-a-number is refused too
+        if (rounded >= 0 && rounded <= max) return (uint)rounded;
+        throw new FloatStoredAsIntegerOverflowException(name, value, smallest: toValue(0), largest: toValue(max), integerType);
+    }
+
     public static uint ApplyTransformationsToUInt32(float input, float? multiplier, float? divisor)
     {
         if (multiplier == null && divisor == null)

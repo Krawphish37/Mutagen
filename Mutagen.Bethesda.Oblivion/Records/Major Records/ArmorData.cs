@@ -26,7 +26,8 @@ partial class ArmorDataBinaryWriteTranslation
     {
         UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
             writer,
-            (ushort)Math.Round(item.ArmorValue * 100));
+            (ushort)FloatBinaryTranslation.RoundToStored(
+                item.ArmorValue * 100, item.ArmorValue, x => x / 100d, FloatIntegerType.UShort, nameof(IArmorDataGetter.ArmorValue)));
     }
 }
 

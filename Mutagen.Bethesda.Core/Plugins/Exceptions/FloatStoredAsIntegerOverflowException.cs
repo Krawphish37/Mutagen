@@ -20,6 +20,18 @@ public class FloatStoredAsIntegerOverflowException : Exception
         IntegerType = integerType;
     }
 
+    /// <summary>For a value that a hand-written writer counts in a way of its own, so the limits are given</summary>
+    internal FloatStoredAsIntegerOverflowException(
+        string name,
+        float value,
+        double smallest,
+        double largest,
+        FloatIntegerType integerType)
+        : base(FormattableString.Invariant($"{name} does not support values smaller than {smallest:0.####}, or greater than {largest:0.####}: {value}"))
+    {
+        IntegerType = integerType;
+    }
+
     private static string GetMessage(
         string? name,
         float? multiplier,

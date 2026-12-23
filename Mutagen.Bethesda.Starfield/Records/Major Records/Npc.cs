@@ -3,6 +3,7 @@ using System.Diagnostics;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Translations.Binary;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Starfield.Internals;
 using Noggog;
@@ -208,7 +209,8 @@ partial class NpcBinaryWriteTranslation
             case IPcLevelMultGetter levelMult:
                 var f = levelMult.LevelMult;
                 f *= 1000;
-                writer.Write((ushort)Math.Round(f));
+                writer.Write((ushort)FloatBinaryTranslation.RoundToStored(
+                    f, levelMult.LevelMult, x => x / 1000d, FloatIntegerType.UShort, nameof(IPcLevelMultGetter.LevelMult)));
                 break;
             case INpcLevelGetter level:
                 writer.Write(level.Level);

@@ -65,9 +65,13 @@ public partial class SoundData
 
 partial class SoundDataBinaryWriteTranslation
 {
+    // One byte, in steps of 5 or 100: 1,275 and 25,500 are the longest distances it holds
+    private static byte Stored(ushort distance, int multiplier, string name) => (byte)FloatBinaryTranslation.RoundToStored(
+        distance / multiplier, distance, x => (double)x * multiplier, FloatIntegerType.Byte, name);
+
     public static partial void WriteBinaryMinimumAttenuationDistanceCustom(MutagenWriter writer, ISoundDataInternalGetter item)
     {
-        var val = (byte)(item.MinimumAttenuationDistance / SoundData.MinAttenuationDistanceMultiplier);
+        var val = Stored(item.MinimumAttenuationDistance, SoundData.MinAttenuationDistanceMultiplier, nameof(item.MinimumAttenuationDistance));
         ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
             writer: writer,
             item: val);
@@ -75,7 +79,7 @@ partial class SoundDataBinaryWriteTranslation
 
     public static partial void WriteBinaryMaximumAttenuationDistanceCustom(MutagenWriter writer, ISoundDataInternalGetter item)
     {
-        var val = (byte)(item.MaximumAttenuationDistance / SoundData.MaxAttenuationDistanceMultiplier);
+        var val = Stored(item.MaximumAttenuationDistance, SoundData.MaxAttenuationDistanceMultiplier, nameof(item.MaximumAttenuationDistance));
         ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
             writer: writer,
             item: val);
