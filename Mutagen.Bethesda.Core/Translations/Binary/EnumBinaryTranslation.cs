@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Exceptions;
 using Noggog;
 
 namespace Mutagen.Bethesda.Translations.Binary;
@@ -88,11 +89,13 @@ public sealed class EnumBinaryTranslation<TEnum, TReader, TWriter>
             2 => reader.ReadUInt16(),
             4 => reader.ReadInt32(),
             8 => reader.ReadInt64(),
-            _ => throw new Mutagen.Bethesda.Plugins.Exceptions.MalformedDataException(
-                $"A value of type {typeof(TEnum).FullName?.Split('.')[^1].Replace('+', '.')} is {length} bytes in the file; it has to be 1, 2, 4 or 8. The record is damaged."),
+            _ => throw WrongLength(length),
         };
         return Enums<TEnum>.Convert(NoneOfNarrow(i, length));
     }
+
+    private static MalformedDataException WrongLength(long length) => new(
+        $"A value of type {typeof(TEnum).FullName?.Split('.')[^1].Replace('+', '.')} is {length} bytes in the file; it has to be 1, 2, 4 or 8. The record is damaged.");
 
     private static readonly long[] Named = Enum.GetValuesAsUnderlyingType(typeof(TEnum)).Cast<object>()
         .Select(v => v is ulong u ? unchecked((long)u) : Convert.ToInt64(v)).ToArray();
@@ -239,7 +242,7 @@ public sealed class EnumBinaryTranslation<TEnum, TReader, TWriter>
                 val = BinaryPrimitives.ReadInt64LittleEndian(data);
                 break;
             default:
-                throw new NotImplementedException();
+                throw WrongLength(enumLength);
         }
         return Enums<TEnum>.Convert(NoneOfNarrow(val, enumLength));
     }

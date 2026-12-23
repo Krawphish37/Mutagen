@@ -85,6 +85,7 @@ public class AssetLinkGetter<TAssetType> :
             return new DataRelativePath(path);
         }
 
+        path = TrimLeadingSeparator(path);
         if (!HasBaseFolder(path))
         {
             path = Path.Combine(AssetInstance.BaseFolder, path);
@@ -92,6 +93,13 @@ public class AssetLinkGetter<TAssetType> :
 
         // No check if the data relative path has a base folder is needed here
         return new DataRelativePath(path);
+    }
+
+    // A separator in front doesn't take the path out of this asset type's folder: the model of 844D62 in Immersive Weapons.esp
+    // starts with a backslash (#759). A "/" is one on Windows alone, as elsewhere it starts an absolute path
+    private protected static string TrimLeadingSeparator(string path)
+    {
+        return Path.IsPathFullyQualified(path) ? path : path.TrimStart('\\', '/');
     }
 
     protected static bool HasBaseFolder(string path)
@@ -236,7 +244,7 @@ public class AssetLink<TAssetType> :
             return true;
         }
 
-        DataRelativePath dataRelativePath = path;
+        DataRelativePath dataRelativePath = TrimLeadingSeparator(path);
 
         if (dataRelativePath.Path.StartsWith(AssetInstance.BaseFolder, DataRelativePath.PathComparison))
         {
@@ -261,8 +269,9 @@ public class AssetLink<TAssetType> :
             }
             else
             {
-                _givenPath = value;
+                // First, as it throws for a path that can't be one of this type, and the link stays as it was then
                 _dataRelativePath = GetDataRelativePath(value);
+                _givenPath = value;
             }
         }
     }
