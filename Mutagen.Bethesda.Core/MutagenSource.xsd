@@ -302,6 +302,16 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="emptyIf" type="xs:string" use="optional" >
+            <xs:annotation>
+              <xs:documentation>
+                For a nullable ByteArray or List whose subrecord type stands twice in its object: the two are told apart by their
+                place alone, so a second one without the first is read back as the first.  The method named here, written by hand
+                in the object's write translation class, takes the item and says when the first is written empty, although it is
+                null, to hold its place
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="writeIfNull" type="xs:boolean" use="optional" >
             <xs:annotation>
               <xs:documentation>

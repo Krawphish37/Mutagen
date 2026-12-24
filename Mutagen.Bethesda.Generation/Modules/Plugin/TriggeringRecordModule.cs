@@ -37,6 +37,11 @@ public class TriggeringRecordModule : GenerationModule
         {
             throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNull is for a nullable object, FormLink or UInt32");
         }
+        // Only these two ask for it (EmptyPlaceGenerationHelper)
+        if (node.GetAttribute("emptyIf") != null && (!field.Nullable || field is not (ByteArrayType or ListType)))
+        {
+            throw new ArgumentException($"{obj.Name}.{field.Name}: emptyIf is for a nullable ByteArray or List");
+        }
         var markerAttr = node.GetAttribute("markerType");
         if (markerAttr != null)
         {
